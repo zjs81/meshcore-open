@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../helpers/link_handler.dart';
+import 'markdown_message_content.dart';
 
 class TranslatedMessageContent extends StatelessWidget {
   final String displayText;
@@ -35,11 +36,10 @@ class TranslatedMessageContent extends StatelessWidget {
         trimmedOriginal.isNotEmpty &&
         trimmedOriginal != trimmedDisplay;
     final originalWidget = shouldShowOriginal
-        ? LinkHandler.buildLinkifyText(
-            context: context,
-            text: trimmedOriginal,
-            style:
-                originalStyle ??
+        ? MarkdownMessageContent.buildBody(
+            context,
+            trimmedOriginal,
+            originalStyle ??
                 style.copyWith(
                   fontStyle: FontStyle.italic,
                   fontSize: style.fontSize,
@@ -50,10 +50,10 @@ class TranslatedMessageContent extends StatelessWidget {
             selectable: selectable,
           )
         : null;
-    final translatedWidget = LinkHandler.buildLinkifyText(
-      context: context,
-      text: trimmedDisplay,
-      style: style,
+    final translatedWidget = MarkdownMessageContent.buildBody(
+      context,
+      trimmedDisplay,
+      style,
       backgroundColor: backgroundColor,
       onSecondaryTap: onSecondaryTap,
       onHashtagTap: onHashtagTap,
