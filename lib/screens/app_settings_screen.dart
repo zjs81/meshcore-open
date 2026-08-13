@@ -9,6 +9,7 @@ import '../l10n/l10n.dart';
 import '../models/app_settings.dart';
 import '../services/app_settings_service.dart';
 import '../services/background_service.dart';
+import '../services/websocket_event_service.dart';
 import '../services/image_codec_service.dart';
 import '../services/map_tile_cache_service.dart';
 import '../services/notification_service.dart';
@@ -85,6 +86,13 @@ class AppSettingsScreen extends StatelessWidget {
               MeshCard(
                 padding: EdgeInsets.zero,
                 child: _settingsCard(_buildRoutingContent),
+              ),
+
+              // WEBSOCKET SERVER
+              const SectionHeader('WebSocket Server'),
+              MeshCard(
+                padding: EdgeInsets.zero,
+                child: _settingsCard(_buildWebSocketContent),
               ),
 
               // REPEATERS AND ROOMS
@@ -1221,6 +1229,167 @@ class AppSettingsScreen extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildWebSocketContent(
+    BuildContext context,
+    AppSettingsService settingsService,
+  ) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SwitchListTile(
+          title: const Text('Enable WebSocket server'),
+          subtitle: const Text(
+            'Exposes the live mesh firehose to a local interface app '
+            '(loopback only, not exposed to the LAN).',
+          ),
+          value: settingsService.settings.wsEnabled,
+          onChanged: (value) async {
+            final ws = Provider.of<WebSocketEventService>(context,
+                listen: false);
+            final host = settingsService.settings.wsHost;
+            final port = settingsService.settings.wsPort;
+            await settingsService.setWsEnabled(value);
+            if (value) {
+              await ws.start(host: host, port: port);
+            } else {
+              await ws.stop();
+            }
+          },
+        ),
+        const Divider(height: 1, indent: 16),
+        Consumer<WebSocketEventService>(
+          builder: (context, ws, child) {
+            final statusColor = {
+              WsServerStatus.stopped: Colors.grey,
+              WsServerStatus.starting: Colors.orange,
+              WsServerStatus.running: Colors.green,
+              WsServerStatus.error: Colors.red,
+            }[ws.status]!;
+            final statusLabel = {
+              WsServerStatus.stopped: 'Stopped',
+              WsServerStatus.starting: 'Starting…',
+              WsServerStatus.running: 'Running',
+              WsServerStatus.error: 'Error',
+            }[ws.status]!;
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: statusColor,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Status: $statusLabel',
+                        style: textTheme.bodySmall,
+                      ),
+                      if (ws.port != null) ...[
+                        const SizedBox(width: 8),
+                        Text(
+                          ':${ws.port}',
+                          style: textTheme.bodySmall
+                              ?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    ],
+                  ),
+                  if (ws.status == WsServerStatus.running &&
+                      ws.boundHost != null &&
+                      ws.port != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        'ws://${ws.boundHost}:${ws.port}',
+                        style: textTheme.bodySmall
+                            ?.copyWith(fontFamily: 'monospace'),
+                      ),
+                    ),
+                  if (ws.status == WsServerStatus.error &&
+                      ws.errorMessage != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        ws.errorMessage!,
+                        style: textTheme.bodySmall
+                            ?.copyWith(color: scheme.error),
+                      ),
+                    ),
+                ],
+              ),
+            );
+          },
+        ),
+        const Divider(height: 1, indent: 16),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+          child: Text(
+            'Bind host',
+            style: textTheme.titleSmall
+                ?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: TextFormField(
+            initialValue: settingsService.settings.wsHost,
+            decoration: const InputDecoration(
+              hintText: '127.0.0.1',
+              helperText:
+                  'Loopback is the safe default. Use 0.0.0.0 only to expose to '
+                  'the LAN.',
+            ),
+            onFieldSubmitted: (value) async {
+              final trimmed = value.trim();
+              if (trimmed.isNotEmpty) {
+                await settingsService.setWsHost(trimmed);
+              }
+            },
+          ),
+        ),
+        const Divider(height: 1, indent: 16),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+          child: Text(
+            'Port',
+            style: textTheme.titleSmall
+                ?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: TextFormField(
+            initialValue: settingsService.settings.wsPort.toString(),
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(hintText: '8081'),
+            onFieldSubmitted: (value) async {
+              final parsed = int.tryParse(value.trim());
+              if (parsed != null && parsed > 0 && parsed <= 65535) {
+                await settingsService.setWsPort(parsed);
+              } else if (context.mounted) {
+                showDismissibleSnackBar(
+                  context,
+                  content: const Text('Enter a port between 1 and 65535.'),
+                  duration: const Duration(seconds: 2),
+                );
+              }
+            },
+          ),
         ),
       ],
     );

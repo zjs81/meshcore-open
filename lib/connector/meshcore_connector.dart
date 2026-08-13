@@ -16,6 +16,7 @@ import '../models/chat_compression_mode.dart';
 import '../models/bookmarked_message.dart';
 import '../models/companion_radio_stats.dart';
 import '../models/contact.dart';
+import '../models/contact_message_event.dart';
 import '../models/message_filter.dart';
 import '../models/message.dart';
 import '../models/path_selection.dart';
@@ -333,6 +334,8 @@ class MeshCoreConnector extends ChangeNotifier {
 
   final StreamController<Uint8List> _receivedFramesController =
       StreamController<Uint8List>.broadcast();
+  final StreamController<ContactMessageEvent> _contactMessageAddedController =
+      StreamController<ContactMessageEvent>.broadcast();
 
   Uint8List? _selfPublicKey;
   String? _selfName;
@@ -782,6 +785,8 @@ class MeshCoreConnector extends ChangeNotifier {
   /// slot map was read or restored).
   bool get channelMapConfirmed => _channelMapConfirmed;
   Stream<Uint8List> get receivedFrames => _receivedFramesController.stream;
+  Stream<ContactMessageEvent> get contactMessageAdded =>
+      _contactMessageAddedController.stream;
   Uint8List? get selfPublicKey => _selfPublicKey;
   String get selfPublicKeyHex => pubKeyToHex(_selfPublicKey ?? Uint8List(0));
 
@@ -9896,6 +9901,9 @@ class MeshCoreConnector extends ChangeNotifier {
     }
     _scheduleConversationSave(pubKeyHex);
     notifyListeners();
+    if (!_contactMessageAddedController.isClosed) {
+      _contactMessageAddedController.add(ContactMessageEvent(pubKeyHex, message));
+    }
   }
 
   bool _processContactReaction(
@@ -10901,6 +10909,9 @@ class MeshCoreConnector extends ChangeNotifier {
     radioStatsNotifier.dispose();
     _receivedFramesController.close();
     _contactsFullController.close();
+    if (!_contactMessageAddedController.isClosed) {
+      _contactMessageAddedController.close();
+    }
     _usbManager.dispose();
     _tcpConnector.dispose();
     _reviewFrameSubscription?.cancel();

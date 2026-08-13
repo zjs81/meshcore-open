@@ -202,6 +202,9 @@ class AppSettings {
   final bool jumpToOldestUnread;
   final bool autoFetchRepeaterSettings;
   final bool imageMessagesEnabled;
+  final bool wsEnabled;
+  final int wsPort;
+  final String wsHost;
 
   /// Master switch for fetching images behind links in messages.
   final bool loadLinkImages;
@@ -365,6 +368,9 @@ class AppSettings {
     this.uploadIpfsEndpoint = '',
     this.uploadIpfsApiKey = '',
     this.imageMessagesEnabled = false,
+    this.wsEnabled = true,
+    this.wsPort = 8081,
+    this.wsHost = '127.0.0.1',
     this.imageProcessAutomatically = false,
     this.imageCodecEnabled = false,
     this.imageCodecSelectedModelId,
@@ -487,6 +493,9 @@ class AppSettings {
       'upload_ipfs_endpoint': uploadIpfsEndpoint,
       'upload_ipfs_api_key': uploadIpfsApiKey,
       'image_messages_enabled': imageMessagesEnabled,
+      'ws_enabled': wsEnabled,
+      'ws_port': wsPort,
+      'ws_host': wsHost,
       'image_process_automatically': imageProcessAutomatically,
       'image_codec_enabled': imageCodecEnabled,
       'image_codec_selected_model_id': imageCodecSelectedModelId,
@@ -673,6 +682,9 @@ class AppSettings {
       uploadIpfsEndpoint: json['upload_ipfs_endpoint'] as String? ?? '',
       uploadIpfsApiKey: json['upload_ipfs_api_key'] as String? ?? '',
       imageMessagesEnabled: json['image_messages_enabled'] as bool? ?? false,
+      wsEnabled: json['ws_enabled'] as bool? ?? true,
+      wsPort: json['ws_port'] as int? ?? 8081,
+      wsHost: json['ws_host'] as String? ?? '127.0.0.1',
       imageProcessAutomatically:
           json['image_process_automatically'] as bool? ?? false,
       imageCodecEnabled: json['image_codec_enabled'] as bool? ?? false,
@@ -817,6 +829,9 @@ class AppSettings {
     String? uploadIpfsEndpoint,
     String? uploadIpfsApiKey,
     bool? imageMessagesEnabled,
+    bool? wsEnabled,
+    int? wsPort,
+    String? wsHost,
     bool? imageProcessAutomatically,
     bool? imageCodecEnabled,
     Object? imageCodecSelectedModelId = _unset,
@@ -942,6 +957,9 @@ class AppSettings {
       uploadIpfsEndpoint: uploadIpfsEndpoint ?? this.uploadIpfsEndpoint,
       uploadIpfsApiKey: uploadIpfsApiKey ?? this.uploadIpfsApiKey,
       imageMessagesEnabled: imageMessagesEnabled ?? this.imageMessagesEnabled,
+      wsEnabled: wsEnabled ?? this.wsEnabled,
+      wsPort: wsPort ?? this.wsPort,
+      wsHost: wsHost ?? this.wsHost,
       imageProcessAutomatically:
           imageProcessAutomatically ?? this.imageProcessAutomatically,
       imageCodecEnabled: imageCodecEnabled ?? this.imageCodecEnabled,
