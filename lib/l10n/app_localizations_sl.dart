@@ -3114,6 +3114,11 @@ class AppLocalizationsSl extends AppLocalizations {
   }
 
   @override
+  String chat_parts(Object count) {
+    return '$count deli';
+  }
+
+  @override
   String get chat_markAsUnread => 'Označiti kot neneobdelano';
 
   @override

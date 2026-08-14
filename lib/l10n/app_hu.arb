@@ -4524,5 +4524,6 @@
   "channels_gameNoticesDefault": "Az alkalmazás alapértelmezése",
   "chess_moveConfirmTitle": "Meglépi ezt a lépést?",
   "chess_moveConfirmBody": "Biztosan ezt szeretnéd lépni: {move}?",
-  "chess_moveConfirmPlay": "Lépés"
+  "chess_moveConfirmPlay": "Lépés",
+  "chat_parts": "{count} rész"
 }

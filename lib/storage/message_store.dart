@@ -228,6 +228,9 @@ class MessageStore {
       // `text` is stored decoded; legacy records without this flag may still
       // hold a Smaz payload.
       'plainText': true,
+      'partCount': msg.partCount,
+      'partStatuses': msg.partStatuses?.map((s) => s.index).toList(),
+      'partMsgId': msg.partMsgId,
     };
   }
 
@@ -321,6 +324,11 @@ class MessageStore {
               base64Decode(json['fourByteRoomContactKey'] as String),
             )
           : null,
+      partCount: json['partCount'] as int? ?? 1,
+      partStatuses: (json['partStatuses'] as List<dynamic>?)
+          ?.map((e) => PartStatus.values[e as int])
+          .toList(),
+      partMsgId: json['partMsgId'] as String?,
     );
   }
 

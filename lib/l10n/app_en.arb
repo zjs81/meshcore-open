@@ -1633,6 +1633,7 @@
     }
   },
   "chat_unread": "Unread: {count}",
+  "chat_parts": "{count} parts",
   "@chat_unread": {
     "placeholders": {
       "count": {

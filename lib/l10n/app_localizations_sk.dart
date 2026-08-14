@@ -3115,6 +3115,11 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
+  String chat_parts(Object count) {
+    return '$count častí';
+  }
+
+  @override
   String get chat_markAsUnread => 'Označenie ako neprečítané';
 
   @override

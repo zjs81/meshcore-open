@@ -68,6 +68,10 @@ class ChannelMessage {
   /// Extra context for [filterReason], e.g. the matching rule pattern.
   final String? filterDetail;
 
+  /// Number of physical part-messages merged into this one (multi-part
+  /// MeshCore messages split with a ` [x/y]` suffix). 1 when not merged.
+  final int partCount;
+
   ChannelMessage({
     this.senderKey,
     required this.senderName,
@@ -99,6 +103,7 @@ class ChannelMessage {
     Map<String, List<String?>>? reactions,
     this.filterReason,
     this.filterDetail,
+    this.partCount = 1,
   }) : messageId =
            messageId ??
            '${timestamp.millisecondsSinceEpoch}_${senderName.hashCode}_${text.hashCode}',
@@ -132,6 +137,7 @@ class ChannelMessage {
       timestamp.difference(receivedAt) > futureTimestampTolerance;
 
   ChannelMessage copyWith({
+    Object? text = _unset,
     ChannelMessageStatus? status,
     bool? isBookmarked,
     bool? isSmazCompressed,
@@ -156,11 +162,12 @@ class ChannelMessage {
     String? filterReason,
     String? filterDetail,
     bool clearFilter = false,
+    int? partCount,
   }) {
     return ChannelMessage(
       senderKey: senderKey,
       senderName: senderName,
-      text: text,
+      text: text == _unset ? this.text : text as String,
       originalText: originalText == _unset
           ? this.originalText
           : originalText as String?,
@@ -196,6 +203,7 @@ class ChannelMessage {
       reactions: reactions ?? this.reactions,
       filterReason: clearFilter ? null : (filterReason ?? this.filterReason),
       filterDetail: clearFilter ? null : (filterDetail ?? this.filterDetail),
+      partCount: partCount ?? this.partCount,
     );
   }
 

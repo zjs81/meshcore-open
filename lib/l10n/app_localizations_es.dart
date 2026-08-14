@@ -3106,6 +3106,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String chat_parts(Object count) {
+    return '$count partes';
+  }
+
+  @override
   String get chat_markAsUnread => 'Marcar como no leído';
 
   @override

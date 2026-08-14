@@ -4,17 +4,34 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../helpers/utf8_length_limiter.dart';
+import '../utils/message_split.dart';
 
 /// A [TextField] that displays a live UTF-8 byte counter.
 ///
 /// The counter appears below the field once the user starts typing and changes
 /// colour as the limit is approached (orange at 70 %, error-red at 90 %).
 ///
+/// When [blockInput] is true (default) a length formatter hard-stops typing at
+/// [maxBytes] — use this for protocols that cannot split a message (e.g.
+/// channel messages). When false, typing is never blocked and, if
+/// [partLimitBytes] is provided, the counter instead reports how many
+/// multi-part chunks the message will be split into on send (DM messages, which
+/// are automatically chunked by the connector).
+///
 /// All standard [TextField] behaviour (focus nodes, input actions, decoration
 /// overrides, etc.) is forwarded so the widget can be dropped into any screen.
 class ByteCountedTextField extends StatelessWidget {
-  /// Maximum number of UTF-8 bytes allowed.
+  /// Maximum number of UTF-8 bytes allowed (used for colouring + the counter
+  /// denominator when [blockInput] is true).
   final int maxBytes;
+
+  /// Whether typing is hard-stopped at [maxBytes]. Set false for messages that
+  /// are auto-split on send (DMs) so long text is allowed.
+  final bool blockInput;
+
+  /// When set and the typed text exceeds this many bytes, the counter shows the
+  /// number of parts the message will be split into instead of `/ maxBytes`.
+  final int? partLimitBytes;
 
   /// Controller for the text field.
   final TextEditingController controller;
@@ -74,6 +91,8 @@ class ByteCountedTextField extends StatelessWidget {
     super.key,
     required this.maxBytes,
     required this.controller,
+    this.blockInput = true,
+    this.partLimitBytes,
     this.focusNode,
     this.autofocus = false,
     this.hintText,
@@ -110,11 +129,22 @@ class ByteCountedTextField extends StatelessWidget {
             softLimitBytes != null &&
             usedBytes > softLimitBytes!;
 
+        // When the message is longer than one part, surface the chunk count
+        // rather than a meaningless "/ maxBytes" that we no longer enforce.
+        final String counterText;
+        if (partLimitBytes != null && usedBytes > partLimitBytes!) {
+          final parts =
+              splitMessageForMeshCore(effectiveText, limit: partLimitBytes!).parts.length;
+          counterText = '$usedBytes B · $parts parts';
+        } else {
+          counterText = '$usedBytes / $maxBytes';
+        }
+
         final counterColor = ratio > errorThreshold
             ? Theme.of(context).colorScheme.error
             : ratio > warningThreshold
-            ? Theme.of(context).colorScheme.tertiary
-            : Theme.of(context).colorScheme.onSurfaceVariant;
+                ? Theme.of(context).colorScheme.tertiary
+                : Theme.of(context).colorScheme.onSurfaceVariant;
 
         final softNote = showSoftLimitNote
             ? Text(
@@ -126,7 +156,7 @@ class ByteCountedTextField extends StatelessWidget {
               )
             : null;
         final counter = Text(
-          '$usedBytes / $maxBytes',
+          counterText,
           style: TextStyle(fontSize: 12, color: counterColor),
         );
 
@@ -142,14 +172,14 @@ class ByteCountedTextField extends StatelessWidget {
               autofocus: autofocus,
               inputFormatters: [
                 ...extraFormatters,
-                Utf8LengthLimitingTextInputFormatter(
-                  maxBytes,
-                  encoder: encoder,
-                ),
+                if (blockInput)
+                  Utf8LengthLimitingTextInputFormatter(
+                    maxBytes,
+                    encoder: encoder,
+                  ),
               ],
               textCapitalization: textCapitalization,
-              decoration:
-                  decoration ??
+              decoration: decoration ??
                   InputDecoration(
                     hintText: hintText,
                     border: const OutlineInputBorder(),

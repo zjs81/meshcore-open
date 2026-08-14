@@ -2964,6 +2964,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String chat_parts(Object count) {
+    return '$count개 부품';
+  }
+
+  @override
   String get chat_markAsUnread => '미리 읽지 않음으로 표시';
 
   @override

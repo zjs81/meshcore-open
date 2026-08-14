@@ -75,6 +75,7 @@ dependencies:
   qr_flutter: ^4.1.0      # QR code generation
   url_launcher: ^6.3.0    # Launch URLs in system browser
   flutter_linkify: ^6.0.0 # Auto-detect and linkify URLs in text
+  flutter_markdown: ^0.7.6 # Render markdown in message bubbles
   gpx: ^2.3.0
   path_provider: ^2.1.5
   file_selector: ^1.0.3   # desktop save dialog for GPX export
