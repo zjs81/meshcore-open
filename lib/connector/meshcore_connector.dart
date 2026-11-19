@@ -6253,12 +6253,17 @@ class MeshCoreConnector extends ChangeNotifier {
     required int dataType,
     required Uint8List payload,
     String? region,
+    int pathLen = outPathUnknown,
+    Uint8List? path,
   }) async {
     if (!supportsChannelData) return false;
     if (payload.isEmpty || payload.length > kMaxChannelDataPayload) {
       return false;
     }
     if (dataType <= 0 || dataType > 0xFFFF) return false;
+    // [pathLen] other than outPathUnknown sends direct along [path] (packed
+    // path_len, as in CMD_SEND_CHANNEL_DATA); 0 is zero-hop. Every firmware
+    // with channel data (ver 11+) takes it.
     var sent = false;
     await _runScopedChannelSend(() async {
       if (!isConnected) return;
@@ -6268,7 +6273,8 @@ class MeshCoreConnector extends ChangeNotifier {
           channelIndex: channelIndex,
           dataType: dataType,
           payload: payload,
-          pathLen: outPathUnknown,
+          pathLen: pathLen,
+          path: path ?? Uint8List(0),
         ),
       );
       sent = true;
