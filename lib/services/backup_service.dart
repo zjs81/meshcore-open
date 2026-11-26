@@ -113,6 +113,18 @@ class BackupService {
     );
   }
 
+  /// Whether [contents] is an encrypted backup, which lists its items only
+  /// with the password.
+  bool isEncryptedBackup(String contents) {
+    try {
+      final decoded = jsonDecode(contents);
+      return decoded is Map<String, dynamic> &&
+          decoded['format'] == _encryptedBackupFormat;
+    } on FormatException {
+      return false;
+    }
+  }
+
   Future<Map<String, dynamic>> _decodeImport(
     String contents, {
     required String password,

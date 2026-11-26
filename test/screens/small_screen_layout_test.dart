@@ -29,6 +29,8 @@ import 'package:meshcore_open/screens/about_screen.dart';
 import 'package:meshcore_open/screens/add_contact_screen.dart';
 import 'package:meshcore_open/screens/app_debug_log_screen.dart';
 import 'package:meshcore_open/screens/app_settings_screen.dart';
+import 'package:meshcore_open/screens/backup_create_screen.dart';
+import 'package:meshcore_open/screens/backup_restore_screen.dart';
 import 'package:meshcore_open/screens/ble_debug_log_screen.dart';
 import 'package:meshcore_open/screens/channel_chat_screen.dart';
 import 'package:meshcore_open/screens/channel_message_path_screen.dart';
@@ -66,6 +68,7 @@ import 'package:meshcore_open/screens/telemetry_screen.dart';
 import 'package:meshcore_open/screens/usb_screen.dart';
 import 'package:meshcore_open/services/app_debug_log_service.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
+import 'package:meshcore_open/services/backup_service.dart';
 import 'package:meshcore_open/services/ble_debug_log_service.dart';
 import 'package:meshcore_open/services/chat_text_scale_service.dart';
 import 'package:meshcore_open/services/image_codec_service.dart';
@@ -299,6 +302,46 @@ _interactions = {
       ),
     );
   },
+  // A backup with every item, so the list and the pinned button show.
+  'BackupRestore with a file': (t, _) async {
+    final dir = Directory.systemTemp.createTempSync('backup_layout');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final path = await t.runAsync(() async {
+      final file = File('${dir.path}/backup.json');
+      await file.writeAsString(
+        await BackupService.encodeBackup({
+          'format': 'meshcore-open-backup',
+          'version': 1,
+          'sourcePublicKey': '0011223344',
+          'items': [for (final item in BackupItem.values) item.name],
+          'sections': <String, Object?>{},
+        }, password: ''),
+      );
+      return file.path;
+    });
+    const channel = MethodChannel('plugins.flutter.io/file_selector');
+    final messenger = t.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (_) async => [path!]);
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    final chooseFile = find.byIcon(Icons.file_open_outlined);
+    await t.scrollUntilVisible(
+      chooseFile,
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.ensureVisible(chooseFile);
+    await t.pump();
+    await t.tap(chooseFile);
+    // The file is read for real; the pinned button shows once it is.
+    final button = find.byType(FilledButton);
+    for (var i = 0; i < 400 && button.evaluate().isEmpty; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 25)),
+      );
+      await t.pump();
+    }
+    expect(button, findsOneWidget);
+  },
 };
 
 final Map<String, _ScreenBuilder> _screens = {
@@ -329,6 +372,9 @@ final Map<String, _ScreenBuilder> _screens = {
     create: (_) => MessageFilterService(),
     child: const MessageFilterRulesScreen(),
   ),
+  'BackupCreate': (_) => const BackupCreateScreen(),
+  'BackupRestore': (_) => const BackupRestoreScreen(),
+  'BackupRestore with a file': (_) => const BackupRestoreScreen(),
   'About': (_) => const AboutScreen(),
   'Discovery': (_) => const DiscoveryScreen(),
   'FilteredMessages': (_) => ChangeNotifierProvider<MeshCoreConnector>.value(
@@ -419,9 +465,9 @@ void main() {
 
   final variants = [
     for (final entry in _screens.entries) (entry, false),
-    // Repeater screens and the radio settings pages add a banner while the
-    // companion radio is offline; the main and chat screens swap in the
-    // Connect button and the read-only composer bar.
+    // Repeater screens, the radio settings pages and the backup pages add a
+    // banner while the companion radio is offline; the main and chat screens
+    // swap in the Connect button and the read-only composer bar.
     for (final entry in _screens.entries)
       if (entry.key.startsWith('Repeater') ||
           const {
@@ -438,6 +484,8 @@ void main() {
             'LocationSettings',
             'ContactSettings',
             'PrivacySettings',
+            'BackupCreate',
+            'BackupRestore',
           }.contains(entry.key))
         (entry, true),
   ];
