@@ -395,6 +395,10 @@
   },
   "channels_muteChannel": "Kanal stummschalten",
   "channels_unmuteChannel": "Kanal Stummschaltung aufheben",
+  "channels_markRead": "Als gelesen markieren",
+  "channels_markedRead": "Kanal als gelesen markiert",
+  "channels_markAllRead": "Alle als gelesen markieren",
+  "channels_markAllReadConfirm": "Alle Kanäle als gelesen markieren? Dies kann nicht rückgängig gemacht werden.",
   "channels_deleteChannel": "Kanal löschen",
   "channels_deleteChannelConfirm": "Kanal \"{name}\" löschen? Dies kann nicht rückgängig gemacht werden.",
   "@channels_deleteChannelConfirm": {

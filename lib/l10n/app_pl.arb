@@ -395,6 +395,10 @@
   },
   "channels_muteChannel": "Wycisz kanał",
   "channels_unmuteChannel": "Wyłącz wyciszenie kanału",
+  "channels_markRead": "Oznacz jako przeczytane",
+  "channels_markedRead": "Kanał oznaczony jako przeczytany",
+  "channels_markAllRead": "Oznacz wszystkie jako przeczytane",
+  "channels_markAllReadConfirm": "Oznaczyć wszystkie kanały jako przeczytane? Nie można tego cofnąć.",
   "channels_deleteChannel": "Usuń kanał",
   "channels_deleteChannelConfirm": "Usuń \"{name}\"? Nie można tego cofnąć.",
   "@channels_deleteChannelConfirm": {

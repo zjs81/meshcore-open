@@ -2105,6 +2105,19 @@ class AppLocalizationsSv extends AppLocalizations {
   String get channels_unmuteChannel => 'Slå på ljud för kanal';
 
   @override
+  String get channels_markRead => 'Markera som läst';
+
+  @override
+  String get channels_markedRead => 'Kanalen markerad som läst';
+
+  @override
+  String get channels_markAllRead => 'Markera alla som lästa';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'Markera alla kanaler som lästa? Detta kan inte ångras.';
+
+  @override
   String get channels_deleteChannel => 'Ta bort kanal';
 
   @override

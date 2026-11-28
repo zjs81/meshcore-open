@@ -2121,6 +2121,19 @@ class AppLocalizationsSl extends AppLocalizations {
   String get channels_unmuteChannel => 'Vklopi obvestila kanala';
 
   @override
+  String get channels_markRead => 'Označi kot prebrano';
+
+  @override
+  String get channels_markedRead => 'Kanal označen kot prebran';
+
+  @override
+  String get channels_markAllRead => 'Označi vse kot prebrano';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'Označim vse kanale kot prebrane? To se ne da povrniti.';
+
+  @override
   String get channels_deleteChannel => 'Pošlji kanal';
 
   @override

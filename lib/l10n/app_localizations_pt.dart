@@ -2128,6 +2128,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get channels_unmuteChannel => 'Ativar canal';
 
   @override
+  String get channels_markRead => 'Marcar como lido';
+
+  @override
+  String get channels_markedRead => 'Canal marcado como lido';
+
+  @override
+  String get channels_markAllRead => 'Marcar todos como lidos';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'Marcar todos os canais como lidos? Não pode ser desfeito.';
+
+  @override
   String get channels_deleteChannel => 'Excluir canal';
 
   @override
@@ -10419,6 +10432,19 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get channels_unmuteChannel => 'Reativar som do canal';
+
+  @override
+  String get channels_markRead => 'Marcar como lido';
+
+  @override
+  String get channels_markedRead => 'Canal marcado como lido';
+
+  @override
+  String get channels_markAllRead => 'Marcar todos como lidos';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'Marcar todos os canais como lidos? Esta ação não pode ser anulada.';
 
   @override
   String get channels_deleteChannel => 'Eliminar canal';

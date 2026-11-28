@@ -2126,6 +2126,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get channels_unmuteChannel => 'Csatorna némításának feloldása';
 
   @override
+  String get channels_markRead => 'Megjelölés olvasottként';
+
+  @override
+  String get channels_markedRead => 'A csatorna olvasottként megjelölve';
+
+  @override
+  String get channels_markAllRead => 'Összes megjelölése olvasottként';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'Megjelöli az összes csatornát olvasottként? Ezt nem lehet visszavonni.';
+
+  @override
   String get channels_deleteChannel => 'Csatorna törlése';
 
   @override

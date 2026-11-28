@@ -31,11 +31,13 @@ QuickSwitchBar tab 1 (middle) from any main screen.
   - Unread badge (if messages are unread)
   - Drag handle (when manual sort is active)
 - **"+" FAB** to add a new channel
-- **Overflow menu**: Disconnect, Bookmarks, Manage Communities, Settings
+- **Overflow menu**: Bookmarks, Manage Communities, Mark All as Read, Connect or Disconnect, Settings
 
 If no channels exist, an empty state with an "Add Public Channel" shortcut is shown. If a search produces no results, a separate "no results" empty state with a search-off icon is shown.
 
 Pull-to-refresh (swipe down) forces a re-fetch of channels from the device firmware.
+
+**Mark All as Read** clears the unread count and notification of every channel after a confirmation, and cannot be undone. It is disabled while no channel has unread messages, and while connected, until the channel sync from the radio finishes, a snackbar asks you to wait instead. Like opening a chat, it only changes the app; nothing is sent to the radio or over the mesh.
 
 ### Sorting Options
 
@@ -61,6 +63,7 @@ Name limits count the `#` and any community prefix, so the name stored on the ra
 
 | Action | Description |
 |---|---|
+| Mark as read | Clears the channel's unread count and notification; a snackbar offers **Undo**, which brings the count back. Disabled while the channel has no unread messages |
 | Edit | Change name, PSK (with a dice icon to generate a random PSK), or "Enable URL images" toggle (previews image links; requires internet). Compression is chosen inside the channel chat (see below) |
 | Mute / Unmute | Toggle push notification suppression for this channel |
 | Delete | Remove the channel from the device and delete its messages, settings, region and images (confirmation required) |

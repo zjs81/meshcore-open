@@ -2121,6 +2121,19 @@ class AppLocalizationsSk extends AppLocalizations {
   String get channels_unmuteChannel => 'Zrušiť stlmenie kanála';
 
   @override
+  String get channels_markRead => 'Označiť ako prečítané';
+
+  @override
+  String get channels_markedRead => 'Kanál bol označený ako prečítaný';
+
+  @override
+  String get channels_markAllRead => 'Označiť všetko ako prečítané';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'Označiť všetky kanály ako prečítané? To sa nedá zrušiť.';
+
+  @override
   String get channels_deleteChannel => 'Odstrániť kanál';
 
   @override

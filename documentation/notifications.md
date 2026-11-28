@@ -138,6 +138,7 @@ The notification system prevents notification storms:
 
 - **Opening a contact chat**: Cancels the OS notification and resets unread count
 - **Opening a channel**: Cancels the channel notification and resets unread count
+- **Mark as read / Mark All as Read** on the Channels screen: Same as opening the channel, for one channel or all of them
 - **Opening Contacts screen**: Cancels all advertisement notifications
 
 ## Translation and image references

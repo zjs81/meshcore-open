@@ -387,6 +387,10 @@
   "channels_notifyNone": "Désactivé",
   "channels_muteChannel": "Désactiver les notifications du canal",
   "channels_unmuteChannel": "Réactiver les notifications du canal",
+  "channels_markRead": "Marquer comme lu",
+  "channels_markedRead": "Canal marqué comme lu",
+  "channels_markAllRead": "Tout marquer comme lu",
+  "channels_markAllReadConfirm": "Marquer tous les canaux comme lus ? Cette action est irréversible.",
   "channels_deleteChannel": "Supprimer le canal",
   "channels_deleteChannelConfirm": "Supprimer \"{name}\" ? Cette action est irréversible.",
   "@channels_deleteChannelConfirm": {

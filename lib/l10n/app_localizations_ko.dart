@@ -2030,6 +2030,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get channels_unmuteChannel => '채널 음소거 해제';
 
   @override
+  String get channels_markRead => '읽음으로 표시';
+
+  @override
+  String get channels_markedRead => '채널을 읽음으로 표시했습니다';
+
+  @override
+  String get channels_markAllRead => '모두 읽음으로 표시';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      '모든 채널을 읽음으로 표시하시겠습니까? 이 작업은 취소할 수 없습니다.';
+
+  @override
   String get channels_deleteChannel => '채널 삭제';
 
   @override

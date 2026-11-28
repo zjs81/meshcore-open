@@ -2133,6 +2133,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get channels_unmuteChannel => 'Kanal Stummschaltung aufheben';
 
   @override
+  String get channels_markRead => 'Als gelesen markieren';
+
+  @override
+  String get channels_markedRead => 'Kanal als gelesen markiert';
+
+  @override
+  String get channels_markAllRead => 'Alle als gelesen markieren';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'Alle Kanäle als gelesen markieren? Dies kann nicht rückgängig gemacht werden.';
+
+  @override
   String get channels_deleteChannel => 'Kanal löschen';
 
   @override

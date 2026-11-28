@@ -2097,6 +2097,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get channels_unmuteChannel => 'Unmute channel';
 
   @override
+  String get channels_markRead => 'Mark as read';
+
+  @override
+  String get channels_markedRead => 'Channel marked as read';
+
+  @override
+  String get channels_markAllRead => 'Mark All as Read';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'Mark every channel as read? This cannot be undone.';
+
+  @override
   String get channels_deleteChannel => 'Delete channel';
 
   @override

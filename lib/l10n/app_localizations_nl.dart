@@ -2118,6 +2118,19 @@ class AppLocalizationsNl extends AppLocalizations {
   String get channels_unmuteChannel => 'Kanaal dempen opheffen';
 
   @override
+  String get channels_markRead => 'Als gelezen markeren';
+
+  @override
+  String get channels_markedRead => 'Kanaal gemarkeerd als gelezen';
+
+  @override
+  String get channels_markAllRead => 'Alles als gelezen markeren';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'Alle kanalen als gelezen markeren? Dit kan niet worden teruggedraaid.';
+
+  @override
   String get channels_deleteChannel => 'Kanaal verwijderen';
 
   @override

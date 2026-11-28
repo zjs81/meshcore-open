@@ -432,6 +432,10 @@
   "channels_notifyNone": "Silenziato",
   "channels_muteChannel": "Silenzia canale",
   "channels_unmuteChannel": "Attiva notifiche canale",
+  "channels_markRead": "Segna come letto",
+  "channels_markedRead": "Canale segnato come letto",
+  "channels_markAllRead": "Segna tutti come letti",
+  "channels_markAllReadConfirm": "Segnare tutti i canali come letti? Non può essere annullato.",
   "channels_deleteChannel": "Elimina canale",
   "channels_deleteChannelConfirm": "Eliminare \"{name}\"? Non può essere annullato.",
   "@channels_deleteChannelConfirm": {

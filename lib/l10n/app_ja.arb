@@ -524,6 +524,10 @@
   "channels_notifyNone": "ミュート",
   "channels_muteChannel": "チャンネルをミュート",
   "channels_unmuteChannel": "チャンネルのミュートを解除",
+  "channels_markRead": "既読にする",
+  "channels_markedRead": "チャンネルを既読にしました",
+  "channels_markAllRead": "すべて既読にする",
+  "channels_markAllReadConfirm": "すべてのチャンネルを既読にしますか？ これは取り消すことができません。",
   "channels_deleteChannel": "チャンネルを削除",
   "channels_deleteChannelConfirm": "{name} を削除しますか？ これは取り消すことができません。",
   "@channels_deleteChannelConfirm": {

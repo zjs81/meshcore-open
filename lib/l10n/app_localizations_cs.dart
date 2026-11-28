@@ -2123,6 +2123,19 @@ class AppLocalizationsCs extends AppLocalizations {
   String get channels_unmuteChannel => 'Zrušit ztlumení kanálu';
 
   @override
+  String get channels_markRead => 'Označit jako přečtené';
+
+  @override
+  String get channels_markedRead => 'Kanál byl označen jako přečtený';
+
+  @override
+  String get channels_markAllRead => 'Označit vše jako přečtené';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'Označit všechny kanály jako přečtené? Tuto akci nelze vrátit zpět.';
+
+  @override
   String get channels_deleteChannel => 'Smazat kanál';
 
   @override

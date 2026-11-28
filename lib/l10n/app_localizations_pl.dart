@@ -2145,6 +2145,19 @@ class AppLocalizationsPl extends AppLocalizations {
   String get channels_unmuteChannel => 'Wyłącz wyciszenie kanału';
 
   @override
+  String get channels_markRead => 'Oznacz jako przeczytane';
+
+  @override
+  String get channels_markedRead => 'Kanał oznaczony jako przeczytany';
+
+  @override
+  String get channels_markAllRead => 'Oznacz wszystkie jako przeczytane';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'Oznaczyć wszystkie kanały jako przeczytane? Nie można tego cofnąć.';
+
+  @override
   String get channels_deleteChannel => 'Usuń kanał';
 
   @override

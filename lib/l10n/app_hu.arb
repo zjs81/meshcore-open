@@ -542,6 +542,10 @@
   },
   "channels_muteChannel": "Csatorna némítása",
   "channels_unmuteChannel": "Csatorna némításának feloldása",
+  "channels_markRead": "Megjelölés olvasottként",
+  "channels_markedRead": "A csatorna olvasottként megjelölve",
+  "channels_markAllRead": "Összes megjelölése olvasottként",
+  "channels_markAllReadConfirm": "Megjelöli az összes csatornát olvasottként? Ezt nem lehet visszavonni.",
   "channels_deleteChannel": "Csatorna törlése",
   "channels_deleteChannelConfirm": "Törli a következőt: \"{name}\"? Ezt nem lehet visszavonni.",
   "@channels_deleteChannelConfirm": {
