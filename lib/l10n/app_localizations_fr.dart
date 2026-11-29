@@ -164,11 +164,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get common_notAvailable => '—';
 
   @override
-  String common_voltageValue(String volts) {
-    return '$volts V';
-  }
-
-  @override
   String common_percentValue(int percent) {
     return '$percent%';
   }
@@ -1000,9 +995,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settings_infoName => 'Nom';
 
   @override
-  String get settings_infoId => 'ID';
-
-  @override
   String get settings_infoStatus => 'État';
 
   @override
@@ -1013,15 +1005,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settings_publicKeyCopied => 'Clé publique copiée';
-
-  @override
-  String get settings_infoContactsCount => 'Nombre de contacts';
-
-  @override
-  String get settings_infoChannelCount => 'Nombre de canaux';
-
-  @override
-  String get settings_infoHardware => 'Matériel';
 
   @override
   String get settings_infoFirmware => 'Firmware';
@@ -7302,13 +7285,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Paramètres du contact enregistrés';
 
   @override
-  String get settings_batteryToggleHint =>
-      'Touchez pour basculer entre pourcentage et tension';
-
-  @override
-  String get settings_publicKeyCopyHint => 'Copier la clé publique';
-
-  @override
   String get settings_locationClearHelper =>
       'Laissez les deux champs vides pour supprimer votre position.';
 
@@ -8707,4 +8683,286 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get repeater_startOtaSubtitle =>
       'Cela placera le répéteur en mode OTA';
+
+  @override
+  String deviceInfo_lastConnectedAgo(String time) {
+    return 'Dernière connexion : $time';
+  }
+
+  @override
+  String get deviceInfo_lastConnectedJustNow =>
+      'Dernière connexion à l\'instant';
+
+  @override
+  String get deviceInfo_storage => 'Stockage';
+
+  @override
+  String deviceInfo_storageOf(String total) {
+    return '/ ${total}Ko';
+  }
+
+  @override
+  String deviceInfo_ofMax(String max) {
+    return '/ $max';
+  }
+
+  @override
+  String deviceInfo_volts(String volts) {
+    return '${volts}V';
+  }
+
+  @override
+  String get deviceInfo_device => 'Appareil';
+
+  @override
+  String get deviceInfo_model => 'Modèle';
+
+  @override
+  String get deviceInfo_buildDate => 'Date de compilation';
+
+  @override
+  String get deviceInfo_runningSince => 'En marche depuis';
+
+  @override
+  String get deviceInfo_radioClock => 'Horloge de la radio';
+
+  @override
+  String deviceInfo_clockBehind(String duration) {
+    return '$duration de retard';
+  }
+
+  @override
+  String deviceInfo_clockAhead(String duration) {
+    return '$duration d\'avance';
+  }
+
+  @override
+  String get deviceInfo_clockInSync => 'Synchronisée';
+
+  @override
+  String get deviceInfo_connection => 'Connexion';
+
+  @override
+  String get deviceInfo_link => 'Interface';
+
+  @override
+  String get deviceInfo_connectedSince => 'Connecté depuis';
+
+  @override
+  String get deviceInfo_lastConnected => 'Dernière connexion';
+
+  @override
+  String get deviceInfo_signal => 'Signal';
+
+  @override
+  String get deviceInfo_signalUpdated => 'Mis à jour toutes les 10s';
+
+  @override
+  String deviceInfo_dbm(int dbm) {
+    return '$dbm dBm';
+  }
+
+  @override
+  String get deviceInfo_blePin => 'Code PIN Bluetooth';
+
+  @override
+  String get deviceInfo_pinFixed => 'Fixe';
+
+  @override
+  String get deviceInfo_pinNotFixed => 'Non fixe';
+
+  @override
+  String get deviceInfo_pinNotFixedHint => 'Aléatoire ou 123456';
+
+  @override
+  String get deviceInfo_reportPinNotFixed =>
+      'Non fixe (aléatoire ou par défaut)';
+
+  @override
+  String get deviceInfo_locationSet => 'Défini';
+
+  @override
+  String get deviceInfo_locationNotSet => 'Non défini';
+
+  @override
+  String get deviceInfo_showPin => 'Afficher le code PIN';
+
+  @override
+  String get deviceInfo_hidePin => 'Masquer le code PIN';
+
+  @override
+  String get deviceInfo_frequency => 'Fréquence';
+
+  @override
+  String deviceInfo_khz(String khz) {
+    return '$khz kHz';
+  }
+
+  @override
+  String get deviceInfo_txPower => 'Puissance TX';
+
+  @override
+  String get deviceInfo_hashSize => 'Taille du hachage';
+
+  @override
+  String get deviceInfo_repeat => 'Répétition';
+
+  @override
+  String get deviceInfo_on => 'Activé';
+
+  @override
+  String get deviceInfo_off => 'Désactivé';
+
+  @override
+  String get deviceInfo_airtimeDescription =>
+      'Total depuis le démarrage de la radio';
+
+  @override
+  String get deviceInfo_privacy => 'Confidentialité';
+
+  @override
+  String get deviceInfo_transmit => 'Émission';
+
+  @override
+  String get deviceInfo_receive => 'Réception';
+
+  @override
+  String get deviceInfo_telemetryDescription =>
+      'De votre radio, mise à jour à l\'ouverture ou à l\'actualisation de la page';
+
+  @override
+  String get deviceInfo_asText => 'En texte';
+
+  @override
+  String get deviceInfo_viewAsText => 'Afficher en texte';
+
+  @override
+  String get deviceInfo_copied => 'Informations du périphérique copiées';
+
+  @override
+  String get deviceInfo_saved => 'Informations du périphérique enregistrées';
+
+  @override
+  String get deviceInfo_reportGenerated => 'Généré';
+
+  @override
+  String get deviceInfo_protocolVersion => 'Version du protocole';
+
+  @override
+  String get deviceInfo_customVars => 'Variables personnalisées';
+
+  @override
+  String get deviceInfo_maxTxPower => 'Puissance TX max.';
+
+  @override
+  String get deviceInfo_noiseFloor => 'Niveau de bruit';
+
+  @override
+  String get deviceInfo_lastRssi => 'Dernier RSSI';
+
+  @override
+  String get deviceInfo_lastSnr => 'Dernier SNR';
+
+  @override
+  String deviceInfo_db(String db) {
+    return '$db dB';
+  }
+
+  @override
+  String deviceInfo_durationDays(int days, int hours) {
+    return '$days j $hours h';
+  }
+
+  @override
+  String deviceInfo_durationHours(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String deviceInfo_durationMinutes(int minutes, int seconds) {
+    return '$minutes min $seconds s';
+  }
+
+  @override
+  String deviceInfo_durationSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String deviceInfo_forDays(int days, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '$days jour',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours heures',
+      one: '$hours heure',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String deviceInfo_forDaysOnly(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '$days jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours heures',
+      one: '$hours heure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String deviceInfo_forSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String deviceInfo_dayTime(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String deviceInfo_valueWithDetail(String value, String detail) {
+    return '$value ($detail)';
+  }
+
+  @override
+  String get deviceInfo_app => 'Application';
+
+  @override
+  String get shareContact_title => 'Partager le contact';
+
+  @override
+  String get shareContact_scanHint => 'Scannez pour ajouter ce contact';
+
+  @override
+  String get shareContact_copyKey => 'Copier la clé';
+
+  @override
+  String get shareContact_shareFailed => 'Impossible de partager le contact';
+
+  @override
+  String get shareContact_info =>
+      'Pour discuter directement avec quelqu\'un, cette personne doit vous avoir dans ses contacts et vous devez l\'avoir dans les vôtres.';
 }

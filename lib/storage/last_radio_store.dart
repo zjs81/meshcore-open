@@ -22,6 +22,11 @@ class LastRadio {
   final int? tcpPort;
   final DateTime savedAt;
 
+  /// From the radio's DEVICE_INFO, to show while no radio is connected.
+  final String? model;
+  final String? firmware;
+  final String? firmwareBuildDate;
+
   const LastRadio({
     required this.publicKeyHex,
     required this.name,
@@ -31,6 +36,9 @@ class LastRadio {
     this.tcpHost,
     this.tcpPort,
     required this.savedAt,
+    this.model,
+    this.firmware,
+    this.firmwareBuildDate,
   });
 
   bool get canReconnectBle =>
@@ -50,6 +58,9 @@ class LastRadio {
     if (tcpHost != null) 'tcpHost': tcpHost,
     if (tcpPort != null) 'tcpPort': tcpPort,
     'savedAt': savedAt.millisecondsSinceEpoch,
+    if (model != null) 'model': model,
+    if (firmware != null) 'firmware': firmware,
+    if (firmwareBuildDate != null) 'firmwareBuildDate': firmwareBuildDate,
   };
 
   /// Returns null when [json] does not hold a usable record.
@@ -78,6 +89,9 @@ class LastRadio {
       savedAt: savedAt is num
           ? DateTime.fromMillisecondsSinceEpoch(savedAt.toInt())
           : DateTime.fromMillisecondsSinceEpoch(0),
+      model: optString('model'),
+      firmware: optString('firmware'),
+      firmwareBuildDate: optString('firmwareBuildDate'),
     );
   }
 }

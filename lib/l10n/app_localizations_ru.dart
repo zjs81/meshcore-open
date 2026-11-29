@@ -164,11 +164,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get common_notAvailable => '—';
 
   @override
-  String common_voltageValue(String volts) {
-    return '$volts В';
-  }
-
-  @override
   String common_percentValue(int percent) {
     return '$percent%';
   }
@@ -1002,9 +997,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settings_infoName => 'Имя';
 
   @override
-  String get settings_infoId => 'ID';
-
-  @override
   String get settings_infoStatus => 'Статус';
 
   @override
@@ -1015,15 +1007,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_publicKeyCopied => 'Публичный ключ скопирован';
-
-  @override
-  String get settings_infoContactsCount => 'Количество контактов';
-
-  @override
-  String get settings_infoChannelCount => 'Количество каналов';
-
-  @override
-  String get settings_infoHardware => 'Оборудование';
 
   @override
   String get settings_infoFirmware => 'Прошивка';
@@ -7313,13 +7296,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settings_contactSettingsSaved => 'Настройки контакта сохранены';
 
   @override
-  String get settings_batteryToggleHint =>
-      'Нажмите, чтобы переключить между процентами и напряжением';
-
-  @override
-  String get settings_publicKeyCopyHint => 'Копировать публичный ключ';
-
-  @override
   String get settings_locationClearHelper =>
       'Оставьте оба поля пустыми, чтобы удалить вашу позицию.';
 
@@ -8725,4 +8701,294 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get repeater_startOtaSubtitle => 'Это переведёт репитер в режим OTA';
+
+  @override
+  String deviceInfo_lastConnectedAgo(String time) {
+    return 'Последнее подключение $time';
+  }
+
+  @override
+  String get deviceInfo_lastConnectedJustNow =>
+      'Последнее подключение только что';
+
+  @override
+  String get deviceInfo_storage => 'Память';
+
+  @override
+  String deviceInfo_storageOf(String total) {
+    return '/ $totalКБ';
+  }
+
+  @override
+  String deviceInfo_ofMax(String max) {
+    return '/ $max';
+  }
+
+  @override
+  String deviceInfo_volts(String volts) {
+    return '$voltsВ';
+  }
+
+  @override
+  String get deviceInfo_device => 'Устройство';
+
+  @override
+  String get deviceInfo_model => 'Модель';
+
+  @override
+  String get deviceInfo_buildDate => 'Дата сборки';
+
+  @override
+  String get deviceInfo_runningSince => 'Работает с';
+
+  @override
+  String get deviceInfo_radioClock => 'Часы радио';
+
+  @override
+  String deviceInfo_clockBehind(String duration) {
+    return 'Отстают на $duration';
+  }
+
+  @override
+  String deviceInfo_clockAhead(String duration) {
+    return 'Спешат на $duration';
+  }
+
+  @override
+  String get deviceInfo_clockInSync => 'Синхронизированы';
+
+  @override
+  String get deviceInfo_connection => 'Подключение';
+
+  @override
+  String get deviceInfo_link => 'Тип';
+
+  @override
+  String get deviceInfo_connectedSince => 'Подключено с';
+
+  @override
+  String get deviceInfo_lastConnected => 'Последнее подключение';
+
+  @override
+  String get deviceInfo_signal => 'Сигнал';
+
+  @override
+  String get deviceInfo_signalUpdated => 'Обновляется каждые 10с';
+
+  @override
+  String deviceInfo_dbm(int dbm) {
+    return '$dbm дБм';
+  }
+
+  @override
+  String get deviceInfo_blePin => 'PIN Bluetooth';
+
+  @override
+  String get deviceInfo_pinFixed => 'Постоянный';
+
+  @override
+  String get deviceInfo_pinNotFixed => 'Не задан';
+
+  @override
+  String get deviceInfo_pinNotFixedHint => 'Случайный или 123456';
+
+  @override
+  String get deviceInfo_reportPinNotFixed =>
+      'Не задан (случайный или по умолчанию)';
+
+  @override
+  String get deviceInfo_locationSet => 'Задана';
+
+  @override
+  String get deviceInfo_locationNotSet => 'Не задана';
+
+  @override
+  String get deviceInfo_showPin => 'Показать PIN';
+
+  @override
+  String get deviceInfo_hidePin => 'Скрыть PIN';
+
+  @override
+  String get deviceInfo_frequency => 'Частота';
+
+  @override
+  String deviceInfo_khz(String khz) {
+    return '$khz кГц';
+  }
+
+  @override
+  String get deviceInfo_txPower => 'Мощность TX';
+
+  @override
+  String get deviceInfo_hashSize => 'Размер хеша';
+
+  @override
+  String get deviceInfo_repeat => 'Ретрансляция';
+
+  @override
+  String get deviceInfo_on => 'Вкл.';
+
+  @override
+  String get deviceInfo_off => 'Выкл.';
+
+  @override
+  String get deviceInfo_airtimeDescription => 'Всего с момента запуска радио';
+
+  @override
+  String get deviceInfo_privacy => 'Конфиденциальность';
+
+  @override
+  String get deviceInfo_transmit => 'Передача';
+
+  @override
+  String get deviceInfo_receive => 'Приём';
+
+  @override
+  String get deviceInfo_telemetryDescription =>
+      'С вашего радио, обновляется при открытии или обновлении страницы';
+
+  @override
+  String get deviceInfo_asText => 'В виде текста';
+
+  @override
+  String get deviceInfo_viewAsText => 'Показать в виде текста';
+
+  @override
+  String get deviceInfo_copied => 'Информация об устройстве скопирована';
+
+  @override
+  String get deviceInfo_saved => 'Информация об устройстве сохранена';
+
+  @override
+  String get deviceInfo_reportGenerated => 'Создано';
+
+  @override
+  String get deviceInfo_protocolVersion => 'Версия протокола';
+
+  @override
+  String get deviceInfo_customVars => 'Пользовательские переменные';
+
+  @override
+  String get deviceInfo_maxTxPower => 'Макс. мощность TX';
+
+  @override
+  String get deviceInfo_noiseFloor => 'Уровень шума';
+
+  @override
+  String get deviceInfo_lastRssi => 'Последний RSSI';
+
+  @override
+  String get deviceInfo_lastSnr => 'Последний SNR';
+
+  @override
+  String deviceInfo_db(String db) {
+    return '$db дБ';
+  }
+
+  @override
+  String deviceInfo_durationDays(int days, int hours) {
+    return '$daysд $hoursч';
+  }
+
+  @override
+  String deviceInfo_durationHours(int hours, int minutes) {
+    return '$hoursч $minutesм';
+  }
+
+  @override
+  String deviceInfo_durationMinutes(int minutes, int seconds) {
+    return '$minutesм $secondsс';
+  }
+
+  @override
+  String deviceInfo_durationSeconds(int seconds) {
+    return '$secondsс';
+  }
+
+  @override
+  String deviceInfo_forDays(int days, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дня',
+      many: '$days дней',
+      few: '$days дня',
+      one: '$days день',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours часа',
+      many: '$hours часов',
+      few: '$hours часа',
+      one: '$hours час',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String deviceInfo_forDaysOnly(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дня',
+      many: '$days дней',
+      few: '$days дня',
+      one: '$days день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours часа',
+      many: '$hours часов',
+      few: '$hours часа',
+      one: '$hours час',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forMinutes(int minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String deviceInfo_forSeconds(int seconds) {
+    return '$seconds сек';
+  }
+
+  @override
+  String deviceInfo_dayTime(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String deviceInfo_valueWithDetail(String value, String detail) {
+    return '$value ($detail)';
+  }
+
+  @override
+  String get deviceInfo_app => 'Приложение';
+
+  @override
+  String get shareContact_title => 'Поделиться контактом';
+
+  @override
+  String get shareContact_scanHint =>
+      'Отсканируйте, чтобы добавить этот контакт';
+
+  @override
+  String get shareContact_copyKey => 'Копировать ключ';
+
+  @override
+  String get shareContact_shareFailed => 'Не удалось поделиться контактом';
+
+  @override
+  String get shareContact_info =>
+      'Чтобы общаться с кем-то напрямую, вы должны быть в контактах друг у друга.';
 }

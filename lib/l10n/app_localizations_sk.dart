@@ -165,11 +165,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get common_notAvailable => '—';
 
   @override
-  String common_voltageValue(String volts) {
-    return '$volts V';
-  }
-
-  @override
   String common_percentValue(int percent) {
     return '$percent%';
   }
@@ -991,9 +986,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get settings_infoName => 'Meno';
 
   @override
-  String get settings_infoId => 'Identifikátor';
-
-  @override
   String get settings_infoStatus => 'Stav';
 
   @override
@@ -1004,15 +996,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get settings_publicKeyCopied => 'Verejný kľúč skopírovaný';
-
-  @override
-  String get settings_infoContactsCount => 'Počet kontaktov';
-
-  @override
-  String get settings_infoChannelCount => 'Počet kanálov';
-
-  @override
-  String get settings_infoHardware => 'Hardware';
 
   @override
   String get settings_infoFirmware => 'Firmware';
@@ -7276,13 +7259,6 @@ class AppLocalizationsSk extends AppLocalizations {
       'Nastavenia kontaktu boli uložené';
 
   @override
-  String get settings_batteryToggleHint =>
-      'Klepnutím prepnete medzi percentami a napätím';
-
-  @override
-  String get settings_publicKeyCopyHint => 'Kopírovať verejný kľúč';
-
-  @override
   String get settings_locationClearHelper =>
       'Ak chcete odstrániť svoju polohu, nechajte obe polia prázdne.';
 
@@ -8679,4 +8655,293 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get repeater_startOtaSubtitle => 'Toto prepne opakovač do OTA režimu';
+
+  @override
+  String deviceInfo_lastConnectedAgo(String time) {
+    return 'Naposledy pripojené $time';
+  }
+
+  @override
+  String get deviceInfo_lastConnectedJustNow =>
+      'Naposledy pripojené práve teraz';
+
+  @override
+  String get deviceInfo_storage => 'Úložisko';
+
+  @override
+  String deviceInfo_storageOf(String total) {
+    return '/ ${total}KB';
+  }
+
+  @override
+  String deviceInfo_ofMax(String max) {
+    return '/ $max';
+  }
+
+  @override
+  String deviceInfo_volts(String volts) {
+    return '${volts}V';
+  }
+
+  @override
+  String get deviceInfo_device => 'Zariadenie';
+
+  @override
+  String get deviceInfo_model => 'Model';
+
+  @override
+  String get deviceInfo_buildDate => 'Dátum zostavenia';
+
+  @override
+  String get deviceInfo_runningSince => 'Beží od';
+
+  @override
+  String get deviceInfo_radioClock => 'Hodiny rádia';
+
+  @override
+  String deviceInfo_clockBehind(String duration) {
+    return 'Meškajú o $duration';
+  }
+
+  @override
+  String deviceInfo_clockAhead(String duration) {
+    return 'Idú napred o $duration';
+  }
+
+  @override
+  String get deviceInfo_clockInSync => 'Synchronizované';
+
+  @override
+  String get deviceInfo_connection => 'Pripojenie';
+
+  @override
+  String get deviceInfo_link => 'Typ';
+
+  @override
+  String get deviceInfo_connectedSince => 'Pripojené od';
+
+  @override
+  String get deviceInfo_lastConnected => 'Naposledy pripojené';
+
+  @override
+  String get deviceInfo_signal => 'Signál';
+
+  @override
+  String get deviceInfo_signalUpdated => 'Obnovuje sa každých 10s';
+
+  @override
+  String deviceInfo_dbm(int dbm) {
+    return '$dbm dBm';
+  }
+
+  @override
+  String get deviceInfo_blePin => 'PIN Bluetooth';
+
+  @override
+  String get deviceInfo_pinFixed => 'Pevný';
+
+  @override
+  String get deviceInfo_pinNotFixed => 'Nie je pevný';
+
+  @override
+  String get deviceInfo_pinNotFixedHint => 'Náhodný alebo 123456';
+
+  @override
+  String get deviceInfo_reportPinNotFixed =>
+      'Nie je pevný (náhodný alebo predvolený)';
+
+  @override
+  String get deviceInfo_locationSet => 'Nastavená';
+
+  @override
+  String get deviceInfo_locationNotSet => 'Nenastavená';
+
+  @override
+  String get deviceInfo_showPin => 'Zobraziť PIN';
+
+  @override
+  String get deviceInfo_hidePin => 'Skryť PIN';
+
+  @override
+  String get deviceInfo_frequency => 'Frekvencia';
+
+  @override
+  String deviceInfo_khz(String khz) {
+    return '$khz kHz';
+  }
+
+  @override
+  String get deviceInfo_txPower => 'Výkon TX';
+
+  @override
+  String get deviceInfo_hashSize => 'Veľkosť hashu';
+
+  @override
+  String get deviceInfo_repeat => 'Opakovanie';
+
+  @override
+  String get deviceInfo_on => 'Zapnuté';
+
+  @override
+  String get deviceInfo_off => 'Vypnuté';
+
+  @override
+  String get deviceInfo_airtimeDescription => 'Celkovo od spustenia rádia';
+
+  @override
+  String get deviceInfo_privacy => 'Súkromie';
+
+  @override
+  String get deviceInfo_transmit => 'Vysielanie';
+
+  @override
+  String get deviceInfo_receive => 'Príjem';
+
+  @override
+  String get deviceInfo_telemetryDescription =>
+      'Z vášho rádia, aktualizuje sa pri otvorení alebo obnovení stránky';
+
+  @override
+  String get deviceInfo_asText => 'Ako text';
+
+  @override
+  String get deviceInfo_viewAsText => 'Zobraziť ako text';
+
+  @override
+  String get deviceInfo_copied => 'Informácie o zariadení skopírované';
+
+  @override
+  String get deviceInfo_saved => 'Informácie o zariadení uložené';
+
+  @override
+  String get deviceInfo_reportGenerated => 'Vytvorené';
+
+  @override
+  String get deviceInfo_protocolVersion => 'Verzia protokolu';
+
+  @override
+  String get deviceInfo_customVars => 'Vlastné premenné';
+
+  @override
+  String get deviceInfo_maxTxPower => 'Max. výkon TX';
+
+  @override
+  String get deviceInfo_noiseFloor => 'Úroveň šumu';
+
+  @override
+  String get deviceInfo_lastRssi => 'Posledný RSSI';
+
+  @override
+  String get deviceInfo_lastSnr => 'Posledný SNR';
+
+  @override
+  String deviceInfo_db(String db) {
+    return '$db dB';
+  }
+
+  @override
+  String deviceInfo_durationDays(int days, int hours) {
+    return '${days}d ${hours}h';
+  }
+
+  @override
+  String deviceInfo_durationHours(int hours, int minutes) {
+    return '${hours}h ${minutes}m';
+  }
+
+  @override
+  String deviceInfo_durationMinutes(int minutes, int seconds) {
+    return '${minutes}m ${seconds}s';
+  }
+
+  @override
+  String deviceInfo_durationSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String deviceInfo_forDays(int days, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dní',
+      many: '$days dňa',
+      few: '$days dni',
+      one: '$days deň',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hodín',
+      many: '$hours hodiny',
+      few: '$hours hodiny',
+      one: '$hours hodina',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String deviceInfo_forDaysOnly(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dní',
+      many: '$days dňa',
+      few: '$days dni',
+      one: '$days deň',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hodín',
+      many: '$hours hodiny',
+      few: '$hours hodiny',
+      one: '$hours hodina',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String deviceInfo_forSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String deviceInfo_dayTime(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String deviceInfo_valueWithDetail(String value, String detail) {
+    return '$value ($detail)';
+  }
+
+  @override
+  String get deviceInfo_app => 'Aplikácia';
+
+  @override
+  String get shareContact_title => 'Zdieľať kontakt';
+
+  @override
+  String get shareContact_scanHint => 'Naskenujte a pridajte tento kontakt';
+
+  @override
+  String get shareContact_copyKey => 'Kopírovať kľúč';
+
+  @override
+  String get shareContact_shareFailed => 'Kontakt sa nepodarilo zdieľať';
+
+  @override
+  String get shareContact_info =>
+      'Ak chcete s niekým písať priamo, musíte sa mať navzájom v kontaktoch.';
 }
