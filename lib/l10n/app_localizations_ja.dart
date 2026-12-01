@@ -1649,6 +1649,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appSettings_batteryLipoHv => 'リポバッテリー HV（3.0〜4.35V）';
 
   @override
+  String get appSettings_batteryLipoCurve => 'LiPo（放電カーブ）';
+
+  @override
+  String get appSettings_batteryFullReference => '満充電の基準値';
+
+  @override
+  String get appSettings_batteryFullReferenceUnset => '未設定のため、測定値をそのまま使用します';
+
+  @override
+  String appSettings_batteryFullReferenceValue(int millivolts) {
+    return '$millivolts mV を100%とします';
+  }
+
+  @override
+  String get appSettings_batteryFullReferenceSet => '現在の測定値を使用';
+
+  @override
+  String get appSettings_batteryFullReferenceClearTitle => '満充電の基準値をクリア';
+
+  @override
+  String get appSettings_batteryFullReferenceClearConfirm =>
+      '基準値をクリアしますか？新しい基準値は満充電の直後にしか取得できません。';
+
+  @override
   String get appSettings_mapDisplay => '地図表示';
 
   @override

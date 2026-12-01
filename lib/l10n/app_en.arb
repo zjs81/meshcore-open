@@ -764,6 +764,18 @@
   "appSettings_batteryLifepo4": "LiFePO4 (2.6-3.65V)",
   "appSettings_batteryLipo": "LiPo (3.0-4.2V)",
   "appSettings_batteryLipoHv": "LiPo HV (3.0-4.35V)",
+  "appSettings_batteryLipoCurve": "LiPo (discharge curve)",
+  "appSettings_batteryFullReference": "Full Charge Reference",
+  "appSettings_batteryFullReferenceUnset": "Not set, readings are used as reported",
+  "appSettings_batteryFullReferenceValue": "{millivolts} mV counts as 100%",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "Use current reading",
+  "appSettings_batteryFullReferenceClearTitle": "Clear full charge reference",
+  "appSettings_batteryFullReferenceClearConfirm": "Clear the full charge reference? A new one can only be taken right after a full charge.",
   "appSettings_mapDisplay": "Map Display",
   "appSettings_showRepeaters": "Show Repeaters",
   "appSettings_showRepeatersSubtitle": "Display repeater nodes on the map",

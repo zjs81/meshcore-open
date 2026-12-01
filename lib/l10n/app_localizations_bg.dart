@@ -1744,6 +1744,33 @@ class AppLocalizationsBg extends AppLocalizations {
   String get appSettings_batteryLipoHv => 'LiPo ВЗГ (3,0-4,35 В)';
 
   @override
+  String get appSettings_batteryLipoCurve => 'LiPo (крива на разреждане)';
+
+  @override
+  String get appSettings_batteryFullReference => 'Референция за пълен заряд';
+
+  @override
+  String get appSettings_batteryFullReferenceUnset =>
+      'Не е зададена, показанията се използват както са отчетени';
+
+  @override
+  String appSettings_batteryFullReferenceValue(int millivolts) {
+    return '$millivolts mV се приемат за 100%';
+  }
+
+  @override
+  String get appSettings_batteryFullReferenceSet =>
+      'Използвай текущото показание';
+
+  @override
+  String get appSettings_batteryFullReferenceClearTitle =>
+      'Изчистване на референцията за пълен заряд';
+
+  @override
+  String get appSettings_batteryFullReferenceClearConfirm =>
+      'Да се изчисти ли референцията? Нова може да се вземе само веднага след пълно зареждане.';
+
+  @override
   String get appSettings_mapDisplay => 'Карта за показване';
 
   @override

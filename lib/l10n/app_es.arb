@@ -2944,6 +2944,18 @@
   "repeater_pathHashModeOption2": "2 - 3 bytes",
   "repeater_pathHashModeOption3": "3 - 4 bytes",
   "appSettings_batteryLipoHv": "LiPo HV (3.0-4.35V)",
+  "appSettings_batteryLipoCurve": "LiPo (curva de descarga)",
+  "appSettings_batteryFullReference": "Referencia de carga completa",
+  "appSettings_batteryFullReferenceUnset": "Sin definir, las lecturas se usan tal como llegan",
+  "appSettings_batteryFullReferenceValue": "{millivolts} mV equivalen al 100 %",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "Usar la lectura actual",
+  "appSettings_batteryFullReferenceClearTitle": "Borrar la referencia de carga completa",
+  "appSettings_batteryFullReferenceClearConfirm": "¿Borrar la referencia? Solo se puede tomar una nueva justo después de una carga completa.",
   "channels_regionSetTo": "Región: {region}",
   "channels_regionNotSet": "Región: ninguna",
   "channels_regionSelect_Title": "Seleccione una región",

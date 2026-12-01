@@ -42,6 +42,22 @@ class AppSettingsService extends ChangeNotifier {
     return stored ?? 'nmc';
   }
 
+  int? batteryFullMvForDevice(String deviceId) =>
+      _settings.batteryFullMvByDeviceId[deviceId];
+
+  Future<void> setBatteryFullMvForDevice(
+    String deviceId,
+    int? millivolts,
+  ) async {
+    final updated = Map<String, int>.from(_settings.batteryFullMvByDeviceId);
+    if (millivolts == null) {
+      updated.remove(deviceId);
+    } else {
+      updated[deviceId] = millivolts;
+    }
+    await updateSettings(_settings.copyWith(batteryFullMvByDeviceId: updated));
+  }
+
   String batteryChemistryForRepeater(String repeaterPubKeyHex) {
     final stored = _settings.batteryChemistryByRepeaterId[repeaterPubKeyHex];
     if (stored == 'liion') return 'nmc';

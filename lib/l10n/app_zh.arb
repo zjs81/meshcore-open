@@ -2808,6 +2808,18 @@
   "repeater_pathHashModeOption2": "2 - 3 字节",
   "repeater_pathHashModeOption3": "3 - 4 字节",
   "appSettings_batteryLipoHv": "锂多压电源（3.0-4.35伏）",
+  "appSettings_batteryLipoCurve": "锂聚合物电池（放电曲线）",
+  "appSettings_batteryFullReference": "满电参考值",
+  "appSettings_batteryFullReferenceUnset": "未设置，读数按原样使用",
+  "appSettings_batteryFullReferenceValue": "{millivolts} mV 视为 100%",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "使用当前读数",
+  "appSettings_batteryFullReferenceClearTitle": "清除满电参考值",
+  "appSettings_batteryFullReferenceClearConfirm": "清除参考值？只有在充满电后才能重新设置。",
   "channels_regionSetTo": "地区：{region}",
   "channels_regionNotSet": "地区：无",
   "channels_regionSelect_Title": "选择一个地区",

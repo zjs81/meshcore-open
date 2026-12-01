@@ -963,6 +963,7 @@ class MeshCoreConnector extends ChangeNotifier {
       : estimateBatteryPercentFromMillivolts(
           _batteryMillivolts!,
           _batteryChemistryForDevice(),
+          fullMv: _batteryFullMvForDevice(),
         );
   RepeaterBatterySnapshot? getRepeaterBatterySnapshot(String contactKeyHex) =>
       _repeaterBatterySnapshots[contactKeyHex];
@@ -1061,6 +1062,12 @@ class MeshCoreConnector extends ChangeNotifier {
         _telemetryFixesDuringSync[c.publicKeyHex] = c;
       }
     }
+  }
+
+  int? _batteryFullMvForDevice() {
+    final deviceId = batteryDeviceKey;
+    if (deviceId == null || _appSettingsService == null) return null;
+    return _appSettingsService!.batteryFullMvForDevice(deviceId);
   }
 
   String _batteryChemistryForDevice() {

@@ -1651,6 +1651,30 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appSettings_batteryLipoHv => '리포 HV (3.0-4.35V)';
 
   @override
+  String get appSettings_batteryLipoCurve => '리튬 폴리머 (방전 곡선)';
+
+  @override
+  String get appSettings_batteryFullReference => '완충 기준값';
+
+  @override
+  String get appSettings_batteryFullReferenceUnset => '설정되지 않아 측정값을 그대로 사용합니다';
+
+  @override
+  String appSettings_batteryFullReferenceValue(int millivolts) {
+    return '$millivolts mV를 100%로 간주합니다';
+  }
+
+  @override
+  String get appSettings_batteryFullReferenceSet => '현재 측정값 사용';
+
+  @override
+  String get appSettings_batteryFullReferenceClearTitle => '완충 기준값 지우기';
+
+  @override
+  String get appSettings_batteryFullReferenceClearConfirm =>
+      '기준값을 지우시겠습니까? 새 기준값은 완충 직후에만 설정할 수 있습니다.';
+
+  @override
   String get appSettings_mapDisplay => '지도 표시';
 
   @override

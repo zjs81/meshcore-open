@@ -420,7 +420,7 @@ Messages are transmitted as binary frames using a custom protocol optimized for 
 - **Theme**: System default, light, or dark mode
 - **Language**: Use one of 19 languages (English, Chinese, French, Spanish, Portuguese, German, Dutch, Polish, Swedish, Italian, Slovak, Czech, Slovenian, Bulgarian, Russian, Ukrainian, Hungarian, Japanese, Korean)
 - **Notifications**: Configurable for messages, channels, and node advertisements; per-channel muting; reply, mark-as-read, and mute actions on Android notifications and watches (reply and mark-as-read in Android Auto when built with `--android-project-arg=androidAuto=true`); mark-as-read and mute buttons on web
-- **Battery Chemistry**: Support for NMC, LiFePO4, LiPo, and LiPo HV battery types
+- **Battery Chemistry**: Support for NMC, LiFePO4, LiPo, LiPo HV, and LiPo (discharge curve) battery types, with an optional per-device full charge reference
 - **Message Retry**: Automatic retry with configurable path clearing
 
 ### Device Settings

@@ -2200,6 +2200,18 @@
   "repeater_pathHashModeOption2": "2 - 3 байта",
   "repeater_pathHashModeOption3": "3 - 4 байта",
   "appSettings_batteryLipoHv": "LiPo HV (3,0–4,35 В)",
+  "appSettings_batteryLipoCurve": "LiPo (кривая разряда)",
+  "appSettings_batteryFullReference": "Опорное значение полного заряда",
+  "appSettings_batteryFullReferenceUnset": "Не задано, показания используются как есть",
+  "appSettings_batteryFullReferenceValue": "{millivolts} мВ считаются 100%",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "Использовать текущее показание",
+  "appSettings_batteryFullReferenceClearTitle": "Сбросить опорное значение полного заряда",
+  "appSettings_batteryFullReferenceClearConfirm": "Сбросить опорное значение? Новое можно задать только сразу после полной зарядки.",
   "channels_regionSetTo": "Регион: {region}",
   "channels_regionNotSet": "Регион: отсутствует",
   "channels_regionSelect_Title": "Выберите регион",

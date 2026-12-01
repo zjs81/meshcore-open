@@ -3091,6 +3091,48 @@ abstract class AppLocalizations {
   /// **'LiPo HV (3.0-4.35V)'**
   String get appSettings_batteryLipoHv;
 
+  /// No description provided for @appSettings_batteryLipoCurve.
+  ///
+  /// In en, this message translates to:
+  /// **'LiPo (discharge curve)'**
+  String get appSettings_batteryLipoCurve;
+
+  /// No description provided for @appSettings_batteryFullReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Charge Reference'**
+  String get appSettings_batteryFullReference;
+
+  /// No description provided for @appSettings_batteryFullReferenceUnset.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set, readings are used as reported'**
+  String get appSettings_batteryFullReferenceUnset;
+
+  /// No description provided for @appSettings_batteryFullReferenceValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{millivolts} mV counts as 100%'**
+  String appSettings_batteryFullReferenceValue(int millivolts);
+
+  /// No description provided for @appSettings_batteryFullReferenceSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Use current reading'**
+  String get appSettings_batteryFullReferenceSet;
+
+  /// No description provided for @appSettings_batteryFullReferenceClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear full charge reference'**
+  String get appSettings_batteryFullReferenceClearTitle;
+
+  /// No description provided for @appSettings_batteryFullReferenceClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the full charge reference? A new one can only be taken right after a full charge.'**
+  String get appSettings_batteryFullReferenceClearConfirm;
+
   /// No description provided for @appSettings_mapDisplay.
   ///
   /// In en, this message translates to:

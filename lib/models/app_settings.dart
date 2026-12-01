@@ -185,6 +185,7 @@ class AppSettings {
   final bool appDebugLogEnabled;
   final Map<String, String> batteryChemistryByDeviceId;
   final Map<String, String> batteryChemistryByRepeaterId;
+  final Map<String, int> batteryFullMvByDeviceId;
   final UnitSystem unitSystem;
   final Map<String, ChannelNotificationMode> channelNotificationModes;
 
@@ -344,6 +345,7 @@ class AppSettings {
     this.appDebugLogEnabled = false,
     Map<String, String>? batteryChemistryByDeviceId,
     Map<String, String>? batteryChemistryByRepeaterId,
+    Map<String, int>? batteryFullMvByDeviceId,
     this.unitSystem = UnitSystem.metric,
     Map<String, ChannelNotificationMode>? channelNotificationModes,
     this.showChannelGameNotices = true,
@@ -380,6 +382,7 @@ class AppSettings {
     String? selectedCyr2latProfileId,
   }) : batteryChemistryByDeviceId = batteryChemistryByDeviceId ?? {},
        batteryChemistryByRepeaterId = batteryChemistryByRepeaterId ?? {},
+       batteryFullMvByDeviceId = batteryFullMvByDeviceId ?? {},
        channelNotificationModes = channelNotificationModes ?? {},
        channelGameNoticeOverrides = channelGameNoticeOverrides ?? {},
        imageCodecDownloadedModels = imageCodecDownloadedModels ?? const [],
@@ -457,6 +460,7 @@ class AppSettings {
       'app_debug_log_enabled': appDebugLogEnabled,
       'battery_chemistry_by_device_id': batteryChemistryByDeviceId,
       'battery_chemistry_by_repeater_id': batteryChemistryByRepeaterId,
+      'battery_full_mv_by_device_id': batteryFullMvByDeviceId,
       'unit_system': unitSystem.value,
       // Written for older builds that only read the muted set.
       'muted_channels': [
@@ -629,6 +633,11 @@ class AppSettings {
             (key, value) => MapEntry(key.toString(), value.toString()),
           ) ??
           {},
+      batteryFullMvByDeviceId:
+          (json['battery_full_mv_by_device_id'] as Map?)?.map(
+            (key, value) => MapEntry(key.toString(), (value as num).toInt()),
+          ) ??
+          {},
       batteryChemistryByRepeaterId:
           (json['battery_chemistry_by_repeater_id'] as Map?)?.map(
             (key, value) => MapEntry(key.toString(), value.toString()),
@@ -788,6 +797,7 @@ class AppSettings {
     bool? appDebugLogEnabled,
     Map<String, String>? batteryChemistryByDeviceId,
     Map<String, String>? batteryChemistryByRepeaterId,
+    Map<String, int>? batteryFullMvByDeviceId,
     UnitSystem? unitSystem,
     Map<String, ChannelNotificationMode>? channelNotificationModes,
     bool? showChannelGameNotices,
@@ -902,6 +912,8 @@ class AppSettings {
           batteryChemistryByDeviceId ?? this.batteryChemistryByDeviceId,
       batteryChemistryByRepeaterId:
           batteryChemistryByRepeaterId ?? this.batteryChemistryByRepeaterId,
+      batteryFullMvByDeviceId:
+          batteryFullMvByDeviceId ?? this.batteryFullMvByDeviceId,
       unitSystem: unitSystem ?? this.unitSystem,
       channelNotificationModes:
           channelNotificationModes ?? this.channelNotificationModes,

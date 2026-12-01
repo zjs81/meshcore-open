@@ -2798,6 +2798,18 @@
   "repeater_pathHashModeOption2": "2 - 3 byte",
   "repeater_pathHashModeOption3": "3 - 4 byte",
   "appSettings_batteryLipoHv": "LiPo HV (3,0-4,35 V)",
+  "appSettings_batteryLipoCurve": "LiPo (urladdningskurva)",
+  "appSettings_batteryFullReference": "Referens för full laddning",
+  "appSettings_batteryFullReferenceUnset": "Inte inställd, avläsningar används som de rapporteras",
+  "appSettings_batteryFullReferenceValue": "{millivolts} mV räknas som 100 %",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "Använd aktuell avläsning",
+  "appSettings_batteryFullReferenceClearTitle": "Rensa referens för full laddning",
+  "appSettings_batteryFullReferenceClearConfirm": "Rensa referensen? En ny kan bara tas direkt efter en full laddning.",
   "channels_regionSetTo": "Region: {region}",
   "channels_regionNotSet": "Region: ingen",
   "channels_regionSelect_Title": "Välj en region",

@@ -1732,6 +1732,34 @@ class AppLocalizationsHu extends AppLocalizations {
   String get appSettings_batteryLipoHv => 'LiPo HV (3,0-4,35 V)';
 
   @override
+  String get appSettings_batteryLipoCurve => 'LiPo (kisütési görbe)';
+
+  @override
+  String get appSettings_batteryFullReference =>
+      'Teljes töltés referenciaértéke';
+
+  @override
+  String get appSettings_batteryFullReferenceUnset =>
+      'Nincs beállítva, a mért értékek változatlanul kerülnek felhasználásra';
+
+  @override
+  String appSettings_batteryFullReferenceValue(int millivolts) {
+    return '$millivolts mV számít 100%-nak';
+  }
+
+  @override
+  String get appSettings_batteryFullReferenceSet =>
+      'Jelenlegi érték használata';
+
+  @override
+  String get appSettings_batteryFullReferenceClearTitle =>
+      'Teljes töltés referenciaértékének törlése';
+
+  @override
+  String get appSettings_batteryFullReferenceClearConfirm =>
+      'Törli a referenciaértéket? Újat csak közvetlenül teljes feltöltés után lehet felvenni.';
+
+  @override
   String get appSettings_mapDisplay => 'Térkép megjelenítése';
 
   @override

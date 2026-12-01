@@ -2944,6 +2944,18 @@
   "repeater_pathHashModeOption2": "2〜3バイト",
   "repeater_pathHashModeOption3": "3〜4バイト",
   "appSettings_batteryLipoHv": "リポバッテリー HV（3.0〜4.35V）",
+  "appSettings_batteryLipoCurve": "LiPo（放電カーブ）",
+  "appSettings_batteryFullReference": "満充電の基準値",
+  "appSettings_batteryFullReferenceUnset": "未設定のため、測定値をそのまま使用します",
+  "appSettings_batteryFullReferenceValue": "{millivolts} mV を100%とします",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "現在の測定値を使用",
+  "appSettings_batteryFullReferenceClearTitle": "満充電の基準値をクリア",
+  "appSettings_batteryFullReferenceClearConfirm": "基準値をクリアしますか？新しい基準値は満充電の直後にしか取得できません。",
   "channels_regionSetTo": "地域：{region}",
   "channels_regionNotSet": "地域：なし",
   "channels_regionSelect_Title": "地域を選択する",

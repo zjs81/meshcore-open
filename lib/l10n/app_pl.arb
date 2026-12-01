@@ -2928,6 +2928,18 @@
   "repeater_pathHashModeOption2": "2 - 3 bajty",
   "repeater_pathHashModeOption3": "3 - 4 bajty",
   "appSettings_batteryLipoHv": "Bateria LiPo HV (3,0-4,35 V)",
+  "appSettings_batteryLipoCurve": "LiPo (krzywa rozładowania)",
+  "appSettings_batteryFullReference": "Punkt odniesienia pełnego naładowania",
+  "appSettings_batteryFullReferenceUnset": "Nie ustawiono, odczyty są używane bez zmian",
+  "appSettings_batteryFullReferenceValue": "{millivolts} mV oznacza 100%",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "Użyj bieżącego odczytu",
+  "appSettings_batteryFullReferenceClearTitle": "Wyczyść punkt odniesienia pełnego naładowania",
+  "appSettings_batteryFullReferenceClearConfirm": "Wyczyścić punkt odniesienia? Nowy można ustawić tylko zaraz po pełnym naładowaniu.",
   "channels_regionSetTo": "Region: {region}",
   "channels_regionNotSet": "Region: brak",
   "channels_regionSelect_Title": "Wybierz region",

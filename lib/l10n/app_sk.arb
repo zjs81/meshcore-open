@@ -2901,6 +2901,18 @@
   "repeater_pathHashModeOption2": "2 - 3 bity",
   "repeater_pathHashModeOption3": "3 - 4 bity",
   "appSettings_batteryLipoHv": "LiPo HV (3.0-4.35V)",
+  "appSettings_batteryLipoCurve": "LiPo (vybíjacia krivka)",
+  "appSettings_batteryFullReference": "Referenčná hodnota plného nabitia",
+  "appSettings_batteryFullReferenceUnset": "Nenastavené, hodnoty sa používajú tak, ako sú hlásené",
+  "appSettings_batteryFullReferenceValue": "{millivolts} mV zodpovedá 100 %",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "Použiť aktuálnu hodnotu",
+  "appSettings_batteryFullReferenceClearTitle": "Vymazať referenčnú hodnotu plného nabitia",
+  "appSettings_batteryFullReferenceClearConfirm": "Vymazať referenčnú hodnotu? Novú možno získať len hneď po plnom nabití.",
   "channels_regionSetTo": "Region: {region}",
   "channels_regionNotSet": "Region: žiadné",
   "channels_regionSelect_Title": "Vyberte region",

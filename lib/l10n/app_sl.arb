@@ -2803,6 +2803,18 @@
   "repeater_pathHashModeOption2": "2 - 3 bite",
   "repeater_pathHashModeOption3": "3 - 4 bite",
   "appSettings_batteryLipoHv": "LiPo HV (3,0–4,35 V)",
+  "appSettings_batteryLipoCurve": "LiPo (krivulja praznjenja)",
+  "appSettings_batteryFullReference": "Referenca polne napolnjenosti",
+  "appSettings_batteryFullReferenceUnset": "Ni nastavljeno, odčitki se uporabijo, kot so sporočeni",
+  "appSettings_batteryFullReferenceValue": "{millivolts} mV pomeni 100 %",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "Uporabi trenutni odčitek",
+  "appSettings_batteryFullReferenceClearTitle": "Počisti referenco polne napolnjenosti",
+  "appSettings_batteryFullReferenceClearConfirm": "Počistim referenco? Novo je mogoče zajeti le takoj po polnem polnjenju.",
   "channels_regionSetTo": "Regija: {region}",
   "channels_regionNotSet": "Region: brak",
   "channels_regionSelect_Title": "Vablajte region",

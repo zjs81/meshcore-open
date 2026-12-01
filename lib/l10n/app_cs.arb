@@ -596,6 +596,18 @@
   "appSettings_batteryLifepo4": "LiFePO4 (2.6-3.65V)",
   "appSettings_batteryLipo": "LiPo (3.0-4.2V)",
   "appSettings_batteryLipoHv": "LiPo HV (3.0-4.35V)",
+  "appSettings_batteryLipoCurve": "LiPo (vybíjecí křivka)",
+  "appSettings_batteryFullReference": "Referenční hodnota plného nabití",
+  "appSettings_batteryFullReferenceUnset": "Nenastaveno, hodnoty se používají tak, jak jsou hlášeny",
+  "appSettings_batteryFullReferenceValue": "{millivolts} mV odpovídá 100 %",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "Použít aktuální hodnotu",
+  "appSettings_batteryFullReferenceClearTitle": "Vymazat referenční hodnotu plného nabití",
+  "appSettings_batteryFullReferenceClearConfirm": "Vymazat referenční hodnotu? Novou lze získat jen hned po plném nabití.",
   "appSettings_mapDisplay": "Zobrazení mapy",
   "appSettings_showRepeaters": "Zobrazit opakovače",
   "appSettings_showRepeatersSubtitle": "Zobrazit uzly opakovačů na mapě",

@@ -1734,6 +1734,33 @@ class AppLocalizationsSk extends AppLocalizations {
   String get appSettings_batteryLipoHv => 'LiPo HV (3.0-4.35V)';
 
   @override
+  String get appSettings_batteryLipoCurve => 'LiPo (vybíjacia krivka)';
+
+  @override
+  String get appSettings_batteryFullReference =>
+      'Referenčná hodnota plného nabitia';
+
+  @override
+  String get appSettings_batteryFullReferenceUnset =>
+      'Nenastavené, hodnoty sa používajú tak, ako sú hlásené';
+
+  @override
+  String appSettings_batteryFullReferenceValue(int millivolts) {
+    return '$millivolts mV zodpovedá 100 %';
+  }
+
+  @override
+  String get appSettings_batteryFullReferenceSet => 'Použiť aktuálnu hodnotu';
+
+  @override
+  String get appSettings_batteryFullReferenceClearTitle =>
+      'Vymazať referenčnú hodnotu plného nabitia';
+
+  @override
+  String get appSettings_batteryFullReferenceClearConfirm =>
+      'Vymazať referenčnú hodnotu? Novú možno získať len hneď po plnom nabití.';
+
+  @override
   String get appSettings_mapDisplay => 'Zobrazenie mapy';
 
   @override

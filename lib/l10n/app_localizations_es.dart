@@ -1735,6 +1735,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appSettings_batteryLipoHv => 'LiPo HV (3.0-4.35V)';
 
   @override
+  String get appSettings_batteryLipoCurve => 'LiPo (curva de descarga)';
+
+  @override
+  String get appSettings_batteryFullReference => 'Referencia de carga completa';
+
+  @override
+  String get appSettings_batteryFullReferenceUnset =>
+      'Sin definir, las lecturas se usan tal como llegan';
+
+  @override
+  String appSettings_batteryFullReferenceValue(int millivolts) {
+    return '$millivolts mV equivalen al 100 %';
+  }
+
+  @override
+  String get appSettings_batteryFullReferenceSet => 'Usar la lectura actual';
+
+  @override
+  String get appSettings_batteryFullReferenceClearTitle =>
+      'Borrar la referencia de carga completa';
+
+  @override
+  String get appSettings_batteryFullReferenceClearConfirm =>
+      '¿Borrar la referencia? Solo se puede tomar una nueva justo después de una carga completa.';
+
+  @override
   String get appSettings_mapDisplay => 'Visualización del mapa';
 
   @override
