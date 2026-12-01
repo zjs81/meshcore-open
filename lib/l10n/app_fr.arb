@@ -1942,8 +1942,8 @@
   "map_removeLast": "Supprimer le dernier",
   "map_runTrace": "Exécuter la traçage de chemin",
   "scanner_bluetoothOffMessage": "Veuillez activer le Bluetooth pour rechercher des appareils.",
-  "scanner_chromeRequired": "Navigateur Chrome requis",
-  "scanner_chromeRequiredMessage": "Cette application web nécessite Google Chrome ou un navigateur basé sur Chromium pour le support Bluetooth.",
+  "scanner_browserCannotConnect": "Ce navigateur ne peut pas se connecter à une radio",
+  "scanner_browserCannotConnectMessage": "Ouvrez cette page en HTTPS dans Chrome ou Edge sur un ordinateur, ou dans Chrome sur Android. Ou utilisez l'application MeshCore Open.",
   "scanner_bluetoothOff": "Le Bluetooth est désactivé.",
   "scanner_enableBluetooth": "Activer le Bluetooth",
   "snrIndicator_lastSeen": "Vu pour la dernière fois",
@@ -2704,7 +2704,6 @@
   "routing_deliveryCounts": "{successes} livrés, {failures} échoués",
   "map_zoomOut": "Zoom arrière",
   "map_centerMap": "Centrer la carte",
-  "chrome_bluetoothRequiresChromium": "Web Bluetooth nécessite un navigateur Chromium.",
   "channels_communityShortId": "ID : {id}…",
   "pathTrace_legendGpsConfirmed": "GPS confirmé",
   "pathTrace_legendInferred": "Position déduite",
@@ -2763,7 +2762,7 @@
       }
     }
   },
-  "scanner_bluetoothWebUnsupported": "La fonctionnalité Bluetooth n'est pas disponible dans le navigateur. Veuillez vous connecter via USB à la place.",
+  "scanner_bluetoothWebUnsupported": "Le Bluetooth n'est pas disponible dans ce navigateur ni sur cet appareil. Connectez-vous plutôt en USB.",
   "scanner_webNoAnswer": "Pas de réponse de la radio. Vérifiez qu'elle est allumée, à portée et qu'elle n'est pas connectée à un autre appareil. Si elle a déjà été associée à cet appareil, supprimez-la des paramètres Bluetooth du système et réessayez.",
   "scanner_webPairingFailed": "L'association n'a pas abouti. Réessayez et entrez le code PIN de la radio lorsque le système le demande.",
   "scanner_webPickAgain": "Le navigateur ne trouve plus la radio. Appuyez sur Scanner et sélectionnez-la à nouveau.",

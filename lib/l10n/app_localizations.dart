@@ -697,17 +697,17 @@ abstract class AppLocalizations {
   /// **'Please turn on Bluetooth to scan for devices'**
   String get scanner_bluetoothOffMessage;
 
-  /// No description provided for @scanner_chromeRequired.
+  /// Web only: title on Connect a radio when the browser can't connect a radio: it has neither Web Bluetooth nor Web Serial, or its Web Bluetooth can't be used and it has no Web Serial.
   ///
   /// In en, this message translates to:
-  /// **'Chrome Browser Required'**
-  String get scanner_chromeRequired;
+  /// **'This browser can\'t connect to a radio'**
+  String get scanner_browserCannotConnect;
 
-  /// No description provided for @scanner_chromeRequiredMessage.
+  /// Web only: what to use when the browser cannot connect to a radio. Chrome, Edge, Android, HTTPS and MeshCore Open are names.
   ///
   /// In en, this message translates to:
-  /// **'This web application requires Google Chrome or a Chromium-based browser for Bluetooth support.'**
-  String get scanner_chromeRequiredMessage;
+  /// **'Open this page over HTTPS in Chrome or Edge on a computer, or in Chrome on Android. Or use the MeshCore Open app.'**
+  String get scanner_browserCannotConnectMessage;
 
   /// No description provided for @scanner_enableBluetooth.
   ///
@@ -739,10 +739,10 @@ abstract class AppLocalizations {
   /// **'Affiliate link: each purchase supports MeshCore Open.'**
   String get scanner_getNodeDisclosure;
 
-  /// No description provided for @scanner_bluetoothWebUnsupported.
+  /// Web only: title in the Bluetooth tab when the browser has Web Serial but cannot use Web Bluetooth (switched off by a flag or a policy, or no Bluetooth adapter).
   ///
   /// In en, this message translates to:
-  /// **'Bluetooth isn\'t available in the browser. Connect over USB instead.'**
+  /// **'Bluetooth isn\'t available in this browser or on this device. Connect over USB instead.'**
   String get scanner_bluetoothWebUnsupported;
 
   /// Web Bluetooth: the radio did not answer the connection within 15 seconds.
@@ -10858,12 +10858,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Center map'**
   String get map_centerMap;
-
-  /// No description provided for @chrome_bluetoothRequiresChromium.
-  ///
-  /// In en, this message translates to:
-  /// **'Web Bluetooth requires a Chromium browser'**
-  String get chrome_bluetoothRequiresChromium;
 
   /// No description provided for @channels_communityShortId.
   ///

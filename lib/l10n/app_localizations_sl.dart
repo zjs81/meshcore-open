@@ -334,11 +334,12 @@ class AppLocalizationsSl extends AppLocalizations {
       'Prosimo, vklopite Bluetooth, da lahko poiščete naprave.';
 
   @override
-  String get scanner_chromeRequired => 'Zahtevan brskalnik Chrome';
+  String get scanner_browserCannotConnect =>
+      'Ta brskalnik se ne more povezati z radiem';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      'Ta spletna aplikacija za podporo Bluetooth zahteva Google Chrome ali brskalnik na osnovi Chromiuma.';
+  String get scanner_browserCannotConnectMessage =>
+      'Odprite to stran prek HTTPS v brskalniku Chrome ali Edge na računalniku ali v brskalniku Chrome v sistemu Android. Lahko pa uporabite aplikacijo MeshCore Open.';
 
   @override
   String get scanner_enableBluetooth => 'Omogočite Bluetooth';
@@ -359,7 +360,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      'Funkcija Bluetooth v brskalniku ni na voljo. Povežite se preko USB-ja namesto tega.';
+      'Funkcija Bluetooth v tem brskalniku ali na tej napravi ni na voljo. Povežite se prek USB-ja.';
 
   @override
   String get scanner_webNoAnswer =>
@@ -6416,10 +6417,6 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get map_centerMap => 'Krajšarska karta';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      'Web Bluetooth zahteva brskalnik Chromium.';
 
   @override
   String channels_communityShortId(String id) {

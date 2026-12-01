@@ -9,6 +9,7 @@ import '../review_mode/review_mode_entry.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/platform_info.dart';
 import '../widgets/adaptive_app_bar_title.dart';
+import '../widgets/empty_state.dart';
 import '../widgets/get_node_banner.dart';
 import '../widgets/mesh_ui.dart';
 import 'scanner_screen.dart';
@@ -16,7 +17,8 @@ import 'tcp_screen.dart';
 import 'usb_screen.dart';
 
 /// Connects a radio over Bluetooth, USB or TCP, one tab each. Only the
-/// transports the platform offers get a tab: no USB on iOS, no TCP on web.
+/// transports the platform offers get a tab: no USB on iOS, no TCP on web,
+/// and on web only what the browser has. With none, the page says so.
 class ConnectScreen extends StatefulWidget {
   /// The tab to open on; the first tab when the platform lacks it.
   final MeshCoreTransportType initialTransport;
@@ -39,7 +41,8 @@ class _ConnectScreenState extends State<ConnectScreen>
   void initState() {
     super.initState();
     _transports = [
-      MeshCoreTransportType.bluetooth,
+      if (!PlatformInfo.isWeb || PlatformInfo.supportsWebBluetooth)
+        MeshCoreTransportType.bluetooth,
       if (PlatformInfo.supportsUsbSerial) MeshCoreTransportType.usb,
       if (!PlatformInfo.isWeb) MeshCoreTransportType.tcp,
     ];
@@ -108,7 +111,7 @@ class _ConnectScreenState extends State<ConnectScreen>
           child: AdaptiveAppBarTitle(l10n.connectSheet_title),
         ),
         centerTitle: true,
-        bottom: cramped
+        bottom: cramped || _transports.isEmpty
             ? null
             : PreferredSize(
                 preferredSize: tabBar.preferredSize,
@@ -123,32 +126,40 @@ class _ConnectScreenState extends State<ConnectScreen>
       ),
       body: SafeArea(
         top: false,
-        child: Column(
-          children: [
-            if (!cramped)
-              Consumer<MeshCoreConnector>(
-                builder: (context, connector, _) =>
-                    _ConnectionStatusHeader(connector: connector),
-              ),
-            Expanded(
-              child: TabBarView(
-                controller: _tabController,
-                physics: locked ? const NeverScrollableScrollPhysics() : null,
+        child: _transports.isEmpty
+            ? EmptyState(
+                icon: Icons.browser_not_supported_rounded,
+                title: l10n.scanner_browserCannotConnect,
+                subtitle: l10n.scanner_browserCannotConnectMessage,
+              )
+            : Column(
                 children: [
-                  // Its own messenger lets a tab's snackbar lift its FAB.
-                  for (final transport in _transports)
-                    ScaffoldMessenger(
-                      child: switch (transport) {
-                        MeshCoreTransportType.usb => const UsbScreen(),
-                        MeshCoreTransportType.tcp => const TcpScreen(),
-                        _ => const ScannerScreen(),
-                      },
+                  if (!cramped)
+                    Consumer<MeshCoreConnector>(
+                      builder: (context, connector, _) =>
+                          _ConnectionStatusHeader(connector: connector),
                     ),
+                  Expanded(
+                    child: TabBarView(
+                      controller: _tabController,
+                      physics: locked
+                          ? const NeverScrollableScrollPhysics()
+                          : null,
+                      children: [
+                        // Its own messenger lets a tab's snackbar lift its FAB.
+                        for (final transport in _transports)
+                          ScaffoldMessenger(
+                            child: switch (transport) {
+                              MeshCoreTransportType.usb => const UsbScreen(),
+                              MeshCoreTransportType.tcp => const TcpScreen(),
+                              _ => const ScannerScreen(),
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
-            ),
-          ],
-        ),
       ),
       bottomNavigationBar: const GetNodeBanner(),
     );

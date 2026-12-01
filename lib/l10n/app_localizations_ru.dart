@@ -336,11 +336,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Пожалуйста, включите Bluetooth, чтобы найти устройства.';
 
   @override
-  String get scanner_chromeRequired => 'Требуется браузер Chrome';
+  String get scanner_browserCannotConnect =>
+      'Этот браузер не может подключиться к радио';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      'Для поддержки Bluetooth в этом веб-приложении требуется Google Chrome или браузер на базе Chromium.';
+  String get scanner_browserCannotConnectMessage =>
+      'Откройте эту страницу по HTTPS в Chrome или Edge на компьютере либо в Chrome на Android. Или используйте приложение MeshCore Open.';
 
   @override
   String get scanner_enableBluetooth => 'Включите Bluetooth';
@@ -361,7 +362,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      'Bluetooth недоступен в браузере. Подключитесь через USB.';
+      'Bluetooth недоступен в этом браузере или на этом устройстве. Подключитесь через USB.';
 
   @override
   String get scanner_webNoAnswer =>
@@ -6450,10 +6451,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get map_centerMap => 'Карта центра';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      'Для работы Web Bluetooth требуется браузер на основе Chromium.';
 
   @override
   String channels_communityShortId(String id) {

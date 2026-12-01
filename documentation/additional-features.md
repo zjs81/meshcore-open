@@ -142,16 +142,6 @@ Both logs support copy-all and clear operations.
 
 ---
 
-## Chrome Required Screen
-
-### When It Appears
-Automatically shown on web platforms when a non-Chromium browser is detected.
-
-### What the User Sees
-A full-screen informational page explaining that the web client requires Chrome. The web client connects over Bluetooth (Web Bluetooth) or USB (Web Serial), which other browsers do not offer. No interactive elements: purely informational.
-
----
-
 ## Path History Service
 
 ### What It Does (Background Service)

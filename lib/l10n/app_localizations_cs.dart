@@ -333,11 +333,12 @@ class AppLocalizationsCs extends AppLocalizations {
       'Pro hledání zařízení zapněte Bluetooth';
 
   @override
-  String get scanner_chromeRequired => 'Vyžadován prohlížeč Chrome';
+  String get scanner_browserCannotConnect =>
+      'Tento prohlížeč se nemůže připojit k rádiu';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      'Tato webová aplikace vyžaduje pro podporu Bluetooth Google Chrome nebo prohlížeč založený na Chromiu.';
+  String get scanner_browserCannotConnectMessage =>
+      'Otevřete tuto stránku přes HTTPS v prohlížeči Chrome nebo Edge na počítači, případně v prohlížeči Chrome na Androidu. Nebo použijte aplikaci MeshCore Open.';
 
   @override
   String get scanner_enableBluetooth => 'Zapnout Bluetooth';
@@ -358,7 +359,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      'Bluetooth není v prohlížeči dostupný. Připojte se místo toho přes USB.';
+      'Bluetooth není v tomto prohlížeči ani na tomto zařízení dostupný. Připojte se místo toho přes USB.';
 
   @override
   String get scanner_webNoAnswer =>
@@ -6406,10 +6407,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get map_centerMap => 'Vycentrovat mapu';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      'Web Bluetooth vyžaduje prohlížeč Chromium';
 
   @override
   String channels_communityShortId(String id) {

@@ -7,12 +7,12 @@
 ### How to Access
 
 - Opens automatically when the app starts and no radio is remembered
-- From the main screens: **Connect** (app bar or overflow menu) → **Choose a radio**. It opens on the tab of the last radio's connection type, else on Bluetooth
+- From the main screens: **Connect** (app bar or overflow menu) → **Choose a radio**. It opens on the tab of the last radio's connection type, else on Bluetooth, or on the first tab there is when that tab is missing
 - Disconnecting no longer returns here; the main screens stay open, read-only
 
 ### What the User Sees
 
-**App Bar**: Centered title "Connect a radio" with **Bluetooth**, **USB** and **TCP** tabs below it. Tap a tab or swipe between them. There is no USB tab on iOS, and no TCP tab on web (Chrome). The tabs stay put while a connection is being made, because leaving a tab cancels its connection.
+**App Bar**: Centered title "Connect a radio" with **Bluetooth**, **USB** and **TCP** tabs below it. Tap a tab or swipe between them. There is no USB tab on iOS or in a browser without Web Serial, no Bluetooth tab in a browser without Web Bluetooth, and no TCP tab on web; a browser with neither shows no tabs (see [Web browsers](#web-browsers)). The tabs stay put while a connection is being made, because leaving a tab cancels its connection.
 
 **Status Chip**: Under the tabs, the same on every tab:
 
@@ -69,13 +69,27 @@ Tap a device row:
 6. On success, automatically navigates to the Channels screen
 7. On failure, shows a red error snackbar
 
+### Web Browsers
+
+A tab shows only for what the browser has, not for its name, as iOS has no USB tab. A tab whose feature the browser has but cannot use right now says so instead of offering Scan:
+
+| Browser has | Connect a radio shows |
+|---|---|
+| Web Bluetooth and Web Serial (Chrome, Edge) | Bluetooth and USB tabs |
+| Web Serial only (Firefox on a computer; Chrome and Brave on Linux until Web Bluetooth is turned on in the browser's flags) | The USB tab only |
+| Both, with Web Bluetooth switched off or no Bluetooth adapter (Brave on Windows, macOS and Android while its Web Bluetooth flag is off) | Bluetooth and USB tabs. The Bluetooth tab says "Bluetooth isn't available in this browser or on this device. Connect over USB instead.", with no Scan button |
+| Web Bluetooth only | The Bluetooth tab only |
+| Neither (Safari, the iOS browsers, Firefox on Android, in-app browsers, pages over plain HTTP other than localhost) | No tabs. The page says "This browser can't connect to a radio" and what to use instead. Review mode still works |
+
+Firefox on a computer has Web Serial since version 151. The first time a page asks for a port, Firefox asks to install a site permission add-on.
+
 ### Bluetooth on Web
 
 Web Bluetooth works in Chrome on Windows, macOS, ChromeOS and Android and in Edge on Windows and macOS. On Linux and in Brave it needs a browser flag. Firefox and Safari do not offer it.
 
 - **Scan** opens the browser's chooser, which lists radios advertising the Nordic UART Service. The radio you pick connects at once, with no 10-second scan. Closing the chooser does nothing. If the connection fails, the app does not try again by itself; the radio stays in the list and can be tapped to try again. If the browser has forgotten the radio by then, it leaves the list and the snackbar says to tap Scan and pick it again.
 - If the radio does not answer within 15 seconds, the snackbar says so and lists what to check: the radio is on, in range and not connected to another device. A radio that was paired with this device before may need to be removed from the system's Bluetooth settings and paired again.
-- If the browser has no Web Bluetooth or no adapter, Scan shows "Bluetooth isn't available in the browser. Connect over USB instead." Other chooser errors show the usual connection failed snackbar.
+- Scan shows once the browser has said that Bluetooth works. If the browser has Web Bluetooth but cannot use it (a flag switches it off, or there is no adapter), the tab says "Bluetooth isn't available in this browser or on this device. Connect over USB instead." instead, or that the browser can't connect to a radio when it has no Web Serial either (see [Web browsers](#web-browsers)). Chooser errors show the usual connection failed snackbar.
 - Pairing (the PIN prompt) is shown by the system or the browser. If you cancel it, or it is still open after 60 seconds, the snackbar says that pairing didn't finish, and the app does not try again by itself.
 - After a page reload the radio has to be picked again in the chooser, so **Reconnect to *name*** is not offered on web.
 - A lost link is noticed within a few seconds (up to a minute in a background tab) and the app reconnects on its own while the page stays open and the browser still knows the radio. Chrome on macOS forgets a radio about 3 minutes after it was picked, once the link is down. The app then stops reconnecting and shows **Connect**: tap **Scan** and pick the radio again (see [Web Bluetooth](ble-protocol.md#web-bluetooth)).

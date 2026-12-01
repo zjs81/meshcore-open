@@ -336,11 +336,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bitte aktivieren Sie Bluetooth, um nach Geräten zu suchen.';
 
   @override
-  String get scanner_chromeRequired => 'Chrome Browser erforderlich';
+  String get scanner_browserCannotConnect =>
+      'Dieser Browser kann keine Verbindung zu einem Funkgerät herstellen';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      'Diese Webanwendung erfordert Google Chrome oder einen Chromium-basierten Browser für die Bluetooth-Unterstützung.';
+  String get scanner_browserCannotConnectMessage =>
+      'Öffnen Sie diese Seite über HTTPS in Chrome oder Edge auf einem Computer oder in Chrome auf Android. Oder verwenden Sie die App MeshCore Open.';
 
   @override
   String get scanner_enableBluetooth => 'Bluetooth aktivieren';
@@ -361,7 +362,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      'Bluetooth ist im Browser nicht verfügbar. Verwenden Sie stattdessen eine USB-Verbindung.';
+      'Bluetooth ist in diesem Browser oder auf diesem Gerät nicht verfügbar. Verwenden Sie stattdessen eine USB-Verbindung.';
 
   @override
   String get scanner_webNoAnswer =>
@@ -6443,10 +6444,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get map_centerMap => 'Karte zentrieren';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      'Web Bluetooth benötigt einen Chromium-Browser.';
 
   @override
   String channels_communityShortId(String id) {

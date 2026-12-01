@@ -14,9 +14,6 @@ class PlatformInfo {
   @visibleForTesting
   static bool? debugIsWebOverride;
 
-  /// Whether the app is running in the Chrome browser (only relevant if [isWeb] is true).
-  static bool get isChrome => isWeb && BrowserDetection.isChrome;
-
   /// Whether the app is running on Android.
   static bool get isAndroid =>
       debugIsAndroidOverride ?? (!isWeb && Platform.isAndroid);
@@ -52,8 +49,23 @@ class PlatformInfo {
   static bool get supportsNativeUsbSerial =>
       isAndroid || isWindows || isLinux || isMacOS;
 
-  /// Whether the current browser supports the Web Serial backend.
-  static bool get supportsWebSerial => isWeb && isChrome;
+  /// Whether the browser offers Web Serial (`navigator.serial`).
+  static bool get supportsWebSerial =>
+      isWeb && (debugHasWebSerialOverride ?? BrowserDetection.hasWebSerial);
+
+  /// Lets VM tests pick whether the browser offers Web Serial.
+  @visibleForTesting
+  static bool? debugHasWebSerialOverride;
+
+  /// Whether the browser offers Web Bluetooth (`navigator.bluetooth`), even
+  /// when a flag switches it off or there is no adapter.
+  static bool get supportsWebBluetooth =>
+      isWeb &&
+      (debugHasWebBluetoothOverride ?? BrowserDetection.hasWebBluetooth);
+
+  /// Lets VM tests pick whether the browser offers Web Bluetooth.
+  @visibleForTesting
+  static bool? debugHasWebBluetoothOverride;
 
   /// Whether USB serial is expected to be available on the current platform.
   static bool get supportsUsbSerial =>

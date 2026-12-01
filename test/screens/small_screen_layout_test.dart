@@ -34,7 +34,6 @@ import 'package:meshcore_open/screens/channel_chat_screen.dart';
 import 'package:meshcore_open/screens/channel_message_path_screen.dart';
 import 'package:meshcore_open/screens/channels_screen.dart';
 import 'package:meshcore_open/screens/chat_screen.dart';
-import 'package:meshcore_open/screens/chrome_required_screen.dart';
 import 'package:meshcore_open/screens/companion_radio_stats_screen.dart';
 import 'package:meshcore_open/screens/contact_settings_screen.dart';
 import 'package:meshcore_open/screens/contacts_screen.dart';
@@ -310,7 +309,6 @@ final Map<String, _ScreenBuilder> _screens = {
   'Scanner': (_) => const ScannerScreen(),
   'Tcp': (_) => const TcpScreen(),
   'Usb': (_) => const UsbScreen(),
-  'ChromeRequired': (_) => const ChromeRequiredScreen(),
   'Contacts': (_) => const ContactsScreen(),
   'Channels': (_) => const ChannelsScreen(),
   'Settings': (_) => const SettingsScreen(),

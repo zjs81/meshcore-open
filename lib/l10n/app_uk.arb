@@ -1903,8 +1903,8 @@
   "map_pathTraceViewLast": "Переглянути останній результат",
   "scanner_enableBluetooth": "Увімкніть Bluetooth",
   "scanner_bluetoothOffMessage": "Будь ласка, увімкніть Bluetooth, щоб сканувати пристрої.",
-  "scanner_chromeRequired": "Потрібен браузер Chrome",
-  "scanner_chromeRequiredMessage": "Для підтримки Bluetooth у цьому вебзастосунку потрібен Google Chrome або браузер на базі Chromium.",
+  "scanner_browserCannotConnect": "Цей браузер не може підключитися до радіо",
+  "scanner_browserCannotConnectMessage": "Відкрийте цю сторінку через HTTPS у Chrome або Edge на комп’ютері чи в Chrome на Android. Або скористайтеся застосунком MeshCore Open.",
   "scanner_bluetoothOff": "Bluetooth вимкнено",
   "snrIndicator_lastSeen": "Останній раз бачили",
   "snrIndicator_nearByRepeaters": "Найближчі ретранслятори",
@@ -2629,7 +2629,6 @@
   "map_zoomIn": "Увійти в режим збільшення",
   "map_zoomOut": "Видалити зум",
   "map_centerMap": "Карта центру",
-  "chrome_bluetoothRequiresChromium": "Web Bluetooth вимагає браузера на основі Chromium",
   "channels_communityShortId": "ID: {id}...",
   "pathTrace_legendGpsConfirmed": "GPS підтверджено",
   "pathTrace_legendInferred": "Висновок щодо положення",
@@ -2688,7 +2687,7 @@
       }
     }
   },
-  "scanner_bluetoothWebUnsupported": "Bluetooth недоступний у браузері. Підключіться через USB.",
+  "scanner_bluetoothWebUnsupported": "Bluetooth недоступний у цьому браузері або на цьому пристрої. Підключіться через USB.",
   "scanner_webNoAnswer": "Немає відповіді від радіо. Переконайтеся, що воно увімкнене, у зоні досяжності та не підключене до іншого пристрою. Якщо раніше його було спарено з цим пристроєм, видаліть його в системних налаштуваннях Bluetooth і спробуйте ще раз.",
   "scanner_webPairingFailed": "Спарювання не завершилося. Спробуйте ще раз і введіть PIN-код радіо, коли система його запитає.",
   "scanner_webPickAgain": "Браузер більше не бачить радіо. Натисніть «Сканувати» й виберіть його знову.",

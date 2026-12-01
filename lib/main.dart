@@ -9,7 +9,6 @@ import 'l10n/locale_tag.dart';
 import 'package:provider/provider.dart';
 
 import 'review_mode/review_mode_storage.dart';
-import 'screens/chrome_required_screen.dart';
 import 'screens/channels_screen.dart';
 import 'utils/platform_info.dart';
 
@@ -430,9 +429,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
 
   // Chosen once: the settings Consumer below rebuilds MaterialApp, and a new
   // home there would replace the route the user is on.
-  late final Widget _home = (PlatformInfo.isWeb && !PlatformInfo.isChrome)
-      ? const ChromeRequiredScreen()
-      : widget.connector.hasRadioData
+  late final Widget _home = widget.connector.hasRadioData
       ? const ChannelsScreen()
       : const ConnectScreen();
 

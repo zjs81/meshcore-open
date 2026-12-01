@@ -312,6 +312,13 @@ Widget _scanner() => ChangeNotifierProvider<MeshCoreConnector>.value(
   ),
 );
 
+/// Opens the Bluetooth tab and waits until the browser has said whether
+/// Bluetooth works, which is when Scan shows.
+Future<void> _openScanner(WidgetTester tester) async {
+  await tester.pumpWidget(_scanner());
+  await _run(tester, const Duration(milliseconds: 300));
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -320,9 +327,11 @@ void main() {
     PrefsManager.reset();
     await PrefsManager.initialize();
     PlatformInfo.debugIsWebOverride = true;
+    // A browser with both APIs, like Chrome, unless a test says otherwise.
+    PlatformInfo.debugHasWebSerialOverride = true;
     FlutterBluePlusPlatform.instance = _fake;
     // The plugin starts its listeners on its first call; in the app that is
-    // the Scan, before any connect.
+    // the Bluetooth tab's check, before any connect.
     await FlutterBluePlus.isSupported;
     _connector = MeshCoreConnector();
     final retryService = MessageRetryService();
@@ -332,15 +341,37 @@ void main() {
     );
     addTearDown(() {
       PlatformInfo.debugIsWebOverride = null;
+      PlatformInfo.debugHasWebSerialOverride = null;
       _connector.dispose();
       retryService.dispose();
     });
   });
 
+  _webTest('a browser with both APIs gets Scan once it has answered, with no '
+      'message first', (tester) async {
+    const unavailable =
+        "Bluetooth isn't available in this browser or on this device. "
+        'Connect over USB instead.';
+    // First in the file: no radio is listed yet, so the list does not hide
+    // the empty state.
+    expect(_connector.scanResults, isEmpty);
+    await tester.pumpWidget(_scanner());
+
+    expect(find.text('Scan'), findsNothing);
+    expect(find.text(unavailable), findsNothing);
+    expect(find.text("This browser can't connect to a radio"), findsNothing);
+    expect(find.text('Tap Scan to find MeshCore devices'), findsNothing);
+    await _run(tester, const Duration(milliseconds: 300));
+
+    expect(find.text('Scan'), findsOneWidget);
+    expect(find.text(unavailable), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   _webTest('the radio picked in the chooser connects without a second '
       'tap', (tester) async {
     _fake.connectHangs = true;
-    await tester.pumpWidget(_scanner());
+    await _openScanner(tester);
 
     await tester.tap(find.text('Scan'));
     await _run(tester, const Duration(milliseconds: 300));
@@ -356,7 +387,7 @@ void main() {
   ) async {
     _fake.chooserError =
         'NotFoundError: User cancelled the requestDevice() chooser.';
-    await tester.pumpWidget(_scanner());
+    await _openScanner(tester);
 
     await tester.tap(find.text('Scan'));
     await _run(tester, const Duration(milliseconds: 300));
@@ -377,28 +408,72 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  _webTest('a browser without Web Bluetooth gets the message and no '
-      'chooser', (tester) async {
+  _webTest('a browser whose Web Bluetooth cannot be used, with Web Serial, '
+      'says so and offers no Scan', (tester) async {
     _fake.supported = false;
     await tester.pumpWidget(_scanner());
 
-    await tester.tap(find.text('Scan'));
+    // Not even before the browser has answered.
+    expect(find.text('Scan'), findsNothing);
     await _run(tester, const Duration(milliseconds: 300));
 
     expect(
       find.text(
-        "Bluetooth isn't available in the browser. Connect over USB instead.",
+        "Bluetooth isn't available in this browser or on this device. "
+        'Connect over USB instead.',
       ),
       findsOneWidget,
     );
+    expect(find.text('Scan'), findsNothing);
+    expect(find.text("This browser can't connect to a radio"), findsNothing);
     expect(_fake.startScanCalls, 0);
     expect(_connector.state, MeshCoreConnectionState.disconnected);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
+  _webTest('a browser with Web Bluetooth switched off and no Web Serial says '
+      'it cannot connect and offers no Scan', (tester) async {
+    PlatformInfo.debugHasWebSerialOverride = false;
+    addTearDown(() => PlatformInfo.debugHasWebSerialOverride = true);
+    _fake.supported = false;
+    await tester.pumpWidget(_scanner());
+
+    // Not even before the browser has answered.
+    expect(find.text('Scan'), findsNothing);
+    await _run(tester, const Duration(seconds: 1));
+
+    expect(find.text("This browser can't connect to a radio"), findsOneWidget);
+    expect(
+      find.text(
+        'Open this page over HTTPS in Chrome or Edge on a computer, or in '
+        'Chrome on Android. Or use the MeshCore Open app.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Scan'), findsNothing);
+    expect(find.textContaining('Connect over USB instead'), findsNothing);
+    expect(_fake.startScanCalls, 0);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  _webTest('a browser with Web Bluetooth but without Web Serial never says it '
+      'cannot connect, and gets Scan once it has answered', (tester) async {
+    PlatformInfo.debugHasWebSerialOverride = false;
+    addTearDown(() => PlatformInfo.debugHasWebSerialOverride = true);
+    await tester.pumpWidget(_scanner());
+
+    expect(find.text("This browser can't connect to a radio"), findsNothing);
+    expect(find.text('Scan'), findsNothing);
+    await _run(tester, const Duration(milliseconds: 300));
+
+    expect(find.text("This browser can't connect to a radio"), findsNothing);
+    expect(find.text('Scan'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   _webTest('another chooser failure shows Connection failed', (tester) async {
     _fake.chooserError = 'SecurityError: Must be handling a user gesture.';
-    await tester.pumpWidget(_scanner());
+    await _openScanner(tester);
 
     await tester.tap(find.text('Scan'));
     await _run(tester, const Duration(milliseconds: 300));
@@ -446,7 +521,7 @@ void main() {
   _webTest('no answer shows what to check, and the radio can be tapped '
       'again', (tester) async {
     _fake.connectHangs = true;
-    await tester.pumpWidget(_scanner());
+    await _openScanner(tester);
 
     await tester.tap(find.text('Scan'));
     await _run(tester, const Duration(seconds: 15, milliseconds: 500));
@@ -468,7 +543,7 @@ void main() {
 
   _webTest('a failed pairing shows the pairing message', (tester) async {
     _fake.notifyError = Exception('NotAllowedError: Pairing cancelled.');
-    await tester.pumpWidget(_scanner());
+    await _openScanner(tester);
 
     await tester.tap(find.text('Scan'));
     await _run(tester, const Duration(milliseconds: 500));
@@ -586,7 +661,7 @@ void main() {
     tester,
   ) async {
     _fake.connectHangs = true;
-    await tester.pumpWidget(_scanner());
+    await _openScanner(tester);
     await tester.tap(find.text('Scan'));
     await _run(tester, const Duration(seconds: 15, milliseconds: 500));
     expect(find.text('MeshCore-HX01'), findsOneWidget);
