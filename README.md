@@ -12,7 +12,7 @@ MeshCore Open is a cross-platform application for communicating with MeshCore Lo
         <img src="assets/badges/badge_obtainium.png" height="80" align="center" alt="Get it on Obtainium"/>
 </a>
 
-The [web client](https://meshcoreopen.org/install/web/) runs in Chrome (and Chromium browsers that identify as Chrome, such as Edge or Brave) and connects over USB via Web Serial. BLE and TCP are not available in the browser. Firefox and Safari do not support Web Serial.
+The [web client](https://meshcoreopen.org/install/web/) runs in Chrome (and Chromium browsers that identify as Chrome, such as Edge or Brave) and connects over Bluetooth (Web Bluetooth) or USB (Web Serial). TCP is not available in the browser. Firefox and Safari support neither.
 
 ## Install and first use
 
@@ -96,7 +96,7 @@ See the [user documentation](documentation/README.md), [connection guide](docume
 
 | Feature            | Android (ARM64) | iOS (16.4+) | Linux | Windows | macOS |                Web                |
 |--------------------|:-----------------:|:---------:|:-----:|:-------:|:-----:|:---------------------------------:|
-| BLE companion      | ✅                | ✅        | ✅   | ✅      | ✅    | ❌                                |
+| BLE companion      | ✅                | ✅        | ✅   | ✅      | ✅    | ✅<br>(Web Bluetooth, Chrome)     |
 | USB companion      | ✅                | ❌        | ✅   | ✅      | ✅    | ✅<br>(Web Serial, Chrome)        |
 | TCP companion      | ✅                | ✅        | ✅   | ✅      | ✅    | ❌                                |
 | Core Functionality | ✅                | ✅        | ✅   | ✅      | ✅    | ✅                                |
@@ -106,7 +106,7 @@ See the [user documentation](documentation/README.md), [connection guide](docume
 | Repeater Hub       | ✅                | ✅        | ✅   | ✅      | ✅    | ✅                                |
 | Notification replies | ✅<br>(incl. watches; Android Auto optional) | ❌ | ❌ | ❌ | ❌ | ❌                              |
 
-The matrix describes implemented functionality, not a guarantee that every feature has been tested on every device. Web device connections use Web Serial and require Chrome and a secure origin. Image inference and translation require native runtimes and are unavailable on web. Android APKs currently include only `arm64-v8a`; the minimum Android API follows the Flutter SDK used to build.
+The matrix describes implemented functionality, not a guarantee that every feature has been tested on every device. Web device connections use Web Bluetooth or Web Serial and require Chrome and a secure origin. Web Bluetooth is on by default in Chrome on Windows, macOS, ChromeOS and Android and in Edge on Windows and macOS; on Linux and in Brave it is behind a browser flag. The browser asks which radio to use after every page load, and pairing is done by the system or the browser. Image inference and translation require native runtimes and are unavailable on web. Android APKs currently include only `arm64-v8a`; the minimum Android API follows the Flutter SDK used to build.
 
 ### Dependencies
 

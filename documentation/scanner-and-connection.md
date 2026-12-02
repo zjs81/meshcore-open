@@ -7,7 +7,7 @@
 ### How to Access
 
 - Opens automatically when the app starts and no radio is remembered
-- From the main screens: **Connect** (app bar or overflow menu) → **Choose a radio**. It opens on the tab of the last radio's connection type (on web, the USB tab)
+- From the main screens: **Connect** (app bar or overflow menu) → **Choose a radio**. It opens on the tab of the last radio's connection type, else on Bluetooth
 - Disconnecting no longer returns here; the main screens stay open, read-only
 
 ### What the User Sees
@@ -28,11 +28,11 @@
 
 ## Bluetooth Tab
 
-**Bluetooth-Off Warning Banner** (conditional): Appears when the Bluetooth adapter is off, showing a `bluetooth_disabled` icon, a warning message, and on Android, an "Enable Bluetooth" button.
+**Bluetooth-Off Warning Banner** (conditional): Appears when the Bluetooth adapter is off (never on web, where the browser does not report it), showing a `bluetooth_disabled` icon, a warning message, and on Android, an "Enable Bluetooth" button.
 
 **Device List**: When no devices are found, shows a large Bluetooth icon with a prompt: "Searching for MeshCore devices..." while scanning, or "Tap Scan to find MeshCore devices" when idle. When devices are found, shows a scrollable list of `DeviceTile` rows.
 
-**Scan Button** (bottom right): Toggles BLE scanning on/off; shows a spinner when scanning. **Disabled** (greyed out, not tappable) when Bluetooth is off. Leaving the tab stops a scan, so the other tabs can connect straight away. On web, Scan explains that Bluetooth isn't available in the browser.
+**Scan Button** (bottom right): Toggles BLE scanning on/off; shows a spinner when scanning. **Disabled** (greyed out, not tappable) when Bluetooth is off. Leaving the tab stops a scan, so the other tabs can connect straight away. On web, Scan opens the browser's chooser instead (see [Bluetooth on web](#bluetooth-on-web)).
 
 ### Device Tile
 
@@ -43,9 +43,9 @@ Each discovered device is displayed as a list tile showing:
   - Amber: -70 to -80 dBm (fair)
   - Orange: -80 to -90 dBm (weak)
   - Red: < -90 dBm (poor)
-- **RSSI value** in dBm (e.g., "-72 dBm")
+- **RSSI value** in dBm (e.g., "-72 dBm"). Signal strength is not shown on web, where the browser gives no reading
 - **Device name** (falls back to "Unknown Device")
-- **Device ID** (BLE MAC address on Android; a system-assigned UUID on iOS/macOS)
+- **Device ID** (BLE MAC address on Android; a system-assigned UUID on iOS/macOS; not shown on web, where the browser only gives an opaque per-site id)
 - The whole row is tappable to connect; a progress ring replaces the signal while connecting
 
 Note: The weak (-80 to -90 dBm) and poor (< -90 dBm) tiers share the same icon shape and are only differentiated by color (orange vs. red).
@@ -55,7 +55,7 @@ Note: The weak (-80 to -90 dBm) and poor (< -90 dBm) tiers share the same icon s
 - Filters for devices advertising the Nordic UART Service UUID (so community forks with non-standard names are still found). Known name prefixes used by stock firmware builds for reference: `MeshCore-`, `Whisper-`, `WisCore-`, `Seeed`, `Lilygo`, `HT-`, `LowMesh_MC_`, `NRF52`
 - Uses low-latency scan mode on Android
 - Scans for 10 seconds then auto-stops
-- On iOS/macOS, waits for BLE adapter initialization before starting
+- On iOS and macOS apps, waits for BLE adapter initialization before starting
 - If Bluetooth is turned off during a scan, scanning stops immediately
 
 ### Connecting to a Device
@@ -63,11 +63,22 @@ Note: The weak (-80 to -90 dBm) and poor (< -90 dBm) tiers share the same icon s
 Tap a device row:
 1. The connector stops scanning and transitions to "connecting"
 2. Connects to the device with a 15-second timeout (6 seconds on Linux)
-3. Requests MTU 185 bytes for optimal throughput
+3. Requests MTU 185 bytes for optimal throughput (not on web and Linux)
 4. Discovers BLE services and locates the Nordic UART Service
 5. Subscribes to TX notifications for receiving data
 6. On success, automatically navigates to the Channels screen
 7. On failure, shows a red error snackbar
+
+### Bluetooth on Web
+
+Web Bluetooth works in Chrome on Windows, macOS, ChromeOS and Android and in Edge on Windows and macOS. On Linux and in Brave it needs a browser flag. Firefox and Safari do not offer it.
+
+- **Scan** opens the browser's chooser, which lists radios advertising the Nordic UART Service. The radio you pick connects at once, with no 10-second scan. Closing the chooser does nothing. If the connection fails, the app does not try again by itself; the radio stays in the list and can be tapped to try again. If the browser has forgotten the radio by then, it leaves the list and the snackbar says to tap Scan and pick it again.
+- If the radio does not answer within 15 seconds, the snackbar says so and lists what to check: the radio is on, in range and not connected to another device. A radio that was paired with this device before may need to be removed from the system's Bluetooth settings and paired again.
+- If the browser has no Web Bluetooth or no adapter, Scan shows "Bluetooth isn't available in the browser. Connect over USB instead." Other chooser errors show the usual connection failed snackbar.
+- Pairing (the PIN prompt) is shown by the system or the browser. If you cancel it, or it is still open after 60 seconds, the snackbar says that pairing didn't finish, and the app does not try again by itself.
+- After a page reload the radio has to be picked again in the chooser, so **Reconnect to *name*** is not offered on web.
+- A lost link is noticed within a few seconds (up to a minute in a background tab) and the app reconnects on its own while the page stays open and the browser still knows the radio. Chrome on macOS forgets a radio about 3 minutes after it was picked, once the link is down. The app then stops reconnecting and shows **Connect**: tap **Scan** and pick the radio again (see [Web Bluetooth](ble-protocol.md#web-bluetooth)).
 
 ---
 

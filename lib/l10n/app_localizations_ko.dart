@@ -346,6 +346,18 @@ class AppLocalizationsKo extends AppLocalizations {
       '브라우저에서는 블루투스를 사용할 수 없습니다. 대신 USB로 연결하세요.';
 
   @override
+  String get scanner_webNoAnswer =>
+      '무전기에서 응답이 없습니다. 전원이 켜져 있고, 통신 범위 안에 있으며, 다른 기기에 연결되어 있지 않은지 확인하세요. 이전에 이 기기와 페어링한 적이 있다면 시스템 블루투스 설정에서 삭제한 후 다시 시도하세요.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      '페어링이 완료되지 않았습니다. 다시 시도하고, 시스템에서 요청하면 무전기의 PIN을 입력하세요.';
+
+  @override
+  String get scanner_webPickAgain =>
+      '브라우저가 더 이상 무전기를 찾지 못합니다. 스캔 버튼을 누르고 무전기를 다시 선택하세요.';
+
+  @override
   String get device_quickSwitch => '빠른 전환';
 
   @override

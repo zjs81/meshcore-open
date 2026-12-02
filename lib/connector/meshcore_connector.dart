@@ -172,6 +172,20 @@ class RadioNotConnectedException implements Exception {
   String toString() => 'Exception: Not connected to a MeshCore device';
 }
 
+/// A failed Web Bluetooth connect with a known cause, so the scanner can say
+/// what to do.
+enum WebBluetoothFailure { noAnswer, pairing, forgotten }
+
+class WebBluetoothConnectException implements Exception {
+  const WebBluetoothConnectException(this.failure, this.error);
+
+  final WebBluetoothFailure failure;
+  final Object error;
+
+  @override
+  String toString() => error.toString();
+}
+
 class RepeaterBatterySnapshot {
   final int millivolts;
   final DateTime updatedAt;
@@ -223,6 +237,7 @@ class MeshCoreConnector extends ChangeNotifier {
   // Bumped by every BLE connect attempt so a superseded attempt can tell it
   // no longer owns the connector.
   int _bleConnectGeneration = 0;
+  Timer? _webLinkCheckTimer;
 
   /// Non-null while [disconnect] is tearing the transport down. Connect paths
   /// join it so a teardown cannot finish after a new connection and reset the
@@ -300,6 +315,7 @@ class MeshCoreConnector extends ChangeNotifier {
   int? _tcpReconnectPort;
   // True while [connectTcp] runs on behalf of [_scheduleTcpReconnect].
   bool _tcpAutoReconnectAttempt = false;
+  bool _bleAutoReconnectAttempt = false;
   // Bumped by each [connectTcp] and by every disconnect, so an attempt that
   // was superseded mid-handshake cannot record a stale reconnect target.
   int _tcpConnectGeneration = 0;
@@ -583,7 +599,8 @@ class MeshCoreConnector extends ChangeNotifier {
   /// same physical radio across transports. Null until a device identity is
   /// known.
   String? get batteryDeviceKey {
-    if (_deviceId != null) return _deviceId;
+    // Web Bluetooth gives an opaque per-site id instead of the radio address.
+    if (_deviceId != null && !PlatformInfo.isWeb) return _deviceId;
     if (_selfPublicKey != null && _selfPublicKey!.isNotEmpty) {
       return selfPublicKeyHex;
     }
@@ -3008,6 +3025,42 @@ class MeshCoreConnector extends ChangeNotifier {
     }
     await _scanSubscription?.cancel();
 
+    // Web: the browser's chooser returns the one radio the user picked, so
+    // there is nothing left to scan for once it closes.
+    if (PlatformInfo.isWeb) {
+      // Handled from the start: an error can arrive before the await below.
+      final chooser = Completer<void>()..future.ignore();
+      // onScanResults leaves out the previous scan's results.
+      _scanSubscription = FlutterBluePlus.onScanResults.listen(
+        (results) {
+          if (results.isEmpty) return;
+          _scanResults
+            ..clear()
+            ..addAll(results);
+          if (!chooser.isCompleted) chooser.complete();
+        },
+        onError: (Object error) {
+          if (!chooser.isCompleted) chooser.completeError(error);
+        },
+      );
+      try {
+        await FlutterBluePlus.startScan(
+          withServices: [Guid(MeshCoreUuids.service)],
+          webOptionalServices: [Guid(MeshCoreUuids.service)],
+        );
+        await chooser.future;
+      } catch (error) {
+        // Closing the chooser without a pick is not an error.
+        if (!error.toString().contains('User cancelled')) {
+          _appDebugLogService?.warn('Chooser failure: $error', tag: 'BLE Scan');
+          rethrow;
+        }
+      } finally {
+        await stopScan();
+      }
+      return;
+    }
+
     // On iOS/macOS, wait for Bluetooth to be powered on before scanning
     if (defaultTargetPlatform == TargetPlatform.iOS ||
         defaultTargetPlatform == TargetPlatform.macOS) {
@@ -3601,6 +3654,7 @@ class MeshCoreConnector extends ChangeNotifier {
         _state == MeshCoreConnectionState.connected) {
       return;
     }
+    final autoReconnectAttempt = _bleAutoReconnectAttempt;
 
     await _awaitActiveDisconnect();
     // The await is a suspension point: another connect may have claimed the
@@ -3771,11 +3825,24 @@ class MeshCoreConnector extends ChangeNotifier {
         }
       } else {
         Future<void> attemptConnect() {
-          return device.connect(
+          final connect = device.connect(
             timeout: connectTimeout,
             mtu: null,
             license: License.nonprofit,
           );
+          // On web the plugin's timeout does not cover the browser's connect.
+          return PlatformInfo.isWeb
+              ? connect.timeout(
+                  connectTimeout,
+                  onTimeout: () => throw WebBluetoothConnectException(
+                    WebBluetoothFailure.noAnswer,
+                    TimeoutException(
+                      'No answer from the radio',
+                      connectTimeout,
+                    ),
+                  ),
+                )
+              : connect;
         }
 
         // A previous app session (e.g. killed from the iOS app switcher) can
@@ -3803,6 +3870,15 @@ class MeshCoreConnector extends ChangeNotifier {
             'device.connect() failure: $error',
             tag: 'BLE Connect',
           );
+          // Once the link is down, Chrome on macOS forgets a radio it has not
+          // heard advertise for 3 minutes; only its chooser finds it again.
+          if (PlatformInfo.isWeb &&
+              error.toString().contains('no longer in range')) {
+            throw WebBluetoothConnectException(
+              WebBluetoothFailure.forgotten,
+              error,
+            );
+          }
           if (PlatformInfo.isWeb ||
               !shouldRetryBleConnectAfterError(error.toString())) {
             rethrow;
@@ -3880,11 +3956,13 @@ class MeshCoreConnector extends ChangeNotifier {
             tag: 'BLE Connect',
           );
           await Future<void>.delayed(const Duration(milliseconds: 300));
-          await device.connect(
-            timeout: const Duration(seconds: 15),
-            mtu: null,
-            license: License.nonprofit,
-          );
+          await device
+              .connect(
+                timeout: const Duration(seconds: 15),
+                mtu: null,
+                license: License.nonprofit,
+              )
+              .timeout(connectTimeout);
           services = await device.discoverServices();
         } else {
           rethrow;
@@ -3917,32 +3995,22 @@ class MeshCoreConnector extends ChangeNotifier {
       }
 
       if (PlatformInfo.isWeb) {
-        _appDebugLogService?.info(
-          'Starting setNotifyValue(true)',
-          tag: 'BLE Connect',
-        );
-        _appDebugLogService?.info(
-          'Web: Calling setNotifyValue(true) without awaiting',
-          tag: 'BLE Connect',
-        );
-        unawaited(() async {
-          try {
-            await _txCharacteristic!.setNotifyValue(true);
-          } catch (error) {
-            _appDebugLogService?.warn(
-              'notify failure (web, ignored): $error',
-              tag: 'BLE Connect',
-            );
-            _appDebugLogService?.warn(
-              'Web setNotifyValue error (ignoring): $error',
-              tag: 'BLE Connect',
-            );
-          }
-        }());
-        _appDebugLogService?.info(
-          'setNotifyValue(true) configuration completed',
-          tag: 'BLE Connect',
-        );
+        // One attempt, and no auto-reconnect after a failure: either would
+        // reopen a pairing prompt the user just closed. The limit leaves time
+        // to type a pairing PIN.
+        try {
+          await _startWebNotifications(_txCharacteristic!).timeout(
+            const Duration(seconds: 60),
+            onTimeout: () =>
+                throw TimeoutException('Pairing timed out after 60s'),
+          );
+        } catch (error) {
+          if (_isWebLinkLostError(error)) rethrow;
+          throw WebBluetoothConnectException(
+            WebBluetoothFailure.pairing,
+            error,
+          );
+        }
       } else {
         bool notifySet = false;
         for (int attempt = 0; attempt < 3 && !notifySet; attempt++) {
@@ -3965,6 +4033,7 @@ class MeshCoreConnector extends ChangeNotifier {
       _notifySubscription = _txCharacteristic!.onValueReceived.listen(
         _handleFrame,
       );
+      if (PlatformInfo.isWeb) _scheduleWebLinkCheck();
 
       _setState(MeshCoreConnectionState.connected);
       if (_shouldGateInitialChannelSync) {
@@ -4009,6 +4078,18 @@ class MeshCoreConnector extends ChangeNotifier {
               : 'Linux pairing failure: stopping reconnect until user retries manually',
           tag: 'BLE Connect',
         );
+        await disconnect(manual: true);
+      } else if (PlatformInfo.isWeb &&
+          (!autoReconnectAttempt ||
+              e is WebBluetoothConnectException &&
+                  (e.failure == WebBluetoothFailure.pairing ||
+                      e.failure == WebBluetoothFailure.forgotten))) {
+        // Web retries only a lost link: never a connect the user started, a
+        // failed pairing (it would reopen the prompt) or a forgotten radio.
+        if (e is WebBluetoothConnectException &&
+            e.failure == WebBluetoothFailure.forgotten) {
+          _scanResults.clear();
+        }
         await disconnect(manual: true);
       } else if (isLinuxConnectFailure) {
         _appDebugLogService?.warn(
@@ -4380,10 +4461,13 @@ class MeshCoreConnector extends ChangeNotifier {
               : BluetoothDevice.fromId(_lastDeviceId!));
       if (device == null) return;
 
+      _bleAutoReconnectAttempt = true;
       try {
         await connect(device, displayName: _lastDeviceDisplayName);
       } catch (_) {
         _scheduleReconnect();
+      } finally {
+        _bleAutoReconnectAttempt = false;
       }
     });
     // The app bar shows a pending reconnect.
@@ -4549,8 +4633,18 @@ class MeshCoreConnector extends ChangeNotifier {
 
     if (!skipBleDeviceDisconnect) {
       try {
-        // Skip queued BLE operations so disconnect doesn't get stuck behind them.
-        await _device?.disconnect(queue: false);
+        final device = _device;
+        if (PlatformInfo.isWeb && device != null) {
+          // The plugin's disconnect waits for any call holding its lock (a
+          // pending connect or pairing prompt); the browser's disconnect
+          // returns at once and cancels them.
+          await FlutterBluePlusPlatform.instance.disconnect(
+            BmDisconnectRequest(remoteId: device.remoteId),
+          );
+        } else {
+          // Skip queued BLE operations so disconnect doesn't get stuck behind them.
+          await _device?.disconnect(queue: false);
+        }
       } catch (e) {
         _appDebugLogService?.warn('Disconnect error: $e', tag: 'BLE Connect');
       }
@@ -4655,12 +4749,18 @@ class MeshCoreConnector extends ChangeNotifier {
           withoutResponse: canWriteWithoutResponse,
         );
       }
-    } catch (_) {
+    } catch (error) {
       if (pendingAck != null) {
         _pendingGenericAckQueue.remove(pendingAck);
       }
       if (_activeTransport == MeshCoreTransportType.tcp) {
         unawaited(disconnect(manual: false));
+      } else if (PlatformInfo.isWeb &&
+          _activeTransport == MeshCoreTransportType.bluetooth &&
+          isConnected &&
+          _isWebLinkLostError(error)) {
+        _appDebugLogService?.warn('Link lost: $error', tag: 'BLE Connect');
+        _handleDisconnection();
       }
       rethrow;
     }
@@ -4696,6 +4796,55 @@ class MeshCoreConnector extends ChangeNotifier {
       unawaited(
         requestBatteryStatus(force: true).catchError(_logTimerSendError),
       );
+    });
+  }
+
+  /// Web Bluetooth reports a lost link only through failing calls.
+  bool _isWebLinkLostError(Object error) =>
+      error.toString().contains('GATT Server is disconnected');
+
+  /// Web only. Goes to the platform directly: the plugin's setNotifyValue()
+  /// holds its global lock while the browser shows a pairing prompt, and
+  /// leaves a listener behind on every call.
+  Future<bool> _startWebNotifications(BluetoothCharacteristic tx) {
+    return FlutterBluePlusPlatform.instance.setNotifyValue(
+      BmSetNotifyValueRequest(
+        remoteId: tx.remoteId,
+        primaryServiceUuid: tx.primaryServiceUuid,
+        serviceUuid: tx.serviceUuid,
+        characteristicUuid: tx.characteristicUuid,
+        instanceId: tx.instanceId,
+        forceIndications: false,
+        enable: true,
+      ),
+    );
+  }
+
+  /// Web only: the plugin reports no link loss (flutter_blue_plus issue
+  /// #1352). Starting notifications that are already on is answered by the
+  /// browser without radio traffic while the link is up, and fails at once
+  /// when it is gone.
+  void _scheduleWebLinkCheck() {
+    _webLinkCheckTimer = Timer(const Duration(seconds: 5), () async {
+      final tx = _txCharacteristic;
+      if (tx == null || !isConnected) return;
+      try {
+        await _startWebNotifications(tx);
+      } catch (error) {
+        if (!identical(tx, _txCharacteristic) || !isConnected) return;
+        if (_isWebLinkLostError(error)) {
+          _appDebugLogService?.warn('Link lost: $error', tag: 'BLE Connect');
+          _handleDisconnection();
+          return;
+        }
+        _appDebugLogService?.warn(
+          'Link check failed: $error',
+          tag: 'BLE Connect',
+        );
+      }
+      if (identical(tx, _txCharacteristic) && isConnected) {
+        _scheduleWebLinkCheck();
+      }
     });
   }
 
@@ -9948,6 +10097,8 @@ class MeshCoreConnector extends ChangeNotifier {
     _defaultFloodScopeKey = null;
     _stopBatteryPolling();
     _stopGpsLocationPolling();
+    _webLinkCheckTimer?.cancel();
+    _webLinkCheckTimer = null;
     _stopRadioStatsPolling();
     _latestRadioStats = null;
     radioStatsNotifier.value = null;
@@ -10297,6 +10448,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _reconnectTimer?.cancel();
     _batteryPollTimer?.cancel();
     _gpsLocationPollTimer?.cancel();
+    _webLinkCheckTimer?.cancel();
     _radioStatsPollTimer?.cancel();
     radioStatsNotifier.dispose();
     _receivedFramesController.close();

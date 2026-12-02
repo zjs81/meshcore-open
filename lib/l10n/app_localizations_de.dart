@@ -364,6 +364,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bluetooth ist im Browser nicht verfügbar. Verwenden Sie stattdessen eine USB-Verbindung.';
 
   @override
+  String get scanner_webNoAnswer =>
+      'Keine Antwort vom Funkgerät. Stellen Sie sicher, dass es eingeschaltet, in Reichweite und nicht mit einem anderen Gerät verbunden ist. Falls es zuvor mit diesem Gerät gekoppelt war, entfernen Sie es in den Bluetooth-Einstellungen des Systems und versuchen Sie es erneut.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'Die Kopplung wurde nicht abgeschlossen. Versuchen Sie es erneut und geben Sie die PIN des Funkgeräts ein, wenn das System danach fragt.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'Der Browser findet das Funkgerät nicht mehr. Tippen Sie auf Scannen und wählen Sie es erneut aus.';
+
+  @override
   String get device_quickSwitch => 'Schnellwechsel';
 
   @override

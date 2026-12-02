@@ -362,6 +362,18 @@ class AppLocalizationsBg extends AppLocalizations {
       'Функцията Bluetooth не е налична в браузъра. Моля, свържете се чрез USB вместо това.';
 
   @override
+  String get scanner_webNoAnswer =>
+      'Няма отговор от радиото. Уверете се, че е включено, в обхват и не е свързано с друго устройство. Ако преди е било сдвоено с това устройство, премахнете го от настройките за Bluetooth на системата и опитайте отново.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'Сдвояването не завърши. Опитайте отново и въведете PIN кода на радиото, когато системата го поиска.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'Браузърът вече не намира радиото. Докоснете „Сканирай“ и го изберете отново.';
+
+  @override
   String get device_quickSwitch => 'Бързо превключване';
 
   @override

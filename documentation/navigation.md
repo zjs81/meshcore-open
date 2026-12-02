@@ -32,7 +32,7 @@ Tapping a tab replaces the current screen with a subtle fade + slight horizontal
 
 - **Theme mode** is user-configurable in App Settings (System / Light / Dark) — not locked to system
 - **Language** can be overridden to one of 18 supported languages, or follow the system locale
-- On web, if a non-Chromium browser is detected, the app shows a `ChromeRequiredScreen` instead of Connect a radio (the web client needs Chrome for Web Serial USB)
+- On web, if a non-Chromium browser is detected, the app shows a `ChromeRequiredScreen` instead of Connect a radio (the web client needs Chrome for Web Bluetooth and Web Serial)
 
 ## Full Navigation Graph
 

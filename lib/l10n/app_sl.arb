@@ -2623,6 +2623,9 @@
     }
   },
   "scanner_bluetoothWebUnsupported": "Funkcija Bluetooth v brskalniku ni na voljo. Povežite se preko USB-ja namesto tega.",
+  "scanner_webNoAnswer": "Ni odgovora radia. Preverite, ali je vklopljen, v dosegu in ni povezan z drugo napravo. Če je bil prej seznanjen s to napravo, ga odstranite v sistemskih nastavitvah Bluetooth in poskusite znova.",
+  "scanner_webPairingFailed": "Seznanjanje se ni dokončalo. Poskusite znova in vnesite PIN radia, ko ga sistem zahteva.",
+  "scanner_webPickAgain": "Brskalnik radia ne najde več. Tapnite Skeniraj in ga znova izberite.",
   "map_searchHint": "Iščite ime ali ID vozlišča",
   "map_online": "V omrežju",
   "map_activity": "Dejavnost",

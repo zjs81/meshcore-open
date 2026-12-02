@@ -364,6 +364,18 @@ class AppLocalizationsSk extends AppLocalizations {
       'Funkcia Bluetooth nie je dostupná v prehliadači. Prepojte sa pomocou USB.';
 
   @override
+  String get scanner_webNoAnswer =>
+      'Rádio neodpovedá. Uistite sa, že je zapnuté, v dosahu a nie je pripojené k inému zariadeniu. Ak bolo predtým spárované s týmto zariadením, odstráňte ho v systémových nastaveniach Bluetooth a skúste to znova.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'Párovanie sa nedokončilo. Skúste to znova a zadajte PIN rádia, keď oň systém požiada.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'Prehliadač už rádio nevidí. Klepnite na Skenovať a vyberte ho znova.';
+
+  @override
   String get device_quickSwitch => 'Rýchle prepínač';
 
   @override

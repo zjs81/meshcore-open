@@ -42,7 +42,6 @@ class _ConnectSheet extends StatelessWidget {
     Navigator.of(context).pop();
     if (!hostContext.mounted) return;
     final transport = switch (lastRadio?.transport) {
-      _ when PlatformInfo.isWeb => MeshCoreTransportType.usb,
       LastRadio.transportUsb => MeshCoreTransportType.usb,
       LastRadio.transportTcp => MeshCoreTransportType.tcp,
       _ => MeshCoreTransportType.bluetooth,

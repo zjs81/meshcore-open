@@ -99,6 +99,23 @@ void main() {
     await _unmount(tester);
   });
 
+  testWidgets('on web, Choose a radio opens Bluetooth without a last USB '
+      'radio', (tester) async {
+    PlatformInfo.debugIsWebOverride = true;
+    addTearDown(() => PlatformInfo.debugIsWebOverride = null);
+    final connector = _FakeMeshCoreConnector();
+    await tester.pumpWidget(_buildTestApp(connector));
+
+    await _openConnectScreen(tester);
+
+    expect(
+      tester.widget<ConnectScreen>(find.byType(ConnectScreen)).initialTransport,
+      MeshCoreTransportType.bluetooth,
+    );
+    expect(find.byType(ScannerScreen), findsOneWidget);
+    await _unmount(tester);
+  });
+
   testWidgets('a TCP last radio opens the TCP tab', (tester) async {
     final connector = _FakeMeshCoreConnector()
       ..fakeLastRadio = _lastRadio(LastRadio.transportTcp);

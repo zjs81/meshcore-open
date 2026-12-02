@@ -361,6 +361,18 @@ class AppLocalizationsHu extends AppLocalizations {
       'A Bluetooth nem érhető el a böngészőben. Inkább csatlakoztasson USB-n keresztül.';
 
   @override
+  String get scanner_webNoAnswer =>
+      'Nincs válasz a rádiótól. Ellenőrizze, hogy be van-e kapcsolva, hatótávolságon belül van-e, és nincs-e más eszközhöz csatlakoztatva. Ha korábban párosítva volt ezzel az eszközzel, távolítsa el a rendszer Bluetooth-beállításaiból, majd próbálja újra.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'A párosítás nem fejeződött be. Próbálja újra, és adja meg a rádió PIN-kódját, amikor a rendszer kéri.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'A böngésző már nem találja a rádiót. Koppintson a Keresés elemre, és válassza ki újra.';
+
+  @override
   String get device_quickSwitch => 'Gyors váltás';
 
   @override

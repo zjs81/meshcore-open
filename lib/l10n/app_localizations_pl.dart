@@ -368,6 +368,18 @@ class AppLocalizationsPl extends AppLocalizations {
       'Bluetooth nie jest dostępny w przeglądarce. Połącz się przez USB.';
 
   @override
+  String get scanner_webNoAnswer =>
+      'Brak odpowiedzi z radia. Upewnij się, że jest włączone, w zasięgu i nie jest połączone z innym urządzeniem. Jeśli było wcześniej sparowane z tym urządzeniem, usuń je z ustawień Bluetooth systemu i spróbuj ponownie.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'Parowanie nie zostało ukończone. Spróbuj ponownie i wprowadź kod PIN radia, gdy system o niego poprosi.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'Przeglądarka nie widzi już radia. Naciśnij Przeskanuj i wybierz je ponownie.';
+
+  @override
   String get device_quickSwitch => 'Szybka zmiana';
 
   @override

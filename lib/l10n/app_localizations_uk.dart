@@ -363,6 +363,18 @@ class AppLocalizationsUk extends AppLocalizations {
       'Bluetooth недоступний у браузері. Підключіться через USB.';
 
   @override
+  String get scanner_webNoAnswer =>
+      'Немає відповіді від радіо. Переконайтеся, що воно увімкнене, у зоні досяжності та не підключене до іншого пристрою. Якщо раніше його було спарено з цим пристроєм, видаліть його в системних налаштуваннях Bluetooth і спробуйте ще раз.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'Спарювання не завершилося. Спробуйте ще раз і введіть PIN-код радіо, коли система його запитає.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'Браузер більше не бачить радіо. Натисніть «Сканувати» й виберіть його знову.';
+
+  @override
   String get device_quickSwitch => 'Швидке перемикання';
 
   @override

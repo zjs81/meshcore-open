@@ -340,6 +340,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanner_bluetoothWebUnsupported => '浏览器不支持蓝牙，请改用 USB 连接。';
 
   @override
+  String get scanner_webNoAnswer =>
+      '无线电无响应。请确保其已开机、在通信范围内，且未连接到其他设备。如果它之前曾与此设备配对，请在系统的蓝牙设置中将其移除，然后重试。';
+
+  @override
+  String get scanner_webPairingFailed => '配对未完成。请重试，并在系统要求时输入无线电的 PIN 码。';
+
+  @override
+  String get scanner_webPickAgain => '浏览器已找不到该无线电。请点击“扫描”并重新选择。';
+
+  @override
   String get device_quickSwitch => '快速切换';
 
   @override

@@ -361,6 +361,18 @@ class AppLocalizationsCs extends AppLocalizations {
       'Bluetooth není v prohlížeči dostupný. Připojte se místo toho přes USB.';
 
   @override
+  String get scanner_webNoAnswer =>
+      'Rádio neodpovídá. Ujistěte se, že je zapnuté, v dosahu a není připojené k jinému zařízení. Pokud bylo dříve spárováno s tímto zařízením, odeberte ho v systémovém nastavení Bluetooth a zkuste to znovu.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'Párování nebylo dokončeno. Zkuste to znovu a až o to systém požádá, zadejte PIN rádia.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'Prohlížeč už rádio nevidí. Klepněte na Skenovat a vyberte ho znovu.';
+
+  @override
   String get device_quickSwitch => 'Rychlé přepnutí';
 
   @override

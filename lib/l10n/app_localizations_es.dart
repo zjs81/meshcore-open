@@ -363,6 +363,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'La funcionalidad Bluetooth no está disponible en el navegador. Conéctese mediante USB en su lugar.';
 
   @override
+  String get scanner_webNoAnswer =>
+      'Sin respuesta de la radio. Comprueba que esté encendida, dentro del alcance y que no esté conectada a otro dispositivo. Si ya se emparejó con este dispositivo, elimínala de la configuración de Bluetooth del sistema y vuelve a intentarlo.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'El emparejamiento no se completó. Vuelve a intentarlo e introduce el PIN de la radio cuando el sistema lo pida.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'El navegador ya no encuentra la radio. Pulsa Escanear y vuelve a seleccionarla.';
+
+  @override
   String get device_quickSwitch => 'Cambiar rápidamente';
 
   @override

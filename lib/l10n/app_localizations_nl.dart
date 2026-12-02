@@ -361,6 +361,18 @@ class AppLocalizationsNl extends AppLocalizations {
       'Bluetooth is niet beschikbaar in de browser. Verbind in plaats daarvan via USB.';
 
   @override
+  String get scanner_webNoAnswer =>
+      'Geen antwoord van de radio. Controleer of hij aan staat, binnen bereik is en niet met een ander apparaat is verbonden. Als hij eerder met dit apparaat was gekoppeld, verwijder hem dan uit de Bluetooth-instellingen van het systeem en probeer het opnieuw.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'Het koppelen is niet voltooid. Probeer het opnieuw en voer de PIN van de radio in wanneer het systeem erom vraagt.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'De browser kan de radio niet meer vinden. Tik op Scannen en kies hem opnieuw.';
+
+  @override
   String get device_quickSwitch => 'Snel wisselen';
 
   @override

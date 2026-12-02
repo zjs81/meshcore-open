@@ -359,6 +359,18 @@ class AppLocalizationsSv extends AppLocalizations {
       'Bluetooth är inte tillgängligt i webbläsaren. Anslut istället via USB.';
 
   @override
+  String get scanner_webNoAnswer =>
+      'Inget svar från radion. Kontrollera att den är påslagen, inom räckhåll och inte ansluten till en annan enhet. Om den har parkopplats med den här enheten tidigare, ta bort den i systemets Bluetooth-inställningar och försök igen.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'Parkopplingen slutfördes inte. Försök igen och ange radions PIN när systemet ber om den.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'Webbläsaren hittar inte längre radion. Tryck på Skanna och välj den igen.';
+
+  @override
   String get device_quickSwitch => 'Snabb växling';
 
   @override

@@ -362,6 +362,18 @@ class AppLocalizationsSl extends AppLocalizations {
       'Funkcija Bluetooth v brskalniku ni na voljo. Povežite se preko USB-ja namesto tega.';
 
   @override
+  String get scanner_webNoAnswer =>
+      'Ni odgovora radia. Preverite, ali je vklopljen, v dosegu in ni povezan z drugo napravo. Če je bil prej seznanjen s to napravo, ga odstranite v sistemskih nastavitvah Bluetooth in poskusite znova.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'Seznanjanje se ni dokončalo. Poskusite znova in vnesite PIN radia, ko ga sistem zahteva.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'Brskalnik radia ne najde več. Tapnite Skeniraj in ga znova izberite.';
+
+  @override
   String get device_quickSwitch => 'Hitro preklop';
 
   @override

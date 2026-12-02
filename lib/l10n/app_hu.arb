@@ -2754,6 +2754,9 @@
     }
   },
   "scanner_bluetoothWebUnsupported": "A Bluetooth nem érhető el a böngészőben. Inkább csatlakoztasson USB-n keresztül.",
+  "scanner_webNoAnswer": "Nincs válasz a rádiótól. Ellenőrizze, hogy be van-e kapcsolva, hatótávolságon belül van-e, és nincs-e más eszközhöz csatlakoztatva. Ha korábban párosítva volt ezzel az eszközzel, távolítsa el a rendszer Bluetooth-beállításaiból, majd próbálja újra.",
+  "scanner_webPairingFailed": "A párosítás nem fejeződött be. Próbálja újra, és adja meg a rádió PIN-kódját, amikor a rendszer kéri.",
+  "scanner_webPickAgain": "A böngésző már nem találja a rádiót. Koppintson a Keresés elemre, és válassza ki újra.",
   "map_online": "Online",
   "map_searchHint": "Keresés a csomópont nevében vagy azonosítójában",
   "map_activity": "Tevékenység",

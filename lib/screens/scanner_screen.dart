@@ -172,23 +172,45 @@ class _ScannerScreenState extends State<ScannerScreen> {
   }
 
   void _toggleScan(MeshCoreConnector connector) {
-    if (PlatformInfo.isWeb) {
-      // flutter_blue_plus has no web backend, so a BLE scan silently no-ops in
-      // the browser. Tell the user instead of leaving them staring at a button.
-      showDismissibleSnackBar(
-        context,
-        content: Text(context.l10n.scanner_bluetoothWebUnsupported),
-      );
-      return;
-    }
     if (connector.state == MeshCoreConnectionState.scanning) {
       connector.stopScan();
+    } else if (PlatformInfo.isWeb) {
+      unawaited(_pickWebRadio(connector));
     } else {
       unawaited(
         connector.startScan().catchError((e) {
           appLogger.warn('startScan error: $e', tag: 'ScannerScreen');
         }),
       );
+    }
+  }
+
+  Future<void> _pickWebRadio(MeshCoreConnector connector) async {
+    if (connector.state != MeshCoreConnectionState.disconnected) return;
+    // False without Web Bluetooth in the browser or without an adapter.
+    if (!await FlutterBluePlus.isSupported) {
+      if (mounted) {
+        showDismissibleSnackBar(
+          context,
+          content: Text(context.l10n.scanner_bluetoothWebUnsupported),
+        );
+      }
+      return;
+    }
+    try {
+      await connector.startScan();
+    } catch (e) {
+      if (mounted) {
+        showDismissibleSnackBar(
+          context,
+          content: Text(context.l10n.scanner_connectionFailed(e.toString())),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        );
+      }
+      return;
+    }
+    if (mounted && connector.scanResults.isNotEmpty) {
+      await _connectToDevice(context, connector, connector.scanResults.first);
     }
   }
 
@@ -223,13 +245,16 @@ class _ScannerScreenState extends State<ScannerScreen> {
           index: index,
           child: DeviceTile(
             name: name.isNotEmpty ? name : context.l10n.common_unknownDevice,
-            id: deviceId,
+            // Web Bluetooth gives an opaque per-site id and no signal reading.
+            id: PlatformInfo.isWeb ? null : deviceId,
             icon: Icons.router,
-            rssi: result.rssi,
+            rssi: PlatformInfo.isWeb ? null : result.rssi,
             isConnecting: isConnecting && _connectingDeviceId == deviceId,
             onTap: isConnecting
                 ? null
-                : () => _connectToDevice(context, connector, result),
+                // The page's context: on web a failed connect can remove
+                // this entry before the message is shown.
+                : () => _connectToDevice(this.context, connector, result),
           ),
         );
       },
@@ -272,9 +297,21 @@ class _ScannerScreenState extends State<ScannerScreen> {
         return;
       }
       if (context.mounted) {
+        final l10n = context.l10n;
         showDismissibleSnackBar(
           context,
-          content: Text(context.l10n.scanner_connectionFailed(e.toString())),
+          content: Text(switch (e) {
+            WebBluetoothConnectException(
+              failure: WebBluetoothFailure.noAnswer,
+            ) =>
+              l10n.scanner_webNoAnswer,
+            WebBluetoothConnectException(
+              failure: WebBluetoothFailure.forgotten,
+            ) =>
+              l10n.scanner_webPickAgain,
+            WebBluetoothConnectException() => l10n.scanner_webPairingFailed,
+            _ => l10n.scanner_connectionFailed(e.toString()),
+          }),
           backgroundColor: Theme.of(context).colorScheme.error,
         );
       }

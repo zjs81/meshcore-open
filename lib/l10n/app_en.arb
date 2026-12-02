@@ -171,6 +171,18 @@
   "scanner_getNodeAction": "Get one here",
   "scanner_getNodeDisclosure": "Affiliate link: each purchase supports MeshCore Open.",
   "scanner_bluetoothWebUnsupported": "Bluetooth isn't available in the browser. Connect over USB instead.",
+  "scanner_webNoAnswer": "No answer from the radio. Make sure it is on, in range and not connected to another device. If it was paired with this device before, remove it from the system's Bluetooth settings and try again.",
+  "@scanner_webNoAnswer": {
+    "description": "Web Bluetooth: the radio did not answer the connection within 15 seconds."
+  },
+  "scanner_webPairingFailed": "Pairing didn't finish. Try again and enter the radio's PIN when the system asks for it.",
+  "@scanner_webPairingFailed": {
+    "description": "Web Bluetooth: pairing with the radio was cancelled, failed or took longer than 60 seconds."
+  },
+  "scanner_webPickAgain": "The browser lost track of the radio. Tap Scan and pick it again.",
+  "@scanner_webPickAgain": {
+    "description": "Web Bluetooth: the browser no longer knows the radio picked earlier (Chrome on macOS forgets it once the link is down if it has not heard it advertise for 3 minutes), so only a new Scan finds it."
+  },
   "device_quickSwitch": "Quick switch",
   "device_meshcore": "MeshCore",
   "settings_title": "Settings",

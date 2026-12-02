@@ -745,6 +745,24 @@ abstract class AppLocalizations {
   /// **'Bluetooth isn\'t available in the browser. Connect over USB instead.'**
   String get scanner_bluetoothWebUnsupported;
 
+  /// Web Bluetooth: the radio did not answer the connection within 15 seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from the radio. Make sure it is on, in range and not connected to another device. If it was paired with this device before, remove it from the system\'s Bluetooth settings and try again.'**
+  String get scanner_webNoAnswer;
+
+  /// Web Bluetooth: pairing with the radio was cancelled, failed or took longer than 60 seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing didn\'t finish. Try again and enter the radio\'s PIN when the system asks for it.'**
+  String get scanner_webPairingFailed;
+
+  /// Web Bluetooth: the browser no longer knows the radio picked earlier (Chrome on macOS forgets it once the link is down if it has not heard it advertise for 3 minutes), so only a new Scan finds it.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser lost track of the radio. Tap Scan and pick it again.'**
+  String get scanner_webPickAgain;
+
   /// No description provided for @device_quickSwitch.
   ///
   /// In en, this message translates to:

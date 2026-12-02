@@ -346,6 +346,18 @@ class AppLocalizationsJa extends AppLocalizations {
       'ブラウザでは Bluetooth は利用できません。代わりに USB で接続してください。';
 
   @override
+  String get scanner_webNoAnswer =>
+      '無線機から応答がありません。電源が入っていて、通信範囲内にあり、他のデバイスに接続されていないことを確認してください。以前にこのデバイスとペアリングしたことがある場合は、システムの Bluetooth 設定から削除してもう一度お試しください。';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'ペアリングが完了しませんでした。もう一度お試しください。システムから求められたら、無線機の PIN を入力してください。';
+
+  @override
+  String get scanner_webPickAgain =>
+      'ブラウザが無線機を見失いました。「スキャン」をタップして、もう一度選択してください。';
+
+  @override
   String get device_quickSwitch => 'クイックスイッチ';
 
   @override
