@@ -129,7 +129,7 @@ class _CommunityQrScannerScreenState extends State<CommunityQrScannerScreen> {
         showDismissibleSnackBar(
           context,
           content: Text(context.l10n.channels_invalidQrCode),
-          backgroundColor: MeshPalette.alert,
+          backgroundColor: Theme.of(context).colorScheme.tertiary,
         );
       }
     } finally {
@@ -259,7 +259,6 @@ class _CommunityQrScannerScreenState extends State<CommunityQrScannerScreen> {
     showDismissibleSnackBar(
       context,
       content: Text(context.l10n.channels_channelAdded(name)),
-      backgroundColor: MeshPalette.signal,
     );
     Navigator.pop(context);
     return true;
@@ -509,7 +508,6 @@ class _CommunityQrScannerScreenState extends State<CommunityQrScannerScreen> {
       showDismissibleSnackBar(
         context,
         content: Text(context.l10n.community_joined(community.name)),
-        backgroundColor: MeshPalette.signal,
       );
 
       // Return to previous screen

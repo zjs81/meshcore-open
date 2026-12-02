@@ -28,7 +28,7 @@ void showInvalidQrSnackBar(BuildContext context, String message) {
   showDismissibleSnackBar(
     context,
     content: Text(message),
-    backgroundColor: MeshPalette.warn,
+    backgroundColor: Theme.of(context).colorScheme.tertiary,
     duration: const Duration(seconds: 2),
   );
 }

@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 import '../connector/meshcore_connector.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
-import '../theme/mesh_theme.dart';
 import '../utils/contact_qr.dart';
 import '../widgets/adaptive_app_bar_title.dart';
 import '../widgets/qr_scanner_widget.dart';
@@ -148,7 +147,7 @@ class _ContactQrScannerScreenState extends State<ContactQrScannerScreen> {
         showDismissibleSnackBar(
           context,
           content: Text(context.l10n.contacts_noQrCodeFound),
-          backgroundColor: MeshPalette.warn,
+          backgroundColor: Theme.of(context).colorScheme.tertiary,
           duration: const Duration(seconds: 2),
         );
       }
@@ -209,7 +208,7 @@ class _ContactQrScannerScreenState extends State<ContactQrScannerScreen> {
     showDismissibleSnackBar(
       context,
       content: Text(context.l10n.contacts_qrGalleryFailed),
-      backgroundColor: MeshPalette.warn,
+      backgroundColor: Theme.of(context).colorScheme.error,
       duration: const Duration(seconds: 2),
     );
   }

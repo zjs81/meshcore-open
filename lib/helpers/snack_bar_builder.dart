@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/mesh_ui.dart';
+
 // showDismissibleSnackBar shows  a [SnackBar] with tap to dismiss
 // all other properties are default and optional
 void showDismissibleSnackBar(
@@ -41,12 +43,27 @@ void showDismissibleSnackBar(
   // Replace rather than queue: rapid actions (adding ten contacts) would
   // otherwise leave a backlog the user has to dismiss one by one.
   messenger.clearSnackBars();
+  // The theme's text colour suits its own background. On a caller's
+  // background aim for 7:1; where that is out of reach readableAccent falls
+  // back to black or white, which never drops below 4.5:1.
+  final textColor = backgroundColor == null
+      ? null
+      : readableAccent(
+          Theme.of(context).colorScheme.onSurface,
+          backgroundColor,
+          minContrast: 7,
+        );
   messenger.showSnackBar(
     SnackBar(
       key: key,
       content: GestureDetector(
         onTap: () => messenger.hideCurrentSnackBar(),
-        child: content,
+        child: textColor == null
+            ? content
+            : DefaultTextStyle.merge(
+                style: TextStyle(color: textColor),
+                child: content,
+              ),
       ),
       backgroundColor: backgroundColor,
       elevation: elevation,

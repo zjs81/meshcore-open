@@ -25,7 +25,7 @@ The source of truth is `lib/theme/mesh_theme.dart` (theme), `lib/widgets/mesh_ui
 | Borders and dividers | `scheme.outlineVariant` (card borders, dividers); `scheme.outline` (stronger: outlined buttons, input border) |
 | Accent, selection, primary actions | `scheme.primary` / `onPrimary` |
 | Destructive or error | `scheme.error`; banners use `errorContainer` / `onErrorContainer` |
-| Warning | `scheme.tertiary` (amber), or `MeshPalette.warn` |
+| Warning | `scheme.tertiary` (amber), or `MeshPalette.warn` (not for snackbars) |
 | Good / bad signal | `MeshTheme.snrColor(snr, blocked:)`; `MeshPalette.signal`, `.warn`, `.alert` for status ramps (e.g. battery in `repeater_status_screen.dart`) |
 | Own chat bubbles | `MeshBubbleTheme.of(context)` |
 | Map overlays and markers | `MapPalette`, `MeshMapTheme.of(context)`; line-of-sight charts use `LosPalette` |
@@ -38,6 +38,7 @@ Rules:
 - Do not use raw `Colors.red`, `Colors.grey[600]` and so on for UI chrome.
 - Status colours (`error`, `tertiary`, `secondary`) are copied from the stock scheme of the same brightness in `fromCustom`, so they keep their meaning in custom themes.
 - `StatusChip` shows how to colour a status: the label keeps `onSurface`, and only the dot or icon carries the colour.
+- Snackbars use the theme background. The only other backgrounds are `scheme.error` for a failed action and `scheme.tertiary` for a warning (nothing failed, but the user has to act: reboot to apply, try another QR code); never `Colors.*` or `MeshPalette.*`. On those two, `showDismissibleSnackBar` keeps the text readable (at least 4.5:1), so pass a plain `Text`: no text colour of your own, and no icon, action or close icon, which it does not recolour.
 
 Custom, preset and holiday themes (colours, icons, map markers, chat backgrounds) are described in [themes.md](themes.md). Use `ThemedIcon(ThemeIconSlot.…)` for the icons a theme can replace (tabs, send, settings, node avatars).
 
@@ -149,7 +150,7 @@ Icon sizes in use: 24 for tile and banner icons, 20 for menu icons and small act
 | Radio offline on a remote-node screen | `RadioDisconnectedBanner` | Renders nothing while connected |
 | Card the user can close | `GetNodeBanner` (bottom of Connect a radio) | Close `IconButton` (`common_close` tooltip) at the end of the title row; closing hides it with `RevealOnEnable` until the page closes. At most 40 % of the screen height, scrolling inside at large text; hidden on screens under 480 dp tall (a landscape phone) |
 | Progress bar | `MeshProgressBar`; `MeshProgressAppBarBottom` as an app bar `bottom`; `SyncProgressAppBarBottom` for the app syncs, with `busy: true` while the screen waits for the radio (Settings actions) (`widgets/sync_progress_overlay.dart`) | See [Progress bars](#progress-bars) |
-| Toast message | `showDismissibleSnackBar(context, content: Text(...))` | Tap to dismiss, replaces the current snackbar, safe after an async gap |
+| Toast message | `showDismissibleSnackBar(context, content: Text(...))` | Tap to dismiss, replaces the current snackbar, safe after an async gap. Theme background; it may use `scheme.error` for a failure or `scheme.tertiary` for a warning (see [Colour and theme](#2-colour-and-theme)) |
 | List item entrance | `ListEntrance(index:)` | Optional. Plays only for rows built while the list is at rest at the top; rows scrolled into view appear at once |
 
 **Buttons.** Theme shapes are all pill-shaped. In use:
