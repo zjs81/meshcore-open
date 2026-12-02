@@ -25,9 +25,13 @@ final _l10n = lookupAppLocalizations(const Locale('en'));
 
 class _Connector extends MeshCoreConnector {
   bool connected = true;
+  bool reconnecting = false;
 
   @override
   bool get isConnected => connected;
+
+  @override
+  bool get isAutoReconnectScheduled => reconnecting;
 }
 
 class _Harness {
@@ -591,6 +595,23 @@ void main() {
     expect(bubbleColor(), scheme.surfaceContainerLow);
   });
 
+  testWidgets('offline bar says when the app is reconnecting', (tester) async {
+    final h = await _harness(tester);
+    h.connector.connected = false;
+    await tester.pumpWidget(_app(h));
+    await tester.pumpAndSettle();
+    expect(find.text(_l10n.common_connect), findsOneWidget);
+    expect(find.text(_l10n.appBar_reconnecting), findsNothing);
+
+    h.connector.reconnecting = true;
+    h.connector.notifyListeners();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.text(_l10n.chat_composerOffline), findsOneWidget);
+    expect(find.text(_l10n.appBar_reconnecting), findsOneWidget);
+    expect(find.text(_l10n.common_connect), findsNothing);
+  });
+
   testWidgets('offline bar uses the same bubble and height as the composer', (
     tester,
   ) async {
@@ -683,6 +704,11 @@ void main() {
         h.connector.connected = false;
         h.connector.notifyListeners();
         await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        h.connector.reconnecting = true;
+        h.connector.notifyListeners();
+        await tester.pump(const Duration(milliseconds: 100));
         expect(tester.takeException(), isNull);
       });
     }

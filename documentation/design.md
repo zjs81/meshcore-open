@@ -172,7 +172,7 @@ Icon sizes in use: 24 for tile and banner icons, 20 for menu icons and small act
 - Bubble: radius `kComposerBubbleRadius` (20), no outline, `surfaceContainerHigh` fill, or the incoming-bubble colour (`MessageBubbleColors`, `surfaceContainerLow`) over a background. One line is 48 tall; the field grows to `kComposerMaxLines` (5), fewer when large text and the keyboard leave little room, then scrolls. Buttons stay bottom-aligned.
 - Inside the bubble: a reply quote at the top (`ChatComposerQuote`: 4px leading bar in `primary`, title, one-line content, ✕), the field or the GIF preview, the translate button on the right, and the byte counter bottom-right only past 70 % of the limit (`ByteCountedTextField(counterOnlyNearLimit: true)`).
 - One round button beside the bubble, 44 drawn in a 48 touch target: `+` (the action menu) while the field is empty, Send in `primary` once there is text. The swap fades and scales for 150 ms, instantly when `MediaQuery.disableAnimations` is set.
-- Offline, `OfflineComposerBar` uses the same panel, bubble and height, with Connect in place of the round button (below the bubble on narrow or large-text layouts).
+- Offline, `OfflineComposerBar` uses the same panel, bubble and height, with Connect in place of the round button (below the bubble on narrow or large-text layouts). `ConnectButton` itself shows the "Reconnecting…" chip (spinner and label, or the spinner alone in a narrow app bar, on a `surfaceContainerHigh` pill, readable over a chat background) while a connect or an automatic reconnect is under way, in the app bar and in this bar alike.
 - Full-width strips that are not part of the draft (image send progress) go in `header`, above the bubble.
 
 ### Reveal on enable
