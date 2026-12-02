@@ -103,6 +103,7 @@ A live QR scanner view with instruction text overlay.
   - Names longer than the radio's 31-byte limit are shortened
   - The optional `region_scope` parameter is not applied; set the channel's region manually afterwards
 - Invalid QR: shows an orange error snackbar
+- Valid QR but the add fails (the radio write for a channel, or saving a community): shows a red error snackbar; the scanner stays open
 
 ---
 

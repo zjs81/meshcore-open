@@ -2303,6 +2303,10 @@ class AppLocalizationsHu extends AppLocalizations {
       'Nem MeshCore csatorna vagy közösség QR-kódja';
 
   @override
+  String get channels_qrAddFailed =>
+      'Nem sikerült hozzáadni a csatornát vagy csatlakozni a közösséghez';
+
+  @override
   String get channels_joinChannelTitle => 'Csatlakozás csatornához';
 
   @override

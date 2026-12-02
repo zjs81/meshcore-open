@@ -2196,6 +2196,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get channels_invalidQrCode => 'MeshCore 채널 또는 커뮤니티 QR 코드가 아닙니다';
 
   @override
+  String get channels_qrAddFailed => '채널을 추가하거나 커뮤니티에 참여하지 못했습니다';
+
+  @override
   String get channels_joinChannelTitle => '채널 참여';
 
   @override

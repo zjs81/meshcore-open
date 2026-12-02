@@ -2313,6 +2313,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kein MeshCore-Kanal- oder Community-QR-Code';
 
   @override
+  String get channels_qrAddFailed =>
+      'Hinzufügen des Kanals oder Beitritt zur Community fehlgeschlagen';
+
+  @override
   String get channels_joinChannelTitle => 'Kanal beitreten';
 
   @override

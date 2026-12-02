@@ -2166,6 +2166,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get channels_invalidQrCode => '不是 MeshCore 频道或社区二维码';
 
   @override
+  String get channels_qrAddFailed => '无法添加频道或加入社区';
+
+  @override
   String get channels_joinChannelTitle => '加入频道';
 
   @override

@@ -336,6 +336,7 @@
   "channels_scanQrCodeDesc": "Присоединитесь к каналу или сообществу по QR-коду.",
   "channels_scanQrInstructions": "Наведите камеру на QR-код канала или сообщества",
   "channels_invalidQrCode": "Это не QR-код канала или сообщества MeshCore",
+  "channels_qrAddFailed": "Не удалось добавить канал или присоединиться к сообществу",
   "channels_joinChannelTitle": "Присоединиться к каналу",
   "channels_joinChannelConfirm": "Добавить «{name}» на ваше радио?",
   "@channels_joinChannelConfirm": {

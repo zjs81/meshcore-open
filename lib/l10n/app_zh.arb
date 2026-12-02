@@ -3368,6 +3368,7 @@
   "channels_scanQrCodeDesc": "通过二维码加入频道或社区。",
   "channels_scanQrInstructions": "将相机对准频道或社区二维码",
   "channels_invalidQrCode": "不是 MeshCore 频道或社区二维码",
+  "channels_qrAddFailed": "无法添加频道或加入社区",
   "channels_joinChannelTitle": "加入频道",
   "channels_joinChannelConfirm": "将 \"{name}\" 添加到你的无线电？",
   "@channels_joinChannelConfirm": {

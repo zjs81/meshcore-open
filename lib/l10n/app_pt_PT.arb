@@ -638,6 +638,7 @@
   "channels_scanQrCodeDesc": "Aderir a um canal ou comunidade através do código QR.",
   "channels_scanQrInstructions": "Aponte a câmara para um código QR de canal ou comunidade",
   "channels_invalidQrCode": "Não é um código QR de canal ou comunidade MeshCore",
+  "channels_qrAddFailed": "Falha ao adicionar o canal ou entrar na comunidade",
   "channels_joinChannelTitle": "Aderir ao canal",
   "channels_joinChannelConfirm": "Adicionar \"{name}\" ao seu rádio?",
   "channels_alreadyOnRadio": "\"{name}\" já está no seu rádio",

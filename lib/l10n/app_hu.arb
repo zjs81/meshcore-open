@@ -636,6 +636,7 @@
   "channels_scanQrCodeDesc": "Csatlakozz csatornához vagy közösséghez a QR-kódja alapján.",
   "channels_scanQrInstructions": "Irányítsd a kamerát egy csatorna vagy közösség QR-kódjára",
   "channels_invalidQrCode": "Nem MeshCore csatorna vagy közösség QR-kódja",
+  "channels_qrAddFailed": "Nem sikerült hozzáadni a csatornát vagy csatlakozni a közösséghez",
   "channels_joinChannelTitle": "Csatlakozás csatornához",
   "channels_joinChannelConfirm": "Hozzáadod a(z) \"{name}\" csatornát a rádiódhoz?",
   "@channels_joinChannelConfirm": {

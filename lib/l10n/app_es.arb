@@ -3497,6 +3497,7 @@
   "channels_scanQrCodeDesc": "Únete a un canal o comunidad con su código QR.",
   "channels_scanQrInstructions": "Apunta la cámara a un código QR de canal o comunidad",
   "channels_invalidQrCode": "No es un código QR de canal o comunidad de MeshCore",
+  "channels_qrAddFailed": "No se pudo añadir el canal ni unirse a la comunidad",
   "channels_joinChannelTitle": "Unirse al canal",
   "channels_joinChannelConfirm": "¿Añadir \"{name}\" a tu radio?",
   "@channels_joinChannelConfirm": {

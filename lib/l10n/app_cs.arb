@@ -969,6 +969,7 @@
   "channels_scanQrCodeDesc": "Připojte se ke kanálu nebo komunitě pomocí QR kódu.",
   "channels_scanQrInstructions": "Namiřte fotoaparát na QR kód kanálu nebo komunity",
   "channels_invalidQrCode": "Toto není QR kód kanálu ani komunity MeshCore",
+  "channels_qrAddFailed": "Nepodařilo se přidat kanál nebo se připojit ke komunitě",
   "channels_joinChannelTitle": "Připojit se ke kanálu",
   "channels_joinChannelConfirm": "Přidat „{name}“ do vašeho rádia?",
   "@channels_joinChannelConfirm": {

@@ -1698,6 +1698,7 @@
   "channels_scanQrCodeDesc": "Einem Kanal oder einer Community per QR-Code beitreten.",
   "channels_scanQrInstructions": "Kamera auf einen Kanal- oder Community-QR-Code richten",
   "channels_invalidQrCode": "Kein MeshCore-Kanal- oder Community-QR-Code",
+  "channels_qrAddFailed": "Hinzufügen des Kanals oder Beitritt zur Community fehlgeschlagen",
   "channels_joinChannelTitle": "Kanal beitreten",
   "channels_joinChannelConfirm": "\"{name}\" zu Ihrem Funkgerät hinzufügen?",
   "@channels_joinChannelConfirm": {

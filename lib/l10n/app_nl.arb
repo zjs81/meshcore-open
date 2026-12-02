@@ -1625,6 +1625,7 @@
   "channels_scanQrCodeDesc": "Word lid van een kanaal of community via de QR-code.",
   "channels_scanQrInstructions": "Richt de camera op een kanaal- of community-QR-code",
   "channels_invalidQrCode": "Geen MeshCore-kanaal- of community-QR-code",
+  "channels_qrAddFailed": "Kanaal toevoegen of deelnemen aan community mislukt",
   "channels_joinChannelTitle": "Lid worden van kanaal",
   "channels_joinChannelConfirm": "\"{name}\" aan je radio toevoegen?",
   "@channels_joinChannelConfirm": {

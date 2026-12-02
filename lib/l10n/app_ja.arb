@@ -3497,6 +3497,7 @@
   "channels_scanQrCodeDesc": "QRコードからチャンネルまたはコミュニティに参加します。",
   "channels_scanQrInstructions": "チャンネルまたはコミュニティのQRコードにカメラを向けてください",
   "channels_invalidQrCode": "MeshCoreのチャンネルまたはコミュニティのQRコードではありません",
+  "channels_qrAddFailed": "チャンネルの追加またはコミュニティへの参加に失敗しました",
   "channels_joinChannelTitle": "チャンネルに参加",
   "channels_joinChannelConfirm": "「{name}」をラジオに追加しますか？",
   "@channels_joinChannelConfirm": {
