@@ -1482,6 +1482,20 @@ class AppLocalizationsSk extends AppLocalizations {
       'Povolenie upozornení bolo odmietnuté';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Zablokované v tomto prehliadači. Povoľte upozornenia pre túto stránku v nastaveniach prehliadača';
+
+  @override
+  String get notificationHint_title => 'Dostávajte upozornenia na nové správy';
+
+  @override
+  String get notificationHint_body =>
+      'Prehliadač vás požiada o povolenie upozornení';
+
+  @override
+  String get notificationHint_turnOn => 'Zapnúť';
+
+  @override
   String get appSettings_notificationsEnabled => 'Upozornenia povolené';
 
   @override

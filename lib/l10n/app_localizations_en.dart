@@ -1464,6 +1464,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Notification permission denied';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Blocked in this browser. Allow notifications for this site in the browser settings';
+
+  @override
+  String get notificationHint_title => 'Get notified of new messages';
+
+  @override
+  String get notificationHint_body =>
+      'Your browser will ask you to allow notifications';
+
+  @override
+  String get notificationHint_turnOn => 'Turn on';
+
+  @override
   String get appSettings_notificationsEnabled => 'Notifications enabled';
 
   @override

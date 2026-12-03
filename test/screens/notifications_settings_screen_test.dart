@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,6 +20,60 @@ import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/mesh_nav_tile.dart';
 import 'package:meshcore_open/widgets/mesh_ui.dart';
 import 'package:meshcore_open/widgets/settings_reveal.dart';
+
+import '../services/fake_web_notifications_plugin.dart';
+
+Future<FakeWebNotificationsPlugin> _useWebPlugin(
+  WebNotificationPermission status, {
+  bool supported = true,
+  WebNotificationPermission answer = WebNotificationPermission.granted,
+}) async {
+  final web = FakeWebNotificationsPlugin(
+    status: status,
+    supported: supported,
+    answer: answer,
+  );
+  NotificationService().webPluginForTest = web;
+  await NotificationService().initialize();
+  return web;
+}
+
+Future<void> _pumpAppSettingsScreen(
+  WidgetTester tester,
+  AppSettingsService settings,
+) async {
+  tester.view.physicalSize = const Size(800, 4000);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+
+  final connector = MeshCoreConnector();
+  final translation = TranslationService(settings);
+  final uploads = NetworkMapUploadService(
+    connector: connector,
+    settings: settings,
+  );
+  addTearDown(connector.dispose);
+  addTearDown(translation.dispose);
+  addTearDown(uploads.dispose);
+
+  await tester.pumpWidget(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: settings),
+        ChangeNotifierProvider.value(value: connector),
+        ChangeNotifierProvider.value(value: translation),
+        ChangeNotifierProvider.value(value: uploads),
+      ],
+      child: MaterialApp(
+        theme: MeshTheme.light(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const AppSettingsScreen(),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
 
 Future<AppSettingsService> _createSettingsService({
   bool notificationsEnabled = true,
@@ -37,6 +93,7 @@ Widget _buildSectionTestApp({
   required AppSettingsService settings,
   ThemeData? theme,
   double textScale = 1.0,
+  Locale? locale,
   Future<bool> Function()? hasPermission,
   Future<bool> Function()? requestPermission,
 }) {
@@ -44,6 +101,7 @@ Widget _buildSectionTestApp({
     value: settings,
     child: MaterialApp(
       theme: theme ?? MeshTheme.light(),
+      locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       builder: (context, child) => MediaQuery(
@@ -455,6 +513,271 @@ void main() {
       expect(find.text(l10n.appSettings_messageNotifications), findsNothing);
     },
   );
+
+  group('web', () {
+    testWidgets(
+      'never asked: switch off with the normal subtitle, tap asks the browser',
+      (tester) async {
+        final settings = await _createSettingsService();
+        final web = await _useWebPlugin(
+          WebNotificationPermission.defaultPermissions,
+        );
+
+        await tester.pumpWidget(_buildSectionTestApp(settings: settings));
+        await tester.pumpAndSettle();
+
+        final context = tester.element(
+          find.byType(NotificationsSettingsSection),
+        );
+        final l10n = AppLocalizations.of(context);
+        SwitchListTile enableTile() => tester.widget<SwitchListTile>(
+          find.widgetWithText(
+            SwitchListTile,
+            l10n.appSettings_enableNotifications,
+          ),
+        );
+
+        expect(enableTile().value, isFalse);
+        expect(
+          find.text(l10n.appSettings_enableNotificationsSubtitle),
+          findsOneWidget,
+        );
+        expect(
+          find.text(l10n.appSettings_notificationPermissionDenied),
+          findsNothing,
+        );
+
+        await tester.tap(find.text(l10n.appSettings_enableNotifications));
+        await tester.pump();
+        await tester.pump(RevealOnEnable.duration);
+        await tester.pumpAndSettle();
+
+        expect(web.requests, 1);
+        expect(enableTile().value, isTrue);
+        expect(
+          find.text(l10n.appSettings_messageNotifications),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets(
+      'blocked: says how to allow it, tap shows that and does not ask',
+      (tester) async {
+        final settings = await _createSettingsService();
+        final web = await _useWebPlugin(WebNotificationPermission.denied);
+
+        await tester.pumpWidget(_buildSectionTestApp(settings: settings));
+        await tester.pumpAndSettle();
+
+        final context = tester.element(
+          find.byType(NotificationsSettingsSection),
+        );
+        final l10n = AppLocalizations.of(context);
+        final blocked = find.text(l10n.appSettings_notificationsBlockedBrowser);
+
+        expect(blocked, findsOneWidget);
+        expect(
+          find.text(l10n.appSettings_notificationPermissionDenied),
+          findsNothing,
+        );
+
+        await tester.tap(find.text(l10n.appSettings_enableNotifications));
+        await tester.pumpAndSettle();
+
+        expect(web.requests, 0);
+        expect(
+          find.descendant(
+            of: find.byType(SnackBar),
+            matching: find.text(l10n.appSettings_notificationsBlockedBrowser),
+          ),
+          findsOneWidget,
+        );
+        expect(find.text(l10n.appSettings_messageNotifications), findsNothing);
+      },
+    );
+
+    testWidgets('the switch asks the browser before any frame', (tester) async {
+      final settings = await _createSettingsService();
+      final web = await _useWebPlugin(
+        WebNotificationPermission.defaultPermissions,
+      );
+      await tester.pumpWidget(_buildSectionTestApp(settings: settings));
+      await tester.pumpAndSettle();
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(NotificationsSettingsSection)),
+      );
+
+      // Some browsers show the prompt only while the tap still counts, so
+      // nothing may be awaited before the request.
+      final pointer = TestPointer(7, PointerDeviceKind.touch);
+      tester.binding.handlePointerEvent(
+        pointer.down(
+          tester.getCenter(find.text(l10n.appSettings_enableNotifications)),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+      tester.binding.handlePointerEvent(pointer.up());
+      expect(web.requests, 1);
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('a dismissed prompt shows no snackbar', (tester) async {
+      final settings = await _createSettingsService();
+      final web = await _useWebPlugin(
+        WebNotificationPermission.defaultPermissions,
+        answer: WebNotificationPermission.defaultPermissions,
+      );
+      await tester.pumpWidget(_buildSectionTestApp(settings: settings));
+      await tester.pumpAndSettle();
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(NotificationsSettingsSection)),
+      );
+
+      await tester.tap(find.text(l10n.appSettings_enableNotifications));
+      await tester.pumpAndSettle();
+
+      expect(web.requests, 1);
+      expect(find.byType(SnackBar), findsNothing);
+      expect(
+        find.text(l10n.appSettings_enableNotificationsSubtitle),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('blocking in the prompt says where to allow it', (
+      tester,
+    ) async {
+      final settings = await _createSettingsService();
+      await _useWebPlugin(
+        WebNotificationPermission.defaultPermissions,
+        answer: WebNotificationPermission.denied,
+      );
+      await tester.pumpWidget(_buildSectionTestApp(settings: settings));
+      await tester.pumpAndSettle();
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(NotificationsSettingsSection)),
+      );
+
+      await tester.tap(find.text(l10n.appSettings_enableNotifications));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.descendant(
+          of: find.byType(SnackBar),
+          matching: find.text(l10n.appSettings_notificationsBlockedBrowser),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.text(l10n.appSettings_notificationPermissionDenied),
+        findsNothing,
+      );
+    });
+
+    testWidgets('granted: switch on with the options shown', (tester) async {
+      final settings = await _createSettingsService();
+      await _useWebPlugin(WebNotificationPermission.granted);
+
+      await tester.pumpWidget(_buildSectionTestApp(settings: settings));
+      await tester.pumpAndSettle();
+
+      final context = tester.element(find.byType(NotificationsSettingsSection));
+      final l10n = AppLocalizations.of(context);
+      final enableTile = tester.widget<SwitchListTile>(
+        find.widgetWithText(
+          SwitchListTile,
+          l10n.appSettings_enableNotifications,
+        ),
+      );
+      expect(enableTile.value, isTrue);
+      expect(
+        find.text(l10n.appSettings_enableNotificationsSubtitle),
+        findsOneWidget,
+      );
+      expect(find.text(l10n.appSettings_messageNotifications), findsOneWidget);
+    });
+
+    testWidgets('a browser without notifications hides the section', (
+      tester,
+    ) async {
+      final settings = await _createSettingsService();
+      await _useWebPlugin(
+        WebNotificationPermission.defaultPermissions,
+        supported: false,
+      );
+
+      await _pumpAppSettingsScreen(tester, settings);
+
+      final context = tester.element(find.byType(AppSettingsScreen));
+      final l10n = AppLocalizations.of(context);
+      expect(find.byType(NotificationsSettingsSection), findsNothing);
+      expect(
+        find.text(l10n.appSettings_notifications.toUpperCase()),
+        findsNothing,
+      );
+      // The rest of the page is still there.
+      expect(
+        find.text(l10n.appSettings_messaging.toUpperCase()),
+        findsOneWidget,
+      );
+    });
+  });
+
+  testWidgets('native platforms always show the section', (tester) async {
+    final settings = await _createSettingsService();
+    NotificationService().permissionCheckerForTest = () async => true;
+
+    await _pumpAppSettingsScreen(tester, settings);
+
+    final context = tester.element(find.byType(AppSettingsScreen));
+    final l10n = AppLocalizations.of(context);
+    expect(
+      find.text(l10n.appSettings_notifications.toUpperCase()),
+      findsOneWidget,
+    );
+    expect(find.byType(NotificationsSettingsSection), findsOneWidget);
+    expect(
+      find.text(l10n.appSettings_notificationsBlockedBrowser),
+      findsNothing,
+    );
+  });
+
+  for (final isDark in [false, true]) {
+    testWidgets(
+      'web blocked subtitle fits 320dp at 2.0x in German, ${isDark ? "dark" : "light"}',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 568);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+        final settings = await _createSettingsService();
+        await _useWebPlugin(WebNotificationPermission.denied);
+
+        await tester.pumpWidget(
+          _buildSectionTestApp(
+            settings: settings,
+            theme: isDark ? MeshTheme.dark() : MeshTheme.light(),
+            textScale: 2.0,
+            locale: const Locale('de'),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        final context = tester.element(
+          find.byType(NotificationsSettingsSection),
+        );
+        expect(
+          find.text(
+            AppLocalizations.of(
+              context,
+            ).appSettings_notificationsBlockedBrowser,
+          ),
+          findsOneWidget,
+        );
+      },
+    );
+  }
 
   for (final isDark in [false, true]) {
     for (final scale in [1.3, 2.0]) {

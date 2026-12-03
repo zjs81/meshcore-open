@@ -1469,6 +1469,20 @@ class AppLocalizationsSv extends AppLocalizations {
       'Tillåtelse för notifikationer nekad';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Blockerat i den här webbläsaren. Tillåt notifieringar för den här webbplatsen i webbläsarens inställningar';
+
+  @override
+  String get notificationHint_title => 'Få notifieringar om nya meddelanden';
+
+  @override
+  String get notificationHint_body =>
+      'Webbläsaren frågar om du vill tillåta notifieringar';
+
+  @override
+  String get notificationHint_turnOn => 'Slå på';
+
+  @override
   String get appSettings_notificationsEnabled => 'Notifieringar aktiverade';
 
   @override

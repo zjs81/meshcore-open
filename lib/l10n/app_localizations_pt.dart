@@ -1487,6 +1487,20 @@ class AppLocalizationsPt extends AppLocalizations {
       'Permissão de notificação negada';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Bloqueadas neste navegador. Permita notificações para este site nas configurações do navegador';
+
+  @override
+  String get notificationHint_title => 'Receba notificações de novas mensagens';
+
+  @override
+  String get notificationHint_body =>
+      'Seu navegador vai pedir permissão para mostrar notificações';
+
+  @override
+  String get notificationHint_turnOn => 'Ativar';
+
+  @override
   String get appSettings_notificationsEnabled => 'Notificações ativadas';
 
   @override
@@ -9780,6 +9794,20 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get appSettings_notificationPermissionDenied =>
       'Permissão de notificações recusada';
+
+  @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Bloqueadas neste browser. Permita as notificações deste site nas definições do browser';
+
+  @override
+  String get notificationHint_title => 'Receba notificações de novas mensagens';
+
+  @override
+  String get notificationHint_body =>
+      'O browser vai pedir permissão para mostrar notificações';
+
+  @override
+  String get notificationHint_turnOn => 'Ativar';
 
   @override
   String get appSettings_notificationsEnabled => 'Notificações ativadas';

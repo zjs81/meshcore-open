@@ -1496,6 +1496,21 @@ class AppLocalizationsPl extends AppLocalizations {
       'Odmowa zezwolenia na powiadomienia';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Zablokowane w tej przeglądarce. Zezwól na powiadomienia dla tej witryny w ustawieniach przeglądarki';
+
+  @override
+  String get notificationHint_title =>
+      'Otrzymuj powiadomienia o nowych wiadomościach';
+
+  @override
+  String get notificationHint_body =>
+      'Przeglądarka poprosi o zgodę na powiadomienia';
+
+  @override
+  String get notificationHint_turnOn => 'Włącz';
+
+  @override
   String get appSettings_notificationsEnabled => 'Powiadomienia włączone';
 
   @override

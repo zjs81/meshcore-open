@@ -1483,6 +1483,20 @@ class AppLocalizationsHu extends AppLocalizations {
       'Értesítési engedély megtagadva';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Letiltva ebben a böngészőben. Engedélyezze az értesítéseket ehhez a webhelyhez a böngésző beállításaiban';
+
+  @override
+  String get notificationHint_title => 'Kapjon értesítést az új üzenetekről';
+
+  @override
+  String get notificationHint_body =>
+      'A böngésző engedélyt kér az értesítésekhez';
+
+  @override
+  String get notificationHint_turnOn => 'Bekapcsolás';
+
+  @override
   String get appSettings_notificationsEnabled => 'Értesítések engedélyezve';
 
   @override

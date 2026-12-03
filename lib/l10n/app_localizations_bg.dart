@@ -1492,6 +1492,20 @@ class AppLocalizationsBg extends AppLocalizations {
       'Отказвано е разрешение за известия';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Блокирани в този браузър. Разрешете известията за този сайт в настройките на браузъра';
+
+  @override
+  String get notificationHint_title => 'Получавайте известия за нови съобщения';
+
+  @override
+  String get notificationHint_body =>
+      'Браузърът ще поиска разрешение за известия';
+
+  @override
+  String get notificationHint_turnOn => 'Включване';
+
+  @override
   String get appSettings_notificationsEnabled => 'Известията са включени';
 
   @override

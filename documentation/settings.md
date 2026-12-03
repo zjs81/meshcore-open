@@ -114,7 +114,7 @@ A dedicated sub-screen for app-level preferences (nothing here is sent to the de
 - **Language**: System default or one of 19 languages (English, French, Spanish, German, Polish, Slovenian, Portuguese, Italian, Chinese, Swedish, Dutch, Slovak, Czech, Bulgarian, Russian, Ukrainian, Hungarian, Japanese, Korean)
 
 ### Notifications
-- **Master enable/disable**: Requests OS permission when enabling
+- **Master enable/disable**: Requests OS permission when enabling. On web it asks the browser; when the browser has blocked the site, the row says to allow notifications in the browser settings instead. A browser without the Notification API or service workers does not show this section. See [Notifications on web](notifications.md#web)
 - **Message notifications**: New direct message alerts
 - **Channel message notifications**: New channel message alerts
 - **Advertisement notifications**: New node discovery alerts

@@ -631,6 +631,22 @@
   "appSettings_enableNotifications": "Enable Notifications",
   "appSettings_enableNotificationsSubtitle": "Receive notifications for messages and adverts",
   "appSettings_notificationPermissionDenied": "Notification permission denied",
+  "appSettings_notificationsBlockedBrowser": "Blocked in this browser. Allow notifications for this site in the browser settings",
+  "@appSettings_notificationsBlockedBrowser": {
+    "description": "Web only. Subtitle of Enable Notifications when the browser has blocked notifications for this site, and the message shown when it is tapped. The browser cannot ask again, so the user must allow it in the browser settings. No trailing full stop."
+  },
+  "notificationHint_title": "Get notified of new messages",
+  "@notificationHint_title": {
+    "description": "Web only. Title of a one-time card on the Contacts and Channels lists offering to turn on browser notifications."
+  },
+  "notificationHint_body": "Your browser will ask you to allow notifications",
+  "@notificationHint_body": {
+    "description": "Web only. Line on the notification card: tapping Turn on makes the browser show its permission prompt."
+  },
+  "notificationHint_turnOn": "Turn on",
+  "@notificationHint_turnOn": {
+    "description": "Web only. Button on the notification card that asks the browser for notification permission."
+  },
   "appSettings_notificationsEnabled": "Notifications enabled",
   "appSettings_notificationsDisabled": "Notifications disabled",
   "appSettings_messageNotifications": "Message Notifications",

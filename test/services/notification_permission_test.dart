@@ -4,6 +4,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/services/notification_service.dart';
 
+import 'fake_web_notifications_plugin.dart';
+
 class _NoopNotificationsPlatform extends FlutterLocalNotificationsPlatform {}
 
 void main() {
@@ -189,6 +191,81 @@ void main() {
       expect(await service.requestPermissions(), isFalse);
       expect(service.canNotifyCacheForTest, isNull);
       expect(await service.ensureCanNotifyForTest(), isFalse);
+    });
+  });
+  group('NotificationService on web', () {
+    test('reads never asked, blocked and granted from the browser', () async {
+      final web = FakeWebNotificationsPlugin();
+      service.webPluginForTest = web;
+      await service.initialize();
+
+      expect(service.isSupported, isTrue);
+      expect(
+        service.webPermission,
+        WebNotificationPermission.defaultPermissions,
+      );
+      expect(await service.hasNotificationPermission(), isFalse);
+      expect(service.canNotifyCacheForTest, isNull);
+      expect(await service.ensureCanNotifyForTest(), isFalse);
+
+      web.status = WebNotificationPermission.denied;
+      expect(service.webPermission, WebNotificationPermission.denied);
+      expect(await service.ensureCanNotifyForTest(), isFalse);
+
+      web.status = WebNotificationPermission.granted;
+      expect(await service.hasNotificationPermission(), isTrue);
+      expect(service.canNotifyCacheForTest, isTrue);
+      expect(await service.ensureCanNotifyForTest(), isTrue);
+
+      // Blocking the site in the browser stops the next notification.
+      web.status = WebNotificationPermission.denied;
+      expect(await service.ensureCanNotifyForTest(), isFalse);
+      expect(service.canNotifyCacheForTest, isNull);
+    });
+
+    test('requestPermissions asks the browser and updates the cache', () async {
+      final allowing = FakeWebNotificationsPlugin();
+      service.webPluginForTest = allowing;
+      await service.initialize();
+      expect(await service.requestPermissions(), isTrue);
+      expect(allowing.requests, 1);
+      expect(service.canNotifyCacheForTest, isTrue);
+      expect(await service.ensureCanNotifyForTest(), isTrue);
+
+      service.resetForTest();
+      final blocking = FakeWebNotificationsPlugin(
+        answer: WebNotificationPermission.denied,
+      );
+      service.webPluginForTest = blocking;
+      await service.initialize();
+      expect(await service.requestPermissions(), isFalse);
+      expect(blocking.requests, 1);
+      expect(service.canNotifyCacheForTest, isNull);
+      expect(service.webPermission, WebNotificationPermission.denied);
+    });
+
+    test('a browser without notifications is unsupported', () async {
+      final web = FakeWebNotificationsPlugin(
+        status: WebNotificationPermission.granted,
+        supported: false,
+      );
+      service.webPluginForTest = web;
+      await service.initialize();
+
+      expect(service.isSupported, isFalse);
+      expect(service.webPermission, isNull);
+      expect(await service.hasNotificationPermission(), isFalse);
+      expect(await service.ensureCanNotifyForTest(), isFalse);
+      expect(await service.requestPermissions(), isFalse);
+      expect(web.requests, 0);
+    });
+
+    test('native platforms have no web state', () {
+      debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+      FlutterLocalNotificationsPlatform.instance = _NoopNotificationsPlatform();
+
+      expect(service.isSupported, isTrue);
+      expect(service.webPermission, isNull);
     });
   });
 }

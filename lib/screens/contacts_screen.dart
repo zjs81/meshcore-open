@@ -30,6 +30,7 @@ import '../widgets/contact_visuals.dart';
 import '../widgets/list_filter_widget.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/mesh_ui.dart';
+import '../widgets/notification_hint_card.dart';
 import '../widgets/quick_switch_bar.dart';
 import '../widgets/repeater_login_dialog.dart';
 import '../widgets/room_login_dialog.dart';
@@ -437,6 +438,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
         body: Column(
           children: [
             const ReviewModeBanner(),
+            const NotificationHintCard(),
             Expanded(child: _buildContactsBody(context, connector)),
           ],
         ),

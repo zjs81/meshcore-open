@@ -2701,6 +2701,30 @@ abstract class AppLocalizations {
   /// **'Notification permission denied'**
   String get appSettings_notificationPermissionDenied;
 
+  /// Web only. Subtitle of Enable Notifications when the browser has blocked notifications for this site, and the message shown when it is tapped. The browser cannot ask again, so the user must allow it in the browser settings. No trailing full stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked in this browser. Allow notifications for this site in the browser settings'**
+  String get appSettings_notificationsBlockedBrowser;
+
+  /// Web only. Title of a one-time card on the Contacts and Channels lists offering to turn on browser notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Get notified of new messages'**
+  String get notificationHint_title;
+
+  /// Web only. Line on the notification card: tapping Turn on makes the browser show its permission prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Your browser will ask you to allow notifications'**
+  String get notificationHint_body;
+
+  /// Web only. Button on the notification card that asks the browser for notification permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get notificationHint_turnOn;
+
   /// No description provided for @appSettings_notificationsEnabled.
   ///
   /// In en, this message translates to:
