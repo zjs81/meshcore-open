@@ -475,7 +475,9 @@ class _MapCacheScreenState extends State<MapCacheScreen> {
                     maxZoom: _mapMaxZoom,
                     interactionOptions: InteractionOptions(
                       flags: ~InteractiveFlag.rotate,
-                      scrollWheelVelocity: isDesktop ? 0.012 : 0.005,
+                      scrollZoomOptions: ScrollZoomOptions.snap(
+                        zoomRate: isDesktop ? 0.012 : 0.005,
+                      ),
                       cursorKeyboardRotationOptions:
                           CursorKeyboardRotationOptions.disabled(),
                       keyboardOptions: isDesktop
