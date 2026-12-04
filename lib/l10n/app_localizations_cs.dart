@@ -3130,6 +3130,11 @@ class AppLocalizationsCs extends AppLocalizations {
   String get map_details => 'Podrobnosti';
 
   @override
+  String map_contactRemoved(String name) {
+    return '$name odebrán z kontaktů';
+  }
+
+  @override
   String get map_noGps => 'Bez GPS';
 
   @override

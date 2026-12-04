@@ -2753,6 +2753,7 @@
   "map_hidden": "Ukryty",
   "map_centerOnNode": "Wyśrodkuj na węźle",
   "map_details": "Szczegóły",
+  "map_contactRemoved": "Usunięto {name} z kontaktów",
   "map_noGps": "Brak GPS",
   "map_noResults": "Brak pasujących węzłów",
   "pathMap_viewSingle": "Pojedyncza",

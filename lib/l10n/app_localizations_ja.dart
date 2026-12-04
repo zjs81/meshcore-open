@@ -2995,6 +2995,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get map_details => '詳細';
 
   @override
+  String map_contactRemoved(String name) {
+    return '$name を連絡先から削除しました';
+  }
+
+  @override
   String get map_noGps => 'GPS なし';
 
   @override

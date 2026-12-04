@@ -2623,6 +2623,7 @@
   "map_hidden": "Dold",
   "map_centerOnNode": "Centrera på nod",
   "map_details": "Detaljer",
+  "map_contactRemoved": "{name} togs bort från kontakter",
   "map_noGps": "Ingen GPS",
   "map_noResults": "Inga matchande noder",
   "pathMap_viewSingle": "Enkel",

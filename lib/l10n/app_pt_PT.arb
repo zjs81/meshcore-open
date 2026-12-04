@@ -844,6 +844,7 @@
   "map_centerOnNode": "Centrar no nó",
   "map_centerOnMe": "Centrar na minha localização",
   "map_details": "Detalhes",
+  "map_contactRemoved": "{name} removido dos contactos",
   "map_noGps": "Sem GPS",
   "map_noResults": "Nenhum nó encontrado",
   "map_lineOfSight": "Linha de visão",

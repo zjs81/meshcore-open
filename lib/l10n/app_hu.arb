@@ -2759,6 +2759,7 @@
   "map_hidden": "Rejtett",
   "map_centerOnNode": "Középre a csomóponton",
   "map_details": "Részletek",
+  "map_contactRemoved": "{name} eltávolítva a névjegyek közül",
   "map_noGps": "Nincs GPS",
   "map_noResults": "Nincsenek megfelelő csomópontok",
   "pathMap_viewSingle": "Egyetlen",

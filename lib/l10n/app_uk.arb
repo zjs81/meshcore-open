@@ -2694,6 +2694,7 @@
   "map_hidden": "Прихований",
   "map_centerOnNode": "Центрувати на вузлі",
   "map_details": "Деталі",
+  "map_contactRemoved": "{name} прибрано з контактів",
   "map_noGps": "Без GPS",
   "map_noResults": "Не знайдено відповідних вузлів",
   "pathMap_viewSingle": "Один",

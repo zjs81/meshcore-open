@@ -2628,6 +2628,7 @@
   "map_hidden": "Skrit",
   "map_centerOnNode": "Centriraj na vozlišče",
   "map_details": "Podrobnosti",
+  "map_contactRemoved": "{name} odstranjen iz stikov",
   "map_noGps": "Brez GPS",
   "map_noResults": "Ni ujemajočih se vozlišč",
   "pathMap_viewSingle": "Posamično",

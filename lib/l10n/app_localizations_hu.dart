@@ -3125,6 +3125,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get map_details => 'Részletek';
 
   @override
+  String map_contactRemoved(String name) {
+    return '$name eltávolítva a névjegyek közül';
+  }
+
+  @override
   String get map_noGps => 'Nincs GPS';
 
   @override

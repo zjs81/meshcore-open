@@ -1653,6 +1653,14 @@
   "map_centerOnNode": "Center on node",
   "map_centerOnMe": "Center on my location",
   "map_details": "Details",
+  "map_contactRemoved": "{name} removed from contacts",
+  "@map_contactRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "map_noGps": "No GPS",
   "map_noResults": "No matching nodes",
   "map_lineOfSight": "Line of Sight",

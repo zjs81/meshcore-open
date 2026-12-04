@@ -2673,6 +2673,7 @@
   "map_hidden": "숨김",
   "map_centerOnNode": "노드 중심으로 보기",
   "map_details": "세부 정보",
+  "map_contactRemoved": "{name}을(를) 연락처에서 제거했습니다",
   "map_noGps": "GPS 없음",
   "map_noResults": "일치하는 노드가 없습니다.",
   "pathMap_viewSingle": "단일",

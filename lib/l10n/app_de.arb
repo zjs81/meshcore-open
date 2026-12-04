@@ -2886,6 +2886,7 @@
   "map_visible": "Sichtbar",
   "map_centerOnNode": "Auf Knoten zentrieren",
   "map_details": "Details",
+  "map_contactRemoved": "{name} aus Kontakten entfernt",
   "map_noGps": "Kein GPS",
   "map_noResults": "Keine passenden Knoten gefunden",
   "pathMap_viewSingle": "Einzeln",

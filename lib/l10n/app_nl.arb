@@ -2777,6 +2777,7 @@
   "map_centerOnNode": "Centreer op node",
   "map_centerOnMe": "Centreren op mijn locatie",
   "map_details": "Details",
+  "map_contactRemoved": "{name} verwijderd uit contacten",
   "map_noGps": "Geen GPS",
   "map_noResults": "Geen overeenkomende nodes",
   "pathMap_viewSingle": "Enkel",

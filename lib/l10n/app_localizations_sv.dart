@@ -3102,6 +3102,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get map_details => 'Detaljer';
 
   @override
+  String map_contactRemoved(String name) {
+    return '$name togs bort från kontakter';
+  }
+
+  @override
   String get map_noGps => 'Ingen GPS';
 
   @override

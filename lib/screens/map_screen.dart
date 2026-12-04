@@ -101,6 +101,11 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   final NetworkMapOnlineController _online = NetworkMapOnlineController();
   final Set<String> _hiddenMarkerIds = {};
   Set<String> _removedMarkerIds = {};
+
+  /// Saved contacts removed while this map is open. They stay in Discovered
+  /// contacts; the marker stays off until the contact is saved again or the
+  /// map is opened again.
+  final Set<String> _dismissedContactKeys = {};
   late final MapPathTraceDraft _traceDraft = context
       .read<UiViewStateService>()
       .mapPathTrace;
@@ -269,6 +274,36 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
       _selectedKey = null;
       _selectedGuessPos = null;
     });
+  }
+
+  /// A contact just removed from the radio stays in Discovered contacts. Hide
+  /// that copy so the marker leaves immediately, and show it again if the
+  /// radio saves it once more.
+  bool _showsOnMap(Contact contact) =>
+      contact.isActive || !_dismissedContactKeys.contains(contact.publicKeyHex);
+
+  void _removeSelectedContact(
+    BuildContext context,
+    MeshCoreConnector connector,
+    Contact contact,
+  ) {
+    confirmRemoveContact(
+      context,
+      connector,
+      contact,
+      onRemoved: () {
+        if (!mounted) return;
+        setState(() {
+          _dismissedContactKeys.add(contact.publicKeyHex);
+          _selectedKey = null;
+          _selectedGuessPos = null;
+        });
+        showDismissibleSnackBar(
+          context,
+          content: Text(context.l10n.map_contactRemoved(contact.name)),
+        );
+      },
+    );
   }
 
   void _onOnlineChanged() {
@@ -574,9 +609,12 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         final isDesktop = _isDesktopPlatform(defaultTargetPlatform);
         final allContacts = connectorSnapshot.allContacts;
 
-        final contacts = settings.mapShowDiscoveryContacts
-            ? allContacts
-            : allContacts.where((c) => c.isActive).toList();
+        final contacts =
+            (settings.mapShowDiscoveryContacts
+                    ? allContacts
+                    : allContacts.where((c) => c.isActive))
+                .where(_showsOnMap)
+                .toList();
 
         final highlightPosition = widget.highlightPosition;
         final sharedMarkers = settings.mapShowMarkers
@@ -2633,6 +2671,37 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                       ],
                     ),
                   ),
+                  if (contact.isActive)
+                    PopupMenuButton<String>(
+                      tooltip: context.l10n.contacts_moreOptions,
+                      icon: Icon(
+                        Icons.more_vert,
+                        size: 20,
+                        color: _overlayPrimaryTextColor,
+                      ),
+                      onSelected: (value) {
+                        if (value == 'remove') {
+                          _removeSelectedContact(context, connector, contact);
+                        }
+                      },
+                      itemBuilder: (menuContext) {
+                        final offline = isRadioReadOnly(connector);
+                        return [
+                          PopupMenuItem<String>(
+                            value: 'remove',
+                            enabled: !offline,
+                            child: MeshMenuItemRow(
+                              icon: Icons.person_remove,
+                              label:
+                                  menuContext.l10n.contacts_removeFromContacts,
+                              color: offline
+                                  ? null
+                                  : Theme.of(menuContext).colorScheme.error,
+                            ),
+                          ),
+                        ];
+                      },
+                    ),
                   if (pos != null)
                     IconButton(
                       color: _overlayPrimaryTextColor,

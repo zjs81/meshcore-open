@@ -88,6 +88,7 @@ Opens a card at the bottom of the map showing the node's status, type, last-seen
 - **Rooms**: "Join Room" and "Manage Server"
 - **Chat nodes and sensors in your contacts**: "Update location" (see below)
 - **All nodes**: "Details" opens the full node info sheet
+- **Saved contacts** (chat, repeater, room, or sensor): a **⋮** menu beside the center and close buttons offers **Remove from contacts**. It is the same confirmation as the contacts list: the contact is removed from the radio, and chat history is deleted unless you choose to keep it. If auto-add is on for that type, the dialog warns that the radio will add it back the next time it advertises. After the radio confirms, the card closes, the marker leaves the map, and a snackbar names the contact. The menu item is there but disabled while the radio is disconnected. Discovered contacts, and nodes that appear only on the online map, do not offer it. The contact stays in Discovered contacts; with discovery contacts shown, it can appear on the map again the next time you open the map.
 
 ### Update Location
 **Update location** asks the node for its telemetry. If the reply includes a GPS position, the marker moves there right away and the last-seen time updates; a snackbar confirms it. You can also refresh a node's position from its Telemetry screen: any telemetry reply with a GPS position updates the map the same way.

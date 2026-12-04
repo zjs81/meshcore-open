@@ -2996,6 +2996,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get map_details => '세부 정보';
 
   @override
+  String map_contactRemoved(String name) {
+    return '$name을(를) 연락처에서 제거했습니다';
+  }
+
+  @override
   String get map_noGps => 'GPS 없음';
 
   @override
