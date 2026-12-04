@@ -7,7 +7,7 @@ When no radio is connected, the app keeps showing the last radio you connected t
 - **Launch.** If a radio has connected before, the app opens on Channels instead of Connect a radio. With no remembered radio it opens on Connect a radio, as before.
 - **Contacts, channels, messages, unread counts and the map** show that radio's saved data. Chats open, scroll, search and jump as usual.
 - **App bar.** The battery and signal indicators are replaced by a **Connect** button (icon only on narrow screens). The subtitle reads "Offline · *radio name*". While the app is connecting, or a dropped link will be retried, a "Reconnecting…" chip shows instead; tapping it opens the same sheet.
-- **Message box.** Each chat replaces the message box with "Connect to a radio to send messages" and a Connect button. Text you typed before the link dropped is kept and comes back when the radio reconnects.
+- **Message box.** Each chat replaces the message box with "Connect to a radio to send messages" and a Connect button, which turns into the same "Reconnecting…" chip while the app is connecting or a dropped link will be retried. Text you typed before the link dropped is kept and comes back when the radio reconnects.
 
 ## Connecting
 
