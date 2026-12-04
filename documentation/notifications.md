@@ -86,7 +86,7 @@ The web client shows notifications in browsers with the Notification API and ser
 - The same rules decide when a notification appears as on Android and iOS, also while the tab is visible. In Chrome and Edge, each new message alerts again, bursts update quietly, and each conversation keeps one notification with its latest message; other browsers may differ.
 - Direct and channel message notifications have a **Mark as read** button, and channel notifications also **Mute channel**; both do the same as on Android. There is no **Reply**. On Android, Mark as read is hidden in the notification shade and shows only on watches and Android Auto; on web it is a visible button. In Chromium browsers on macOS the buttons are under **Options** on the banner, and some browsers show them only when their alert style in System Settings is Persistent. Safari and browsers on iOS show no buttons.
 - A button works only while a tab with the app is open, and that tab is not brought to the front. With several tabs open, the button acts in the tab used most recently, as a tap does, which may not be the connected one. With no tab open, the browser opens the app at its start page and nothing is marked as read or muted.
-- There is no conversation history, no image, and no app badge.
+- There is no conversation history and no image. An installed web app can show an [app icon badge](#app-icon-badge).
 - Tapping a notification opens the chat in the open tab, but a tab in the background is not brought to the front. With several tabs open, the tab used most recently gets the tap, which may not be the connected one. With no tab open, the browser opens the app as on a normal start, without opening the chat.
 - A phone browser may stop the page in the background, and the radio link and notifications with it.
 
@@ -98,9 +98,11 @@ Red numeric badges appear throughout the UI:
 - **Chat screen subtitle**: Shows unread count inline
 - Badges cap at "9999+" for display
 
-### App Icon Badge (iOS and macOS)
+### App Icon Badge
 
 The app icon (iOS) or dock icon (macOS) badge shows the total unread count. It is set directly by the app, so it clears when you read your messages, and it is re-synced to the real unread total whenever the app returns to the foreground. On Android the launcher badge comes from the active notifications instead.
+
+On web, the badge shows only on an installed web app: Chrome and Edge on Windows, macOS and ChromeOS, Safari web apps on macOS Sonoma or later, and Home Screen apps on iOS 16.4 or later. It is updated as on iOS, also when the app comes back to the front, and only while notifications are allowed for the site; otherwise it is cleared. A normal browser tab, Firefox, and Chrome on Android or Linux show no unread count badge.
 
 ### How Unread Counts Work
 
@@ -167,4 +169,4 @@ Automatic incoming translation can also translate notification text when enabled
 | macOS | Yes | No | — | Yes (dock badge) | No |
 | Windows | Yes | No | — | No | No |
 | Linux | Yes (if D-Bus available) | No | — | No | No |
-| Web | Yes, when the browser allows it ([Web](#web)) | Mark as read and Mute, no Reply ([Web](#web)) | No | No | No |
+| Web | Yes, when the browser allows it ([Web](#web)) | Mark as read and Mute, no Reply ([Web](#web)) | No | Installed app only ([App Icon Badge](#app-icon-badge)) | No |

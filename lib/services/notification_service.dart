@@ -18,6 +18,7 @@ import '../l10n/locale_tag.dart';
 import '../models/app_settings.dart';
 import '../storage/prefs_manager.dart';
 import '../utils/platform_info.dart';
+import '../utils/web_app_badge.dart';
 import 'notification_reply.dart';
 import 'received_image_store.dart' show ReceivedImageRef;
 
@@ -290,6 +291,9 @@ class NotificationService {
   @visibleForTesting
   WebFlutterLocalNotificationsPlugin? webPluginForTest;
 
+  @visibleForTesting
+  Future<void> Function(int)? webAppBadgeForTest;
+
   /// Null on native platforms, so web branches never run there.
   WebFlutterLocalNotificationsPlugin? get _webPlugin =>
       webPluginForTest ?? _resolvePlugin<WebFlutterLocalNotificationsPlugin>();
@@ -325,6 +329,7 @@ class NotificationService {
     permissionCheckerForTest = null;
     permissionRequesterForTest = null;
     webPluginForTest = null;
+    webAppBadgeForTest = null;
     _webSupported = false;
     _webPermissionChanges.value = null;
   }
@@ -727,6 +732,11 @@ class NotificationService {
         notificationDetails: notificationDetails,
         payload: payload,
       );
+      // Web: iOS and macOS take the badge from badgeNumber above; the browser
+      // needs its own call.
+      if (_webPlugin != null && badgeCount != null) {
+        await _updateBadge(unreadTotalProvider?.call() ?? badgeCount);
+      }
     } catch (e) {
       debugPrint('Failed to show message notification: $e');
     }
@@ -1082,6 +1092,17 @@ class NotificationService {
   Future<void> setAppBadge(int count) => _updateBadge(count);
 
   Future<void> _updateBadge(int count) async {
+    if (_webPlugin != null) {
+      // Web: Safari shows the badge only while notifications are allowed, so
+      // every browser follows that, as iOS and macOS do.
+      final allowed = webPermission == WebNotificationPermission.granted;
+      try {
+        await (webAppBadgeForTest ?? setWebAppBadge)(allowed ? count : 0);
+      } catch (e) {
+        debugPrint('Failed to update app badge: $e');
+      }
+      return;
+    }
     if (PlatformInfo.isIOS || PlatformInfo.isMacOS) {
       // Set natively: a silent notification cancelled right after show() is
       // removed before iOS delivers it, so its badge number never applied.
