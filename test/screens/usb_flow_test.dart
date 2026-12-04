@@ -85,6 +85,16 @@ class _FakeMeshCoreConnector extends MeshCoreConnector {
   }
 }
 
+/// Stands in for a browser DOMException, whose text is "Name: message".
+class _FakeDomException {
+  const _FakeDomException(this.text);
+
+  final String text;
+
+  @override
+  String toString() => text;
+}
+
 Widget _buildTestApp({
   required MeshCoreConnector connector,
   required Widget child,
@@ -323,5 +333,40 @@ void main() {
         findsOneWidget,
       );
     });
+  });
+
+  group('Web Serial', () {
+    const requestEntry = 'web:request - Select a USB device';
+    final chooseButton = find.byKey(const Key('usb_choose_serial_port_button'));
+
+    setUp(() => PlatformInfo.debugIsWebOverride = true);
+    tearDown(() => PlatformInfo.debugIsWebOverride = null);
+
+    for (final (browser, text) in <(String, String)>[
+      (
+        'Chrome',
+        "NotFoundError: Failed to execute 'requestPort' on 'Serial': "
+            'No port selected by the user.',
+      ),
+      ('Firefox', 'NotFoundError: No port selected'),
+    ]) {
+      testWidgets('closing the port list in $browser shows no error', (
+        tester,
+      ) async {
+        final connector = _FakeMeshCoreConnector(ports: <String>[requestEntry])
+          ..connectUsbImpl = ({required String portName}) async {
+            throw _FakeDomException(text);
+          };
+
+        await tester.pumpWidget(
+          _buildTestApp(connector: connector, child: const UsbScreen()),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(chooseButton);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(SnackBar), findsNothing);
+      });
+    }
   });
 }

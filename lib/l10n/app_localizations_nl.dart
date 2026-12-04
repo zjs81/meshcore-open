@@ -333,11 +333,12 @@ class AppLocalizationsNl extends AppLocalizations {
       'Zorg ervoor dat Bluetooth is ingeschakeld om naar apparaten te zoeken.';
 
   @override
-  String get scanner_chromeRequired => 'Chrome-browser vereist';
+  String get scanner_browserCannotConnect =>
+      'Deze browser kan geen verbinding maken met een radio';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      'Deze webapplicatie vereist Google Chrome of een op Chromium gebaseerde browser voor Bluetooth-ondersteuning.';
+  String get scanner_browserCannotConnectMessage =>
+      'Open deze pagina via HTTPS in Chrome of Edge op een computer, of in Chrome op Android. Of gebruik de MeshCore Open-app.';
 
   @override
   String get scanner_enableBluetooth => 'Activeer Bluetooth';
@@ -358,7 +359,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      'Bluetooth is niet beschikbaar in de browser. Verbind in plaats daarvan via USB.';
+      'Bluetooth is niet beschikbaar in deze browser of op dit apparaat. Maak in plaats daarvan verbinding via USB.';
+
+  @override
+  String get scanner_webNoAnswer =>
+      'Geen antwoord van de radio. Controleer of hij aan staat, binnen bereik is en niet met een ander apparaat is verbonden. Als hij eerder met dit apparaat was gekoppeld, verwijder hem dan uit de Bluetooth-instellingen van het systeem en probeer het opnieuw.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'Het koppelen is niet voltooid. Probeer het opnieuw en voer de PIN van de radio in wanneer het systeem erom vraagt.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'De browser kan de radio niet meer vinden. Tik op Scannen en kies hem opnieuw.';
 
   @override
   String get device_quickSwitch => 'Snel wisselen';
@@ -6384,10 +6397,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get map_centerMap => 'Kaart centreren';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      'Web Bluetooth vereist een Chromium-browser.';
 
   @override
   String channels_communityShortId(String id) {

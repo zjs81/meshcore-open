@@ -341,8 +341,9 @@ class _UsbScreenState extends State<UsbScreen> with WidgetsBindingObserver {
         error.message.contains('No USB serial device selected')) {
       return true;
     }
+    // Chrome says "No port selected by the user.", Firefox "No port selected".
     final text = error.toString();
-    return text.contains('No port selected by the user') ||
+    return text.contains('No port selected') ||
         text.contains("Failed to execute 'requestPort'");
   }
 

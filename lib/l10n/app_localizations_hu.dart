@@ -333,11 +333,12 @@ class AppLocalizationsHu extends AppLocalizations {
       'Kérjük, kapcsolja be a Bluetooth-t az eszközök kereséséhez';
 
   @override
-  String get scanner_chromeRequired => 'Chrome böngésző szükséges';
+  String get scanner_browserCannotConnect =>
+      'Ez a böngésző nem tud rádióhoz csatlakozni';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      'Ehhez a webes alkalmazáshoz Google Chrome vagy Chromium-alapú böngésző szükséges a Bluetooth támogatásához.';
+  String get scanner_browserCannotConnectMessage =>
+      'Nyissa meg ezt az oldalt HTTPS-en keresztül Chrome vagy Edge böngészőben számítógépen, vagy Chrome böngészőben Androidon. Vagy használja a MeshCore Open alkalmazást.';
 
   @override
   String get scanner_enableBluetooth => 'Bluetooth engedélyezése';
@@ -358,7 +359,19 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      'A Bluetooth nem érhető el a böngészőben. Inkább csatlakoztasson USB-n keresztül.';
+      'A Bluetooth nem érhető el ebben a böngészőben vagy ezen az eszközön. Csatlakozzon inkább USB-n keresztül.';
+
+  @override
+  String get scanner_webNoAnswer =>
+      'Nincs válasz a rádiótól. Ellenőrizze, hogy be van-e kapcsolva, hatótávolságon belül van-e, és nincs-e más eszközhöz csatlakoztatva. Ha korábban párosítva volt ezzel az eszközzel, távolítsa el a rendszer Bluetooth-beállításaiból, majd próbálja újra.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'A párosítás nem fejeződött be. Próbálja újra, és adja meg a rádió PIN-kódját, amikor a rendszer kéri.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'A böngésző már nem találja a rádiót. Koppintson a Keresés elemre, és válassza ki újra.';
 
   @override
   String get device_quickSwitch => 'Gyors váltás';
@@ -6411,10 +6424,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get map_centerMap => 'Középső térkép';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      'A Web Bluetooth használatához Chromium böngésző szükséges';
 
   @override
   String channels_communityShortId(String id) {

@@ -13,8 +13,8 @@ When no radio is connected, the app keeps showing the last radio you connected t
 
 The Connect button and the overflow menu's **Connect** entry (it replaces **Disconnect** while offline) open a sheet with:
 
-- **Reconnect to *name*.** For a Bluetooth or TCP radio. It connects directly, without Connect a radio. Not offered on web.
-- **Choose a radio.** Opens Connect a radio on the tab of the last radio's connection type (Bluetooth, USB or TCP); on web, the USB tab.
+- **Reconnect to *name*.** For a Bluetooth or TCP radio. It connects directly, without Connect a radio. Not offered on web, where the radio has to be picked again after a page reload.
+- **Choose a radio.** Opens Connect a radio on the tab of the last radio's connection type (Bluetooth, USB or TCP), else on Bluetooth. When that tab is missing (USB in a browser without Web Serial, Bluetooth in one without Web Bluetooth), it opens on the first tab there is, or on the page saying the browser can't connect a radio when there is none.
 - **Stop reconnecting.** Shown while an automatic reconnect is pending.
 
 After a connection made from Connect a radio or review mode, the app shows Channels as its only screen. Reconnecting from the sheet keeps you on the screen you were on.

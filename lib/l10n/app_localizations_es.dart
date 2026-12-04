@@ -335,11 +335,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Por favor, active el Bluetooth para escanear dispositivos.';
 
   @override
-  String get scanner_chromeRequired => 'Navegador Chrome requerido';
+  String get scanner_browserCannotConnect =>
+      'Este navegador no puede conectarse a una radio';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      'Esta aplicación web requiere Google Chrome o un navegador basado en Chromium para el soporte de Bluetooth.';
+  String get scanner_browserCannotConnectMessage =>
+      'Abre esta página por HTTPS en Chrome o Edge en un ordenador, o en Chrome en Android. O usa la aplicación MeshCore Open.';
 
   @override
   String get scanner_enableBluetooth => 'Habilitar Bluetooth';
@@ -360,7 +361,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      'La funcionalidad Bluetooth no está disponible en el navegador. Conéctese mediante USB en su lugar.';
+      'Bluetooth no está disponible en este navegador ni en este dispositivo. Conéctate por USB.';
+
+  @override
+  String get scanner_webNoAnswer =>
+      'Sin respuesta de la radio. Comprueba que esté encendida, dentro del alcance y que no esté conectada a otro dispositivo. Si ya se emparejó con este dispositivo, elimínala de la configuración de Bluetooth del sistema y vuelve a intentarlo.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'El emparejamiento no se completó. Vuelve a intentarlo e introduce el PIN de la radio cuando el sistema lo pida.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'El navegador ya no encuentra la radio. Pulsa Escanear y vuelve a seleccionarla.';
 
   @override
   String get device_quickSwitch => 'Cambiar rápidamente';
@@ -6418,10 +6431,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get map_centerMap => 'Centrar mapa';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      'Web Bluetooth requiere un navegador Chromium.';
 
   @override
   String channels_communityShortId(String id) {

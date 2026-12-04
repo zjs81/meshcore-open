@@ -697,17 +697,17 @@ abstract class AppLocalizations {
   /// **'Please turn on Bluetooth to scan for devices'**
   String get scanner_bluetoothOffMessage;
 
-  /// No description provided for @scanner_chromeRequired.
+  /// Web only: title on Connect a radio when the browser can't connect a radio: it has neither Web Bluetooth nor Web Serial, or its Web Bluetooth can't be used and it has no Web Serial.
   ///
   /// In en, this message translates to:
-  /// **'Chrome Browser Required'**
-  String get scanner_chromeRequired;
+  /// **'This browser can\'t connect to a radio'**
+  String get scanner_browserCannotConnect;
 
-  /// No description provided for @scanner_chromeRequiredMessage.
+  /// Web only: what to use when the browser cannot connect to a radio. Chrome, Edge, Android, HTTPS and MeshCore Open are names.
   ///
   /// In en, this message translates to:
-  /// **'This web application requires Google Chrome or a Chromium-based browser for Bluetooth support.'**
-  String get scanner_chromeRequiredMessage;
+  /// **'Open this page over HTTPS in Chrome or Edge on a computer, or in Chrome on Android. Or use the MeshCore Open app.'**
+  String get scanner_browserCannotConnectMessage;
 
   /// No description provided for @scanner_enableBluetooth.
   ///
@@ -739,11 +739,29 @@ abstract class AppLocalizations {
   /// **'Affiliate link: each purchase supports MeshCore Open.'**
   String get scanner_getNodeDisclosure;
 
-  /// No description provided for @scanner_bluetoothWebUnsupported.
+  /// Web only: title in the Bluetooth tab when the browser has Web Serial but cannot use Web Bluetooth (switched off by a flag or a policy, or no Bluetooth adapter).
   ///
   /// In en, this message translates to:
-  /// **'Bluetooth isn\'t available in the browser. Connect over USB instead.'**
+  /// **'Bluetooth isn\'t available in this browser or on this device. Connect over USB instead.'**
   String get scanner_bluetoothWebUnsupported;
+
+  /// Web Bluetooth: the radio did not answer the connection within 15 seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from the radio. Make sure it is on, in range and not connected to another device. If it was paired with this device before, remove it from the system\'s Bluetooth settings and try again.'**
+  String get scanner_webNoAnswer;
+
+  /// Web Bluetooth: pairing with the radio was cancelled, failed or took longer than 60 seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing didn\'t finish. Try again and enter the radio\'s PIN when the system asks for it.'**
+  String get scanner_webPairingFailed;
+
+  /// Web Bluetooth: the browser no longer knows the radio picked earlier (Chrome on macOS forgets it once the link is down if it has not heard it advertise for 3 minutes), so only a new Scan finds it.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser lost track of the radio. Tap Scan and pick it again.'**
+  String get scanner_webPickAgain;
 
   /// No description provided for @device_quickSwitch.
   ///
@@ -10834,12 +10852,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Center map'**
   String get map_centerMap;
-
-  /// No description provided for @chrome_bluetoothRequiresChromium.
-  ///
-  /// In en, this message translates to:
-  /// **'Web Bluetooth requires a Chromium browser'**
-  String get chrome_bluetoothRequiresChromium;
 
   /// No description provided for @channels_communityShortId.
   ///

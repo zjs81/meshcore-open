@@ -33,10 +33,24 @@ class _ScannerScreenState extends State<ScannerScreen> {
   BluetoothAdapterState _bluetoothState = BluetoothAdapterState.unknown;
   late StreamSubscription<BluetoothAdapterState> _bluetoothStateSubscription;
 
+  // Web: null until the browser says whether Bluetooth works. Scan shows only
+  // once it does, so a Scan that cannot work never appears.
+  bool? _webBluetoothSupported;
+
   @override
   void initState() {
     super.initState();
     _connector = Provider.of<MeshCoreConnector>(context, listen: false);
+
+    if (PlatformInfo.isWeb) {
+      unawaited(
+        FlutterBluePlus.isSupported.catchError((Object _) => false).then((
+          supported,
+        ) {
+          if (mounted) setState(() => _webBluetoothSupported = supported);
+        }),
+      );
+    }
 
     _connectionListener = () {
       // ModalRoute.of needs a live element, so bail out before touching it.
@@ -127,62 +141,58 @@ class _ScannerScreenState extends State<ScannerScreen> {
           },
         ),
       ),
-      floatingActionButton: Consumer<MeshCoreConnector>(
-        builder: (context, connector, child) {
-          final isScanning =
-              connector.state == MeshCoreConnectionState.scanning;
-          final isBluetoothOff = _bluetoothState == BluetoothAdapterState.off;
+      floatingActionButton: PlatformInfo.isWeb && _webBluetoothSupported != true
+          ? null
+          : Consumer<MeshCoreConnector>(
+              builder: (context, connector, child) {
+                final isScanning =
+                    connector.state == MeshCoreConnectionState.scanning;
+                final isBluetoothOff =
+                    _bluetoothState == BluetoothAdapterState.off;
 
-          return FloatingActionButton.extended(
-            heroTag: 'scanner_ble_action',
-            onPressed: isBluetoothOff
-                ? null
-                : () {
-                    HapticFeedback.lightImpact();
-                    _toggleScan(connector);
-                  },
-            icon: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 220),
-              transitionBuilder: (child, anim) =>
-                  ScaleTransition(scale: anim, child: child),
-              child: isScanning
-                  ? SizedBox(
-                      key: const ValueKey('scanning'),
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Theme.of(context).colorScheme.onPrimary,
-                      ),
-                    )
-                  : const Icon(
-                      Icons.bluetooth_searching,
-                      key: ValueKey('idle'),
-                    ),
+                return FloatingActionButton.extended(
+                  heroTag: 'scanner_ble_action',
+                  onPressed: isBluetoothOff
+                      ? null
+                      : () {
+                          HapticFeedback.lightImpact();
+                          _toggleScan(connector);
+                        },
+                  icon: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    transitionBuilder: (child, anim) =>
+                        ScaleTransition(scale: anim, child: child),
+                    child: isScanning
+                        ? SizedBox(
+                            key: const ValueKey('scanning'),
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Theme.of(context).colorScheme.onPrimary,
+                            ),
+                          )
+                        : const Icon(
+                            Icons.bluetooth_searching,
+                            key: ValueKey('idle'),
+                          ),
+                  ),
+                  label: Text(
+                    isScanning
+                        ? context.l10n.scanner_stop
+                        : context.l10n.scanner_scan,
+                  ),
+                );
+              },
             ),
-            label: Text(
-              isScanning
-                  ? context.l10n.scanner_stop
-                  : context.l10n.scanner_scan,
-            ),
-          );
-        },
-      ),
     );
   }
 
   void _toggleScan(MeshCoreConnector connector) {
-    if (PlatformInfo.isWeb) {
-      // flutter_blue_plus has no web backend, so a BLE scan silently no-ops in
-      // the browser. Tell the user instead of leaving them staring at a button.
-      showDismissibleSnackBar(
-        context,
-        content: Text(context.l10n.scanner_bluetoothWebUnsupported),
-      );
-      return;
-    }
     if (connector.state == MeshCoreConnectionState.scanning) {
       connector.stopScan();
+    } else if (PlatformInfo.isWeb) {
+      unawaited(_pickWebRadio(connector));
     } else {
       unawaited(
         connector.startScan().catchError((e) {
@@ -192,8 +202,45 @@ class _ScannerScreenState extends State<ScannerScreen> {
     }
   }
 
+  Future<void> _pickWebRadio(MeshCoreConnector connector) async {
+    if (connector.state != MeshCoreConnectionState.disconnected) return;
+    try {
+      await connector.startScan();
+    } catch (e) {
+      if (mounted) {
+        showDismissibleSnackBar(
+          context,
+          content: Text(context.l10n.scanner_connectionFailed(e.toString())),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        );
+      }
+      return;
+    }
+    if (mounted && connector.scanResults.isNotEmpty) {
+      await _connectToDevice(context, connector, connector.scanResults.first);
+    }
+  }
+
   Widget _buildDeviceList(BuildContext context, MeshCoreConnector connector) {
+    // Web: the browser has Web Bluetooth but cannot use it (a flag or a policy
+    // switches it off, or there is no adapter).
+    if (PlatformInfo.isWeb && _webBluetoothSupported == false) {
+      return PlatformInfo.supportsWebSerial
+          ? EmptyState(
+              icon: Icons.bluetooth_disabled,
+              title: context.l10n.scanner_bluetoothWebUnsupported,
+            )
+          : EmptyState(
+              icon: Icons.browser_not_supported_rounded,
+              title: context.l10n.scanner_browserCannotConnect,
+              subtitle: context.l10n.scanner_browserCannotConnectMessage,
+            );
+    }
     if (connector.scanResults.isEmpty) {
+      // "Tap Scan" would be wrong while the browser has not answered.
+      if (PlatformInfo.isWeb && _webBluetoothSupported == null) {
+        return const SizedBox.shrink();
+      }
       final isBluetoothOff = _bluetoothState == BluetoothAdapterState.off;
       final isScanning = connector.state == MeshCoreConnectionState.scanning;
       return EmptyState(
@@ -223,13 +270,16 @@ class _ScannerScreenState extends State<ScannerScreen> {
           index: index,
           child: DeviceTile(
             name: name.isNotEmpty ? name : context.l10n.common_unknownDevice,
-            id: deviceId,
+            // Web Bluetooth gives an opaque per-site id and no signal reading.
+            id: PlatformInfo.isWeb ? null : deviceId,
             icon: Icons.router,
-            rssi: result.rssi,
+            rssi: PlatformInfo.isWeb ? null : result.rssi,
             isConnecting: isConnecting && _connectingDeviceId == deviceId,
             onTap: isConnecting
                 ? null
-                : () => _connectToDevice(context, connector, result),
+                // The page's context: on web a failed connect can remove
+                // this entry before the message is shown.
+                : () => _connectToDevice(this.context, connector, result),
           ),
         );
       },
@@ -272,9 +322,21 @@ class _ScannerScreenState extends State<ScannerScreen> {
         return;
       }
       if (context.mounted) {
+        final l10n = context.l10n;
         showDismissibleSnackBar(
           context,
-          content: Text(context.l10n.scanner_connectionFailed(e.toString())),
+          content: Text(switch (e) {
+            WebBluetoothConnectException(
+              failure: WebBluetoothFailure.noAnswer,
+            ) =>
+              l10n.scanner_webNoAnswer,
+            WebBluetoothConnectException(
+              failure: WebBluetoothFailure.forgotten,
+            ) =>
+              l10n.scanner_webPickAgain,
+            WebBluetoothConnectException() => l10n.scanner_webPairingFailed,
+            _ => l10n.scanner_connectionFailed(e.toString()),
+          }),
           backgroundColor: Theme.of(context).colorScheme.error,
         );
       }

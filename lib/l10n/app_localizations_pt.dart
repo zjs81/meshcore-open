@@ -336,11 +336,12 @@ class AppLocalizationsPt extends AppLocalizations {
       'Por favor, ative o Bluetooth para escanear por dispositivos.';
 
   @override
-  String get scanner_chromeRequired => 'Navegador Chrome necessário';
+  String get scanner_browserCannotConnect =>
+      'Este navegador não consegue se conectar a um rádio';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      'Esta aplicação web requer o Google Chrome ou um navegador baseado no Chromium para suporte de Bluetooth.';
+  String get scanner_browserCannotConnectMessage =>
+      'Abra esta página via HTTPS no Chrome ou no Edge em um computador, ou no Chrome no Android. Ou use o aplicativo MeshCore Open.';
 
   @override
   String get scanner_enableBluetooth => 'Ative o Bluetooth';
@@ -361,7 +362,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      'A funcionalidade Bluetooth não está disponível no navegador. Conecte-se via USB em vez disso.';
+      'O Bluetooth não está disponível neste navegador nem neste dispositivo. Conecte-se via USB.';
+
+  @override
+  String get scanner_webNoAnswer =>
+      'Sem resposta do rádio. Verifique se ele está ligado, dentro do alcance e não conectado a outro dispositivo. Se ele já foi emparelhado com este dispositivo, remova-o das configurações de Bluetooth do sistema e tente novamente.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'O emparelhamento não foi concluído. Tente novamente e insira o PIN do rádio quando o sistema pedir.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'O navegador não encontra mais o rádio. Toque em \"Escanear\" e selecione-o novamente.';
 
   @override
   String get device_quickSwitch => 'Mudar rapidamente';
@@ -6413,10 +6426,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get map_centerMap => 'Mapa do centro';
 
   @override
-  String get chrome_bluetoothRequiresChromium =>
-      'O Web Bluetooth requer um navegador Chromium.';
-
-  @override
   String channels_communityShortId(String id) {
     return 'ID: $id...';
   }
@@ -8996,11 +9005,12 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
       'Ative o Bluetooth para procurar dispositivos';
 
   @override
-  String get scanner_chromeRequired => 'Browser Chrome necessário';
+  String get scanner_browserCannotConnect =>
+      'Este browser não consegue ligar-se a um rádio';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      'Esta aplicação web requer o Google Chrome ou um browser baseado em Chromium para suporte Bluetooth.';
+  String get scanner_browserCannotConnectMessage =>
+      'Abra esta página por HTTPS no Chrome ou no Edge num computador, ou no Chrome no Android. Ou utilize a app MeshCore Open.';
 
   @override
   String get scanner_enableBluetooth => 'Ativar Bluetooth';
@@ -9021,7 +9031,19 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      'O Bluetooth não está disponível no browser. Ligue por USB.';
+      'O Bluetooth não está disponível neste browser nem neste dispositivo. Ligue por USB.';
+
+  @override
+  String get scanner_webNoAnswer =>
+      'Sem resposta do rádio. Verifique se está ligado, ao alcance e sem ligação a outro dispositivo. Se já foi emparelhado com este dispositivo, remova-o das definições de Bluetooth do sistema e tente novamente.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'O emparelhamento não terminou. Tente novamente e introduza o PIN do rádio quando o sistema o pedir.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'O browser já não encontra o rádio. Toque em Procurar e selecione-o novamente.';
 
   @override
   String get device_quickSwitch => 'Troca rápida';
@@ -14978,10 +15000,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get map_centerMap => 'Centrar mapa';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      'O Web Bluetooth requer um navegador Chromium';
 
   @override
   String channels_communityShortId(String id) {

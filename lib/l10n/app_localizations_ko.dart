@@ -318,11 +318,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanner_bluetoothOffMessage => '기기를 검색하려면 블루투스를 켜세요.';
 
   @override
-  String get scanner_chromeRequired => 'Chrome 브라우저 필요';
+  String get scanner_browserCannotConnect => '이 브라우저에서는 무전기에 연결할 수 없습니다';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      '이 웹 앱은 블루투스 지원을 위해 Google Chrome 또는 Chromium 기반 브라우저가 필요합니다.';
+  String get scanner_browserCannotConnectMessage =>
+      '컴퓨터의 Chrome 또는 Edge, 혹은 Android의 Chrome에서 이 페이지를 HTTPS로 여세요. 또는 MeshCore Open 앱을 사용하세요.';
 
   @override
   String get scanner_enableBluetooth => '블루투스 켜기';
@@ -343,7 +343,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      '브라우저에서는 블루투스를 사용할 수 없습니다. 대신 USB로 연결하세요.';
+      '이 브라우저 또는 이 기기에서는 블루투스를 사용할 수 없습니다. 대신 USB로 연결하세요.';
+
+  @override
+  String get scanner_webNoAnswer =>
+      '무전기에서 응답이 없습니다. 전원이 켜져 있고, 통신 범위 안에 있으며, 다른 기기에 연결되어 있지 않은지 확인하세요. 이전에 이 기기와 페어링한 적이 있다면 시스템 블루투스 설정에서 삭제한 후 다시 시도하세요.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      '페어링이 완료되지 않았습니다. 다시 시도하고, 시스템에서 요청하면 무전기의 PIN을 입력하세요.';
+
+  @override
+  String get scanner_webPickAgain =>
+      '브라우저가 더 이상 무전기를 찾지 못합니다. 스캔 버튼을 누르고 무전기를 다시 선택하세요.';
 
   @override
   String get device_quickSwitch => '빠른 전환';
@@ -6124,10 +6136,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get map_centerMap => '지도 중앙 맞추기';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      '웹 블루투스는 Chromium 기반 브라우저가 필요합니다.';
 
   @override
   String channels_communityShortId(String id) {

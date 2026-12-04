@@ -315,11 +315,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanner_bluetoothOffMessage => '请开启蓝牙以搜索设备';
 
   @override
-  String get scanner_chromeRequired => '需要 Chrome 浏览器';
+  String get scanner_browserCannotConnect => '此浏览器无法连接无线电';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      '此 Web 应用程序需要 Google Chrome 或基于 Chromium 的浏览器以支持蓝牙。';
+  String get scanner_browserCannotConnectMessage =>
+      '请在电脑上的 Chrome 或 Edge，或 Android 上的 Chrome 中通过 HTTPS 打开此页面。也可以使用 MeshCore Open 应用。';
 
   @override
   String get scanner_enableBluetooth => '启用蓝牙';
@@ -337,7 +337,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanner_getNodeDisclosure => '推广链接：每次购买都会支持 MeshCore Open。';
 
   @override
-  String get scanner_bluetoothWebUnsupported => '浏览器不支持蓝牙，请改用 USB 连接。';
+  String get scanner_bluetoothWebUnsupported => '此浏览器或此设备上无法使用蓝牙，请改用 USB 连接。';
+
+  @override
+  String get scanner_webNoAnswer =>
+      '无线电无响应。请确保其已开机、在通信范围内，且未连接到其他设备。如果它之前曾与此设备配对，请在系统的蓝牙设置中将其移除，然后重试。';
+
+  @override
+  String get scanner_webPairingFailed => '配对未完成。请重试，并在系统要求时输入无线电的 PIN 码。';
+
+  @override
+  String get scanner_webPickAgain => '浏览器已找不到该无线电。请点击“扫描”并重新选择。';
 
   @override
   String get device_quickSwitch => '快速切换';
@@ -5980,10 +5990,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get map_centerMap => '中心地图';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      'Web Bluetooth 需要 Chromium 浏览器';
 
   @override
   String channels_communityShortId(String id) {

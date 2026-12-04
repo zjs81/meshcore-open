@@ -337,11 +337,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Si prega di attivare il Bluetooth per effettuare la scansione dei dispositivi.';
 
   @override
-  String get scanner_chromeRequired => 'Browser Chrome richiesto';
+  String get scanner_browserCannotConnect =>
+      'Questo browser non può connettersi a una radio';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      'Questa applicazione web richiede Google Chrome o un browser basato su Chromium per il supporto Bluetooth.';
+  String get scanner_browserCannotConnectMessage =>
+      'Apri questa pagina tramite HTTPS in Chrome o Edge su un computer, oppure in Chrome su Android. In alternativa usa l\'app MeshCore Open.';
 
   @override
   String get scanner_enableBluetooth => 'Abilita il Bluetooth';
@@ -362,7 +363,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      'La funzionalità Bluetooth non è disponibile nel browser. Connettetevi tramite USB invece.';
+      'Il Bluetooth non è disponibile in questo browser o su questo dispositivo. Connettiti tramite USB.';
+
+  @override
+  String get scanner_webNoAnswer =>
+      'Nessuna risposta dalla radio. Assicurati che sia accesa, nel raggio d\'azione e non connessa a un altro dispositivo. Se era già stata accoppiata con questo dispositivo, rimuovila dalle impostazioni Bluetooth del sistema e riprova.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'L\'accoppiamento non è stato completato. Riprova e inserisci il PIN della radio quando il sistema lo richiede.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'Il browser non trova più la radio. Tocca Scansiona e selezionala di nuovo.';
 
   @override
   String get device_quickSwitch => 'Passa rapidamente';
@@ -6421,10 +6434,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get map_centerMap => 'Centra mappa';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      'Web Bluetooth richiede un browser basato su Chromium.';
 
   @override
   String channels_communityShortId(String id) {

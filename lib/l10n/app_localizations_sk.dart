@@ -336,11 +336,12 @@ class AppLocalizationsSk extends AppLocalizations {
       'Prosím, zapnite Bluetooth, aby ste mohli skenovať pre zariadenia.';
 
   @override
-  String get scanner_chromeRequired => 'Vyžaduje sa prehliadač Chrome';
+  String get scanner_browserCannotConnect =>
+      'Tento prehliadač sa nemôže pripojiť k rádiu';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      'Táto webová aplikácia vyžaduje Google Chrome alebo prehliadač založený na Chromium pre podporu Bluetooth.';
+  String get scanner_browserCannotConnectMessage =>
+      'Otvorte túto stránku cez HTTPS v prehliadači Chrome alebo Edge na počítači, prípadne v prehliadači Chrome na Androide. Alebo použite aplikáciu MeshCore Open.';
 
   @override
   String get scanner_enableBluetooth => 'Povolte Bluetooth';
@@ -361,7 +362,19 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      'Funkcia Bluetooth nie je dostupná v prehliadači. Prepojte sa pomocou USB.';
+      'Bluetooth nie je dostupný v tomto prehliadači ani na tomto zariadení. Pripojte sa cez USB.';
+
+  @override
+  String get scanner_webNoAnswer =>
+      'Rádio neodpovedá. Uistite sa, že je zapnuté, v dosahu a nie je pripojené k inému zariadeniu. Ak bolo predtým spárované s týmto zariadením, odstráňte ho v systémových nastaveniach Bluetooth a skúste to znova.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'Párovanie sa nedokončilo. Skúste to znova a zadajte PIN rádia, keď oň systém požiada.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'Prehliadač už rádio nevidí. Klepnite na Skenovať a vyberte ho znova.';
 
   @override
   String get device_quickSwitch => 'Rýchle prepínač';
@@ -6407,10 +6420,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get map_centerMap => 'Mapa centra';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      'Web Bluetooth vyžaduje prehliadač Chromium.';
 
   @override
   String channels_communityShortId(String id) {

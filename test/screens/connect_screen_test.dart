@@ -99,6 +99,81 @@ void main() {
     await _unmount(tester);
   });
 
+  testWidgets('on web, Choose a radio opens Bluetooth without a last USB '
+      'radio', (tester) async {
+    PlatformInfo.debugIsWebOverride = true;
+    PlatformInfo.debugHasWebBluetoothOverride = true;
+    addTearDown(() {
+      PlatformInfo.debugIsWebOverride = null;
+      PlatformInfo.debugHasWebBluetoothOverride = null;
+    });
+    final connector = _FakeMeshCoreConnector();
+    await tester.pumpWidget(_buildTestApp(connector));
+
+    await _openConnectScreen(tester);
+
+    expect(
+      tester.widget<ConnectScreen>(find.byType(ConnectScreen)).initialTransport,
+      MeshCoreTransportType.bluetooth,
+    );
+    expect(find.byType(ScannerScreen), findsOneWidget);
+    await _unmount(tester);
+  });
+
+  for (final (hasWebBluetooth, hasWebSerial) in [
+    (true, true),
+    (false, true),
+    (true, false),
+    (false, false),
+  ]) {
+    testWidgets('on web, a tab shows only for what the browser has '
+        '(Web Bluetooth: $hasWebBluetooth, Web Serial: $hasWebSerial)', (
+      tester,
+    ) async {
+      PlatformInfo.debugIsWebOverride = true;
+      PlatformInfo.debugHasWebBluetoothOverride = hasWebBluetooth;
+      PlatformInfo.debugHasWebSerialOverride = hasWebSerial;
+      addTearDown(() {
+        PlatformInfo.debugIsWebOverride = null;
+        PlatformInfo.debugHasWebBluetoothOverride = null;
+        PlatformInfo.debugHasWebSerialOverride = null;
+      });
+      await tester.pumpWidget(
+        _buildTestApp(_FakeMeshCoreConnector(), home: const ConnectScreen()),
+      );
+      await _pumpFrames(tester);
+
+      expect(
+        find.widgetWithText(Tab, 'Bluetooth'),
+        hasWebBluetooth ? findsOneWidget : findsNothing,
+      );
+      expect(
+        find.widgetWithText(Tab, 'USB'),
+        hasWebSerial ? findsOneWidget : findsNothing,
+      );
+      expect(find.widgetWithText(Tab, 'TCP'), findsNothing);
+      // The first tab opens: USB when there is no Bluetooth tab.
+      expect(
+        find.byType(ScannerScreen),
+        hasWebBluetooth ? findsOneWidget : findsNothing,
+      );
+      expect(
+        find.byType(UsbScreen),
+        !hasWebBluetooth && hasWebSerial ? findsOneWidget : findsNothing,
+      );
+      // With neither, the page says so instead of showing tabs.
+      final neither = !hasWebBluetooth && !hasWebSerial;
+      expect(find.byType(TabBar), neither ? findsNothing : findsOneWidget);
+      if (neither) {
+        expect(
+          find.text("This browser can't connect to a radio"),
+          findsOneWidget,
+        );
+      }
+      await _unmount(tester);
+    });
+  }
+
   testWidgets('a TCP last radio opens the TCP tab', (tester) async {
     final connector = _FakeMeshCoreConnector()
       ..fakeLastRadio = _lastRadio(LastRadio.transportTcp);

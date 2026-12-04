@@ -318,11 +318,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanner_bluetoothOffMessage => 'Bluetooth を有効にしてデバイスを検索してください。';
 
   @override
-  String get scanner_chromeRequired => 'Chrome ブラウザが必須です';
+  String get scanner_browserCannotConnect => 'このブラウザでは無線機に接続できません';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      'このWebアプリケーションは、Bluetooth機能を利用するために、Google ChromeまたはChromiumベースのブラウザが必要です。';
+  String get scanner_browserCannotConnectMessage =>
+      'パソコンの Chrome または Edge、あるいは Android の Chrome で、このページを HTTPS で開いてください。または MeshCore Open アプリをご利用ください。';
 
   @override
   String get scanner_enableBluetooth => 'Bluetooth を有効にする';
@@ -343,7 +343,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      'ブラウザでは Bluetooth は利用できません。代わりに USB で接続してください。';
+      'このブラウザまたはこのデバイスでは Bluetooth を利用できません。代わりに USB で接続してください。';
+
+  @override
+  String get scanner_webNoAnswer =>
+      '無線機から応答がありません。電源が入っていて、通信範囲内にあり、他のデバイスに接続されていないことを確認してください。以前にこのデバイスとペアリングしたことがある場合は、システムの Bluetooth 設定から削除してもう一度お試しください。';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'ペアリングが完了しませんでした。もう一度お試しください。システムから求められたら、無線機の PIN を入力してください。';
+
+  @override
+  String get scanner_webPickAgain =>
+      'ブラウザが無線機を見失いました。「スキャン」をタップして、もう一度選択してください。';
 
   @override
   String get device_quickSwitch => 'クイックスイッチ';
@@ -6114,10 +6126,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get map_centerMap => '地図を中央に移動';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      'Web Bluetooth には Chromium ベースのブラウザが必要です。';
 
   @override
   String channels_communityShortId(String id) {
