@@ -12,7 +12,10 @@ class MeshCompressor {
   static const String prefix = 'mcmp2:';
   static const String legacyPrefix = 'mcmp:';
   static bool get _legacyV1Enabled => false;
-  static const String _modelAssetPath = 'assets/models/model-en-ru.json';
+  // The bundled model is split into small Flutter assets to keep source uploads manageable.
+  // No internet or first-run download is needed.
+  static const int _modelPartCount = 21;
+  static const String _modelAssetPrefix = 'assets/models/model-en-ru.part';
   static const String _legacyModelAssetPath =
       'assets/models/model-universal-10lang.json';
   static const String _bos = '\x02';
@@ -182,8 +185,11 @@ class MeshCompressor {
 
   Future<void> _loadModelFromAsset() async {
     try {
-      final raw = await rootBundle.loadString(_modelAssetPath);
-      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      final parts = await Future.wait([
+        for (var i = 0; i < _modelPartCount; i++)
+          rootBundle.loadString('$_modelAssetPrefix${i.toString().padLeft(2, '0')}.txt'),
+      ]);
+      final decoded = jsonDecode(parts.join()) as Map<String, dynamic>;
       _model = _MeshCompressionModel.fromJson(decoded);
       // MCMP v1 model loading is disabled in current builds; the code path is
       // kept for a possible compatibility build.
