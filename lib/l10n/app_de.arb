@@ -118,7 +118,7 @@
   "settings_allPathsDeleted": "Pfade gelöscht",
   "settings_deleteAllContacts": "Alle Kontakte löschen",
   "settings_deleteAllContactsSubtitle": "Alle auf dem Radio gespeicherten Kontakte entfernen",
-  "settings_deleteAllContactsConfirm": "Alle Kontakte werden vom Radio entfernt und das kann nicht rückgängig gemacht werden.",
+  "settings_deleteAllContactsConfirm": "Alle Kontakte werden vom Radio entfernt, der Chatverlauf wird gelöscht und das kann nicht rückgängig gemacht werden.",
   "settings_deleteAllContactsProgress": "{done} von {total} werden entfernt",
   "settings_allContactsDeleted": "{count, plural, one{1 Kontakt entfernt} other{{count} Kontakte entfernt}}",
   "settings_contactsRefreshed": "Kontakte aktualisiert",

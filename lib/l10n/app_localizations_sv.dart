@@ -886,7 +886,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Alla kontakter tas bort från radion och det går inte att ångra.';
+      'Alla kontakter tas bort från radion, chatthistoriken tas bort och det går inte att ångra.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

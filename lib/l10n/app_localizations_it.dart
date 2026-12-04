@@ -899,7 +899,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Ogni contatto sarà rimosso dalla radio e l\'operazione non può essere annullata.';
+      'Ogni contatto sarà rimosso dalla radio, la cronologia della chat verrà eliminata e l\'operazione non può essere annullata.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

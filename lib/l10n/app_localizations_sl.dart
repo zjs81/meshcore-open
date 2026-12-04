@@ -895,7 +895,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Vsi stiki bodo odstranjeni z radia in tega ni mogoče razveljaviti.';
+      'Vsi stiki bodo odstranjeni z radia, zgodovina klepeta bo izbrisana in tega ni mogoče razveljaviti.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

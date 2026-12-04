@@ -1666,7 +1666,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_deleteAllContactsConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Every contact will be removed from the radio and this can\'t be undone.'**
+  /// **'Every contact will be removed from the radio, its chat history will be deleted, and this can\'t be undone.'**
   String get settings_deleteAllContactsConfirm;
 
   /// No description provided for @settings_deleteAllContactsProgress.

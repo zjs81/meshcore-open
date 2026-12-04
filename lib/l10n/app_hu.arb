@@ -170,7 +170,7 @@
   "settings_allPathsDeleted": "Elérési utak törölve",
   "settings_deleteAllContacts": "Az összes névjegy törlése",
   "settings_deleteAllContactsSubtitle": "A rádión tárolt összes névjegy eltávolítása",
-  "settings_deleteAllContactsConfirm": "Minden névjegy törlődik a rádióról, és ezt nem lehet visszavonni.",
+  "settings_deleteAllContactsConfirm": "Minden névjegy törlődik a rádióról, a csevegési előzmények törlődnek, és ezt nem lehet visszavonni.",
   "settings_deleteAllContactsProgress": "Törlés: {done} / {total}",
   "settings_allContactsDeleted": "{count, plural, one{1 névjegy törölve} other{{count} névjegy törölve}}",
   "settings_contactsRefreshed": "Névjegyek frissítve",

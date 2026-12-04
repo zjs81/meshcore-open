@@ -894,7 +894,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Усі контакти буде видалено з радіо, і це не можна скасувати.';
+      'Усі контакти буде видалено з радіо, історію чату буде видалено, і це не можна скасувати.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

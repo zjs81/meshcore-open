@@ -845,7 +845,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_deleteAllContactsSubtitle => 'ラジオに保存されているすべての連絡先を削除します';
 
   @override
-  String get settings_deleteAllContactsConfirm => 'すべての連絡先がラジオから削除され、元に戻せません。';
+  String get settings_deleteAllContactsConfirm =>
+      'すべての連絡先がラジオから削除され、チャット履歴も削除され、元に戻せません。';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

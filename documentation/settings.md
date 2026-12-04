@@ -226,7 +226,7 @@ One-tap device operations. While an action waits for the radio, its row shows a 
 | Refresh Contacts | Re-requests the full contact list |
 | Reboot Device | Confirmation dialog → reboots the device; a message confirms the command was sent (shown in warning color) |
 | Delete All Paths | Confirmation dialog → clears the app's path history for all contacts, not the paths stored on the radio (shown in error color) |
-| Delete All Contacts | Confirmation dialog → removes every contact stored on the radio, and the app's messages and other local state for each (shown in error color). The row is disabled, without the error color, while the radio is offline. A message reports how many contacts were removed |
+| Delete All Contacts | Confirmation dialog warns that every contact is removed from the radio and its chat history is deleted → removes every contact stored on the radio, and the app's messages and other local state for each (shown in error color). The row is disabled, without the error color, while the radio is offline. A message reports how many contacts were removed |
 
 ---
 

@@ -119,7 +119,7 @@
   "settings_allPathsDeleted": "Шляхи видалено",
   "settings_deleteAllContacts": "Видалити всі контакти",
   "settings_deleteAllContactsSubtitle": "Видалити всі контакти, збережені на радіо",
-  "settings_deleteAllContactsConfirm": "Усі контакти буде видалено з радіо, і це не можна скасувати.",
+  "settings_deleteAllContactsConfirm": "Усі контакти буде видалено з радіо, історію чату буде видалено, і це не можна скасувати.",
   "settings_deleteAllContactsProgress": "Видалення {done} з {total}",
   "settings_allContactsDeleted": "{count, plural, one{{count} контакт видалено} few{{count} контакти видалено} many{{count} контактів видалено} other{{count} контакту видалено}}",
   "settings_contactsRefreshed": "Контакти оновлено",

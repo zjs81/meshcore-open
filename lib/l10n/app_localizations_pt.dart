@@ -899,7 +899,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Todos os contatos serão removidos do rádio e isso não pode ser desfeito.';
+      'Todos os contatos serão removidos do rádio, o histórico do chat será excluído e isso não pode ser desfeito.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {
@@ -9854,7 +9854,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Todos os contactos serão removidos do rádio e isto não pode ser anulado.';
+      'Todos os contactos serão removidos do rádio, o histórico de conversa será eliminado e isto não pode ser anulado.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

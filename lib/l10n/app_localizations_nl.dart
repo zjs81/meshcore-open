@@ -893,7 +893,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Alle contacten worden van de radio verwijderd en dit kan niet ongedaan worden gemaakt.';
+      'Alle contacten worden van de radio verwijderd, de chatgeschiedenis wordt verwijderd en dit kan niet ongedaan worden gemaakt.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

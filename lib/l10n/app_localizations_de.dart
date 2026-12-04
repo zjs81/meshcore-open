@@ -897,7 +897,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Alle Kontakte werden vom Radio entfernt und das kann nicht rückgängig gemacht werden.';
+      'Alle Kontakte werden vom Radio entfernt, der Chatverlauf wird gelöscht und das kann nicht rückgängig gemacht werden.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

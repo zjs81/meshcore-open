@@ -907,7 +907,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Wszystkie kontakty zostaną usunięte z radia i tej operacji nie można cofnąć.';
+      'Wszystkie kontakty zostaną usunięte z radia, historia czatu zostanie usunięta i tej operacji nie można cofnąć.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

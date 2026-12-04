@@ -892,7 +892,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Všetky kontakty budú odstránené z rádia a toto sa nedá vrátiť späť.';
+      'Všetky kontakty budú odstránené z rádia, história chatu bude vymazaná a toto sa nedá vrátiť späť.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

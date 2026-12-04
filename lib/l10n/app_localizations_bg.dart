@@ -901,7 +901,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Всеки контакт ще бъде премахнат от радиото и това не може да бъде отменено.';
+      'Всеки контакт ще бъде премахнат от радиото, историята на чата ще бъде изтрита и това не може да бъде отменено.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

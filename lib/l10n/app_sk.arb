@@ -118,7 +118,7 @@
   "settings_allPathsDeleted": "Cesty odstránené",
   "settings_deleteAllContacts": "Odstrániť všetky kontakty",
   "settings_deleteAllContactsSubtitle": "Odstrániť všetky kontakty uložené v rádiu",
-  "settings_deleteAllContactsConfirm": "Všetky kontakty budú odstránené z rádia a toto sa nedá vrátiť späť.",
+  "settings_deleteAllContactsConfirm": "Všetky kontakty budú odstránené z rádia, história chatu bude vymazaná a toto sa nedá vrátiť späť.",
   "settings_deleteAllContactsProgress": "Odstraňuje sa {done} z {total}",
   "settings_allContactsDeleted": "{count, plural, one{{count} kontakt odstránený} few{{count} kontakty odstránené} many{{count} kontaktu odstráneného} other{{count} kontaktov odstránených}}",
   "settings_contactsRefreshed": "Kontakty načítané",

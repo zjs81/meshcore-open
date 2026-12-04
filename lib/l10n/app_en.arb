@@ -368,7 +368,7 @@
   "settings_allPathsDeleted": "Paths deleted",
   "settings_deleteAllContacts": "Delete All Contacts",
   "settings_deleteAllContactsSubtitle": "Remove every contact stored on the radio",
-  "settings_deleteAllContactsConfirm": "Every contact will be removed from the radio and this can't be undone.",
+  "settings_deleteAllContactsConfirm": "Every contact will be removed from the radio, its chat history will be deleted, and this can't be undone.",
   "settings_deleteAllContactsProgress": "Removing {done} of {total}",
   "@settings_deleteAllContactsProgress": {
     "placeholders": {

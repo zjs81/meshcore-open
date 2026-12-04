@@ -881,7 +881,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Every contact will be removed from the radio and this can\'t be undone.';
+      'Every contact will be removed from the radio, its chat history will be deleted, and this can\'t be undone.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

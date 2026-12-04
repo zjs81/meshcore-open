@@ -118,7 +118,7 @@
   "settings_allPathsDeleted": "Rutas eliminadas",
   "settings_deleteAllContacts": "Eliminar todos los contactos",
   "settings_deleteAllContactsSubtitle": "Quitar todos los contactos guardados en la radio",
-  "settings_deleteAllContactsConfirm": "Se quitarán todos los contactos de la radio y esto no se puede deshacer.",
+  "settings_deleteAllContactsConfirm": "Se quitarán todos los contactos de la radio, se eliminará el historial del chat y esto no se puede deshacer.",
   "settings_deleteAllContactsProgress": "Quitando {done} de {total}",
   "settings_allContactsDeleted": "{count, plural, one{1 contacto eliminado} other{{count} contactos eliminados}}",
   "settings_contactsRefreshed": "Contactos actualizados",

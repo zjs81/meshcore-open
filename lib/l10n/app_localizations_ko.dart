@@ -848,7 +848,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      '모든 연락처가 라디오에서 제거되며 실행 취소할 수 없습니다.';
+      '모든 연락처가 라디오에서 제거되고 채팅 기록도 삭제되며 실행 취소할 수 없습니다.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

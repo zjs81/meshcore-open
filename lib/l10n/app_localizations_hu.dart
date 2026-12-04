@@ -893,7 +893,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Minden névjegy törlődik a rádióról, és ezt nem lehet visszavonni.';
+      'Minden névjegy törlődik a rádióról, a csevegési előzmények törlődnek, és ezt nem lehet visszavonni.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

@@ -118,7 +118,7 @@
   "settings_allPathsDeleted": "Poti izbrisane",
   "settings_deleteAllContacts": "Izbriši vse stike",
   "settings_deleteAllContactsSubtitle": "Odstrani vse stike, shranjene na radiu",
-  "settings_deleteAllContactsConfirm": "Vsi stiki bodo odstranjeni z radia in tega ni mogoče razveljaviti.",
+  "settings_deleteAllContactsConfirm": "Vsi stiki bodo odstranjeni z radia, zgodovina klepeta bo izbrisana in tega ni mogoče razveljaviti.",
   "settings_deleteAllContactsProgress": "Odstranjevanje {done} od {total}",
   "settings_allContactsDeleted": "{count, plural, one{{count} stik odstranjen} two{{count} stika odstranjena} few{{count} stiki odstranjeni} other{{count} stikov odstranjenih}}",
   "settings_contactsRefreshed": "Stiki osveženi",

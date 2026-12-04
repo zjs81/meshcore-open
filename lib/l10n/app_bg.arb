@@ -118,7 +118,7 @@
   "settings_allPathsDeleted": "Пътищата са изтрити",
   "settings_deleteAllContacts": "Изтрий всички контакти",
   "settings_deleteAllContactsSubtitle": "Премахни всеки контакт, записан на радиото",
-  "settings_deleteAllContactsConfirm": "Всеки контакт ще бъде премахнат от радиото и това не може да бъде отменено.",
+  "settings_deleteAllContactsConfirm": "Всеки контакт ще бъде премахнат от радиото, историята на чата ще бъде изтрита и това не може да бъде отменено.",
   "settings_deleteAllContactsProgress": "Премахване на {done} от {total}",
   "settings_allContactsDeleted": "{count, plural, one{1 контакт е премахнат} other{{count} контакта са премахнати}}",
   "settings_contactsRefreshed": "Контактите са презаредени",

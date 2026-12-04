@@ -888,7 +888,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Všechny kontakty budou odebrány z rádia a tuto akci nelze vrátit.';
+      'Všechny kontakty budou odebrány z rádia, historie chatu bude smazána a tuto akci nelze vrátit.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

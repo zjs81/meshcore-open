@@ -827,7 +827,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_deleteAllContactsSubtitle => '移除无线电上保存的每个联系人';
 
   @override
-  String get settings_deleteAllContactsConfirm => '无线电上的所有联系人都会被移除，且无法撤销。';
+  String get settings_deleteAllContactsConfirm =>
+      '无线电上的所有联系人及其聊天记录都会被移除，且无法撤销。';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

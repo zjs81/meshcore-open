@@ -118,7 +118,7 @@
   "settings_allPathsDeleted": "Rutter raderade",
   "settings_deleteAllContacts": "Radera alla kontakter",
   "settings_deleteAllContactsSubtitle": "Ta bort alla kontakter som finns lagrade i radion",
-  "settings_deleteAllContactsConfirm": "Alla kontakter tas bort från radion och det går inte att ångra.",
+  "settings_deleteAllContactsConfirm": "Alla kontakter tas bort från radion, chatthistoriken tas bort och det går inte att ångra.",
   "settings_deleteAllContactsProgress": "Tar bort {done} av {total}",
   "settings_allContactsDeleted": "{count, plural, =1{1 kontakt borttagen} other{{count} kontakter borttagna}}",
   "settings_contactsRefreshed": "Kontakter uppdaterade",

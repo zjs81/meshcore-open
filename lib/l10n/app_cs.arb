@@ -274,7 +274,7 @@
   "settings_allPathsDeleted": "Cesty smazány",
   "settings_deleteAllContacts": "Smazat všechny kontakty",
   "settings_deleteAllContactsSubtitle": "Odebrat všechny kontakty uložené v rádiu",
-  "settings_deleteAllContactsConfirm": "Všechny kontakty budou odebrány z rádia a tuto akci nelze vrátit.",
+  "settings_deleteAllContactsConfirm": "Všechny kontakty budou odebrány z rádia, historie chatu bude smazána a tuto akci nelze vrátit.",
   "settings_deleteAllContactsProgress": "Odebírání {done} z {total}",
   "settings_allContactsDeleted": "{count, plural, one{Odebrán 1 kontakt} few{Odebrány {count} kontakty} many{Odebráno {count} kontaktu} other{Odebráno {count} kontaktů}}",
   "settings_contactsRefreshed": "Kontakty obnoveny",

@@ -895,7 +895,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Se quitarán todos los contactos de la radio y esto no se puede deshacer.';
+      'Se quitarán todos los contactos de la radio, se eliminará el historial del chat y esto no se puede deshacer.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {

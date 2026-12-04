@@ -118,7 +118,7 @@
   "settings_allPathsDeleted": "Paden verwijderd",
   "settings_deleteAllContacts": "Alle contacten verwijderen",
   "settings_deleteAllContactsSubtitle": "Alle op de radio opgeslagen contacten verwijderen",
-  "settings_deleteAllContactsConfirm": "Alle contacten worden van de radio verwijderd en dit kan niet ongedaan worden gemaakt.",
+  "settings_deleteAllContactsConfirm": "Alle contacten worden van de radio verwijderd, de chatgeschiedenis wordt verwijderd en dit kan niet ongedaan worden gemaakt.",
   "settings_deleteAllContactsProgress": "{done} van {total} verwijderen",
   "settings_allContactsDeleted": "{count, plural, =1{1 contact verwijderd} other{{count} contacten verwijderd}}",
   "settings_contactsRefreshed": "Contacten vernieuwd",

@@ -118,7 +118,7 @@
   "settings_allPathsDeleted": "Ścieżki usunięte",
   "settings_deleteAllContacts": "Usuń wszystkie kontakty",
   "settings_deleteAllContactsSubtitle": "Usuń wszystkie kontakty zapisane w radiu",
-  "settings_deleteAllContactsConfirm": "Wszystkie kontakty zostaną usunięte z radia i tej operacji nie można cofnąć.",
+  "settings_deleteAllContactsConfirm": "Wszystkie kontakty zostaną usunięte z radia, historia czatu zostanie usunięta i tej operacji nie można cofnąć.",
   "settings_deleteAllContactsProgress": "Usuwanie {done} z {total}",
   "settings_allContactsDeleted": "{count, plural, one{Usunięto 1 kontakt} few{Usunięto {count} kontakty} many{Usunięto {count} kontaktów} other{Usunięto {count} kontaktu}}",
   "settings_contactsRefreshed": "Kontakty odświeżone",

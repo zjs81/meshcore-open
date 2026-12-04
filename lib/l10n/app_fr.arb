@@ -118,7 +118,7 @@
   "settings_allPathsDeleted": "Chemins supprimés",
   "settings_deleteAllContacts": "Supprimer tous les contacts",
   "settings_deleteAllContactsSubtitle": "Retirer tous les contacts enregistrés sur la radio",
-  "settings_deleteAllContactsConfirm": "Tous les contacts seront retirés de la radio et cette action est irréversible.",
+  "settings_deleteAllContactsConfirm": "Tous les contacts seront retirés de la radio, l'historique du chat sera supprimé et cette action est irréversible.",
   "settings_deleteAllContactsProgress": "Suppression de {done} sur {total}",
   "settings_allContactsDeleted": "{count, plural, one{1 contact supprimé} other{{count} contacts supprimés}}",
   "settings_contactsRefreshed": "Contacts actualisés",

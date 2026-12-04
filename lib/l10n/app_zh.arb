@@ -124,7 +124,7 @@
   "settings_allPathsDeleted": "路径已删除",
   "settings_deleteAllContacts": "删除所有联系人",
   "settings_deleteAllContactsSubtitle": "移除无线电上保存的每个联系人",
-  "settings_deleteAllContactsConfirm": "无线电上的所有联系人都会被移除，且无法撤销。",
+  "settings_deleteAllContactsConfirm": "无线电上的所有联系人及其聊天记录都会被移除，且无法撤销。",
   "settings_deleteAllContactsProgress": "正在移除 {done}/{total}",
   "settings_allContactsDeleted": "{count, plural, other{已移除 {count} 个联系人}}",
   "settings_contactsRefreshed": "联系人已刷新",

@@ -901,7 +901,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Все контакты будут удалены с радио, и это нельзя отменить.';
+      'Все контакты будут удалены с радио, история чата будет удалена, и это нельзя отменить.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {
