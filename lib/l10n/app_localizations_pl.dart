@@ -166,11 +166,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get common_notAvailable => '—';
 
   @override
-  String common_voltageValue(String volts) {
-    return '$volts V';
-  }
-
-  @override
   String common_percentValue(int percent) {
     return '$percent%';
   }
@@ -1006,9 +1001,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settings_infoName => 'Nazwa';
 
   @override
-  String get settings_infoId => 'ID';
-
-  @override
   String get settings_infoStatus => 'Stan';
 
   @override
@@ -1019,15 +1011,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settings_publicKeyCopied => 'Skopiowano klucz publiczny';
-
-  @override
-  String get settings_infoContactsCount => 'Liczba kontaktów';
-
-  @override
-  String get settings_infoChannelCount => 'Liczba kanałów';
-
-  @override
-  String get settings_infoHardware => 'Sprzęt';
 
   @override
   String get settings_infoFirmware => 'Oprogramowanie wbudowane';
@@ -7334,13 +7317,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settings_contactSettingsSaved => 'Zapisano ustawienia kontaktu';
 
   @override
-  String get settings_batteryToggleHint =>
-      'Dotknij, aby przełączyć między procentami a napięciem';
-
-  @override
-  String get settings_publicKeyCopyHint => 'Kopiuj klucz publiczny';
-
-  @override
   String get settings_locationClearHelper =>
       'Pozostaw oba pola puste, aby usunąć swoją lokalizację.';
 
@@ -8743,4 +8719,292 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get repeater_startOtaSubtitle => 'To przełączy przekaźnik w tryb OTA';
+
+  @override
+  String deviceInfo_lastConnectedAgo(String time) {
+    return 'Ostatnie połączenie $time';
+  }
+
+  @override
+  String get deviceInfo_lastConnectedJustNow =>
+      'Ostatnie połączenie przed chwilą';
+
+  @override
+  String get deviceInfo_storage => 'Pamięć';
+
+  @override
+  String deviceInfo_storageOf(String total) {
+    return '/ ${total}KB';
+  }
+
+  @override
+  String deviceInfo_ofMax(String max) {
+    return '/ $max';
+  }
+
+  @override
+  String deviceInfo_volts(String volts) {
+    return '${volts}V';
+  }
+
+  @override
+  String get deviceInfo_device => 'Urządzenie';
+
+  @override
+  String get deviceInfo_model => 'Model';
+
+  @override
+  String get deviceInfo_buildDate => 'Data kompilacji';
+
+  @override
+  String get deviceInfo_runningSince => 'Działa od';
+
+  @override
+  String get deviceInfo_radioClock => 'Zegar radia';
+
+  @override
+  String deviceInfo_clockBehind(String duration) {
+    return '$duration do tyłu';
+  }
+
+  @override
+  String deviceInfo_clockAhead(String duration) {
+    return '$duration do przodu';
+  }
+
+  @override
+  String get deviceInfo_clockInSync => 'Zsynchronizowany';
+
+  @override
+  String get deviceInfo_connection => 'Połączenie';
+
+  @override
+  String get deviceInfo_link => 'Typ';
+
+  @override
+  String get deviceInfo_connectedSince => 'Połączone od';
+
+  @override
+  String get deviceInfo_lastConnected => 'Ostatnie połączenie';
+
+  @override
+  String get deviceInfo_signal => 'Sygnał';
+
+  @override
+  String get deviceInfo_signalUpdated => 'Aktualizacja co 10s';
+
+  @override
+  String deviceInfo_dbm(int dbm) {
+    return '$dbm dBm';
+  }
+
+  @override
+  String get deviceInfo_blePin => 'PIN Bluetooth';
+
+  @override
+  String get deviceInfo_pinFixed => 'Stały';
+
+  @override
+  String get deviceInfo_pinNotFixed => 'Niestały';
+
+  @override
+  String get deviceInfo_pinNotFixedHint => 'Losowy lub 123456';
+
+  @override
+  String get deviceInfo_reportPinNotFixed => 'Niestały (losowy lub domyślny)';
+
+  @override
+  String get deviceInfo_locationSet => 'Ustawiona';
+
+  @override
+  String get deviceInfo_locationNotSet => 'Nieustawiona';
+
+  @override
+  String get deviceInfo_showPin => 'Pokaż PIN';
+
+  @override
+  String get deviceInfo_hidePin => 'Ukryj PIN';
+
+  @override
+  String get deviceInfo_frequency => 'Częstotliwość';
+
+  @override
+  String deviceInfo_khz(String khz) {
+    return '$khz kHz';
+  }
+
+  @override
+  String get deviceInfo_txPower => 'Moc TX';
+
+  @override
+  String get deviceInfo_hashSize => 'Rozmiar hasza';
+
+  @override
+  String get deviceInfo_repeat => 'Powtarzanie';
+
+  @override
+  String get deviceInfo_on => 'Włączone';
+
+  @override
+  String get deviceInfo_off => 'Wyłączone';
+
+  @override
+  String get deviceInfo_airtimeDescription => 'Łącznie od uruchomienia radia';
+
+  @override
+  String get deviceInfo_privacy => 'Prywatność';
+
+  @override
+  String get deviceInfo_transmit => 'Nadawanie';
+
+  @override
+  String get deviceInfo_receive => 'Odbiór';
+
+  @override
+  String get deviceInfo_telemetryDescription =>
+      'Z Twojego radia, aktualizowana po otwarciu lub odświeżeniu strony';
+
+  @override
+  String get deviceInfo_asText => 'Jako tekst';
+
+  @override
+  String get deviceInfo_viewAsText => 'Pokaż jako tekst';
+
+  @override
+  String get deviceInfo_copied => 'Skopiowano informacje o urządzeniu';
+
+  @override
+  String get deviceInfo_saved => 'Zapisano informacje o urządzeniu';
+
+  @override
+  String get deviceInfo_reportGenerated => 'Wygenerowano';
+
+  @override
+  String get deviceInfo_protocolVersion => 'Wersja protokołu';
+
+  @override
+  String get deviceInfo_customVars => 'Zmienne niestandardowe';
+
+  @override
+  String get deviceInfo_maxTxPower => 'Maks. moc TX';
+
+  @override
+  String get deviceInfo_noiseFloor => 'Poziom szumów';
+
+  @override
+  String get deviceInfo_lastRssi => 'Ostatni RSSI';
+
+  @override
+  String get deviceInfo_lastSnr => 'Ostatni SNR';
+
+  @override
+  String deviceInfo_db(String db) {
+    return '$db dB';
+  }
+
+  @override
+  String deviceInfo_durationDays(int days, int hours) {
+    return '$days d $hours h';
+  }
+
+  @override
+  String deviceInfo_durationHours(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String deviceInfo_durationMinutes(int minutes, int seconds) {
+    return '$minutes min $seconds s';
+  }
+
+  @override
+  String deviceInfo_durationSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String deviceInfo_forDays(int days, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dnia',
+      many: '$days dni',
+      few: '$days dni',
+      one: '$days dzień',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours godziny',
+      many: '$hours godzin',
+      few: '$hours godziny',
+      one: '$hours godzina',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String deviceInfo_forDaysOnly(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dnia',
+      many: '$days dni',
+      few: '$days dni',
+      one: '$days dzień',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours godziny',
+      many: '$hours godzin',
+      few: '$hours godziny',
+      one: '$hours godzina',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String deviceInfo_forSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String deviceInfo_dayTime(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String deviceInfo_valueWithDetail(String value, String detail) {
+    return '$value ($detail)';
+  }
+
+  @override
+  String get deviceInfo_app => 'Aplikacja';
+
+  @override
+  String get shareContact_title => 'Udostępnij kontakt';
+
+  @override
+  String get shareContact_scanHint => 'Zeskanuj, aby dodać ten kontakt';
+
+  @override
+  String get shareContact_copyKey => 'Kopiuj klucz';
+
+  @override
+  String get shareContact_shareFailed => 'Nie udało się udostępnić kontaktu';
+
+  @override
+  String get shareContact_info =>
+      'Aby pisać z kimś bezpośrednio, ta osoba musi mieć Cię w kontaktach, a Ty ją w swoich.';
 }

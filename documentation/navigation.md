@@ -66,6 +66,15 @@ MapScreen (selected=2)
   └─ [long-press] → share marker sheet
 
 Settings (push from any main screen)
+  ├─ [Device Info] → push → DeviceInfoScreen
+  │     ├─ [name and chips, connected] → push → NodeNameScreen
+  │     ├─ [key row] → push → ShareContactScreen
+  │     ├─ [Battery tile, Telemetry row] → push → TelemetryScreen
+  │     ├─ [Noise Floor tile, Radio Stats row] → push → CompanionRadioStatsScreen
+  │     ├─ [Contacts / Channels tile] → replace stack → ContactsScreen / ChannelsScreen
+  │     ├─ [Radio Settings row] → push → RadioSettingsScreen
+  │     ├─ [Privacy Settings row] → push → PrivacySettingsScreen
+  │     └─ [View as Text] → push → device info text page
   └─ [App Settings] → push → AppSettingsScreen
         └─ [Offline Map Cache] → push → MapCacheScreen
 ```

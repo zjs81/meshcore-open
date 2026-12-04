@@ -258,6 +258,8 @@ class StatusChip extends StatelessWidget {
 }
 
 /// Compact metric tile: icon, mono value (+ optional unit), small label.
+/// With [onTap], a chevron ends the label row and [hint] names the action;
+/// [busy] swaps the chevron for a spinner while the action waits.
 class StatTile extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -265,6 +267,8 @@ class StatTile extends StatelessWidget {
   final String? unit;
   final Color? color;
   final VoidCallback? onTap;
+  final String? hint;
+  final bool busy;
 
   const StatTile({
     super.key,
@@ -274,14 +278,16 @@ class StatTile extends StatelessWidget {
     this.unit,
     this.color,
     this.onTap,
+    this.hint,
+    this.busy = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final accent = color ?? scheme.primary;
-    return MeshCard(
-      onTap: onTap,
+    final tile = MeshCard(
+      onTap: busy ? null : onTap,
       margin: EdgeInsets.zero,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       child: Column(
@@ -303,6 +309,22 @@ class StatTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
+              if (busy)
+                const SizedBox.square(
+                  dimension: 20,
+                  child: Center(
+                    child: SizedBox.square(
+                      dimension: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  ),
+                )
+              else if (onTap != null)
+                Icon(
+                  Icons.chevron_right,
+                  size: 20,
+                  color: scheme.onSurfaceVariant,
+                ),
             ],
           ),
           const SizedBox(height: 6),
@@ -329,6 +351,10 @@ class StatTile extends StatelessWidget {
           ),
         ],
       ),
+    );
+    if (onTap == null) return MergeSemantics(child: tile);
+    return MergeSemantics(
+      child: Semantics(button: true, enabled: !busy, hint: hint, child: tile),
     );
   }
 }

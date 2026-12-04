@@ -409,12 +409,6 @@ abstract class AppLocalizations {
   /// **'—'**
   String get common_notAvailable;
 
-  /// No description provided for @common_voltageValue.
-  ///
-  /// In en, this message translates to:
-  /// **'{volts} V'**
-  String common_voltageValue(String volts);
-
   /// No description provided for @common_percentValue.
   ///
   /// In en, this message translates to:
@@ -1843,12 +1837,6 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get settings_infoName;
 
-  /// No description provided for @settings_infoId.
-  ///
-  /// In en, this message translates to:
-  /// **'ID'**
-  String get settings_infoId;
-
   /// No description provided for @settings_infoStatus.
   ///
   /// In en, this message translates to:
@@ -1872,24 +1860,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Public key copied'**
   String get settings_publicKeyCopied;
-
-  /// No description provided for @settings_infoContactsCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Contacts Count'**
-  String get settings_infoContactsCount;
-
-  /// No description provided for @settings_infoChannelCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Channel Count'**
-  String get settings_infoChannelCount;
-
-  /// No description provided for @settings_infoHardware.
-  ///
-  /// In en, this message translates to:
-  /// **'Hardware'**
-  String get settings_infoHardware;
 
   /// No description provided for @settings_infoFirmware.
   ///
@@ -12119,18 +12089,6 @@ abstract class AppLocalizations {
   /// **'Contact settings saved'**
   String get settings_contactSettingsSaved;
 
-  /// No description provided for @settings_batteryToggleHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to switch between percent and voltage'**
-  String get settings_batteryToggleHint;
-
-  /// No description provided for @settings_publicKeyCopyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy public key'**
-  String get settings_publicKeyCopyHint;
-
   /// No description provided for @settings_locationClearHelper.
   ///
   /// In en, this message translates to:
@@ -14403,6 +14361,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This will put the repeater into OTA mode'**
   String get repeater_startOtaSubtitle;
+
+  /// No description provided for @deviceInfo_lastConnectedAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Last connected {time}'**
+  String deviceInfo_lastConnectedAgo(String time);
+
+  /// No description provided for @deviceInfo_lastConnectedJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Last connected just now'**
+  String get deviceInfo_lastConnectedJustNow;
+
+  /// No description provided for @deviceInfo_storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get deviceInfo_storage;
+
+  /// No description provided for @deviceInfo_storageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {total}KB'**
+  String deviceInfo_storageOf(String total);
+
+  /// No description provided for @deviceInfo_ofMax.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {max}'**
+  String deviceInfo_ofMax(String max);
+
+  /// No description provided for @deviceInfo_volts.
+  ///
+  /// In en, this message translates to:
+  /// **'{volts}V'**
+  String deviceInfo_volts(String volts);
+
+  /// No description provided for @deviceInfo_device.
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get deviceInfo_device;
+
+  /// No description provided for @deviceInfo_model.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get deviceInfo_model;
+
+  /// No description provided for @deviceInfo_buildDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Build Date'**
+  String get deviceInfo_buildDate;
+
+  /// No description provided for @deviceInfo_runningSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Running Since'**
+  String get deviceInfo_runningSince;
+
+  /// No description provided for @deviceInfo_radioClock.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio Clock'**
+  String get deviceInfo_radioClock;
+
+  /// No description provided for @deviceInfo_clockBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} behind'**
+  String deviceInfo_clockBehind(String duration);
+
+  /// No description provided for @deviceInfo_clockAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} ahead'**
+  String deviceInfo_clockAhead(String duration);
+
+  /// No description provided for @deviceInfo_clockInSync.
+  ///
+  /// In en, this message translates to:
+  /// **'In sync'**
+  String get deviceInfo_clockInSync;
+
+  /// No description provided for @deviceInfo_connection.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection'**
+  String get deviceInfo_connection;
+
+  /// No description provided for @deviceInfo_link.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get deviceInfo_link;
+
+  /// No description provided for @deviceInfo_connectedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected Since'**
+  String get deviceInfo_connectedSince;
+
+  /// No description provided for @deviceInfo_lastConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Connected'**
+  String get deviceInfo_lastConnected;
+
+  /// No description provided for @deviceInfo_signal.
+  ///
+  /// In en, this message translates to:
+  /// **'Signal'**
+  String get deviceInfo_signal;
+
+  /// No description provided for @deviceInfo_signalUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated every 10s'**
+  String get deviceInfo_signalUpdated;
+
+  /// No description provided for @deviceInfo_dbm.
+  ///
+  /// In en, this message translates to:
+  /// **'{dbm} dBm'**
+  String deviceInfo_dbm(int dbm);
+
+  /// No description provided for @deviceInfo_blePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth PIN'**
+  String get deviceInfo_blePin;
+
+  /// No description provided for @deviceInfo_pinFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed'**
+  String get deviceInfo_pinFixed;
+
+  /// No description provided for @deviceInfo_pinNotFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not fixed'**
+  String get deviceInfo_pinNotFixed;
+
+  /// No description provided for @deviceInfo_pinNotFixedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Random or 123456'**
+  String get deviceInfo_pinNotFixedHint;
+
+  /// No description provided for @deviceInfo_reportPinNotFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not fixed (random or default)'**
+  String get deviceInfo_reportPinNotFixed;
+
+  /// No description provided for @deviceInfo_locationSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get deviceInfo_locationSet;
+
+  /// No description provided for @deviceInfo_locationNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get deviceInfo_locationNotSet;
+
+  /// No description provided for @deviceInfo_showPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Show PIN'**
+  String get deviceInfo_showPin;
+
+  /// No description provided for @deviceInfo_hidePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide PIN'**
+  String get deviceInfo_hidePin;
+
+  /// No description provided for @deviceInfo_frequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get deviceInfo_frequency;
+
+  /// No description provided for @deviceInfo_khz.
+  ///
+  /// In en, this message translates to:
+  /// **'{khz} kHz'**
+  String deviceInfo_khz(String khz);
+
+  /// No description provided for @deviceInfo_txPower.
+  ///
+  /// In en, this message translates to:
+  /// **'TX Power'**
+  String get deviceInfo_txPower;
+
+  /// No description provided for @deviceInfo_hashSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Hash Size'**
+  String get deviceInfo_hashSize;
+
+  /// No description provided for @deviceInfo_repeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get deviceInfo_repeat;
+
+  /// No description provided for @deviceInfo_on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get deviceInfo_on;
+
+  /// No description provided for @deviceInfo_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get deviceInfo_off;
+
+  /// No description provided for @deviceInfo_airtimeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Total since the radio started'**
+  String get deviceInfo_airtimeDescription;
+
+  /// No description provided for @deviceInfo_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get deviceInfo_privacy;
+
+  /// No description provided for @deviceInfo_transmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Transmit'**
+  String get deviceInfo_transmit;
+
+  /// No description provided for @deviceInfo_receive.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive'**
+  String get deviceInfo_receive;
+
+  /// No description provided for @deviceInfo_telemetryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'From your radio, updated when the page opens or is refreshed'**
+  String get deviceInfo_telemetryDescription;
+
+  /// No description provided for @deviceInfo_asText.
+  ///
+  /// In en, this message translates to:
+  /// **'As Text'**
+  String get deviceInfo_asText;
+
+  /// No description provided for @deviceInfo_viewAsText.
+  ///
+  /// In en, this message translates to:
+  /// **'View as Text'**
+  String get deviceInfo_viewAsText;
+
+  /// No description provided for @deviceInfo_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Device info copied'**
+  String get deviceInfo_copied;
+
+  /// No description provided for @deviceInfo_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Device info saved'**
+  String get deviceInfo_saved;
+
+  /// No description provided for @deviceInfo_reportGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated'**
+  String get deviceInfo_reportGenerated;
+
+  /// No description provided for @deviceInfo_protocolVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Protocol Version'**
+  String get deviceInfo_protocolVersion;
+
+  /// No description provided for @deviceInfo_customVars.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Variables'**
+  String get deviceInfo_customVars;
+
+  /// No description provided for @deviceInfo_maxTxPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Max TX Power'**
+  String get deviceInfo_maxTxPower;
+
+  /// No description provided for @deviceInfo_noiseFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise Floor'**
+  String get deviceInfo_noiseFloor;
+
+  /// No description provided for @deviceInfo_lastRssi.
+  ///
+  /// In en, this message translates to:
+  /// **'Last RSSI'**
+  String get deviceInfo_lastRssi;
+
+  /// No description provided for @deviceInfo_lastSnr.
+  ///
+  /// In en, this message translates to:
+  /// **'Last SNR'**
+  String get deviceInfo_lastSnr;
+
+  /// No description provided for @deviceInfo_db.
+  ///
+  /// In en, this message translates to:
+  /// **'{db} dB'**
+  String deviceInfo_db(String db);
+
+  /// No description provided for @deviceInfo_durationDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d {hours}h'**
+  String deviceInfo_durationDays(int days, int hours);
+
+  /// No description provided for @deviceInfo_durationHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}m'**
+  String deviceInfo_durationHours(int hours, int minutes);
+
+  /// No description provided for @deviceInfo_durationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}m {seconds}s'**
+  String deviceInfo_durationMinutes(int minutes, int seconds);
+
+  /// No description provided for @deviceInfo_durationSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s'**
+  String deviceInfo_durationSeconds(int seconds);
+
+  /// No description provided for @deviceInfo_forDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}} {hours, plural, =1{1 hour} other{{hours} hours}}'**
+  String deviceInfo_forDays(int days, int hours);
+
+  /// No description provided for @deviceInfo_forDaysOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String deviceInfo_forDaysOnly(int days);
+
+  /// No description provided for @deviceInfo_forHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{1 hour} other{{hours} hours}}'**
+  String deviceInfo_forHours(int hours);
+
+  /// No description provided for @deviceInfo_forMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String deviceInfo_forMinutes(int minutes);
+
+  /// No description provided for @deviceInfo_forSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} sec'**
+  String deviceInfo_forSeconds(int seconds);
+
+  /// No description provided for @deviceInfo_dayTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {time}'**
+  String deviceInfo_dayTime(String day, String time);
+
+  /// No description provided for @deviceInfo_valueWithDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} ({detail})'**
+  String deviceInfo_valueWithDetail(String value, String detail);
+
+  /// No description provided for @deviceInfo_app.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get deviceInfo_app;
+
+  /// No description provided for @shareContact_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Contact'**
+  String get shareContact_title;
+
+  /// No description provided for @shareContact_scanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to add this contact'**
+  String get shareContact_scanHint;
+
+  /// No description provided for @shareContact_copyKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Key'**
+  String get shareContact_copyKey;
+
+  /// No description provided for @shareContact_shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t share the contact'**
+  String get shareContact_shareFailed;
+
+  /// No description provided for @shareContact_info.
+  ///
+  /// In en, this message translates to:
+  /// **'To chat directly with someone, they must have you in their contacts and you must have them in yours.'**
+  String get shareContact_info;
 }
 
 class _AppLocalizationsDelegate

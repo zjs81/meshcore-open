@@ -5,7 +5,7 @@
 - From the Device Screen: tap the tune/sliders icon in the app bar
 - From Contacts or Channels: overflow menu (three-dot) → Settings
 
-Settings are only accessible while a device is connected.
+Settings opens while disconnected too; rows that need the radio are disabled or show what the app remembers.
 
 ## Settings Screen Layout
 
@@ -26,20 +26,35 @@ Every entry opens its own page. Settings stored on the radio (Node Name, Radio S
 
 ## Device Info
 
-A collapsible card showing read-only device information. **Collapsed by default** — tap the header to expand with an animated chevron indicator:
+A row with the radio's name, a Connected / Disconnected chip and a chip for the link (Bluetooth, USB or TCP). While disconnected it shows the last radio's name and when it was last connected ("Last connected 1d ago"). Tap it to open the Device Info page.
 
-| Field | Description |
+### Device Info page
+
+Read-only information about the radio. Values the app doesn't know are hidden (the Battery tile shows `—`); while disconnected the page shows a banner and only what the app remembers. The radio's model, firmware and build date are saved with the remembered radio, so they show offline too.
+
+| Section | Shows |
 |---|---|
-| Name | Connected device's display name |
-| ID | Device identifier |
-| Status | Connected / Disconnected |
-| Battery | Percentage or voltage (tap to toggle) |
-| Node Name | The node's mesh identity name |
-| Public Key | First 16 hex characters + "..." |
-| Contacts Count | Number of known contacts |
-| Channel Count | Number of configured channels |
+| Header | Name, status and link chips (tap them to open Node Name while connected), "Last connected" while disconnected, and the public key; tap the key to open Share Contact |
+| Status | Battery (% and voltage; alert icon at 15% or below; tap to open Telemetry), noise floor (tap to open Radio Stats), contacts and channels (used / max; tap to switch to that tab, which replaces the page history, so Back does not return), radio uptime (tap to reboot the radio), how long the link has been connected |
+| Device | Model, firmware, build date, storage (used / total), radio clock (how far ahead or behind the phone, and its time; tap to sync it) |
+| Connection | Link and its address (on iOS and macOS, Bluetooth shows an ID from the system instead), connected since (the time, and how long under it) or last connected; on Bluetooth, the signal (updated every 10 s; not shown on Windows and Linux) and the Bluetooth PIN |
+| Telemetry | Temperatures, humidity and pressure the radio reports, and a row to Telemetry |
+| Radio Settings | Frequency, bandwidth, spreading factor, coding rate, TX power, hash size, repeat, and a row to Radio Settings |
+| Airtime | Transmit and receive time since the radio started, and a row to Radio Stats |
+| Privacy | Multi-ACKs, advert location, location, and a row to Privacy Settings |
+| As Text | **View as Text** opens everything as plain text with Copy and Save |
 
-Battery shows an alert icon and orange text when at 15% or below. The toggle only works when millivolt data is available from the firmware.
+The page asks the radio for its uptime, clock, radio stats and telemetry when it opens. The refresh button asks again for everything on the page. Uptime and noise floor need companion firmware v1.11 or newer, which added stats. Times move on every second; the signal, noise floor and airtime are read every 10 s. While another page or the background hides the page, it stops updating; when you come back, it asks the radio again as when it opens.
+
+Tapping the radio clock does the same as **Sync Time**, then reads the clock back. The radio only moves its clock forward, so a clock that is ahead stays ahead. Tapping uptime does the same as **Reboot Device**, after you confirm.
+
+**View as Text** makes the text once, when it opens, and starts with the radio's name, public key and when it was made. It follows the page's sections and adds what else the app knows about the radio without asking it: protocol version, when the radio started, custom variables, max TX power, the radio default region, last RSSI and SNR, whether a location is set (never the coordinates), telemetry permissions, whether the Bluetooth PIN is fixed (never the PIN), contacts by type, discovered contacts, auto-add settings, and the app version and platform. **Copy** copies it; **Save** saves it as a .txt file (a save dialog on desktop, a download on web, the share sheet on phones).
+
+The Bluetooth PIN is hidden until you tap the eye icon, and again each time the page asks the radio; it is never included in the text, which only says whether it is fixed. The radio sends the PIN it has saved: a saved PIN is shown as **Fixed**; without one the radio uses a random PIN shown on its screen, or its default (usually 123456), shown as **Not fixed**.
+
+### Share Contact
+
+Your contact as a QR code that MeshCore can scan, with the public key, **Copy Key** and **Share** (shares the contact link; on Linux, and on web without the Web Share API, it opens an email draft instead). It works while disconnected.
 
 ---
 

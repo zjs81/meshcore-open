@@ -479,6 +479,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
         state == AppLifecycleState.detached) {
       unawaited(widget.connector.flushPendingWrites());
       unawaited(widget.pathHistoryService.flushPendingWrites());
+      widget.connector.stampLastRadio();
     }
     if (state == AppLifecycleState.resumed) {
       widget.connector.syncAppBadge();

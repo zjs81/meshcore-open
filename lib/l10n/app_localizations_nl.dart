@@ -165,11 +165,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get common_notAvailable => '—';
 
   @override
-  String common_voltageValue(String volts) {
-    return '$volts V';
-  }
-
-  @override
   String common_percentValue(int percent) {
     return '$percent%';
   }
@@ -992,9 +987,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settings_infoName => 'Naam';
 
   @override
-  String get settings_infoId => 'ID';
-
-  @override
   String get settings_infoStatus => 'Status';
 
   @override
@@ -1005,15 +997,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settings_publicKeyCopied => 'Openbare sleutel gekopieerd';
-
-  @override
-  String get settings_infoContactsCount => 'Aantal Contacten';
-
-  @override
-  String get settings_infoChannelCount => 'Aantal Kanalen';
-
-  @override
-  String get settings_infoHardware => 'Hardware';
 
   @override
   String get settings_infoFirmware => 'Firmware';
@@ -7251,13 +7234,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settings_contactSettingsSaved => 'Contactinstellingen opgeslagen';
 
   @override
-  String get settings_batteryToggleHint =>
-      'Tik om te wisselen tussen procent en spanning';
-
-  @override
-  String get settings_publicKeyCopyHint => 'Publieke sleutel kopiëren';
-
-  @override
   String get settings_locationClearHelper =>
       'Laat beide velden leeg om je locatie te verwijderen.';
 
@@ -8649,4 +8625,285 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get repeater_startOtaSubtitle =>
       'Hierdoor gaat de repeater naar de OTA-modus';
+
+  @override
+  String deviceInfo_lastConnectedAgo(String time) {
+    return 'Laatst verbonden $time';
+  }
+
+  @override
+  String get deviceInfo_lastConnectedJustNow => 'Net nog verbonden';
+
+  @override
+  String get deviceInfo_storage => 'Opslag';
+
+  @override
+  String deviceInfo_storageOf(String total) {
+    return '/ ${total}KB';
+  }
+
+  @override
+  String deviceInfo_ofMax(String max) {
+    return '/ $max';
+  }
+
+  @override
+  String deviceInfo_volts(String volts) {
+    return '${volts}V';
+  }
+
+  @override
+  String get deviceInfo_device => 'Apparaat';
+
+  @override
+  String get deviceInfo_model => 'Model';
+
+  @override
+  String get deviceInfo_buildDate => 'Builddatum';
+
+  @override
+  String get deviceInfo_runningSince => 'Actief sinds';
+
+  @override
+  String get deviceInfo_radioClock => 'Apparaatklok';
+
+  @override
+  String deviceInfo_clockBehind(String duration) {
+    return '$duration achter';
+  }
+
+  @override
+  String deviceInfo_clockAhead(String duration) {
+    return '$duration voor';
+  }
+
+  @override
+  String get deviceInfo_clockInSync => 'Synchroon';
+
+  @override
+  String get deviceInfo_connection => 'Verbinding';
+
+  @override
+  String get deviceInfo_link => 'Type';
+
+  @override
+  String get deviceInfo_connectedSince => 'Verbonden sinds';
+
+  @override
+  String get deviceInfo_lastConnected => 'Laatst verbonden';
+
+  @override
+  String get deviceInfo_signal => 'Signaal';
+
+  @override
+  String get deviceInfo_signalUpdated => 'Elke 10s bijgewerkt';
+
+  @override
+  String deviceInfo_dbm(int dbm) {
+    return '$dbm dBm';
+  }
+
+  @override
+  String get deviceInfo_blePin => 'Bluetooth-PIN';
+
+  @override
+  String get deviceInfo_pinFixed => 'Vast';
+
+  @override
+  String get deviceInfo_pinNotFixed => 'Niet vast';
+
+  @override
+  String get deviceInfo_pinNotFixedHint => 'Willekeurig of 123456';
+
+  @override
+  String get deviceInfo_reportPinNotFixed =>
+      'Niet vast (willekeurig of standaard)';
+
+  @override
+  String get deviceInfo_locationSet => 'Ingesteld';
+
+  @override
+  String get deviceInfo_locationNotSet => 'Niet ingesteld';
+
+  @override
+  String get deviceInfo_showPin => 'PIN tonen';
+
+  @override
+  String get deviceInfo_hidePin => 'PIN verbergen';
+
+  @override
+  String get deviceInfo_frequency => 'Frequentie';
+
+  @override
+  String deviceInfo_khz(String khz) {
+    return '$khz kHz';
+  }
+
+  @override
+  String get deviceInfo_txPower => 'TX-vermogen';
+
+  @override
+  String get deviceInfo_hashSize => 'Hashgrootte';
+
+  @override
+  String get deviceInfo_repeat => 'Herhalen';
+
+  @override
+  String get deviceInfo_on => 'Aan';
+
+  @override
+  String get deviceInfo_off => 'Uit';
+
+  @override
+  String get deviceInfo_airtimeDescription =>
+      'Totaal sinds de radio is gestart';
+
+  @override
+  String get deviceInfo_privacy => 'Privacy';
+
+  @override
+  String get deviceInfo_transmit => 'Zenden';
+
+  @override
+  String get deviceInfo_receive => 'Ontvangen';
+
+  @override
+  String get deviceInfo_telemetryDescription =>
+      'Van je radio, bijgewerkt als de pagina opent of wordt vernieuwd';
+
+  @override
+  String get deviceInfo_asText => 'Als tekst';
+
+  @override
+  String get deviceInfo_viewAsText => 'Bekijken als tekst';
+
+  @override
+  String get deviceInfo_copied => 'Apparaatinformatie gekopieerd';
+
+  @override
+  String get deviceInfo_saved => 'Apparaatinformatie opgeslagen';
+
+  @override
+  String get deviceInfo_reportGenerated => 'Aangemaakt';
+
+  @override
+  String get deviceInfo_protocolVersion => 'Protocolversie';
+
+  @override
+  String get deviceInfo_customVars => 'Aangepaste variabelen';
+
+  @override
+  String get deviceInfo_maxTxPower => 'Max. TX-vermogen';
+
+  @override
+  String get deviceInfo_noiseFloor => 'Ruisvloer';
+
+  @override
+  String get deviceInfo_lastRssi => 'Laatste RSSI';
+
+  @override
+  String get deviceInfo_lastSnr => 'Laatste SNR';
+
+  @override
+  String deviceInfo_db(String db) {
+    return '$db dB';
+  }
+
+  @override
+  String deviceInfo_durationDays(int days, int hours) {
+    return '${days}d ${hours}u';
+  }
+
+  @override
+  String deviceInfo_durationHours(int hours, int minutes) {
+    return '${hours}u ${minutes}m';
+  }
+
+  @override
+  String deviceInfo_durationMinutes(int minutes, int seconds) {
+    return '${minutes}m ${seconds}s';
+  }
+
+  @override
+  String deviceInfo_durationSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String deviceInfo_forDays(int days, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dagen',
+      one: '$days dag',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours uur',
+      one: '$hours uur',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String deviceInfo_forDaysOnly(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dagen',
+      one: '$days dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours uur',
+      one: '$hours uur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forMinutes(int minutes) {
+    return '$minutes min.';
+  }
+
+  @override
+  String deviceInfo_forSeconds(int seconds) {
+    return '$seconds sec.';
+  }
+
+  @override
+  String deviceInfo_dayTime(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String deviceInfo_valueWithDetail(String value, String detail) {
+    return '$value ($detail)';
+  }
+
+  @override
+  String get deviceInfo_app => 'App';
+
+  @override
+  String get shareContact_title => 'Contact delen';
+
+  @override
+  String get shareContact_scanHint => 'Scan om dit contact toe te voegen';
+
+  @override
+  String get shareContact_copyKey => 'Sleutel kopiëren';
+
+  @override
+  String get shareContact_shareFailed => 'Kan het contact niet delen';
+
+  @override
+  String get shareContact_info =>
+      'Om rechtstreeks met iemand te chatten, moeten jullie elkaar allebei in je contacten hebben.';
 }

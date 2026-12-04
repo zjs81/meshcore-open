@@ -166,11 +166,6 @@ class AppLocalizationsSl extends AppLocalizations {
   String get common_notAvailable => '—';
 
   @override
-  String common_voltageValue(String volts) {
-    return '$volts V';
-  }
-
-  @override
   String common_percentValue(int percent) {
     return '$percent %';
   }
@@ -994,9 +989,6 @@ class AppLocalizationsSl extends AppLocalizations {
   String get settings_infoName => 'Ime';
 
   @override
-  String get settings_infoId => 'ID';
-
-  @override
   String get settings_infoStatus => 'Stanje';
 
   @override
@@ -1007,15 +999,6 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get settings_publicKeyCopied => 'Javni ključ kopiran';
-
-  @override
-  String get settings_infoContactsCount => 'Število stikov';
-
-  @override
-  String get settings_infoChannelCount => 'Število kanalov';
-
-  @override
-  String get settings_infoHardware => 'Hardver';
 
   @override
   String get settings_infoFirmware => 'Pravilnik';
@@ -7273,13 +7256,6 @@ class AppLocalizationsSl extends AppLocalizations {
   String get settings_contactSettingsSaved => 'Nastavitve stika shranjene';
 
   @override
-  String get settings_batteryToggleHint =>
-      'Tapnite za preklop med odstotki in napetostjo';
-
-  @override
-  String get settings_publicKeyCopyHint => 'Kopiraj javni ključ';
-
-  @override
   String get settings_locationClearHelper =>
       'Obe polji pustite prazni, če želite odstraniti svojo lokacijo.';
 
@@ -8684,4 +8660,292 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get repeater_startOtaSubtitle =>
       'To bo preklopilo repetitor v način OTA';
+
+  @override
+  String deviceInfo_lastConnectedAgo(String time) {
+    return 'Nazadnje povezano $time';
+  }
+
+  @override
+  String get deviceInfo_lastConnectedJustNow => 'Nazadnje povezano pravkar';
+
+  @override
+  String get deviceInfo_storage => 'Pomnilnik';
+
+  @override
+  String deviceInfo_storageOf(String total) {
+    return '/ ${total}KB';
+  }
+
+  @override
+  String deviceInfo_ofMax(String max) {
+    return '/ $max';
+  }
+
+  @override
+  String deviceInfo_volts(String volts) {
+    return '${volts}V';
+  }
+
+  @override
+  String get deviceInfo_device => 'Naprava';
+
+  @override
+  String get deviceInfo_model => 'Model';
+
+  @override
+  String get deviceInfo_buildDate => 'Datum izdelave';
+
+  @override
+  String get deviceInfo_runningSince => 'Deluje od';
+
+  @override
+  String get deviceInfo_radioClock => 'Ura radia';
+
+  @override
+  String deviceInfo_clockBehind(String duration) {
+    return 'Zaostaja $duration';
+  }
+
+  @override
+  String deviceInfo_clockAhead(String duration) {
+    return 'Prehiteva $duration';
+  }
+
+  @override
+  String get deviceInfo_clockInSync => 'Usklajeno';
+
+  @override
+  String get deviceInfo_connection => 'Povezava';
+
+  @override
+  String get deviceInfo_link => 'Vrsta povezave';
+
+  @override
+  String get deviceInfo_connectedSince => 'Povezano od';
+
+  @override
+  String get deviceInfo_lastConnected => 'Nazadnje povezano';
+
+  @override
+  String get deviceInfo_signal => 'Signal';
+
+  @override
+  String get deviceInfo_signalUpdated => 'Osvežuje se vsakih 10s';
+
+  @override
+  String deviceInfo_dbm(int dbm) {
+    return '$dbm dBm';
+  }
+
+  @override
+  String get deviceInfo_blePin => 'Bluetooth PIN';
+
+  @override
+  String get deviceInfo_pinFixed => 'Fiksen';
+
+  @override
+  String get deviceInfo_pinNotFixed => 'Ni fiksen';
+
+  @override
+  String get deviceInfo_pinNotFixedHint => 'Naključen ali 123456';
+
+  @override
+  String get deviceInfo_reportPinNotFixed =>
+      'Ni fiksen (naključen ali privzet)';
+
+  @override
+  String get deviceInfo_locationSet => 'Nastavljena';
+
+  @override
+  String get deviceInfo_locationNotSet => 'Ni nastavljena';
+
+  @override
+  String get deviceInfo_showPin => 'Prikaži PIN';
+
+  @override
+  String get deviceInfo_hidePin => 'Skrij PIN';
+
+  @override
+  String get deviceInfo_frequency => 'Frekvenca';
+
+  @override
+  String deviceInfo_khz(String khz) {
+    return '$khz kHz';
+  }
+
+  @override
+  String get deviceInfo_txPower => 'Moč TX';
+
+  @override
+  String get deviceInfo_hashSize => 'Velikost zgoščene poti';
+
+  @override
+  String get deviceInfo_repeat => 'Ponavljanje';
+
+  @override
+  String get deviceInfo_on => 'Vklopljeno';
+
+  @override
+  String get deviceInfo_off => 'Izklopljeno';
+
+  @override
+  String get deviceInfo_airtimeDescription => 'Skupno od zagona radia';
+
+  @override
+  String get deviceInfo_privacy => 'Zasebnost';
+
+  @override
+  String get deviceInfo_transmit => 'Oddajanje';
+
+  @override
+  String get deviceInfo_receive => 'Sprejemanje';
+
+  @override
+  String get deviceInfo_telemetryDescription =>
+      'Z vašega radia, posodobljeno ob odprtju ali osvežitvi strani';
+
+  @override
+  String get deviceInfo_asText => 'Kot besedilo';
+
+  @override
+  String get deviceInfo_viewAsText => 'Prikaži kot besedilo';
+
+  @override
+  String get deviceInfo_copied => 'Informacije o napravi kopirane';
+
+  @override
+  String get deviceInfo_saved => 'Informacije o napravi shranjene';
+
+  @override
+  String get deviceInfo_reportGenerated => 'Ustvarjeno';
+
+  @override
+  String get deviceInfo_protocolVersion => 'Različica protokola';
+
+  @override
+  String get deviceInfo_customVars => 'Spremenljivke po meri';
+
+  @override
+  String get deviceInfo_maxTxPower => 'Največja moč TX';
+
+  @override
+  String get deviceInfo_noiseFloor => 'Raven šuma';
+
+  @override
+  String get deviceInfo_lastRssi => 'Zadnji RSSI';
+
+  @override
+  String get deviceInfo_lastSnr => 'Zadnji SNR';
+
+  @override
+  String deviceInfo_db(String db) {
+    return '$db dB';
+  }
+
+  @override
+  String deviceInfo_durationDays(int days, int hours) {
+    return '$days d $hours h';
+  }
+
+  @override
+  String deviceInfo_durationHours(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String deviceInfo_durationMinutes(int minutes, int seconds) {
+    return '$minutes min $seconds s';
+  }
+
+  @override
+  String deviceInfo_durationSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String deviceInfo_forDays(int days, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dni',
+      few: '$days dnevi',
+      two: '$days dneva',
+      one: '$days dan',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours ur',
+      few: '$hours ure',
+      two: '$hours uri',
+      one: '$hours ura',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String deviceInfo_forDaysOnly(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dni',
+      few: '$days dnevi',
+      two: '$days dneva',
+      one: '$days dan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours ur',
+      few: '$hours ure',
+      two: '$hours uri',
+      one: '$hours ura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String deviceInfo_forSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String deviceInfo_dayTime(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String deviceInfo_valueWithDetail(String value, String detail) {
+    return '$value ($detail)';
+  }
+
+  @override
+  String get deviceInfo_app => 'Aplikacija';
+
+  @override
+  String get shareContact_title => 'Deli stik';
+
+  @override
+  String get shareContact_scanHint => 'Skenirajte za dodajanje tega stika';
+
+  @override
+  String get shareContact_copyKey => 'Kopiraj ključ';
+
+  @override
+  String get shareContact_shareFailed => 'Stika ni bilo mogoče deliti';
+
+  @override
+  String get shareContact_info =>
+      'Za neposreden klepet z nekom morata imeti drug drugega med stiki.';
 }
