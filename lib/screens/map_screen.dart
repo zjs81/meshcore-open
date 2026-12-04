@@ -2748,7 +2748,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
               Wrap(
                 spacing: 8,
                 runSpacing: 6,
-                crossAxisAlignment: WrapCrossAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.start,
                 children: [
                   ..._selectedNodeActions(context, contact, connector),
                   // Repeaters and rooms only send GPS to logged-in admins.
@@ -2778,21 +2778,29 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                         style: const TextStyle(fontSize: 14),
                       ),
                     ),
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      foregroundColor: MeshMapTheme.of(context).accent,
-                    ),
-                    onPressed: () => showNodeInfoSheet(
-                      context,
-                      contact,
-                      guessedPosition: contact.hasLocation
-                          ? null
-                          : _selectedGuessPos,
-                    ),
-                    child: Text(
-                      context.l10n.map_details,
-                      style: const TextStyle(fontSize: 14),
-                    ),
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: MeshMapTheme.of(context).accent,
+                        ),
+                        onPressed: () => showNodeInfoSheet(
+                          context,
+                          contact,
+                          guessedPosition: contact.hasLocation
+                              ? null
+                              : _selectedGuessPos,
+                        ),
+                        child: Text(
+                          context.l10n.map_details,
+                          style: const TextStyle(fontSize: 14),
+                        ),
+                      ),
+                      if (contact.isActive)
+                        _removeContactButton(context, connector, contact),
+                    ],
                   ),
                 ],
               ),
@@ -2800,6 +2808,33 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           ),
         ),
       ),
+    );
+  }
+
+  /// Compact destructive action under Details. Hidden for discovered
+  /// contacts. Disabled, and drawn in the muted colour, while the radio is
+  /// disconnected. Same confirmation as the card's overflow item.
+  Widget _removeContactButton(
+    BuildContext context,
+    MeshCoreConnector connector,
+    Contact contact,
+  ) {
+    final offline = isRadioReadOnly(connector);
+    return TextButton.icon(
+      style: TextButton.styleFrom(
+        foregroundColor: Theme.of(context).colorScheme.error,
+        disabledForegroundColor: _overlayMutedTextColor,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        minimumSize: const Size(0, 32),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        visualDensity: VisualDensity.compact,
+        textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+      ),
+      onPressed: offline
+          ? null
+          : () => _removeSelectedContact(context, connector, contact),
+      icon: const Icon(Icons.delete_outline, size: 16),
+      label: Text(context.l10n.contacts_removeFromContacts),
     );
   }
 

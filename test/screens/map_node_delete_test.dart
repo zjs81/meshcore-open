@@ -170,6 +170,9 @@ void main() {
         .length;
   }
 
+  Finder removeButton() =>
+      find.widgetWithIcon(TextButton, Icons.delete_outline);
+
   Future<void> openCardMenu(WidgetTester tester) async {
     final icons = find.byIcon(Icons.more_vert);
     expect(icons, findsNWidgets(2));
@@ -202,7 +205,21 @@ void main() {
       connector.notifyListeners();
       await tester.pump();
       expect(find.byIcon(Icons.more_vert), findsNWidgets(2));
+      expect(removeButton(), findsOneWidget);
     }
+
+    final details = tester.getRect(
+      find.widgetWithText(TextButton, _l10n.map_details),
+    );
+    final buttonRect = tester.getRect(removeButton());
+    expect(buttonRect.top, greaterThan(details.center.dy));
+    expect(buttonRect.right, closeTo(details.right, 1));
+    final enabledButton = tester.widget<TextButton>(removeButton());
+    expect(enabledButton.onPressed, isNotNull);
+    expect(
+      enabledButton.style?.foregroundColor?.resolve(const {}),
+      Theme.of(tester.element(removeButton())).colorScheme.error,
+    );
 
     await openCardMenu(tester);
 
@@ -213,7 +230,7 @@ void main() {
       Theme.of(tester.element(find.byType(MeshMenuItemRow))).colorScheme.error,
     );
 
-    await tester.tap(find.text(_l10n.contacts_removeFromContacts));
+    await tester.tap(find.byType(MeshMenuItemRow));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
@@ -257,6 +274,21 @@ void main() {
     await openMap(tester);
     await openNode(tester, 'Hilltop');
 
+    final button = tester.widget<TextButton>(removeButton());
+    expect(button.onPressed, isNull);
+    expect(
+      button.style?.foregroundColor?.resolve({WidgetState.disabled}),
+      isNot(Theme.of(tester.element(removeButton())).colorScheme.error),
+    );
+
+    await tester.tap(removeButton());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(
+      find.text(_l10n.contacts_removeFromContactsConfirm('Hilltop')),
+      findsNothing,
+    );
+
     await openCardMenu(tester);
 
     final item = tester.widget<PopupMenuItem<String>>(
@@ -269,7 +301,7 @@ void main() {
     final row = tester.widget<MeshMenuItemRow>(find.byType(MeshMenuItemRow));
     expect(row.color, isNull);
 
-    await tester.tap(find.text(_l10n.contacts_removeFromContacts));
+    await tester.tap(find.byType(MeshMenuItemRow));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
@@ -282,6 +314,34 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
+  testWidgets('the button under Details removes the contact', (tester) async {
+    connector.nodes = [_node()];
+    await openMap(tester);
+    final pinsBefore = pinsAtNode(tester);
+    await openNode(tester, 'Hilltop');
+
+    await tester.tap(removeButton());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(
+      find.text(_l10n.contacts_removeFromContactsConfirm('Hilltop')),
+      findsOneWidget,
+    );
+    expect(find.text(_l10n.contacts_keepChatHistory), findsOneWidget);
+
+    await tester.tap(find.text(_l10n.contacts_remove));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    expect(connector.removed?.name, 'Hilltop');
+    expect(connector.keptMessages, isFalse);
+    expect(pinsAtNode(tester), lessThan(pinsBefore));
+    expect(find.text(_l10n.map_contactRemoved('Hilltop')), findsOneWidget);
+    expect(find.byTooltip(_l10n.map_centerOnNode), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets('a failed remove keeps the card and the marker', (tester) async {
     connector.failRemove = true;
     connector.nodes = [_node()];
@@ -290,7 +350,7 @@ void main() {
     await openNode(tester, 'Hilltop');
     await openCardMenu(tester);
 
-    await tester.tap(find.text(_l10n.contacts_removeFromContacts));
+    await tester.tap(find.byType(MeshMenuItemRow));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text(_l10n.contacts_remove));
