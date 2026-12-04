@@ -4123,6 +4123,12 @@ abstract class AppLocalizations {
   /// **'Not a MeshCore channel or community QR code'**
   String get channels_invalidQrCode;
 
+  /// No description provided for @channels_qrAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add the channel or join the community'**
+  String get channels_qrAddFailed;
+
   /// No description provided for @channels_joinChannelTitle.
   ///
   /// In en, this message translates to:

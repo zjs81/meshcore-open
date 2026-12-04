@@ -3367,6 +3367,7 @@
   "channels_scanQrCodeDesc": "Gå med i en kanal eller community med dess QR-kod.",
   "channels_scanQrInstructions": "Rikta kameran mot en kanal- eller community-QR-kod",
   "channels_invalidQrCode": "Inte en MeshCore-QR-kod för kanal eller community",
+  "channels_qrAddFailed": "Det gick inte att lägga till kanalen eller gå med i communityn",
   "channels_joinChannelTitle": "Gå med i kanal",
   "channels_joinChannelConfirm": "Lägga till \"{name}\" på din radio?",
   "@channels_joinChannelConfirm": {

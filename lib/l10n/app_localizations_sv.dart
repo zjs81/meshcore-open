@@ -2306,6 +2306,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'Inte en MeshCore-QR-kod för kanal eller community';
 
   @override
+  String get channels_qrAddFailed =>
+      'Det gick inte att lägga till kanalen eller gå med i communityn';
+
+  @override
   String get channels_joinChannelTitle => 'Gå med i kanal';
 
   @override

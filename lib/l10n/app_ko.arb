@@ -3506,6 +3506,7 @@
   "channels_scanQrCodeDesc": "QR 코드로 채널이나 커뮤니티에 참여합니다.",
   "channels_scanQrInstructions": "채널 또는 커뮤니티 QR 코드에 카메라를 향하세요",
   "channels_invalidQrCode": "MeshCore 채널 또는 커뮤니티 QR 코드가 아닙니다",
+  "channels_qrAddFailed": "채널을 추가하거나 커뮤니티에 참여하지 못했습니다",
   "channels_joinChannelTitle": "채널 참여",
   "channels_joinChannelConfirm": "\"{name}\" 채널을 라디오에 추가할까요?",
   "@channels_joinChannelConfirm": {

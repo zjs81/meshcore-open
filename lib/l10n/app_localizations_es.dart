@@ -2334,6 +2334,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'No es un código QR de canal o comunidad de MeshCore';
 
   @override
+  String get channels_qrAddFailed =>
+      'No se pudo añadir el canal ni unirse a la comunidad';
+
+  @override
   String get channels_joinChannelTitle => 'Unirse al canal';
 
   @override

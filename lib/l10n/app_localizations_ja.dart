@@ -2220,6 +2220,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get channels_invalidQrCode => 'MeshCoreのチャンネルまたはコミュニティのQRコードではありません';
 
   @override
+  String get channels_qrAddFailed => 'チャンネルの追加またはコミュニティへの参加に失敗しました';
+
+  @override
   String get channels_joinChannelTitle => 'チャンネルに参加';
 
   @override

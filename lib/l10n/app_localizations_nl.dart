@@ -2322,6 +2322,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Geen MeshCore-kanaal- of community-QR-code';
 
   @override
+  String get channels_qrAddFailed =>
+      'Kanaal toevoegen of deelnemen aan community mislukt';
+
+  @override
   String get channels_joinChannelTitle => 'Lid worden van kanaal';
 
   @override

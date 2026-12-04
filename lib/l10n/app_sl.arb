@@ -3373,6 +3373,7 @@
   "channels_scanQrCodeDesc": "Pridružite se kanalu ali skupnosti s kodo QR.",
   "channels_scanQrInstructions": "Usmerite kamero v kodo QR kanala ali skupnosti",
   "channels_invalidQrCode": "To ni koda QR kanala ali skupnosti MeshCore",
+  "channels_qrAddFailed": "Ni bilo mogoče dodati kanala ali se pridružiti skupnosti",
   "channels_joinChannelTitle": "Pridruži se kanalu",
   "channels_joinChannelConfirm": "Dodam »{name}« na vaš radio?",
   "@channels_joinChannelConfirm": {
