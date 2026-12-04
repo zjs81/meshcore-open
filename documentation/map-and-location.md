@@ -221,13 +221,13 @@ Settings → App Settings → Map Display → Offline Map Cache
 ## GPX Export
 
 ### How to Access
-Settings → Export section
+Settings → Export Data → Contact locations
 
 ### What It Does
 Exports contacts with GPS coordinates to a `.gpx` file via the OS share sheet. Three export options:
-- **Export Repeaters**: Repeater and Room contacts with locations
-- **Export Contacts**: Chat contacts with locations
-- **Export All**: All contacts with locations
+- **Repeaters and Rooms**: Repeater and Room contacts with locations
+- **Users / Companions**: Chat contacts with locations
+- **All contacts**: All contacts with locations
 
 Each waypoint includes: name, lat/lon, type label, and public key hex.
 
