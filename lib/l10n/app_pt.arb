@@ -381,6 +381,10 @@
   "channels_notifyNone": "Silenciado",
   "channels_muteChannel": "Silenciar canal",
   "channels_unmuteChannel": "Ativar canal",
+  "channels_markRead": "Marcar como lido",
+  "channels_markedRead": "Canal marcado como lido",
+  "channels_markAllRead": "Marcar todos como lidos",
+  "channels_markAllReadConfirm": "Marcar todos os canais como lidos? Não pode ser desfeito.",
   "channels_deleteChannel": "Excluir canal",
   "channels_deleteChannelConfirm": "Excluir \"{name}\"? Não pode ser desfeito.",
   "@channels_deleteChannelConfirm": {

@@ -2150,6 +2150,19 @@ class AppLocalizationsBg extends AppLocalizations {
   String get channels_unmuteChannel => 'Включи известията на канала';
 
   @override
+  String get channels_markRead => 'Отбележи като прочетен';
+
+  @override
+  String get channels_markedRead => 'Каналът е отбелязан като прочетен';
+
+  @override
+  String get channels_markAllRead => 'Отбележи всички като прочетени';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'Да се отбележат ли всички канали като прочетени? Това не може да бъде отменено.';
+
+  @override
   String get channels_deleteChannel => 'Изтрий канала';
 
   @override

@@ -392,6 +392,10 @@
   },
   "channels_muteChannel": "Вимкнути сповіщення каналу",
   "channels_unmuteChannel": "Увімкнути сповіщення каналу",
+  "channels_markRead": "Позначити як прочитане",
+  "channels_markedRead": "Канал позначено як прочитаний",
+  "channels_markAllRead": "Позначити всі як прочитані",
+  "channels_markAllReadConfirm": "Позначити всі канали як прочитані? Це не можна скасувати.",
   "channels_deleteChannel": "Видалити канал",
   "channels_deleteChannelConfirm": "Видалити {name}? Це не можна скасувати.",
   "@channels_deleteChannelConfirm": {

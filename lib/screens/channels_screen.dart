@@ -21,6 +21,7 @@ import '../theme/mesh_theme.dart';
 import '../utils/radio_guard.dart';
 import '../utils/route_transitions.dart';
 import '../widgets/channel_notification_mode_sheet.dart';
+import '../widgets/confirm_clear_dialog.dart';
 import '../widgets/connect_sheet.dart';
 import '../widgets/list_filter_widget.dart';
 import '../widgets/empty_state.dart';
@@ -144,6 +145,14 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                     label: menuContext.l10n.community_manageCommunities,
                   ),
                   onTap: () => _showManageCommunitiesDialog(context),
+                ),
+                PopupMenuItem(
+                  enabled: connector.getTotalChannelsUnreadCount() > 0,
+                  child: MeshMenuItemRow(
+                    icon: Icons.mark_chat_read_outlined,
+                    label: menuContext.l10n.channels_markAllRead,
+                  ),
+                  onTap: () => _markAllChannelsRead(connector),
                 ),
                 ...mainOverflowTrailingItems(context, menuContext),
               ],
@@ -633,6 +642,15 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               ListTile(
+                enabled: connector.getUnreadCountForChannel(channel) > 0,
+                leading: const Icon(Icons.mark_chat_read_outlined),
+                title: Text(sheetContext.l10n.channels_markRead),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  _markChannelRead(connector, channel);
+                },
+              ),
+              ListTile(
                 enabled: !readOnly,
                 leading: const Icon(Icons.edit_outlined),
                 title: Text(sheetContext.l10n.channels_editChannel),
@@ -689,6 +707,46 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
         ),
       ),
     );
+  }
+
+  void _markChannelRead(MeshCoreConnector connector, Channel channel) {
+    final unread = connector.getUnreadCountForChannel(channel);
+    connector.markChannelRead(channel.index);
+    showDismissibleSnackBar(
+      context,
+      content: Text(context.l10n.channels_markedRead),
+      action: SnackBarAction(
+        label: context.l10n.common_undo,
+        // Messages that arrived since stay unread.
+        onPressed: () => connector.setChannelUnreadCount(
+          channel.index,
+          connector.getUnreadCountForChannel(channel) + unread,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _markAllChannelsRead(MeshCoreConnector connector) async {
+    final l10n = context.l10n;
+    final confirmed = await showConfirmClearDialog(
+      context,
+      title: l10n.channels_markAllRead,
+      message: l10n.channels_markAllReadConfirm,
+      confirmLabel: l10n.channels_markRead,
+      warning: true,
+    );
+    if (!confirmed || !mounted) return;
+    // Until a channel sync ends, it copies the saved unread counts back.
+    if (connector.isConnected && !connector.hasLoadedChannels) {
+      showDismissibleSnackBar(
+        context,
+        content: Text(l10n.channels_waitForSync),
+      );
+      return;
+    }
+    for (final channel in connector.channels) {
+      connector.markChannelRead(channel.index);
+    }
   }
 
   void _handleQuickSwitch(int index, BuildContext context) {

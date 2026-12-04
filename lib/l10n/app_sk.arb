@@ -390,6 +390,10 @@
   },
   "channels_muteChannel": "Stlmiť kanál",
   "channels_unmuteChannel": "Zrušiť stlmenie kanála",
+  "channels_markRead": "Označiť ako prečítané",
+  "channels_markedRead": "Kanál bol označený ako prečítaný",
+  "channels_markAllRead": "Označiť všetko ako prečítané",
+  "channels_markAllReadConfirm": "Označiť všetky kanály ako prečítané? To sa nedá zrušiť.",
   "channels_deleteChannel": "Odstrániť kanál",
   "channels_deleteChannelConfirm": "Odstrániť \"{name}\"? To sa nedá zrušiť.",
   "@channels_deleteChannelConfirm": {

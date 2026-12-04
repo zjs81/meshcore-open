@@ -381,6 +381,10 @@
   "channels_notifyNone": "Utišano",
   "channels_muteChannel": "Utišaj kanal",
   "channels_unmuteChannel": "Vklopi obvestila kanala",
+  "channels_markRead": "Označi kot prebrano",
+  "channels_markedRead": "Kanal označen kot prebran",
+  "channels_markAllRead": "Označi vse kot prebrano",
+  "channels_markAllReadConfirm": "Označim vse kanale kot prebrane? To se ne da povrniti.",
   "channels_deleteChannel": "Pošlji kanal",
   "channels_deleteChannelConfirm": "Izbrišem \"{name}\"? To se ne da povrniti.",
   "@channels_deleteChannelConfirm": {

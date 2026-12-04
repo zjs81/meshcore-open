@@ -2143,6 +2143,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get channels_unmuteChannel => 'Activar canal';
 
   @override
+  String get channels_markRead => 'Marcar como leído';
+
+  @override
+  String get channels_markedRead => 'Canal marcado como leído';
+
+  @override
+  String get channels_markAllRead => 'Marcar todos como leídos';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      '¿Marcar todos los canales como leídos? Esto no se puede deshacer.';
+
+  @override
   String get channels_deleteChannel => 'Eliminar canal';
 
   @override

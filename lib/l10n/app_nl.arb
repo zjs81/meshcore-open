@@ -406,6 +406,10 @@
   },
   "channels_muteChannel": "Kanaal dempen",
   "channels_unmuteChannel": "Kanaal dempen opheffen",
+  "channels_markRead": "Als gelezen markeren",
+  "channels_markedRead": "Kanaal gemarkeerd als gelezen",
+  "channels_markAllRead": "Alles als gelezen markeren",
+  "channels_markAllReadConfirm": "Alle kanalen als gelezen markeren? Dit kan niet worden teruggedraaid.",
   "channels_deleteChannel": "Kanaal verwijderen",
   "channels_deleteChannelConfirm": "Verwijderen \"{name}\"? Dit kan niet worden teruggedraaid.",
   "@channels_deleteChannelConfirm": {

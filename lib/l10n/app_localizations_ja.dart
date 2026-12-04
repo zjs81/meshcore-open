@@ -2041,6 +2041,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get channels_unmuteChannel => 'チャンネルのミュートを解除';
 
   @override
+  String get channels_markRead => '既読にする';
+
+  @override
+  String get channels_markedRead => 'チャンネルを既読にしました';
+
+  @override
+  String get channels_markAllRead => 'すべて既読にする';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'すべてのチャンネルを既読にしますか？ これは取り消すことができません。';
+
+  @override
   String get channels_deleteChannel => 'チャンネルを削除';
 
   @override

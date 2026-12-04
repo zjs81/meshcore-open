@@ -2013,6 +2013,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get channels_unmuteChannel => '取消静音频道';
 
   @override
+  String get channels_markRead => '标为已读';
+
+  @override
+  String get channels_markedRead => '已将频道标为已读';
+
+  @override
+  String get channels_markAllRead => '全部标为已读';
+
+  @override
+  String get channels_markAllReadConfirm => '将所有频道标为已读？此操作不可撤销。';
+
+  @override
   String get channels_deleteChannel => '删除频道';
 
   @override

@@ -3799,6 +3799,30 @@ abstract class AppLocalizations {
   /// **'Unmute channel'**
   String get channels_unmuteChannel;
 
+  /// No description provided for @channels_markRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get channels_markRead;
+
+  /// No description provided for @channels_markedRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel marked as read'**
+  String get channels_markedRead;
+
+  /// No description provided for @channels_markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark All as Read'**
+  String get channels_markAllRead;
+
+  /// No description provided for @channels_markAllReadConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark every channel as read? This cannot be undone.'**
+  String get channels_markAllReadConfirm;
+
   /// No description provided for @channels_deleteChannel.
   ///
   /// In en, this message translates to:

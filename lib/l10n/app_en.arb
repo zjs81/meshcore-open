@@ -1026,6 +1026,10 @@
   },
   "channels_muteChannel": "Mute channel",
   "channels_unmuteChannel": "Unmute channel",
+  "channels_markRead": "Mark as read",
+  "channels_markedRead": "Channel marked as read",
+  "channels_markAllRead": "Mark All as Read",
+  "channels_markAllReadConfirm": "Mark every channel as read? This cannot be undone.",
   "channels_deleteChannel": "Delete channel",
   "channels_deleteChannelConfirm": "Delete \"{name}\"? This cannot be undone.",
   "@channels_deleteChannelConfirm": {

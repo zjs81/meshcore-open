@@ -23,7 +23,7 @@ After a connection made from Connect a radio or review mode, the app shows Chann
 
 ## What is available offline
 
-Available: reading, scrolling, opening chats, search and jump, copy, message details and paths, path maps, translating a message for reading, notification mode, chat background, text size, channel region labels, contact groups, app settings, message filter settings, themes and language.
+Available: reading, scrolling, opening chats, search and jump, copy, message details and paths, path maps, translating a message for reading, notification mode, marking channels read, chat background, text size, channel region labels, contact groups, app settings, message filter settings, themes and language.
 
 Unavailable (shown disabled or hidden):
 

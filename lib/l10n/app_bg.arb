@@ -389,6 +389,10 @@
   },
   "channels_muteChannel": "Заглуши канала",
   "channels_unmuteChannel": "Включи известията на канала",
+  "channels_markRead": "Отбележи като прочетен",
+  "channels_markedRead": "Каналът е отбелязан като прочетен",
+  "channels_markAllRead": "Отбележи всички като прочетени",
+  "channels_markAllReadConfirm": "Да се отбележат ли всички канали като прочетени? Това не може да бъде отменено.",
   "channels_deleteChannel": "Изтрий канала",
   "channels_deleteChannelConfirm": "Изтрий \"{name}\"? Това не може да бъде отменено.",
   "@channels_deleteChannelConfirm": {

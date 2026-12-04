@@ -2145,6 +2145,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get channels_unmuteChannel => 'Включить уведомления канала';
 
   @override
+  String get channels_markRead => 'Отметить как прочитанное';
+
+  @override
+  String get channels_markedRead => 'Канал отмечен как прочитанный';
+
+  @override
+  String get channels_markAllRead => 'Отметить все как прочитанные';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'Отметить все каналы как прочитанные? Это действие нельзя отменить.';
+
+  @override
   String get channels_deleteChannel => 'Удалить канал';
 
   @override

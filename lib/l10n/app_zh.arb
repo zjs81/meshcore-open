@@ -397,6 +397,10 @@
   "channels_notifyNone": "静音",
   "channels_muteChannel": "静音频道",
   "channels_unmuteChannel": "取消静音频道",
+  "channels_markRead": "标为已读",
+  "channels_markedRead": "已将频道标为已读",
+  "channels_markAllRead": "全部标为已读",
+  "channels_markAllReadConfirm": "将所有频道标为已读？此操作不可撤销。",
   "channels_deleteChannel": "删除频道",
   "channels_deleteChannelConfirm": "删除频道 \"{name}\"？此操作不可撤销。",
   "@channels_deleteChannelConfirm": {

@@ -866,6 +866,10 @@
   },
   "channels_muteChannel": "Ztlumit kanál",
   "channels_unmuteChannel": "Zrušit ztlumení kanálu",
+  "channels_markRead": "Označit jako přečtené",
+  "channels_markedRead": "Kanál byl označen jako přečtený",
+  "channels_markAllRead": "Označit vše jako přečtené",
+  "channels_markAllReadConfirm": "Označit všechny kanály jako přečtené? Tuto akci nelze vrátit zpět.",
   "channels_deleteChannel": "Smazat kanál",
   "channels_deleteChannelConfirm": "Smazat „{name}“? Tuto akci nelze vrátit zpět.",
   "@channels_deleteChannelConfirm": {
