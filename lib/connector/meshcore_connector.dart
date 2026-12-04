@@ -377,6 +377,11 @@ class MeshCoreConnector extends ChangeNotifier {
   bool _isLoadingContacts = false;
   DateTime? _contactSyncRequestedAt;
   bool _hasLoadedContacts = false;
+
+  /// Set for the whole of [deleteAllContacts], including the contact reloads.
+  bool _isDeletingAllContacts = false;
+  int _deleteAllContactsDone = 0;
+  int _deleteAllContactsTotal = 0;
   bool _isLoadingChannels = false;
   bool _hasLoadedChannels = false;
   TimeoutPredictionService? _timeoutPredictionService;
@@ -890,6 +895,23 @@ class MeshCoreConnector extends ChangeNotifier {
     final total = _contactSyncTotal;
     if (!_isLoadingContacts || total == null || total <= 0) return null;
     return (_contactSyncReceived / total).clamp(0.0, 1.0).toDouble();
+  }
+
+  /// True while [deleteAllContacts] is removing every contact.
+  bool get isDeletingAllContacts => _isDeletingAllContacts;
+
+  /// Contacts removed so far during [deleteAllContacts].
+  int get deleteAllContactsDone => _deleteAllContactsDone;
+
+  /// Contacts [deleteAllContacts] is removing. Zero until the radio's list
+  /// has been read.
+  int get deleteAllContactsTotal => _deleteAllContactsTotal;
+
+  /// Fraction removed by [deleteAllContacts], or null before the total is known.
+  double? get deleteAllContactsProgress {
+    final total = _deleteAllContactsTotal;
+    if (!_isDeletingAllContacts || total <= 0) return null;
+    return (_deleteAllContactsDone / total).clamp(0.0, 1.0);
   }
 
   bool get isSyncingQueuedMessages =>
@@ -6412,19 +6434,33 @@ class MeshCoreConnector extends ChangeNotifier {
 
     // Only drop the contact locally once the radio confirms; otherwise the
     // next contact sync restores it. ERR means the radio does not have it.
+    await _removeContactOnRadio(contact);
+    _forgetRemovedContact(contact, keepMessages: keepMessages);
+  }
+
+  /// Asks the radio to drop [contact]. A missing contact is already gone.
+  Future<void> _removeContactOnRadio(
+    Contact contact, {
+    bool logMissing = true,
+  }) async {
     try {
       await sendFrame(
         buildRemoveContactFrame(contact.publicKey),
         waitForGenericAck: true,
       );
     } on FirmwareCommandException catch (e) {
+      if (!logMissing) return;
       _appDebugLogService?.warn(
         'Radio has no contact ${contact.publicKeyHex.substring(0, 8)} '
         '(error ${e.errCode}); removing it locally',
         tag: 'Connector',
       );
     }
+  }
 
+  /// Drops [contact] from the app the same way [removeContact] does once the
+  /// radio has accepted the removal.
+  void _forgetRemovedContact(Contact contact, {bool keepMessages = false}) {
     _handleDiscovery(
       contact,
       contact.rawPacket ?? Uint8List(0),
@@ -6450,6 +6486,73 @@ class MeshCoreConnector extends ChangeNotifier {
     );
     if (!keepMessages) _messageStore.clearMessages(contact.publicKeyHex);
     notifyListeners();
+  }
+
+  /// Requests the full contact list and waits until the radio finishes it.
+  Future<void> refreshContactsFromRadio() async {
+    final refreshed = Completer<void>();
+    void checkComplete() {
+      if (hasLoadedContacts && !isLoadingContacts && !refreshed.isCompleted) {
+        refreshed.complete();
+      }
+    }
+
+    addListener(checkComplete);
+    try {
+      await getContacts();
+      checkComplete();
+      await refreshed.future.timeout(const Duration(seconds: 30));
+    } finally {
+      removeListener(checkComplete);
+    }
+  }
+
+  /// Removes every contact stored on the radio.
+  ///
+  /// Refreshes the list first, then sends a remove for each contact. A
+  /// contact the radio no longer has ([FirmwareCommandException]) is ignored.
+  /// Local messages and lists stay, so backup restore can replace the radio's
+  /// contacts without wiping history. Returns how many contacts were cleared.
+  Future<int> clearRadioContacts() =>
+      _removeEveryRadioContact(forgetLocally: false);
+
+  /// Removes every contact on the radio and the app's local state for each,
+  /// the same way [removeContact] does, then reloads the list. Returns how
+  /// many contacts were removed. Zero when the radio is offline.
+  Future<int> deleteAllContacts() async {
+    if (!isConnected) return 0;
+    _isDeletingAllContacts = true;
+    _deleteAllContactsDone = 0;
+    _deleteAllContactsTotal = 0;
+    notifyListeners();
+    try {
+      final removed = await _removeEveryRadioContact(forgetLocally: true);
+      if (isConnected) await refreshContactsFromRadio();
+      return removed;
+    } finally {
+      _isDeletingAllContacts = false;
+      _deleteAllContactsDone = 0;
+      _deleteAllContactsTotal = 0;
+      notifyListeners();
+    }
+  }
+
+  Future<int> _removeEveryRadioContact({required bool forgetLocally}) async {
+    await refreshContactsFromRadio();
+    final snapshot = List<Contact>.of(_contacts);
+    if (forgetLocally) {
+      _deleteAllContactsTotal = snapshot.length;
+      _deleteAllContactsDone = 0;
+      notifyListeners();
+    }
+    for (var i = 0; i < snapshot.length; i++) {
+      final contact = snapshot[i];
+      await _removeContactOnRadio(contact, logMissing: forgetLocally);
+      if (!forgetLocally) continue;
+      _deleteAllContactsDone = i + 1;
+      _forgetRemovedContact(contact);
+    }
+    return snapshot.length;
   }
 
   Future<void> updateKnownDiscovered() async {

@@ -878,6 +878,33 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settings_allPathsDeleted => 'Rutter raderade';
 
   @override
+  String get settings_deleteAllContacts => 'Radera alla kontakter';
+
+  @override
+  String get settings_deleteAllContactsSubtitle =>
+      'Ta bort alla kontakter som finns lagrade i radion';
+
+  @override
+  String get settings_deleteAllContactsConfirm =>
+      'Alla kontakter tas bort från radion, chatthistoriken tas bort och det går inte att ångra.';
+
+  @override
+  String settings_deleteAllContactsProgress(int done, int total) {
+    return 'Tar bort $done av $total';
+  }
+
+  @override
+  String settings_allContactsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kontakter borttagna',
+      one: '1 kontakt borttagen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings_contactsRefreshed => 'Kontakter uppdaterade';
 
   @override

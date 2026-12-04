@@ -886,6 +886,35 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settings_allPathsDeleted => 'Шляхи видалено';
 
   @override
+  String get settings_deleteAllContacts => 'Видалити всі контакти';
+
+  @override
+  String get settings_deleteAllContactsSubtitle =>
+      'Видалити всі контакти, збережені на радіо';
+
+  @override
+  String get settings_deleteAllContactsConfirm =>
+      'Усі контакти буде видалено з радіо, історію чату буде видалено, і це не можна скасувати.';
+
+  @override
+  String settings_deleteAllContactsProgress(int done, int total) {
+    return 'Видалення $done з $total';
+  }
+
+  @override
+  String settings_allContactsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count контакту видалено',
+      many: '$count контактів видалено',
+      few: '$count контакти видалено',
+      one: '$count контакт видалено',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings_contactsRefreshed => 'Контакти оновлено';
 
   @override

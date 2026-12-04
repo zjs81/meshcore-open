@@ -366,6 +366,28 @@
   "settings_deleteAllPaths": "Delete All Paths",
   "settings_deleteAllPathsSubtitle": "Clear the app's path history for all contacts",
   "settings_allPathsDeleted": "Paths deleted",
+  "settings_deleteAllContacts": "Delete All Contacts",
+  "settings_deleteAllContactsSubtitle": "Remove every contact stored on the radio",
+  "settings_deleteAllContactsConfirm": "Every contact will be removed from the radio, its chat history will be deleted, and this can't be undone.",
+  "settings_deleteAllContactsProgress": "Removing {done} of {total}",
+  "@settings_deleteAllContactsProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settings_allContactsDeleted": "{count, plural, =1{1 contact removed} other{{count} contacts removed}}",
+  "@settings_allContactsDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "settings_contactsRefreshed": "Contacts refreshed",
   "settings_rebootSent": "Reboot sent. The radio will disconnect.",
   "settings_sendAdvertisement": "Send Advertisement",

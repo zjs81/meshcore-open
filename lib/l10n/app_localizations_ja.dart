@@ -839,6 +839,31 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_allPathsDeleted => '経路を削除しました';
 
   @override
+  String get settings_deleteAllContacts => 'すべての連絡先を削除';
+
+  @override
+  String get settings_deleteAllContactsSubtitle => 'ラジオに保存されているすべての連絡先を削除します';
+
+  @override
+  String get settings_deleteAllContactsConfirm =>
+      'すべての連絡先がラジオから削除され、チャット履歴も削除され、元に戻せません。';
+
+  @override
+  String settings_deleteAllContactsProgress(int done, int total) {
+    return '$total 件中 $done 件を削除しています';
+  }
+
+  @override
+  String settings_allContactsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '連絡先 $count 件を削除しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings_contactsRefreshed => '連絡先を更新しました';
 
   @override

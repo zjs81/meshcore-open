@@ -891,6 +891,33 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settings_allPathsDeleted => 'Caminhos excluídos';
 
   @override
+  String get settings_deleteAllContacts => 'Excluir todos os contatos';
+
+  @override
+  String get settings_deleteAllContactsSubtitle =>
+      'Remover todos os contatos armazenados no rádio';
+
+  @override
+  String get settings_deleteAllContactsConfirm =>
+      'Todos os contatos serão removidos do rádio, o histórico do chat será excluído e isso não pode ser desfeito.';
+
+  @override
+  String settings_deleteAllContactsProgress(int done, int total) {
+    return 'Removendo $done de $total';
+  }
+
+  @override
+  String settings_allContactsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contatos removidos',
+      one: '1 contato removido',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings_contactsRefreshed => 'Contatos atualizados';
 
   @override
@@ -9817,6 +9844,33 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get settings_allPathsDeleted => 'Caminhos eliminados';
+
+  @override
+  String get settings_deleteAllContacts => 'Eliminar todos os contactos';
+
+  @override
+  String get settings_deleteAllContactsSubtitle =>
+      'Remover todos os contactos guardados no rádio';
+
+  @override
+  String get settings_deleteAllContactsConfirm =>
+      'Todos os contactos serão removidos do rádio, o histórico de conversa será eliminado e isto não pode ser anulado.';
+
+  @override
+  String settings_deleteAllContactsProgress(int done, int total) {
+    return 'A remover $done de $total';
+  }
+
+  @override
+  String settings_allContactsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contactos removidos',
+      one: '1 contacto removido',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get settings_contactsRefreshed => 'Contactos atualizados';

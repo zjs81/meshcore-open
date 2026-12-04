@@ -821,6 +821,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_allPathsDeleted => '路径已删除';
 
   @override
+  String get settings_deleteAllContacts => '删除所有联系人';
+
+  @override
+  String get settings_deleteAllContactsSubtitle => '移除无线电上保存的每个联系人';
+
+  @override
+  String get settings_deleteAllContactsConfirm =>
+      '无线电上的所有联系人及其聊天记录都会被移除，且无法撤销。';
+
+  @override
+  String settings_deleteAllContactsProgress(int done, int total) {
+    return '正在移除 $done/$total';
+  }
+
+  @override
+  String settings_allContactsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已移除 $count 个联系人',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings_contactsRefreshed => '联系人已刷新';
 
   @override

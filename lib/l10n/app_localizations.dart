@@ -1651,6 +1651,36 @@ abstract class AppLocalizations {
   /// **'Paths deleted'**
   String get settings_allPathsDeleted;
 
+  /// No description provided for @settings_deleteAllContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete All Contacts'**
+  String get settings_deleteAllContacts;
+
+  /// No description provided for @settings_deleteAllContactsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove every contact stored on the radio'**
+  String get settings_deleteAllContactsSubtitle;
+
+  /// No description provided for @settings_deleteAllContactsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Every contact will be removed from the radio, its chat history will be deleted, and this can\'t be undone.'**
+  String get settings_deleteAllContactsConfirm;
+
+  /// No description provided for @settings_deleteAllContactsProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing {done} of {total}'**
+  String settings_deleteAllContactsProgress(int done, int total);
+
+  /// No description provided for @settings_allContactsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 contact removed} other{{count} contacts removed}}'**
+  String settings_allContactsDeleted(int count);
+
   /// No description provided for @settings_contactsRefreshed.
   ///
   /// In en, this message translates to:
