@@ -2026,10 +2026,15 @@ class MeshCoreConnector extends ChangeNotifier {
   /// (notification shade, watch, or Android Auto).
   Future<void> handleNotificationReply(NotificationReply reply) async {
     if (reply.action == NotificationReplyAction.mute) {
-      await _appSettingsService?.setChannelNotificationMode(
-        _channelDisplayName(reply.channelIndex!),
-        ChannelNotificationMode.muted,
-      );
+      // Unknown slot (list cleared or not loaded yet): no name to mute by, and
+      // "Channel N" would mute any unnamed channel in this slot, on any radio.
+      final channel = _findChannelByIndex(reply.channelIndex!);
+      if (channel != null) {
+        await _appSettingsService?.setChannelNotificationMode(
+          channel.muteKey,
+          ChannelNotificationMode.muted,
+        );
+      }
       await _notificationService.clearChannelNotification(
         reply.channelIndex!,
         getTotalUnreadCount(),
