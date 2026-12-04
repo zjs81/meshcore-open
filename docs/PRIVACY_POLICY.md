@@ -1,6 +1,6 @@
 # Privacy Policy for MeshCore Open
 
-**Last Updated:** October 11, 2026
+**Last Updated:** November 30, 2026
 
 ## Introduction
 
@@ -62,9 +62,9 @@ Used for features that access third-party internet services, including map tiles
 Used to display notifications for incoming messages when the app is in the background.
 
 ### Background Service Permissions
-- **FOREGROUND_SERVICE, FOREGROUND_SERVICE_CONNECTED_DEVICE, WAKE_LOCK**
+- **FOREGROUND_SERVICE, FOREGROUND_SERVICE_CONNECTED_DEVICE, WAKE_LOCK, CHANGE_NETWORK_STATE**
 
-Used to maintain BLE connection with your MeshCore device while the app is in the background.
+Used to maintain the connection with your MeshCore device while the app is in the background. CHANGE_NETWORK_STATE lets this service start on Android 14 and later without a Bluetooth or USB permission, for example for a TCP connection. The App does not use it to change network settings.
 
 ### Camera and Photo Library
 
