@@ -70,8 +70,9 @@ class UsbSerialService {
       return const <String>[];
     }
 
-    _resetPortCache();
     final ports = await _getAuthorizedPorts();
+    // After the await, so a tap during a re-list still finds its port.
+    _resetPortCache();
     return <String>[_requestPortListEntry, ...ports.map(_listEntryForPort)];
   }
 
@@ -285,10 +286,12 @@ class UsbSerialService {
   }
 
   JSObject? _selectPort(List<JSObject> ports, String requestedPortName) {
-    if (ports.isEmpty) {
+    // The request entry always opens the browser's list: the first allowed
+    // port can be another device.
+    if (ports.isEmpty || requestedPortName == _requestPortKey) {
       return null;
     }
-    if (requestedPortName.isEmpty || requestedPortName == _requestPortKey) {
+    if (requestedPortName.isEmpty) {
       return ports.first;
     }
     if (requestedPortName.startsWith('web:port:')) {
@@ -424,7 +427,26 @@ class UsbSerialService {
       }
     } catch (error, stackTrace) {
       _debugLogService?.error('_pumpReads error: $error', tag: 'USB Serial');
-      if (_status == UsbSerialStatus.connected) {
+      // A port survives a buffer overrun, framing, parity or break error and
+      // offers a new, unlocked stream. Any other error ends the link: some
+      // repeat on every new stream, and a lost device leaves none.
+      final survivable = RegExp(
+        'BufferOverrunError|FramingError|ParityError|BreakError',
+      ).hasMatch('$error');
+      final readable =
+          survivable &&
+              _status == UsbSerialStatus.connected &&
+              identical(reader, _reader)
+          ? _port?.getProperty<JSObject?>('readable'.toJS)
+          : null;
+      if (readable != null &&
+          !readable.getProperty<JSBoolean>('locked'.toJS).toDart) {
+        // Bytes were lost, so a partly received frame cannot be completed.
+        _frameDecoder.reset();
+        _releaseLock(reader);
+        _reader = readable.callMethod<JSObject>('getReader'.toJS);
+        unawaited(_pumpReads());
+      } else if (_status == UsbSerialStatus.connected) {
         // The transport is dead — reflect that in status immediately so a
         // concurrent connect handshake fails fast instead of waiting for a
         // SELF_INFO that can never arrive.

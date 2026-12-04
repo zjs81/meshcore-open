@@ -104,16 +104,19 @@ Web Bluetooth works in Chrome on Windows, macOS, ChromeOS and Android and in Edg
   - Friendly display name
   - Raw port name (only shown when it differs from the display name)
   - A progress ring on the port being connected
-- On web: a **Choose serial port** button opens the browser's port picker; ports you already allowed are listed below it
+- On web: a **Choose serial port** button always opens the browser's port picker, even when ports are already allowed; ports you already allowed are listed below it, and tapping one connects to that port
 
 ### Key Interactions
 
 - On desktop (Windows, Linux, macOS): ports are polled every 2 seconds for hot-plug detection (polling pauses while connecting/connected); with nothing plugged in, the list says a radio shows up by itself
+- On web: the list of allowed ports is read again every 2 seconds, as on desktop, so there is no **Refresh**. A radio the browser no longer lists is picked again with **Choose serial port**
 - On Android: tap **Refresh** to look for ports again
 - Tap a port row to connect
 - On successful connection, navigates to Channels screen
 - On connection failure, the port list automatically refreshes
 - Platform-specific error messages for common USB failures (permission denied, device missing, device detached, device busy, driver missing, port invalid, timeout, and more)
+- On web, closing the browser's port picker shows nothing. A port the browser cannot open (for example one another tab is using) shows "Failed to open the selected USB device"; a request the browser blocks, such as in a page embedded without serial access, shows "USB permission was denied". If the browser blocks serial ports for the site, the picker does not open and nothing is shown
+- On web, in Chromium browsers, the link survives the serial errors a port recovers from (buffer overrun, framing, parity, break); any other read error, and unplugging the radio, still ends it
 
 ---
 

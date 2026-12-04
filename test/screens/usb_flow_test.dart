@@ -337,10 +337,39 @@ void main() {
 
   group('Web Serial', () {
     const requestEntry = 'web:request - Select a USB device';
+    const radioEntry = 'web:port:1 - Web Serial Device (VID:239A PID:8029)';
     final chooseButton = find.byKey(const Key('usb_choose_serial_port_button'));
 
     setUp(() => PlatformInfo.debugIsWebOverride = true);
     tearDown(() => PlatformInfo.debugIsWebOverride = null);
+
+    testWidgets('the port list follows ports plugged in and unplugged', (
+      tester,
+    ) async {
+      var ports = <String>[requestEntry];
+      final connector = _FakeMeshCoreConnector()
+        ..listUsbPortsImpl = () async => ports;
+
+      await tester.pumpWidget(
+        _buildTestApp(connector: connector, child: const UsbScreen()),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(DeviceTile), findsNothing);
+
+      // The list is read again every 2 s, as on desktop.
+      ports = <String>[requestEntry, radioEntry];
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Web Serial Device (VID:239A PID:8029)'),
+        findsOneWidget,
+      );
+
+      ports = <String>[requestEntry];
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(find.byType(DeviceTile), findsNothing);
+    });
 
     for (final (browser, text) in <(String, String)>[
       (
@@ -366,6 +395,45 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(SnackBar), findsNothing);
+      });
+    }
+
+    for (final (text, message) in <(String, String)>[
+      (
+        "SecurityError: Failed to execute 'requestPort' on 'Serial': "
+            'Must be handling a user gesture to show a permission request.',
+        'USB permission was denied.',
+      ),
+      (
+        'SecurityError: requestPort() requires user activation',
+        'USB permission was denied.',
+      ),
+      (
+        "NetworkError: Failed to execute 'open' on 'SerialPort': "
+            'Failed to open serial port.',
+        'Failed to open the selected USB device.',
+      ),
+      (
+        "InvalidStateError: Failed to execute 'open' on 'SerialPort': "
+            'The port is already open.',
+        'Failed to open the selected USB device.',
+      ),
+    ]) {
+      testWidgets('shows "$message" for "$text"', (tester) async {
+        final connector = _FakeMeshCoreConnector(ports: <String>[requestEntry])
+          ..connectUsbImpl = ({required String portName}) async {
+            throw _FakeDomException(text);
+          };
+
+        await tester.pumpWidget(
+          _buildTestApp(connector: connector, child: const UsbScreen()),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(chooseButton);
+        await tester.pumpAndSettle();
+
+        expect(find.text(message), findsOneWidget);
+        expect(find.text(text), findsNothing);
       });
     }
   });
