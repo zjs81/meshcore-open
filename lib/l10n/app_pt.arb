@@ -2635,6 +2635,7 @@
   "map_hidden": "Escondido",
   "map_centerOnNode": "Centralizar no nó",
   "map_details": "Detalhes",
+  "map_contactRemoved": "{name} removido dos contatos",
   "map_noGps": "Sem GPS",
   "map_noResults": "Nenhum nó encontrado",
   "pathMap_viewSingle": "Único",

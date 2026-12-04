@@ -3133,6 +3133,11 @@ class AppLocalizationsSk extends AppLocalizations {
   String get map_details => 'Podrobnosti';
 
   @override
+  String map_contactRemoved(String name) {
+    return '$name odstránený z kontaktov';
+  }
+
+  @override
   String get map_noGps => 'Bez GPS';
 
   @override

@@ -2769,6 +2769,7 @@
   "map_hidden": "Oculto",
   "map_centerOnNode": "Enfocar en el nodo",
   "map_details": "Detalles",
+  "map_contactRemoved": "{name} quitado de contactos",
   "map_noGps": "Sin GPS",
   "map_noResults": "No se encontraron nodos coincidentes.",
   "pathMap_viewSingle": "Individual",

@@ -85,7 +85,7 @@ The group editor lists **Current members (N)** first, each with a remove button.
 | Add/Remove Favorite | All types | Toggles the favorite flag |
 | Share Contact | All types | Requests advert from device → copies `meshcore://<hex>` URI to clipboard |
 | Share Contact Zero-Hop | All types | Broadcasts the contact's advertisement one hop |
-| Delete Contact | All types | Confirmation dialog → removes from device and clears messages. If auto-add is on for that type, the radio adds it back the next time it advertises; the dialog warns about this |
+| Delete Contact | All types | Confirmation dialog → removes from device and clears messages. If auto-add is on for that type, the radio adds it back the next time it advertises; the dialog warns about this. The map node card offers the same action for a saved contact |
 
 ## App Bar Menus
 

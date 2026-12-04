@@ -2726,6 +2726,7 @@
   "map_visible": "Viditeľný",
   "map_centerOnNode": "Nacentrovať na uzol",
   "map_details": "Podrobnosti",
+  "map_contactRemoved": "{name} odstránený z kontaktov",
   "map_noGps": "Bez GPS",
   "map_noResults": "Nenašli sa žiadne zodpovedajúce uzly.",
   "pathMap_viewSingle": "Jednotlivý",

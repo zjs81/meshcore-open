@@ -2769,6 +2769,7 @@
   "map_hidden": "Masqué",
   "map_centerOnNode": "Centrer sur le nœud",
   "map_details": "Détails",
+  "map_contactRemoved": "{name} retiré des contacts",
   "map_noGps": "Aucun GPS",
   "map_noResults": "Aucun nœud correspondant",
   "pathMap_viewSingle": "Simple",

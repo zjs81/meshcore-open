@@ -2775,6 +2775,7 @@
   "map_hidden": "Nascosto",
   "map_centerOnNode": "Centra sul nodo",
   "map_details": "Dettagli",
+  "map_contactRemoved": "{name} rimosso dai contatti",
   "map_noGps": "Senza GPS",
   "map_noResults": "Nessun nodo corrispondente trovato.",
   "pathMap_viewSingle": "Singola",

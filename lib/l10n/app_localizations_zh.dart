@@ -2950,6 +2950,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get map_details => '详细信息';
 
   @override
+  String map_contactRemoved(String name) {
+    return '已从联系人中移除 $name';
+  }
+
+  @override
   String get map_noGps => '无 GPS';
 
   @override

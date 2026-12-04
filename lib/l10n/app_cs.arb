@@ -1325,6 +1325,7 @@
   "map_centerOnNode": "Vycentrovat na uzel",
   "map_centerOnMe": "Vycentrovat na mou polohu",
   "map_details": "Podrobnosti",
+  "map_contactRemoved": "{name} odebrán z kontaktů",
   "map_noGps": "Bez GPS",
   "map_noResults": "Žádné odpovídající uzly",
   "map_lineOfSight": "Přímá viditelnost",

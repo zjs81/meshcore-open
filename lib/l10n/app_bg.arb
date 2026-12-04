@@ -2721,6 +2721,7 @@
   "map_hidden": "Скрит",
   "map_centerOnNode": "Центрирай върху възела",
   "map_details": "Подробности",
+  "map_contactRemoved": "{name} е премахнат от контактите",
   "map_noGps": "Без GPS",
   "map_noResults": "Няма съвпадащи възли",
   "pathMap_viewSingle": "Самостоятелен",

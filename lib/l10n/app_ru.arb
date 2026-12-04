@@ -2025,6 +2025,7 @@
   "map_hidden": "Скрытый",
   "map_centerOnNode": "Центрировать на узле",
   "map_details": "Детали",
+  "map_contactRemoved": "{name} убран из контактов",
   "map_noGps": "Без GPS",
   "map_noResults": "Не найдено соответствующих узлов",
   "pathMap_viewSingle": "Одиночный",

@@ -2633,6 +2633,7 @@
   "map_hidden": "已隐藏",
   "map_centerOnNode": "以节点为中心",
   "map_details": "详细信息",
+  "map_contactRemoved": "已从联系人中移除 {name}",
   "map_noGps": "无 GPS",
   "map_noResults": "未找到匹配的节点",
   "pathMap_viewSingle": "单条",

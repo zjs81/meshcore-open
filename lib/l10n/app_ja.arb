@@ -2769,6 +2769,7 @@
   "map_hidden": "非表示",
   "map_centerOnNode": "ノードを中央に表示",
   "map_details": "詳細",
+  "map_contactRemoved": "{name} を連絡先から削除しました",
   "map_noGps": "GPS なし",
   "map_noResults": "一致するノードなし",
   "pathMap_viewSingle": "単独表示",

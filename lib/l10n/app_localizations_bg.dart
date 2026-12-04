@@ -3136,6 +3136,11 @@ class AppLocalizationsBg extends AppLocalizations {
   String get map_details => 'Подробности';
 
   @override
+  String map_contactRemoved(String name) {
+    return '$name е премахнат от контактите';
+  }
+
+  @override
   String get map_noGps => 'Без GPS';
 
   @override

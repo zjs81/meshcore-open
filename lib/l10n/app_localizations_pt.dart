@@ -3127,6 +3127,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get map_details => 'Detalhes';
 
   @override
+  String map_contactRemoved(String name) {
+    return '$name removido dos contatos';
+  }
+
+  @override
   String get map_noGps => 'Sem GPS';
 
   @override
@@ -12046,6 +12051,11 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get map_details => 'Detalhes';
+
+  @override
+  String map_contactRemoved(String name) {
+    return '$name removido dos contactos';
+  }
 
   @override
   String get map_noGps => 'Sem GPS';

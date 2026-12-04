@@ -5407,6 +5407,12 @@ abstract class AppLocalizations {
   /// **'Details'**
   String get map_details;
 
+  /// No description provided for @map_contactRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed from contacts'**
+  String map_contactRemoved(String name);
+
   /// No description provided for @map_noGps.
   ///
   /// In en, this message translates to:

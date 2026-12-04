@@ -3132,6 +3132,11 @@ class AppLocalizationsSl extends AppLocalizations {
   String get map_details => 'Podrobnosti';
 
   @override
+  String map_contactRemoved(String name) {
+    return '$name odstranjen iz stikov';
+  }
+
+  @override
   String get map_noGps => 'Brez GPS';
 
   @override
