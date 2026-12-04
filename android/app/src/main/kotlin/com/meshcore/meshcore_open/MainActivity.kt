@@ -65,6 +65,7 @@ class MainActivity : FlutterFragmentActivity() {
     }
 
     private var scrollCapture: FlutterScrollCapture? = null
+    private var imeInsets: ImeInsetReconciler? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -89,6 +90,16 @@ class MainActivity : FlutterFragmentActivity() {
         // Before super.onCreate(): a restored fragment looks the engine up there.
         ensureEngine()
         super.onCreate(savedInstanceState)
+        // After super: FlutterFragmentActivity has created the decor view.
+        imeInsets = ImeInsetReconciler(window.decorView).also { it.install() }
+    }
+
+    override fun onPostResume() {
+        super.onPostResume()
+        // The resume IME animation re-dispatches stale insets from onEnd,
+        // which is after this. requestApply also covers a resume that hides
+        // the IME without an animation the callback can see.
+        imeInsets?.requestApply()
     }
 
     // Creates and starts the engine the same way FlutterFragmentActivity does
@@ -130,6 +141,8 @@ class MainActivity : FlutterFragmentActivity() {
     }
 
     override fun onDestroy() {
+        imeInsets?.remove()
+        imeInsets = null
         scrollCapture?.detach()
         scrollCapture = null
         super.onDestroy()

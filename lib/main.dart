@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+
 import 'l10n/app_localizations.dart';
 import 'l10n/locale_tag.dart';
+
 import 'package:provider/provider.dart';
 
 import 'review_mode/review_mode_storage.dart';
@@ -46,6 +48,7 @@ import 'storage/prefs_manager.dart';
 import 'storage/history_store.dart';
 import 'theme/mesh_theme.dart';
 import 'utils/app_logger.dart';
+import 'widgets/android_ime_inset_guard.dart';
 import 'widgets/image_send_codec_binding.dart';
 
 void main() async {
@@ -551,7 +554,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
               NotificationService().setLocale(locale);
               return AnnotatedRegion<SystemUiOverlayStyle>(
                 value: _systemUiOverlayStyle(context),
-                child: child ?? const SizedBox.shrink(),
+                child: AndroidImeInsetGuard(child: child),
               );
             },
             home: _home,
