@@ -887,6 +887,33 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settings_allPathsDeleted => 'Rutas eliminadas';
 
   @override
+  String get settings_deleteAllContacts => 'Eliminar todos los contactos';
+
+  @override
+  String get settings_deleteAllContactsSubtitle =>
+      'Quitar todos los contactos guardados en la radio';
+
+  @override
+  String get settings_deleteAllContactsConfirm =>
+      'Se quitarán todos los contactos de la radio y esto no se puede deshacer.';
+
+  @override
+  String settings_deleteAllContactsProgress(int done, int total) {
+    return 'Quitando $done de $total';
+  }
+
+  @override
+  String settings_allContactsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contactos eliminados',
+      one: '1 contacto eliminado',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings_contactsRefreshed => 'Contactos actualizados';
 
   @override

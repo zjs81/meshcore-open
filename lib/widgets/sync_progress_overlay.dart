@@ -119,11 +119,17 @@ class MeshProgressAppBarBottom extends StatelessWidget
 /// contacts, channels and queued messages, one at a time.
 class SyncProgressAppBarBottom extends StatelessWidget
     implements PreferredSizeWidget {
-  /// Also shows the bar, moving, while a screen action goes to the radio and
-  /// no sync is running.
+  /// Also shows the bar while a screen action goes to the radio and no sync
+  /// is running. [busyValue] fills that bar when the action's progress is
+  /// known; null keeps it moving.
   final bool busy;
+  final double? busyValue;
 
-  const SyncProgressAppBarBottom({super.key, this.busy = false});
+  const SyncProgressAppBarBottom({
+    super.key,
+    this.busy = false,
+    this.busyValue,
+  });
 
   @override
   Size get preferredSize => const Size.fromHeight(MeshProgressBar.height);
@@ -135,7 +141,7 @@ class SyncProgressAppBarBottom extends StatelessWidget
         final state =
             _SyncProgressState.fromConnector(connector) ??
             (busy && connector.isConnected
-                ? const _SyncProgressState(value: null)
+                ? _SyncProgressState(value: busyValue)
                 : null);
         return MeshProgressBar(active: state != null, value: state?.value);
       },

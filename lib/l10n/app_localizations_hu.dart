@@ -885,6 +885,33 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settings_allPathsDeleted => 'Elérési utak törölve';
 
   @override
+  String get settings_deleteAllContacts => 'Az összes névjegy törlése';
+
+  @override
+  String get settings_deleteAllContactsSubtitle =>
+      'A rádión tárolt összes névjegy eltávolítása';
+
+  @override
+  String get settings_deleteAllContactsConfirm =>
+      'Minden névjegy törlődik a rádióról, és ezt nem lehet visszavonni.';
+
+  @override
+  String settings_deleteAllContactsProgress(int done, int total) {
+    return 'Törlés: $done / $total';
+  }
+
+  @override
+  String settings_allContactsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count névjegy törölve',
+      one: '1 névjegy törölve',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings_contactsRefreshed => 'Névjegyek frissítve';
 
   @override

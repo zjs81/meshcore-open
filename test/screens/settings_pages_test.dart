@@ -33,6 +33,7 @@ import 'package:meshcore_open/services/translation_service.dart';
 import 'package:meshcore_open/services/ui_view_state_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
+import 'package:meshcore_open/widgets/mesh_nav_tile.dart';
 import 'package:meshcore_open/widgets/sync_progress_overlay.dart';
 import 'package:meshcore_open/widgets/unsaved_changes_guard.dart';
 
@@ -817,4 +818,135 @@ void main() {
     expect(find.byType(NodeNameScreen), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets(
+    'Delete All Contacts is under Delete All Paths, confirms, and is disabled offline',
+    (tester) async {
+      // A second initialize() cannot listen to the shared notification stream
+      // the other settings tests already own. This screen only needs a radio.
+      final connector = MeshCoreConnector();
+      addTearDown(connector.dispose);
+      await tester.runAsync(() async {
+        connector.reviewRadioFactoryForTest = () => ReviewRadio(
+          scheduledMessageInterval: const Duration(hours: 1),
+          ackDelay: const Duration(milliseconds: 50),
+          replyDelay: const Duration(hours: 1),
+        );
+        await connector.connectReview();
+        final end = DateTime.now().add(const Duration(seconds: 8));
+        while ((!connector.hasLoadedContacts ||
+                connector.contacts.length < 6) &&
+            DateTime.now().isBefore(end)) {
+          await Future<void>.delayed(const Duration(milliseconds: 25));
+        }
+      });
+      final contactCount = connector.contacts.length;
+      expect(contactCount, greaterThan(0));
+
+      Future<void> settle() async {
+        for (var i = 0; i < 8; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+      }
+
+      Future<void> scrollTo(Finder finder) async {
+        await tester.scrollUntilVisible(
+          finder,
+          200,
+          scrollable: find
+              .descendant(
+                of: find.byType(ListView),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await settle();
+      }
+
+      await tester.pumpWidget(_app(connector, const SettingsScreen()));
+      await settle();
+      final scheme = Theme.of(
+        tester.element(find.byType(SettingsScreen)),
+      ).colorScheme;
+      final title = find.text(_l10n.settings_deleteAllContacts);
+      await scrollTo(title);
+
+      final titles = tester
+          .widgetList<MeshNavTile>(find.byType(MeshNavTile))
+          .map((tile) => tile.title)
+          .toList();
+      final pathsIndex = titles.indexOf(_l10n.settings_deleteAllPaths);
+      expect(pathsIndex, greaterThanOrEqualTo(0));
+      expect(titles[pathsIndex + 1], _l10n.settings_deleteAllContacts);
+      expect(
+        tester.getTopLeft(title).dy,
+        greaterThan(
+          tester.getTopLeft(find.text(_l10n.settings_deleteAllPaths)).dy,
+        ),
+      );
+
+      final row = tester.widget<MeshNavTile>(
+        find.widgetWithText(MeshNavTile, _l10n.settings_deleteAllContacts),
+      );
+      expect(row.onTap, isNotNull);
+      expect(row.titleColor, scheme.error);
+      expect(row.iconColor, scheme.error);
+      expect(tester.widget<Text>(title).style?.color, scheme.error);
+
+      await tester.tap(title);
+      await settle();
+      expect(
+        find.text(_l10n.settings_deleteAllContactsConfirm),
+        findsOneWidget,
+      );
+      expect(find.text(_l10n.common_cancel), findsOneWidget);
+      final confirm = tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, _l10n.common_deleteAll),
+      );
+      expect(confirm.style?.backgroundColor?.resolve({}), scheme.error);
+      await tester.tap(find.text(_l10n.common_cancel));
+      await settle();
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(connector.contacts, hasLength(contactCount));
+
+      await tester.tap(title);
+      await settle();
+      await tester.tap(
+        find.widgetWithText(FilledButton, _l10n.common_deleteAll),
+      );
+      final message = _l10n.settings_allContactsDeleted(contactCount);
+      for (var i = 0; i < 200; i++) {
+        if (find.text(message).evaluate().isNotEmpty) break;
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 25)),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.text(message), findsOneWidget);
+      expect(connector.contacts, isEmpty);
+
+      await tester.runAsync(() => connector.disconnect(manual: true));
+      await settle();
+      await scrollTo(title);
+      final offline = tester.widget<MeshNavTile>(
+        find.widgetWithText(MeshNavTile, _l10n.settings_deleteAllContacts),
+      );
+      expect(offline.onTap, isNull);
+      expect(offline.titleColor, isNull);
+      expect(offline.iconColor, isNull);
+      expect(offline.subtitle, _l10n.settings_requiresConnection);
+      expect(tester.widget<Text>(title).style?.color, isNot(scheme.error));
+      final icon = tester.widget<Icon>(
+        find.descendant(
+          of: find.widgetWithText(
+            MeshNavTile,
+            _l10n.settings_deleteAllContacts,
+          ),
+          matching: find.byIcon(Icons.group_remove_outlined),
+        ),
+      );
+      expect(icon.color, isNot(scheme.error));
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 }

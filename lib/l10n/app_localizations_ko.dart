@@ -841,6 +841,31 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_allPathsDeleted => '경로를 삭제했습니다';
 
   @override
+  String get settings_deleteAllContacts => '모든 연락처 삭제';
+
+  @override
+  String get settings_deleteAllContactsSubtitle => '라디오에 저장된 모든 연락처를 제거합니다';
+
+  @override
+  String get settings_deleteAllContactsConfirm =>
+      '모든 연락처가 라디오에서 제거되며 실행 취소할 수 없습니다.';
+
+  @override
+  String settings_deleteAllContactsProgress(int done, int total) {
+    return '$total개 중 $done개 제거 중';
+  }
+
+  @override
+  String settings_allContactsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '연락처 $count개를 제거했습니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings_contactsRefreshed => '연락처를 새로고침했습니다';
 
   @override

@@ -880,6 +880,35 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settings_allPathsDeleted => 'Cesty smazány';
 
   @override
+  String get settings_deleteAllContacts => 'Smazat všechny kontakty';
+
+  @override
+  String get settings_deleteAllContactsSubtitle =>
+      'Odebrat všechny kontakty uložené v rádiu';
+
+  @override
+  String get settings_deleteAllContactsConfirm =>
+      'Všechny kontakty budou odebrány z rádia a tuto akci nelze vrátit.';
+
+  @override
+  String settings_deleteAllContactsProgress(int done, int total) {
+    return 'Odebírání $done z $total';
+  }
+
+  @override
+  String settings_allContactsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Odebráno $count kontaktů',
+      many: 'Odebráno $count kontaktu',
+      few: 'Odebrány $count kontakty',
+      one: 'Odebrán 1 kontakt',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings_contactsRefreshed => 'Kontakty obnoveny';
 
   @override

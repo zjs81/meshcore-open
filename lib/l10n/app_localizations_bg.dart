@@ -893,6 +893,33 @@ class AppLocalizationsBg extends AppLocalizations {
   String get settings_allPathsDeleted => 'Пътищата са изтрити';
 
   @override
+  String get settings_deleteAllContacts => 'Изтрий всички контакти';
+
+  @override
+  String get settings_deleteAllContactsSubtitle =>
+      'Премахни всеки контакт, записан на радиото';
+
+  @override
+  String get settings_deleteAllContactsConfirm =>
+      'Всеки контакт ще бъде премахнат от радиото и това не може да бъде отменено.';
+
+  @override
+  String settings_deleteAllContactsProgress(int done, int total) {
+    return 'Премахване на $done от $total';
+  }
+
+  @override
+  String settings_allContactsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count контакта са премахнати',
+      one: '1 контакт е премахнат',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings_contactsRefreshed => 'Контактите са презаредени';
 
   @override

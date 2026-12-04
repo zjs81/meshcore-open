@@ -56,7 +56,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
         // A plain title: AppBarTitle fills the bar and stays left-aligned.
         title: AdaptiveAppBarTitle(l10n.settings_title),
         centerTitle: true,
-        bottom: SyncProgressAppBarBottom(busy: _rebooting || _syncingTime),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(MeshProgressBar.height),
+          child: Consumer<MeshCoreConnector>(
+            builder: (context, connector, _) => SyncProgressAppBarBottom(
+              busy:
+                  _rebooting || _syncingTime || connector.isDeletingAllContacts,
+              busyValue: connector.deleteAllContactsProgress,
+            ),
+          ),
+        ),
       ),
       body: SafeArea(
         top: false,
@@ -139,7 +148,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             MeshCard(
               padding: EdgeInsets.zero,
               child: _selectConnector(
-                (c) => c.isConnected,
+                (c) => (
+                  c.isConnected,
+                  c.isDeletingAllContacts,
+                  c.deleteAllContactsDone,
+                  c.deleteAllContactsTotal,
+                ),
                 _buildActionsCardContent,
               ),
             ),
@@ -360,6 +374,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
           iconColor: scheme.error,
           onTap: () => _confirmDeleteAllPaths(context, connector),
         ),
+        const Divider(height: 1, indent: 16),
+        MeshNavTile(
+          icon: Icons.group_remove_outlined,
+          title: l10n.settings_deleteAllContacts,
+          subtitle: !connected
+              ? offline
+              : connector.isDeletingAllContacts &&
+                    connector.deleteAllContactsTotal > 0
+              ? l10n.settings_deleteAllContactsProgress(
+                  connector.deleteAllContactsDone,
+                  connector.deleteAllContactsTotal,
+                )
+              : l10n.settings_deleteAllContactsSubtitle,
+          titleColor: connected ? scheme.error : null,
+          iconColor: connected ? scheme.error : null,
+          busy: connector.isDeletingAllContacts && connected,
+          onTap: connected
+              ? () => _confirmDeleteAllContacts(context, connector)
+              : null,
+        ),
       ],
     );
   }
@@ -448,6 +482,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
       context,
       content: Text(l10n.settings_allPathsDeleted),
     );
+  }
+
+  Future<void> _confirmDeleteAllContacts(
+    BuildContext context,
+    MeshCoreConnector connector,
+  ) async {
+    final l10n = context.l10n;
+    final confirmed = await showConfirmClearDialog(
+      context,
+      title: l10n.settings_deleteAllContacts,
+      message: l10n.settings_deleteAllContactsConfirm,
+      confirmLabel: l10n.common_deleteAll,
+    );
+    if (!confirmed || !context.mounted) return;
+    if (!_ensureConnected(context, connector)) return;
+    try {
+      final removed = await connector.deleteAllContacts();
+      if (!context.mounted) return;
+      showDismissibleSnackBar(
+        context,
+        content: Text(l10n.settings_allContactsDeleted(removed)),
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+      showDismissibleSnackBar(
+        context,
+        content: Text(l10n.settings_error(e.toString())),
+      );
+    }
   }
 
   Future<void> _confirmReboot(

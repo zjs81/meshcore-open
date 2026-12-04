@@ -887,6 +887,35 @@ class AppLocalizationsSl extends AppLocalizations {
   String get settings_allPathsDeleted => 'Poti izbrisane';
 
   @override
+  String get settings_deleteAllContacts => 'Izbriši vse stike';
+
+  @override
+  String get settings_deleteAllContactsSubtitle =>
+      'Odstrani vse stike, shranjene na radiu';
+
+  @override
+  String get settings_deleteAllContactsConfirm =>
+      'Vsi stiki bodo odstranjeni z radia in tega ni mogoče razveljaviti.';
+
+  @override
+  String settings_deleteAllContactsProgress(int done, int total) {
+    return 'Odstranjevanje $done od $total';
+  }
+
+  @override
+  String settings_allContactsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stikov odstranjenih',
+      few: '$count stiki odstranjeni',
+      two: '$count stika odstranjena',
+      one: '$count stik odstranjen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings_contactsRefreshed => 'Stiki osveženi';
 
   @override
