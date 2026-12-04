@@ -18,6 +18,7 @@ import '../l10n/locale_tag.dart';
 import '../models/app_settings.dart';
 import '../storage/prefs_manager.dart';
 import '../utils/platform_info.dart';
+import '../utils/web_app_badge.dart';
 import 'notification_reply.dart';
 import 'received_image_store.dart' show ReceivedImageRef;
 
@@ -194,7 +195,7 @@ class NotificationService {
         // API or no service worker; nothing is shown then.
         _webSupported =
             await webPlugin.initialize(
-              onDidReceiveNotificationResponse: _onNotificationTapped,
+              onDidReceiveNotificationResponse: _onWebNotificationResponse,
             ) ==
             true;
         _webPermissionChanges.value = webPermission;
@@ -231,6 +232,17 @@ class NotificationService {
       );
     });
     _replyPort = port;
+  }
+
+  // Web: actions arrive here, as there is no background isolate; with no tab
+  // open they are not applied.
+  void _onWebNotificationResponse(NotificationResponse response) {
+    if (response.notificationResponseType ==
+        NotificationResponseType.selectedNotificationAction) {
+      _dispatchAction(actionId: response.actionId, payload: response.payload);
+    } else {
+      _onNotificationTapped(response);
+    }
   }
 
   void _dispatchAction({
@@ -279,6 +291,9 @@ class NotificationService {
   @visibleForTesting
   WebFlutterLocalNotificationsPlugin? webPluginForTest;
 
+  @visibleForTesting
+  Future<void> Function(int)? webAppBadgeForTest;
+
   /// Null on native platforms, so web branches never run there.
   WebFlutterLocalNotificationsPlugin? get _webPlugin =>
       webPluginForTest ?? _resolvePlugin<WebFlutterLocalNotificationsPlugin>();
@@ -314,6 +329,7 @@ class NotificationService {
     permissionCheckerForTest = null;
     permissionRequesterForTest = null;
     webPluginForTest = null;
+    webAppBadgeForTest = null;
     _webSupported = false;
     _webPermissionChanges.value = null;
   }
@@ -555,6 +571,21 @@ class NotificationService {
       ),
   ];
 
+  // Web: browsers show at most 2 buttons and the plugin has no text input,
+  // so web gets Android's actions without Reply.
+  @visibleForTesting
+  List<WebNotificationAction> webConversationActions(bool isChannel) => [
+    WebNotificationAction(
+      action: notificationMarkReadActionId,
+      title: _l10n.notification_actionMarkRead,
+    ),
+    if (isChannel)
+      WebNotificationAction(
+        action: notificationMuteActionId,
+        title: _l10n.notification_actionMuteChannel,
+      ),
+  ];
+
   AndroidNotificationDetails _androidConversationDetails(
     _Conversation conversation, {
     int? badgeCount,
@@ -686,7 +717,11 @@ class NotificationService {
       macOS: _darwinDetails(imagePath, badgeCount),
       // Web: Chromium replaces a notification with the same id quietly unless
       // renotify is set, so each new message alerts again there.
-      web: WebNotificationDetails(renotify: !silent, isSilent: silent),
+      web: WebNotificationDetails(
+        renotify: !silent,
+        isSilent: silent,
+        actions: webConversationActions(isChannel),
+      ),
     );
 
     try {
@@ -697,6 +732,11 @@ class NotificationService {
         notificationDetails: notificationDetails,
         payload: payload,
       );
+      // Web: iOS and macOS take the badge from badgeNumber above; the browser
+      // needs its own call.
+      if (_webPlugin != null && badgeCount != null) {
+        await _updateBadge(unreadTotalProvider?.call() ?? badgeCount);
+      }
     } catch (e) {
       debugPrint('Failed to show message notification: $e');
     }
@@ -1052,6 +1092,17 @@ class NotificationService {
   Future<void> setAppBadge(int count) => _updateBadge(count);
 
   Future<void> _updateBadge(int count) async {
+    if (_webPlugin != null) {
+      // Web: Safari shows the badge only while notifications are allowed, so
+      // every browser follows that, as iOS and macOS do.
+      final allowed = webPermission == WebNotificationPermission.granted;
+      try {
+        await (webAppBadgeForTest ?? setWebAppBadge)(allowed ? count : 0);
+      } catch (e) {
+        debugPrint('Failed to update app badge: $e');
+      }
+      return;
+    }
     if (PlatformInfo.isIOS || PlatformInfo.isMacOS) {
       // Set natively: a silent notification cancelled right after show() is
       // removed before iOS delivers it, so its badge number never applied.

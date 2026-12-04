@@ -19,10 +19,17 @@ class FakeWebNotificationsPlugin extends WebFlutterLocalNotificationsPlugin {
   final WebNotificationPermission answer;
   int requests = 0;
 
+  /// What the browser calls when a notification or one of its buttons is
+  /// clicked while a tab is open.
+  DidReceiveNotificationResponseCallback? onResponse;
+
   @override
   Future<bool?> initialize({
     DidReceiveNotificationResponseCallback? onDidReceiveNotificationResponse,
-  }) async => supported;
+  }) async {
+    onResponse = onDidReceiveNotificationResponse;
+    return supported;
+  }
 
   @override
   Future<bool?> requestNotificationsPermission() async {
