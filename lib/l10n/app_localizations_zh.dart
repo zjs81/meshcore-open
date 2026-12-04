@@ -1396,6 +1396,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appSettings_notificationPermissionDenied => '权限被拒绝';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      '已在此浏览器中屏蔽。请在浏览器设置中允许此网站发送通知';
+
+  @override
+  String get notificationHint_title => '接收新消息通知';
+
+  @override
+  String get notificationHint_body => '浏览器会请求通知权限';
+
+  @override
+  String get notificationHint_turnOn => '开启';
+
+  @override
   String get appSettings_notificationsEnabled => '通知已启用';
 
   @override

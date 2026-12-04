@@ -1480,6 +1480,21 @@ class AppLocalizationsNl extends AppLocalizations {
       'Toestemming voor notificaties geweigerd';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Geblokkeerd in deze browser. Sta notificaties voor deze site toe in de browserinstellingen';
+
+  @override
+  String get notificationHint_title =>
+      'Ontvang een notificatie bij nieuwe berichten';
+
+  @override
+  String get notificationHint_body =>
+      'Je browser vraagt toestemming voor notificaties';
+
+  @override
+  String get notificationHint_turnOn => 'Inschakelen';
+
+  @override
   String get appSettings_notificationsEnabled =>
       'Notificaties zijn ingeschakeld';
 

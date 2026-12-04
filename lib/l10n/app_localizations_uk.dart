@@ -1486,6 +1486,20 @@ class AppLocalizationsUk extends AppLocalizations {
       'У доступі до сповіщень відмовлено';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Заблоковано в цьому браузері. Дозвольте сповіщення для цього сайту в налаштуваннях браузера';
+
+  @override
+  String get notificationHint_title =>
+      'Отримуйте сповіщення про нові повідомлення';
+
+  @override
+  String get notificationHint_body => 'Браузер попросить дозвіл на сповіщення';
+
+  @override
+  String get notificationHint_turnOn => 'Увімкнути';
+
+  @override
   String get appSettings_notificationsEnabled => 'Сповіщення увімкнено';
 
   @override

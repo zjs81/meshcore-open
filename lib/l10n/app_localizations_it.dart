@@ -1489,6 +1489,20 @@ class AppLocalizationsIt extends AppLocalizations {
       'Permesso di notifica negato';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Bloccate in questo browser. Consenti le notifiche per questo sito nelle impostazioni del browser';
+
+  @override
+  String get notificationHint_title => 'Ricevi notifiche per i nuovi messaggi';
+
+  @override
+  String get notificationHint_body =>
+      'Il browser ti chiederà di consentire le notifiche';
+
+  @override
+  String get notificationHint_turnOn => 'Attiva';
+
+  @override
   String get appSettings_notificationsEnabled => 'Notifiche abilitate';
 
   @override

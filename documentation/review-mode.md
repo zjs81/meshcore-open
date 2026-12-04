@@ -28,7 +28,7 @@ Channel mutes are app-wide and stored by channel name, so muting the simulated *
 
 Review mode works on Android, iOS, desktop, and web; it is not platform-gated.
 
-- Web has no system notifications.
+- On web, the browser must allow notifications first: tap **Turn on** in the card on the Contacts or Channels list, or turn on **Enable Notifications** in App Settings. See [Notifications on web](notifications.md#web).
 - On iOS, the simulator's timers run only while the app is in the foreground, so scheduled messages stop in the background. Use **Send test message** in the foreground.
 - iOS notifications have no reply actions.
 
@@ -36,7 +36,7 @@ Review mode works on Android, iOS, desktop, and web; it is not platform-gated.
 
 Simulated messages go through the normal notification pipeline. A notification is shown when all of these hold:
 
-- Notifications are allowed by the OS (Android 13+ requires granting the permission) and **Enable Notifications** is on in App Settings.
+- Notifications are allowed by the OS or the browser (Android 13+ and web require granting the permission) and **Enable Notifications** is on in App Settings.
 - **Message Notifications** (direct) or **Channel Message Notifications** (channel) is on.
 - The channel is not muted (there is no per-contact muting).
 - The message is incoming and the sender is a known chat or room contact (direct messages from other contact types are not notified).

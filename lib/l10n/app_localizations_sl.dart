@@ -1483,6 +1483,21 @@ class AppLocalizationsSl extends AppLocalizations {
       'Odobritev obvestila zavrnjena';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Blokirano v tem brskalniku. Dovolite obvestila za to spletno mesto v nastavitvah brskalnika';
+
+  @override
+  String get notificationHint_title =>
+      'Prejemajte obvestila o novih sporočilih';
+
+  @override
+  String get notificationHint_body =>
+      'Brskalnik vas bo prosil za dovoljenje za obvestila';
+
+  @override
+  String get notificationHint_turnOn => 'Vklopi';
+
+  @override
   String get appSettings_notificationsEnabled => 'Obvestila omogočena';
 
   @override

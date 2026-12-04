@@ -1419,6 +1419,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appSettings_notificationPermissionDenied => '알림 권한 거부';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      '이 브라우저에서 차단됨. 브라우저 설정에서 이 사이트의 알림을 허용하세요';
+
+  @override
+  String get notificationHint_title => '새 메시지 알림 받기';
+
+  @override
+  String get notificationHint_body => '브라우저에서 알림 권한을 요청합니다';
+
+  @override
+  String get notificationHint_turnOn => '켜기';
+
+  @override
   String get appSettings_notificationsEnabled => '알림 사용';
 
   @override

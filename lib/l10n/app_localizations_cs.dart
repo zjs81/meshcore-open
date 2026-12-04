@@ -1485,6 +1485,20 @@ class AppLocalizationsCs extends AppLocalizations {
       'Oprávnění k oznámením bylo odepřeno';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Blokováno v tomto prohlížeči. Povolte oznámení pro tento web v nastavení prohlížeče';
+
+  @override
+  String get notificationHint_title => 'Dostávejte oznámení o nových zprávách';
+
+  @override
+  String get notificationHint_body =>
+      'Prohlížeč vás požádá o povolení oznámení';
+
+  @override
+  String get notificationHint_turnOn => 'Zapnout';
+
+  @override
   String get appSettings_notificationsEnabled => 'Oznámení povolena';
 
   @override

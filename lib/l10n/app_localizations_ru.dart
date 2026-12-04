@@ -1489,6 +1489,21 @@ class AppLocalizationsRu extends AppLocalizations {
       'Разрешение на уведомления отклонено';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Заблокировано в этом браузере. Разрешите уведомления для этого сайта в настройках браузера';
+
+  @override
+  String get notificationHint_title =>
+      'Получайте уведомления о новых сообщениях';
+
+  @override
+  String get notificationHint_body =>
+      'Браузер попросит разрешение на уведомления';
+
+  @override
+  String get notificationHint_turnOn => 'Включить';
+
+  @override
   String get appSettings_notificationsEnabled => 'Уведомления включены';
 
   @override

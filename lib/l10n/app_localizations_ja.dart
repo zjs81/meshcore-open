@@ -1416,6 +1416,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appSettings_notificationPermissionDenied => '通知の許可が拒否されました';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'このブラウザでブロックされています。ブラウザの設定でこのサイトの通知を許可してください';
+
+  @override
+  String get notificationHint_title => '新しいメッセージの通知を受け取る';
+
+  @override
+  String get notificationHint_body => 'ブラウザが通知の許可を求めます';
+
+  @override
+  String get notificationHint_turnOn => 'オンにする';
+
+  @override
   String get appSettings_notificationsEnabled => '通知機能が有効になっています';
 
   @override

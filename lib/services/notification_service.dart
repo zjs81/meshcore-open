@@ -188,6 +188,19 @@ class NotificationService {
     }
 
     try {
+      final webPlugin = _webPlugin;
+      if (webPlugin != null) {
+        // Web: the plugin answers false when the browser has no Notification
+        // API or no service worker; nothing is shown then.
+        _webSupported =
+            await webPlugin.initialize(
+              onDidReceiveNotificationResponse: _onNotificationTapped,
+            ) ==
+            true;
+        _webPermissionChanges.value = webPermission;
+        _isInitialized = true;
+        return;
+      }
       await _notifications.initialize(
         settings: initSettings,
         onDidReceiveNotificationResponse: _onNotificationTapped,
@@ -250,8 +263,7 @@ class NotificationService {
   }
 
   // Cached "are we allowed to post notifications" result. Null = not yet
-  // determined. Avoids calling _notifications.show() when it would only throw
-  // "You must request notifications permissions first" (every web build).
+  // determined. Avoids calling _notifications.show() when it would only throw.
   // Denials are never cached so a later grant in system settings is picked up
   // without restarting the app, and [hasNotificationPermission] refreshes or
   // clears [_canNotify] whenever live OS permission is checked.
@@ -265,6 +277,31 @@ class NotificationService {
   Future<bool> Function()? permissionRequesterForTest;
 
   @visibleForTesting
+  WebFlutterLocalNotificationsPlugin? webPluginForTest;
+
+  /// Null on native platforms, so web branches never run there.
+  WebFlutterLocalNotificationsPlugin? get _webPlugin =>
+      webPluginForTest ?? _resolvePlugin<WebFlutterLocalNotificationsPlugin>();
+
+  bool _webSupported = false;
+
+  /// False only on web, in a browser that cannot show notifications.
+  bool get isSupported => _webPlugin == null || _webSupported;
+
+  /// The browser's notification permission on web; null on native platforms
+  /// and in a browser that cannot show notifications.
+  WebNotificationPermission? get webPermission =>
+      _webSupported ? _webPlugin?.permissionStatus : null;
+
+  final ValueNotifier<WebNotificationPermission?> _webPermissionChanges =
+      ValueNotifier(null);
+
+  /// [webPermission] as last read or asked for, so widgets can follow a
+  /// change made on another screen. Always null on native platforms.
+  ValueListenable<WebNotificationPermission?> get webPermissionChanges =>
+      _webPermissionChanges;
+
+  @visibleForTesting
   Future<bool> ensureCanNotifyForTest() => _ensureCanNotify();
 
   @visibleForTesting
@@ -276,6 +313,9 @@ class NotificationService {
     _isInitialized = false;
     permissionCheckerForTest = null;
     permissionRequesterForTest = null;
+    webPluginForTest = null;
+    _webSupported = false;
+    _webPermissionChanges.value = null;
   }
 
   T? _resolvePlugin<T extends FlutterLocalNotificationsPlatform>() {
@@ -309,7 +349,17 @@ class NotificationService {
       });
     }
 
-    if (kIsWeb) return SynchronousFuture<bool>(true);
+    final webPlugin = _webPlugin;
+    if (webPlugin != null) {
+      // Web: a browser that was never asked, or blocked the site, has no
+      // permission to show notifications yet.
+      final permission = webPermission;
+      // Deferred: a screen may check while widgets are building.
+      scheduleMicrotask(() => _webPermissionChanges.value = webPermission);
+      final enabled = permission == WebNotificationPermission.granted;
+      _canNotify = enabled ? true : null;
+      return SynchronousFuture<bool>(enabled);
+    }
 
     final androidPlugin =
         _resolvePlugin<AndroidFlutterLocalNotificationsPlugin>();
@@ -345,12 +395,11 @@ class NotificationService {
 
   Future<bool> _ensureCanNotify() async {
     if (!await _ensureInitialized()) return false;
+    // Web: reading the browser permission is cheap, so check it each time
+    // and a permission revoked in the browser takes effect at once.
+    if (_webPlugin != null) return hasNotificationPermission();
     final cached = _canNotify;
     if (cached != null) return cached;
-
-    // flutter_local_notifications has no web backend, so show() always throws.
-    // Skip silently instead of logging an error per incoming message.
-    if (kIsWeb) return _canNotify = false;
 
     return hasNotificationPermission();
   }
@@ -362,6 +411,17 @@ class NotificationService {
       if (!kIsWeb) {
         _canNotify = granted ? true : null;
       }
+      return granted;
+    }
+
+    final webPlugin = _webPlugin;
+    if (webPlugin != null) {
+      // Web: ask before any other await. Some browsers show the prompt only
+      // while they still count the user's tap.
+      if (!_webSupported) return false;
+      final granted = await webPlugin.requestNotificationsPermission() == true;
+      _webPermissionChanges.value = webPermission;
+      _canNotify = granted ? true : null;
       return granted;
     }
 
@@ -450,7 +510,8 @@ class NotificationService {
     String text, {
     required bool urlImagesEnabled,
   }) async {
-    if (!urlImagesEnabled) return null;
+    // Web notifications here carry no image, so skip the download.
+    if (!urlImagesEnabled || _webPlugin != null) return null;
 
     final imageUrl = await MessageUrlImageHelper.parseVerified(
       text,
@@ -623,6 +684,9 @@ class NotificationService {
       ),
       iOS: _darwinDetails(imagePath, badgeCount),
       macOS: _darwinDetails(imagePath, badgeCount),
+      // Web: Chromium replaces a notification with the same id quietly unless
+      // renotify is set, so each new message alerts again there.
+      web: WebNotificationDetails(renotify: !silent, isSilent: silent),
     );
 
     try {
@@ -772,6 +836,8 @@ class NotificationService {
       android: androidDetails,
       iOS: iosDetails,
       macOS: macDetails,
+      // Web: alert again when the same id is shown again, as on Android.
+      web: WebNotificationDetails(renotify: true),
     );
 
     try {
@@ -822,6 +888,7 @@ class NotificationService {
       android: androidDetails,
       iOS: darwinDetails,
       macOS: darwinDetails,
+      web: WebNotificationDetails(renotify: true),
     );
 
     try {
@@ -1216,7 +1283,10 @@ class NotificationService {
       icon: '@drawable/ic_stat_notification',
     );
 
-    const notificationDetails = NotificationDetails(android: androidDetails);
+    const notificationDetails = NotificationDetails(
+      android: androidDetails,
+      web: WebNotificationDetails(renotify: true),
+    );
 
     try {
       await _notifications.show(

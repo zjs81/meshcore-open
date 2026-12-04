@@ -1490,6 +1490,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Benachrichtigungsberechtigung verweigert';
 
   @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'In diesem Browser blockiert. Erlauben Sie Benachrichtigungen für diese Website in den Browsereinstellungen';
+
+  @override
+  String get notificationHint_title =>
+      'Über neue Nachrichten benachrichtigt werden';
+
+  @override
+  String get notificationHint_body =>
+      'Ihr Browser fragt nach der Erlaubnis für Benachrichtigungen';
+
+  @override
+  String get notificationHint_turnOn => 'Einschalten';
+
+  @override
   String get appSettings_notificationsEnabled => 'Benachrichtigungen aktiviert';
 
   @override
