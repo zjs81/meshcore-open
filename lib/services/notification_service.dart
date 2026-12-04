@@ -194,7 +194,7 @@ class NotificationService {
         // API or no service worker; nothing is shown then.
         _webSupported =
             await webPlugin.initialize(
-              onDidReceiveNotificationResponse: _onNotificationTapped,
+              onDidReceiveNotificationResponse: _onWebNotificationResponse,
             ) ==
             true;
         _webPermissionChanges.value = webPermission;
@@ -231,6 +231,17 @@ class NotificationService {
       );
     });
     _replyPort = port;
+  }
+
+  // Web: actions arrive here, as there is no background isolate; with no tab
+  // open they are not applied.
+  void _onWebNotificationResponse(NotificationResponse response) {
+    if (response.notificationResponseType ==
+        NotificationResponseType.selectedNotificationAction) {
+      _dispatchAction(actionId: response.actionId, payload: response.payload);
+    } else {
+      _onNotificationTapped(response);
+    }
   }
 
   void _dispatchAction({
@@ -555,6 +566,21 @@ class NotificationService {
       ),
   ];
 
+  // Web: browsers show at most 2 buttons and the plugin has no text input,
+  // so web gets Android's actions without Reply.
+  @visibleForTesting
+  List<WebNotificationAction> webConversationActions(bool isChannel) => [
+    WebNotificationAction(
+      action: notificationMarkReadActionId,
+      title: _l10n.notification_actionMarkRead,
+    ),
+    if (isChannel)
+      WebNotificationAction(
+        action: notificationMuteActionId,
+        title: _l10n.notification_actionMuteChannel,
+      ),
+  ];
+
   AndroidNotificationDetails _androidConversationDetails(
     _Conversation conversation, {
     int? badgeCount,
@@ -686,7 +712,11 @@ class NotificationService {
       macOS: _darwinDetails(imagePath, badgeCount),
       // Web: Chromium replaces a notification with the same id quietly unless
       // renotify is set, so each new message alerts again there.
-      web: WebNotificationDetails(renotify: !silent, isSilent: silent),
+      web: WebNotificationDetails(
+        renotify: !silent,
+        isSilent: silent,
+        actions: webConversationActions(isChannel),
+      ),
     );
 
     try {
