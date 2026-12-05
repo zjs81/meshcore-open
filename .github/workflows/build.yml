@@ -209,7 +209,7 @@ jobs:
           flutter-version-file: pubspec.yaml
           cache: true
       - run: flutter pub get
-      - run: flutter build web --release --no-pub
+      - run: flutter build web --release --no-pub --no-web-resources-cdn
 
   publish-linux-assets:
     if: startsWith(github.ref, 'refs/tags/')
