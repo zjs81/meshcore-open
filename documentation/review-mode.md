@@ -10,6 +10,8 @@ Review mode is a hidden mode for Google Play and App Store reviewers who have no
 
 While review mode is active, a banner at the top of the channel and contact lists shows **Send test message** and **Exit**. Tap **Exit**, or disconnect as usual, to leave review mode. The simulator is shut down, its data is deleted, and the app returns to the Connect screen.
 
+Entering and leaving review mode both close all of the app's notifications, as connecting a different radio does, so a notification from one cannot open, mark read or mute a chat of the other. If the app is killed or quit while in review mode, its notifications stay until a real radio connects.
+
 On Android, swiping the app away from recent apps does not end review mode: the background service keeps running and simulated messages keep arriving. Use **Exit** or disconnect to end it.
 
 ## What the Simulated Radio Provides
