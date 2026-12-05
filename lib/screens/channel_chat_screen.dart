@@ -4,7 +4,9 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show mergeSort;
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -58,6 +60,7 @@ import '../widgets/chat_send_pipeline.dart';
 import '../widgets/chat_zoom_wrapper.dart';
 import '../widgets/message_bubble_frame.dart';
 import '../widgets/reaction_chips.dart';
+import '../widgets/right_click_menu_area.dart';
 import '../widgets/emoji_picker.dart';
 import '../widgets/gif_message.dart';
 import '../widgets/jump_to_bottom_button.dart';
@@ -1234,7 +1237,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                 color: textColor.withValues(alpha: 0.72),
               ),
               backgroundColor: colors.background,
-              onSecondaryTap: PlatformInfo.isDesktop
+              onSecondaryTap: PlatformInfo.usesDesktopInput
                   ? () => _showMessageActions(message)
                   : null,
             ),
@@ -1266,7 +1269,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                   onLongPress: () => _selecting
                       ? _toggleSelected(message)
                       : _showMessageActions(message),
-                  onSecondaryTapUp: PlatformInfo.isDesktop
+                  onSecondaryTapUp: PlatformInfo.usesDesktopInput
                       ? (_) => _showMessageActions(message)
                       : null,
                   child: MessageBubbleFrame(
@@ -1387,7 +1390,8 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                                           ),
                                         ),
                                         backgroundColor: colors.background,
-                                        onSecondaryTap: PlatformInfo.isDesktop
+                                        onSecondaryTap:
+                                            PlatformInfo.usesDesktopInput
                                             ? () => _showMessageActions(message)
                                             : null,
                                       ),
@@ -2544,10 +2548,12 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
         ],
       ),
     );
-    return GestureDetector(
-      onLongPress: () => _showImageActions(entry),
-      onSecondaryTap: () => _showImageActions(entry),
-      child: bubble,
+    return RightClickMenuArea(
+      child: GestureDetector(
+        onLongPress: () => _showImageActions(entry),
+        onSecondaryTap: () => _showImageActions(entry),
+        child: bubble,
+      ),
     );
   }
 
@@ -4011,9 +4017,25 @@ class _SwipeReplyBubbleState extends State<_SwipeReplyBubble> {
   }
 
   void _handleSwipePointerDown(PointerDownEvent event) {
+    // In a desktop browser a mouse drag that starts on the message text
+    // selects it; a drag from the rest of the row still replies.
+    if (event.kind == PointerDeviceKind.mouse &&
+        PlatformInfo.isDesktopBrowser &&
+        _startsOnText(event)) {
+      return;
+    }
     _swipePointerId = event.pointer;
     _swipeLockedToHorizontal = false;
     _handleSwipeStart(event.position);
+  }
+
+  bool _startsOnText(PointerDownEvent event) {
+    final result = BoxHitTestResult();
+    (context.findRenderObject()! as RenderBox).hitTest(
+      result,
+      position: event.localPosition,
+    );
+    return result.path.any((entry) => entry.target is RenderEditable);
   }
 
   void _handleSwipePointerMove(PointerMoveEvent event) {

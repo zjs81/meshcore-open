@@ -81,7 +81,7 @@ Plain-text messages in direct chats, room chats, channel chats, and saved bookma
 ### Tap and Long-Press Behavior
 
 - **Tap**: Opens a dedicated full-screen **Location** map centered on that coordinate at zoom level 15 (zoom range 2–18) with a pin marker and a bottom label card showing the matched coordinate text. Map controls provide **Zoom in** (`+`), **Zoom out** (`-`), and **Center map** buttons (plus arrow/WASD pan and R/F zoom keys on desktop), and the app bar provides **Copy location** and **Open in maps**. Pressing Back returns to the exact same message scroll position. Like the main map, cached tiles work offline while uncached tiles require internet.
-- **Long-press**: Opens a coordinate action sheet with **Copy location** (copies the matched coordinate text to the clipboard) and **Open in maps**, instead of the message bubble context menu. Long-pressing non-coordinate text in the same message (or right-clicking on desktop) still opens the normal message actions menu.
+- **Long-press**: Opens a coordinate action sheet with **Copy location** (copies the matched coordinate text to the clipboard) and **Open in maps**, instead of the message bubble context menu. Long-pressing non-coordinate text in the same message (or right-clicking in a desktop app or desktop browser) still opens the normal message actions menu.
 
 ### Open in Maps Platform Behavior
 
@@ -153,7 +153,7 @@ Long-press a failed message → "Retry" to re-send using the current routing set
 
 Add emoji reactions to incoming messages (not your own):
 
-1. Long-press (or right-click on desktop) a message
+1. Long-press (or right-click in a desktop app or desktop browser) a message
 2. Select "Add reaction" from the context menu
 3. Choose from quick emojis (thumbs up, heart, laugh, party, clap, fire) or browse the full emoji picker
 4. Reactions appear as pills below the message bubble with emoji and count
@@ -176,7 +176,9 @@ Add emoji reactions to incoming messages (not your own):
 
 In channel chats the menu also offers **Mark as spam**, **Filter this sender** and **Filter messages like this…**; see [Message filter](message-filter.md). Direct messages are never filtered.
 
-Long-pressing directly on a detected GPS coordinate opens the coordinate action sheet (**Copy location** and **Open in maps**) instead of this message menu; long-press non-coordinate text in the message (or right-click on desktop) for message actions.
+Long-pressing directly on a detected GPS coordinate opens the coordinate action sheet (**Copy location** and **Open in maps**) instead of this message menu; long-press non-coordinate text in the message (or right-click in a desktop app or desktop browser) for message actions.
+
+In a desktop app, or in a desktop browser on macOS, Windows or Linux whose main pointer is a mouse or trackpad (not an Android tablet showing desktop sites), message text can be selected with the mouse and copied with Cmd+C or Ctrl+C. In a desktop browser, right-click does what a long-press does on messages, contacts, channels, routes, the maps and the BLE debug log; text fields, empty space and selected message text keep the browser's menu. On a touchscreen computer, a long-press on message text selects a word; long-press the sender name or timestamp for the menu.
 
 ## Selecting Several Messages
 

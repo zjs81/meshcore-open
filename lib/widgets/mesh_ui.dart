@@ -8,6 +8,7 @@ import '../l10n/l10n.dart';
 import '../theme/mesh_theme.dart';
 import '../theme/theme_icons.dart';
 import 'contact_visuals.dart';
+import 'right_click_menu_area.dart';
 
 /// MeshCore shared design kit.
 ///
@@ -113,16 +114,19 @@ class MeshCard extends StatelessWidget {
         color: color ?? scheme.surfaceContainerLow,
         shape: shape,
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          onLongPress: onLongPress == null
-              ? null
-              : () {
-                  HapticFeedback.selectionClick();
-                  onLongPress!();
-                },
-          onSecondaryTap: onSecondaryTap,
-          child: Padding(padding: padding, child: child),
+        child: RightClickMenuArea(
+          enabled: onSecondaryTap != null,
+          child: InkWell(
+            onTap: onTap,
+            onLongPress: onLongPress == null
+                ? null
+                : () {
+                    HapticFeedback.selectionClick();
+                    onLongPress!();
+                  },
+            onSecondaryTap: onSecondaryTap,
+            child: Padding(padding: padding, child: child),
+          ),
         ),
       ),
     );

@@ -26,6 +26,7 @@ import '../widgets/mesh_ui.dart';
 import '../widgets/path_map_scaffold.dart';
 import '../widgets/path_map_ui.dart';
 import '../widgets/set_my_location_dialog.dart';
+import '../widgets/right_click_menu_area.dart';
 
 class ChannelMessagePathScreen extends StatelessWidget {
   final ChannelMessage message;
@@ -995,6 +996,11 @@ class _ChannelMessagePathMapScreenState
                         if (markers.isEmpty) return const SizedBox.shrink();
                         return MarkerLayer(markers: markers);
                       },
+                    ),
+                    // Last, so it also covers the markers.
+                    const RightClickMenuArea(
+                      behavior: HitTestBehavior.translucent,
+                      child: SizedBox.expand(),
                     ),
                   ],
                 ),

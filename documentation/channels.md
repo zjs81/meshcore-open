@@ -117,7 +117,8 @@ The app bar overflow menu (⋮) has **Filter messages in this channel** (shown w
 
 ### Replies (Channel Chat Only)
 
-- **Mobile**: Swipe an **incoming** message left to trigger reply (with haptic feedback). You cannot swipe your own outgoing messages. Swipe reply is not available on desktop.
+- **Mobile**: Swipe an **incoming** message left to trigger reply (with haptic feedback). You cannot swipe your own outgoing messages. Swipe reply is not available in the desktop apps.
+- **Desktop browser**: Drag an incoming message left with the mouse from the sender name, timestamp row or avatar to reply; a drag over the message text selects it.
 - **All platforms**: Long-press → "Reply"
 - Reply banner appears above the input bar with the quoted message (tap X to cancel)
 - A known original region is selected for the reply by default. Tap the region chip to cross it out and use the channel’s effective region instead. This temporary choice does not change channel settings; see [reply regions](regions.md#reply-using-the-original-region).
@@ -126,7 +127,7 @@ The app bar overflow menu (⋮) has **Filter messages in this channel** (shown w
 
 ### Message Path Viewing
 
-- **All platforms**: Long-press (or right-click on desktop) a message bubble → "Path"
+- **All platforms**: Long-press (or right-click in a desktop app or desktop browser) a message bubble → "Path"
 - Opens the Channel Message Path Screen (see [Additional Features](additional-features.md))
 
 ### Channel Auto-Resend
@@ -147,7 +148,7 @@ Where your radio only hears nearby repeaters, turn on **Also count different nea
 | Mark as Unread | Incoming messages only | Marks this message and all subsequent incoming messages as unread |
 | Delete | All messages | Removes locally (not from mesh) |
 
-Long-pressing directly on a detected GPS coordinate opens the coordinate action sheet (**Copy location** and **Open in maps**) instead of this message menu; long-press non-coordinate text in the message (or right-click on desktop) for channel message actions.
+Long-pressing directly on a detected GPS coordinate opens the coordinate action sheet (**Copy location** and **Open in maps**) instead of this message menu; long-press non-coordinate text in the message (or right-click in a desktop app or desktop browser) for channel message actions.
 
 ## Communities
 

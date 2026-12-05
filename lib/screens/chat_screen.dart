@@ -42,6 +42,7 @@ import '../widgets/chat_send_pipeline.dart';
 import '../widgets/chat_zoom_wrapper.dart';
 import '../widgets/message_bubble_frame.dart';
 import '../widgets/reaction_chips.dart';
+import '../widgets/right_click_menu_area.dart';
 import '../widgets/chat_day_separator.dart';
 import 'bookmarks_screen.dart';
 import 'channel_message_path_screen.dart';
@@ -1913,7 +1914,9 @@ class _MessageBubble extends StatelessWidget {
                 fontSize: bodyFontSize * textScale,
               ),
               backgroundColor: colors.background,
-              onSecondaryTap: PlatformInfo.isDesktop ? onLongPress : null,
+              onSecondaryTap: PlatformInfo.usesDesktopInput
+                  ? onLongPress
+                  : null,
             ),
           ),
         ],
@@ -1930,7 +1933,7 @@ class _MessageBubble extends StatelessWidget {
           LayoutBuilder(
             builder: (context, constraints) => GestureDetector(
               onLongPress: onLongPress,
-              onSecondaryTapUp: PlatformInfo.isDesktop
+              onSecondaryTapUp: PlatformInfo.usesDesktopInput
                   ? (_) => onLongPress?.call()
                   : null,
               child: Row(
@@ -1940,7 +1943,7 @@ class _MessageBubble extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   if (!isOutgoing) ...[
-                    _buildAvatar(senderName),
+                    RightClickMenuArea(child: _buildAvatar(senderName)),
                     const SizedBox(width: 6),
                   ],
                   Flexible(
@@ -2048,7 +2051,8 @@ class _MessageBubble extends StatelessWidget {
                                             fontSize: bodyFontSize * textScale,
                                           ),
                                           backgroundColor: colors.background,
-                                          onSecondaryTap: PlatformInfo.isDesktop
+                                          onSecondaryTap:
+                                              PlatformInfo.usesDesktopInput
                                               ? onLongPress
                                               : null,
                                         ),
