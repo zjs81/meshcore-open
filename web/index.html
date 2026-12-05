@@ -19,6 +19,9 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Open-source client for MeshCore LoRa mesh radios.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F6F8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1220">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -31,8 +34,40 @@
 
   <title>MeshCore Open</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Loading screen in the app's surface and progress colours
+       (lib/theme/mesh_theme.dart). Flutter's view is added after it, so the
+       first frame covers it. -->
+  <style>
+    html, body { margin: 0; background: #F4F6F8; }
+    #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; pointer-events: none; }
+    #loader img { width: 96px; height: 96px; }
+    #loader div { width: 96px; height: 4px; border-radius: 2px; overflow: hidden; background: #DFE5EA; }
+    #loader div::after { content: ""; display: block; width: 40%; height: 100%; border-radius: 2px; background: #2F6EA8; animation: loader-slide 1.4s ease-in-out infinite; }
+    @keyframes loader-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @keyframes loader-fade { from { opacity: 0.3; } to { opacity: 1; } }
+    @media (prefers-color-scheme: dark) {
+      html, body { background: #0B1220; }
+      #loader div { background: #162033; }
+      #loader div::after { background: #0EA5E9; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #loader div::after { width: 100%; animation: loader-fade 1.4s ease-in-out infinite alternate; }
+    }
+  </style>
 </head>
 <body>
+  <div id="loader" aria-hidden="true">
+    <img src="icons/Icon-192.png" alt="">
+    <div></div>
+  </div>
+  <script>
+    // The first frame can reach the screen shortly after this event, so the
+    // loader, already under Flutter's view, goes a little later.
+    window.addEventListener('flutter-first-frame', function () {
+      setTimeout(function () { document.getElementById('loader').remove(); }, 2000);
+    }, { once: true });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
