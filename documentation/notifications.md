@@ -156,6 +156,7 @@ The notification system prevents notification storms:
 - **Opening a channel**: Cancels the channel notification and resets unread count
 - **Mark as read / Mark All as Read** on the Channels screen: Same as opening the channel, for one channel or all of them
 - **Opening Contacts screen**: Cancels all advertisement notifications
+- **A channel slot that now holds another channel, or none**: Cancels that slot's notification as soon as the channel sync reads the slot, so it cannot open the new channel
 
 ## Translation and image references
 
