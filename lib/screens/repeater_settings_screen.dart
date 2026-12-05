@@ -1226,6 +1226,13 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
       contentPadding: EdgeInsets.zero,
     );
 
+    final position = (value ?? lo).clamp(lo, hi).toDouble();
+    // Snap to the step, counting from the low end.
+    num snap(double v) {
+      final snapped = lo + ((v - lo) / spec.step).floor() * spec.step;
+      return spec.isInteger ? snapped.round() : snapped;
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1238,22 +1245,21 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
         _dimIfUnknown(
           key,
           Slider(
-            value: (value ?? lo).clamp(lo, hi).toDouble(),
+            value: position,
             min: lo.toDouble(),
             max: hi.toDouble(),
             divisions: divisions,
             label: value == null ? null : display,
+            // The current value reads as shown; one step either side reads
+            // as the slider would set it.
+            semanticFormatterCallback: (v) =>
+                (v - position).abs() < spec.step / 2
+                ? display
+                : format(snap(v)),
             onChanged: canDisable && (value == null || isOff)
                 ? null
                 : (v) {
-                    // Snap to the step, counting from the low end.
-                    final snapped =
-                        lo + ((v - lo) / spec.step).floor() * spec.step;
-                    setState(
-                      () => _values[key] = spec.isInteger
-                          ? snapped.round()
-                          : snapped,
-                    );
+                    setState(() => _values[key] = snap(v));
                     _markChanged(key);
                   },
           ),
