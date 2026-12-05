@@ -308,10 +308,12 @@ Keep the updated lockfile with the shell configuration for reproducibility.
 Use a Chromium browser for Bluetooth and USB, or Firefox on a computer for USB. Device APIs are origin-gated, so serve the build over HTTPS.
 
 ```bash
-flutter build web --release
+flutter build web --release --no-web-resources-cdn
 ```
 
 Then serve `build/web/` from your own host. See [install/web](https://meshcoreopen.org/install/web/) for browser support and caveats.
+
+With `--no-web-resources-cdn` the app loads its rendering engine and the Roboto font from your host instead of Google's CDN. Emoji and scripts the bundled fonts lack, such as Chinese, Japanese, Korean, Arabic or Thai, still use fallback fonts from `fonts.gstatic.com` (see [troubleshooting](documentation/troubleshooting.md#text-shows-as-boxes-in-the-browser)).
 
 ### Building for Release
 

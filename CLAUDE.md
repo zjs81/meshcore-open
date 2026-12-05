@@ -16,7 +16,7 @@ flutter analyze --fatal-infos --fatal-warnings
 flutter test
 flutter build apk --release
 flutter build ios --release
-flutter build web --release
+flutter build web --release --no-web-resources-cdn
 flutter build linux --release
 MESHCORE_BUILD_APPIMAGE=0 flutter build linux --release
 bash scripts/appimage/test_packaging.sh
