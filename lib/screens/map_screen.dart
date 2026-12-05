@@ -32,6 +32,7 @@ import '../utils/contact_search.dart';
 import '../utils/radio_guard.dart';
 import '../utils/battery_utils.dart';
 import '../utils/route_transitions.dart';
+import '../widgets/chat_send_pipeline.dart';
 import '../widgets/connect_sheet.dart';
 import '../widgets/map_poi_cluster.dart';
 import '../widgets/marker_label_dialog.dart';
@@ -3687,9 +3688,12 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                                       liveConnector.selfName,
                                     ),
                                   )) {
-                                liveConnector.sendChannelMessage(
-                                  channel,
-                                  markerText,
+                                dispatchChatSend(
+                                  liveConnector.sendChannelMessage(
+                                    channel,
+                                    markerText,
+                                  ),
+                                  logTag: 'Map',
                                 );
                               }
                             },
