@@ -37,7 +37,7 @@ Rules:
 - Do not use `MeshPalette.ink*`, `bg*` or `line*` directly in normal screens. They are the dark-theme values and are wrong in the light theme and in custom themes. Use the matching `ColorScheme` role.
 - Do not use raw `Colors.red`, `Colors.grey[600]` and so on for UI chrome.
 - Status colours (`error`, `tertiary`, `secondary`) are copied from the stock scheme of the same brightness in `fromCustom`, so they keep their meaning in custom themes.
-- A disabled destructive or warning control drops its `error` / `tertiary` colour and shows only the normal disabled look: pass `null` as the colour of `MeshMenuItemRow`, the icon or the `ListTile` text, and leave out `MeshNavTile`'s `titleColor` / `iconColor` while `onTap` is null. Examples: Clear chat and Delete channel while offline, Discovered Contacts Delete all, Delete All Contacts in Settings while offline, Reset Learning with nothing learned.
+- A disabled destructive or warning control drops its `error` / `tertiary` colour and shows only the normal disabled look: pass `null` as the colour of `MeshMenuItemRow`, the icon or the `ListTile` text, and leave out `MeshNavTile`'s `titleColor` / `iconColor` while `onTap` is null. Examples: Clear chat and Delete channel while offline, Discovered Contacts Delete all, Reboot and Delete All Contacts in Settings while offline, Reset Learning with nothing learned.
 - `StatusChip` shows how to colour a status: the label keeps `onSurface`, and only the dot or icon carries the colour.
 
 Custom, preset and holiday themes (colours, icons, map markers, chat backgrounds) are described in [themes.md](themes.md). Use `ThemedIcon(ThemeIconSlot.…)` for the icons a theme can replace (tabs, send, settings, node avatars).
@@ -369,7 +369,6 @@ The current code does not yet follow this page everywhere:
 - **App bar centring.** `MeshTheme._build` sets `centerTitle: false`, so screens opt in. The main tabs and chats are left-aligned on purpose (see [App bars](#8-app-bars)).
 - **Disconnect icon-only error tint.** In overflow menus, Disconnect tints only the icon (`iconColor`), while Clear chat / Delete tint icon and label (`color`).
 - **Selection in chats and Bookmarks.** Chats and Bookmarks start selection from a message, end it when nothing is selected; the channel chat keeps Select all in its ⋮ menu, and direct chats and Bookmarks have none (see Selecting several items).
-- **Reboot keeps its colour when disabled.** In Settings, Reboot stays `tertiary` (dimmed to 50 %) while no radio is connected, instead of dropping the colour ([Colour and theme](#2-colour-and-theme)).
 - **Menu rows not using `MeshMenuItemRow`.** `channel_chat_screen.dart` bulk-select menu (Select all / Copy) puts a `ListTile` inside `PopupMenuItem`. `widgets/list_filter_widget.dart` and the group menu in `contacts_screen.dart` use plain `Text` items, which is acceptable for icon-less lists but does not limit wrapping.
 - **Tile titles without `MeshSettingsTileTheme`.** Themes (`SwitchListTile`) does not wrap its body in it, so its titles are not semibold like the other settings rows.
 - **Bars inside content.** The map cache download bar (`map_cache_screen.dart`) uses a fixed `MeshPalette.blue`.

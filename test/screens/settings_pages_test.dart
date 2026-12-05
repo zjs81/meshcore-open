@@ -527,6 +527,44 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('Reboot drops its colour while offline', (tester) async {
+    final connector = MeshCoreConnector();
+    addTearDown(connector.dispose);
+    await tester.pumpWidget(_app(connector, const SettingsScreen()));
+    await tester.pump();
+    final scheme = Theme.of(
+      tester.element(find.byType(SettingsScreen)),
+    ).colorScheme;
+    final title = find.text(_l10n.settings_rebootDevice);
+    await tester.scrollUntilVisible(
+      title,
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.pump();
+
+    final row = tester.widget<MeshNavTile>(
+      find.widgetWithText(MeshNavTile, _l10n.settings_rebootDevice),
+    );
+    expect(row.onTap, isNull);
+    expect(row.titleColor, isNull);
+    expect(row.iconColor, isNull);
+    expect(tester.widget<Text>(title).style?.color, isNot(scheme.tertiary));
+    final icon = tester.widget<Icon>(
+      find.descendant(
+        of: find.widgetWithText(MeshNavTile, _l10n.settings_rebootDevice),
+        matching: find.byIcon(Icons.restart_alt),
+      ),
+    );
+    expect(icon.color, isNot(scheme.tertiary));
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('Sync Time and Refresh Contacts end with a message', (
     tester,
   ) async {
