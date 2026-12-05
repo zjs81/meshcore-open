@@ -195,7 +195,7 @@ The same animation without the tint is `RevealOnEnable`. Use it when the reveale
 
 Do not add a second duration, and do not reveal the controls with a plain `if` that pops them in. A block that swaps between two bodies keeps `AnimatedSize` but uses `RevealOnEnable.duration` and `RevealOnEnable.curve`.
 
-Sliders that belong to a setting use `SettingsValueSlider` with a 24px `icon` (`ListTile.leading`) so the title and slider line up with adjacent rows. Put the selected number in the title (a localized string with the count). The slider's drag label repeats that number; it is not the only place the value appears.
+Sliders that belong to a setting use `SettingsValueSlider` with a 24px `icon` (`ListTile.leading`) so the title and slider line up with adjacent rows. Put the selected number in the title (a localized string with the count). The slider's drag label repeats that number; it is not the only place the value appears. Screen readers read that number as the slider's value (`semanticFormatterCallback`), not a percentage of the range.
 
 ### Model downloads
 
