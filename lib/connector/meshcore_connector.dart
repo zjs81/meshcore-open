@@ -172,6 +172,20 @@ class RadioNotConnectedException implements Exception {
   String toString() => 'Exception: Not connected to a MeshCore device';
 }
 
+/// A failed Web Bluetooth connect with a known cause, so the scanner can say
+/// what to do.
+enum WebBluetoothFailure { noAnswer, pairing, forgotten }
+
+class WebBluetoothConnectException implements Exception {
+  const WebBluetoothConnectException(this.failure, this.error);
+
+  final WebBluetoothFailure failure;
+  final Object error;
+
+  @override
+  String toString() => error.toString();
+}
+
 class RepeaterBatterySnapshot {
   final int millivolts;
   final DateTime updatedAt;
@@ -223,6 +237,7 @@ class MeshCoreConnector extends ChangeNotifier {
   // Bumped by every BLE connect attempt so a superseded attempt can tell it
   // no longer owns the connector.
   int _bleConnectGeneration = 0;
+  Timer? _webLinkCheckTimer;
 
   /// Non-null while [disconnect] is tearing the transport down. Connect paths
   /// join it so a teardown cannot finish after a new connection and reset the
@@ -300,6 +315,7 @@ class MeshCoreConnector extends ChangeNotifier {
   int? _tcpReconnectPort;
   // True while [connectTcp] runs on behalf of [_scheduleTcpReconnect].
   bool _tcpAutoReconnectAttempt = false;
+  bool _bleAutoReconnectAttempt = false;
   // Bumped by each [connectTcp] and by every disconnect, so an attempt that
   // was superseded mid-handshake cannot record a stale reconnect target.
   int _tcpConnectGeneration = 0;
@@ -361,6 +377,11 @@ class MeshCoreConnector extends ChangeNotifier {
   bool _isLoadingContacts = false;
   DateTime? _contactSyncRequestedAt;
   bool _hasLoadedContacts = false;
+
+  /// Set for the whole of [deleteAllContacts], including the contact reloads.
+  bool _isDeletingAllContacts = false;
+  int _deleteAllContactsDone = 0;
+  int _deleteAllContactsTotal = 0;
   bool _isLoadingChannels = false;
   bool _hasLoadedChannels = false;
   TimeoutPredictionService? _timeoutPredictionService;
@@ -397,6 +418,11 @@ class MeshCoreConnector extends ChangeNotifier {
   bool _hasReceivedDeviceInfo = false;
   String? _manufacturerName;
   String? _firmwareVersionString;
+  String? _firmwareBuildDate;
+  int? _blePin;
+  DateTime? _connectedAt;
+  DateTime? _radioStartedAt;
+  Duration? _radioClockOffset;
   // Initial sync is serialized for predictable progress. Firmware exposes one
   // FIFO queued-message stream, so direct/room frames are buffered until after
   // contacts are known.
@@ -574,7 +600,6 @@ class MeshCoreConnector extends ChangeNotifier {
   MeshCoreConnectionState get state => _state;
   BluetoothDevice? get device => _device;
   String? get deviceId => _deviceId;
-  String get deviceIdLabel => _deviceId ?? 'Unknown';
 
   /// Stable per-radio key for transport-agnostic per-device settings such as
   /// battery chemistry. On BLE this is the existing remoteId (so previously
@@ -583,7 +608,8 @@ class MeshCoreConnector extends ChangeNotifier {
   /// same physical radio across transports. Null until a device identity is
   /// known.
   String? get batteryDeviceKey {
-    if (_deviceId != null) return _deviceId;
+    // Web Bluetooth gives an opaque per-site id instead of the radio address.
+    if (_deviceId != null && !PlatformInfo.isWeb) return _deviceId;
     if (_selfPublicKey != null && _selfPublicKey!.isNotEmpty) {
       return selfPublicKeyHex;
     }
@@ -726,7 +752,8 @@ class MeshCoreConnector extends ChangeNotifier {
   /// channel sync, or null for an empty or unknown slot.
   String? channelIdForSlot(int slot) => _slotChannelIds[slot];
 
-  @visibleForTesting
+  /// True once slot numbers can be trusted for this session (the channel
+  /// slot map was read or restored).
   bool get channelMapConfirmed => _channelMapConfirmed;
   Stream<Uint8List> get receivedFrames => _receivedFramesController.stream;
   Uint8List? get selfPublicKey => _selfPublicKey;
@@ -739,6 +766,23 @@ class MeshCoreConnector extends ChangeNotifier {
   String? get selfName => _selfName;
   String? get manufacturerName => _manufacturerName;
   String? get firmwareVersionString => _firmwareVersionString;
+
+  /// Build date string from DEVICE_INFO, e.g. "15 Oct 2026".
+  String? get firmwareBuildDate => _firmwareBuildDate;
+
+  /// The saved BLE PIN: 0 when none is set (the radio then uses a random PIN
+  /// shown on its screen, or its build default). Not the PIN in use.
+  int? get blePin => _blePin;
+
+  /// When the link with the radio was made; null while disconnected.
+  DateTime? get connectedAt => _connectedAt;
+
+  /// Radio boot time from its uptime (core stats); null until requested.
+  DateTime? get radioStartedAt => _radioStartedAt;
+
+  /// Radio clock minus phone clock; null until requested.
+  Duration? get radioClockOffset => _radioClockOffset;
+
   double? get selfLatitude => _selfLatitude;
   double? get selfLongitude => _selfLongitude;
   List<DirectRepeater> get directRepeaters => _directRepeaters;
@@ -851,6 +895,23 @@ class MeshCoreConnector extends ChangeNotifier {
     final total = _contactSyncTotal;
     if (!_isLoadingContacts || total == null || total <= 0) return null;
     return (_contactSyncReceived / total).clamp(0.0, 1.0).toDouble();
+  }
+
+  /// True while [deleteAllContacts] is removing every contact.
+  bool get isDeletingAllContacts => _isDeletingAllContacts;
+
+  /// Contacts removed so far during [deleteAllContacts].
+  int get deleteAllContactsDone => _deleteAllContactsDone;
+
+  /// Contacts [deleteAllContacts] is removing. Zero until the radio's list
+  /// has been read.
+  int get deleteAllContactsTotal => _deleteAllContactsTotal;
+
+  /// Fraction removed by [deleteAllContacts], or null before the total is known.
+  double? get deleteAllContactsProgress {
+    final total = _deleteAllContactsTotal;
+    if (!_isDeletingAllContacts || total <= 0) return null;
+    return (_deleteAllContactsDone / total).clamp(0.0, 1.0);
   }
 
   bool get isSyncingQueuedMessages =>
@@ -3007,6 +3068,42 @@ class MeshCoreConnector extends ChangeNotifier {
     }
     await _scanSubscription?.cancel();
 
+    // Web: the browser's chooser returns the one radio the user picked, so
+    // there is nothing left to scan for once it closes.
+    if (PlatformInfo.isWeb) {
+      // Handled from the start: an error can arrive before the await below.
+      final chooser = Completer<void>()..future.ignore();
+      // onScanResults leaves out the previous scan's results.
+      _scanSubscription = FlutterBluePlus.onScanResults.listen(
+        (results) {
+          if (results.isEmpty) return;
+          _scanResults
+            ..clear()
+            ..addAll(results);
+          if (!chooser.isCompleted) chooser.complete();
+        },
+        onError: (Object error) {
+          if (!chooser.isCompleted) chooser.completeError(error);
+        },
+      );
+      try {
+        await FlutterBluePlus.startScan(
+          withServices: [Guid(MeshCoreUuids.service)],
+          webOptionalServices: [Guid(MeshCoreUuids.service)],
+        );
+        await chooser.future;
+      } catch (error) {
+        // Closing the chooser without a pick is not an error.
+        if (!error.toString().contains('User cancelled')) {
+          _appDebugLogService?.warn('Chooser failure: $error', tag: 'BLE Scan');
+          rethrow;
+        }
+      } finally {
+        await stopScan();
+      }
+      return;
+    }
+
     // On iOS/macOS, wait for Bluetooth to be powered on before scanning
     if (defaultTargetPlatform == TargetPlatform.iOS ||
         defaultTargetPlatform == TargetPlatform.macOS) {
@@ -3600,6 +3697,7 @@ class MeshCoreConnector extends ChangeNotifier {
         _state == MeshCoreConnectionState.connected) {
       return;
     }
+    final autoReconnectAttempt = _bleAutoReconnectAttempt;
 
     await _awaitActiveDisconnect();
     // The await is a suspension point: another connect may have claimed the
@@ -3770,11 +3868,24 @@ class MeshCoreConnector extends ChangeNotifier {
         }
       } else {
         Future<void> attemptConnect() {
-          return device.connect(
+          final connect = device.connect(
             timeout: connectTimeout,
             mtu: null,
             license: License.nonprofit,
           );
+          // On web the plugin's timeout does not cover the browser's connect.
+          return PlatformInfo.isWeb
+              ? connect.timeout(
+                  connectTimeout,
+                  onTimeout: () => throw WebBluetoothConnectException(
+                    WebBluetoothFailure.noAnswer,
+                    TimeoutException(
+                      'No answer from the radio',
+                      connectTimeout,
+                    ),
+                  ),
+                )
+              : connect;
         }
 
         // A previous app session (e.g. killed from the iOS app switcher) can
@@ -3802,6 +3913,15 @@ class MeshCoreConnector extends ChangeNotifier {
             'device.connect() failure: $error',
             tag: 'BLE Connect',
           );
+          // Once the link is down, Chrome on macOS forgets a radio it has not
+          // heard advertise for 3 minutes; only its chooser finds it again.
+          if (PlatformInfo.isWeb &&
+              error.toString().contains('no longer in range')) {
+            throw WebBluetoothConnectException(
+              WebBluetoothFailure.forgotten,
+              error,
+            );
+          }
           if (PlatformInfo.isWeb ||
               !shouldRetryBleConnectAfterError(error.toString())) {
             rethrow;
@@ -3879,11 +3999,13 @@ class MeshCoreConnector extends ChangeNotifier {
             tag: 'BLE Connect',
           );
           await Future<void>.delayed(const Duration(milliseconds: 300));
-          await device.connect(
-            timeout: const Duration(seconds: 15),
-            mtu: null,
-            license: License.nonprofit,
-          );
+          await device
+              .connect(
+                timeout: const Duration(seconds: 15),
+                mtu: null,
+                license: License.nonprofit,
+              )
+              .timeout(connectTimeout);
           services = await device.discoverServices();
         } else {
           rethrow;
@@ -3916,32 +4038,22 @@ class MeshCoreConnector extends ChangeNotifier {
       }
 
       if (PlatformInfo.isWeb) {
-        _appDebugLogService?.info(
-          'Starting setNotifyValue(true)',
-          tag: 'BLE Connect',
-        );
-        _appDebugLogService?.info(
-          'Web: Calling setNotifyValue(true) without awaiting',
-          tag: 'BLE Connect',
-        );
-        unawaited(() async {
-          try {
-            await _txCharacteristic!.setNotifyValue(true);
-          } catch (error) {
-            _appDebugLogService?.warn(
-              'notify failure (web, ignored): $error',
-              tag: 'BLE Connect',
-            );
-            _appDebugLogService?.warn(
-              'Web setNotifyValue error (ignoring): $error',
-              tag: 'BLE Connect',
-            );
-          }
-        }());
-        _appDebugLogService?.info(
-          'setNotifyValue(true) configuration completed',
-          tag: 'BLE Connect',
-        );
+        // One attempt, and no auto-reconnect after a failure: either would
+        // reopen a pairing prompt the user just closed. The limit leaves time
+        // to type a pairing PIN.
+        try {
+          await _startWebNotifications(_txCharacteristic!).timeout(
+            const Duration(seconds: 60),
+            onTimeout: () =>
+                throw TimeoutException('Pairing timed out after 60s'),
+          );
+        } catch (error) {
+          if (_isWebLinkLostError(error)) rethrow;
+          throw WebBluetoothConnectException(
+            WebBluetoothFailure.pairing,
+            error,
+          );
+        }
       } else {
         bool notifySet = false;
         for (int attempt = 0; attempt < 3 && !notifySet; attempt++) {
@@ -3964,6 +4076,7 @@ class MeshCoreConnector extends ChangeNotifier {
       _notifySubscription = _txCharacteristic!.onValueReceived.listen(
         _handleFrame,
       );
+      if (PlatformInfo.isWeb) _scheduleWebLinkCheck();
 
       _setState(MeshCoreConnectionState.connected);
       if (_shouldGateInitialChannelSync) {
@@ -4008,6 +4121,18 @@ class MeshCoreConnector extends ChangeNotifier {
               : 'Linux pairing failure: stopping reconnect until user retries manually',
           tag: 'BLE Connect',
         );
+        await disconnect(manual: true);
+      } else if (PlatformInfo.isWeb &&
+          (!autoReconnectAttempt ||
+              e is WebBluetoothConnectException &&
+                  (e.failure == WebBluetoothFailure.pairing ||
+                      e.failure == WebBluetoothFailure.forgotten))) {
+        // Web retries only a lost link: never a connect the user started, a
+        // failed pairing (it would reopen the prompt) or a forgotten radio.
+        if (e is WebBluetoothConnectException &&
+            e.failure == WebBluetoothFailure.forgotten) {
+          _scanResults.clear();
+        }
         await disconnect(manual: true);
       } else if (isLinuxConnectFailure) {
         _appDebugLogService?.warn(
@@ -4379,10 +4504,13 @@ class MeshCoreConnector extends ChangeNotifier {
               : BluetoothDevice.fromId(_lastDeviceId!));
       if (device == null) return;
 
+      _bleAutoReconnectAttempt = true;
       try {
         await connect(device, displayName: _lastDeviceDisplayName);
       } catch (_) {
         _scheduleReconnect();
+      } finally {
+        _bleAutoReconnectAttempt = false;
       }
     });
     // The app bar shows a pending reconnect.
@@ -4548,8 +4676,18 @@ class MeshCoreConnector extends ChangeNotifier {
 
     if (!skipBleDeviceDisconnect) {
       try {
-        // Skip queued BLE operations so disconnect doesn't get stuck behind them.
-        await _device?.disconnect(queue: false);
+        final device = _device;
+        if (PlatformInfo.isWeb && device != null) {
+          // The plugin's disconnect waits for any call holding its lock (a
+          // pending connect or pairing prompt); the browser's disconnect
+          // returns at once and cancels them.
+          await FlutterBluePlusPlatform.instance.disconnect(
+            BmDisconnectRequest(remoteId: device.remoteId),
+          );
+        } else {
+          // Skip queued BLE operations so disconnect doesn't get stuck behind them.
+          await _device?.disconnect(queue: false);
+        }
       } catch (e) {
         _appDebugLogService?.warn('Disconnect error: $e', tag: 'BLE Connect');
       }
@@ -4654,12 +4792,18 @@ class MeshCoreConnector extends ChangeNotifier {
           withoutResponse: canWriteWithoutResponse,
         );
       }
-    } catch (_) {
+    } catch (error) {
       if (pendingAck != null) {
         _pendingGenericAckQueue.remove(pendingAck);
       }
       if (_activeTransport == MeshCoreTransportType.tcp) {
         unawaited(disconnect(manual: false));
+      } else if (PlatformInfo.isWeb &&
+          _activeTransport == MeshCoreTransportType.bluetooth &&
+          isConnected &&
+          _isWebLinkLostError(error)) {
+        _appDebugLogService?.warn('Link lost: $error', tag: 'BLE Connect');
+        _handleDisconnection();
       }
       rethrow;
     }
@@ -4695,6 +4839,55 @@ class MeshCoreConnector extends ChangeNotifier {
       unawaited(
         requestBatteryStatus(force: true).catchError(_logTimerSendError),
       );
+    });
+  }
+
+  /// Web Bluetooth reports a lost link only through failing calls.
+  bool _isWebLinkLostError(Object error) =>
+      error.toString().contains('GATT Server is disconnected');
+
+  /// Web only. Goes to the platform directly: the plugin's setNotifyValue()
+  /// holds its global lock while the browser shows a pairing prompt, and
+  /// leaves a listener behind on every call.
+  Future<bool> _startWebNotifications(BluetoothCharacteristic tx) {
+    return FlutterBluePlusPlatform.instance.setNotifyValue(
+      BmSetNotifyValueRequest(
+        remoteId: tx.remoteId,
+        primaryServiceUuid: tx.primaryServiceUuid,
+        serviceUuid: tx.serviceUuid,
+        characteristicUuid: tx.characteristicUuid,
+        instanceId: tx.instanceId,
+        forceIndications: false,
+        enable: true,
+      ),
+    );
+  }
+
+  /// Web only: the plugin reports no link loss (flutter_blue_plus issue
+  /// #1352). Starting notifications that are already on is answered by the
+  /// browser without radio traffic while the link is up, and fails at once
+  /// when it is gone.
+  void _scheduleWebLinkCheck() {
+    _webLinkCheckTimer = Timer(const Duration(seconds: 5), () async {
+      final tx = _txCharacteristic;
+      if (tx == null || !isConnected) return;
+      try {
+        await _startWebNotifications(tx);
+      } catch (error) {
+        if (!identical(tx, _txCharacteristic) || !isConnected) return;
+        if (_isWebLinkLostError(error)) {
+          _appDebugLogService?.warn('Link lost: $error', tag: 'BLE Connect');
+          _handleDisconnection();
+          return;
+        }
+        _appDebugLogService?.warn(
+          'Link check failed: $error',
+          tag: 'BLE Connect',
+        );
+      }
+      if (identical(tx, _txCharacteristic) && isConnected) {
+        _scheduleWebLinkCheck();
+      }
     });
   }
 
@@ -4774,6 +4967,43 @@ class MeshCoreConnector extends ChangeNotifier {
     try {
       await sendFrame(buildGetStatsFrame(statsTypeRadio));
     } catch (_) {}
+  }
+
+  /// Asks for core stats, whose uptime sets [radioStartedAt].
+  Future<void> requestCoreStats() async {
+    if (!isConnected) return;
+    if (!supportsCompanionRadioStats) return;
+    try {
+      await sendFrame(buildGetStatsFrame(statsTypeCore));
+    } catch (_) {}
+  }
+
+  /// Asks for the radio clock, which sets [radioClockOffset].
+  Future<void> requestDeviceTime() async {
+    if (!isConnected) return;
+    try {
+      await sendFrame(buildGetDeviceTimeFrame());
+    } catch (_) {}
+  }
+
+  /// Signal strength of the Bluetooth link in dBm, or null when the link is
+  /// not Bluetooth or the platform cannot read it.
+  Future<int?> readBleRssi() async {
+    final device = _device;
+    // On Windows and Linux the plugin returns the scan value or 0, not a
+    // live reading.
+    if (PlatformInfo.isWindows ||
+        PlatformInfo.isLinux ||
+        !isConnected ||
+        _activeTransport != MeshCoreTransportType.bluetooth ||
+        device == null) {
+      return null;
+    }
+    try {
+      return await device.readRssi();
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<Uint8List> exportPrivateKey() async {
@@ -5623,6 +5853,25 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
+  /// Sends an own channel message again as a new message (new timestamp),
+  /// so repeaters forward it even if they already saw the first copy.
+  /// Uses the channel's current flood scope, like a normal send.
+  Future<void> resendChannelMessage(
+    Channel channel,
+    ChannelMessage message,
+  ) async {
+    if (!message.isOutgoing) return;
+    final replyToId = message.replyToMessageId;
+    await sendChannelMessage(
+      channel,
+      message.fullText,
+      originalText: message.originalText,
+      translatedLanguageCode: message.translatedLanguageCode,
+      translationModelId: message.translationModelId,
+      replyTo: replyToId == null ? null : _findChannelMessageById(replyToId),
+    );
+  }
+
   Future<void> sendChannelMessage(
     Channel channel,
     String text, {
@@ -5917,6 +6166,35 @@ class MeshCoreConnector extends ChangeNotifier {
     return sentAll;
   }
 
+  /// Sends one application [payload] as a GRP_DATA packet on [channelIndex]
+  /// with the given [dataType], flooded on the channel's region scope.
+  ///
+  /// Like [sendImageChunks] the command ACK only means the radio queued the
+  /// packet; GRP_DATA is never acknowledged end to end. Returns false when the
+  /// transport is unavailable; throws like [_sendFrameAndWaitForCommandAck].
+  Future<bool> sendChannelData({
+    required int channelIndex,
+    required int dataType,
+    required Uint8List payload,
+  }) async {
+    if (!supportsChannelData) return false;
+    var sent = false;
+    await _runScopedChannelSend(() async {
+      if (!isConnected) return;
+      await _waitForRadioQuiet(lastInboundRxTime: _lastChannelMsgRxTime);
+      await _sendFrameAndWaitForCommandAck(
+        buildSendChannelDataFrame(
+          channelIndex: channelIndex,
+          dataType: dataType,
+          payload: payload,
+          pathLen: outPathUnknown,
+        ),
+      );
+      sent = true;
+    }, region: _channelSendScope(channelIndex));
+    return sent;
+  }
+
   Future<bool> _transmitImageBlobs(
     List<Uint8List> blobs, {
     required int channelIndex,
@@ -6156,19 +6434,33 @@ class MeshCoreConnector extends ChangeNotifier {
 
     // Only drop the contact locally once the radio confirms; otherwise the
     // next contact sync restores it. ERR means the radio does not have it.
+    await _removeContactOnRadio(contact);
+    _forgetRemovedContact(contact, keepMessages: keepMessages);
+  }
+
+  /// Asks the radio to drop [contact]. A missing contact is already gone.
+  Future<void> _removeContactOnRadio(
+    Contact contact, {
+    bool logMissing = true,
+  }) async {
     try {
       await sendFrame(
         buildRemoveContactFrame(contact.publicKey),
         waitForGenericAck: true,
       );
     } on FirmwareCommandException catch (e) {
+      if (!logMissing) return;
       _appDebugLogService?.warn(
         'Radio has no contact ${contact.publicKeyHex.substring(0, 8)} '
         '(error ${e.errCode}); removing it locally',
         tag: 'Connector',
       );
     }
+  }
 
+  /// Drops [contact] from the app the same way [removeContact] does once the
+  /// radio has accepted the removal.
+  void _forgetRemovedContact(Contact contact, {bool keepMessages = false}) {
     _handleDiscovery(
       contact,
       contact.rawPacket ?? Uint8List(0),
@@ -6194,6 +6486,73 @@ class MeshCoreConnector extends ChangeNotifier {
     );
     if (!keepMessages) _messageStore.clearMessages(contact.publicKeyHex);
     notifyListeners();
+  }
+
+  /// Requests the full contact list and waits until the radio finishes it.
+  Future<void> refreshContactsFromRadio() async {
+    final refreshed = Completer<void>();
+    void checkComplete() {
+      if (hasLoadedContacts && !isLoadingContacts && !refreshed.isCompleted) {
+        refreshed.complete();
+      }
+    }
+
+    addListener(checkComplete);
+    try {
+      await getContacts();
+      checkComplete();
+      await refreshed.future.timeout(const Duration(seconds: 30));
+    } finally {
+      removeListener(checkComplete);
+    }
+  }
+
+  /// Removes every contact stored on the radio.
+  ///
+  /// Refreshes the list first, then sends a remove for each contact. A
+  /// contact the radio no longer has ([FirmwareCommandException]) is ignored.
+  /// Local messages and lists stay, so backup restore can replace the radio's
+  /// contacts without wiping history. Returns how many contacts were cleared.
+  Future<int> clearRadioContacts() =>
+      _removeEveryRadioContact(forgetLocally: false);
+
+  /// Removes every contact on the radio and the app's local state for each,
+  /// the same way [removeContact] does, then reloads the list. Returns how
+  /// many contacts were removed. Zero when the radio is offline.
+  Future<int> deleteAllContacts() async {
+    if (!isConnected) return 0;
+    _isDeletingAllContacts = true;
+    _deleteAllContactsDone = 0;
+    _deleteAllContactsTotal = 0;
+    notifyListeners();
+    try {
+      final removed = await _removeEveryRadioContact(forgetLocally: true);
+      if (isConnected) await refreshContactsFromRadio();
+      return removed;
+    } finally {
+      _isDeletingAllContacts = false;
+      _deleteAllContactsDone = 0;
+      _deleteAllContactsTotal = 0;
+      notifyListeners();
+    }
+  }
+
+  Future<int> _removeEveryRadioContact({required bool forgetLocally}) async {
+    await refreshContactsFromRadio();
+    final snapshot = List<Contact>.of(_contacts);
+    if (forgetLocally) {
+      _deleteAllContactsTotal = snapshot.length;
+      _deleteAllContactsDone = 0;
+      notifyListeners();
+    }
+    for (var i = 0; i < snapshot.length; i++) {
+      final contact = snapshot[i];
+      await _removeContactOnRadio(contact, logMissing: forgetLocally);
+      if (!forgetLocally) continue;
+      _deleteAllContactsDone = i + 1;
+      _forgetRemovedContact(contact);
+    }
+    return snapshot.length;
   }
 
   Future<void> updateKnownDiscovered() async {
@@ -7245,6 +7604,15 @@ class MeshCoreConnector extends ChangeNotifier {
       case respCodeStats:
         _handleStatsFrame(frame);
         break;
+      case respCodeCurrTime:
+        if (frame.length >= 5) {
+          // The radio sends whole seconds; compare from the middle of that second.
+          final radioMs = readUint32LE(frame, 1) * 1000 + 500;
+          final phoneMs = DateTime.now().millisecondsSinceEpoch;
+          _radioClockOffset = Duration(milliseconds: radioMs - phoneMs);
+          notifyListeners();
+        }
+        break;
       case respCodeCustomVars:
         _handleCustomVars(frame);
         break;
@@ -7474,9 +7842,9 @@ class MeshCoreConnector extends ChangeNotifier {
 
   void _handleDeviceInfo(Uint8List frame) {
     if (frame.length < 4) return;
-    if (_shouldGateInitialChannelSync) {
-      _hasReceivedDeviceInfo = true;
-    }
+    // Set on every link: the remembered radio saves this frame's values. The
+    // channel sync gate still only reads it on gated links.
+    _hasReceivedDeviceInfo = true;
     _firmwareVerCode = frame[1];
 
     // Manufacturer/model name (bytes 20..59) and firmware version (60..79)
@@ -7490,6 +7858,9 @@ class MeshCoreConnector extends ChangeNotifier {
       return s.isEmpty ? null : s;
     }
 
+    // Saved BLE PIN (bytes 4..7, 0 = not fixed) and build date (8..19)
+    _blePin = frame.length >= 8 ? readUint32LE(frame, 4) : null;
+    _firmwareBuildDate = readCString(8, 12);
     _manufacturerName = readCString(20, 40);
     _firmwareVersionString = readCString(60, 20);
 
@@ -7628,6 +7999,13 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   void _handleStatsFrame(Uint8List frame) {
+    // Core stats: [code][type][battery_mv u16][uptime_secs u32]...
+    if (frame.length >= 8 && frame[1] == statsTypeCore) {
+      final uptimeSecs = readUint32LE(frame, 4);
+      _radioStartedAt = DateTime.now().subtract(Duration(seconds: uptimeSecs));
+      notifyListeners();
+      return;
+    }
     final stats = CompanionRadioStats.tryParse(frame);
     if (stats == null) return;
     final total = stats.txAirSecs + stats.rxAirSecs;
@@ -9894,11 +10272,19 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Per-link state shared by a full disconnect and a dropped BLE link:
   /// polling timers, radio stats, battery and pending protocol replies.
   void _resetLinkSessionState() {
+    stampLastRadio();
+    _firmwareBuildDate = null;
+    _blePin = null;
+    _connectedAt = null;
+    _radioStartedAt = null;
+    _radioClockOffset = null;
     _persistedStateLoadedKey = null;
     _defaultFloodScopeName = null;
     _defaultFloodScopeKey = null;
     _stopBatteryPolling();
     _stopGpsLocationPolling();
+    _webLinkCheckTimer?.cancel();
+    _webLinkCheckTimer = null;
     _stopRadioStatsPolling();
     _latestRadioStats = null;
     radioStatsNotifier.value = null;
@@ -9992,6 +10378,7 @@ class MeshCoreConnector extends ChangeNotifier {
     final keyHex = selfPublicKeyHex;
     if (keyHex.isEmpty) return;
     final isBle = _activeTransport == MeshCoreTransportType.bluetooth;
+    final same = _lastRadio?.publicKeyHex == keyHex ? _lastRadio : null;
     final radio = LastRadio(
       publicKeyHex: keyHex,
       name: _selfName?.trim() ?? '',
@@ -10005,10 +10392,50 @@ class MeshCoreConnector extends ChangeNotifier {
       tcpHost: tcpHost,
       tcpPort: tcpPort,
       savedAt: DateTime.now(),
+      // Only DEVICE_INFO from this link belongs to this radio.
+      model: _hasReceivedDeviceInfo ? _manufacturerName : same?.model,
+      firmware: _hasReceivedDeviceInfo
+          ? _firmwareVersionString
+          : same?.firmware,
+      firmwareBuildDate: _hasReceivedDeviceInfo
+          ? _firmwareBuildDate
+          : same?.firmwareBuildDate,
     );
     _lastRadio = radio;
     _offlineScopeKeyHex = keyHex;
     unawaited(_lastRadioStore.save(radio));
+  }
+
+  /// Moves the remembered radio's time to now when its link ends, so
+  /// "last connected" shows when it was last connected, not when it connected.
+  /// Also called when the app leaves the screen, as it may be killed there
+  /// with the link still up.
+  void stampLastRadio() {
+    final radio = _lastRadio;
+    if (radio == null ||
+        _selfPublicKey == null ||
+        radio.publicKeyHex != selfPublicKeyHex) {
+      return;
+    }
+    final stamped = LastRadio(
+      publicKeyHex: radio.publicKeyHex,
+      name: radio.name,
+      transport: radio.transport,
+      bleRemoteId: radio.bleRemoteId,
+      bleDisplayName: radio.bleDisplayName,
+      tcpHost: radio.tcpHost,
+      tcpPort: radio.tcpPort,
+      savedAt: DateTime.now(),
+      model: _hasReceivedDeviceInfo ? _manufacturerName : radio.model,
+      firmware: _hasReceivedDeviceInfo
+          ? _firmwareVersionString
+          : radio.firmware,
+      firmwareBuildDate: _hasReceivedDeviceInfo
+          ? _firmwareBuildDate
+          : radio.firmwareBuildDate,
+    );
+    _lastRadio = stamped;
+    unawaited(_lastRadioStore.save(stamped));
   }
 
   /// Loads the remembered radio's saved contacts, channels, messages and
@@ -10187,6 +10614,7 @@ class MeshCoreConnector extends ChangeNotifier {
     if (_state != newState) {
       _state = newState;
       if (newState == MeshCoreConnectionState.connected) {
+        _connectedAt = DateTime.now();
         if (_appSettingsService?.settings.notificationsEnabled ?? false) {
           unawaited(_notificationService.requestPermissionsOnce());
         }
@@ -10248,6 +10676,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _reconnectTimer?.cancel();
     _batteryPollTimer?.cancel();
     _gpsLocationPollTimer?.cancel();
+    _webLinkCheckTimer?.cancel();
     _radioStatsPollTimer?.cancel();
     radioStatsNotifier.dispose();
     _receivedFramesController.close();

@@ -163,11 +163,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get common_notAvailable => '—';
 
   @override
-  String common_voltageValue(String volts) {
-    return '$volts V';
-  }
-
-  @override
   String common_percentValue(int percent) {
     return '$percent%';
   }
@@ -179,9 +174,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get common_interval => 'Intervall';
 
   @override
-  String get scanner_title => 'MeshCore – Öppen version';
-
-  @override
   String get connectionChoiceUsbLabel => 'USB';
 
   @override
@@ -189,9 +181,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get connectionChoiceTcpLabel => 'TCP';
-
-  @override
-  String get tcpScreenTitle => 'Anslut via TCP';
 
   @override
   String get tcpHostLabel => 'IP-adress';
@@ -204,14 +193,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get tcpPortHint => '5000';
-
-  @override
-  String get tcpStatus_notConnected => 'Ange slutpunkt och anslut';
-
-  @override
-  String tcpStatus_connectingTo(String endpoint) {
-    return 'Anslutning till $endpoint...';
-  }
 
   @override
   String get tcpErrorHostRequired => 'IP-adress krävs.';
@@ -232,9 +213,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get usbScreenTitle => 'Anslut via USB';
-
-  @override
   String get usbScreenSubtitle =>
       'Välj en detekterad seriell enhet och anslut direkt till din MeshCore-nod.';
 
@@ -248,6 +226,10 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get usbScreenEmptyState =>
       'Inga USB-enheter hittades. Anslut en och uppdatera.';
+
+  @override
+  String get usbScreenEmptyStateAuto =>
+      'Inga USB-enheter hittades. Anslut en så visas den här.';
 
   @override
   String get usbErrorPermissionDenied => 'Tillgången via USB nekas.';
@@ -293,12 +275,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get usbFallbackDeviceName => 'Web Serial-enhet';
-
-  @override
-  String get usbStatus_notConnected => 'Välj en USB-enhet';
-
-  @override
-  String get usbStatus_connecting => 'Anslutning till USB-enhet...';
 
   @override
   String get usbStatus_searching => 'Söker efter USB-enheter...';
@@ -350,11 +326,12 @@ class AppLocalizationsSv extends AppLocalizations {
       'Vänligen aktivera Bluetooth för att söka efter enheter.';
 
   @override
-  String get scanner_chromeRequired => 'Chrome-webbläsare krävs';
+  String get scanner_browserCannotConnect =>
+      'Den här webbläsaren kan inte ansluta till en radio';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      'Den här webbappen kräver Google Chrome eller en Chromium-baserad webbläsare för Bluetooth-stöd.';
+  String get scanner_browserCannotConnectMessage =>
+      'Öppna den här sidan via HTTPS i Chrome eller Edge på en dator, eller i Chrome på Android. Eller använd appen MeshCore Open.';
 
   @override
   String get scanner_enableBluetooth => 'Aktivera Bluetooth';
@@ -375,7 +352,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      'Bluetooth är inte tillgängligt i webbläsaren. Anslut istället via USB.';
+      'Bluetooth är inte tillgängligt i den här webbläsaren eller på den här enheten. Anslut via USB i stället.';
+
+  @override
+  String get scanner_webNoAnswer =>
+      'Inget svar från radion. Kontrollera att den är påslagen, inom räckhåll och inte ansluten till en annan enhet. Om den har parkopplats med den här enheten tidigare, ta bort den i systemets Bluetooth-inställningar och försök igen.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      'Parkopplingen slutfördes inte. Försök igen och ange radions PIN när systemet ber om den.';
+
+  @override
+  String get scanner_webPickAgain =>
+      'Webbläsaren hittar inte längre radion. Tryck på Skanna och välj den igen.';
 
   @override
   String get device_quickSwitch => 'Snabb växling';
@@ -397,46 +386,54 @@ class AppLocalizationsSv extends AppLocalizations {
       'Notifieringar, meddelanden och kartinställningar';
 
   @override
-  String get settings_export => 'Exportera';
+  String get settings_exportData => 'Exportera data';
 
   @override
-  String get settings_exportSubtitle =>
-      'Exportera kontakter och repeatrar som GPX';
+  String get settings_exportSubtitle => 'Bokmärken och kontakters platser';
 
   @override
   String get backupRestore_title => 'Säkerhetskopia och återställning';
 
   @override
-  String get backupRestore_subtitle =>
-      'Spara eller återställ appdata och radioinställningar';
+  String get backupRestore_backupSubtitle =>
+      'Spara appdata och radioinställningar till en fil';
 
   @override
-  String get backupRestore_import => 'Importera';
+  String get backupRestore_restoreTitle => 'Återställ säkerhetskopia';
 
   @override
-  String get backupRestore_selectImportFile => 'Importera fil';
+  String get backupRestore_restoreSubtitle =>
+      'Läs in appdata och radioinställningar från en fil';
 
   @override
-  String get backupRestore_password => 'Lösenord (valfritt)';
+  String get backupRestore_backupWarning =>
+      'Säkerhetskopior kan innehålla radions privata nyckel, kanalnycklar, meddelandehistorik, sparade lösenord och API-nycklar. Förvara filen på ett säkert ställe.';
 
   @override
-  String get backupRestore_passwordHelp =>
-      'Ett lösenord krypterar filen. Utan lösenord sparas klartext som kan innehålla privata nycklar/kanalnycklar, historik och inloggningsuppgifter.';
+  String get backupRestore_passwordOptional =>
+      'Valfritt: ett lösenord krypterar filen. Utan lösenord sparas filen okrypterad.';
 
   @override
   String get backupRestore_importUnavailable =>
       'Kontrollera lösenordet eller välj en fil som stöds.';
 
   @override
-  String get backupRestore_items =>
-      'Objekt för säkerhetskopiering och återställning';
+  String get backupRestore_unsupportedFile =>
+      'Filen är inte en säkerhetskopia som stöds.';
 
   @override
-  String get backupRestore_nodeSettings => 'Nodinställningar';
+  String get backupRestore_restoreInfo =>
+      'Återställda objekt ersätter det som finns i appen och på radion. De flesta objekt kräver en ansluten radio.';
 
   @override
-  String get backupRestore_nodeSettingsDescription =>
-      'Enhetsnamn, privata och publika nycklar, radioinställningar och regioner';
+  String get backupRestore_fileHeader => 'Säkerhetskopiefil';
+
+  @override
+  String get backupRestore_chooseFile => 'Välj fil';
+
+  @override
+  String get backupRestore_chooseFileHint =>
+      'Tryck för att öppna en säkerhetskopia';
 
   @override
   String get backupRestore_deviceName => 'Enhetsnamn';
@@ -466,8 +463,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get backupRestore_contactsData => 'Kontakter';
 
   @override
-  String get backupRestore_perContactSettings =>
-      'Kontaktinställningar och filter';
+  String get backupRestore_perContactSettings => 'Inställningar per kontakt';
 
   @override
   String get backupRestore_contactGroups => 'Kontaktgrupper';
@@ -492,18 +488,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get backupRestore_channelHistory => 'Kanalhistorik';
 
   @override
-  String get backupRestore_locationSettings => 'Platsinställningar';
-
-  @override
-  String get backupRestore_locationSettingsDescription =>
-      'Plats, kontaktinställningar och integritetsinställningar';
-
-  @override
   String get backupRestore_appSettings => 'Appinställningar';
-
-  @override
-  String get backupRestore_appSettingsDescription =>
-      'Appinställningar och utseende';
 
   @override
   String get backupRestore_ipfsKey => 'IPFS API-nyckel (känslig)';
@@ -516,25 +501,22 @@ class AppLocalizationsSv extends AppLocalizations {
   String get backupRestore_contacts => 'Kontakter';
 
   @override
-  String get backupRestore_contactsDescription =>
-      'Kontakter, filter och inställningar per kontakt, grupper och meddelandehistorik';
-
-  @override
   String get backupRestore_discoveredContacts => 'Upptäckta kontakter';
 
   @override
-  String get backupRestore_discoveredContactsDescription =>
-      'Upptäckta kontakter och deras sparade uppgifter';
+  String get backupRestore_bookmarks => 'Bokmärken';
 
   @override
-  String get backupRestore_bookmarks => 'Bookmarks';
+  String get backupRestore_messages => 'Meddelanden';
+
+  @override
+  String get backupRestore_itemsHeader => 'Objekt';
+
+  @override
+  String get backupRestore_selectAll => 'Markera alla';
 
   @override
   String get backupRestore_channels => 'Kanaler';
-
-  @override
-  String get backupRestore_channelsDescription =>
-      'Kanaler, kanalfilter, communityn och meddelandehistorik';
 
   @override
   String get backupRestore_backup => 'Skapa säkerhetskopia';
@@ -575,14 +557,19 @@ class AppLocalizationsSv extends AppLocalizations {
       'Säkerhetskopian är större än gränsen på 100 MB.';
 
   @override
-  String get backupRestore_selectAtLeastOne => 'Välj minst ett objekt.';
-
-  @override
   String get backupRestore_replaceIdentityTitle => 'Ersätta radions identitet?';
 
   @override
   String get backupRestore_replaceIdentityMessage =>
-      'Att återställa nodinställningarna ersätter den anslutna radions privata nyckel och ändrar dess identitet. Fortsätt bara om det är avsett.';
+      'Detta ersätter den anslutna radions privata nyckel och ändrar dess identitet. Fortsätt bara om det är avsett.';
+
+  @override
+  String get backupRestore_confirmRestoreTitle =>
+      'Återställa markerade objekt?';
+
+  @override
+  String get backupRestore_confirmRestoreMessage =>
+      'De markerade objekten ersätter de nuvarande i appen och på radion. Detta kan inte ångras.';
 
   @override
   String get settings_nodeSettings => 'Nodinställningar';
@@ -597,6 +584,47 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settings_nodeNameHint => 'Ange nodnamn';
 
   @override
+  String get nodeName_info =>
+      'Varje byte i ditt namn är en byte mindre för kanalmeddelanden. Specialtecken som å, ä och ö samt emojis kan ta mer än en byte.';
+
+  @override
+  String get nodeName_messageLength => 'Meddelandelängd';
+
+  @override
+  String get nodeName_channelMessages => 'Kanalmeddelanden';
+
+  @override
+  String get nodeName_channelMessagesSubtitle => 'Minskas av ditt namn';
+
+  @override
+  String get nodeName_directMessages => 'Direktmeddelanden';
+
+  @override
+  String get nodeName_directMessagesSubtitle => 'Påverkas inte av ditt namn';
+
+  @override
+  String nodeName_bytesAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count byte tillgängliga',
+      one: '1 byte tillgänglig',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nodeName_bytesOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count byte över gränsen',
+      one: '1 byte över gränsen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings_nodeNameUpdated => 'Namn uppdaterat';
 
   @override
@@ -605,6 +633,10 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get settings_radioSettingsSubtitle =>
       'Frekvens, effekt, spridningsfaktor';
+
+  @override
+  String get settings_unsavedChangesMessage =>
+      'Du har ändringar som inte har sparats på radion.';
 
   @override
   String get settings_radioSettingsUpdated =>
@@ -704,6 +736,23 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settings_locationSubtitle => 'GPS-koordinater';
 
   @override
+  String get location_coordinates => 'Koordinater';
+
+  @override
+  String get location_coordinatesDescription =>
+      'Din nods position. Den visas på kartan, används när du delar din plats och skickas i annonser när Plats i annons är på (Inställningar för sekretess).';
+
+  @override
+  String get location_pickOnMap => 'Välj på kartan';
+
+  @override
+  String get locationPicker_hint =>
+      'Dra kartan eller tryck för att placera markören.';
+
+  @override
+  String get locationPicker_useLocation => 'Använd den här platsen';
+
+  @override
   String get settings_locationUpdated => 'Plats uppdaterad';
 
   @override
@@ -717,10 +766,13 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settings_locationGPSEnableSubtitle =>
-      'Aktivera automatiska uppdateringar av platsen med hjälp av GPS.';
+      'Håller platsen uppdaterad från radions GPS.';
 
   @override
-  String get settings_locationIntervalSec => 'Interval för GPS (Sekunder)';
+  String get settings_locationIntervalSec => 'Uppdateringsintervall (sekunder)';
+
+  @override
+  String get settings_locationIntervalHelper => '60 till 86399 sekunder';
 
   @override
   String get settings_locationIntervalInvalid =>
@@ -737,7 +789,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settings_contactSettingsSubtitle =>
-      'Inställningar för hur kontakter läggs till.';
+      'Inställningar för hur kontakter läggs till';
 
   @override
   String get settings_privacyMode => 'Privatläge';
@@ -760,7 +812,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settings_privacySubtitle =>
-      'Kontrollera vilken information som delas.';
+      'Kontrollera vilken information som delas';
 
   @override
   String get settings_privacySettingsDescription =>
@@ -786,10 +838,10 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settings_telemetryPerContactHint =>
-      'För att tillåta en kontakt öppnar du chatten och väljer Kontaktinställningar i menyn.';
+      'För att tillåta en specifik kontakt öppnar du chatten och väljer Kontaktinställningar i menyn.';
 
   @override
-  String get settings_advertLocation => 'Annonsplacering';
+  String get settings_advertLocation => 'Plats i annons';
 
   @override
   String get settings_advertLocationSubtitle => 'Inkludera plats i annonsen';
@@ -807,7 +859,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settings_multiAckSubtitle =>
-      'Skicka extra ACK för bättre leverans; använder mer sändningstid';
+      'Skicka 2 bekräftelser (ACK) i stället för 1 när bekräftelsen går tillbaka via en direkt rutt. Mer tillförlitligt, men använder mer sändningstid.';
 
   @override
   String get settings_telemetryModeUpdated => 'Telemetri-läge uppdaterat';
@@ -820,7 +872,43 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settings_deleteAllPathsSubtitle =>
-      'Rensa all ruttdata från kontakter.';
+      'Rensa appens rutthistorik för alla kontakter';
+
+  @override
+  String get settings_allPathsDeleted => 'Rutter raderade';
+
+  @override
+  String get settings_deleteAllContacts => 'Radera alla kontakter';
+
+  @override
+  String get settings_deleteAllContactsSubtitle =>
+      'Ta bort alla kontakter som finns lagrade i radion';
+
+  @override
+  String get settings_deleteAllContactsConfirm =>
+      'Alla kontakter tas bort från radion, chatthistoriken tas bort och det går inte att ångra.';
+
+  @override
+  String settings_deleteAllContactsProgress(int done, int total) {
+    return 'Tar bort $done av $total';
+  }
+
+  @override
+  String settings_allContactsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kontakter borttagna',
+      one: '1 kontakt borttagen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settings_contactsRefreshed => 'Kontakter uppdaterade';
+
+  @override
+  String get settings_rebootSent => 'Omstart skickad. Radion kopplas från.';
 
   @override
   String get settings_sendAdvertisement => 'Skicka annons';
@@ -838,7 +926,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settings_syncTimeSubtitle => 'Ställ enheten till telefonens tid';
 
   @override
-  String get settings_timeSynchronized => 'Tidssynkroniserat';
+  String get settings_timeSent => 'Tid skickad till radion';
+
+  @override
+  String get settings_radioNoReply => 'Inget svar från radion';
 
   @override
   String get settings_refreshContacts => 'Uppdatera Kontakter';
@@ -878,12 +969,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settings_about => 'Om';
 
   @override
-  String settings_aboutVersion(String version) {
-    return 'MeshCore Open version $version';
-  }
+  String get settings_aboutTheApp => 'Om appen';
 
   @override
-  String get settings_aboutLegalese => '2026 MeshCore Open Source-projekt';
+  String settings_aboutLegalese(String year) {
+    return '$year MeshCore Open Source-projekt';
+  }
 
   @override
   String get settings_aboutDescription =>
@@ -894,10 +985,25 @@ class AppLocalizationsSv extends AppLocalizations {
       'LOS-höjddata: Open-Meteo (CC BY 4.0)';
 
   @override
-  String get settings_infoName => 'Namn';
+  String get about_project => 'Projekt';
 
   @override
-  String get settings_infoId => 'ID';
+  String get about_sourceCode => 'Källkod';
+
+  @override
+  String get about_license => 'Licens';
+
+  @override
+  String get about_openSourceLicenses => 'Licenser för öppen källkod';
+
+  @override
+  String get about_credits => 'Erkännanden';
+
+  @override
+  String get about_contributors => 'Bidragsgivare';
+
+  @override
+  String get settings_infoName => 'Namn';
 
   @override
   String get settings_infoStatus => 'Status';
@@ -912,35 +1018,25 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settings_publicKeyCopied => 'Publik nyckel kopierad';
 
   @override
-  String get settings_infoContactsCount => 'Antal kontakter';
-
-  @override
-  String get settings_infoChannelCount => 'Antal kanaler';
-
-  @override
-  String get settings_infoHardware => 'Hardware';
-
-  @override
   String get settings_infoFirmware => 'Firmware';
 
   @override
   String get settings_presets => 'Fördefinierade inställningar';
 
   @override
-  String get settings_presetCustom => 'Anpassad';
+  String get settings_radioParameters => 'Parametrar';
 
   @override
-  String get settings_radioMatchWarning =>
-      'Alla noder du kommunicerar med måste använda samma frekvens, bandbredd och SF. Kodningshastigheten (CR) får skilja sig.';
+  String get settings_presetCustom => 'Anpassad';
 
   @override
   String get settings_frequency => 'Frekvens (MHz)';
 
   @override
-  String get settings_frequencyHelper => '300,0 - 2500,0';
+  String get settings_frequencyHelper => '150,0 - 2500,0 MHz';
 
   @override
-  String get settings_frequencyInvalid => 'Ogiltig frekvens (300-2500 MHz)';
+  String get settings_frequencyInvalid => 'Ogiltig frekvens (150-2500 MHz)';
 
   @override
   String get settings_bandwidth => 'Bandbredd';
@@ -963,16 +1059,23 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settings_txPowerInvalid => 'Ogiltig TX-effekt (0-22 dBm)';
 
   @override
-  String get settings_clientRepeat => 'Upprepa utan elnät';
+  String get settings_clientRepeat => 'Off-grid-repeteringsläge';
+
+  @override
+  String get settings_clientRepeatDescription =>
+      'Låter den här enheten repetera paket. Avsett för platser utan repeatertäckning.\n\nDet här läget använder ett begränsat urval av frekvenser. Om du slår PÅ det kopplas du troligen bort från resten av meshnätet. Alla noder du pratar med måste använda samma frekvens, bandbredd och spridningsfaktor (SF). Endast kodningsgraden (CR) får skilja sig åt.';
+
+  @override
+  String get settings_clientRepeatSwitch => 'Repeteringsläge';
+
+  @override
+  String get settings_clientRepeatNote =>
+      'Obs: Om du slår AV det återställs den tidigare frekvensen. Kontrollera fördefinierade inställningar/parametrar om du inte kan ansluta till meshnätet efteråt.';
 
   @override
   String settings_clientRepeatFrequencyNote(String freq) {
     return 'Frekvensen är satt till $freq MHz för upprepning utan elnät';
   }
-
-  @override
-  String get settings_clientRepeatSubtitle =>
-      'Låt enheten repetera nätpaket för andra användare.';
 
   @override
   String get settings_clientRepeatFreqWarning =>
@@ -1303,7 +1406,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settings_pathHashModeHelper =>
-      'Storleken på varje nod-ID som registreras i rutten för de flood-paket som den här radion skickar: 1 byte (256 ID:n, upp till 64 hopp), 2 byte (65K ID:n, upp till 32 hopp), 3 byte (16M ID:n, upp till 21 hopp). Större ID:n minskar kollisioner, men repeatrar med firmware äldre än v1.14 tappar paket med 2- eller 3-byte-ID:n.';
+      'Storleken på varje nods ID som sparas i rutten för flood-paket som den här radion skickar:\n\n- 1 byte: 256 unika ID:n, upp till 64 hopp. \"ab\".\n- 2 byte: 65K unika ID:n, upp till 32 hopp. \"ab12\".\n- 3 byte: 16M unika ID:n, upp till 21 hopp. \"ab12cd\".\n\nStörre ID:n minskar kollisioner, men repeatrar med firmware äldre än v1.14 tappar paket med 2- och 3-byte-ID:n.';
 
   @override
   String settings_requiresFirmware(String version) {
@@ -1364,11 +1467,11 @@ class AppLocalizationsSv extends AppLocalizations {
       'Visa ett kanalmeddelandes region på samma rad som dess hoppantal i stället för under det.';
 
   @override
-  String get appSettings_showCompressionIndicator => 'Compression indicator';
+  String get appSettings_showCompressionIndicator => 'Komprimeringsindikator';
 
   @override
   String get appSettings_showCompressionIndicatorSubtitle =>
-      'Show an icon on messages compressed with SMAZ.';
+      'Visa en ikon på meddelanden som komprimerats med SMAZ.';
 
   @override
   String get appSettings_notifications => 'Notifieringar';
@@ -1383,6 +1486,20 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get appSettings_notificationPermissionDenied =>
       'Tillåtelse för notifikationer nekad';
+
+  @override
+  String get appSettings_notificationsBlockedBrowser =>
+      'Blockerat i den här webbläsaren. Tillåt notifieringar för den här webbplatsen i webbläsarens inställningar';
+
+  @override
+  String get notificationHint_title => 'Få notifieringar om nya meddelanden';
+
+  @override
+  String get notificationHint_body =>
+      'Webbläsaren frågar om du vill tillåta notifieringar';
+
+  @override
+  String get notificationHint_turnOn => 'Slå på';
 
   @override
   String get appSettings_notificationsEnabled => 'Notifieringar aktiverade';
@@ -1881,27 +1998,27 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String contacts_groupCurrentMembers(int count) {
-    return 'Current members ($count)';
+    return 'Nuvarande medlemmar ($count)';
   }
 
   @override
-  String get contacts_groupAddContacts => 'Add contacts';
+  String get contacts_groupAddContacts => 'Lägg till kontakter';
 
   @override
   String contacts_groupRemoveMember(String name) {
-    return 'Remove $name from group';
+    return 'Ta bort $name från gruppen';
   }
 
   @override
   String contacts_groupAddMember(String name) {
-    return 'Add $name to group';
+    return 'Lägg till $name i gruppen';
   }
 
   @override
   String get contacts_lastSeenNow => 'nyss';
 
   @override
-  String get contacts_lastSeenNever => 'not heard yet';
+  String get contacts_lastSeenNever => 'inte hörd ännu';
 
   @override
   String contacts_lastSeenMinsAgo(int minutes) {
@@ -2026,6 +2143,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get channels_unmuteChannel => 'Slå på ljud för kanal';
+
+  @override
+  String get channels_markRead => 'Markera som läst';
+
+  @override
+  String get channels_markedRead => 'Kanalen markerad som läst';
+
+  @override
+  String get channels_markAllRead => 'Markera alla som lästa';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      'Markera alla kanaler som lästa? Detta kan inte ångras.';
 
   @override
   String get channels_deleteChannel => 'Ta bort kanal';
@@ -2202,6 +2332,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'Inte en MeshCore-QR-kod för kanal eller community';
 
   @override
+  String get channels_qrAddFailed =>
+      'Det gick inte att lägga till kanalen eller gå med i communityn';
+
+  @override
   String get channels_joinChannelTitle => 'Gå med i kanal';
 
   @override
@@ -2337,28 +2471,43 @@ class AppLocalizationsSv extends AppLocalizations {
   String get chat_messageDeleted => 'Meddelandet raderat';
 
   @override
-  String get chat_bookmark => 'Bookmark';
+  String get chat_bookmark => 'Bokmärke';
 
   @override
-  String get chat_removeBookmark => 'Remove bookmark';
+  String get chat_removeBookmark => 'Ta bort bokmärke';
 
   @override
-  String get chat_showBookmarks => 'Show bookmarks';
+  String get chat_showBookmarks => 'Visa bokmärken';
 
   @override
-  String get bookmarks_title => 'Bookmarks';
+  String get bookmarks_title => 'Bokmärken';
 
   @override
-  String get bookmarks_empty => 'No bookmarked messages';
+  String get bookmarks_empty => 'Inga bokmärkta meddelanden';
 
   @override
-  String get bookmarks_channel => 'Channel';
+  String get bookmarks_channel => 'Kanal';
 
   @override
-  String get bookmarks_contact => 'Contact';
+  String get bookmarks_contact => 'Kontakt';
 
   @override
-  String get bookmarks_remove => 'Remove bookmark';
+  String get bookmarks_remove => 'Ta bort bokmärke';
+
+  @override
+  String get bookmarks_removeConfirmTitle => 'Remove Bookmark';
+
+  @override
+  String get bookmarks_removeConfirmMessage =>
+      'Remove this message from your bookmarks?';
+
+  @override
+  String get bookmarks_removeSelectedConfirmTitle => 'Remove Bookmarks';
+
+  @override
+  String bookmarks_removeSelectedConfirmMessage(int count) {
+    return 'Remove $count messages from your bookmarks?';
+  }
 
   @override
   String get chat_selectMessages => 'Markera meddelanden';
@@ -2497,6 +2646,23 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get chat_reply => 'Svara';
+
+  @override
+  String get chat_resend => 'Skicka igen';
+
+  @override
+  String get chat_resendSelectedTitle => 'Resend messages?';
+
+  @override
+  String chat_resendSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Resend $count selected outgoing messages to this contact?',
+      one: 'Resend 1 selected outgoing message to this contact?',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get chat_addReaction => 'Lägg till reaktion';
@@ -2941,6 +3107,11 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get map_details => 'Detaljer';
+
+  @override
+  String map_contactRemoved(String name) {
+    return '$name togs bort från kontakter';
+  }
 
   @override
   String get map_noGps => 'Ingen GPS';
@@ -3480,6 +3651,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get common_clear => 'Rensa';
 
   @override
+  String get common_reset => 'Återställ';
+
+  @override
   String get common_clearSearch => 'Rensa sökning';
 
   @override
@@ -3902,7 +4076,7 @@ class AppLocalizationsSv extends AppLocalizations {
       'Ställjusteringsknappar för erfarna användare';
 
   @override
-  String get repeater_pathHashMode => 'Läge för rutthash';
+  String get repeater_pathHashMode => 'ID-hashstorlek';
 
   @override
   String get repeater_pathHashModeHelper =>
@@ -4914,6 +5088,56 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get neighbors_tabList => 'List';
+
+  @override
+  String get neighbors_tabMap => 'Map';
+
+  @override
+  String get neighbors_discoverTooltip => 'Send discovery request';
+
+  @override
+  String get neighbors_discoverySent =>
+      'Discovery request sent to the repeater.';
+
+  @override
+  String neighbors_discoveryFailed(String error) {
+    return 'Discovery failed: $error';
+  }
+
+  @override
+  String get neighbors_eraseTooltip => 'Erase all neighbors';
+
+  @override
+  String get neighbors_eraseConfirm =>
+      'This removes every neighbor from the repeater. They will reappear as adverts are heard.';
+
+  @override
+  String get neighbors_erased => 'All neighbors erased.';
+
+  @override
+  String neighbors_eraseFailed(String error) {
+    return 'Failed to erase neighbors: $error';
+  }
+
+  @override
+  String neighbors_fetchedOfTotal(int fetched, int total) {
+    return '$fetched of $total fetched';
+  }
+
+  @override
+  String get neighbors_retryRemaining => 'Retry remaining';
+
+  @override
+  String get neighbors_mapNoNeighborLocations =>
+      'No neighbors have a location to map.';
+
+  @override
+  String neighbors_mapHiddenWithoutLocation(int count) {
+    return '$count neighbors without location hidden.';
+  }
+
+  @override
   String get channelPath_title => 'Paketrutt';
 
   @override
@@ -5665,40 +5889,37 @@ class AppLocalizationsSv extends AppLocalizations {
       'MeshCore Open är inte igång. Öppna appen och skicka ditt svar igen.';
 
   @override
-  String get settings_exportBookmarks => 'Export bookmarks to Markdown';
+  String get export_messagesTitle => 'Meddelanden';
 
   @override
-  String get settings_exportBookmarksSubtitle =>
-      'Share or save bookmarked messages as a Markdown file.';
+  String get export_messagesDescription =>
+      'Bokmärkta meddelanden, sparade som en Markdown-fil.';
 
   @override
-  String get settings_exportBookmarksSuccess => 'Bookmarks exported.';
+  String get export_locationsTitle => 'Kontakters platser';
 
   @override
-  String get settings_exportBookmarksNoBookmarks => 'No bookmarks to export.';
+  String get export_locationsDescription =>
+      'Kontakter med känd plats, sparade som en GPX-fil för kartappar.';
 
   @override
-  String get settings_gpxExportRepeaters =>
-      'Exportera repeatrar/rumsservrar till GPX';
+  String get settings_exportBookmarks => 'Bokmärken';
 
   @override
-  String get settings_gpxExportRepeatersSubtitle =>
-      'Exporterar repeatrar/rumsservrar med position till en GPX-fil.';
+  String get settings_exportBookmarksSuccess => 'Bokmärken exporterade.';
 
   @override
-  String get settings_gpxExportContacts =>
-      'Exportera Companion-kontakter till GPX';
+  String get settings_exportBookmarksNoBookmarks =>
+      'Inga bokmärken att exportera.';
 
   @override
-  String get settings_gpxExportContactsSubtitle =>
-      'Exporterar Companion-enheter med position till en GPX-fil.';
+  String get settings_gpxExportRepeaters => 'Repeatrar och rum';
 
   @override
-  String get settings_gpxExportAll => 'Exportera alla kontakter till GPX';
+  String get settings_gpxExportContacts => 'Användare / Companions';
 
   @override
-  String get settings_gpxExportAllSubtitle =>
-      'Exporterar alla kontakter med en plats till GPX-fil.';
+  String get settings_gpxExportAll => 'Alla kontakter';
 
   @override
   String get settings_gpxExportSuccess => 'Har exporterat GPX-fil med framgång';
@@ -5753,58 +5974,60 @@ class AppLocalizationsSv extends AppLocalizations {
   String get contactsSettings_title => 'Kontaktinställningar';
 
   @override
-  String get contactsSettings_autoAddTitle => 'Automatisk upptäckt';
+  String get contactsSettings_autoAddTitle => 'Lägg till kontakter automatiskt';
 
   @override
-  String get contactsSettings_otherTitle =>
-      'Andra inställningar relaterade till kontakt';
+  String get contactsSettings_autoAddDescription =>
+      'Lägg till nyligen hörda noder av dessa typer i radions kontakter. Andra kan läggas till senare från Upptäckta kontakter.';
 
   @override
-  String get contactsSettings_autoAddUsersTitle =>
-      'Lägg till användare automatiskt';
+  String get contactsSettings_otherTitle => 'Kontaktlistgränser';
 
   @override
-  String get contactsSettings_autoAddUsersSubtitle =>
-      'Tillåt Companion-enheten att automatiskt lägga till upptäckta användare.';
+  String get contactsSettings_autoAddUsersTitle => 'Användare';
 
   @override
-  String get contactsSettings_autoAddRepeatersTitle =>
-      'Lägg till repeatrar automatiskt';
+  String get contactsSettings_autoAddRepeatersTitle => 'Repeatrar';
 
   @override
-  String get contactsSettings_autoAddRepeatersSubtitle =>
-      'Tillåt Companion-enheten att automatiskt lägga till upptäckta repeatrar.';
+  String get contactsSettings_autoAddRoomServersTitle => 'Rumsservrar';
 
   @override
-  String get contactsSettings_autoAddRoomServersTitle =>
-      'Lägg automatiskt till rumsservrar';
-
-  @override
-  String get contactsSettings_autoAddRoomServersSubtitle =>
-      'Tillåt Companion-enheten att automatiskt lägga till upptäckta rumsservrar.';
-
-  @override
-  String get contactsSettings_autoAddSensorsTitle =>
-      'Lägg till sensorer automatiskt';
-
-  @override
-  String get contactsSettings_autoAddSensorsSubtitle =>
-      'Tillåt Companion-enheten att automatiskt lägga till upptäckta sensorer.';
+  String get contactsSettings_autoAddSensorsTitle => 'Sensorer';
 
   @override
   String get contactsSettings_overwriteOldestTitle => 'Skriv över äldsta';
 
   @override
   String get contactsSettings_overwriteOldestSubtitle =>
-      'När kontaktlistan är full ersätts den äldsta icke-favoriterade kontakten.';
+      'När radions kontaktlista är full ersätts den äldsta kontakten som inte är en favorit.';
+
+  @override
+  String get contactsSettings_hopLimit => 'Hoppgräns';
+
+  @override
+  String contactsSettings_hopLimitOption(int hops) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hops,
+      locale: localeName,
+      other: '$hops',
+      one: '1 (endast direkt)',
+      zero: 'Ingen gräns',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contactsSettings_hopLimitSubtitle =>
+      'Radion lägger bara till kontakter automatiskt om de har färre hopp än detta värde. Alla sparas ändå i Upptäckta kontakter.';
 
   @override
   String get contactsSettings_evictDiscoveredContactsTitle =>
-      'Rensa upptäckta kontakter';
+      'Begränsa upptäckta kontakter';
 
   @override
   String contactsSettings_evictDiscoveredContactsSubtitle(int limit) {
-    return 'När detta är aktiverat tar appen bort de äldsta upptäckta kontakterna när listan över upptäckta kontakter når sin gräns på $limit poster.';
+    return 'Appen begränsar listan ”Upptäckta kontakter” till $limit poster. När gränsen nås tas äldre kontakter bort. Stäng av för att ta bort gränsen.';
   }
 
   @override
@@ -6140,7 +6363,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get background_serviceTitle => 'MeshCore körs';
 
   @override
-  String get background_serviceText => 'Håller BLE-anslutningen aktiv';
+  String get background_serviceText => 'Håller radion ansluten';
 
   @override
   String appSettings_translationModelDeleted(String name) {
@@ -6180,10 +6403,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get map_centerMap => 'Centrera kartan';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      'Web Bluetooth kräver en Chromium-baserad webbläsare.';
 
   @override
   String channels_communityShortId(String id) {
@@ -6336,11 +6555,11 @@ class AppLocalizationsSv extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'repeated $count times',
-      one: 'repeated once',
-      zero: 'no repeater heard',
+      other: 'upprepat $count gånger',
+      one: 'upprepat en gång',
+      zero: 'ingen repeater hörd',
     );
-    return 'Packet $number: $_temp0';
+    return 'Paket $number: $_temp0';
   }
 
   @override
@@ -6348,22 +6567,22 @@ class AppLocalizationsSv extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'repeated $count times',
-      one: 'repeated once',
-      zero: 'no repeater heard',
+      other: 'upprepat $count gånger',
+      one: 'upprepat en gång',
+      zero: 'ingen repeater hörd',
     );
-    return 'Recovery packet: $_temp0';
+    return 'Återställningspaket: $_temp0';
   }
 
   @override
-  String get imageSend_preparingPreview => 'Preparing preview…';
+  String get imageSend_preparingPreview => 'Förbereder förhandsvisning…';
 
   @override
-  String get imageSend_tryAnother => 'Try another version';
+  String get imageSend_tryAnother => 'Prova en annan version';
 
   @override
   String get imageSend_versionsHint =>
-      'Each version is reconstructed a little differently. Pick the one that looks most like your photo.';
+      'Varje version rekonstrueras lite olika. Välj den som liknar ditt foto mest.';
 
   @override
   String imageSend_versionLabel(int number) {
@@ -6375,8 +6594,8 @@ class AppLocalizationsSv extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count packets',
-      one: '1 packet',
+      other: '$count paket',
+      one: '1 paket',
     );
     return '$_temp0';
   }
@@ -7032,13 +7251,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settings_contactSettingsSaved => 'Kontaktinställningar sparade';
 
   @override
-  String get settings_batteryToggleHint =>
-      'Tryck för att växla mellan procent och spänning';
-
-  @override
-  String get settings_publicKeyCopyHint => 'Kopiera publik nyckel';
-
-  @override
   String get settings_locationClearHelper =>
       'Lämna båda fälten tomma för att ta bort din plats.';
 
@@ -7189,9 +7401,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get tcpSectionTitle => 'TCP / IP';
-
-  @override
   String get tcpConnectedToHeader => 'Ansluten till';
 
   @override
@@ -7210,6 +7419,11 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String neighbors_durationHours(int hours, int minutes) {
     return '$hours h $minutes min';
+  }
+
+  @override
+  String neighbors_durationDays(int days, int hours) {
+    return '${days}d ${hours}h';
   }
 
   @override
@@ -7370,27 +7584,47 @@ class AppLocalizationsSv extends AppLocalizations {
   String get messageFilter_enabled => 'Filtrera meddelanden';
 
   @override
-  String get messageFilter_enabledSubtitle => 'Gäller kanalmeddelanden';
+  String get messageFilter_filteringSection => 'Filtrering';
+
+  @override
+  String get messageFilter_enabledSubtitle =>
+      'Gäller alla kanaler om det inte stängs av i kanalens meny';
+
+  @override
+  String get messageFilter_info =>
+      'Döljer skräppost och upprepade meddelanden i kanaler. Körs bara i appen och påverkar inte din Companion-radio.';
 
   @override
   String get messageFilter_displayTitle => 'Filtrerade meddelanden';
 
   @override
-  String get messageFilter_displayPlaceholder => 'Visa en liten platshållare';
-
-  @override
   String get messageFilter_displayHide => 'Dölj helt';
 
   @override
-  String get messageFilter_displayHideHelp =>
-      'Dolda meddelanden finns kvar i listan Filtrerade meddelanden.';
+  String get messageFilter_displayHideSubtitle =>
+      'Dölj filtrerade meddelanden i stället för att visa en platshållare';
 
   @override
   String get messageFilter_rulesSection => 'Dina regler';
 
   @override
+  String messageFilter_rulesCount(int count) {
+    return 'Regler ($count)';
+  }
+
+  @override
+  String get messageFilter_rulesTitle => 'Regler';
+
+  @override
+  String get messageFilter_rulesHint =>
+      'Dölj meddelanden efter ord, fras eller avsändarnamn';
+
+  @override
+  String get messageFilter_rulesEmptyTitle => 'Inga regler ännu';
+
+  @override
   String get messageFilter_rulesEmpty =>
-      'Inga regler ännu. Lägg till ett ord, en fras eller ett avsändarnamn för att dölja matchande meddelanden.';
+      'Lägg till ett ord, en fras eller ett avsändarnamn för att dölja matchande meddelanden';
 
   @override
   String get messageFilter_addRule => 'Lägg till regel';
@@ -7435,6 +7669,68 @@ class AppLocalizationsSv extends AppLocalizations {
   String get messageFilter_ruleSaved => 'Regeln har sparats';
 
   @override
+  String messageFilter_rulesDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count regler raderade',
+      one: '1 regel raderad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get messageFilter_deleteRulesTitle => 'Radera regler?';
+
+  @override
+  String messageFilter_deleteRulesConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Radera $count regler från meddelandefiltret?',
+      one: 'Radera 1 regel från meddelandefiltret?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String messageFilter_rulesTurnedOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count regler aktiverade',
+      one: '1 regel aktiverad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String messageFilter_rulesTurnedOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count regler inaktiverade',
+      one: '1 regel inaktiverad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get messageFilter_searchRules => 'Sök i regler';
+
+  @override
+  String get messageFilter_rulesNoResults => 'Inga matchande regler';
+
+  @override
+  String get messageFilter_selectRules => 'Markera regler';
+
+  @override
+  String get messageFilter_turnOn => 'Aktivera';
+
+  @override
+  String get messageFilter_turnOff => 'Inaktivera';
+
+  @override
   String get messageFilter_automaticSection => 'Automatiskt';
 
   @override
@@ -7442,15 +7738,16 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get messageFilter_duplicatesSubtitle =>
-      'Samma meddelande skickas igen, eller av flera avsändare';
+      'Skickat igen av en person, eller av 3 eller fler personer';
 
   @override
-  String get messageFilter_repeatSends => 'Utskick som räknas som upprepning';
-
-  @override
-  String messageFilter_repeatSendsSubtitle(int count) {
-    return 'Dölj ett meddelande när samma avsändare skickar det $count gånger inom 10 minuter';
+  String messageFilter_repeatSendsCount(int count) {
+    return 'Utskick som räknas som upprepning: $count';
   }
+
+  @override
+  String get messageFilter_repeatSendsHint =>
+      'En person, varje utskick inom 10 minuter från det förra';
 
   @override
   String get messageFilter_repeatedCharacters => 'Upprepade tecken';
@@ -7460,19 +7757,26 @@ class AppLocalizationsSv extends AppLocalizations {
       'Långa följder av samma tecken, som ”aaaaaaaaaaaaaaaaaaaa”';
 
   @override
-  String get messageFilter_learning => 'Lär av tryck på Skräppost';
+  String get messageFilter_learning => 'Lär av skräppostanmälningar';
 
   @override
   String messageFilter_learningSubtitle(int spam, int notSpam) {
-    return '$spam skräppost- och $notSpam inte-skräppost-exempel';
+    return 'Markerade som skräppost: $spam, som inte skräppost: $notSpam';
   }
 
   @override
   String get messageFilter_resetLearning => 'Återställ inlärning';
 
   @override
+  String get messageFilter_resetLearningSubtitle =>
+      'Glöm allt som lärts från meddelanden markerade som skräppost och de senaste meddelandena';
+
+  @override
+  String get messageFilter_resetLearningNothing => 'Inget inlärt ännu';
+
+  @override
   String get messageFilter_resetLearningConfirm =>
-      'Glömma allt som lärts från dina tryck på Skräppost och Inte skräppost? Dina regler behålls.';
+      'Glömma allt som filtret har lärt sig? Dina regler behålls.';
 
   @override
   String messageFilter_filteredMessages(int count) {
@@ -7480,7 +7784,12 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get messageFilter_filteredMessagesEmpty => 'Inget har filtrerats.';
+  String get messageFilter_filteredMessagesSubtitle =>
+      'Lista över upp till 200 nyligen filtrerade meddelanden från alla kanaler';
+
+  @override
+  String get messageFilter_filteredMessagesEmpty =>
+      'Inga filtrerade meddelanden';
 
   @override
   String get messageFilter_ghostSingle =>
@@ -7643,15 +7952,15 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get chatCompression_title => 'Compression';
+  String get chatCompression_title => 'Komprimering';
 
   @override
   String chatCompression_label(String mode) {
-    return 'Compression: $mode';
+    return 'Komprimering: $mode';
   }
 
   @override
-  String get chatCompression_off => 'Off';
+  String get chatCompression_off => 'Av';
 
   @override
   String get chatCompression_smaz => 'SMAZ';
@@ -7660,83 +7969,956 @@ class AppLocalizationsSv extends AppLocalizations {
   String get chatCompression_cyr2lat => 'Cyr2Lat';
 
   @override
-  String get chatCompression_changeHint => 'Change compression for this chat';
-
-  @override
   String get chatCompression_sheetSubtitle =>
-      'Applies to messages you send in this chat. Saved on this phone.';
+      'Gäller meddelanden du skickar i den här chatten. Sparas på den här telefonen.';
 
   @override
   String get chatCompression_offDescription =>
-      'No compression. Sends your text exactly as typed. Every app can read it. Saves no bytes.';
+      'Ingen komprimering. Din text skickas exakt som du skrev den. Alla appar kan läsa den. Sparar inga byte.';
 
   @override
   String get chatCompression_smazDescription =>
-      'Lossless compression for short text. The recipient\'s app must support SMAZ; other apps show unreadable \"s:…\" text. Only used when it makes a message smaller, so not every message is compressed.';
+      'Förlustfri komprimering för kort text. Mottagarens app måste stödja SMAZ; andra appar visar oläsbar text som \"s:…\". Används bara när meddelandet blir mindre, så alla meddelanden komprimeras inte.';
 
   @override
   String get chatCompression_cyr2latDescription =>
-      'Not lossless. Swaps some Cyrillic letters for lookalike Latin ones (А→A, З→3) to save bytes. Readable in any app with no decoding, but the exact characters change, including your own sent messages here. Copying, search and technical text may be affected. Results depend on the chosen profile.';
+      'Inte förlustfri. Byter vissa kyrilliska bokstäver mot liknande latinska (А→A, З→3) för att spara byte. Läsbart i alla appar utan avkodning, men de exakta tecknen ändras, även i dina egna skickade meddelanden här. Kopiering, sökning och teknisk text kan påverkas. Resultatet beror på vald profil.';
 
   @override
-  String get chatCompression_profile => 'Cyr2Lat profile';
+  String get chatCompression_profile => 'Cyr2Lat-profil';
 
   @override
   String get chatCompression_noStorageId =>
-      'Can\'t change compression until this channel has synced from the radio.';
+      'Komprimering kan inte ändras förrän den här kanalen har synkroniserats från radion.';
 
   @override
   String get chatCompression_saveFailed =>
-      'Couldn\'t save the compression setting. Showing the saved setting.';
+      'Det gick inte att spara komprimeringsinställningen. Den sparade inställningen visas.';
 
   @override
-  String get messageMeta_smazCompressed => 'SMAZ compressed';
+  String get messageMeta_smazCompressed => 'SMAZ-komprimerad';
 
   @override
-  String get addContact_title => 'Add Contact';
+  String get addContact_title => 'Lägg till kontakt';
 
   @override
   String get addContact_infoBanner =>
-      'If you know the public key of someone you want to contact, you can add them manually without waiting for them to advert.';
+      'Om du känner till den publika nyckeln för någon du vill kontakta kan du lägga till dem manuellt utan att vänta på att de skickar en advert.';
 
   @override
-  String get addContact_contactType => 'Contact Type';
+  String get addContact_contactType => 'Kontakttyp';
 
   @override
-  String get addContact_name => 'Name';
+  String get addContact_name => 'Namn';
 
   @override
-  String get addContact_nameRequired => 'Please enter a name';
+  String get addContact_nameRequired => 'Ange ett namn';
 
   @override
-  String get addContact_publicKeyHex => 'Public Key (hex)';
+  String get addContact_publicKeyHex => 'Publik nyckel (hex)';
 
   @override
-  String get addContact_publicKeyRequired => 'Please enter a public key';
+  String get addContact_publicKeyRequired => 'Ange en publik nyckel';
 
   @override
   String get addContact_publicKeyInvalid =>
-      'Public key must be 64 hex characters (32 bytes)';
+      'Den publika nyckeln måste vara 64 hex-tecken (32 byte)';
 
   @override
   String get addContact_clipboardKeyLoaded =>
-      'Public key filled in. Choose a contact type, enter a name, and tap save.';
+      'Publik nyckel ifylld. Välj en kontakttyp, ange ett namn och tryck på spara.';
 
   @override
-  String get addContact_fromDiscovered => 'Add from Discovered Contacts';
+  String get addContact_fromDiscovered => 'Lägg till från upptäckta kontakter';
 
   @override
-  String get addContact_saveFailed => 'Failed to add contact.';
+  String get addContact_saveFailed => 'Det gick inte att lägga till kontakten.';
 
   @override
-  String get coordinateMap_title => 'Location';
+  String get coordinateMap_title => 'Plats';
 
   @override
-  String get coordinate_copyLocation => 'Copy location';
+  String get coordinate_copyLocation => 'Kopiera plats';
 
   @override
-  String get coordinate_openInMaps => 'Open in maps';
+  String get coordinate_openInMaps => 'Öppna i kartor';
 
   @override
-  String get coordinate_copied => 'Location copied';
+  String get coordinate_copied => 'Plats kopierad';
+
+  @override
+  String get chess_menuGames => 'Schackpartier';
+
+  @override
+  String chess_menuGamesCount(int count) {
+    return 'Schackpartier ($count)';
+  }
+
+  @override
+  String get chess_sheetTitle => 'Schack';
+
+  @override
+  String get chess_sectionNewGame => 'Nytt parti';
+
+  @override
+  String get chess_sectionYourGames => 'Dina partier';
+
+  @override
+  String get chess_sectionInvites => 'Öppna inbjudningar';
+
+  @override
+  String get chess_sectionLive => 'Pågående partier';
+
+  @override
+  String get chess_sectionFinished => 'Avslutade';
+
+  @override
+  String get chess_newChallenge => 'Utmana någon';
+
+  @override
+  String get chess_newChallengeSubtitle =>
+      'Välj någon som nyligen hörts på den här kanalen';
+
+  @override
+  String get chess_newOpenInvite => 'Skicka en öppen inbjudan';
+
+  @override
+  String get chess_newOpenInviteSubtitle =>
+      'Vem som helst på den här kanalen kan acceptera';
+
+  @override
+  String get chess_emptyTitle => 'Inga partier ännu';
+
+  @override
+  String get chess_emptySubtitle =>
+      'Utmana någon eller skicka en öppen inbjudan. Alla på kanalen kan titta på.';
+
+  @override
+  String chess_vs(String white, String black) {
+    return '$white mot $black';
+  }
+
+  @override
+  String get chess_unknownPlayer => 'Okänd';
+
+  @override
+  String chess_rowChallenge(String inviter, String target) {
+    return '$inviter utmanade $target';
+  }
+
+  @override
+  String get chess_rowYourOpenInvite => 'Din öppna inbjudan';
+
+  @override
+  String chess_rowYourChallenge(String name) {
+    return 'Du utmanade $name';
+  }
+
+  @override
+  String chess_rowInviteFrom(String name) {
+    return 'Parti med $name';
+  }
+
+  @override
+  String get chess_rowStarting => 'Väntar på att partiet ska starta';
+
+  @override
+  String chess_rowMoveTurn(int number, String turn) {
+    return 'Drag $number · $turn';
+  }
+
+  @override
+  String chess_rowOpenInvite(String name) {
+    return '$name söker ett parti';
+  }
+
+  @override
+  String chess_rowChallengedYou(String name) {
+    return '$name utmanade dig';
+  }
+
+  @override
+  String chess_rowInviteDetails(String deadline) {
+    return 'Tid per drag: $deadline';
+  }
+
+  @override
+  String get chess_accept => 'Acceptera';
+
+  @override
+  String get chess_decline => 'Avböj';
+
+  @override
+  String get chess_remove => 'Ta bort';
+
+  @override
+  String get chess_cancelInvite => 'Dra tillbaka inbjudan';
+
+  @override
+  String get chess_cancelInviteTitle => 'Dra tillbaka den här inbjudan?';
+
+  @override
+  String get chess_sendFailed =>
+      'Det gick inte att skicka. Kontrollera radioanslutningen.';
+
+  @override
+  String chess_challengeSent(String name) {
+    return 'Utmaning skickad till $name';
+  }
+
+  @override
+  String get chess_inviteSent => 'Öppen inbjudan skickad';
+
+  @override
+  String get chess_pickOpponent => 'Vem vill du utmana?';
+
+  @override
+  String get chess_noRecentSenders =>
+      'Ingen har skrivit på den här kanalen nyligen.';
+
+  @override
+  String get chess_deadlineLabel => 'Tid per drag';
+
+  @override
+  String get chess_deadlineNone => 'Ingen gräns';
+
+  @override
+  String get chess_deadline15m => '15 minuter';
+
+  @override
+  String get chess_deadline1h => '1 timme';
+
+  @override
+  String get chess_deadline6h => '6 timmar';
+
+  @override
+  String get chess_deadline1d => '1 dag';
+
+  @override
+  String get chess_deadline3d => '3 dagar';
+
+  @override
+  String get chess_colourLabel => 'Din färg';
+
+  @override
+  String get chess_colourRandom => 'Slumpmässig';
+
+  @override
+  String get chess_colourWhite => 'Vit';
+
+  @override
+  String get chess_colourBlack => 'Svart';
+
+  @override
+  String get chess_sendChallenge => 'Skicka utmaning';
+
+  @override
+  String get chess_postInvite => 'Skicka inbjudan';
+
+  @override
+  String get chess_gameGone => 'Det här partiet finns inte längre.';
+
+  @override
+  String chess_playerYou(String name) {
+    return '$name (du)';
+  }
+
+  @override
+  String get chess_toMoveChip => 'Vid draget';
+
+  @override
+  String get chess_statusYourMove => 'Din tur';
+
+  @override
+  String chess_statusWaiting(String name) {
+    return 'Väntar på $name';
+  }
+
+  @override
+  String chess_statusToMove(String name) {
+    return '$name är vid draget';
+  }
+
+  @override
+  String chess_statusTimeLeft(String time) {
+    return '$time kvar för det här draget';
+  }
+
+  @override
+  String get chess_statusOverdue => 'Tiden för det här draget har gått ut';
+
+  @override
+  String chess_statusDrawOffered(String name) {
+    return '$name erbjuder remi';
+  }
+
+  @override
+  String get chess_statusUnknownPosition => 'Brädet visas vid nästa drag.';
+
+  @override
+  String get chess_statusUnverified =>
+      'Spelarna är inte bekräftade ännu. Be om en uppdatering för att kontrollera dem.';
+
+  @override
+  String get chess_statusPlayersUnchecked =>
+      'Spelare ej bekräftade: den här telefonen hörde inte inbjudan.';
+
+  @override
+  String get chess_statusMoveUnconfirmed =>
+      'Ditt drag kanske inte gick iväg. Tryck på ”Be om uppdatering” för att skicka det igen.';
+
+  @override
+  String get chess_actionResign => 'Ge upp';
+
+  @override
+  String get chess_actionOfferDraw => 'Erbjud remi';
+
+  @override
+  String get chess_actionAcceptDraw => 'Acceptera remi';
+
+  @override
+  String get chess_actionClaimTimeout => 'Kräv vinst på tid';
+
+  @override
+  String get chess_actionNudge => 'Be om uppdatering';
+
+  @override
+  String get chess_actionNudgeTooltip =>
+      'Be spelarna skicka det senaste draget igen';
+
+  @override
+  String get chess_resignConfirmTitle => 'Ge upp partiet?';
+
+  @override
+  String get chess_resignConfirmBody => 'Din motståndare vinner.';
+
+  @override
+  String get chess_movesTitle => 'Drag';
+
+  @override
+  String get chess_noMovesYet => 'Inga drag ännu';
+
+  @override
+  String get chess_movesMissed => '(missat)';
+
+  @override
+  String get chess_promoteTitle => 'Förvandla till';
+
+  @override
+  String get chess_pieceQueen => 'Dam';
+
+  @override
+  String get chess_pieceRook => 'Torn';
+
+  @override
+  String get chess_pieceBishop => 'Löpare';
+
+  @override
+  String get chess_pieceKnight => 'Springare';
+
+  @override
+  String get chess_pieceKing => 'Kung';
+
+  @override
+  String get chess_piecePawn => 'Bonde';
+
+  @override
+  String chess_squareWhitePiece(String square, String piece) {
+    return '$square: $piece, vit';
+  }
+
+  @override
+  String chess_squareBlackPiece(String square, String piece) {
+    return '$square: $piece, svart';
+  }
+
+  @override
+  String get chess_resultDraw => 'Remi';
+
+  @override
+  String chess_resultWon(String name) {
+    return '$name vann';
+  }
+
+  @override
+  String chess_resultWithReason(String result, String reason) {
+    return '$result · $reason';
+  }
+
+  @override
+  String get chess_endCheckmate => 'Schackmatt';
+
+  @override
+  String get chess_endResignation => 'Uppgivning';
+
+  @override
+  String get chess_endTimeout => 'På tid';
+
+  @override
+  String get chess_endDrawAgreed => 'Remi överenskommen';
+
+  @override
+  String get chess_endStalemate => 'Patt';
+
+  @override
+  String get chess_endInsufficient => 'För få pjäser för matt';
+
+  @override
+  String get chess_endFiftyMoves => '50-dragsregeln';
+
+  @override
+  String get chess_endRepetition => 'Upprepning';
+
+  @override
+  String get chess_endCancelled => 'Inbjudan tillbakadragen';
+
+  @override
+  String get chess_endDeclined => 'Utmaning avböjd';
+
+  @override
+  String get chess_endExpired => 'Inbjudan har gått ut';
+
+  @override
+  String get chess_endTaken => 'Någon annan accepterade först';
+
+  @override
+  String chess_timeMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String chess_timeHours(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String chess_timeDays(int days, int hours) {
+    return '$days d $hours h';
+  }
+
+  @override
+  String get chess_notificationSender => 'Schack';
+
+  @override
+  String chess_notifyChallenge(String name) {
+    return '$name utmanade dig på ett parti';
+  }
+
+  @override
+  String chess_notifyAccepted(String name) {
+    return '$name accepterade ditt parti';
+  }
+
+  @override
+  String chess_notifyAcceptedYourMove(String name) {
+    return '$name accepterade ditt parti. Du spelar vit, och det är ditt drag.';
+  }
+
+  @override
+  String chess_notifyDeclined(String name) {
+    return '$name avböjde din utmaning';
+  }
+
+  @override
+  String get chess_notifyTaken => 'Någon annan accepterade partiet först';
+
+  @override
+  String get chess_notifyGameStartedYourMove =>
+      'Ditt parti har startat. Du spelar vit, och det är ditt drag.';
+
+  @override
+  String chess_notifyYourMove(String name, String move) {
+    return '$name spelade $move. Din tur.';
+  }
+
+  @override
+  String chess_notifyGameOver(String name) {
+    return 'Ditt parti med $name är slut';
+  }
+
+  @override
+  String chess_notifyResigned(String name) {
+    return '$name gav upp. Du vinner.';
+  }
+
+  @override
+  String chess_notifyDrawOffered(String name) {
+    return '$name erbjuder remi';
+  }
+
+  @override
+  String chess_notifyDrawAccepted(String name) {
+    return '$name accepterade remin';
+  }
+
+  @override
+  String chess_notifyTimeout(String name) {
+    return '$name krävde vinst på tid';
+  }
+
+  @override
+  String get messageUrlImageLoadFailed => 'Unable to load image';
+
+  @override
+  String get repeater_accessRegionsTitle => 'Access and regions';
+
+  @override
+  String get repeater_aclAdd => 'Add companion';
+
+  @override
+  String get repeater_aclAddAction => 'Add companion';
+
+  @override
+  String get repeater_aclEmpty => 'No companions in the ACL';
+
+  @override
+  String get repeater_aclInvalidPubkey =>
+      'Enter the full public key (64 hex characters)';
+
+  @override
+  String repeater_aclLoadFailed(String error) {
+    return 'Could not load the ACL: $error';
+  }
+
+  @override
+  String get repeater_aclLoadHint =>
+      'Tap refresh to load the ACL from the repeater';
+
+  @override
+  String get repeater_aclManualAdd => 'Add';
+
+  @override
+  String get repeater_aclManualEntry => 'Public key';
+
+  @override
+  String get repeater_aclManualEntryHelper =>
+      'Full public key in hex (64 characters)';
+
+  @override
+  String get repeater_aclNoCompanionsFound => 'No companions found';
+
+  @override
+  String get repeater_aclRefresh => 'Refresh ACL';
+
+  @override
+  String repeater_aclRemoveAction(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String repeater_aclRemoveConfirmMessage(String name) {
+    return 'Remove $name from the ACL?';
+  }
+
+  @override
+  String get repeater_aclRemoveConfirmTitle => 'Remove from ACL';
+
+  @override
+  String get repeater_aclRemoveTooltip => 'Remove from ACL';
+
+  @override
+  String get repeater_aclRole => 'Role';
+
+  @override
+  String get repeater_aclRoleAdmin => 'Admin';
+
+  @override
+  String get repeater_aclRoleGuest => 'Guest';
+
+  @override
+  String get repeater_aclRoleReadOnly => 'Read-only';
+
+  @override
+  String get repeater_aclRoleReadWrite => 'Read-write';
+
+  @override
+  String get repeater_aclScreenTitle => 'Access control list';
+
+  @override
+  String get repeater_aclSearch => 'Search companions';
+
+  @override
+  String get repeater_aclTileSubtitle =>
+      'Companions allowed to log in to this repeater';
+
+  @override
+  String get repeater_aclTitle => 'Access control';
+
+  @override
+  String get repeater_aclUnknownNode => 'Unknown node';
+
+  @override
+  String get repeater_cliCommandCopied => 'Command copied';
+
+  @override
+  String get repeater_cliResendCommand => 'Resend command';
+
+  @override
+  String get repeater_regionsAdd => 'Add region';
+
+  @override
+  String get repeater_regionsAddAction => 'Add region';
+
+  @override
+  String get repeater_regionsDefault => 'Default region';
+
+  @override
+  String get repeater_regionsDefaultHelper =>
+      'Scope used for this repeater\'s own traffic';
+
+  @override
+  String get repeater_regionsDefaultNone => 'None';
+
+  @override
+  String get repeater_regionsEmpty => 'No regions defined';
+
+  @override
+  String get repeater_regionsFloodAllowed => 'Flood allowed';
+
+  @override
+  String get repeater_regionsFloodAllowTooltip => 'Allow flooding';
+
+  @override
+  String get repeater_regionsFloodDenied => 'Flood denied';
+
+  @override
+  String get repeater_regionsFloodDenyTooltip => 'Deny flooding';
+
+  @override
+  String get repeater_regionsHome => 'Home region';
+
+  @override
+  String get repeater_regionsHomeHelper =>
+      'Where this repeater sits in the region tree';
+
+  @override
+  String repeater_regionsLoadFailed(String error) {
+    return 'Could not load regions: $error';
+  }
+
+  @override
+  String get repeater_regionsLoadHint =>
+      'Tap refresh to load regions from the repeater';
+
+  @override
+  String get repeater_regionsRefresh => 'Refresh regions';
+
+  @override
+  String repeater_regionsRemoveAction(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String repeater_regionsRemoveConfirmMessage(String name) {
+    return 'Remove $name from the repeater?';
+  }
+
+  @override
+  String get repeater_regionsRemoveConfirmTitle => 'Remove region';
+
+  @override
+  String get repeater_regionsRemoveTooltip => 'Remove region';
+
+  @override
+  String get repeater_regionsScreenTitle => 'Repeater regions';
+
+  @override
+  String get repeater_regionsTileSubtitle =>
+      'Flood regions and home region for this repeater';
+
+  @override
+  String get repeater_regionsTitle => 'Regions';
+
+  @override
+  String get repeater_regionsWildcard => 'Unscoped (*)';
+
+  @override
+  String get repeater_startOta => 'Starta OTA';
+
+  @override
+  String get repeater_startOtaConfirm =>
+      'Detta sätter repeatern i OTA-läge. Fortsätt?';
+
+  @override
+  String get repeater_startOtaSubtitle => 'Detta sätter repeatern i OTA-läge';
+
+  @override
+  String deviceInfo_lastConnectedAgo(String time) {
+    return 'Senast ansluten $time';
+  }
+
+  @override
+  String get deviceInfo_lastConnectedJustNow => 'Senast ansluten precis nu';
+
+  @override
+  String get deviceInfo_storage => 'Lagring';
+
+  @override
+  String deviceInfo_storageOf(String total) {
+    return '/ ${total}KB';
+  }
+
+  @override
+  String deviceInfo_ofMax(String max) {
+    return '/ $max';
+  }
+
+  @override
+  String deviceInfo_volts(String volts) {
+    return '${volts}V';
+  }
+
+  @override
+  String get deviceInfo_device => 'Enhet';
+
+  @override
+  String get deviceInfo_model => 'Modell';
+
+  @override
+  String get deviceInfo_buildDate => 'Byggdatum';
+
+  @override
+  String get deviceInfo_runningSince => 'Igång sedan';
+
+  @override
+  String get deviceInfo_radioClock => 'Radions klocka';
+
+  @override
+  String deviceInfo_clockBehind(String duration) {
+    return '$duration efter';
+  }
+
+  @override
+  String deviceInfo_clockAhead(String duration) {
+    return '$duration före';
+  }
+
+  @override
+  String get deviceInfo_clockInSync => 'Synkad';
+
+  @override
+  String get deviceInfo_connection => 'Anslutning';
+
+  @override
+  String get deviceInfo_link => 'Anslutningstyp';
+
+  @override
+  String get deviceInfo_connectedSince => 'Ansluten sedan';
+
+  @override
+  String get deviceInfo_lastConnected => 'Senast ansluten';
+
+  @override
+  String get deviceInfo_signal => 'Signal';
+
+  @override
+  String get deviceInfo_signalUpdated => 'Uppdateras var 10s';
+
+  @override
+  String deviceInfo_dbm(int dbm) {
+    return '$dbm dBm';
+  }
+
+  @override
+  String get deviceInfo_blePin => 'Bluetooth-PIN';
+
+  @override
+  String get deviceInfo_pinFixed => 'Fast';
+
+  @override
+  String get deviceInfo_pinNotFixed => 'Inte fast';
+
+  @override
+  String get deviceInfo_pinNotFixedHint => 'Slumpmässig eller 123456';
+
+  @override
+  String get deviceInfo_reportPinNotFixed =>
+      'Inte fast (slumpmässig eller standard)';
+
+  @override
+  String get deviceInfo_locationSet => 'Angiven';
+
+  @override
+  String get deviceInfo_locationNotSet => 'Inte angiven';
+
+  @override
+  String get deviceInfo_showPin => 'Visa PIN';
+
+  @override
+  String get deviceInfo_hidePin => 'Dölj PIN';
+
+  @override
+  String get deviceInfo_frequency => 'Frekvens';
+
+  @override
+  String deviceInfo_khz(String khz) {
+    return '$khz kHz';
+  }
+
+  @override
+  String get deviceInfo_txPower => 'TX-effekt';
+
+  @override
+  String get deviceInfo_hashSize => 'Hashstorlek';
+
+  @override
+  String get deviceInfo_repeat => 'Repetering';
+
+  @override
+  String get deviceInfo_on => 'På';
+
+  @override
+  String get deviceInfo_off => 'Av';
+
+  @override
+  String get deviceInfo_airtimeDescription => 'Totalt sedan radion startade';
+
+  @override
+  String get deviceInfo_privacy => 'Sekretess';
+
+  @override
+  String get deviceInfo_transmit => 'Sändning';
+
+  @override
+  String get deviceInfo_receive => 'Mottagning';
+
+  @override
+  String get deviceInfo_telemetryDescription =>
+      'Från din radio, uppdateras när sidan öppnas eller läses in igen';
+
+  @override
+  String get deviceInfo_asText => 'Som text';
+
+  @override
+  String get deviceInfo_viewAsText => 'Visa som text';
+
+  @override
+  String get deviceInfo_copied => 'Enhetsinformation kopierad';
+
+  @override
+  String get deviceInfo_saved => 'Enhetsinformation sparad';
+
+  @override
+  String get deviceInfo_reportGenerated => 'Skapad';
+
+  @override
+  String get deviceInfo_protocolVersion => 'Protokollversion';
+
+  @override
+  String get deviceInfo_customVars => 'Anpassade variabler';
+
+  @override
+  String get deviceInfo_maxTxPower => 'Max TX-effekt';
+
+  @override
+  String get deviceInfo_noiseFloor => 'Brusgolv';
+
+  @override
+  String get deviceInfo_lastRssi => 'Senaste RSSI';
+
+  @override
+  String get deviceInfo_lastSnr => 'Senaste SNR';
+
+  @override
+  String deviceInfo_db(String db) {
+    return '$db dB';
+  }
+
+  @override
+  String deviceInfo_durationDays(int days, int hours) {
+    return '$days d $hours h';
+  }
+
+  @override
+  String deviceInfo_durationHours(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String deviceInfo_durationMinutes(int minutes, int seconds) {
+    return '$minutes min $seconds s';
+  }
+
+  @override
+  String deviceInfo_durationSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String deviceInfo_forDays(int days, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dagar',
+      one: '1 dag',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours timmar',
+      one: '1 timme',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String deviceInfo_forDaysOnly(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dagar',
+      one: '1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours timmar',
+      one: '1 timme',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String deviceInfo_forSeconds(int seconds) {
+    return '$seconds sek';
+  }
+
+  @override
+  String deviceInfo_dayTime(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String deviceInfo_valueWithDetail(String value, String detail) {
+    return '$value ($detail)';
+  }
+
+  @override
+  String get deviceInfo_app => 'App';
+
+  @override
+  String get shareContact_title => 'Dela kontakt';
+
+  @override
+  String get shareContact_scanHint => 'Skanna för att lägga till kontakten';
+
+  @override
+  String get shareContact_copyKey => 'Kopiera nyckel';
+
+  @override
+  String get shareContact_shareFailed => 'Det gick inte att dela kontakten';
+
+  @override
+  String get shareContact_info =>
+      'För att chatta direkt med någon måste ni ha varandra bland era kontakter.';
 }

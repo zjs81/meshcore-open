@@ -4,9 +4,8 @@ import 'package:provider/provider.dart';
 import '../connector/meshcore_connector.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
-import '../screens/scanner_screen.dart';
+import '../screens/connect_screen.dart';
 import '../screens/settings_screen.dart';
-import '../screens/usb_screen.dart';
 import '../storage/last_radio_store.dart';
 import '../theme/theme_icons.dart';
 import '../utils/dialog_utils.dart';
@@ -42,13 +41,14 @@ class _ConnectSheet extends StatelessWidget {
   void _chooseRadio(BuildContext context, LastRadio? lastRadio) {
     Navigator.of(context).pop();
     if (!hostContext.mounted) return;
-    final usb =
-        PlatformInfo.isWeb ||
-        (lastRadio?.transport == LastRadio.transportUsb &&
-            PlatformInfo.supportsUsbSerial);
+    final transport = switch (lastRadio?.transport) {
+      LastRadio.transportUsb => MeshCoreTransportType.usb,
+      LastRadio.transportTcp => MeshCoreTransportType.tcp,
+      _ => MeshCoreTransportType.bluetooth,
+    };
     Navigator.of(hostContext).push(
       MaterialPageRoute(
-        builder: (_) => usb ? const UsbScreen() : const ScannerScreen(),
+        builder: (_) => ConnectScreen(initialTransport: transport),
       ),
     );
   }
@@ -112,7 +112,8 @@ class _ConnectSheet extends StatelessWidget {
   }
 }
 
-/// Compact Connect button for app bars and read-only bars.
+/// Compact Connect button for app bars and read-only bars. While a connect
+/// or an automatic reconnect is under way it says so instead.
 class ConnectButton extends StatelessWidget {
   /// Icon only, for narrow app bars.
   final bool iconOnly;
@@ -121,6 +122,12 @@ class ConnectButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final reconnecting = context.select<MeshCoreConnector, bool>(
+      (connector) =>
+          connector.state == MeshCoreConnectionState.connecting ||
+          connector.isAutoReconnectScheduled,
+    );
+    if (reconnecting) return _ReconnectingChip(compact: iconOnly);
     final label = context.l10n.common_connect;
     if (iconOnly) {
       return IconButton(
@@ -138,6 +145,66 @@ class ConnectButton extends StatelessWidget {
       icon: const Icon(Icons.link, size: 20),
       label: Text(label),
       onPressed: () => showConnectSheet(context),
+    );
+  }
+}
+
+class _ReconnectingChip extends StatelessWidget {
+  final bool compact;
+
+  const _ReconnectingChip({required this.compact});
+
+  @override
+  Widget build(BuildContext context) {
+    final label = context.l10n.appBar_reconnecting;
+    final scheme = Theme.of(context).colorScheme;
+    const spinner = SizedBox.square(
+      dimension: 18,
+      child: CircularProgressIndicator(strokeWidth: 2.5),
+    );
+    return Semantics(
+      container: true,
+      button: true,
+      child: Tooltip(
+        message: label,
+        // The visible label already names it for screen readers.
+        excludeFromSemantics: !compact,
+        // Filled like the Connect button it replaces, so it stays readable
+        // over a chat background.
+        child: Material(
+          color: scheme.surfaceContainerHigh,
+          shape: const StadiumBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => showConnectSheet(context),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    spinner,
+                    if (!compact) ...[
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.labelLarge
+                              ?.copyWith(color: scheme.onSurfaceVariant),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

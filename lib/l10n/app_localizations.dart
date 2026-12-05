@@ -409,12 +409,6 @@ abstract class AppLocalizations {
   /// **'—'**
   String get common_notAvailable;
 
-  /// No description provided for @common_voltageValue.
-  ///
-  /// In en, this message translates to:
-  /// **'{volts} V'**
-  String common_voltageValue(String volts);
-
   /// No description provided for @common_percentValue.
   ///
   /// In en, this message translates to:
@@ -433,12 +427,6 @@ abstract class AppLocalizations {
   /// **'Interval'**
   String get common_interval;
 
-  /// No description provided for @scanner_title.
-  ///
-  /// In en, this message translates to:
-  /// **'MeshCore Open'**
-  String get scanner_title;
-
   /// No description provided for @connectionChoiceUsbLabel.
   ///
   /// In en, this message translates to:
@@ -456,12 +444,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'TCP'**
   String get connectionChoiceTcpLabel;
-
-  /// No description provided for @tcpScreenTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect over TCP'**
-  String get tcpScreenTitle;
 
   /// No description provided for @tcpHostLabel.
   ///
@@ -486,18 +468,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'5000'**
   String get tcpPortHint;
-
-  /// No description provided for @tcpStatus_notConnected.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter endpoint and connect'**
-  String get tcpStatus_notConnected;
-
-  /// No description provided for @tcpStatus_connectingTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Connecting to {endpoint}...'**
-  String tcpStatus_connectingTo(String endpoint);
 
   /// No description provided for @tcpErrorHostRequired.
   ///
@@ -529,12 +499,6 @@ abstract class AppLocalizations {
   /// **'TCP connection failed: {error}'**
   String tcpConnectionFailed(String error);
 
-  /// No description provided for @usbScreenTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect over USB'**
-  String get usbScreenTitle;
-
   /// No description provided for @usbScreenSubtitle.
   ///
   /// In en, this message translates to:
@@ -558,6 +522,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No USB devices found. Plug one in and refresh.'**
   String get usbScreenEmptyState;
+
+  /// No description provided for @usbScreenEmptyStateAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'No USB devices found. Plug one in and it shows up here.'**
+  String get usbScreenEmptyStateAuto;
 
   /// No description provided for @usbErrorPermissionDenied.
   ///
@@ -636,18 +606,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Web Serial Device'**
   String get usbFallbackDeviceName;
-
-  /// No description provided for @usbStatus_notConnected.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a USB device'**
-  String get usbStatus_notConnected;
-
-  /// No description provided for @usbStatus_connecting.
-  ///
-  /// In en, this message translates to:
-  /// **'Connecting to USB device...'**
-  String get usbStatus_connecting;
 
   /// No description provided for @usbStatus_searching.
   ///
@@ -733,17 +691,17 @@ abstract class AppLocalizations {
   /// **'Please turn on Bluetooth to scan for devices'**
   String get scanner_bluetoothOffMessage;
 
-  /// No description provided for @scanner_chromeRequired.
+  /// Web only: title on Connect a radio when the browser can't connect a radio: it has neither Web Bluetooth nor Web Serial, or its Web Bluetooth can't be used and it has no Web Serial.
   ///
   /// In en, this message translates to:
-  /// **'Chrome Browser Required'**
-  String get scanner_chromeRequired;
+  /// **'This browser can\'t connect to a radio'**
+  String get scanner_browserCannotConnect;
 
-  /// No description provided for @scanner_chromeRequiredMessage.
+  /// Web only: what to use when the browser cannot connect to a radio. Chrome, Edge, Android, HTTPS and MeshCore Open are names.
   ///
   /// In en, this message translates to:
-  /// **'This web application requires Google Chrome or a Chromium-based browser for Bluetooth support.'**
-  String get scanner_chromeRequiredMessage;
+  /// **'Open this page over HTTPS in Chrome or Edge on a computer, or in Chrome on Android. Or use the MeshCore Open app.'**
+  String get scanner_browserCannotConnectMessage;
 
   /// No description provided for @scanner_enableBluetooth.
   ///
@@ -775,11 +733,29 @@ abstract class AppLocalizations {
   /// **'Affiliate link: each purchase supports MeshCore Open.'**
   String get scanner_getNodeDisclosure;
 
-  /// No description provided for @scanner_bluetoothWebUnsupported.
+  /// Web only: title in the Bluetooth tab when the browser has Web Serial but cannot use Web Bluetooth (switched off by a flag or a policy, or no Bluetooth adapter).
   ///
   /// In en, this message translates to:
-  /// **'Bluetooth isn\'t available in the browser. Connect over USB instead.'**
+  /// **'Bluetooth isn\'t available in this browser or on this device. Connect over USB instead.'**
   String get scanner_bluetoothWebUnsupported;
+
+  /// Web Bluetooth: the radio did not answer the connection within 15 seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from the radio. Make sure it is on, in range and not connected to another device. If it was paired with this device before, remove it from the system\'s Bluetooth settings and try again.'**
+  String get scanner_webNoAnswer;
+
+  /// Web Bluetooth: pairing with the radio was cancelled, failed or took longer than 60 seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing didn\'t finish. Try again and enter the radio\'s PIN when the system asks for it.'**
+  String get scanner_webPairingFailed;
+
+  /// Web Bluetooth: the browser no longer knows the radio picked earlier (Chrome on macOS forgets it once the link is down if it has not heard it advertise for 3 minutes), so only a new Scan finds it.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser lost track of the radio. Tap Scan and pick it again.'**
+  String get scanner_webPickAgain;
 
   /// No description provided for @device_quickSwitch.
   ///
@@ -817,16 +793,16 @@ abstract class AppLocalizations {
   /// **'Notifications, messaging, and map preferences'**
   String get settings_appSettingsSubtitle;
 
-  /// No description provided for @settings_export.
+  /// No description provided for @settings_exportData.
   ///
   /// In en, this message translates to:
-  /// **'Export'**
-  String get settings_export;
+  /// **'Export Data'**
+  String get settings_exportData;
 
   /// No description provided for @settings_exportSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Export contacts and repeaters as GPX'**
+  /// **'Bookmarks and contact locations'**
   String get settings_exportSubtitle;
 
   /// No description provided for @backupRestore_title.
@@ -835,35 +811,35 @@ abstract class AppLocalizations {
   /// **'Backup & Restore'**
   String get backupRestore_title;
 
-  /// No description provided for @backupRestore_subtitle.
+  /// No description provided for @backupRestore_backupSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Save or restore app data and radio settings'**
-  String get backupRestore_subtitle;
+  /// **'Save app data and radio settings to a file'**
+  String get backupRestore_backupSubtitle;
 
-  /// No description provided for @backupRestore_import.
+  /// No description provided for @backupRestore_restoreTitle.
   ///
   /// In en, this message translates to:
-  /// **'Import'**
-  String get backupRestore_import;
+  /// **'Restore Backup'**
+  String get backupRestore_restoreTitle;
 
-  /// No description provided for @backupRestore_selectImportFile.
+  /// No description provided for @backupRestore_restoreSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Import File'**
-  String get backupRestore_selectImportFile;
+  /// **'Load app data and radio settings from a file'**
+  String get backupRestore_restoreSubtitle;
 
-  /// No description provided for @backupRestore_password.
+  /// No description provided for @backupRestore_backupWarning.
   ///
   /// In en, this message translates to:
-  /// **'Password (optional)'**
-  String get backupRestore_password;
+  /// **'Backups can include your radio\'s private key, channel keys, message history, saved passwords and API keys. Keep the file somewhere safe.'**
+  String get backupRestore_backupWarning;
 
-  /// No description provided for @backupRestore_passwordHelp.
+  /// No description provided for @backupRestore_passwordOptional.
   ///
   /// In en, this message translates to:
-  /// **'A password encrypts the file. Blank saves plaintext that may include private/channel keys, history, and credentials.'**
-  String get backupRestore_passwordHelp;
+  /// **'Optional: a password encrypts the file. Without one, the file is saved as plaintext.'**
+  String get backupRestore_passwordOptional;
 
   /// No description provided for @backupRestore_importUnavailable.
   ///
@@ -871,23 +847,35 @@ abstract class AppLocalizations {
   /// **'Check the password or choose a supported backup file.'**
   String get backupRestore_importUnavailable;
 
-  /// No description provided for @backupRestore_items.
+  /// No description provided for @backupRestore_unsupportedFile.
   ///
   /// In en, this message translates to:
-  /// **'Backup and restore items'**
-  String get backupRestore_items;
+  /// **'The file is not a supported backup.'**
+  String get backupRestore_unsupportedFile;
 
-  /// No description provided for @backupRestore_nodeSettings.
+  /// No description provided for @backupRestore_restoreInfo.
   ///
   /// In en, this message translates to:
-  /// **'Node Settings'**
-  String get backupRestore_nodeSettings;
+  /// **'Restored items replace what is in the app and on your radio. Most items need a connected radio.'**
+  String get backupRestore_restoreInfo;
 
-  /// No description provided for @backupRestore_nodeSettingsDescription.
+  /// No description provided for @backupRestore_fileHeader.
   ///
   /// In en, this message translates to:
-  /// **'Device name, private and public keys, radio settings, and regions'**
-  String get backupRestore_nodeSettingsDescription;
+  /// **'Backup File'**
+  String get backupRestore_fileHeader;
+
+  /// No description provided for @backupRestore_chooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose File'**
+  String get backupRestore_chooseFile;
+
+  /// No description provided for @backupRestore_chooseFileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open a backup file'**
+  String get backupRestore_chooseFileHint;
 
   /// No description provided for @backupRestore_deviceName.
   ///
@@ -946,7 +934,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupRestore_perContactSettings.
   ///
   /// In en, this message translates to:
-  /// **'Contact Settings and Filters'**
+  /// **'Per-Contact Settings'**
   String get backupRestore_perContactSettings;
 
   /// No description provided for @backupRestore_contactGroups.
@@ -991,29 +979,11 @@ abstract class AppLocalizations {
   /// **'Channel History'**
   String get backupRestore_channelHistory;
 
-  /// No description provided for @backupRestore_locationSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Location Settings'**
-  String get backupRestore_locationSettings;
-
-  /// No description provided for @backupRestore_locationSettingsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Location, contact settings, and privacy settings'**
-  String get backupRestore_locationSettingsDescription;
-
   /// No description provided for @backupRestore_appSettings.
   ///
   /// In en, this message translates to:
   /// **'App Settings'**
   String get backupRestore_appSettings;
-
-  /// No description provided for @backupRestore_appSettingsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'App preferences and appearance settings'**
-  String get backupRestore_appSettingsDescription;
 
   /// No description provided for @backupRestore_ipfsKey.
   ///
@@ -1033,23 +1003,11 @@ abstract class AppLocalizations {
   /// **'Contacts'**
   String get backupRestore_contacts;
 
-  /// No description provided for @backupRestore_contactsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Contacts, per-contact filters and settings, groups, and message history'**
-  String get backupRestore_contactsDescription;
-
   /// No description provided for @backupRestore_discoveredContacts.
   ///
   /// In en, this message translates to:
   /// **'Discovered Contacts'**
   String get backupRestore_discoveredContacts;
-
-  /// No description provided for @backupRestore_discoveredContactsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Discovered contacts and their saved details'**
-  String get backupRestore_discoveredContactsDescription;
 
   /// No description provided for @backupRestore_bookmarks.
   ///
@@ -1057,17 +1015,29 @@ abstract class AppLocalizations {
   /// **'Bookmarks'**
   String get backupRestore_bookmarks;
 
+  /// No description provided for @backupRestore_messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get backupRestore_messages;
+
+  /// No description provided for @backupRestore_itemsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get backupRestore_itemsHeader;
+
+  /// No description provided for @backupRestore_selectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select All'**
+  String get backupRestore_selectAll;
+
   /// No description provided for @backupRestore_channels.
   ///
   /// In en, this message translates to:
   /// **'Channels'**
   String get backupRestore_channels;
-
-  /// No description provided for @backupRestore_channelsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Channels, channel filters, communities, and message history'**
-  String get backupRestore_channelsDescription;
 
   /// No description provided for @backupRestore_backup.
   ///
@@ -1135,12 +1105,6 @@ abstract class AppLocalizations {
   /// **'Backup file is larger than the 100 MB limit.'**
   String get backupRestore_fileTooLarge;
 
-  /// No description provided for @backupRestore_selectAtLeastOne.
-  ///
-  /// In en, this message translates to:
-  /// **'Select at least one item.'**
-  String get backupRestore_selectAtLeastOne;
-
   /// No description provided for @backupRestore_replaceIdentityTitle.
   ///
   /// In en, this message translates to:
@@ -1150,8 +1114,20 @@ abstract class AppLocalizations {
   /// No description provided for @backupRestore_replaceIdentityMessage.
   ///
   /// In en, this message translates to:
-  /// **'Restoring Node Settings replaces the connected radio\'s private key and changes its identity. Continue only if this is intended.'**
+  /// **'This replaces the connected radio\'s private key and changes its identity. Continue only if this is intended.'**
   String get backupRestore_replaceIdentityMessage;
+
+  /// No description provided for @backupRestore_confirmRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore selected items?'**
+  String get backupRestore_confirmRestoreTitle;
+
+  /// No description provided for @backupRestore_confirmRestoreMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected items replace the current ones in the app and on your radio. This can\'t be undone.'**
+  String get backupRestore_confirmRestoreMessage;
 
   /// No description provided for @settings_nodeSettings.
   ///
@@ -1177,6 +1153,54 @@ abstract class AppLocalizations {
   /// **'Enter node name'**
   String get settings_nodeNameHint;
 
+  /// No description provided for @nodeName_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Every byte used by your name is one byte less that can be used for channel messages. Special characters and emojis can use more than one byte.'**
+  String get nodeName_info;
+
+  /// No description provided for @nodeName_messageLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Message length'**
+  String get nodeName_messageLength;
+
+  /// No description provided for @nodeName_channelMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel messages'**
+  String get nodeName_channelMessages;
+
+  /// No description provided for @nodeName_channelMessagesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduced by your name'**
+  String get nodeName_channelMessagesSubtitle;
+
+  /// No description provided for @nodeName_directMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct messages'**
+  String get nodeName_directMessages;
+
+  /// No description provided for @nodeName_directMessagesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not affected by your name'**
+  String get nodeName_directMessagesSubtitle;
+
+  /// No description provided for @nodeName_bytesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 byte available} other{{count} bytes available}}'**
+  String nodeName_bytesAvailable(int count);
+
+  /// No description provided for @nodeName_bytesOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 byte over the limit} other{{count} bytes over the limit}}'**
+  String nodeName_bytesOver(int count);
+
   /// No description provided for @settings_nodeNameUpdated.
   ///
   /// In en, this message translates to:
@@ -1194,6 +1218,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Frequency, power, spreading factor'**
   String get settings_radioSettingsSubtitle;
+
+  /// No description provided for @settings_unsavedChangesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes haven\'t been saved to the radio.'**
+  String get settings_unsavedChangesMessage;
 
   /// No description provided for @settings_radioSettingsUpdated.
   ///
@@ -1363,6 +1393,36 @@ abstract class AppLocalizations {
   /// **'GPS coordinates'**
   String get settings_locationSubtitle;
 
+  /// No description provided for @location_coordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates'**
+  String get location_coordinates;
+
+  /// No description provided for @location_coordinatesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your node\'s position. It\'s shown on the map, used when you share your location, and sent in adverts when Advert Location is on (Privacy).'**
+  String get location_coordinatesDescription;
+
+  /// No description provided for @location_pickOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick on map'**
+  String get location_pickOnMap;
+
+  /// No description provided for @locationPicker_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the map or tap to place the pin.'**
+  String get locationPicker_hint;
+
+  /// No description provided for @locationPicker_useLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this location'**
+  String get locationPicker_useLocation;
+
   /// No description provided for @settings_locationUpdated.
   ///
   /// In en, this message translates to:
@@ -1384,20 +1444,26 @@ abstract class AppLocalizations {
   /// No description provided for @settings_locationGPSEnable.
   ///
   /// In en, this message translates to:
-  /// **'GPS Enable'**
+  /// **'Enable GPS'**
   String get settings_locationGPSEnable;
 
   /// No description provided for @settings_locationGPSEnableSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Enables GPS to automatically update location.'**
+  /// **'Keeps the location updated from the radio\'s GPS.'**
   String get settings_locationGPSEnableSubtitle;
 
   /// No description provided for @settings_locationIntervalSec.
   ///
   /// In en, this message translates to:
-  /// **'Interval for GPS (Seconds)'**
+  /// **'Update interval (seconds)'**
   String get settings_locationIntervalSec;
+
+  /// No description provided for @settings_locationIntervalHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'60 to 86399 seconds'**
+  String get settings_locationIntervalHelper;
 
   /// No description provided for @settings_locationIntervalInvalid.
   ///
@@ -1426,7 +1492,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_contactSettingsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Settings for how contacts are added.'**
+  /// **'Settings for how contacts are added'**
   String get settings_contactSettingsSubtitle;
 
   /// No description provided for @settings_privacyMode.
@@ -1468,7 +1534,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_privacySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Control what information is shared.'**
+  /// **'Control what information is shared'**
   String get settings_privacySubtitle;
 
   /// No description provided for @settings_privacySettingsDescription.
@@ -1516,7 +1582,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_telemetryPerContactHint.
   ///
   /// In en, this message translates to:
-  /// **'To allow a contact, open their chat and choose Contact Settings from the menu.'**
+  /// **'To allow a specific contact, open their chat and choose Contact Settings from the menu.'**
   String get settings_telemetryPerContactHint;
 
   /// No description provided for @settings_advertLocation.
@@ -1552,7 +1618,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_multiAckSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Send extra ACKs for better delivery; uses more airtime'**
+  /// **'Send 2 acknowledgments (ACKs) instead of 1 when the ACK goes back over a direct path. More reliable, but uses more airtime.'**
   String get settings_multiAckSubtitle;
 
   /// No description provided for @settings_telemetryModeUpdated.
@@ -1576,8 +1642,56 @@ abstract class AppLocalizations {
   /// No description provided for @settings_deleteAllPathsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Clear all path data from contacts.'**
+  /// **'Clear the app\'s path history for all contacts'**
   String get settings_deleteAllPathsSubtitle;
+
+  /// No description provided for @settings_allPathsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Paths deleted'**
+  String get settings_allPathsDeleted;
+
+  /// No description provided for @settings_deleteAllContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete All Contacts'**
+  String get settings_deleteAllContacts;
+
+  /// No description provided for @settings_deleteAllContactsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove every contact stored on the radio'**
+  String get settings_deleteAllContactsSubtitle;
+
+  /// No description provided for @settings_deleteAllContactsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Every contact will be removed from the radio, its chat history will be deleted, and this can\'t be undone.'**
+  String get settings_deleteAllContactsConfirm;
+
+  /// No description provided for @settings_deleteAllContactsProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing {done} of {total}'**
+  String settings_deleteAllContactsProgress(int done, int total);
+
+  /// No description provided for @settings_allContactsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 contact removed} other{{count} contacts removed}}'**
+  String settings_allContactsDeleted(int count);
+
+  /// No description provided for @settings_contactsRefreshed.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts refreshed'**
+  String get settings_contactsRefreshed;
+
+  /// No description provided for @settings_rebootSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reboot sent. The radio will disconnect.'**
+  String get settings_rebootSent;
 
   /// No description provided for @settings_sendAdvertisement.
   ///
@@ -1609,11 +1723,17 @@ abstract class AppLocalizations {
   /// **'Set device clock to phone time'**
   String get settings_syncTimeSubtitle;
 
-  /// No description provided for @settings_timeSynchronized.
+  /// No description provided for @settings_timeSent.
   ///
   /// In en, this message translates to:
-  /// **'Time synchronized'**
-  String get settings_timeSynchronized;
+  /// **'Time sent to the radio'**
+  String get settings_timeSent;
+
+  /// No description provided for @settings_radioNoReply.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply from the radio'**
+  String get settings_radioNoReply;
 
   /// No description provided for @settings_refreshContacts.
   ///
@@ -1681,17 +1801,17 @@ abstract class AppLocalizations {
   /// **'About'**
   String get settings_about;
 
-  /// No description provided for @settings_aboutVersion.
+  /// No description provided for @settings_aboutTheApp.
   ///
   /// In en, this message translates to:
-  /// **'MeshCore Open v{version}'**
-  String settings_aboutVersion(String version);
+  /// **'About the App'**
+  String get settings_aboutTheApp;
 
   /// No description provided for @settings_aboutLegalese.
   ///
   /// In en, this message translates to:
-  /// **'2026 MeshCore Open Source Project'**
-  String get settings_aboutLegalese;
+  /// **'{year} MeshCore Open Source Project'**
+  String settings_aboutLegalese(String year);
 
   /// No description provided for @settings_aboutDescription.
   ///
@@ -1705,17 +1825,47 @@ abstract class AppLocalizations {
   /// **'LOS elevation data: Open-Meteo (CC BY 4.0)'**
   String get settings_aboutOpenMeteoAttribution;
 
+  /// No description provided for @about_project.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get about_project;
+
+  /// No description provided for @about_sourceCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get about_sourceCode;
+
+  /// No description provided for @about_license.
+  ///
+  /// In en, this message translates to:
+  /// **'License'**
+  String get about_license;
+
+  /// No description provided for @about_openSourceLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licenses'**
+  String get about_openSourceLicenses;
+
+  /// No description provided for @about_credits.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get about_credits;
+
+  /// No description provided for @about_contributors.
+  ///
+  /// In en, this message translates to:
+  /// **'Contributors'**
+  String get about_contributors;
+
   /// No description provided for @settings_infoName.
   ///
   /// In en, this message translates to:
   /// **'Name'**
   String get settings_infoName;
-
-  /// No description provided for @settings_infoId.
-  ///
-  /// In en, this message translates to:
-  /// **'ID'**
-  String get settings_infoId;
 
   /// No description provided for @settings_infoStatus.
   ///
@@ -1741,24 +1891,6 @@ abstract class AppLocalizations {
   /// **'Public key copied'**
   String get settings_publicKeyCopied;
 
-  /// No description provided for @settings_infoContactsCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Contacts Count'**
-  String get settings_infoContactsCount;
-
-  /// No description provided for @settings_infoChannelCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Channel Count'**
-  String get settings_infoChannelCount;
-
-  /// No description provided for @settings_infoHardware.
-  ///
-  /// In en, this message translates to:
-  /// **'Hardware'**
-  String get settings_infoHardware;
-
   /// No description provided for @settings_infoFirmware.
   ///
   /// In en, this message translates to:
@@ -1771,17 +1903,17 @@ abstract class AppLocalizations {
   /// **'Presets'**
   String get settings_presets;
 
+  /// No description provided for @settings_radioParameters.
+  ///
+  /// In en, this message translates to:
+  /// **'Parameters'**
+  String get settings_radioParameters;
+
   /// No description provided for @settings_presetCustom.
   ///
   /// In en, this message translates to:
   /// **'Custom'**
   String get settings_presetCustom;
-
-  /// No description provided for @settings_radioMatchWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'All nodes you talk to must use the same frequency, bandwidth and SF. The coding rate (CR) can differ.'**
-  String get settings_radioMatchWarning;
 
   /// No description provided for @settings_frequency.
   ///
@@ -1792,7 +1924,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_frequencyHelper.
   ///
   /// In en, this message translates to:
-  /// **'150.0 - 2500.0'**
+  /// **'150.0 - 2500.0 MHz'**
   String get settings_frequencyHelper;
 
   /// No description provided for @settings_frequencyInvalid.
@@ -1840,20 +1972,32 @@ abstract class AppLocalizations {
   /// No description provided for @settings_clientRepeat.
   ///
   /// In en, this message translates to:
-  /// **'Off-Grid Repeat'**
+  /// **'Off-Grid Repeat Mode'**
   String get settings_clientRepeat;
+
+  /// No description provided for @settings_clientRepeatDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Allows this device to repeat packets. Meant to be used where repeater coverage doesn\'t exist.\n\nThis mode uses a restricted set of frequencies. Switching it ON likely disconnects you from the wider mesh. All nodes you talk to must use the same frequency, bandwidth, and spreading factor (SF). Only the coding rate (CR) can differ.'**
+  String get settings_clientRepeatDescription;
+
+  /// No description provided for @settings_clientRepeatSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat Mode'**
+  String get settings_clientRepeatSwitch;
+
+  /// No description provided for @settings_clientRepeatNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: Turning it OFF reverts to the previous frequency. Check your preset/parameters if you can\'t connect to the mesh afterwards.'**
+  String get settings_clientRepeatNote;
 
   /// No description provided for @settings_clientRepeatFrequencyNote.
   ///
   /// In en, this message translates to:
   /// **'Frequency set to {freq} MHz for off-grid repeat'**
   String settings_clientRepeatFrequencyNote(String freq);
-
-  /// No description provided for @settings_clientRepeatSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow this device to repeat mesh packets for others'**
-  String get settings_clientRepeatSubtitle;
 
   /// No description provided for @settings_clientRepeatFreqWarning.
   ///
@@ -2464,7 +2608,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_pathHashModeHelper.
   ///
   /// In en, this message translates to:
-  /// **'Size of each node ID recorded in the path of flood packets this radio sends: 1 byte (256 IDs, up to 64 hops), 2 bytes (65K IDs, up to 32 hops), 3 bytes (16M IDs, up to 21 hops). Larger IDs reduce collisions, but repeaters on firmware older than v1.14 drop packets with 2- or 3-byte IDs.'**
+  /// **'Size of each node\'s ID recorded in the path of flood packets sent by this radio:\n\n- 1 byte: 256 unique IDs, up to 64 hops. \"ab\".\n- 2 bytes: 65K unique IDs, up to 32 hops. \"ab12\".\n- 3 bytes: 16M unique IDs, up to 21 hops. \"ab12cd\".\n\nLarger IDs reduce collisions, but repeaters running firmware older than v1.14 drop packets using 2 and 3-byte IDs.'**
   String get settings_pathHashModeHelper;
 
   /// No description provided for @settings_requiresFirmware.
@@ -2568,6 +2712,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notification permission denied'**
   String get appSettings_notificationPermissionDenied;
+
+  /// Web only. Subtitle of Enable Notifications when the browser has blocked notifications for this site, and the message shown when it is tapped. The browser cannot ask again, so the user must allow it in the browser settings. No trailing full stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked in this browser. Allow notifications for this site in the browser settings'**
+  String get appSettings_notificationsBlockedBrowser;
+
+  /// Web only. Title of a one-time card on the Contacts and Channels lists offering to turn on browser notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Get notified of new messages'**
+  String get notificationHint_title;
+
+  /// Web only. Line on the notification card: tapping Turn on makes the browser show its permission prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Your browser will ask you to allow notifications'**
+  String get notificationHint_body;
+
+  /// Web only. Button on the notification card that asks the browser for notification permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get notificationHint_turnOn;
 
   /// No description provided for @appSettings_notificationsEnabled.
   ///
@@ -3655,6 +3823,30 @@ abstract class AppLocalizations {
   /// **'Unmute channel'**
   String get channels_unmuteChannel;
 
+  /// No description provided for @channels_markRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get channels_markRead;
+
+  /// No description provided for @channels_markedRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel marked as read'**
+  String get channels_markedRead;
+
+  /// No description provided for @channels_markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark All as Read'**
+  String get channels_markAllRead;
+
+  /// No description provided for @channels_markAllReadConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark every channel as read? This cannot be undone.'**
+  String get channels_markAllReadConfirm;
+
   /// No description provided for @channels_deleteChannel.
   ///
   /// In en, this message translates to:
@@ -3955,6 +4147,12 @@ abstract class AppLocalizations {
   /// **'Not a MeshCore channel or community QR code'**
   String get channels_invalidQrCode;
 
+  /// No description provided for @channels_qrAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add the channel or join the community'**
+  String get channels_qrAddFailed;
+
   /// No description provided for @channels_joinChannelTitle.
   ///
   /// In en, this message translates to:
@@ -4213,6 +4411,30 @@ abstract class AppLocalizations {
   /// **'Remove bookmark'**
   String get bookmarks_remove;
 
+  /// No description provided for @bookmarks_removeConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Bookmark'**
+  String get bookmarks_removeConfirmTitle;
+
+  /// No description provided for @bookmarks_removeConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this message from your bookmarks?'**
+  String get bookmarks_removeConfirmMessage;
+
+  /// No description provided for @bookmarks_removeSelectedConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Bookmarks'**
+  String get bookmarks_removeSelectedConfirmTitle;
+
+  /// No description provided for @bookmarks_removeSelectedConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {count} messages from your bookmarks?'**
+  String bookmarks_removeSelectedConfirmMessage(int count);
+
   /// No description provided for @chat_selectMessages.
   ///
   /// In en, this message translates to:
@@ -4398,6 +4620,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reply'**
   String get chat_reply;
+
+  /// No description provided for @chat_resend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend'**
+  String get chat_resend;
+
+  /// No description provided for @chat_resendSelectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend messages?'**
+  String get chat_resendSelectedTitle;
+
+  /// No description provided for @chat_resendSelectedConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Resend 1 selected outgoing message to this contact?} other{Resend {count} selected outgoing messages to this contact?}}'**
+  String chat_resendSelectedConfirm(int count);
 
   /// No description provided for @chat_addReaction.
   ///
@@ -5178,6 +5418,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Details'**
   String get map_details;
+
+  /// No description provided for @map_contactRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed from contacts'**
+  String map_contactRemoved(String name);
 
   /// No description provided for @map_noGps.
   ///
@@ -6108,6 +6354,12 @@ abstract class AppLocalizations {
   /// **'Clear'**
   String get common_clear;
 
+  /// Short confirm button that resets something (Reset Learning dialog)
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get common_reset;
+
   /// No description provided for @common_clearSearch.
   ///
   /// In en, this message translates to:
@@ -6854,7 +7106,7 @@ abstract class AppLocalizations {
   /// No description provided for @repeater_pathHashMode.
   ///
   /// In en, this message translates to:
-  /// **'Node ID size in paths'**
+  /// **'ID hash size'**
   String get repeater_pathHashMode;
 
   /// No description provided for @repeater_pathHashModeHelper.
@@ -7268,7 +7520,7 @@ abstract class AppLocalizations {
   /// No description provided for @repeater_cliHelpSetAllowReadOnly.
   ///
   /// In en, this message translates to:
-  /// **'(Room server) If \'on\', then login in blank password will be allowed, but cannot Post to room. (just read only)'**
+  /// **'(Room server) If \'on\', allows login without the room password. Read-only, can\'t post to the room.'**
   String get repeater_cliHelpSetAllowReadOnly;
 
   /// No description provided for @repeater_cliHelpSetFloodMax.
@@ -8489,6 +8741,84 @@ abstract class AppLocalizations {
   /// **'Heard: {time} ago'**
   String neighbors_heardAgo(String time);
 
+  /// No description provided for @neighbors_tabList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get neighbors_tabList;
+
+  /// No description provided for @neighbors_tabMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get neighbors_tabMap;
+
+  /// No description provided for @neighbors_discoverTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Send discovery request'**
+  String get neighbors_discoverTooltip;
+
+  /// No description provided for @neighbors_discoverySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Discovery request sent to the repeater.'**
+  String get neighbors_discoverySent;
+
+  /// No description provided for @neighbors_discoveryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Discovery failed: {error}'**
+  String neighbors_discoveryFailed(String error);
+
+  /// No description provided for @neighbors_eraseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase all neighbors'**
+  String get neighbors_eraseTooltip;
+
+  /// No description provided for @neighbors_eraseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes every neighbor from the repeater. They will reappear as adverts are heard.'**
+  String get neighbors_eraseConfirm;
+
+  /// No description provided for @neighbors_erased.
+  ///
+  /// In en, this message translates to:
+  /// **'All neighbors erased.'**
+  String get neighbors_erased;
+
+  /// No description provided for @neighbors_eraseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to erase neighbors: {error}'**
+  String neighbors_eraseFailed(String error);
+
+  /// No description provided for @neighbors_fetchedOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{fetched} of {total} fetched'**
+  String neighbors_fetchedOfTotal(int fetched, int total);
+
+  /// No description provided for @neighbors_retryRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry remaining'**
+  String get neighbors_retryRemaining;
+
+  /// No description provided for @neighbors_mapNoNeighborLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'No neighbors have a location to map.'**
+  String get neighbors_mapNoNeighborLocations;
+
+  /// No description provided for @neighbors_mapHiddenWithoutLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} neighbors without location hidden.'**
+  String neighbors_mapHiddenWithoutLocation(int count);
+
   /// No description provided for @channelPath_title.
   ///
   /// In en, this message translates to:
@@ -9689,17 +10019,35 @@ abstract class AppLocalizations {
   /// **'MeshCore Open isn\'t running. Open it and send your reply again.'**
   String get notification_replyAppNotRunning;
 
+  /// No description provided for @export_messagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get export_messagesTitle;
+
+  /// No description provided for @export_messagesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarked messages, saved as a Markdown file.'**
+  String get export_messagesDescription;
+
+  /// No description provided for @export_locationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact locations'**
+  String get export_locationsTitle;
+
+  /// No description provided for @export_locationsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts with a known location, saved as a GPX file for map apps.'**
+  String get export_locationsDescription;
+
   /// No description provided for @settings_exportBookmarks.
   ///
   /// In en, this message translates to:
-  /// **'Export bookmarks to Markdown'**
+  /// **'Bookmarks'**
   String get settings_exportBookmarks;
-
-  /// No description provided for @settings_exportBookmarksSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Share or save bookmarked messages as a Markdown file.'**
-  String get settings_exportBookmarksSubtitle;
 
   /// No description provided for @settings_exportBookmarksSuccess.
   ///
@@ -9716,38 +10064,20 @@ abstract class AppLocalizations {
   /// No description provided for @settings_gpxExportRepeaters.
   ///
   /// In en, this message translates to:
-  /// **'Export repeaters / room server to GPX'**
+  /// **'Repeaters and Rooms'**
   String get settings_gpxExportRepeaters;
-
-  /// No description provided for @settings_gpxExportRepeatersSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Exports repeaters / roomserver with a location to GPX file.'**
-  String get settings_gpxExportRepeatersSubtitle;
 
   /// No description provided for @settings_gpxExportContacts.
   ///
   /// In en, this message translates to:
-  /// **'Export companions to GPX'**
+  /// **'Users / Companions'**
   String get settings_gpxExportContacts;
-
-  /// No description provided for @settings_gpxExportContactsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Exports companions with a location to GPX file.'**
-  String get settings_gpxExportContactsSubtitle;
 
   /// No description provided for @settings_gpxExportAll.
   ///
   /// In en, this message translates to:
-  /// **'Export all contacts to GPX'**
+  /// **'All contacts'**
   String get settings_gpxExportAll;
-
-  /// No description provided for @settings_gpxExportAllSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Exports all contacts with a location to GPX file.'**
-  String get settings_gpxExportAllSubtitle;
 
   /// No description provided for @settings_gpxExportSuccess.
   ///
@@ -9842,85 +10172,85 @@ abstract class AppLocalizations {
   /// No description provided for @contactsSettings_autoAddTitle.
   ///
   /// In en, this message translates to:
-  /// **'Automatic Discovery'**
+  /// **'Auto-add contacts'**
   String get contactsSettings_autoAddTitle;
+
+  /// No description provided for @contactsSettings_autoAddDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add newly heard nodes of these types to the radio\'s contacts. Others can be added later from Discovered Contacts.'**
+  String get contactsSettings_autoAddDescription;
 
   /// No description provided for @contactsSettings_otherTitle.
   ///
   /// In en, this message translates to:
-  /// **'Other contact related settings'**
+  /// **'Contact List Limits'**
   String get contactsSettings_otherTitle;
 
   /// No description provided for @contactsSettings_autoAddUsersTitle.
   ///
   /// In en, this message translates to:
-  /// **'Auto-add users'**
+  /// **'Users'**
   String get contactsSettings_autoAddUsersTitle;
-
-  /// No description provided for @contactsSettings_autoAddUsersSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow the companion to automatically add discovered users.'**
-  String get contactsSettings_autoAddUsersSubtitle;
 
   /// No description provided for @contactsSettings_autoAddRepeatersTitle.
   ///
   /// In en, this message translates to:
-  /// **'Auto-add repeaters'**
+  /// **'Repeaters'**
   String get contactsSettings_autoAddRepeatersTitle;
-
-  /// No description provided for @contactsSettings_autoAddRepeatersSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow the companion to automatically add discovered repeaters.'**
-  String get contactsSettings_autoAddRepeatersSubtitle;
 
   /// No description provided for @contactsSettings_autoAddRoomServersTitle.
   ///
   /// In en, this message translates to:
-  /// **'Auto-add room servers'**
+  /// **'Room servers'**
   String get contactsSettings_autoAddRoomServersTitle;
-
-  /// No description provided for @contactsSettings_autoAddRoomServersSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow the companion to automatically add discovered room servers.'**
-  String get contactsSettings_autoAddRoomServersSubtitle;
 
   /// No description provided for @contactsSettings_autoAddSensorsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Auto-add sensors'**
+  /// **'Sensors'**
   String get contactsSettings_autoAddSensorsTitle;
-
-  /// No description provided for @contactsSettings_autoAddSensorsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow the companion to automatically add discovered sensors.'**
-  String get contactsSettings_autoAddSensorsSubtitle;
 
   /// No description provided for @contactsSettings_overwriteOldestTitle.
   ///
   /// In en, this message translates to:
-  /// **'Overwrite Oldest'**
+  /// **'Overwrite oldest'**
   String get contactsSettings_overwriteOldestTitle;
 
   /// No description provided for @contactsSettings_overwriteOldestSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'When the contact list is full, the oldest non-favorited contact will be replaced.'**
+  /// **'Replace the oldest non-favorited contact when the radio\'s contact list is full.'**
   String get contactsSettings_overwriteOldestSubtitle;
+
+  /// No description provided for @contactsSettings_hopLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Hop limit'**
+  String get contactsSettings_hopLimit;
+
+  /// No description provided for @contactsSettings_hopLimitOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{hops, plural, =0{No limit} =1{1 (direct only)} other{{hops}}}'**
+  String contactsSettings_hopLimitOption(int hops);
+
+  /// No description provided for @contactsSettings_hopLimitSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio only auto-adds contacts under this many hops. Discovered Contacts still saves them all.'**
+  String get contactsSettings_hopLimitSubtitle;
 
   /// No description provided for @contactsSettings_evictDiscoveredContactsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Evict discovered contacts'**
+  /// **'Limit discovered contacts'**
   String get contactsSettings_evictDiscoveredContactsTitle;
 
   /// No description provided for @contactsSettings_evictDiscoveredContactsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'When enabled, the app removes the oldest discovered contacts once the discovery list reaches its limit of {limit} entries.'**
+  /// **'The app sets a {limit} entry limit to the discovered contacts list, older contacts are evicted when the limit is reached. Disable to have no limits.'**
   String contactsSettings_evictDiscoveredContactsSubtitle(int limit);
 
   /// No description provided for @discoveredContacts_Title.
@@ -10184,7 +10514,7 @@ abstract class AppLocalizations {
   /// No description provided for @radioStats_settingsTile.
   ///
   /// In en, this message translates to:
-  /// **'Radio stats'**
+  /// **'Radio Stats'**
   String get radioStats_settingsTile;
 
   /// No description provided for @radioStats_settingsSubtitle.
@@ -10478,7 +10808,7 @@ abstract class AppLocalizations {
   /// No description provided for @background_serviceText.
   ///
   /// In en, this message translates to:
-  /// **'Keeping BLE connected'**
+  /// **'Keeping radio connected'**
   String get background_serviceText;
 
   /// No description provided for @appSettings_translationModelDeleted.
@@ -10546,12 +10876,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Center map'**
   String get map_centerMap;
-
-  /// No description provided for @chrome_bluetoothRequiresChromium.
-  ///
-  /// In en, this message translates to:
-  /// **'Web Bluetooth requires a Chromium browser'**
-  String get chrome_bluetoothRequiresChromium;
 
   /// No description provided for @channels_communityShortId.
   ///
@@ -11819,18 +12143,6 @@ abstract class AppLocalizations {
   /// **'Contact settings saved'**
   String get settings_contactSettingsSaved;
 
-  /// No description provided for @settings_batteryToggleHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to switch between percent and voltage'**
-  String get settings_batteryToggleHint;
-
-  /// No description provided for @settings_publicKeyCopyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy public key'**
-  String get settings_publicKeyCopyHint;
-
   /// No description provided for @settings_locationClearHelper.
   ///
   /// In en, this message translates to:
@@ -12064,12 +12376,6 @@ abstract class AppLocalizations {
   /// **'ID: {id}…'**
   String community_shortId(String id);
 
-  /// No description provided for @tcpSectionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'TCP / IP'**
-  String get tcpSectionTitle;
-
   /// No description provided for @tcpConnectedToHeader.
   ///
   /// In en, this message translates to:
@@ -12099,6 +12405,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hours}h {minutes}m'**
   String neighbors_durationHours(int hours, int minutes);
+
+  /// No description provided for @neighbors_durationDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d {hours}h'**
+  String neighbors_durationDays(int days, int hours);
 
   /// No description provided for @networkMap_settingsSection.
   ///
@@ -12367,7 +12679,7 @@ abstract class AppLocalizations {
   /// Message filter: Message filter
   ///
   /// In en, this message translates to:
-  /// **'Message filter'**
+  /// **'Message Filter'**
   String get messageFilter_title;
 
   /// Message filter: Hide spam and repeated messages
@@ -12376,55 +12688,85 @@ abstract class AppLocalizations {
   /// **'Hide spam and repeated messages'**
   String get messageFilter_settingsSubtitle;
 
-  /// Message filter: Filter messages
+  /// Message filter: master switch at the top of the Message Filter page
   ///
   /// In en, this message translates to:
-  /// **'Filter messages'**
+  /// **'Filter Messages'**
   String get messageFilter_enabled;
 
-  /// Message filter: Applies to channel messages
+  /// Message filter: section header above the Filter Messages switch
   ///
   /// In en, this message translates to:
-  /// **'Applies to channel messages'**
+  /// **'Filtering'**
+  String get messageFilter_filteringSection;
+
+  /// Message filter: subtitle of the Filter Messages switch; each channel can turn filtering off in its chat menu
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to every channel unless turned off in its menu'**
   String get messageFilter_enabledSubtitle;
 
-  /// Message filter: Filtered messages
+  /// Message filter: note at the top of the Message Filter page
   ///
   /// In en, this message translates to:
-  /// **'Filtered messages'**
+  /// **'Hides spam and repeated messages in channels. It runs in the app only and doesn\'t affect your companion radio.'**
+  String get messageFilter_info;
+
+  /// Message filter: section header and title of the Filtered Messages list
+  ///
+  /// In en, this message translates to:
+  /// **'Filtered Messages'**
   String get messageFilter_displayTitle;
 
-  /// Message filter: Show a small placeholder
+  /// Message filter: switch that hides filtered messages without a placeholder
   ///
   /// In en, this message translates to:
-  /// **'Show a small placeholder'**
-  String get messageFilter_displayPlaceholder;
-
-  /// Message filter: Hide completely
-  ///
-  /// In en, this message translates to:
-  /// **'Hide completely'**
+  /// **'Hide Completely'**
   String get messageFilter_displayHide;
 
-  /// Message filter: Hidden messages stay in the Filtered messages list.
+  /// Message filter: description of the Hide Completely switch
   ///
   /// In en, this message translates to:
-  /// **'Hidden messages stay in the Filtered messages list.'**
-  String get messageFilter_displayHideHelp;
+  /// **'Hide filtered messages instead of showing a placeholder'**
+  String get messageFilter_displayHideSubtitle;
 
-  /// Message filter: Your rules
+  /// Message filter: section header above the Rules (N) row on the Message Filter page
   ///
   /// In en, this message translates to:
-  /// **'Your rules'**
+  /// **'Your Rules'**
   String get messageFilter_rulesSection;
 
-  /// Message filter: No rules yet. Add a word, phrase or sender name to hide messages that match it.
+  /// Message filter: title of the row under the Your Rules header that opens the Rules page, with the number of rules
   ///
   /// In en, this message translates to:
-  /// **'No rules yet. Add a word, phrase or sender name to hide messages that match it.'**
+  /// **'Rules ({count})'**
+  String messageFilter_rulesCount(int count);
+
+  /// Message filter: title of the Rules page, opened from the Rules (N) row
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get messageFilter_rulesTitle;
+
+  /// Message filter: subtitle of the row that opens the Rules page
+  ///
+  /// In en, this message translates to:
+  /// **'Hide messages by word, phrase or sender name'**
+  String get messageFilter_rulesHint;
+
+  /// Message filter: title of the empty Rules page
+  ///
+  /// In en, this message translates to:
+  /// **'No rules yet'**
+  String get messageFilter_rulesEmptyTitle;
+
+  /// Message filter: text on the empty Rules page
+  ///
+  /// In en, this message translates to:
+  /// **'Add a word, phrase or sender name to hide messages that match it'**
   String get messageFilter_rulesEmpty;
 
-  /// Message filter: Add rule
+  /// Message filter: Add rule button on the Rules page and title of the dialog that adds a rule
   ///
   /// In en, this message translates to:
   /// **'Add rule'**
@@ -12508,82 +12850,160 @@ abstract class AppLocalizations {
   /// **'Rule saved'**
   String get messageFilter_ruleSaved;
 
+  /// Message filter: snackbar after deleting the selected rules on the Rules page
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 rule deleted} other{{count} rules deleted}}'**
+  String messageFilter_rulesDeleted(int count);
+
+  /// Message filter: title of the dialog that confirms deleting the selected rules on the Rules page
+  ///
+  /// In en, this message translates to:
+  /// **'Delete rules?'**
+  String get messageFilter_deleteRulesTitle;
+
+  /// Message filter: text of the dialog that confirms deleting the selected rules on the Rules page
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete 1 rule from the message filter?} other{Delete {count} rules from the message filter?}}'**
+  String messageFilter_deleteRulesConfirm(int count);
+
+  /// Message filter: snackbar after turning on the selected rules on the Rules page
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 rule turned on} other{{count} rules turned on}}'**
+  String messageFilter_rulesTurnedOn(int count);
+
+  /// Message filter: snackbar after turning off the selected rules on the Rules page
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 rule turned off} other{{count} rules turned off}}'**
+  String messageFilter_rulesTurnedOff(int count);
+
+  /// Message filter: tooltip of the search button on the Rules page and hint of its search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search rules'**
+  String get messageFilter_searchRules;
+
+  /// Message filter: shown on the Rules page when no rule matches the search
+  ///
+  /// In en, this message translates to:
+  /// **'No matching rules'**
+  String get messageFilter_rulesNoResults;
+
+  /// Message filter: tooltip of the button that starts selecting rules on the Rules page
+  ///
+  /// In en, this message translates to:
+  /// **'Select rules'**
+  String get messageFilter_selectRules;
+
+  /// Message filter: menu item that turns on the selected rules
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get messageFilter_turnOn;
+
+  /// Message filter: menu item that turns off the selected rules
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get messageFilter_turnOff;
+
   /// Message filter: Automatic
   ///
   /// In en, this message translates to:
   /// **'Automatic'**
   String get messageFilter_automaticSection;
 
-  /// Message filter: Repeated messages
+  /// Message filter: switch for the repeated message checks
   ///
   /// In en, this message translates to:
-  /// **'Repeated messages'**
+  /// **'Repeated Messages'**
   String get messageFilter_duplicates;
 
-  /// Message filter: The same message sent again, or by several senders
+  /// Message filter: subtitle of the Repeated Messages switch
   ///
   /// In en, this message translates to:
-  /// **'The same message sent again, or by several senders'**
+  /// **'Sent again by one person, or by 3 or more people'**
   String get messageFilter_duplicatesSubtitle;
 
-  /// Message filter: title of the setting for which send of the same message by the same sender is hidden as a repeat
+  /// Message filter: title of the slider for how many sends of the same message by the same sender hide it as a repeat
   ///
   /// In en, this message translates to:
-  /// **'Sends to count as a repeat'**
-  String get messageFilter_repeatSends;
+  /// **'Sends to Count as a Repeat: {count}'**
+  String messageFilter_repeatSendsCount(int count);
 
-  /// Message filter: subtitle of the repeat-sends setting
+  /// Message filter: subtitle of the Sends to Count as a Repeat slider
   ///
   /// In en, this message translates to:
-  /// **'Hide a message when the same sender sends it {count} times within 10 minutes'**
-  String messageFilter_repeatSendsSubtitle(int count);
+  /// **'One person, each send within 10 minutes of the last'**
+  String get messageFilter_repeatSendsHint;
 
-  /// Message filter: Repeated characters
+  /// Message filter: switch for the repeated characters check
   ///
   /// In en, this message translates to:
-  /// **'Repeated characters'**
+  /// **'Repeated Characters'**
   String get messageFilter_repeatedCharacters;
 
-  /// Message filter: Messages like "aaaaaaaa" or "!!!!!!!!"
+  /// Message filter: subtitle of the Repeated Characters switch
   ///
   /// In en, this message translates to:
   /// **'Long runs of one character, like \"aaaaaaaaaaaaaaaaaaaa\"'**
   String get messageFilter_repeatedCharactersSubtitle;
 
-  /// Message filter: Learn from Spam taps
+  /// Message filter: switch that lets the filter learn from the messages the user marks as spam or not spam
   ///
   /// In en, this message translates to:
-  /// **'Learn from Spam taps'**
+  /// **'Learn from Spam Reports'**
   String get messageFilter_learning;
 
-  /// Message filter: {spam} spam and {notSpam} not-spam examples
+  /// Message filter: subtitle of Learn from Spam Reports; how many messages are currently marked as spam and as not spam
   ///
   /// In en, this message translates to:
-  /// **'{spam} spam and {notSpam} not-spam examples'**
+  /// **'{spam} marked as spam, {notSpam} as not spam'**
   String messageFilter_learningSubtitle(int spam, int notSpam);
 
-  /// Message filter: Reset learning
+  /// Message filter: title of the Reset Learning row and of its confirmation dialog
   ///
   /// In en, this message translates to:
-  /// **'Reset learning'**
+  /// **'Reset Learning'**
   String get messageFilter_resetLearning;
 
-  /// Message filter: Forget everything learned from your Spam and Not spam taps? Your rules are kept.
+  /// Message filter: description of the Reset Learning row
   ///
   /// In en, this message translates to:
-  /// **'Forget everything learned from your Spam and Not spam taps? Your rules are kept.'**
+  /// **'Forget everything learned from messages marked as spam and recent messages'**
+  String get messageFilter_resetLearningSubtitle;
+
+  /// Message filter: Reset Learning row description while nothing has been learned
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing learned yet'**
+  String get messageFilter_resetLearningNothing;
+
+  /// Message filter: message of the Reset Learning confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Forget everything the filter has learned? Your rules are kept.'**
   String get messageFilter_resetLearningConfirm;
 
-  /// Message filter: Filtered messages ({count})
+  /// Message filter: title of the row that opens the Filtered Messages list, with the number of messages in it
   ///
   /// In en, this message translates to:
-  /// **'Filtered messages ({count})'**
+  /// **'Filtered Messages ({count})'**
   String messageFilter_filteredMessages(int count);
 
-  /// Message filter: Nothing has been filtered.
+  /// Message filter: description of the row that opens the Filtered Messages list
   ///
   /// In en, this message translates to:
-  /// **'Nothing has been filtered.'**
+  /// **'List of up to 200 recent filtered messages from all channels'**
+  String get messageFilter_filteredMessagesSubtitle;
+
+  /// Message filter: empty state of the Filtered Messages list
+  ///
+  /// In en, this message translates to:
+  /// **'No filtered messages'**
   String get messageFilter_filteredMessagesEmpty;
 
   /// Message filter: Hidden message · Tap to view
@@ -12832,7 +13252,7 @@ abstract class AppLocalizations {
   /// **'Compression'**
   String get chatCompression_title;
 
-  /// Always-visible control at the top of a chat; mode is Off, SMAZ or Cyr2Lat
+  /// Chat menu item that opens the compression page; mode is Off, SMAZ or Cyr2Lat
   ///
   /// In en, this message translates to:
   /// **'Compression: {mode}'**
@@ -12856,12 +13276,6 @@ abstract class AppLocalizations {
   /// **'Cyr2Lat'**
   String get chatCompression_cyr2lat;
 
-  /// No description provided for @chatCompression_changeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Change compression for this chat'**
-  String get chatCompression_changeHint;
-
   /// No description provided for @chatCompression_sheetSubtitle.
   ///
   /// In en, this message translates to:
@@ -12871,19 +13285,19 @@ abstract class AppLocalizations {
   /// No description provided for @chatCompression_offDescription.
   ///
   /// In en, this message translates to:
-  /// **'No compression. Sends your text exactly as typed. Every app can read it. Saves no bytes.'**
+  /// **'Sends your text as typed. Every app can read it.'**
   String get chatCompression_offDescription;
 
   /// No description provided for @chatCompression_smazDescription.
   ///
   /// In en, this message translates to:
-  /// **'Lossless compression for short text. The recipient\'s app must support SMAZ; other apps show unreadable \"s:…\" text. Only used when it makes a message smaller, so not every message is compressed.'**
+  /// **'Shrinks English text. Used only when the message gets shorter. Apps without SMAZ show \"s:…\" instead of your text.'**
   String get chatCompression_smazDescription;
 
   /// No description provided for @chatCompression_cyr2latDescription.
   ///
   /// In en, this message translates to:
-  /// **'Not lossless. Swaps some Cyrillic letters for lookalike Latin ones (А→A, З→3) to save bytes. Readable in any app with no decoding, but the exact characters change, including your own sent messages here. Copying, search and technical text may be affected. Results depend on the chosen profile.'**
+  /// **'Swaps Cyrillic letters for similar Latin ones (А→A). Every app can read it, but the characters change. Not lossless.'**
   String get chatCompression_cyr2latDescription;
 
   /// No description provided for @chatCompression_profile.
@@ -12999,6 +13413,1434 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Location copied'**
   String get coordinate_copied;
+
+  /// No description provided for @chess_menuGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Chess games'**
+  String get chess_menuGames;
+
+  /// No description provided for @chess_menuGamesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Chess games ({count})'**
+  String chess_menuGamesCount(int count);
+
+  /// No description provided for @chess_sheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chess'**
+  String get chess_sheetTitle;
+
+  /// No description provided for @chess_sectionNewGame.
+  ///
+  /// In en, this message translates to:
+  /// **'New game'**
+  String get chess_sectionNewGame;
+
+  /// No description provided for @chess_sectionYourGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Your games'**
+  String get chess_sectionYourGames;
+
+  /// No description provided for @chess_sectionInvites.
+  ///
+  /// In en, this message translates to:
+  /// **'Open invites'**
+  String get chess_sectionInvites;
+
+  /// No description provided for @chess_sectionLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live games'**
+  String get chess_sectionLive;
+
+  /// No description provided for @chess_sectionFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get chess_sectionFinished;
+
+  /// No description provided for @chess_newChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge someone'**
+  String get chess_newChallenge;
+
+  /// No description provided for @chess_newChallengeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick someone recently heard on this channel'**
+  String get chess_newChallengeSubtitle;
+
+  /// No description provided for @chess_newOpenInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Post an open invite'**
+  String get chess_newOpenInvite;
+
+  /// No description provided for @chess_newOpenInviteSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone on this channel can accept'**
+  String get chess_newOpenInviteSubtitle;
+
+  /// No description provided for @chess_emptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No games yet'**
+  String get chess_emptyTitle;
+
+  /// No description provided for @chess_emptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge someone or post an open invite. Anyone on the channel can watch.'**
+  String get chess_emptySubtitle;
+
+  /// No description provided for @chess_vs.
+  ///
+  /// In en, this message translates to:
+  /// **'{white} vs {black}'**
+  String chess_vs(String white, String black);
+
+  /// No description provided for @chess_unknownPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get chess_unknownPlayer;
+
+  /// No description provided for @chess_rowChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'{inviter} challenged {target}'**
+  String chess_rowChallenge(String inviter, String target);
+
+  /// No description provided for @chess_rowYourOpenInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Your open invite'**
+  String get chess_rowYourOpenInvite;
+
+  /// No description provided for @chess_rowYourChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'You challenged {name}'**
+  String chess_rowYourChallenge(String name);
+
+  /// No description provided for @chess_rowInviteFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Game with {name}'**
+  String chess_rowInviteFrom(String name);
+
+  /// No description provided for @chess_rowStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the game to start'**
+  String get chess_rowStarting;
+
+  /// No description provided for @chess_rowMoveTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {number} · {turn}'**
+  String chess_rowMoveTurn(int number, String turn);
+
+  /// No description provided for @chess_rowOpenInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is looking for a game'**
+  String chess_rowOpenInvite(String name);
+
+  /// No description provided for @chess_rowChallengedYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} challenged you'**
+  String chess_rowChallengedYou(String name);
+
+  /// No description provided for @chess_rowInviteDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Time per move: {deadline}'**
+  String chess_rowInviteDetails(String deadline);
+
+  /// No description provided for @chess_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get chess_accept;
+
+  /// No description provided for @chess_decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get chess_decline;
+
+  /// No description provided for @chess_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get chess_remove;
+
+  /// No description provided for @chess_cancelInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invite'**
+  String get chess_cancelInvite;
+
+  /// No description provided for @chess_cancelInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this invite?'**
+  String get chess_cancelInviteTitle;
+
+  /// No description provided for @chess_sendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send. Check the radio connection.'**
+  String get chess_sendFailed;
+
+  /// No description provided for @chess_challengeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge sent to {name}'**
+  String chess_challengeSent(String name);
+
+  /// No description provided for @chess_inviteSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Open invite posted'**
+  String get chess_inviteSent;
+
+  /// No description provided for @chess_pickOpponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Who to challenge'**
+  String get chess_pickOpponent;
+
+  /// No description provided for @chess_noRecentSenders.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has posted on this channel recently.'**
+  String get chess_noRecentSenders;
+
+  /// No description provided for @chess_deadlineLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time per move'**
+  String get chess_deadlineLabel;
+
+  /// No description provided for @chess_deadlineNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get chess_deadlineNone;
+
+  /// No description provided for @chess_deadline15m.
+  ///
+  /// In en, this message translates to:
+  /// **'15 minutes'**
+  String get chess_deadline15m;
+
+  /// No description provided for @chess_deadline1h.
+  ///
+  /// In en, this message translates to:
+  /// **'1 hour'**
+  String get chess_deadline1h;
+
+  /// No description provided for @chess_deadline6h.
+  ///
+  /// In en, this message translates to:
+  /// **'6 hours'**
+  String get chess_deadline6h;
+
+  /// No description provided for @chess_deadline1d.
+  ///
+  /// In en, this message translates to:
+  /// **'1 day'**
+  String get chess_deadline1d;
+
+  /// No description provided for @chess_deadline3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3 days'**
+  String get chess_deadline3d;
+
+  /// No description provided for @chess_colourLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your colour'**
+  String get chess_colourLabel;
+
+  /// No description provided for @chess_colourRandom.
+  ///
+  /// In en, this message translates to:
+  /// **'Random'**
+  String get chess_colourRandom;
+
+  /// No description provided for @chess_colourWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get chess_colourWhite;
+
+  /// No description provided for @chess_colourBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get chess_colourBlack;
+
+  /// No description provided for @chess_sendChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Send challenge'**
+  String get chess_sendChallenge;
+
+  /// No description provided for @chess_postInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Post invite'**
+  String get chess_postInvite;
+
+  /// No description provided for @chess_gameGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This game is no longer available.'**
+  String get chess_gameGone;
+
+  /// No description provided for @chess_playerYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String chess_playerYou(String name);
+
+  /// No description provided for @chess_toMoveChip.
+  ///
+  /// In en, this message translates to:
+  /// **'To move'**
+  String get chess_toMoveChip;
+
+  /// No description provided for @chess_statusYourMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Your move'**
+  String get chess_statusYourMove;
+
+  /// No description provided for @chess_statusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name}'**
+  String chess_statusWaiting(String name);
+
+  /// No description provided for @chess_statusToMove.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} to move'**
+  String chess_statusToMove(String name);
+
+  /// No description provided for @chess_statusTimeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} left for this move'**
+  String chess_statusTimeLeft(String time);
+
+  /// No description provided for @chess_statusOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for this move is up'**
+  String get chess_statusOverdue;
+
+  /// No description provided for @chess_statusDrawOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} offers a draw'**
+  String chess_statusDrawOffered(String name);
+
+  /// No description provided for @chess_statusUnknownPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'The board appears with the next move.'**
+  String get chess_statusUnknownPosition;
+
+  /// No description provided for @chess_statusUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Players not confirmed yet. Ask for an update to check them.'**
+  String get chess_statusUnverified;
+
+  /// No description provided for @chess_statusPlayersUnchecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Players not confirmed: this phone didn\'t hear the invite.'**
+  String get chess_statusPlayersUnchecked;
+
+  /// No description provided for @chess_statusMoveUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your move may not have gone out. Tap Ask for update to send it again.'**
+  String get chess_statusMoveUnconfirmed;
+
+  /// No description provided for @chess_actionResign.
+  ///
+  /// In en, this message translates to:
+  /// **'Resign'**
+  String get chess_actionResign;
+
+  /// No description provided for @chess_actionOfferDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer draw'**
+  String get chess_actionOfferDraw;
+
+  /// No description provided for @chess_actionAcceptDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept draw'**
+  String get chess_actionAcceptDraw;
+
+  /// No description provided for @chess_actionClaimTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim win on time'**
+  String get chess_actionClaimTimeout;
+
+  /// No description provided for @chess_actionNudge.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for update'**
+  String get chess_actionNudge;
+
+  /// No description provided for @chess_actionNudgeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the players to resend the latest move'**
+  String get chess_actionNudgeTooltip;
+
+  /// No description provided for @chess_resignConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Resign this game?'**
+  String get chess_resignConfirmTitle;
+
+  /// No description provided for @chess_resignConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your opponent wins.'**
+  String get chess_resignConfirmBody;
+
+  /// No description provided for @chess_movesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get chess_movesTitle;
+
+  /// No description provided for @chess_noMovesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No moves yet'**
+  String get chess_noMovesYet;
+
+  /// No description provided for @chess_movesMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'(missed)'**
+  String get chess_movesMissed;
+
+  /// No description provided for @chess_promoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Promote to'**
+  String get chess_promoteTitle;
+
+  /// No description provided for @chess_pieceQueen.
+  ///
+  /// In en, this message translates to:
+  /// **'Queen'**
+  String get chess_pieceQueen;
+
+  /// No description provided for @chess_pieceRook.
+  ///
+  /// In en, this message translates to:
+  /// **'Rook'**
+  String get chess_pieceRook;
+
+  /// No description provided for @chess_pieceBishop.
+  ///
+  /// In en, this message translates to:
+  /// **'Bishop'**
+  String get chess_pieceBishop;
+
+  /// No description provided for @chess_pieceKnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Knight'**
+  String get chess_pieceKnight;
+
+  /// No description provided for @chess_pieceKing.
+  ///
+  /// In en, this message translates to:
+  /// **'King'**
+  String get chess_pieceKing;
+
+  /// No description provided for @chess_piecePawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Pawn'**
+  String get chess_piecePawn;
+
+  /// No description provided for @chess_squareWhitePiece.
+  ///
+  /// In en, this message translates to:
+  /// **'{square}: {piece}, white'**
+  String chess_squareWhitePiece(String square, String piece);
+
+  /// No description provided for @chess_squareBlackPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'{square}: {piece}, black'**
+  String chess_squareBlackPiece(String square, String piece);
+
+  /// No description provided for @chess_resultDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get chess_resultDraw;
+
+  /// No description provided for @chess_resultWon.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} won'**
+  String chess_resultWon(String name);
+
+  /// No description provided for @chess_resultWithReason.
+  ///
+  /// In en, this message translates to:
+  /// **'{result} · {reason}'**
+  String chess_resultWithReason(String result, String reason);
+
+  /// No description provided for @chess_endCheckmate.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkmate'**
+  String get chess_endCheckmate;
+
+  /// No description provided for @chess_endResignation.
+  ///
+  /// In en, this message translates to:
+  /// **'Resignation'**
+  String get chess_endResignation;
+
+  /// No description provided for @chess_endTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'On time'**
+  String get chess_endTimeout;
+
+  /// No description provided for @chess_endDrawAgreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw agreed'**
+  String get chess_endDrawAgreed;
+
+  /// No description provided for @chess_endStalemate.
+  ///
+  /// In en, this message translates to:
+  /// **'Stalemate'**
+  String get chess_endStalemate;
+
+  /// No description provided for @chess_endInsufficient.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough pieces to mate'**
+  String get chess_endInsufficient;
+
+  /// No description provided for @chess_endFiftyMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'50-move rule'**
+  String get chess_endFiftyMoves;
+
+  /// No description provided for @chess_endRepetition.
+  ///
+  /// In en, this message translates to:
+  /// **'Repetition'**
+  String get chess_endRepetition;
+
+  /// No description provided for @chess_endCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite cancelled'**
+  String get chess_endCancelled;
+
+  /// No description provided for @chess_endDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge declined'**
+  String get chess_endDeclined;
+
+  /// No description provided for @chess_endExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite expired'**
+  String get chess_endExpired;
+
+  /// No description provided for @chess_endTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else accepted first'**
+  String get chess_endTaken;
+
+  /// No description provided for @chess_timeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String chess_timeMinutes(int minutes);
+
+  /// No description provided for @chess_timeHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String chess_timeHours(int hours, int minutes);
+
+  /// No description provided for @chess_timeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} d {hours} h'**
+  String chess_timeDays(int days, int hours);
+
+  /// No description provided for @chess_notificationSender.
+  ///
+  /// In en, this message translates to:
+  /// **'Chess'**
+  String get chess_notificationSender;
+
+  /// No description provided for @chess_notifyChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} challenged you to a game'**
+  String chess_notifyChallenge(String name);
+
+  /// No description provided for @chess_notifyAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepted your game'**
+  String chess_notifyAccepted(String name);
+
+  /// No description provided for @chess_notifyAcceptedYourMove.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepted your game. You play white, your move.'**
+  String chess_notifyAcceptedYourMove(String name);
+
+  /// No description provided for @chess_notifyDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} declined your challenge'**
+  String chess_notifyDeclined(String name);
+
+  /// No description provided for @chess_notifyTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else accepted that game first'**
+  String get chess_notifyTaken;
+
+  /// No description provided for @chess_notifyGameStartedYourMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Your game started. You play white, your move.'**
+  String get chess_notifyGameStartedYourMove;
+
+  /// No description provided for @chess_notifyYourMove.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} played {move}. Your move.'**
+  String chess_notifyYourMove(String name, String move);
+
+  /// No description provided for @chess_notifyGameOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Your game with {name} is over'**
+  String chess_notifyGameOver(String name);
+
+  /// No description provided for @chess_notifyResigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} resigned. You win.'**
+  String chess_notifyResigned(String name);
+
+  /// No description provided for @chess_notifyDrawOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} offers a draw'**
+  String chess_notifyDrawOffered(String name);
+
+  /// No description provided for @chess_notifyDrawAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepted the draw'**
+  String chess_notifyDrawAccepted(String name);
+
+  /// No description provided for @chess_notifyTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} claimed a win on time'**
+  String chess_notifyTimeout(String name);
+
+  /// Shown in a message bubble when a linked image fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load image'**
+  String get messageUrlImageLoadFailed;
+
+  /// No description provided for @repeater_accessRegionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access and regions'**
+  String get repeater_accessRegionsTitle;
+
+  /// No description provided for @repeater_aclAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add companion'**
+  String get repeater_aclAdd;
+
+  /// No description provided for @repeater_aclAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add companion'**
+  String get repeater_aclAddAction;
+
+  /// No description provided for @repeater_aclEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No companions in the ACL'**
+  String get repeater_aclEmpty;
+
+  /// No description provided for @repeater_aclInvalidPubkey.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the full public key (64 hex characters)'**
+  String get repeater_aclInvalidPubkey;
+
+  /// No description provided for @repeater_aclLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the ACL: {error}'**
+  String repeater_aclLoadFailed(String error);
+
+  /// No description provided for @repeater_aclLoadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap refresh to load the ACL from the repeater'**
+  String get repeater_aclLoadHint;
+
+  /// No description provided for @repeater_aclManualAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get repeater_aclManualAdd;
+
+  /// No description provided for @repeater_aclManualEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Public key'**
+  String get repeater_aclManualEntry;
+
+  /// No description provided for @repeater_aclManualEntryHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Full public key in hex (64 characters)'**
+  String get repeater_aclManualEntryHelper;
+
+  /// No description provided for @repeater_aclNoCompanionsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No companions found'**
+  String get repeater_aclNoCompanionsFound;
+
+  /// No description provided for @repeater_aclRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh ACL'**
+  String get repeater_aclRefresh;
+
+  /// No description provided for @repeater_aclRemoveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String repeater_aclRemoveAction(String name);
+
+  /// No description provided for @repeater_aclRemoveConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from the ACL?'**
+  String repeater_aclRemoveConfirmMessage(String name);
+
+  /// No description provided for @repeater_aclRemoveConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from ACL'**
+  String get repeater_aclRemoveConfirmTitle;
+
+  /// No description provided for @repeater_aclRemoveTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from ACL'**
+  String get repeater_aclRemoveTooltip;
+
+  /// No description provided for @repeater_aclRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get repeater_aclRole;
+
+  /// No description provided for @repeater_aclRoleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get repeater_aclRoleAdmin;
+
+  /// No description provided for @repeater_aclRoleGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get repeater_aclRoleGuest;
+
+  /// No description provided for @repeater_aclRoleReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only'**
+  String get repeater_aclRoleReadOnly;
+
+  /// No description provided for @repeater_aclRoleReadWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-write'**
+  String get repeater_aclRoleReadWrite;
+
+  /// No description provided for @repeater_aclScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access control list'**
+  String get repeater_aclScreenTitle;
+
+  /// No description provided for @repeater_aclSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search companions'**
+  String get repeater_aclSearch;
+
+  /// No description provided for @repeater_aclTileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Companions allowed to log in to this repeater'**
+  String get repeater_aclTileSubtitle;
+
+  /// No description provided for @repeater_aclTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access control'**
+  String get repeater_aclTitle;
+
+  /// No description provided for @repeater_aclUnknownNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown node'**
+  String get repeater_aclUnknownNode;
+
+  /// No description provided for @repeater_cliCommandCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Command copied'**
+  String get repeater_cliCommandCopied;
+
+  /// No description provided for @repeater_cliResendCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend command'**
+  String get repeater_cliResendCommand;
+
+  /// No description provided for @repeater_regionsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add region'**
+  String get repeater_regionsAdd;
+
+  /// No description provided for @repeater_regionsAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add region'**
+  String get repeater_regionsAddAction;
+
+  /// No description provided for @repeater_regionsDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default region'**
+  String get repeater_regionsDefault;
+
+  /// No description provided for @repeater_regionsDefaultHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Scope used for this repeater\'s own traffic'**
+  String get repeater_regionsDefaultHelper;
+
+  /// No description provided for @repeater_regionsDefaultNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get repeater_regionsDefaultNone;
+
+  /// No description provided for @repeater_regionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No regions defined'**
+  String get repeater_regionsEmpty;
+
+  /// No description provided for @repeater_regionsFloodAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Flood allowed'**
+  String get repeater_regionsFloodAllowed;
+
+  /// No description provided for @repeater_regionsFloodAllowTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow flooding'**
+  String get repeater_regionsFloodAllowTooltip;
+
+  /// No description provided for @repeater_regionsFloodDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Flood denied'**
+  String get repeater_regionsFloodDenied;
+
+  /// No description provided for @repeater_regionsFloodDenyTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Deny flooding'**
+  String get repeater_regionsFloodDenyTooltip;
+
+  /// No description provided for @repeater_regionsHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home region'**
+  String get repeater_regionsHome;
+
+  /// No description provided for @repeater_regionsHomeHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Where this repeater sits in the region tree'**
+  String get repeater_regionsHomeHelper;
+
+  /// No description provided for @repeater_regionsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load regions: {error}'**
+  String repeater_regionsLoadFailed(String error);
+
+  /// No description provided for @repeater_regionsLoadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap refresh to load regions from the repeater'**
+  String get repeater_regionsLoadHint;
+
+  /// No description provided for @repeater_regionsRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh regions'**
+  String get repeater_regionsRefresh;
+
+  /// No description provided for @repeater_regionsRemoveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String repeater_regionsRemoveAction(String name);
+
+  /// No description provided for @repeater_regionsRemoveConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from the repeater?'**
+  String repeater_regionsRemoveConfirmMessage(String name);
+
+  /// No description provided for @repeater_regionsRemoveConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove region'**
+  String get repeater_regionsRemoveConfirmTitle;
+
+  /// No description provided for @repeater_regionsRemoveTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove region'**
+  String get repeater_regionsRemoveTooltip;
+
+  /// No description provided for @repeater_regionsScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeater regions'**
+  String get repeater_regionsScreenTitle;
+
+  /// No description provided for @repeater_regionsTileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Flood regions and home region for this repeater'**
+  String get repeater_regionsTileSubtitle;
+
+  /// No description provided for @repeater_regionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Regions'**
+  String get repeater_regionsTitle;
+
+  /// No description provided for @repeater_regionsWildcard.
+  ///
+  /// In en, this message translates to:
+  /// **'Unscoped (*)'**
+  String get repeater_regionsWildcard;
+
+  /// No description provided for @repeater_startOta.
+  ///
+  /// In en, this message translates to:
+  /// **'Start OTA'**
+  String get repeater_startOta;
+
+  /// No description provided for @repeater_startOtaConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This will put the repeater into OTA mode. Continue?'**
+  String get repeater_startOtaConfirm;
+
+  /// No description provided for @repeater_startOtaSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This will put the repeater into OTA mode'**
+  String get repeater_startOtaSubtitle;
+
+  /// No description provided for @deviceInfo_lastConnectedAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Last connected {time}'**
+  String deviceInfo_lastConnectedAgo(String time);
+
+  /// No description provided for @deviceInfo_lastConnectedJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Last connected just now'**
+  String get deviceInfo_lastConnectedJustNow;
+
+  /// No description provided for @deviceInfo_storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get deviceInfo_storage;
+
+  /// No description provided for @deviceInfo_storageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {total}KB'**
+  String deviceInfo_storageOf(String total);
+
+  /// No description provided for @deviceInfo_ofMax.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {max}'**
+  String deviceInfo_ofMax(String max);
+
+  /// No description provided for @deviceInfo_volts.
+  ///
+  /// In en, this message translates to:
+  /// **'{volts}V'**
+  String deviceInfo_volts(String volts);
+
+  /// No description provided for @deviceInfo_device.
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get deviceInfo_device;
+
+  /// No description provided for @deviceInfo_model.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get deviceInfo_model;
+
+  /// No description provided for @deviceInfo_buildDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Build Date'**
+  String get deviceInfo_buildDate;
+
+  /// No description provided for @deviceInfo_runningSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Running Since'**
+  String get deviceInfo_runningSince;
+
+  /// No description provided for @deviceInfo_radioClock.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio Clock'**
+  String get deviceInfo_radioClock;
+
+  /// No description provided for @deviceInfo_clockBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} behind'**
+  String deviceInfo_clockBehind(String duration);
+
+  /// No description provided for @deviceInfo_clockAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} ahead'**
+  String deviceInfo_clockAhead(String duration);
+
+  /// No description provided for @deviceInfo_clockInSync.
+  ///
+  /// In en, this message translates to:
+  /// **'In sync'**
+  String get deviceInfo_clockInSync;
+
+  /// No description provided for @deviceInfo_connection.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection'**
+  String get deviceInfo_connection;
+
+  /// No description provided for @deviceInfo_link.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get deviceInfo_link;
+
+  /// No description provided for @deviceInfo_connectedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected Since'**
+  String get deviceInfo_connectedSince;
+
+  /// No description provided for @deviceInfo_lastConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Connected'**
+  String get deviceInfo_lastConnected;
+
+  /// No description provided for @deviceInfo_signal.
+  ///
+  /// In en, this message translates to:
+  /// **'Signal'**
+  String get deviceInfo_signal;
+
+  /// No description provided for @deviceInfo_signalUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated every 10s'**
+  String get deviceInfo_signalUpdated;
+
+  /// No description provided for @deviceInfo_dbm.
+  ///
+  /// In en, this message translates to:
+  /// **'{dbm} dBm'**
+  String deviceInfo_dbm(int dbm);
+
+  /// No description provided for @deviceInfo_blePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth PIN'**
+  String get deviceInfo_blePin;
+
+  /// No description provided for @deviceInfo_pinFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed'**
+  String get deviceInfo_pinFixed;
+
+  /// No description provided for @deviceInfo_pinNotFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not fixed'**
+  String get deviceInfo_pinNotFixed;
+
+  /// No description provided for @deviceInfo_pinNotFixedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Random or 123456'**
+  String get deviceInfo_pinNotFixedHint;
+
+  /// No description provided for @deviceInfo_reportPinNotFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not fixed (random or default)'**
+  String get deviceInfo_reportPinNotFixed;
+
+  /// No description provided for @deviceInfo_locationSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get deviceInfo_locationSet;
+
+  /// No description provided for @deviceInfo_locationNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get deviceInfo_locationNotSet;
+
+  /// No description provided for @deviceInfo_showPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Show PIN'**
+  String get deviceInfo_showPin;
+
+  /// No description provided for @deviceInfo_hidePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide PIN'**
+  String get deviceInfo_hidePin;
+
+  /// No description provided for @deviceInfo_frequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get deviceInfo_frequency;
+
+  /// No description provided for @deviceInfo_khz.
+  ///
+  /// In en, this message translates to:
+  /// **'{khz} kHz'**
+  String deviceInfo_khz(String khz);
+
+  /// No description provided for @deviceInfo_txPower.
+  ///
+  /// In en, this message translates to:
+  /// **'TX Power'**
+  String get deviceInfo_txPower;
+
+  /// No description provided for @deviceInfo_hashSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Hash Size'**
+  String get deviceInfo_hashSize;
+
+  /// No description provided for @deviceInfo_repeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get deviceInfo_repeat;
+
+  /// No description provided for @deviceInfo_on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get deviceInfo_on;
+
+  /// No description provided for @deviceInfo_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get deviceInfo_off;
+
+  /// No description provided for @deviceInfo_airtimeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Total since the radio started'**
+  String get deviceInfo_airtimeDescription;
+
+  /// No description provided for @deviceInfo_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get deviceInfo_privacy;
+
+  /// No description provided for @deviceInfo_transmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Transmit'**
+  String get deviceInfo_transmit;
+
+  /// No description provided for @deviceInfo_receive.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive'**
+  String get deviceInfo_receive;
+
+  /// No description provided for @deviceInfo_telemetryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'From your radio, updated when the page opens or is refreshed'**
+  String get deviceInfo_telemetryDescription;
+
+  /// No description provided for @deviceInfo_asText.
+  ///
+  /// In en, this message translates to:
+  /// **'As Text'**
+  String get deviceInfo_asText;
+
+  /// No description provided for @deviceInfo_viewAsText.
+  ///
+  /// In en, this message translates to:
+  /// **'View as Text'**
+  String get deviceInfo_viewAsText;
+
+  /// No description provided for @deviceInfo_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Device info copied'**
+  String get deviceInfo_copied;
+
+  /// No description provided for @deviceInfo_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Device info saved'**
+  String get deviceInfo_saved;
+
+  /// No description provided for @deviceInfo_reportGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated'**
+  String get deviceInfo_reportGenerated;
+
+  /// No description provided for @deviceInfo_protocolVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Protocol Version'**
+  String get deviceInfo_protocolVersion;
+
+  /// No description provided for @deviceInfo_customVars.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Variables'**
+  String get deviceInfo_customVars;
+
+  /// No description provided for @deviceInfo_maxTxPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Max TX Power'**
+  String get deviceInfo_maxTxPower;
+
+  /// No description provided for @deviceInfo_noiseFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise Floor'**
+  String get deviceInfo_noiseFloor;
+
+  /// No description provided for @deviceInfo_lastRssi.
+  ///
+  /// In en, this message translates to:
+  /// **'Last RSSI'**
+  String get deviceInfo_lastRssi;
+
+  /// No description provided for @deviceInfo_lastSnr.
+  ///
+  /// In en, this message translates to:
+  /// **'Last SNR'**
+  String get deviceInfo_lastSnr;
+
+  /// No description provided for @deviceInfo_db.
+  ///
+  /// In en, this message translates to:
+  /// **'{db} dB'**
+  String deviceInfo_db(String db);
+
+  /// No description provided for @deviceInfo_durationDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d {hours}h'**
+  String deviceInfo_durationDays(int days, int hours);
+
+  /// No description provided for @deviceInfo_durationHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}m'**
+  String deviceInfo_durationHours(int hours, int minutes);
+
+  /// No description provided for @deviceInfo_durationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}m {seconds}s'**
+  String deviceInfo_durationMinutes(int minutes, int seconds);
+
+  /// No description provided for @deviceInfo_durationSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s'**
+  String deviceInfo_durationSeconds(int seconds);
+
+  /// No description provided for @deviceInfo_forDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}} {hours, plural, =1{1 hour} other{{hours} hours}}'**
+  String deviceInfo_forDays(int days, int hours);
+
+  /// No description provided for @deviceInfo_forDaysOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String deviceInfo_forDaysOnly(int days);
+
+  /// No description provided for @deviceInfo_forHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{1 hour} other{{hours} hours}}'**
+  String deviceInfo_forHours(int hours);
+
+  /// No description provided for @deviceInfo_forMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String deviceInfo_forMinutes(int minutes);
+
+  /// No description provided for @deviceInfo_forSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} sec'**
+  String deviceInfo_forSeconds(int seconds);
+
+  /// No description provided for @deviceInfo_dayTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {time}'**
+  String deviceInfo_dayTime(String day, String time);
+
+  /// No description provided for @deviceInfo_valueWithDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} ({detail})'**
+  String deviceInfo_valueWithDetail(String value, String detail);
+
+  /// No description provided for @deviceInfo_app.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get deviceInfo_app;
+
+  /// No description provided for @shareContact_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Contact'**
+  String get shareContact_title;
+
+  /// No description provided for @shareContact_scanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to add this contact'**
+  String get shareContact_scanHint;
+
+  /// No description provided for @shareContact_copyKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Key'**
+  String get shareContact_copyKey;
+
+  /// No description provided for @shareContact_shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t share the contact'**
+  String get shareContact_shareFailed;
+
+  /// No description provided for @shareContact_info.
+  ///
+  /// In en, this message translates to:
+  /// **'To chat directly with someone, they must have you in their contacts and you must have them in yours.'**
+  String get shareContact_info;
 }
 
 class _AppLocalizationsDelegate

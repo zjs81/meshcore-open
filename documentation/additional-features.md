@@ -61,9 +61,9 @@ A list of nodes heard passively over the air but not yet added as contacts. Each
 ## Compression (SMAZ and Cyr2Lat)
 
 ### Where to Find It
-Every open direct-message and channel chat shows **Compression: Off**, **Compression: SMAZ** or **Compression: Cyr2Lat** in a strip just below the app bar, above the messages. Tap it to open one sheet with the three choices and what each does. The choice applies to that contact or channel only and is saved on the phone, so it can be changed while the radio is offline. A channel that has not synced from the radio yet has no saved identity, so the strip is disabled and says why.
+The top-right menu of every direct-message and channel chat has a **Compression: Off**, **Compression: SMAZ** or **Compression: Cyr2Lat** item. Tap it to open a Compression page with the three choices and a short note on each. The choice applies to that contact or channel only and is saved on the phone, so it can be changed while the radio is offline. A channel that has not synced from the radio yet has no saved identity, so the choices are disabled and the page says why.
 
-Only one mode is active per chat. Choosing SMAZ turns Cyr2Lat off and the other way round. Off and SMAZ close the sheet once saved; Cyr2Lat keeps it open to show its profile picker. If saving fails, the sheet says so and keeps showing the saved choice.
+Only one mode is active per chat. Choosing SMAZ turns Cyr2Lat off and the other way round. Cyr2Lat shows its profile picker on the same page. If saving fails, the page says so and keeps showing the saved choice.
 
 ### Off
 Sends your text exactly as typed. Every app can read it.
@@ -103,6 +103,7 @@ A live QR scanner view with instruction text overlay.
   - Names longer than the radio's 31-byte limit are shortened
   - The optional `region_scope` parameter is not applied; set the channel's region manually afterwards
 - Invalid QR: shows an orange error snackbar
+- Valid QR but the add fails (the radio write for a channel, or saving a community): shows a red error snackbar; the scanner stays open
 
 ---
 
@@ -138,16 +139,6 @@ Two views:
 Structured log entries with level (Info/Warning/Error), tag, message, and timestamp.
 
 Both logs support copy-all and clear operations.
-
----
-
-## Chrome Required Screen
-
-### When It Appears
-Automatically shown on web platforms when a non-Chromium browser is detected.
-
-### What the User Sees
-A full-screen informational page explaining that the web client requires Chrome. On web the app connects over USB via Web Serial only; Bluetooth is not available in the browser. No interactive elements — purely informational.
 
 ---
 
@@ -246,7 +237,7 @@ URLs and `meshcore://` URIs in received messages are automatically detected and 
 ## GPX Export
 
 ### How to Access
-Settings → Export section (three options: Export Repeaters, Export Contacts, Export All).
+Settings → Export Data → Contact locations (three options: Repeaters and Rooms, Users / Companions, All contacts).
 
 ### What It Does
 Exports contacts with GPS coordinates to a `.gpx` file via the OS share sheet. Not available on web.
@@ -268,11 +259,17 @@ Users can pinch to scale all chat text up or down within a session.
 ## Background Service (Android)
 
 ### What It Does
-On Android, a foreground service (`background_service.dart`) keeps the BLE connection and message handling alive when the app is in the background. On other platforms this is a no-op.
+On Android, a foreground service (`background_service.dart`) keeps the connection to the radio and message handling alive when the app is in the background. On other platforms this is a no-op.
 
 ### User Impact
 - A persistent notification appears while the service is running
 - Messages are received and retry logic continues even when the app is not in the foreground
+- Swiping the app away from recent apps keeps the link with the radio and the notification while the service runs, so messages keep arriving
+- To stop it, open the app and disconnect. When the service is not running (for example, after you disconnect), swiping the app away closes it as before
+
+### Limits
+- Force stop, a phone restart, or the system ending the app (some phones do this on swipe or to save battery) ends the link. The app does not reconnect on its own; open it to connect again
+- A link that ends while the app is swiped away (USB unplugged, or TCP that cannot reconnect) stops the service; open the app to connect again
 
 ## URL Image Previews
 

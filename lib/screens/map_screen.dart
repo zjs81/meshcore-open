@@ -54,6 +54,17 @@ import '../helpers/utf8_length_limiter.dart';
 import 'line_of_sight_map_screen.dart';
 import '../theme/theme_icons.dart';
 
+const String _lastCameraKey = 'map_last_camera';
+
+/// The Map tab's last camera, or null if never saved.
+({LatLng center, double zoom})? savedMapCamera() {
+  final saved = PrefsManager.instance.getStringList(_lastCameraKey);
+  if (saved == null || saved.length != 3) return null;
+  final values = saved.map(double.tryParse).toList();
+  if (values.contains(null)) return null;
+  return (center: LatLng(values[0]!, values[1]!), zoom: values[2]!);
+}
+
 class MapScreen extends StatefulWidget {
   final LatLng? highlightPosition;
   final String? highlightLabel;
@@ -90,6 +101,11 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   final NetworkMapOnlineController _online = NetworkMapOnlineController();
   final Set<String> _hiddenMarkerIds = {};
   Set<String> _removedMarkerIds = {};
+
+  /// Saved contacts removed while this map is open. They stay in Discovered
+  /// contacts; the marker stays off until the contact is saved again or the
+  /// map is opened again.
+  final Set<String> _dismissedContactKeys = {};
   late final MapPathTraceDraft _traceDraft = context
       .read<UiViewStateService>()
       .mapPathTrace;
@@ -133,7 +149,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   // been positioned once.
   ({LatLng center, double zoom})? _initialCamera;
 
-  static const String _lastCameraKey = 'map_last_camera';
   static const Duration _cameraSaveDelay = Duration(milliseconds: 500);
   Timer? _cameraSaveTimer;
   List<String>? _pendingCamera;
@@ -144,14 +159,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     if (lat != null && lon != null && isPlausibleLocation(lat, lon)) {
       return (center: LatLng(lat, lon), zoom: 12.0);
     }
-    final saved = PrefsManager.instance.getStringList(_lastCameraKey);
-    if (saved != null && saved.length == 3) {
-      final values = saved.map(double.tryParse).toList();
-      if (!values.contains(null)) {
-        return (center: LatLng(values[0]!, values[1]!), zoom: values[2]!);
-      }
-    }
-    return (center: const LatLng(20, 0), zoom: _mapMinZoom);
+    return savedMapCamera() ?? (center: const LatLng(20, 0), zoom: _mapMinZoom);
   }
 
   void _scheduleCameraSave() {
@@ -266,6 +274,36 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
       _selectedKey = null;
       _selectedGuessPos = null;
     });
+  }
+
+  /// A contact just removed from the radio stays in Discovered contacts. Hide
+  /// that copy so the marker leaves immediately, and show it again if the
+  /// radio saves it once more.
+  bool _showsOnMap(Contact contact) =>
+      contact.isActive || !_dismissedContactKeys.contains(contact.publicKeyHex);
+
+  void _removeSelectedContact(
+    BuildContext context,
+    MeshCoreConnector connector,
+    Contact contact,
+  ) {
+    confirmRemoveContact(
+      context,
+      connector,
+      contact,
+      onRemoved: () {
+        if (!mounted) return;
+        setState(() {
+          _dismissedContactKeys.add(contact.publicKeyHex);
+          _selectedKey = null;
+          _selectedGuessPos = null;
+        });
+        showDismissibleSnackBar(
+          context,
+          content: Text(context.l10n.map_contactRemoved(contact.name)),
+        );
+      },
+    );
   }
 
   void _onOnlineChanged() {
@@ -571,9 +609,12 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         final isDesktop = _isDesktopPlatform(defaultTargetPlatform);
         final allContacts = connectorSnapshot.allContacts;
 
-        final contacts = settings.mapShowDiscoveryContacts
-            ? allContacts
-            : allContacts.where((c) => c.isActive).toList();
+        final contacts =
+            (settings.mapShowDiscoveryContacts
+                    ? allContacts
+                    : allContacts.where((c) => c.isActive))
+                .where(_showsOnMap)
+                .toList();
 
         final highlightPosition = widget.highlightPosition;
         final sharedMarkers = settings.mapShowMarkers
@@ -893,7 +934,9 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                     maxZoom: _mapMaxZoom,
                     interactionOptions: InteractionOptions(
                       flags: ~InteractiveFlag.rotate,
-                      scrollWheelVelocity: isDesktop ? 0.012 : 0.005,
+                      scrollZoomOptions: ScrollZoomOptions.snap(
+                        zoomRate: isDesktop ? 0.012 : 0.005,
+                      ),
                       cursorKeyboardRotationOptions:
                           CursorKeyboardRotationOptions.disabled(),
                       keyboardOptions: isDesktop
@@ -2628,6 +2671,37 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                       ],
                     ),
                   ),
+                  if (contact.isActive)
+                    PopupMenuButton<String>(
+                      tooltip: context.l10n.contacts_moreOptions,
+                      icon: Icon(
+                        Icons.more_vert,
+                        size: 20,
+                        color: _overlayPrimaryTextColor,
+                      ),
+                      onSelected: (value) {
+                        if (value == 'remove') {
+                          _removeSelectedContact(context, connector, contact);
+                        }
+                      },
+                      itemBuilder: (menuContext) {
+                        final offline = isRadioReadOnly(connector);
+                        return [
+                          PopupMenuItem<String>(
+                            value: 'remove',
+                            enabled: !offline,
+                            child: MeshMenuItemRow(
+                              icon: Icons.person_remove,
+                              label:
+                                  menuContext.l10n.contacts_removeFromContacts,
+                              color: offline
+                                  ? null
+                                  : Theme.of(menuContext).colorScheme.error,
+                            ),
+                          ),
+                        ];
+                      },
+                    ),
                   if (pos != null)
                     IconButton(
                       color: _overlayPrimaryTextColor,
@@ -2674,7 +2748,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
               Wrap(
                 spacing: 8,
                 runSpacing: 6,
-                crossAxisAlignment: WrapCrossAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.start,
                 children: [
                   ..._selectedNodeActions(context, contact, connector),
                   // Repeaters and rooms only send GPS to logged-in admins.
@@ -2704,21 +2778,29 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                         style: const TextStyle(fontSize: 14),
                       ),
                     ),
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      foregroundColor: MeshMapTheme.of(context).accent,
-                    ),
-                    onPressed: () => showNodeInfoSheet(
-                      context,
-                      contact,
-                      guessedPosition: contact.hasLocation
-                          ? null
-                          : _selectedGuessPos,
-                    ),
-                    child: Text(
-                      context.l10n.map_details,
-                      style: const TextStyle(fontSize: 14),
-                    ),
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: MeshMapTheme.of(context).accent,
+                        ),
+                        onPressed: () => showNodeInfoSheet(
+                          context,
+                          contact,
+                          guessedPosition: contact.hasLocation
+                              ? null
+                              : _selectedGuessPos,
+                        ),
+                        child: Text(
+                          context.l10n.map_details,
+                          style: const TextStyle(fontSize: 14),
+                        ),
+                      ),
+                      if (contact.isActive)
+                        _removeContactButton(context, connector, contact),
+                    ],
                   ),
                 ],
               ),
@@ -2726,6 +2808,33 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           ),
         ),
       ),
+    );
+  }
+
+  /// Compact destructive action under Details. Hidden for discovered
+  /// contacts. Disabled, and drawn in the muted colour, while the radio is
+  /// disconnected. Same confirmation as the card's overflow item.
+  Widget _removeContactButton(
+    BuildContext context,
+    MeshCoreConnector connector,
+    Contact contact,
+  ) {
+    final offline = isRadioReadOnly(connector);
+    return TextButton.icon(
+      style: TextButton.styleFrom(
+        foregroundColor: Theme.of(context).colorScheme.error,
+        disabledForegroundColor: _overlayMutedTextColor,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        minimumSize: const Size(0, 32),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        visualDensity: VisualDensity.compact,
+        textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+      ),
+      onPressed: offline
+          ? null
+          : () => _removeSelectedContact(context, connector, contact),
+      icon: const Icon(Icons.delete_outline, size: 16),
+      label: Text(context.l10n.contacts_removeFromContacts),
     );
   }
 

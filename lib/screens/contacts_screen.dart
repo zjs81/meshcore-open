@@ -30,6 +30,7 @@ import '../widgets/contact_visuals.dart';
 import '../widgets/list_filter_widget.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/mesh_ui.dart';
+import '../widgets/notification_hint_card.dart';
 import '../widgets/quick_switch_bar.dart';
 import '../widgets/repeater_login_dialog.dart';
 import '../widgets/room_login_dialog.dart';
@@ -37,6 +38,7 @@ import '../widgets/sync_progress_overlay.dart';
 import '../widgets/unread_badge.dart';
 import '../helpers/snack_bar_builder.dart';
 import 'add_contact_screen.dart';
+import 'bookmarks_screen.dart';
 import 'channels_screen.dart';
 import 'chat_screen.dart';
 import 'discovery_screen.dart';
@@ -384,6 +386,16 @@ class _ContactsScreenState extends State<ContactsScreen> {
                     MaterialPageRoute(builder: (_) => const DiscoveryScreen()),
                   ),
                 ),
+                PopupMenuItem(
+                  child: MeshMenuItemRow(
+                    icon: Icons.bookmark_border,
+                    label: menuContext.l10n.bookmarks_title,
+                  ),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const BookmarksScreen()),
+                  ),
+                ),
                 const PopupMenuDivider(),
                 PopupMenuItem(
                   enabled: !readOnly,
@@ -426,6 +438,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
         body: Column(
           children: [
             const ReviewModeBanner(),
+            const NotificationHintCard(),
             Expanded(child: _buildContactsBody(context, connector)),
           ],
         ),

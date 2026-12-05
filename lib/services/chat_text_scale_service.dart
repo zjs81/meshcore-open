@@ -28,9 +28,10 @@ class ChatTextScaleService extends ChangeNotifier {
   double get scale => _scale;
 
   Future<void> initialize() async {
-    final stored = PrefsManager.instance.getDouble(_prefKey);
-    if (stored != null) {
-      _scale = _clamp(stored);
+    // A backup made on web holds a whole-number scale as an int.
+    final stored = PrefsManager.instance.get(_prefKey);
+    if (stored is num) {
+      _scale = _clamp(stored.toDouble());
     }
   }
 

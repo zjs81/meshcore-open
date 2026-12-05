@@ -126,9 +126,12 @@ class _CommunityQrScannerScreenState extends State<CommunityQrScannerScreen> {
       }
     } catch (e) {
       if (context.mounted) {
+        // The code was valid; pause on it so the camera does not reopen its
+        // sheet over this message.
+        _markCancelled(data);
         showDismissibleSnackBar(
           context,
-          content: Text(context.l10n.channels_invalidQrCode),
+          content: Text(context.l10n.channels_qrAddFailed),
           backgroundColor: MeshPalette.alert,
         );
       }

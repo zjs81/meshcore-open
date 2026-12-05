@@ -30,6 +30,7 @@ import 'package:meshcore_open/services/translation_service.dart';
 import 'package:meshcore_open/services/ui_view_state_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
+import 'package:meshcore_open/widgets/android_ime_inset_guard.dart';
 import 'package:meshcore_open/widgets/chat_composer.dart';
 
 const _screen = Size(400, 800);
@@ -323,6 +324,7 @@ Future<void> _pumpScreen(
           GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
+        builder: (context, child) => AndroidImeInsetGuard(child: child),
         home: screen,
       ),
     ),

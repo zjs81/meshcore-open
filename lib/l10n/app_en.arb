@@ -73,14 +73,6 @@
   "common_reboot": "Reboot",
   "common_loading": "Loading...",
   "common_notAvailable": "—",
-  "common_voltageValue": "{volts} V",
-  "@common_voltageValue": {
-    "placeholders": {
-      "volts": {
-        "type": "String"
-      }
-    }
-  },
   "common_percentValue": "{percent}%",
   "@common_percentValue": {
     "placeholders": {
@@ -91,24 +83,13 @@
   },
   "common_autoRefresh": "Autorefresh",
   "common_interval": "Interval",
-  "scanner_title": "MeshCore Open",
   "connectionChoiceUsbLabel": "USB",
   "connectionChoiceBluetoothLabel": "Bluetooth",
   "connectionChoiceTcpLabel": "TCP",
-  "tcpScreenTitle": "Connect over TCP",
   "tcpHostLabel": "Endpoint",
   "tcpHostHint": "192.168.40.10 / example.com",
   "tcpPortLabel": "Port",
   "tcpPortHint": "5000",
-  "tcpStatus_notConnected": "Enter endpoint and connect",
-  "tcpStatus_connectingTo": "Connecting to {endpoint}...",
-  "@tcpStatus_connectingTo": {
-    "placeholders": {
-      "endpoint": {
-        "type": "String"
-      }
-    }
-  },
   "tcpErrorHostRequired": "Host is required.",
   "tcpErrorPortInvalid": "Port must be between 1 and 65535.",
   "tcpErrorUnsupported": "TCP transport is not supported on this platform.",
@@ -121,11 +102,11 @@
       }
     }
   },
-  "usbScreenTitle": "Connect over USB",
   "usbScreenSubtitle": "Choose a detected serial device and connect directly to your MeshCore node.",
   "usbScreenStatus": "Select a USB device",
   "usbScreenNote": "USB serial is active on supported Android devices and desktop platforms.",
   "usbScreenEmptyState": "No USB devices found. Plug one in and refresh.",
+  "usbScreenEmptyStateAuto": "No USB devices found. Plug one in and it shows up here.",
   "usbErrorPermissionDenied": "USB permission was denied.",
   "usbErrorDeviceMissing": "The selected USB device is no longer available.",
   "usbErrorInvalidPort": "Select a valid USB device.",
@@ -139,8 +120,6 @@
   "usbErrorPortClosed": "The USB connection is not open.",
   "usbErrorConnectTimedOut": "Connection timed out. Make sure the device has USB Companion firmware.",
   "usbFallbackDeviceName": "Web Serial Device",
-  "usbStatus_notConnected": "Select a USB device",
-  "usbStatus_connecting": "Connecting to USB device...",
   "usbStatus_searching": "Searching for USB devices...",
   "usbConnectionFailed": "USB connection failed: {error}",
   "@usbConnectionFailed": {
@@ -176,32 +155,55 @@
   "scanner_scan": "Scan",
   "scanner_bluetoothOff": "Bluetooth is off",
   "scanner_bluetoothOffMessage": "Please turn on Bluetooth to scan for devices",
-  "scanner_chromeRequired": "Chrome Browser Required",
-  "scanner_chromeRequiredMessage": "This web application requires Google Chrome or a Chromium-based browser for Bluetooth support.",
+  "scanner_browserCannotConnect": "This browser can't connect to a radio",
+  "@scanner_browserCannotConnect": {
+    "description": "Web only: title on Connect a radio when the browser can't connect a radio: it has neither Web Bluetooth nor Web Serial, or its Web Bluetooth can't be used and it has no Web Serial."
+  },
+  "scanner_browserCannotConnectMessage": "Open this page over HTTPS in Chrome or Edge on a computer, or in Chrome on Android. Or use the MeshCore Open app.",
+  "@scanner_browserCannotConnectMessage": {
+    "description": "Web only: what to use when the browser cannot connect to a radio. Chrome, Edge, Android, HTTPS and MeshCore Open are names."
+  },
   "scanner_enableBluetooth": "Enable Bluetooth",
   "scanner_getNodeTitle": "Need a new node?",
   "scanner_getNodeBody": "Wallet-sized, runs MeshCore, dual-band GPS, waterproof, 5-day battery.",
   "scanner_getNodeAction": "Get one here",
   "scanner_getNodeDisclosure": "Affiliate link: each purchase supports MeshCore Open.",
-  "scanner_bluetoothWebUnsupported": "Bluetooth isn't available in the browser. Connect over USB instead.",
+  "scanner_bluetoothWebUnsupported": "Bluetooth isn't available in this browser or on this device. Connect over USB instead.",
+  "@scanner_bluetoothWebUnsupported": {
+    "description": "Web only: title in the Bluetooth tab when the browser has Web Serial but cannot use Web Bluetooth (switched off by a flag or a policy, or no Bluetooth adapter)."
+  },
+  "scanner_webNoAnswer": "No answer from the radio. Make sure it is on, in range and not connected to another device. If it was paired with this device before, remove it from the system's Bluetooth settings and try again.",
+  "@scanner_webNoAnswer": {
+    "description": "Web Bluetooth: the radio did not answer the connection within 15 seconds."
+  },
+  "scanner_webPairingFailed": "Pairing didn't finish. Try again and enter the radio's PIN when the system asks for it.",
+  "@scanner_webPairingFailed": {
+    "description": "Web Bluetooth: pairing with the radio was cancelled, failed or took longer than 60 seconds."
+  },
+  "scanner_webPickAgain": "The browser lost track of the radio. Tap Scan and pick it again.",
+  "@scanner_webPickAgain": {
+    "description": "Web Bluetooth: the browser no longer knows the radio picked earlier (Chrome on macOS forgets it once the link is down if it has not heard it advertise for 3 minutes), so only a new Scan finds it."
+  },
   "device_quickSwitch": "Quick switch",
   "device_meshcore": "MeshCore",
   "settings_title": "Settings",
   "settings_deviceInfo": "Device Info",
   "settings_appSettings": "App Settings",
   "settings_appSettingsSubtitle": "Notifications, messaging, and map preferences",
-  "settings_export": "Export",
-  "settings_exportSubtitle": "Export contacts and repeaters as GPX",
+  "settings_exportData": "Export Data",
+  "settings_exportSubtitle": "Bookmarks and contact locations",
   "backupRestore_title": "Backup & Restore",
-  "backupRestore_subtitle": "Save or restore app data and radio settings",
-  "backupRestore_import": "Import",
-  "backupRestore_selectImportFile": "Import File",
-  "backupRestore_password": "Password (optional)",
-  "backupRestore_passwordHelp": "A password encrypts the file. Blank saves plaintext that may include private/channel keys, history, and credentials.",
+  "backupRestore_backupSubtitle": "Save app data and radio settings to a file",
+  "backupRestore_restoreTitle": "Restore Backup",
+  "backupRestore_restoreSubtitle": "Load app data and radio settings from a file",
+  "backupRestore_backupWarning": "Backups can include your radio's private key, channel keys, message history, saved passwords and API keys. Keep the file somewhere safe.",
+  "backupRestore_passwordOptional": "Optional: a password encrypts the file. Without one, the file is saved as plaintext.",
   "backupRestore_importUnavailable": "Check the password or choose a supported backup file.",
-  "backupRestore_items": "Backup and restore items",
-  "backupRestore_nodeSettings": "Node Settings",
-  "backupRestore_nodeSettingsDescription": "Device name, private and public keys, radio settings, and regions",
+  "backupRestore_unsupportedFile": "The file is not a supported backup.",
+  "backupRestore_restoreInfo": "Restored items replace what is in the app and on your radio. Most items need a connected radio.",
+  "backupRestore_fileHeader": "Backup File",
+  "backupRestore_chooseFile": "Choose File",
+  "backupRestore_chooseFileHint": "Tap to open a backup file",
   "backupRestore_deviceName": "Device Name",
   "backupRestore_privateKey": "Private Key (sensitive)",
   "backupRestore_publicKey": "Public Key",
@@ -211,7 +213,7 @@
   "backupRestore_contactSettings": "Contact Settings",
   "backupRestore_privacySettings": "Privacy Settings",
   "backupRestore_contactsData": "Contacts",
-  "backupRestore_perContactSettings": "Contact Settings and Filters",
+  "backupRestore_perContactSettings": "Per-Contact Settings",
   "backupRestore_contactGroups": "Contact Groups",
   "backupRestore_contactHistory": "Contact History",
   "backupRestore_channelsData": "Channels",
@@ -219,19 +221,16 @@
   "backupRestore_channelSettings": "Channel Settings",
   "backupRestore_communities": "Communities",
   "backupRestore_channelHistory": "Channel History",
-  "backupRestore_locationSettings": "Location Settings",
-  "backupRestore_locationSettingsDescription": "Location, contact settings, and privacy settings",
   "backupRestore_appSettings": "App Settings",
-  "backupRestore_appSettingsDescription": "App preferences and appearance settings",
   "backupRestore_ipfsKey": "IPFS API Key (sensitive)",
   "backupRestore_stadiaMapKey": "Stadia Maps API Key (sensitive)",
   "backupRestore_contacts": "Contacts",
-  "backupRestore_contactsDescription": "Contacts, per-contact filters and settings, groups, and message history",
   "backupRestore_discoveredContacts": "Discovered Contacts",
-  "backupRestore_discoveredContactsDescription": "Discovered contacts and their saved details",
   "backupRestore_bookmarks": "Bookmarks",
+  "backupRestore_messages": "Messages",
+  "backupRestore_itemsHeader": "Items",
+  "backupRestore_selectAll": "Select All",
   "backupRestore_channels": "Channels",
-  "backupRestore_channelsDescription": "Channels, channel filters, communities, and message history",
   "backupRestore_backup": "Create Backup",
   "backupRestore_restore": "Restore Selected",
   "backupRestore_backupComplete": "Backup file created.",
@@ -248,16 +247,40 @@
     }
   },
   "backupRestore_fileTooLarge": "Backup file is larger than the 100 MB limit.",
-  "backupRestore_selectAtLeastOne": "Select at least one item.",
   "backupRestore_replaceIdentityTitle": "Replace radio identity?",
-  "backupRestore_replaceIdentityMessage": "Restoring Node Settings replaces the connected radio's private key and changes its identity. Continue only if this is intended.",
+  "backupRestore_replaceIdentityMessage": "This replaces the connected radio's private key and changes its identity. Continue only if this is intended.",
+  "backupRestore_confirmRestoreTitle": "Restore selected items?",
+  "backupRestore_confirmRestoreMessage": "The selected items replace the current ones in the app and on your radio. This can't be undone.",
   "settings_nodeSettings": "Node Settings",
   "settings_nodeName": "Node Name",
   "settings_nodeNameNotSet": "Not set",
   "settings_nodeNameHint": "Enter node name",
+  "nodeName_info": "Every byte used by your name is one byte less that can be used for channel messages. Special characters and emojis can use more than one byte.",
+  "nodeName_messageLength": "Message length",
+  "nodeName_channelMessages": "Channel messages",
+  "nodeName_channelMessagesSubtitle": "Reduced by your name",
+  "nodeName_directMessages": "Direct messages",
+  "nodeName_directMessagesSubtitle": "Not affected by your name",
+  "nodeName_bytesAvailable": "{count, plural, =1{1 byte available} other{{count} bytes available}}",
+  "@nodeName_bytesAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nodeName_bytesOver": "{count, plural, =1{1 byte over the limit} other{{count} bytes over the limit}}",
+  "@nodeName_bytesOver": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "settings_nodeNameUpdated": "Name updated",
   "settings_radioSettings": "Radio Settings",
   "settings_radioSettingsSubtitle": "Frequency, power, spreading factor",
+  "settings_unsavedChangesMessage": "Your changes haven't been saved to the radio.",
   "settings_radioSettingsUpdated": "Radio settings updated",
   "settings_radioSettingsNotApplied": "The radio did not apply these settings",
   "settings_pathHashModeNotApplied": "Radio settings were applied, but the radio did not confirm the new path hash size",
@@ -300,24 +323,30 @@
   },
   "settings_location": "Location",
   "settings_locationSubtitle": "GPS coordinates",
+  "location_coordinates": "Coordinates",
+  "location_coordinatesDescription": "Your node's position. It's shown on the map, used when you share your location, and sent in adverts when Advert Location is on (Privacy).",
+  "location_pickOnMap": "Pick on map",
+  "locationPicker_hint": "Drag the map or tap to place the pin.",
+  "locationPicker_useLocation": "Use this location",
   "settings_locationUpdated": "Location and GPS settings updated",
   "settings_locationBothRequired": "Enter both latitude and longitude.",
   "settings_locationInvalid": "Invalid latitude or longitude.",
-  "settings_locationGPSEnable": "GPS Enable",
-  "settings_locationGPSEnableSubtitle": "Enables GPS to automatically update location.",
-  "settings_locationIntervalSec": "Interval for GPS (Seconds)",
+  "settings_locationGPSEnable": "Enable GPS",
+  "settings_locationGPSEnableSubtitle": "Keeps the location updated from the radio's GPS.",
+  "settings_locationIntervalSec": "Update interval (seconds)",
+  "settings_locationIntervalHelper": "60 to 86399 seconds",
   "settings_locationIntervalInvalid": "Interval must be at least 60 seconds, and less than 86400 seconds.",
   "settings_latitude": "Latitude",
   "settings_longitude": "Longitude",
   "settings_contactSettings": "Contact Settings",
-  "settings_contactSettingsSubtitle": "Settings for how contacts are added.",
+  "settings_contactSettingsSubtitle": "Settings for how contacts are added",
   "settings_privacyMode": "Privacy Mode",
   "settings_privacyModeSubtitle": "Hide name/location in advertisements",
   "settings_privacyModeToggle": "Toggle privacy mode to hide your name and location in advertisements.",
   "settings_privacyModeEnabled": "Privacy mode enabled",
   "settings_privacyModeDisabled": "Privacy mode disabled",
   "settings_privacy": "Privacy Settings",
-  "settings_privacySubtitle": "Control what information is shared.",
+  "settings_privacySubtitle": "Control what information is shared",
   "settings_privacySettingsDescription": "Choose what information your device shares with others.",
   "settings_denyAll": "Deny all",
   "settings_allowByContact": "Only contacts I allow",
@@ -325,23 +354,49 @@
   "settings_telemetryBaseMode": "Who can request battery and status",
   "settings_telemetryLocationMode": "Who can request my location",
   "settings_telemetryEnvironmentMode": "Who can request sensor data",
-  "settings_telemetryPerContactHint": "To allow a contact, open their chat and choose Contact Settings from the menu.",
+  "settings_telemetryPerContactHint": "To allow a specific contact, open their chat and choose Contact Settings from the menu.",
   "settings_advertLocation": "Advert Location",
   "settings_advertLocationSubtitle": "Include location in advert.",
   "settings_autoZeroHopAdvertOnGpsUpdate": "Auto Zero-Hop Advert On GPS Update",
   "settings_autoZeroHopAdvertOnGpsUpdateSubtitle": "App setting: when your GPS position changes, automatically advertise your new location to nearby nodes only (requires Advert Location).",
   "settings_multiAck": "Multi-ACKs",
-  "settings_multiAckSubtitle": "Send extra ACKs for better delivery; uses more airtime",
+  "settings_multiAckSubtitle": "Send 2 acknowledgments (ACKs) instead of 1 when the ACK goes back over a direct path. More reliable, but uses more airtime.",
   "settings_telemetryModeUpdated": "Telemetry mode updated",
   "settings_actions": "Actions",
   "settings_deleteAllPaths": "Delete All Paths",
-  "settings_deleteAllPathsSubtitle": "Clear all path data from contacts.",
+  "settings_deleteAllPathsSubtitle": "Clear the app's path history for all contacts",
+  "settings_allPathsDeleted": "Paths deleted",
+  "settings_deleteAllContacts": "Delete All Contacts",
+  "settings_deleteAllContactsSubtitle": "Remove every contact stored on the radio",
+  "settings_deleteAllContactsConfirm": "Every contact will be removed from the radio, its chat history will be deleted, and this can't be undone.",
+  "settings_deleteAllContactsProgress": "Removing {done} of {total}",
+  "@settings_deleteAllContactsProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settings_allContactsDeleted": "{count, plural, =1{1 contact removed} other{{count} contacts removed}}",
+  "@settings_allContactsDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settings_contactsRefreshed": "Contacts refreshed",
+  "settings_rebootSent": "Reboot sent. The radio will disconnect.",
   "settings_sendAdvertisement": "Send Advertisement",
   "settings_sendAdvertisementSubtitle": "Broadcast presence now",
   "settings_advertisementSent": "Advertisement sent",
   "settings_syncTime": "Sync Time",
   "settings_syncTimeSubtitle": "Set device clock to phone time",
-  "settings_timeSynchronized": "Time synchronized",
+  "settings_timeSent": "Time sent to the radio",
+  "settings_radioNoReply": "No reply from the radio",
   "settings_refreshContacts": "Refresh Contacts",
   "settings_refreshContactsSubtitle": "Reload contact list from device",
   "settings_rebootDevice": "Reboot Device",
@@ -353,32 +408,34 @@
   "settings_appDebugLog": "App Debug Log",
   "settings_appDebugLogSubtitle": "Application debug messages",
   "settings_about": "About",
-  "settings_aboutVersion": "MeshCore Open v{version}",
-  "@settings_aboutVersion": {
+  "settings_aboutTheApp": "About the App",
+  "settings_aboutLegalese": "{year} MeshCore Open Source Project",
+  "@settings_aboutLegalese": {
     "placeholders": {
-      "version": {
+      "year": {
         "type": "String"
       }
     }
   },
-  "settings_aboutLegalese": "2026 MeshCore Open Source Project",
   "settings_aboutDescription": "An open-source Flutter client for MeshCore LoRa mesh networking devices.",
   "settings_aboutOpenMeteoAttribution": "LOS elevation data: Open-Meteo (CC BY 4.0)",
+  "about_project": "Project",
+  "about_sourceCode": "Source code",
+  "about_license": "License",
+  "about_openSourceLicenses": "Open-source licenses",
+  "about_credits": "Credits",
+  "about_contributors": "Contributors",
   "settings_infoName": "Name",
-  "settings_infoId": "ID",
   "settings_infoStatus": "Status",
   "settings_infoBattery": "Battery",
   "settings_infoPublicKey": "Public Key",
   "settings_publicKeyCopied": "Public key copied",
-  "settings_infoContactsCount": "Contacts Count",
-  "settings_infoChannelCount": "Channel Count",
-  "settings_infoHardware": "Hardware",
   "settings_infoFirmware": "Firmware",
   "settings_presets": "Presets",
+  "settings_radioParameters": "Parameters",
   "settings_presetCustom": "Custom",
-  "settings_radioMatchWarning": "All nodes you talk to must use the same frequency, bandwidth and SF. The coding rate (CR) can differ.",
   "settings_frequency": "Frequency (MHz)",
-  "settings_frequencyHelper": "150.0 - 2500.0",
+  "settings_frequencyHelper": "150.0 - 2500.0 MHz",
   "settings_frequencyInvalid": "Invalid frequency (150-2500 MHz)",
   "settings_bandwidth": "Bandwidth",
   "settings_spreadingFactor": "Spreading Factor",
@@ -396,7 +453,10 @@
     }
   },
   "settings_txPowerInvalid": "Invalid TX power",
-  "settings_clientRepeat": "Off-Grid Repeat",
+  "settings_clientRepeat": "Off-Grid Repeat Mode",
+  "settings_clientRepeatDescription": "Allows this device to repeat packets. Meant to be used where repeater coverage doesn't exist.\n\nThis mode uses a restricted set of frequencies. Switching it ON likely disconnects you from the wider mesh. All nodes you talk to must use the same frequency, bandwidth, and spreading factor (SF). Only the coding rate (CR) can differ.",
+  "settings_clientRepeatSwitch": "Repeat Mode",
+  "settings_clientRepeatNote": "Note: Turning it OFF reverts to the previous frequency. Check your preset/parameters if you can't connect to the mesh afterwards.",
   "settings_clientRepeatFrequencyNote": "Frequency set to {freq} MHz for off-grid repeat",
   "@settings_clientRepeatFrequencyNote": {
     "placeholders": {
@@ -405,7 +465,6 @@
       }
     }
   },
-  "settings_clientRepeatSubtitle": "Allow this device to repeat mesh packets for others",
   "settings_clientRepeatFreqWarning": "Off-grid repeat requires 433, 869.495, or 918 MHz frequency",
   "settings_error": "Error: {message}",
   "@settings_error": {
@@ -556,7 +615,7 @@
   "repeater_pathHashModeOption1": "2 bytes",
   "repeater_pathHashModeOption2": "3 bytes",
   "repeater_pathHashModeOption3": "4 bytes",
-  "settings_pathHashModeHelper": "Size of each node ID recorded in the path of flood packets this radio sends: 1 byte (256 IDs, up to 64 hops), 2 bytes (65K IDs, up to 32 hops), 3 bytes (16M IDs, up to 21 hops). Larger IDs reduce collisions, but repeaters on firmware older than v1.14 drop packets with 2- or 3-byte IDs.",
+  "settings_pathHashModeHelper": "Size of each node's ID recorded in the path of flood packets sent by this radio:\n\n- 1 byte: 256 unique IDs, up to 64 hops. \"ab\".\n- 2 bytes: 65K unique IDs, up to 32 hops. \"ab12\".\n- 3 bytes: 16M unique IDs, up to 21 hops. \"ab12cd\".\n\nLarger IDs reduce collisions, but repeaters running firmware older than v1.14 drop packets using 2 and 3-byte IDs.",
   "settings_requiresFirmware": "Requires firmware {version} or newer",
   "@settings_requiresFirmware": {
     "placeholders": {
@@ -602,6 +661,22 @@
   "appSettings_enableNotifications": "Enable Notifications",
   "appSettings_enableNotificationsSubtitle": "Receive notifications for messages and adverts",
   "appSettings_notificationPermissionDenied": "Notification permission denied",
+  "appSettings_notificationsBlockedBrowser": "Blocked in this browser. Allow notifications for this site in the browser settings",
+  "@appSettings_notificationsBlockedBrowser": {
+    "description": "Web only. Subtitle of Enable Notifications when the browser has blocked notifications for this site, and the message shown when it is tapped. The browser cannot ask again, so the user must allow it in the browser settings. No trailing full stop."
+  },
+  "notificationHint_title": "Get notified of new messages",
+  "@notificationHint_title": {
+    "description": "Web only. Title of a one-time card on the Contacts and Channels lists offering to turn on browser notifications."
+  },
+  "notificationHint_body": "Your browser will ask you to allow notifications",
+  "@notificationHint_body": {
+    "description": "Web only. Line on the notification card: tapping Turn on makes the browser show its permission prompt."
+  },
+  "notificationHint_turnOn": "Turn on",
+  "@notificationHint_turnOn": {
+    "description": "Web only. Button on the notification card that asks the browser for notification permission."
+  },
   "appSettings_notificationsEnabled": "Notifications enabled",
   "appSettings_notificationsDisabled": "Notifications disabled",
   "appSettings_messageNotifications": "Message Notifications",
@@ -983,6 +1058,10 @@
   },
   "channels_muteChannel": "Mute channel",
   "channels_unmuteChannel": "Unmute channel",
+  "channels_markRead": "Mark as read",
+  "channels_markedRead": "Channel marked as read",
+  "channels_markAllRead": "Mark All as Read",
+  "channels_markAllReadConfirm": "Mark every channel as read? This cannot be undone.",
   "channels_deleteChannel": "Delete channel",
   "channels_deleteChannelConfirm": "Delete \"{name}\"? This cannot be undone.",
   "@channels_deleteChannelConfirm": {
@@ -1087,6 +1166,7 @@
   "channels_scanQrCodeDesc": "Join a channel or community from its QR code.",
   "channels_scanQrInstructions": "Point the camera at a channel or community QR code",
   "channels_invalidQrCode": "Not a MeshCore channel or community QR code",
+  "channels_qrAddFailed": "Couldn't add the channel or join the community",
   "channels_joinChannelTitle": "Join Channel",
   "channels_joinChannelConfirm": "Add \"{name}\" to your radio?",
   "@channels_joinChannelConfirm": {
@@ -1194,6 +1274,17 @@
   "bookmarks_channel": "Channel",
   "bookmarks_contact": "Contact",
   "bookmarks_remove": "Remove bookmark",
+  "bookmarks_removeConfirmTitle": "Remove Bookmark",
+  "bookmarks_removeConfirmMessage": "Remove this message from your bookmarks?",
+  "bookmarks_removeSelectedConfirmTitle": "Remove Bookmarks",
+  "bookmarks_removeSelectedConfirmMessage": "Remove {count} messages from your bookmarks?",
+  "@bookmarks_removeSelectedConfirmMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "chat_selectMessages": "Select messages",
   "chat_selectedCount": "{count} selected",
   "@chat_selectedCount": {
@@ -1292,6 +1383,16 @@
   },
   "chat_receivedGif": "Received a GIF",
   "chat_reply": "Reply",
+  "chat_resend": "Resend",
+  "chat_resendSelectedTitle": "Resend messages?",
+  "chat_resendSelectedConfirm": "{count, plural, =1{Resend 1 selected outgoing message to this contact?} other{Resend {count} selected outgoing messages to this contact?}}",
+  "@chat_resendSelectedConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "chat_addReaction": "Add Reaction",
   "chat_me": "Me",
   "reaction_report": "Emoji Reactions",
@@ -1554,6 +1655,14 @@
   "map_centerOnNode": "Center on node",
   "map_centerOnMe": "Center on my location",
   "map_details": "Details",
+  "map_contactRemoved": "{name} removed from contacts",
+  "@map_contactRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "map_noGps": "No GPS",
   "map_noResults": "No matching nodes",
   "map_lineOfSight": "Line of Sight",
@@ -1894,6 +2003,10 @@
   "login_failedMessage": "Login failed. Either the password is incorrect or the repeater is unreachable.",
   "common_reload": "Reload",
   "common_clear": "Clear",
+  "common_reset": "Reset",
+  "@common_reset": {
+    "description": "Short confirm button that resets something (Reset Learning dialog)"
+  },
   "common_clearSearch": "Clear search",
   "path_currentPathLabel": "Current path",
   "path_noRepeatersFound": "No repeaters or room servers found.",
@@ -2137,7 +2250,7 @@
   "repeater_floodMaxHelper": "Maximum hops a flood packet may travel (0-64)",
   "repeater_advancedSettings": "Advanced",
   "repeater_advancedSettingsSubtitle": "Tuning knobs for experienced operators",
-  "repeater_pathHashMode": "Node ID size in paths",
+  "repeater_pathHashMode": "ID hash size",
   "repeater_pathHashModeHelper": "Size of this repeater's ID in the paths of adverts it sends: 1 byte (256 IDs, up to 64 hops), 2 bytes (65K IDs, up to 32 hops), 3 bytes (16M IDs, up to 21 hops). Does not affect forwarding; v1.14+ repeaters forward all sizes, but older firmware drops packets with 2- or 3-byte IDs.",
   "repeater_keySettings": "Change Identity Keys",
   "repeater_keySettingsSubtitle": "Change the public/private keypair",
@@ -2265,7 +2378,7 @@
   "repeater_cliHelpSetAf": "Sets the air-time-factor.",
   "repeater_cliHelpSetTx": "Sets LoRa transmit power in dBm. (reboot to apply)",
   "repeater_cliHelpSetRepeat": "Enables or disables the repeater role for this node.",
-  "repeater_cliHelpSetAllowReadOnly": "(Room server) If 'on', then login in blank password will be allowed, but cannot Post to room. (just read only)",
+  "repeater_cliHelpSetAllowReadOnly": "(Room server) If 'on', allows login without the room password. Read-only, can't post to the room.",
   "repeater_cliHelpSetFloodMax": "Sets the maximum number of hops of inbound flood packet (if >= max, packet is not forwarded)",
   "repeater_cliHelpSetIntThresh": "Sets the Interference Threshold (in DB). Default is 14. Set to 0 to disable channel interference detection.",
   "repeater_cliHelpSetAgcResetInterval": "Sets the interval to reset the Auto Gain Controller. Set to 0 to disable.",
@@ -2612,6 +2725,50 @@
     "placeholders": {
       "time": {
         "type": "String"
+      }
+    }
+  },
+  "neighbors_tabList": "List",
+  "neighbors_tabMap": "Map",
+  "neighbors_discoverTooltip": "Send discovery request",
+  "neighbors_discoverySent": "Discovery request sent to the repeater.",
+  "neighbors_discoveryFailed": "Discovery failed: {error}",
+  "@neighbors_discoveryFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "neighbors_eraseTooltip": "Erase all neighbors",
+  "neighbors_eraseConfirm": "This removes every neighbor from the repeater. They will reappear as adverts are heard.",
+  "neighbors_erased": "All neighbors erased.",
+  "neighbors_eraseFailed": "Failed to erase neighbors: {error}",
+  "@neighbors_eraseFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "neighbors_fetchedOfTotal": "{fetched} of {total} fetched",
+  "@neighbors_fetchedOfTotal": {
+    "placeholders": {
+      "fetched": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "neighbors_retryRemaining": "Retry remaining",
+  "neighbors_mapNoNeighborLocations": "No neighbors have a location to map.",
+  "neighbors_mapHiddenWithoutLocation": "{count} neighbors without location hidden.",
+  "@neighbors_mapHiddenWithoutLocation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -3217,16 +3374,16 @@
   "notification_replyUnavailable": "This conversation is no longer on the connected radio.",
   "notification_replySendFailed": "Your reply may not have been sent. Check in MeshCore Open and try again.",
   "notification_replyAppNotRunning": "MeshCore Open isn't running. Open it and send your reply again.",
-  "settings_exportBookmarks": "Export bookmarks to Markdown",
-  "settings_exportBookmarksSubtitle": "Share or save bookmarked messages as a Markdown file.",
+  "export_messagesTitle": "Messages",
+  "export_messagesDescription": "Bookmarked messages, saved as a Markdown file.",
+  "export_locationsTitle": "Contact locations",
+  "export_locationsDescription": "Contacts with a known location, saved as a GPX file for map apps.",
+  "settings_exportBookmarks": "Bookmarks",
   "settings_exportBookmarksSuccess": "Bookmarks exported.",
   "settings_exportBookmarksNoBookmarks": "No bookmarks to export.",
-  "settings_gpxExportRepeaters": "Export repeaters / room server to GPX",
-  "settings_gpxExportRepeatersSubtitle": "Exports repeaters / roomserver with a location to GPX file.",
-  "settings_gpxExportContacts": "Export companions to GPX",
-  "settings_gpxExportContactsSubtitle": "Exports companions with a location to GPX file.",
-  "settings_gpxExportAll": "Export all contacts to GPX",
-  "settings_gpxExportAllSubtitle": "Exports all contacts with a location to GPX file.",
+  "settings_gpxExportRepeaters": "Repeaters and Rooms",
+  "settings_gpxExportContacts": "Users / Companions",
+  "settings_gpxExportAll": "All contacts",
   "settings_gpxExportSuccess": "Successfully exported GPX file.",
   "settings_gpxExportNoContacts": "No contacts to export.",
   "settings_gpxExportNotAvailable": "Not supported on your device/OS",
@@ -3242,20 +3399,27 @@
   "snrIndicator_unknownRepeater": "Unknown repeater",
   "snrIndicator_unknownRepeaterHint": "This repeater isn't in your contacts yet. Its name, location and options appear once your radio receives its advert.",
   "contactsSettings_title": "Contacts settings",
-  "contactsSettings_autoAddTitle": "Automatic Discovery",
-  "contactsSettings_otherTitle": "Other contact related settings",
-  "contactsSettings_autoAddUsersTitle": "Auto-add users",
-  "contactsSettings_autoAddUsersSubtitle": "Allow the companion to automatically add discovered users.",
-  "contactsSettings_autoAddRepeatersTitle": "Auto-add repeaters",
-  "contactsSettings_autoAddRepeatersSubtitle": "Allow the companion to automatically add discovered repeaters.",
-  "contactsSettings_autoAddRoomServersTitle": "Auto-add room servers",
-  "contactsSettings_autoAddRoomServersSubtitle": "Allow the companion to automatically add discovered room servers.",
-  "contactsSettings_autoAddSensorsTitle": "Auto-add sensors",
-  "contactsSettings_autoAddSensorsSubtitle": "Allow the companion to automatically add discovered sensors.",
-  "contactsSettings_overwriteOldestTitle": "Overwrite Oldest",
-  "contactsSettings_overwriteOldestSubtitle": "When the contact list is full, the oldest non-favorited contact will be replaced.",
-  "contactsSettings_evictDiscoveredContactsTitle": "Evict discovered contacts",
-  "contactsSettings_evictDiscoveredContactsSubtitle": "When enabled, the app removes the oldest discovered contacts once the discovery list reaches its limit of {limit} entries.",
+  "contactsSettings_autoAddTitle": "Auto-add contacts",
+  "contactsSettings_autoAddDescription": "Add newly heard nodes of these types to the radio's contacts. Others can be added later from Discovered Contacts.",
+  "contactsSettings_otherTitle": "Contact List Limits",
+  "contactsSettings_autoAddUsersTitle": "Users",
+  "contactsSettings_autoAddRepeatersTitle": "Repeaters",
+  "contactsSettings_autoAddRoomServersTitle": "Room servers",
+  "contactsSettings_autoAddSensorsTitle": "Sensors",
+  "contactsSettings_overwriteOldestTitle": "Overwrite oldest",
+  "contactsSettings_overwriteOldestSubtitle": "Replace the oldest non-favorited contact when the radio's contact list is full.",
+  "contactsSettings_hopLimit": "Hop limit",
+  "contactsSettings_hopLimitOption": "{hops, plural, =0{No limit} =1{1 (direct only)} other{{hops}}}",
+  "@contactsSettings_hopLimitOption": {
+    "placeholders": {
+      "hops": {
+        "type": "int"
+      }
+    }
+  },
+  "contactsSettings_hopLimitSubtitle": "The radio only auto-adds contacts under this many hops. Discovered Contacts still saves them all.",
+  "contactsSettings_evictDiscoveredContactsTitle": "Limit discovered contacts",
+  "contactsSettings_evictDiscoveredContactsSubtitle": "The app sets a {limit} entry limit to the discovered contacts list, older contacts are evicted when the limit is reached. Disable to have no limits.",
   "@contactsSettings_evictDiscoveredContactsSubtitle": {
     "placeholders": {
       "limit": {
@@ -3365,7 +3529,7 @@
     }
   },
   "radioStats_stripWaiting": "Fetching radio stats…",
-  "radioStats_settingsTile": "Radio stats",
+  "radioStats_settingsTile": "Radio Stats",
   "radioStats_settingsSubtitle": "Noise floor, RSSI, SNR, and airtime",
   "translation_title": "Translation",
   "imageMessages_enableTitle": "Enable image messages",
@@ -3435,7 +3599,7 @@
   "translation_translationOptions": "Translation options",
   "translation_systemLanguage": "System language",
   "background_serviceTitle": "MeshCore running",
-  "background_serviceText": "Keeping BLE connected",
+  "background_serviceText": "Keeping radio connected",
   "appSettings_translationModelDeleted": "Deleted {name}",
   "@appSettings_translationModelDeleted": {
     "placeholders": {
@@ -3468,7 +3632,6 @@
   "map_zoomIn": "Zoom in",
   "map_zoomOut": "Zoom out",
   "map_centerMap": "Center map",
-  "chrome_bluetoothRequiresChromium": "Web Bluetooth requires a Chromium browser",
   "channels_communityShortId": "ID: {id}...",
   "@channels_communityShortId": {
     "placeholders": {
@@ -3960,8 +4123,6 @@
   "settings_txPowerInvalidRange": "Invalid TX power ({min} to {max} dBm)",
   "@settings_txPowerInvalidRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
   "settings_contactSettingsSaved": "Contact settings saved",
-  "settings_batteryToggleHint": "Tap to switch between percent and voltage",
-  "settings_publicKeyCopyHint": "Copy public key",
   "settings_locationClearHelper": "Leave both fields empty to remove your location.",
   "settings_locationCleared": "Location removed",
   "settings_regionFetchDiscovering": "Looking for nearby repeaters…",
@@ -4010,7 +4171,6 @@
   "@contacts_keyPrefixSemantics": {"placeholders": {"prefix": {"type": "String"}}},
   "community_shortId": "ID: {id}…",
   "@community_shortId": {"placeholders": {"id": {"type": "String"}}},
-  "tcpSectionTitle": "TCP / IP",
   "tcpConnectedToHeader": "Connected to",
   "usbChooseSerialPort": "Choose serial port",
   "neighbors_durationSeconds": "{seconds}s",
@@ -4019,6 +4179,8 @@
   "@neighbors_durationMinutes": {"placeholders": {"minutes": {"type": "int"}, "seconds": {"type": "String"}}},
   "neighbors_durationHours": "{hours}h {minutes}m",
   "@neighbors_durationHours": {"placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}},
+  "neighbors_durationDays": "{days}d {hours}h",
+  "@neighbors_durationDays": {"placeholders": {"days": {"type": "int"}, "hours": {"type": "int"}}},
   "networkMap_settingsSection": "Network map",
   "networkMap_uploadTitle": "Share what my radio hears",
   "networkMap_uploadExplanation": "When this is on and your radio is connected, the app sends a short summary of the packets your radio hears to the MeshCore Open network map, so everyone can see which repeaters exist and how they link up. It sends each packet's type, route, hops, signal strength and size, plus repeater names and rough locations from their own adverts. It never sends message text, who is talking to whom, channel names, your contacts or your exact position: locations are rounded to about 2 km, and your app gets a new random ID every day.",
@@ -4079,7 +4241,7 @@
   "@chat_loadOlderMessages": {
     "description": "Button on an empty channel when filtered messages hide the loaded ones and older history may exist"
   },
-  "messageFilter_title": "Message filter",
+  "messageFilter_title": "Message Filter",
   "@messageFilter_title": {
     "description": "Message filter: Message filter"
   },
@@ -4087,41 +4249,66 @@
   "@messageFilter_settingsSubtitle": {
     "description": "Message filter: Hide spam and repeated messages"
   },
-  "messageFilter_enabled": "Filter messages",
+  "messageFilter_enabled": "Filter Messages",
   "@messageFilter_enabled": {
-    "description": "Message filter: Filter messages"
+    "description": "Message filter: master switch at the top of the Message Filter page"
   },
-  "messageFilter_enabledSubtitle": "Applies to channel messages",
+  "messageFilter_filteringSection": "Filtering",
+  "@messageFilter_filteringSection": {
+    "description": "Message filter: section header above the Filter Messages switch"
+  },
+  "messageFilter_enabledSubtitle": "Applies to every channel unless turned off in its menu",
   "@messageFilter_enabledSubtitle": {
-    "description": "Message filter: Applies to channel messages"
+    "description": "Message filter: subtitle of the Filter Messages switch; each channel can turn filtering off in its chat menu"
   },
-  "messageFilter_displayTitle": "Filtered messages",
+  "messageFilter_info": "Hides spam and repeated messages in channels. It runs in the app only and doesn't affect your companion radio.",
+  "@messageFilter_info": {
+    "description": "Message filter: note at the top of the Message Filter page"
+  },
+  "messageFilter_displayTitle": "Filtered Messages",
   "@messageFilter_displayTitle": {
-    "description": "Message filter: Filtered messages"
+    "description": "Message filter: section header and title of the Filtered Messages list"
   },
-  "messageFilter_displayPlaceholder": "Show a small placeholder",
-  "@messageFilter_displayPlaceholder": {
-    "description": "Message filter: Show a small placeholder"
-  },
-  "messageFilter_displayHide": "Hide completely",
+  "messageFilter_displayHide": "Hide Completely",
   "@messageFilter_displayHide": {
-    "description": "Message filter: Hide completely"
+    "description": "Message filter: switch that hides filtered messages without a placeholder"
   },
-  "messageFilter_displayHideHelp": "Hidden messages stay in the Filtered messages list.",
-  "@messageFilter_displayHideHelp": {
-    "description": "Message filter: Hidden messages stay in the Filtered messages list."
+  "messageFilter_displayHideSubtitle": "Hide filtered messages instead of showing a placeholder",
+  "@messageFilter_displayHideSubtitle": {
+    "description": "Message filter: description of the Hide Completely switch"
   },
-  "messageFilter_rulesSection": "Your rules",
+  "messageFilter_rulesSection": "Your Rules",
   "@messageFilter_rulesSection": {
-    "description": "Message filter: Your rules"
+    "description": "Message filter: section header above the Rules (N) row on the Message Filter page"
   },
-  "messageFilter_rulesEmpty": "No rules yet. Add a word, phrase or sender name to hide messages that match it.",
+  "messageFilter_rulesCount": "Rules ({count})",
+  "@messageFilter_rulesCount": {
+    "description": "Message filter: title of the row under the Your Rules header that opens the Rules page, with the number of rules",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "messageFilter_rulesTitle": "Rules",
+  "@messageFilter_rulesTitle": {
+    "description": "Message filter: title of the Rules page, opened from the Rules (N) row"
+  },
+  "messageFilter_rulesHint": "Hide messages by word, phrase or sender name",
+  "@messageFilter_rulesHint": {
+    "description": "Message filter: subtitle of the row that opens the Rules page"
+  },
+  "messageFilter_rulesEmptyTitle": "No rules yet",
+  "@messageFilter_rulesEmptyTitle": {
+    "description": "Message filter: title of the empty Rules page"
+  },
+  "messageFilter_rulesEmpty": "Add a word, phrase or sender name to hide messages that match it",
   "@messageFilter_rulesEmpty": {
-    "description": "Message filter: No rules yet. Add a word, phrase or sender name to hide messages that match it."
+    "description": "Message filter: text on the empty Rules page"
   },
   "messageFilter_addRule": "Add rule",
   "@messageFilter_addRule": {
-    "description": "Message filter: Add rule"
+    "description": "Message filter: Add rule button on the Rules page and title of the dialog that adds a rule"
   },
   "messageFilter_editRule": "Edit rule",
   "@messageFilter_editRule": {
@@ -4175,46 +4362,106 @@
   "@messageFilter_ruleSaved": {
     "description": "Message filter: Rule saved"
   },
-  "messageFilter_automaticSection": "Automatic",
-  "@messageFilter_automaticSection": {
-    "description": "Message filter: Automatic"
-  },
-  "messageFilter_duplicates": "Repeated messages",
-  "@messageFilter_duplicates": {
-    "description": "Message filter: Repeated messages"
-  },
-  "messageFilter_duplicatesSubtitle": "The same message sent again, or by several senders",
-  "@messageFilter_duplicatesSubtitle": {
-    "description": "Message filter: The same message sent again, or by several senders"
-  },
-  "messageFilter_repeatSends": "Sends to count as a repeat",
-  "@messageFilter_repeatSends": {
-    "description": "Message filter: title of the setting for which send of the same message by the same sender is hidden as a repeat"
-  },
-  "messageFilter_repeatSendsSubtitle": "Hide a message when the same sender sends it {count} times within 10 minutes",
-  "@messageFilter_repeatSendsSubtitle": {
-    "description": "Message filter: subtitle of the repeat-sends setting",
+  "messageFilter_rulesDeleted": "{count, plural, =1{1 rule deleted} other{{count} rules deleted}}",
+  "@messageFilter_rulesDeleted": {
+    "description": "Message filter: snackbar after deleting the selected rules on the Rules page",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "messageFilter_repeatedCharacters": "Repeated characters",
+  "messageFilter_deleteRulesTitle": "Delete rules?",
+  "@messageFilter_deleteRulesTitle": {
+    "description": "Message filter: title of the dialog that confirms deleting the selected rules on the Rules page"
+  },
+  "messageFilter_deleteRulesConfirm": "{count, plural, =1{Delete 1 rule from the message filter?} other{Delete {count} rules from the message filter?}}",
+  "@messageFilter_deleteRulesConfirm": {
+    "description": "Message filter: text of the dialog that confirms deleting the selected rules on the Rules page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "messageFilter_rulesTurnedOn": "{count, plural, =1{1 rule turned on} other{{count} rules turned on}}",
+  "@messageFilter_rulesTurnedOn": {
+    "description": "Message filter: snackbar after turning on the selected rules on the Rules page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "messageFilter_rulesTurnedOff": "{count, plural, =1{1 rule turned off} other{{count} rules turned off}}",
+  "@messageFilter_rulesTurnedOff": {
+    "description": "Message filter: snackbar after turning off the selected rules on the Rules page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "messageFilter_searchRules": "Search rules",
+  "@messageFilter_searchRules": {
+    "description": "Message filter: tooltip of the search button on the Rules page and hint of its search field"
+  },
+  "messageFilter_rulesNoResults": "No matching rules",
+  "@messageFilter_rulesNoResults": {
+    "description": "Message filter: shown on the Rules page when no rule matches the search"
+  },
+  "messageFilter_selectRules": "Select rules",
+  "@messageFilter_selectRules": {
+    "description": "Message filter: tooltip of the button that starts selecting rules on the Rules page"
+  },
+  "messageFilter_turnOn": "Turn on",
+  "@messageFilter_turnOn": {
+    "description": "Message filter: menu item that turns on the selected rules"
+  },
+  "messageFilter_turnOff": "Turn off",
+  "@messageFilter_turnOff": {
+    "description": "Message filter: menu item that turns off the selected rules"
+  },
+  "messageFilter_automaticSection": "Automatic",
+  "@messageFilter_automaticSection": {
+    "description": "Message filter: Automatic"
+  },
+  "messageFilter_duplicates": "Repeated Messages",
+  "@messageFilter_duplicates": {
+    "description": "Message filter: switch for the repeated message checks"
+  },
+  "messageFilter_duplicatesSubtitle": "Sent again by one person, or by 3 or more people",
+  "@messageFilter_duplicatesSubtitle": {
+    "description": "Message filter: subtitle of the Repeated Messages switch"
+  },
+  "messageFilter_repeatSendsCount": "Sends to Count as a Repeat: {count}",
+  "@messageFilter_repeatSendsCount": {
+    "description": "Message filter: title of the slider for how many sends of the same message by the same sender hide it as a repeat",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "messageFilter_repeatSendsHint": "One person, each send within 10 minutes of the last",
+  "@messageFilter_repeatSendsHint": {
+    "description": "Message filter: subtitle of the Sends to Count as a Repeat slider"
+  },
+  "messageFilter_repeatedCharacters": "Repeated Characters",
   "@messageFilter_repeatedCharacters": {
-    "description": "Message filter: Repeated characters"
+    "description": "Message filter: switch for the repeated characters check"
   },
   "messageFilter_repeatedCharactersSubtitle": "Long runs of one character, like \"aaaaaaaaaaaaaaaaaaaa\"",
   "@messageFilter_repeatedCharactersSubtitle": {
-    "description": "Message filter: Messages like \"aaaaaaaa\" or \"!!!!!!!!\""
+    "description": "Message filter: subtitle of the Repeated Characters switch"
   },
-  "messageFilter_learning": "Learn from Spam taps",
+  "messageFilter_learning": "Learn from Spam Reports",
   "@messageFilter_learning": {
-    "description": "Message filter: Learn from Spam taps"
+    "description": "Message filter: switch that lets the filter learn from the messages the user marks as spam or not spam"
   },
-  "messageFilter_learningSubtitle": "{spam} spam and {notSpam} not-spam examples",
+  "messageFilter_learningSubtitle": "{spam} marked as spam, {notSpam} as not spam",
   "@messageFilter_learningSubtitle": {
-    "description": "Message filter: {spam} spam and {notSpam} not-spam examples",
+    "description": "Message filter: subtitle of Learn from Spam Reports; how many messages are currently marked as spam and as not spam",
     "placeholders": {
       "spam": {
         "type": "int"
@@ -4224,26 +4471,38 @@
       }
     }
   },
-  "messageFilter_resetLearning": "Reset learning",
+  "messageFilter_resetLearning": "Reset Learning",
   "@messageFilter_resetLearning": {
-    "description": "Message filter: Reset learning"
+    "description": "Message filter: title of the Reset Learning row and of its confirmation dialog"
   },
-  "messageFilter_resetLearningConfirm": "Forget everything learned from your Spam and Not spam taps? Your rules are kept.",
+  "messageFilter_resetLearningSubtitle": "Forget everything learned from messages marked as spam and recent messages",
+  "@messageFilter_resetLearningSubtitle": {
+    "description": "Message filter: description of the Reset Learning row"
+  },
+  "messageFilter_resetLearningNothing": "Nothing learned yet",
+  "@messageFilter_resetLearningNothing": {
+    "description": "Message filter: Reset Learning row description while nothing has been learned"
+  },
+  "messageFilter_resetLearningConfirm": "Forget everything the filter has learned? Your rules are kept.",
   "@messageFilter_resetLearningConfirm": {
-    "description": "Message filter: Forget everything learned from your Spam and Not spam taps? Your rules are kept."
+    "description": "Message filter: message of the Reset Learning confirmation"
   },
-  "messageFilter_filteredMessages": "Filtered messages ({count})",
+  "messageFilter_filteredMessages": "Filtered Messages ({count})",
   "@messageFilter_filteredMessages": {
-    "description": "Message filter: Filtered messages ({count})",
+    "description": "Message filter: title of the row that opens the Filtered Messages list, with the number of messages in it",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "messageFilter_filteredMessagesEmpty": "Nothing has been filtered.",
+  "messageFilter_filteredMessagesSubtitle": "List of up to 200 recent filtered messages from all channels",
+  "@messageFilter_filteredMessagesSubtitle": {
+    "description": "Message filter: description of the row that opens the Filtered Messages list"
+  },
+  "messageFilter_filteredMessagesEmpty": "No filtered messages",
   "@messageFilter_filteredMessagesEmpty": {
-    "description": "Message filter: Nothing has been filtered."
+    "description": "Message filter: empty state of the Filtered Messages list"
   },
   "messageFilter_ghostSingle": "Hidden message · Tap to view",
   "@messageFilter_ghostSingle": {
@@ -4433,7 +4692,7 @@
   "chatCompression_title": "Compression",
   "chatCompression_label": "Compression: {mode}",
   "@chatCompression_label": {
-    "description": "Always-visible control at the top of a chat; mode is Off, SMAZ or Cyr2Lat",
+    "description": "Chat menu item that opens the compression page; mode is Off, SMAZ or Cyr2Lat",
     "placeholders": {
       "mode": {
         "type": "String"
@@ -4443,11 +4702,10 @@
   "chatCompression_off": "Off",
   "chatCompression_smaz": "SMAZ",
   "chatCompression_cyr2lat": "Cyr2Lat",
-  "chatCompression_changeHint": "Change compression for this chat",
   "chatCompression_sheetSubtitle": "Applies to messages you send in this chat. Saved on this phone.",
-  "chatCompression_offDescription": "No compression. Sends your text exactly as typed. Every app can read it. Saves no bytes.",
-  "chatCompression_smazDescription": "Lossless compression for short text. The recipient's app must support SMAZ; other apps show unreadable \"s:…\" text. Only used when it makes a message smaller, so not every message is compressed.",
-  "chatCompression_cyr2latDescription": "Not lossless. Swaps some Cyrillic letters for lookalike Latin ones (А→A, З→3) to save bytes. Readable in any app with no decoding, but the exact characters change, including your own sent messages here. Copying, search and technical text may be affected. Results depend on the chosen profile.",
+  "chatCompression_offDescription": "Sends your text as typed. Every app can read it.",
+  "chatCompression_smazDescription": "Shrinks English text. Used only when the message gets shorter. Apps without SMAZ show \"s:…\" instead of your text.",
+  "chatCompression_cyr2latDescription": "Swaps Cyrillic letters for similar Latin ones (А→A). Every app can read it, but the characters change. Not lossless.",
   "chatCompression_profile": "Cyr2Lat profile",
   "chatCompression_noStorageId": "Can't change compression until this channel has synced from the radio.",
   "chatCompression_saveFailed": "Couldn't save the compression setting. Showing the saved setting.",
@@ -4466,5 +4724,559 @@
   "coordinateMap_title": "Location",
   "coordinate_copyLocation": "Copy location",
   "coordinate_openInMaps": "Open in maps",
-  "coordinate_copied": "Location copied"
+  "coordinate_copied": "Location copied",
+  "chess_menuGames": "Chess games",
+  "chess_menuGamesCount": "Chess games ({count})",
+  "@chess_menuGamesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chess_sheetTitle": "Chess",
+  "chess_sectionNewGame": "New game",
+  "chess_sectionYourGames": "Your games",
+  "chess_sectionInvites": "Open invites",
+  "chess_sectionLive": "Live games",
+  "chess_sectionFinished": "Finished",
+  "chess_newChallenge": "Challenge someone",
+  "chess_newChallengeSubtitle": "Pick someone recently heard on this channel",
+  "chess_newOpenInvite": "Post an open invite",
+  "chess_newOpenInviteSubtitle": "Anyone on this channel can accept",
+  "chess_emptyTitle": "No games yet",
+  "chess_emptySubtitle": "Challenge someone or post an open invite. Anyone on the channel can watch.",
+  "chess_vs": "{white} vs {black}",
+  "@chess_vs": {
+    "placeholders": {
+      "white": {
+        "type": "String"
+      },
+      "black": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_unknownPlayer": "Unknown",
+  "chess_rowChallenge": "{inviter} challenged {target}",
+  "@chess_rowChallenge": {
+    "placeholders": {
+      "inviter": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_rowYourOpenInvite": "Your open invite",
+  "chess_rowYourChallenge": "You challenged {name}",
+  "@chess_rowYourChallenge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_rowInviteFrom": "Game with {name}",
+  "@chess_rowInviteFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_rowStarting": "Waiting for the game to start",
+  "chess_rowMoveTurn": "Move {number} · {turn}",
+  "@chess_rowMoveTurn": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "turn": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_rowOpenInvite": "{name} is looking for a game",
+  "@chess_rowOpenInvite": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_rowChallengedYou": "{name} challenged you",
+  "@chess_rowChallengedYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_rowInviteDetails": "Time per move: {deadline}",
+  "@chess_rowInviteDetails": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_accept": "Accept",
+  "chess_decline": "Decline",
+  "chess_remove": "Remove",
+  "chess_cancelInvite": "Cancel invite",
+  "chess_cancelInviteTitle": "Cancel this invite?",
+  "chess_sendFailed": "Couldn't send. Check the radio connection.",
+  "chess_challengeSent": "Challenge sent to {name}",
+  "@chess_challengeSent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_inviteSent": "Open invite posted",
+  "chess_pickOpponent": "Who to challenge",
+  "chess_noRecentSenders": "Nobody has posted on this channel recently.",
+  "chess_deadlineLabel": "Time per move",
+  "chess_deadlineNone": "No limit",
+  "chess_deadline15m": "15 minutes",
+  "chess_deadline1h": "1 hour",
+  "chess_deadline6h": "6 hours",
+  "chess_deadline1d": "1 day",
+  "chess_deadline3d": "3 days",
+  "chess_colourLabel": "Your colour",
+  "chess_colourRandom": "Random",
+  "chess_colourWhite": "White",
+  "chess_colourBlack": "Black",
+  "chess_sendChallenge": "Send challenge",
+  "chess_postInvite": "Post invite",
+  "chess_gameGone": "This game is no longer available.",
+  "chess_playerYou": "{name} (you)",
+  "@chess_playerYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_toMoveChip": "To move",
+  "chess_statusYourMove": "Your move",
+  "chess_statusWaiting": "Waiting for {name}",
+  "@chess_statusWaiting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_statusToMove": "{name} to move",
+  "@chess_statusToMove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_statusTimeLeft": "{time} left for this move",
+  "@chess_statusTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_statusOverdue": "Time for this move is up",
+  "chess_statusDrawOffered": "{name} offers a draw",
+  "@chess_statusDrawOffered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_statusUnknownPosition": "The board appears with the next move.",
+  "chess_statusUnverified": "Players not confirmed yet. Ask for an update to check them.",
+  "chess_statusPlayersUnchecked": "Players not confirmed: this phone didn't hear the invite.",
+  "chess_statusMoveUnconfirmed": "Your move may not have gone out. Tap Ask for update to send it again.",
+  "chess_actionResign": "Resign",
+  "chess_actionOfferDraw": "Offer draw",
+  "chess_actionAcceptDraw": "Accept draw",
+  "chess_actionClaimTimeout": "Claim win on time",
+  "chess_actionNudge": "Ask for update",
+  "chess_actionNudgeTooltip": "Ask the players to resend the latest move",
+  "chess_resignConfirmTitle": "Resign this game?",
+  "chess_resignConfirmBody": "Your opponent wins.",
+  "chess_movesTitle": "Moves",
+  "chess_noMovesYet": "No moves yet",
+  "chess_movesMissed": "(missed)",
+  "chess_promoteTitle": "Promote to",
+  "chess_pieceQueen": "Queen",
+  "chess_pieceRook": "Rook",
+  "chess_pieceBishop": "Bishop",
+  "chess_pieceKnight": "Knight",
+  "chess_pieceKing": "King",
+  "chess_piecePawn": "Pawn",
+  "chess_squareWhitePiece": "{square}: {piece}, white",
+  "@chess_squareWhitePiece": {
+    "placeholders": {
+      "square": {
+        "type": "String"
+      },
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_squareBlackPiece": "{square}: {piece}, black",
+  "@chess_squareBlackPiece": {
+    "placeholders": {
+      "square": {
+        "type": "String"
+      },
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_resultDraw": "Draw",
+  "chess_resultWon": "{name} won",
+  "@chess_resultWon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_resultWithReason": "{result} · {reason}",
+  "@chess_resultWithReason": {
+    "placeholders": {
+      "result": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_endCheckmate": "Checkmate",
+  "chess_endResignation": "Resignation",
+  "chess_endTimeout": "On time",
+  "chess_endDrawAgreed": "Draw agreed",
+  "chess_endStalemate": "Stalemate",
+  "chess_endInsufficient": "Not enough pieces to mate",
+  "chess_endFiftyMoves": "50-move rule",
+  "chess_endRepetition": "Repetition",
+  "chess_endCancelled": "Invite cancelled",
+  "chess_endDeclined": "Challenge declined",
+  "chess_endExpired": "Invite expired",
+  "chess_endTaken": "Someone else accepted first",
+  "chess_timeMinutes": "{minutes} min",
+  "@chess_timeMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "chess_timeHours": "{hours} h {minutes} min",
+  "@chess_timeHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "chess_timeDays": "{days} d {hours} h",
+  "@chess_timeDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "chess_notificationSender": "Chess",
+  "chess_notifyChallenge": "{name} challenged you to a game",
+  "@chess_notifyChallenge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_notifyAccepted": "{name} accepted your game",
+  "@chess_notifyAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_notifyAcceptedYourMove": "{name} accepted your game. You play white, your move.",
+  "@chess_notifyAcceptedYourMove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_notifyDeclined": "{name} declined your challenge",
+  "@chess_notifyDeclined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_notifyTaken": "Someone else accepted that game first",
+  "chess_notifyGameStartedYourMove": "Your game started. You play white, your move.",
+  "chess_notifyYourMove": "{name} played {move}. Your move.",
+  "@chess_notifyYourMove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_notifyGameOver": "Your game with {name} is over",
+  "@chess_notifyGameOver": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_notifyResigned": "{name} resigned. You win.",
+  "@chess_notifyResigned": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_notifyDrawOffered": "{name} offers a draw",
+  "@chess_notifyDrawOffered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_notifyDrawAccepted": "{name} accepted the draw",
+  "@chess_notifyDrawAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chess_notifyTimeout": "{name} claimed a win on time",
+  "@chess_notifyTimeout": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "messageUrlImageLoadFailed": "Unable to load image",
+  "@messageUrlImageLoadFailed": {
+    "description": "Shown in a message bubble when a linked image fails to load"
+  },
+  "repeater_accessRegionsTitle": "Access and regions",
+  "repeater_aclAdd": "Add companion",
+  "repeater_aclAddAction": "Add companion",
+  "repeater_aclEmpty": "No companions in the ACL",
+  "repeater_aclInvalidPubkey": "Enter the full public key (64 hex characters)",
+  "repeater_aclLoadFailed": "Could not load the ACL: {error}",
+  "@repeater_aclLoadFailed":     {
+        "placeholders":  {
+                             "error":  {
+                                           "type":  "String"
+                                       }
+                         }
+    },
+  "repeater_aclLoadHint": "Tap refresh to load the ACL from the repeater",
+  "repeater_aclManualAdd": "Add",
+  "repeater_aclManualEntry": "Public key",
+  "repeater_aclManualEntryHelper": "Full public key in hex (64 characters)",
+  "repeater_aclNoCompanionsFound": "No companions found",
+  "repeater_aclRefresh": "Refresh ACL",
+  "repeater_aclRemoveAction": "Remove {name}",
+  "@repeater_aclRemoveAction":     {
+        "placeholders":  {
+                             "name":  {
+                                          "type":  "String"
+                                      }
+                         }
+    },
+  "repeater_aclRemoveConfirmMessage": "Remove {name} from the ACL?",
+  "@repeater_aclRemoveConfirmMessage":     {
+        "placeholders":  {
+                             "name":  {
+                                          "type":  "String"
+                                      }
+                         }
+    },
+  "repeater_aclRemoveConfirmTitle": "Remove from ACL",
+  "repeater_aclRemoveTooltip": "Remove from ACL",
+  "repeater_aclRole": "Role",
+  "repeater_aclRoleAdmin": "Admin",
+  "repeater_aclRoleGuest": "Guest",
+  "repeater_aclRoleReadOnly": "Read-only",
+  "repeater_aclRoleReadWrite": "Read-write",
+  "repeater_aclScreenTitle": "Access control list",
+  "repeater_aclSearch": "Search companions",
+  "repeater_aclTileSubtitle": "Companions allowed to log in to this repeater",
+  "repeater_aclTitle": "Access control",
+  "repeater_aclUnknownNode": "Unknown node",
+  "repeater_cliCommandCopied": "Command copied",
+  "repeater_cliResendCommand": "Resend command",
+  "repeater_regionsAdd": "Add region",
+  "repeater_regionsAddAction": "Add region",
+  "repeater_regionsDefault": "Default region",
+  "repeater_regionsDefaultHelper": "Scope used for this repeater's own traffic",
+  "repeater_regionsDefaultNone": "None",
+  "repeater_regionsEmpty": "No regions defined",
+  "repeater_regionsFloodAllowed": "Flood allowed",
+  "repeater_regionsFloodAllowTooltip": "Allow flooding",
+  "repeater_regionsFloodDenied": "Flood denied",
+  "repeater_regionsFloodDenyTooltip": "Deny flooding",
+  "repeater_regionsHome": "Home region",
+  "repeater_regionsHomeHelper": "Where this repeater sits in the region tree",
+  "repeater_regionsLoadFailed": "Could not load regions: {error}",
+  "@repeater_regionsLoadFailed":     {
+        "placeholders":  {
+                             "error":  {
+                                           "type":  "String"
+                                       }
+                         }
+    },
+  "repeater_regionsLoadHint": "Tap refresh to load regions from the repeater",
+  "repeater_regionsRefresh": "Refresh regions",
+  "repeater_regionsRemoveAction": "Remove {name}",
+  "@repeater_regionsRemoveAction":     {
+        "placeholders":  {
+                             "name":  {
+                                          "type":  "String"
+                                      }
+                         }
+    },
+  "repeater_regionsRemoveConfirmMessage": "Remove {name} from the repeater?",
+  "@repeater_regionsRemoveConfirmMessage":     {
+        "placeholders":  {
+                             "name":  {
+                                          "type":  "String"
+                                      }
+                         }
+    },
+  "repeater_regionsRemoveConfirmTitle": "Remove region",
+  "repeater_regionsRemoveTooltip": "Remove region",
+  "repeater_regionsScreenTitle": "Repeater regions",
+  "repeater_regionsTileSubtitle": "Flood regions and home region for this repeater",
+  "repeater_regionsTitle": "Regions",
+  "repeater_regionsWildcard": "Unscoped (*)",
+  "repeater_startOta": "Start OTA",
+  "repeater_startOtaConfirm": "This will put the repeater into OTA mode. Continue?",
+  "repeater_startOtaSubtitle": "This will put the repeater into OTA mode",
+  "deviceInfo_lastConnectedAgo": "Last connected {time}",
+  "@deviceInfo_lastConnectedAgo": {"placeholders": {"time": {"type": "String"}}},
+  "deviceInfo_lastConnectedJustNow": "Last connected just now",
+  "deviceInfo_storage": "Storage",
+  "deviceInfo_storageOf": "/ {total}KB",
+  "@deviceInfo_storageOf": {"placeholders": {"total": {"type": "String"}}},
+  "deviceInfo_ofMax": "/ {max}",
+  "@deviceInfo_ofMax": {"placeholders": {"max": {"type": "String"}}},
+  "deviceInfo_volts": "{volts}V",
+  "@deviceInfo_volts": {"placeholders": {"volts": {"type": "String"}}},
+  "deviceInfo_device": "Device",
+  "deviceInfo_model": "Model",
+  "deviceInfo_buildDate": "Build Date",
+  "deviceInfo_runningSince": "Running Since",
+  "deviceInfo_radioClock": "Radio Clock",
+  "deviceInfo_clockBehind": "{duration} behind",
+  "@deviceInfo_clockBehind": {"placeholders": {"duration": {"type": "String"}}},
+  "deviceInfo_clockAhead": "{duration} ahead",
+  "@deviceInfo_clockAhead": {"placeholders": {"duration": {"type": "String"}}},
+  "deviceInfo_clockInSync": "In sync",
+  "deviceInfo_connection": "Connection",
+  "deviceInfo_link": "Link",
+  "deviceInfo_connectedSince": "Connected Since",
+  "deviceInfo_lastConnected": "Last Connected",
+  "deviceInfo_signal": "Signal",
+  "deviceInfo_signalUpdated": "Updated every 10s",
+  "deviceInfo_dbm": "{dbm} dBm",
+  "@deviceInfo_dbm": {"placeholders": {"dbm": {"type": "int"}}},
+  "deviceInfo_blePin": "Bluetooth PIN",
+  "deviceInfo_pinFixed": "Fixed",
+  "deviceInfo_pinNotFixed": "Not fixed",
+  "deviceInfo_pinNotFixedHint": "Random or 123456",
+  "deviceInfo_reportPinNotFixed": "Not fixed (random or default)",
+  "deviceInfo_locationSet": "Set",
+  "deviceInfo_locationNotSet": "Not set",
+  "deviceInfo_showPin": "Show PIN",
+  "deviceInfo_hidePin": "Hide PIN",
+  "deviceInfo_frequency": "Frequency",
+  "deviceInfo_khz": "{khz} kHz",
+  "@deviceInfo_khz": {"placeholders": {"khz": {"type": "String"}}},
+  "deviceInfo_txPower": "TX Power",
+  "deviceInfo_hashSize": "Hash Size",
+  "deviceInfo_repeat": "Repeat",
+  "deviceInfo_on": "On",
+  "deviceInfo_off": "Off",
+  "deviceInfo_airtimeDescription": "Total since the radio started",
+  "deviceInfo_privacy": "Privacy",
+  "deviceInfo_transmit": "Transmit",
+  "deviceInfo_receive": "Receive",
+  "deviceInfo_telemetryDescription": "From your radio, updated when the page opens or is refreshed",
+  "deviceInfo_asText": "As Text",
+  "deviceInfo_viewAsText": "View as Text",
+  "deviceInfo_copied": "Device info copied",
+  "deviceInfo_saved": "Device info saved",
+  "deviceInfo_reportGenerated": "Generated",
+  "deviceInfo_protocolVersion": "Protocol Version",
+  "deviceInfo_customVars": "Custom Variables",
+  "deviceInfo_maxTxPower": "Max TX Power",
+  "deviceInfo_noiseFloor": "Noise Floor",
+  "deviceInfo_lastRssi": "Last RSSI",
+  "deviceInfo_lastSnr": "Last SNR",
+  "deviceInfo_db": "{db} dB",
+  "@deviceInfo_db": {"placeholders": {"db": {"type": "String"}}},
+  "deviceInfo_durationDays": "{days}d {hours}h",
+  "@deviceInfo_durationDays": {"placeholders": {"days": {"type": "int"}, "hours": {"type": "int"}}},
+  "deviceInfo_durationHours": "{hours}h {minutes}m",
+  "@deviceInfo_durationHours": {"placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}},
+  "deviceInfo_durationMinutes": "{minutes}m {seconds}s",
+  "@deviceInfo_durationMinutes": {"placeholders": {"minutes": {"type": "int"}, "seconds": {"type": "int"}}},
+  "deviceInfo_durationSeconds": "{seconds}s",
+  "@deviceInfo_durationSeconds": {"placeholders": {"seconds": {"type": "int"}}},
+  "deviceInfo_forDays": "{days, plural, =1{1 day} other{{days} days}} {hours, plural, =1{1 hour} other{{hours} hours}}",
+  "@deviceInfo_forDays": {"placeholders": {"days": {"type": "int"}, "hours": {"type": "int"}}},
+  "deviceInfo_forDaysOnly": "{days, plural, =1{1 day} other{{days} days}}",
+  "@deviceInfo_forDaysOnly": {"placeholders": {"days": {"type": "int"}}},
+  "deviceInfo_forHours": "{hours, plural, =1{1 hour} other{{hours} hours}}",
+  "@deviceInfo_forHours": {"placeholders": {"hours": {"type": "int"}}},
+  "deviceInfo_forMinutes": "{minutes} min",
+  "@deviceInfo_forMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "deviceInfo_forSeconds": "{seconds} sec",
+  "@deviceInfo_forSeconds": {"placeholders": {"seconds": {"type": "int"}}},
+  "deviceInfo_dayTime": "{day}, {time}",
+  "@deviceInfo_dayTime": {"placeholders": {"day": {"type": "String"}, "time": {"type": "String"}}},
+  "deviceInfo_valueWithDetail": "{value} ({detail})",
+  "@deviceInfo_valueWithDetail": {"placeholders": {"value": {"type": "String"}, "detail": {"type": "String"}}},
+  "deviceInfo_app": "App",
+  "shareContact_title": "Share Contact",
+  "shareContact_scanHint": "Scan to add this contact",
+  "shareContact_copyKey": "Copy Key",
+  "shareContact_shareFailed": "Couldn't share the contact",
+  "shareContact_info": "To chat directly with someone, they must have you in their contacts and you must have them in yours."
 }

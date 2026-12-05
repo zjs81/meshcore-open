@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
@@ -7,7 +6,6 @@ import 'package:cryptography/cryptography.dart';
 
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
-import '../connector/pending_command_replies.dart';
 import '../models/app_settings.dart';
 import 'app_settings_service.dart';
 import '../storage/channel_store.dart';
@@ -111,6 +109,18 @@ class BackupService {
       availableItems: _availableItems(payload),
       isOfficial: isOfficial,
     );
+  }
+
+  /// Whether [contents] is an encrypted backup, which lists its items only
+  /// with the password.
+  bool isEncryptedBackup(String contents) {
+    try {
+      final decoded = jsonDecode(contents);
+      return decoded is Map<String, dynamic> &&
+          decoded['format'] == _encryptedBackupFormat;
+    } on FormatException {
+      return false;
+    }
   }
 
   Future<Map<String, dynamic>> _decodeImport(
@@ -326,7 +336,7 @@ class BackupService {
         throw StateError('Wait for radio identity to finish loading');
       }
     }
-    if (replaceContacts) await _clearRadioContacts(connector);
+    if (replaceContacts) await connector.clearRadioContacts();
     if (replaceChannels) await _clearRadioChannels(connector);
 
     if (node != null) {
@@ -505,22 +515,8 @@ class BackupService {
       await _restoreRadioChannels(connector, destinationPublicKey);
     }
     if (!importingIdentity) {
-      if (replaceContacts) await _refreshContactsFromRadio(connector);
+      if (replaceContacts) await connector.refreshContactsFromRadio();
       if (replaceChannels) await connector.getChannels(force: true);
-    }
-  }
-
-  Future<void> _clearRadioContacts(MeshCoreConnector connector) async {
-    await _refreshContactsFromRadio(connector);
-    for (final contact in connector.contacts.toList()) {
-      try {
-        await connector.sendFrame(
-          buildRemoveContactFrame(contact.publicKey),
-          waitForGenericAck: true,
-        );
-      } on FirmwareCommandException {
-        // A contact removed on the radio since its last sync is already clear.
-      }
     }
   }
 
@@ -532,26 +528,6 @@ class BackupService {
         buildSetChannelFrame(channel.index, '', Uint8List(16)),
         waitForGenericAck: true,
       );
-    }
-  }
-
-  Future<void> _refreshContactsFromRadio(MeshCoreConnector connector) async {
-    final refreshed = Completer<void>();
-    void checkComplete() {
-      if (connector.hasLoadedContacts &&
-          !connector.isLoadingContacts &&
-          !refreshed.isCompleted) {
-        refreshed.complete();
-      }
-    }
-
-    connector.addListener(checkComplete);
-    try {
-      await connector.getContacts();
-      checkComplete();
-      await refreshed.future.timeout(const Duration(seconds: 30));
-    } finally {
-      connector.removeListener(checkComplete);
     }
   }
 

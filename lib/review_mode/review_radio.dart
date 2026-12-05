@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
@@ -66,7 +67,9 @@ class ReviewRadio {
   int _txPowerDbm = ReviewScript.txPowerDbm;
   int _autoAddFlags =
       autoAddChatFlag | autoAddRepeaterFlag | autoAddRoomServerFlag;
+  int _autoAddMaxHops = 0;
   int _timeOffsetSecs = 0;
+  final Stopwatch _uptime = Stopwatch()..start();
 
   /// Frames radio to app. Each event is one complete companion frame.
   Stream<Uint8List> get frames => _controller.stream;
@@ -240,10 +243,17 @@ class ReviewRadio {
         _emit([ReviewFrames.customVars('gps:0')]);
         break;
       case cmdGetAutoAddConfig:
-        _emit([ReviewFrames.autoAddConfig(flags: _autoAddFlags)]);
+        _emit([
+          ReviewFrames.autoAddConfig(
+            flags: _autoAddFlags,
+            maxHops: _autoAddMaxHops,
+          ),
+        ]);
         break;
       case cmdSetAutoAddConfig:
         if (frame.length >= 2) _autoAddFlags = frame[1];
+        // Like firmware: the optional hop limit, capped at 64.
+        if (frame.length >= 3) _autoAddMaxHops = math.min(frame[2], 64);
         _emit([ReviewFrames.ok()]);
         break;
       case cmdGetAllowedRepeatFreq:
@@ -275,14 +285,20 @@ class ReviewRadio {
         _emit([ReviewFrames.ok()]);
         break;
       case cmdGetStats:
+        final statsType = frame.length >= 2 ? frame[1] : -1;
         _emit([
-          frame.length >= 2 && frame[1] == statsTypeRadio
+          statsType == statsTypeRadio
               ? ReviewFrames.radioStats(
                   noiseFloorDbm: -112,
                   lastRssiDbm: -78,
                   lastSnrQuarterDb: 28,
                   txAirSecs: 12,
                   rxAirSecs: 48,
+                )
+              : statsType == statsTypeCore
+              ? ReviewFrames.coreStats(
+                  millivolts: 3980,
+                  uptimeSecs: _uptime.elapsed.inSeconds,
                 )
               : ReviewFrames.err(),
         ]);

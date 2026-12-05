@@ -5,7 +5,7 @@
 - From the Device Screen: tap the tune/sliders icon in the app bar
 - From Contacts or Channels: overflow menu (three-dot) → Settings
 
-Settings are only accessible while a device is connected.
+Settings opens while disconnected too; rows that need the radio are disabled or show what the app remembers.
 
 ## Settings Screen Layout
 
@@ -16,28 +16,45 @@ The settings screen is a scrollable list of cards:
 3. [Location](#location)
 4. [App Settings](#app-settings) (link to sub-screen)
 5. [Actions](#actions)
-6. [Backup & Restore and Export](#export)
+6. [Backup & Restore and Export Data](#backup--restore-and-export-data)
 7. [Debug](#debug)
 8. [About](#about)
+
+Every entry opens its own page. Settings stored on the radio (Node Name, Radio Settings, Location, Contact Settings, Privacy) are sent only when you tap **Save**, which appears once something changes. Leaving with unsaved changes asks to discard or save. While disconnected, the page stays open with a banner and Save is disabled. A failed save keeps your edits.
 
 ---
 
 ## Device Info
 
-A collapsible card showing read-only device information. **Collapsed by default** — tap the header to expand with an animated chevron indicator:
+A row with the radio's name, a Connected / Disconnected chip and a chip for the link (Bluetooth, USB or TCP). While disconnected it shows the last radio's name and when it was last connected ("Last connected 1d ago"). Tap it to open the Device Info page.
 
-| Field | Description |
+### Device Info page
+
+Read-only information about the radio. Values the app doesn't know are hidden (the Battery tile shows `—`); while disconnected the page shows a banner and only what the app remembers. The radio's model, firmware and build date are saved with the remembered radio, so they show offline too.
+
+| Section | Shows |
 |---|---|
-| Name | Connected device's display name |
-| ID | Device identifier |
-| Status | Connected / Disconnected |
-| Battery | Percentage or voltage (tap to toggle) |
-| Node Name | The node's mesh identity name |
-| Public Key | First 16 hex characters + "..." |
-| Contacts Count | Number of known contacts |
-| Channel Count | Number of configured channels |
+| Header | Name, status and link chips (tap them to open Node Name while connected), "Last connected" while disconnected, and the public key; tap the key to open Share Contact |
+| Status | Battery (% and voltage; alert icon at 15% or below; tap to open Telemetry), noise floor (tap to open Radio Stats), contacts and channels (used / max; tap to switch to that tab, which replaces the page history, so Back does not return), radio uptime (tap to reboot the radio), how long the link has been connected |
+| Device | Model, firmware, build date, storage (used / total), radio clock (how far ahead or behind the phone, and its time; tap to sync it) |
+| Connection | Link and its address (on iOS and macOS, Bluetooth shows an ID from the system instead), connected since (the time, and how long under it) or last connected; on Bluetooth, the signal (updated every 10 s; not shown on Windows and Linux) and the Bluetooth PIN |
+| Telemetry | Temperatures, humidity and pressure the radio reports, and a row to Telemetry |
+| Radio Settings | Frequency, bandwidth, spreading factor, coding rate, TX power, hash size, repeat, and a row to Radio Settings |
+| Airtime | Transmit and receive time since the radio started, and a row to Radio Stats |
+| Privacy | Multi-ACKs, advert location, location, and a row to Privacy Settings |
+| As Text | **View as Text** opens everything as plain text with Copy and Save |
 
-Battery shows an alert icon and orange text when at 15% or below. The toggle only works when millivolt data is available from the firmware.
+The page asks the radio for its uptime, clock, radio stats and telemetry when it opens. The refresh button asks again for everything on the page. Uptime and noise floor need companion firmware v1.11 or newer, which added stats. Times move on every second; the signal, noise floor and airtime are read every 10 s. While another page or the background hides the page, it stops updating; when you come back, it asks the radio again as when it opens.
+
+Tapping the radio clock does the same as **Sync Time**, then reads the clock back. The radio only moves its clock forward, so a clock that is ahead stays ahead. Tapping uptime does the same as **Reboot Device**, after you confirm.
+
+**View as Text** makes the text once, when it opens, and starts with the radio's name, public key and when it was made. It follows the page's sections and adds what else the app knows about the radio without asking it: protocol version, when the radio started, custom variables, max TX power, the radio default region, last RSSI and SNR, whether a location is set (never the coordinates), telemetry permissions, whether the Bluetooth PIN is fixed (never the PIN), contacts by type, discovered contacts, auto-add settings, and the app version and platform. **Copy** copies it; **Save** saves it as a .txt file (a save dialog on desktop, a download on web, the share sheet on phones).
+
+The Bluetooth PIN is hidden until you tap the eye icon, and again each time the page asks the radio; it is never included in the text, which only says whether it is fixed. The radio sends the PIN it has saved: a saved PIN is shown as **Fixed**; without one the radio uses a random PIN shown on its screen, or its default (usually 123456), shown as **Not fixed**.
+
+### Share Contact
+
+Your contact as a QR code that MeshCore can scan, with the public key, **Copy Key** and **Share** (shares the contact link; on Linux, and on web without the Web Share API, it opens an email draft instead). It works while disconnected.
 
 ---
 
@@ -46,19 +63,25 @@ Battery shows an alert icon and orange text when at 15% or below. The toggle onl
 These settings are sent directly to the connected device firmware.
 
 ### Node Name
-- Opens a dialog with a text field (max 31 characters)
-- Sends the new name to the device
-- Confirmed via snackbar
+Name field with a byte counter (`x / 31`). Special characters and emojis take more than one byte. A longer name can be typed, but the counter turns red, the field says how many bytes it is over, and Save stays disabled. **Message length** updates as you type:
+- **Channel messages**: 158 bytes minus the name, which is sent as `Name: ` with each message (127 with a 31-byte name)
+- **Direct messages**: 156 bytes, independent of the name
 
 ### Radio Settings
-Opens a dialog pre-populated with the device's current radio settings. Contains:
-- **Preset dropdown**: Regional presets — selecting a preset immediately fills all fields below. Includes presets for Australia, Australia (Narrow), Australia (Mid), Australia SA WA QLD, Czech Republic, EU 433MHz, EU/UK (Long Range), EU/UK (Medium Range), EU/UK (Narrow), New Zealand, New Zealand (Narrow), Portugal 433, Portugal 869, numerous Russia city presets, Switzerland, USA Arizona, USA/Canada, and Vietnam
-- **Frequency** (MHz): Free text, validated 300–2500 MHz
-- **Bandwidth**: Dropdown (7.8 / 10.4 / 15.6 / 20.8 / 31.25 / 41.7 / 62.5 / 125 / 250 / 500 kHz)
-- **Spreading Factor**: SF5–SF12
+Opens a page pre-populated with the radio's current settings.
+
+**Parameters**, in two cards:
+- **Presets**: Australia (four variants), Czech Republic, EU 433MHz, EU/UK (Long Range, Medium Range, Narrow), New Zealand (two variants), Portugal 433 and 869, Russian city presets, Slovakia, Switzerland, USA Arizona, USA Philly, USA Sacramento-Foothills, USA Southern California, USA/Canada and Vietnam. Selecting one fills in frequency, bandwidth, SF, CR and TX power. Shows **Custom** when the values match no preset
+- **Frequency** (MHz): 150-2500 MHz
+- **Bandwidth**: 7.8 / 10.4 / 15.6 / 20.8 / 31.25 / 41.7 / 62.5 / 125 / 250 / 500 kHz
+- **Spreading Factor**: SF5-SF12
 - **Coding Rate**: 4/5, 4/6, 4/7, 4/8
-- **TX Power** (dBm): Validated 0 to device max (typically 22 dBm)
-- **Client Repeat** toggle: Only shown on firmware v9+; requires frequency to be exactly 433.000, 869.000, or 918.000 MHz (the Off-Grid presets). Save is blocked with a warning if enabled on other frequencies
+- **TX Power** (dBm): -9 up to the radio's maximum (22 dBm if it doesn't report one)
+- **ID hash size**: 1, 2 or 3 bytes per node ID hash in the paths of flood packets this radio sends. Only shown when the firmware supports it
+
+**Off-Grid Repeat Mode** (only shown when the firmware reports it): lets this radio repeat packets, for places without repeater coverage. It only works on the off-grid frequencies the radio reports (433.000, 869.495 or 918.000 MHz by default), so turning it on moves the frequency to the nearest one and likely disconnects you from the wider mesh. Nodes that talk to each other need the same frequency, bandwidth and SF; only CR can differ. Turning it off reverts to the previous frequency; if you can't reach the mesh afterwards, check the preset and parameters. Save is blocked with a warning on any other frequency.
+
+**Save** sends the settings and checks that the radio reports them back; if not, a snackbar says so and the edits stay.
 
 ### Regions
 
@@ -72,30 +95,25 @@ Opens the radio statistics screen for the paired radio: noise floor, last RSSI, 
 ## Location
 
 ### Location
-Opens a dialog pre-populated with the device's current coordinates (if known):
-- Latitude and longitude fields (decimal, 6 decimal places). If only one field is provided, the other uses the device's current value
-- If GPS-capable hardware (detected via `gps` custom variable):
-  - GPS Update Interval (seconds, 60–86399, default 900 = 15 minutes). Validated and sent separately before lat/lon
-  - Enable GPS toggle (takes effect immediately, not deferred to Save)
-- Validation: lat ±90, lon ±180
+The location is shown on the map, used when you share your location, and sent in adverts when Advert Location is on (Privacy).
+
+- **Latitude** / **Longitude** (decimal, 6 places). One empty field keeps the radio's value for that axis; both empty clears the location. Validation: ±90 / ±180
+- **Pick on map**: full-screen map with a centre pin; **Use this location** fills both fields
+- With GPS hardware (`gps` custom variable): **Enable GPS** keeps the location updated from the radio's GPS; **Update interval** (60-86399 s, default 900)
+
+**Save** validates all fields, then sends the GPS switch (if changed), the interval and the coordinates.
 
 ### Contact Settings
-Five toggles controlling which node types are auto-added when heard:
-- Auto-add Chat Users
-- Auto-add Repeaters
-- Auto-add Room Servers
-- Auto-add Sensors
-- Overwrite Oldest (when contact list is full)
+- **Auto-add contacts**: users, repeaters, room servers and sensors. Newly heard nodes of the enabled types are added to the radio's contacts; others can be added later from Discovered Contacts
+- **Contact List Limits**:
+  - **Overwrite oldest** (radio): when the radio's contact list is full, the oldest non-favorited contact is replaced
+  - **Hop limit** (radio): dropdown with No limit (default), 1 (direct only) and 2-64. The radio only auto-adds contacts heard in fewer hops than this; contacts beyond it still appear in Discovered Contacts. Only shown when the firmware reports the setting
+  - **Limit discovered contacts** (app, not the radio; saved with the rest): keeps up to 500 discovered contacts, removing the ones heard longest ago. When off, there's no limit
 
 ### Privacy
-Opens a dialog with controls for how the node shares telemetry and location data:
-- **Advert Location**: Toggle whether the node broadcasts its location in advertisements
-- **Multi-Ack**: Toggle multi-ack delivery confirmations
-- **Telemetry Base Mode**: Deny All / Allow by Contact / Allow All
-- **Telemetry Location Mode**: Deny All / Allow by Contact / Allow All
-- **Telemetry Environment Mode**: Deny All / Allow by Contact / Allow All
-
-Settings take effect when saved. A snackbar confirms the update.
+- **Advert Location**: include the node's location in adverts. When on, **Auto Zero-Hop Advert On GPS Update** (app setting) expands below it
+- **Multi-ACKs**: the radio sends 2 acknowledgments (ACKs) instead of 1 when the ACK goes back over a direct path. Messages received by flood, or with no known route back, still get one. More reliable, more airtime
+- **Telemetry**: an info box explains that per-contact permissions are in each chat's Contact Settings; then the Base, Location and Environment modes (Deny All / Allow by Contact / Allow All)
 
 ---
 
@@ -111,7 +129,7 @@ A dedicated sub-screen for app-level preferences (nothing here is sent to the de
 - **Language**: System default or one of 19 languages (English, French, Spanish, German, Polish, Slovenian, Portuguese, Italian, Chinese, Swedish, Dutch, Slovak, Czech, Bulgarian, Russian, Ukrainian, Hungarian, Japanese, Korean)
 
 ### Notifications
-- **Master enable/disable**: Requests OS permission when enabling
+- **Master enable/disable**: Requests OS permission when enabling. On web it asks the browser; when the browser has blocked the site, the row says to allow notifications in the browser settings instead. A browser without the Notification API or service workers does not show this section. See [Notifications on web](notifications.md#web)
 - **Message notifications**: New direct message alerts
 - **Channel message notifications**: New channel message alerts
 - **Advertisement notifications**: New node discovery alerts
@@ -194,46 +212,56 @@ Controls character substitution profiles used to render Cyrillic text in Latin c
 
 ---
 
-### Message filter
+### Message Filter
 
-On the Settings screen, below App Settings, **Message filter** opens a page to hide spam and repeated channel messages: a master switch, display mode, your own rules, automatic checks, and learning. See [Message Filter](message-filter.md).
+On the Settings screen, below App Settings, **Message Filter** opens a page to hide spam and repeated channel messages: a master switch, a Hide Completely switch, the Filtered Messages list, a row to your own rules (on their own page), automatic checks, and learning. See [Message Filter](message-filter.md).
 
 ## Actions
 
-One-tap device operations:
+One-tap device operations. While an action waits for the radio, its row shows a spinner and the app bar a progress bar. Sync Time doesn't wait for a reply, so it shows only the bar. Delete All Contacts fills the bar as each contact is removed. Each action ends with a short message.
 
 | Action | Description |
 |---|---|
-| Sync Time | Sends current Unix timestamp to the device |
+| Sync Time | Sends the phone's time to the radio |
 | Refresh Contacts | Re-requests the full contact list |
-| Reboot Device | Confirmation dialog → reboots the device (shown in warning color) |
-| Delete All Paths | Confirmation dialog → clears all stored routing paths (shown in alert color) |
+| Reboot Device | Confirmation dialog → reboots the device; a message confirms the command was sent (shown in warning color) |
+| Delete All Paths | Confirmation dialog → clears the app's path history for all contacts, not the paths stored on the radio (shown in error color) |
+| Delete All Contacts | Confirmation dialog warns that every contact is removed from the radio and its chat history is deleted → removes every contact stored on the radio, and the app's messages and other local state for each (shown in error color). The row is disabled, without the error color, while the radio is offline. A message reports how many contacts were removed |
 
 ---
 
-## Backup & Restore and Export
+## Backup & Restore and Export Data
 
-The settings card links to **Backup & Restore** and **Export** subpages.
+The **Backup & Restore** card links to the **Create Backup**, **Restore Backup** and **Export Data** pages.
 
-### Backup & Restore
+Both backup pages open without a radio and show a banner while it is disconnected; backing up or restoring anything outside the App Settings group then fails with a message. On both pages, the button at the end of the password field shows or hides the password.
 
-Choose individual items to include in a backup or restore. Location settings include the saved coordinates, GPS enable state and interval, contact discovery options, and privacy/adverts settings. When importing, only items found in the selected file can be selected. Backups from the official MeshCore app are supported; those files do not include app preferences, groups, filters, or message history, so those choices are unavailable. A radio connection is required to restore radio settings and contact or channel lists. Restoring contacts or channels replaces the selected list on the radio, then reloads it from the device. If you also restore the radio identity, reconnect afterward to reload its data. Message history and groups are restored in the app.
+### Create Backup
 
-The private-key option is off by default because it changes the radio's identity. Select it only when you intend to restore that identity; the app asks for confirmation before proceeding. Some radios do not allow identity backup or restore, and the app will let you know if this feature is unavailable.
+A password protects the backup file. Leave the password blank to create an unprotected file. Backups may contain your radio's private key, channel keys, messages and saved passwords, so store them carefully.
 
-A password protects the backup file. Leave the password blank to create an unprotected file. Backups may contain your radio's private key, channel keys, messages and saved passwords, so store them carefully. Model settings are backed up, but model files are not; after restoring, the app offers to download selected models that are missing. Download progress appears in that prompt, and closing it cancels an active download. Received image files and cached map tiles are not included.
+Choose individual items to include, or tap **Select All** to include everything. Location settings include the saved coordinates, GPS enable state and interval, contact discovery options, and privacy/adverts settings. The private-key option is off by default because it changes the radio's identity when restored. Some radios do not allow identity backup or restore, and the app will let you know if this feature is unavailable.
 
-### GPX Export
+Model settings are backed up, but model files are not. Received image files and cached map tiles are not included.
 
-Three GPX export options (not available on web):
+### Restore Backup
 
-| Option | Exports |
-|---|---|
-| Export Repeaters | Repeaters and Rooms with GPS coordinates |
-| Export Contacts | Chat contacts with GPS coordinates |
-| Export All | All contacts with GPS coordinates |
+A note at the top explains that restored items replace what is in the app and on your radio, and that most items need a connected radio.
 
-Each creates a `.gpx` file and opens the OS share sheet. Feedback via snackbar for four outcomes: success, no contacts with coordinates, feature not available (web), or error.
+Tap **Choose File** and pick a backup; the row then shows the file name. Only items found in the selected file are listed, and **Select All** ticks all of them. An encrypted backup shows a password field; the items are listed once the password is right, and a hint asks you to check the password or choose a supported file while a typed password does not work. A file that is not a supported backup is not opened, and a message says so. While a typed password is being checked, the field shows a spinner and **Restore Selected** waits. Backups from the official MeshCore app are supported; those files do not include app preferences, groups, filters, or message history, so those items are not listed.
+
+A radio connection is required to restore radio settings and contact or channel lists. Restoring contacts or channels replaces the selected list on the radio, then reloads it from the device. If you also restore the radio identity, reconnect afterward to reload its data. Message history and groups are restored in the app.
+
+**Restore Selected** always asks for confirmation first, since restored items replace the current ones and this can't be undone. The private-key option is off by default. Select it only when you intend to restore that identity; with it selected, the confirmation warns that the radio's identity will change instead. After restoring, the app offers to download selected models that are missing (not on web, which has no model support). Download progress appears in that prompt, and closing it cancels an active download.
+
+### Export Data
+
+Two sections:
+
+- **Messages**: **Bookmarks** saves your bookmarked messages as a Markdown file
+- **Contact locations**: saves contacts with a known location as a GPX file for map apps: **Repeaters and Rooms**, **Users / Companions**, or **All contacts** (not available on web)
+
+Each opens the share sheet (or a save dialog on desktop). A snackbar reports success, nothing to export, not available, or an error.
 
 ---
 
@@ -256,4 +284,4 @@ Structured log entries (Info / Warning / Error), with tag, message, and timestam
 
 ## About
 
-Shows the standard Flutter about dialog with app name, version, and legal notice.
+Opened from **About the App** in Settings. App icon, name, version and description; **Source code** (GitHub), **License** (MIT) and **Open-source licenses** (third-party libraries); **Credits**: **Contributors** (the GitHub contributors page) and the Open-Meteo credit; the legal notice. The version comes from the installed app and the notice uses the current year, so neither needs updating by hand.

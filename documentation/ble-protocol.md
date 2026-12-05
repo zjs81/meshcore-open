@@ -52,7 +52,7 @@ enum MeshCoreConnectionState {
 2. **Connect** with 15-second timeout (6 seconds on Linux)
 3. **Request MTU** 185 bytes (skipped on web and Linux)
 4. **Discover services** and locate NUS
-5. **Enable TX notifications** (up to 3 attempts on native)
+5. **Enable TX notifications** (up to 3 attempts on native, one on web)
 6. **Subscribe** to TX characteristic for incoming frames
 7. **Initial sync**: device info query, time sync, channel sync
 
@@ -63,6 +63,18 @@ On unexpected disconnection, auto-reconnect with exponential backoff:
 - Resets on successful connection
 - Disabled for manual disconnects
 - Not available for USB or TCP
+
+## Web Bluetooth
+
+The web build uses the same lifecycle through `flutter_blue_plus_web`, with these differences:
+
+- **Scan** is the browser's chooser (`requestDevice`), filtered by the NUS service UUID. It returns the one radio the user picked, which connects at once. The device id is an opaque per-site id, and after a page reload the radio has to be picked again.
+- **No MTU request.** The operating system negotiates the MTU.
+- **Pairing** is done by the operating system or the browser when the radio asks for it. Notifications are enabled once. If that fails, or the browser has not finished within 60 seconds (time to type a PIN), the connect fails, the scanner shows a pairing message, and no automatic retry follows, even during a reconnect: a retry would reopen a pairing prompt the user just closed.
+- **Connect timeout.** On some systems the browser never times out `gatt.connect()`, so the app gives up after 15 seconds. The app then disconnects through the browser directly, which cancels the pending connect (Chrome 140 and later on macOS, Linux and ChromeOS, Chrome 152 and later on Windows and Android). Older browsers keep that connect pending; until it ends, Scan waits, and a Bluetooth tab opened meanwhile shows no Scan.
+- **Retries.** Auto-reconnect runs only for a link that was up and got lost. A connect the user started that fails or times out ends idle, with no further attempt, also when it was started while a reconnect was pending; after no answer within 15 seconds the scanner says what to check. The user tries again by tapping the radio or with Scan.
+- **Link loss.** The web plugin sends no disconnect event ([flutter_blue_plus #1352](https://github.com/chipweinberger/flutter_blue_plus/issues/1352)). Until it does, the app checks the link every 5 seconds by asking the browser to start notifications that are already on: the browser answers that itself, without radio traffic, and fails once the link is gone. A write that fails with "GATT Server is disconnected" is treated the same way. Either one starts the usual auto-reconnect, which works while the page stays open and the browser still knows the radio. In a background tab the browser slows timers down, so the check can take up to a minute there.
+- **A radio the browser forgot.** Once the link is down, Chrome on macOS drops a radio it has not heard advertise for 3 minutes. The browser listens for advertising only while its chooser is open, so that is about 3 minutes after the radio was picked. `gatt.connect()` then fails at once with "Bluetooth Device is no longer in range" until the chooser finds the radio again. The app stops the auto-reconnect at that error and removes the radio from the list. If the error follows a tap on the radio, the scanner says to tap Scan and pick it again. If Chrome drops the radio while a reconnect attempt is in progress, the page's Web Bluetooth stops answering and the app keeps trying until the page is reloaded. A Bluetooth tab opened meanwhile shows no Scan.
 
 ## Protocol Constants
 
@@ -282,3 +294,5 @@ Reactions use `r:<four-hex message hash>:<two-hex emoji index>`. Channel replies
 Transport-routed raw packets include four transport-code bytes before packed path metadata. For transport floods, the app matches the first two code bytes against locally known region candidates using HMAC-SHA256 over `[payloadType][payload]`. Region scope keys are the first 16 bytes of SHA256 of `#<region>`. The radio's default flood scope is also a candidate, matched on the key the radio reports (it may have been set by another client). The name itself is not carried as plain text. Unknown or ambiguous matches remain null; see [regions](regions.md).
 
 Image chunks use `CMD_SEND_CHANNEL_DATA` (62), `RESP_CODE_CHANNEL_DATA_RECV` (27), and application data type `0xAE1C`. The framing, capacities, metadata byte, and XOR recovery algorithm are defined in [image_chunk_transport.dart](../lib/services/image_chunk_transport.dart), which is the source of truth. See [image messages](image-messages.md) for user requirements and limitations.
+
+Chess games use the same command and response with data type `0x0100`, which is registered to MeshCore Open in the firmware's `docs/number_allocations.md`. The high nibble of the first payload byte names the app feature (`1` = chess v1), so other games can share the data type. The packet layouts are in [chess_packets.dart](../lib/games/chess/chess_packets.dart) and [games](games.md#how-moves-are-sent).

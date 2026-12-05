@@ -12,7 +12,7 @@ MeshCore Open is a cross-platform application for communicating with MeshCore Lo
         <img src="assets/badges/badge_obtainium.png" height="80" align="center" alt="Get it on Obtainium"/>
 </a>
 
-The [web client](https://meshcoreopen.org/install/web/) runs in Chrome (and Chromium browsers that identify as Chrome, such as Edge or Brave) and connects over USB via Web Serial. BLE and TCP are not available in the browser. Firefox and Safari do not support Web Serial.
+The [web client](https://meshcoreopen.org/install/web/) connects over Bluetooth (Web Bluetooth) or USB (Web Serial), whichever the browser offers: both in Chrome and Edge, only USB in Firefox 151 and later on a computer. Safari and the iOS browsers offer neither, and Connect a radio says so. TCP is not available in the browser.
 
 ## Install and first use
 
@@ -96,8 +96,8 @@ See the [user documentation](documentation/README.md), [connection guide](docume
 
 | Feature            | Android (ARM64) | iOS (16.4+) | Linux | Windows | macOS |                Web                |
 |--------------------|:-----------------:|:---------:|:-----:|:-------:|:-----:|:---------------------------------:|
-| BLE companion      | ✅                | ✅        | ✅   | ✅      | ✅    | ❌                                |
-| USB companion      | ✅                | ❌        | ✅   | ✅      | ✅    | ✅<br>(Web Serial, Chrome)        |
+| BLE companion      | ✅                | ✅        | ✅   | ✅      | ✅    | ✅<br>(Web Bluetooth, Chromium)   |
+| USB companion      | ✅                | ❌        | ✅   | ✅      | ✅    | ✅<br>(Web Serial, Chromium and Firefox desktop) |
 | TCP companion      | ✅                | ✅        | ✅   | ✅      | ✅    | ❌                                |
 | Core Functionality | ✅                | ✅        | ✅   | ✅      | ✅    | ✅                                |
 | Mesh Network       | ✅                | ✅        | ✅   | ✅      | ✅    | ✅                                |
@@ -106,7 +106,7 @@ See the [user documentation](documentation/README.md), [connection guide](docume
 | Repeater Hub       | ✅                | ✅        | ✅   | ✅      | ✅    | ✅                                |
 | Notification replies | ✅<br>(incl. watches; Android Auto optional) | ❌ | ❌ | ❌ | ❌ | ❌                              |
 
-The matrix describes implemented functionality, not a guarantee that every feature has been tested on every device. Web device connections use Web Serial and require Chrome and a secure origin. Image inference and translation require native runtimes and are unavailable on web. Android APKs currently include only `arm64-v8a`; the minimum Android API follows the Flutter SDK used to build.
+The matrix describes implemented functionality, not a guarantee that every feature has been tested on every device. Web device connections use Web Bluetooth or Web Serial and need a secure origin. The app checks for each API rather than the browser's name: the USB tab needs Web Serial and the Bluetooth tab needs Web Bluetooth; where Web Bluetooth is there but switched off, the Bluetooth tab says so instead of offering Scan. Web Bluetooth is on by default in Chrome on Windows, macOS, ChromeOS and Android and in Edge on Windows and macOS; on Linux and in Brave it is behind a browser flag. The browser asks which radio to use after every page load, and pairing is done by the system or the browser. Image inference and translation require native runtimes and are unavailable on web. Android APKs currently include only `arm64-v8a`; the minimum Android API follows the Flutter SDK used to build.
 
 ### Dependencies
 
@@ -305,7 +305,7 @@ Keep the updated lockfile with the shell configuration for reproducibility.
 
 ### Web (self-host)
 
-Use a Chromium browser. Device APIs are origin-gated, so serve the build over HTTPS.
+Use a Chromium browser for Bluetooth and USB, or Firefox on a computer for USB. Device APIs are origin-gated, so serve the build over HTTPS.
 
 ```bash
 flutter build web --release
@@ -348,7 +348,8 @@ lib/
 │   ├── meshcore_protocol.dart   # Protocol definitions & frame parsing
 │   └── meshcore_uuids.dart      # NUS UUIDs; reference name prefixes (not filters)
 ├── screens/
-│   ├── scanner_screen.dart      # Device scanning (home screen)
+│   ├── connect_screen.dart      # Connect a radio: Bluetooth, USB and TCP tabs (home screen)
+│   ├── scanner_screen.dart      # Bluetooth tab: device scanning
 │   ├── contacts_screen.dart     # Contact list
 │   ├── chat_screen.dart         # Direct messaging
 │   ├── channels_screen.dart     # Public channels
@@ -362,7 +363,7 @@ lib/
 ├── services/
 │   ├── notification_service.dart      # Local OS notifications
 │   ├── message_retry_service.dart     # Automatic message retry
-│   ├── background_service.dart        # Background BLE connection
+│   ├── background_service.dart        # Background radio connection
 │   └── map_tile_cache_service.dart    # Offline map storage
 └── storage/
     ├── message_store.dart       # Message persistence

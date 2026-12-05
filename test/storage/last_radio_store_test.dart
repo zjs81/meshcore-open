@@ -39,6 +39,26 @@ void main() {
     expect(loaded.canReconnectTcp, isFalse);
   });
 
+  test('the model, firmware and build date round-trip', () async {
+    await _init();
+    final store = LastRadioStore();
+    await store.save(
+      LastRadio(
+        publicKeyHex: _key,
+        name: 'Base',
+        transport: LastRadio.transportBle,
+        savedAt: DateTime.now(),
+        model: 'Heltec V3',
+        firmware: 'v1.18.0',
+        firmwareBuildDate: '15 Oct 2026',
+      ),
+    );
+    final loaded = store.load()!;
+    expect(loaded.model, 'Heltec V3');
+    expect(loaded.firmware, 'v1.18.0');
+    expect(loaded.firmwareBuildDate, '15 Oct 2026');
+  });
+
   test('TCP radio keeps host and port', () async {
     await _init();
     final store = LastRadioStore();

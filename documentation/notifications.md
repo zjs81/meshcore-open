@@ -30,8 +30,8 @@ MeshCore Open provides both **system notifications** (push-style OS alerts) and 
 - **Android channel**: `adverts`
 
 ### 4. Background Service Notification (Android Only)
-- A persistent low-priority notification: "MeshCore running — Keeping BLE connected"
-- Required by Android for foreground services to keep BLE alive in the background
+- A persistent low-priority notification: "MeshCore running — Keeping radio connected"
+- Required by Android for foreground services to keep the link with the radio alive in the background
 - Tap to re-launch the app
 - **Does not auto-start on reboot** — the user must re-open the app manually after a phone restart
 
@@ -75,7 +75,18 @@ Testing with the Desktop Head Unit (DHU): enable Android Auto developer mode (ta
 
 ### Notification Tap Behavior
 
-Tapping a notification currently re-launches the app at the root route. It does **not** navigate directly to the relevant chat or channel.
+Tapping a direct or channel message notification opens that chat while a radio is connected (or its saved chats are open offline). When the app was not running, it starts as usual without opening the chat.
+
+### Web
+
+The web client shows notifications in browsers with the Notification API and service workers. In a browser without them, the Notifications section in App Settings is hidden.
+
+- **Asking**: some browsers show their permission prompt only right after a tap, so the app never asks on connect. Tap **Turn on** in the card at the top of the Contacts and Channels lists, or turn on **Enable Notifications** in App Settings. The card appears once a radio is connected, while the browser has not been asked and Enable Notifications is on; **Turn on** or close hides it for good, and it also goes once permission is answered in App Settings.
+- **Blocked**: when the site is blocked, the browser cannot ask again. Enable Notifications stays off and says to allow notifications for this site in the browser settings.
+- The same rules decide when a notification appears as on Android and iOS, also while the tab is visible. In Chrome and Edge, each new message alerts again, bursts update quietly, and each conversation keeps one notification with its latest message; other browsers may differ.
+- There are no **Reply**, **Mark as read** or **Mute channel** buttons, no conversation history, no image, and no app badge.
+- Tapping a notification opens the chat in the open tab, but a tab in the background is not brought to the front. With several tabs open, the tab used most recently gets the tap, which may not be the connected one. With no tab open, the browser opens the app as on a normal start, without opening the chat.
+- A phone browser may stop the page in the background, and the radio link and notifications with it.
 
 ## In-App Unread Badges
 
@@ -102,10 +113,11 @@ Access via **App Settings → Notifications**:
 
 | Setting | Default | Description |
 |---|---|---|
-| Enable Notifications | On | Master toggle; requests OS permission when turned on |
-| Message Notifications | On | DM alerts (greyed out if master is off) |
-| Channel Message Notifications | On | Channel alerts (greyed out if master is off) |
-| Advertisement Notifications | On | New node alerts (greyed out if master is off) |
+| Enable Notifications | On | Master toggle (shows off if OS permission is denied); requests OS permission when turned on and reveals the options below. On web, see [Web](#web) |
+| Message Notifications | On | Direct message alerts (shown when notifications are enabled) |
+| Channel Message Notifications | On | Channel message alerts (shown when notifications are enabled) |
+| Advertisement Notifications | On | New node alerts (shown when notifications are enabled) |
+| Background Activity (Android) | — | Opens system battery optimization settings (shown when notifications are enabled) |
 
 ### Per-Channel Notification Modes
 
@@ -131,12 +143,13 @@ A message mentions you if it contains `@[yourname]` or `@yourname`, case-insensi
 The notification system prevents notification storms:
 - **Minimum interval**: 3 seconds between alerts
 - **Messages**: each direct or channel message always updates its conversation notification, so Reply stays available. Messages arriving within 3 seconds of the last alert update silently instead of alerting again.
-- **Advertisements batch window**: If multiple advertisement notifications arrive within 5 seconds, they are combined into a single summary notification on a fourth Android channel (`batch_summary`). The title is "MeshCore Activity" and the body lists the count (e.g., "3 new nodes"). Batch summaries are Android-only; queued notifications that overflow the batch window are silently dropped on other platforms
+- **Advertisements batch window**: If multiple advertisement notifications arrive within 5 seconds, they are combined into a single summary notification on a fourth Android channel (`batch_summary`). The title is "MeshCore Activity" and the body lists the count (e.g., "3 new nodes"). Batch summaries are shown on Android and on web; on other platforms, queued notifications that overflow the batch window are silently dropped
 
 ## Notification Clearing
 
 - **Opening a contact chat**: Cancels the OS notification and resets unread count
 - **Opening a channel**: Cancels the channel notification and resets unread count
+- **Mark as read / Mark All as Read** on the Channels screen: Same as opening the channel, for one channel or all of them
 - **Opening Contacts screen**: Cancels all advertisement notifications
 
 ## Translation and image references
@@ -152,3 +165,4 @@ Automatic incoming translation can also translate notification text when enabled
 | macOS | Yes | No | — | Yes (dock badge) | No |
 | Windows | Yes | No | — | No | No |
 | Linux | Yes (if D-Bus available) | No | — | No | No |
+| Web | Yes, when the browser allows it ([Web](#web)) | No | No | No | No |

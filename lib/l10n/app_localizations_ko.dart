@@ -160,11 +160,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get common_notAvailable => '—';
 
   @override
-  String common_voltageValue(String volts) {
-    return '$volts V';
-  }
-
-  @override
   String common_percentValue(int percent) {
     return '$percent%';
   }
@@ -176,9 +171,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get common_interval => '간격';
 
   @override
-  String get scanner_title => 'MeshCore Open';
-
-  @override
   String get connectionChoiceUsbLabel => 'USB';
 
   @override
@@ -186,9 +178,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get connectionChoiceTcpLabel => 'TCP';
-
-  @override
-  String get tcpScreenTitle => 'TCP를 통해 연결';
 
   @override
   String get tcpHostLabel => 'IP 주소';
@@ -201,14 +190,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tcpPortHint => '5000';
-
-  @override
-  String get tcpStatus_notConnected => '엔드포인트를 입력한 뒤 연결하세요.';
-
-  @override
-  String tcpStatus_connectingTo(String endpoint) {
-    return '$endpoint에 연결 중...';
-  }
 
   @override
   String get tcpErrorHostRequired => 'IP 주소가 필요합니다.';
@@ -228,9 +209,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get usbScreenTitle => 'USB를 통해 연결';
-
-  @override
   String get usbScreenSubtitle => '감지된 시리얼 장치를 선택하고 MeshCore 노드에 직접 연결하십시오.';
 
   @override
@@ -242,6 +220,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get usbScreenEmptyState => 'USB 장치가 없습니다. 하나 연결한 뒤 새로고침하세요.';
+
+  @override
+  String get usbScreenEmptyStateAuto => 'USB 장치가 없습니다. 하나 연결하면 여기에 표시됩니다.';
 
   @override
   String get usbErrorPermissionDenied => 'USB 접근 권한이 거부되었습니다.';
@@ -282,12 +263,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get usbFallbackDeviceName => '웹 시리얼 장치';
-
-  @override
-  String get usbStatus_notConnected => 'USB 장치를 선택합니다.';
-
-  @override
-  String get usbStatus_connecting => 'USB 장치에 연결 중...';
 
   @override
   String get usbStatus_searching => 'USB 장치 검색 중...';
@@ -338,11 +313,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanner_bluetoothOffMessage => '기기를 검색하려면 블루투스를 켜세요.';
 
   @override
-  String get scanner_chromeRequired => 'Chrome 브라우저 필요';
+  String get scanner_browserCannotConnect => '이 브라우저에서는 무전기에 연결할 수 없습니다';
 
   @override
-  String get scanner_chromeRequiredMessage =>
-      '이 웹 앱은 블루투스 지원을 위해 Google Chrome 또는 Chromium 기반 브라우저가 필요합니다.';
+  String get scanner_browserCannotConnectMessage =>
+      '컴퓨터의 Chrome 또는 Edge, 혹은 Android의 Chrome에서 이 페이지를 HTTPS로 여세요. 또는 MeshCore Open 앱을 사용하세요.';
 
   @override
   String get scanner_enableBluetooth => '블루투스 켜기';
@@ -363,7 +338,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get scanner_bluetoothWebUnsupported =>
-      '브라우저에서는 블루투스를 사용할 수 없습니다. 대신 USB로 연결하세요.';
+      '이 브라우저 또는 이 기기에서는 블루투스를 사용할 수 없습니다. 대신 USB로 연결하세요.';
+
+  @override
+  String get scanner_webNoAnswer =>
+      '무전기에서 응답이 없습니다. 전원이 켜져 있고, 통신 범위 안에 있으며, 다른 기기에 연결되어 있지 않은지 확인하세요. 이전에 이 기기와 페어링한 적이 있다면 시스템 블루투스 설정에서 삭제한 후 다시 시도하세요.';
+
+  @override
+  String get scanner_webPairingFailed =>
+      '페어링이 완료되지 않았습니다. 다시 시도하고, 시스템에서 요청하면 무전기의 PIN을 입력하세요.';
+
+  @override
+  String get scanner_webPickAgain =>
+      '브라우저가 더 이상 무전기를 찾지 못합니다. 스캔 버튼을 누르고 무전기를 다시 선택하세요.';
 
   @override
   String get device_quickSwitch => '빠른 전환';
@@ -384,43 +371,50 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_appSettingsSubtitle => '알림, 메시징, 지도 설정';
 
   @override
-  String get settings_export => '내보내기';
+  String get settings_exportData => '데이터 내보내기';
 
   @override
-  String get settings_exportSubtitle => '연락처와 중계기를 GPX로 내보내기';
+  String get settings_exportSubtitle => '북마크 및 연락처 위치';
 
   @override
   String get backupRestore_title => '백업 및 복원';
 
   @override
-  String get backupRestore_subtitle => '앱 데이터와 무전기 설정을 저장하거나 복원합니다';
+  String get backupRestore_backupSubtitle => '앱 데이터와 무선 설정을 파일에 저장';
 
   @override
-  String get backupRestore_import => '가져오기';
+  String get backupRestore_restoreTitle => '백업 복원';
 
   @override
-  String get backupRestore_selectImportFile => '파일 가져오기';
+  String get backupRestore_restoreSubtitle => '파일에서 앱 데이터와 무선 설정 불러오기';
 
   @override
-  String get backupRestore_password => '비밀번호(선택)';
+  String get backupRestore_backupWarning =>
+      '백업에는 무전기의 개인 키, 채널 키, 메시지 기록, 저장된 비밀번호, API 키가 포함될 수 있습니다. 파일을 안전한 곳에 보관하세요.';
 
   @override
-  String get backupRestore_passwordHelp =>
-      '비밀번호를 설정하면 파일이 암호화됩니다. 비워 두면 개인/채널 키, 기록, 자격 증명이 포함될 수 있는 평문으로 저장됩니다.';
+  String get backupRestore_passwordOptional =>
+      '선택 사항: 비밀번호를 설정하면 파일이 암호화됩니다. 비밀번호가 없으면 파일이 암호화되지 않은 상태로 저장됩니다.';
 
   @override
   String get backupRestore_importUnavailable =>
       '비밀번호를 확인하거나 지원되는 백업 파일을 선택하세요.';
 
   @override
-  String get backupRestore_items => '백업 및 복원 항목';
+  String get backupRestore_unsupportedFile => '이 파일은 지원되는 백업이 아닙니다.';
 
   @override
-  String get backupRestore_nodeSettings => '노드 설정';
+  String get backupRestore_restoreInfo =>
+      '복원한 항목이 앱과 무전기의 기존 내용을 대체합니다. 대부분의 항목은 무전기가 연결되어 있어야 합니다.';
 
   @override
-  String get backupRestore_nodeSettingsDescription =>
-      '장치 이름, 개인 키와 공개 키, 무선 설정, 지역';
+  String get backupRestore_fileHeader => '백업 파일';
+
+  @override
+  String get backupRestore_chooseFile => '파일 열기';
+
+  @override
+  String get backupRestore_chooseFileHint => '백업 파일을 열려면 누르세요';
 
   @override
   String get backupRestore_deviceName => '장치 이름';
@@ -450,7 +444,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupRestore_contactsData => '연락처';
 
   @override
-  String get backupRestore_perContactSettings => '연락처별 설정 및 필터';
+  String get backupRestore_perContactSettings => '연락처별 설정';
 
   @override
   String get backupRestore_contactGroups => '연락처 그룹';
@@ -474,16 +468,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupRestore_channelHistory => '채널 기록';
 
   @override
-  String get backupRestore_locationSettings => '위치 설정';
-
-  @override
-  String get backupRestore_locationSettingsDescription => '위치, 연락처 설정, 개인정보 설정';
-
-  @override
   String get backupRestore_appSettings => '앱 설정';
-
-  @override
-  String get backupRestore_appSettingsDescription => '앱 환경설정 및 화면 설정';
 
   @override
   String get backupRestore_ipfsKey => 'IPFS API 키(민감)';
@@ -495,24 +480,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupRestore_contacts => '연락처';
 
   @override
-  String get backupRestore_contactsDescription =>
-      '연락처, 연락처별 필터와 설정, 그룹, 메시지 기록';
-
-  @override
   String get backupRestore_discoveredContacts => '발견된 연락처';
 
   @override
-  String get backupRestore_discoveredContactsDescription =>
-      '발견된 연락처와 저장된 세부 정보';
+  String get backupRestore_bookmarks => '북마크';
 
   @override
-  String get backupRestore_bookmarks => 'Bookmarks';
+  String get backupRestore_messages => '메시지';
+
+  @override
+  String get backupRestore_itemsHeader => '항목';
+
+  @override
+  String get backupRestore_selectAll => '모두 선택';
 
   @override
   String get backupRestore_channels => '채널';
-
-  @override
-  String get backupRestore_channelsDescription => '채널, 채널 필터, 커뮤니티, 메시지 기록';
 
   @override
   String get backupRestore_backup => '백업 만들기';
@@ -552,14 +535,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupRestore_fileTooLarge => '백업 파일이 100 MB 제한보다 큽니다.';
 
   @override
-  String get backupRestore_selectAtLeastOne => '항목을 하나 이상 선택하세요.';
-
-  @override
   String get backupRestore_replaceIdentityTitle => '무전기 ID를 교체할까요?';
 
   @override
   String get backupRestore_replaceIdentityMessage =>
-      '노드 설정을 복원하면 연결된 무전기의 개인 키가 교체되고 ID가 바뀝니다. 의도한 경우에만 계속하세요.';
+      '이렇게 하면 연결된 무전기의 개인 키가 교체되고 ID가 바뀝니다. 의도한 경우에만 계속하세요.';
+
+  @override
+  String get backupRestore_confirmRestoreTitle => '선택한 항목을 복원할까요?';
+
+  @override
+  String get backupRestore_confirmRestoreMessage =>
+      '선택한 항목이 앱과 무전기의 현재 항목을 대체합니다. 이 작업은 되돌릴 수 없습니다.';
 
   @override
   String get settings_nodeSettings => '노드 설정';
@@ -574,6 +561,45 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_nodeNameHint => '노드 이름을 입력하세요';
 
   @override
+  String get nodeName_info =>
+      '이름에 쓰는 1바이트마다 채널 메시지에 쓸 수 있는 공간이 1바이트 줄어듭니다. 한글, 한자, 이모지는 한 글자에 여러 바이트를 사용합니다.';
+
+  @override
+  String get nodeName_messageLength => '메시지 길이';
+
+  @override
+  String get nodeName_channelMessages => '채널 메시지';
+
+  @override
+  String get nodeName_channelMessagesSubtitle => '이름 길이만큼 줄어듦';
+
+  @override
+  String get nodeName_directMessages => '직접 메시지';
+
+  @override
+  String get nodeName_directMessagesSubtitle => '이름의 영향을 받지 않음';
+
+  @override
+  String nodeName_bytesAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count바이트 사용 가능',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nodeName_bytesOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '제한을 $count바이트 초과합니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings_nodeNameUpdated => '이름 변경';
 
   @override
@@ -581,6 +607,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settings_radioSettingsSubtitle => '주파수, 전력, 확산 계수';
+
+  @override
+  String get settings_unsavedChangesMessage => '라디오에 저장되지 않은 변경 사항이 있습니다.';
 
   @override
   String get settings_radioSettingsUpdated => '라디오 설정이 업데이트되었습니다.';
@@ -674,6 +703,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_locationSubtitle => 'GPS 좌표';
 
   @override
+  String get location_coordinates => '좌표';
+
+  @override
+  String get location_coordinatesDescription =>
+      '노드의 위치입니다. 지도에 표시되고 위치를 공유할 때 사용됩니다. 개인 정보 설정의 \'어드버트 위치\'가 켜져 있으면 어드버트에도 포함됩니다.';
+
+  @override
+  String get location_pickOnMap => '지도에서 선택';
+
+  @override
+  String get locationPicker_hint => '지도를 드래그하거나 눌러서 핀을 놓으세요.';
+
+  @override
+  String get locationPicker_useLocation => '이 위치 사용';
+
+  @override
   String get settings_locationUpdated => '위치 및 GPS 설정이 업데이트되었습니다.';
 
   @override
@@ -687,10 +732,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settings_locationGPSEnableSubtitle =>
-      'GPS를 사용하여 위치 정보를 자동으로 업데이트할 수 있도록 합니다.';
+      '라디오의 GPS로 위치 정보를 계속 업데이트합니다.';
 
   @override
-  String get settings_locationIntervalSec => 'GPS 간격 (초)';
+  String get settings_locationIntervalSec => '업데이트 간격 (초)';
+
+  @override
+  String get settings_locationIntervalHelper => '60~86399초';
 
   @override
   String get settings_locationIntervalInvalid =>
@@ -728,7 +776,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_privacy => '개인 정보 설정';
 
   @override
-  String get settings_privacySubtitle => '어떤 정보를 공유할지 통제하세요.';
+  String get settings_privacySubtitle => '어떤 정보를 공유할지 통제하세요';
 
   @override
   String get settings_privacySettingsDescription =>
@@ -754,7 +802,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settings_telemetryPerContactHint =>
-      '연락처에 허용하려면 해당 채팅을 열고 메뉴에서 연락처 설정을 선택하세요.';
+      '특정 연락처에 허용하려면 해당 채팅을 열고 메뉴에서 연락처 설정을 선택하세요.';
 
   @override
   String get settings_advertLocation => '어드버트 위치';
@@ -775,7 +823,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settings_multiAckSubtitle =>
-      '전달을 개선하기 위해 ACK를 추가로 전송합니다. 방송 시간이 더 필요합니다';
+      '확인 응답(ACK)이 직접 경로로 돌아갈 때 1개 대신 2개 보냅니다. 더 안정적이지만 전송 시간을 더 많이 사용합니다.';
 
   @override
   String get settings_telemetryModeUpdated => '텔레메트리 모드 업데이트 완료';
@@ -787,7 +835,41 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_deleteAllPaths => '모든 경로 삭제';
 
   @override
-  String get settings_deleteAllPathsSubtitle => '연락처의 모든 경로 데이터를 지웁니다.';
+  String get settings_deleteAllPathsSubtitle => '모든 연락처에 대한 앱의 경로 기록을 지웁니다';
+
+  @override
+  String get settings_allPathsDeleted => '경로를 삭제했습니다';
+
+  @override
+  String get settings_deleteAllContacts => '모든 연락처 삭제';
+
+  @override
+  String get settings_deleteAllContactsSubtitle => '라디오에 저장된 모든 연락처를 제거합니다';
+
+  @override
+  String get settings_deleteAllContactsConfirm =>
+      '모든 연락처가 라디오에서 제거되고 채팅 기록도 삭제되며 실행 취소할 수 없습니다.';
+
+  @override
+  String settings_deleteAllContactsProgress(int done, int total) {
+    return '$total개 중 $done개 제거 중';
+  }
+
+  @override
+  String settings_allContactsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '연락처 $count개를 제거했습니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settings_contactsRefreshed => '연락처를 새로고침했습니다';
+
+  @override
+  String get settings_rebootSent => '재부팅을 보냈습니다. 라디오 연결이 끊어집니다.';
 
   @override
   String get settings_sendAdvertisement => '어드버트 전송';
@@ -805,7 +887,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_syncTimeSubtitle => '장치 시계를 휴대폰 시간으로 설정';
 
   @override
-  String get settings_timeSynchronized => '시간이 동기화되었습니다.';
+  String get settings_timeSent => '시간을 라디오로 보냈습니다';
+
+  @override
+  String get settings_radioNoReply => '라디오에서 응답이 없습니다';
 
   @override
   String get settings_refreshContacts => '연락처 새로고침';
@@ -817,7 +902,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_rebootDevice => '장치 재부팅';
 
   @override
-  String get settings_rebootDeviceSubtitle => 'MeshCore 장치를 재부팅합니다.';
+  String get settings_rebootDeviceSubtitle => 'MeshCore 장치를 재부팅합니다';
 
   @override
   String get settings_rebootDeviceConfirm => '정말 장치를 재부팅하시겠습니까? 연결이 끊어집니다.';
@@ -842,12 +927,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_about => '정보';
 
   @override
-  String settings_aboutVersion(String version) {
-    return 'MeshCore Open v$version';
-  }
+  String get settings_aboutTheApp => '앱 정보';
 
   @override
-  String get settings_aboutLegalese => '2026 MeshCore 오픈 소스 프로젝트';
+  String settings_aboutLegalese(String year) {
+    return '$year MeshCore 오픈 소스 프로젝트';
+  }
 
   @override
   String get settings_aboutDescription =>
@@ -858,10 +943,25 @@ class AppLocalizationsKo extends AppLocalizations {
       'LOS 고도 데이터: Open-Meteo (CC BY 4.0)';
 
   @override
-  String get settings_infoName => '이름';
+  String get about_project => '프로젝트';
 
   @override
-  String get settings_infoId => 'ID';
+  String get about_sourceCode => '소스 코드';
+
+  @override
+  String get about_license => '라이선스';
+
+  @override
+  String get about_openSourceLicenses => '오픈소스 라이선스';
+
+  @override
+  String get about_credits => '크레딧';
+
+  @override
+  String get about_contributors => '기여자';
+
+  @override
+  String get settings_infoName => '이름';
 
   @override
   String get settings_infoStatus => '상태';
@@ -876,41 +976,31 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_publicKeyCopied => '공개 키가 복사되었습니다';
 
   @override
-  String get settings_infoContactsCount => '연락처 수';
-
-  @override
-  String get settings_infoChannelCount => '채널 수';
-
-  @override
-  String get settings_infoHardware => '하드웨어';
-
-  @override
   String get settings_infoFirmware => '펌웨어';
 
   @override
   String get settings_presets => '프리셋';
 
   @override
-  String get settings_presetCustom => '사용자 지정';
+  String get settings_radioParameters => '파라미터';
 
   @override
-  String get settings_radioMatchWarning =>
-      '통신하는 모든 노드가 동일한 주파수, 대역폭, 확산 계수를 사용해야 합니다. 코딩 속도(CR)는 달라도 됩니다.';
+  String get settings_presetCustom => '사용자 지정';
 
   @override
   String get settings_frequency => '주파수 (MHz)';
 
   @override
-  String get settings_frequencyHelper => '300.0 - 2500.0';
+  String get settings_frequencyHelper => '150.0 - 2500.0 MHz';
 
   @override
-  String get settings_frequencyInvalid => '유효하지 않은 주파수 (300-2500 MHz)';
+  String get settings_frequencyInvalid => '유효하지 않은 주파수 (150-2500 MHz)';
 
   @override
   String get settings_bandwidth => '대역폭';
 
   @override
-  String get settings_spreadingFactor => '분산 계수';
+  String get settings_spreadingFactor => '확산 계수';
 
   @override
   String get settings_codingRate => '코딩 속도';
@@ -927,16 +1017,23 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_txPowerInvalid => '유효하지 않은 송신 전력 (0-22 dBm)';
 
   @override
-  String get settings_clientRepeat => '오프그리드 반복';
+  String get settings_clientRepeat => '오프그리드 반복 모드';
+
+  @override
+  String get settings_clientRepeatDescription =>
+      '이 장치가 패킷을 중계할 수 있게 합니다. 리피터 커버리지가 없는 곳에서 사용하기 위한 기능입니다.\n\n이 모드는 제한된 주파수만 사용합니다. ON으로 설정하면 더 넓은 메시와의 연결이 끊어질 가능성이 높습니다. 통신하는 모든 노드는 주파수, 대역폭, 확산 계수(SF)가 같아야 합니다. 코딩 속도(CR)만 달라도 됩니다.';
+
+  @override
+  String get settings_clientRepeatSwitch => '반복 모드';
+
+  @override
+  String get settings_clientRepeatNote =>
+      '참고: OFF로 설정하면 이전 주파수로 돌아갑니다. 이후 메시에 연결할 수 없으면 프리셋/파라미터를 확인하세요.';
 
   @override
   String settings_clientRepeatFrequencyNote(String freq) {
     return '오프그리드 반복용으로 주파수를 $freq MHz로 설정';
   }
-
-  @override
-  String get settings_clientRepeatSubtitle =>
-      '이 장치가 다른 장치의 메시 패킷을 반복하도록 허용합니다.';
 
   @override
   String get settings_clientRepeatFreqWarning =>
@@ -1260,7 +1357,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settings_pathHashModeHelper =>
-      '이 라디오가 보내는 플러딩 패킷의 경로에 기록되는 각 노드 ID의 크기: 1바이트(256개 ID, 최대 64홉), 2바이트(65,000개 ID, 최대 32홉), 3바이트(160만 개 ID, 최대 21홉). ID가 클수록 충돌이 줄어들지만, v1.14보다 오래된 펌웨어의 리피터는 2바이트 또는 3바이트 ID가 든 패킷을 버립니다.';
+      '이 라디오가 보내는 플러딩 패킷의 경로에 기록되는 각 노드 ID의 크기:\n\n- 1바이트: 고유 ID 256개, 최대 64홉. \"ab\".\n- 2바이트: 고유 ID 6.5만 개, 최대 32홉. \"ab12\".\n- 3바이트: 고유 ID 1,600만 개, 최대 21홉. \"ab12cd\".\n\nID가 클수록 충돌이 줄어들지만, v1.14보다 오래된 펌웨어를 쓰는 리피터는 2바이트 또는 3바이트 ID를 사용하는 패킷을 버립니다.';
 
   @override
   String settings_requiresFirmware(String version) {
@@ -1319,11 +1416,11 @@ class AppLocalizationsKo extends AppLocalizations {
       '채널 메시지의 지역을 홉 수 아래가 아닌 같은 줄에 표시합니다.';
 
   @override
-  String get appSettings_showCompressionIndicator => 'Compression indicator';
+  String get appSettings_showCompressionIndicator => '압축 표시';
 
   @override
   String get appSettings_showCompressionIndicatorSubtitle =>
-      'Show an icon on messages compressed with SMAZ.';
+      'SMAZ로 압축된 메시지에 아이콘을 표시합니다.';
 
   @override
   String get appSettings_notifications => '알림';
@@ -1337,6 +1434,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get appSettings_notificationPermissionDenied => '알림 권한 거부';
+
+  @override
+  String get appSettings_notificationsBlockedBrowser =>
+      '이 브라우저에서 차단됨. 브라우저 설정에서 이 사이트의 알림을 허용하세요';
+
+  @override
+  String get notificationHint_title => '새 메시지 알림 받기';
+
+  @override
+  String get notificationHint_body => '브라우저에서 알림 권한을 요청합니다';
+
+  @override
+  String get notificationHint_turnOn => '켜기';
 
   @override
   String get appSettings_notificationsEnabled => '알림 사용';
@@ -1811,27 +1921,27 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String contacts_groupCurrentMembers(int count) {
-    return 'Current members ($count)';
+    return '현재 멤버($count)';
   }
 
   @override
-  String get contacts_groupAddContacts => 'Add contacts';
+  String get contacts_groupAddContacts => '연락처 추가';
 
   @override
   String contacts_groupRemoveMember(String name) {
-    return 'Remove $name from group';
+    return '그룹에서 $name 제거';
   }
 
   @override
   String contacts_groupAddMember(String name) {
-    return 'Add $name to group';
+    return '그룹에 $name 추가';
   }
 
   @override
   String get contacts_lastSeenNow => '최근';
 
   @override
-  String get contacts_lastSeenNever => 'not heard yet';
+  String get contacts_lastSeenNever => '아직 수신 없음';
 
   @override
   String contacts_lastSeenMinsAgo(int minutes) {
@@ -1955,6 +2065,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get channels_unmuteChannel => '채널 음소거 해제';
+
+  @override
+  String get channels_markRead => '읽음으로 표시';
+
+  @override
+  String get channels_markedRead => '채널을 읽음으로 표시했습니다';
+
+  @override
+  String get channels_markAllRead => '모두 읽음으로 표시';
+
+  @override
+  String get channels_markAllReadConfirm =>
+      '모든 채널을 읽음으로 표시하시겠습니까? 이 작업은 취소할 수 없습니다.';
 
   @override
   String get channels_deleteChannel => '채널 삭제';
@@ -2123,6 +2246,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get channels_invalidQrCode => 'MeshCore 채널 또는 커뮤니티 QR 코드가 아닙니다';
 
   @override
+  String get channels_qrAddFailed => '채널을 추가하거나 커뮤니티에 참여하지 못했습니다';
+
+  @override
   String get channels_joinChannelTitle => '채널 참여';
 
   @override
@@ -2253,28 +2379,43 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chat_messageDeleted => '메시지가 삭제되었습니다.';
 
   @override
-  String get chat_bookmark => 'Bookmark';
+  String get chat_bookmark => '북마크';
 
   @override
-  String get chat_removeBookmark => 'Remove bookmark';
+  String get chat_removeBookmark => '북마크 삭제';
 
   @override
-  String get chat_showBookmarks => 'Show bookmarks';
+  String get chat_showBookmarks => '북마크 보기';
 
   @override
-  String get bookmarks_title => 'Bookmarks';
+  String get bookmarks_title => '북마크';
 
   @override
-  String get bookmarks_empty => 'No bookmarked messages';
+  String get bookmarks_empty => '북마크한 메시지가 없습니다';
 
   @override
-  String get bookmarks_channel => 'Channel';
+  String get bookmarks_channel => '채널';
 
   @override
-  String get bookmarks_contact => 'Contact';
+  String get bookmarks_contact => '연락처';
 
   @override
-  String get bookmarks_remove => 'Remove bookmark';
+  String get bookmarks_remove => '북마크 삭제';
+
+  @override
+  String get bookmarks_removeConfirmTitle => 'Remove Bookmark';
+
+  @override
+  String get bookmarks_removeConfirmMessage =>
+      'Remove this message from your bookmarks?';
+
+  @override
+  String get bookmarks_removeSelectedConfirmTitle => 'Remove Bookmarks';
+
+  @override
+  String bookmarks_removeSelectedConfirmMessage(int count) {
+    return 'Remove $count messages from your bookmarks?';
+  }
 
   @override
   String get chat_selectMessages => '메시지 선택';
@@ -2407,6 +2548,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get chat_reply => '답변';
+
+  @override
+  String get chat_resend => '다시 보내기';
+
+  @override
+  String get chat_resendSelectedTitle => 'Resend messages?';
+
+  @override
+  String chat_resendSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Resend $count selected outgoing messages to this contact?',
+      one: 'Resend 1 selected outgoing message to this contact?',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get chat_addReaction => '댓글 추가';
@@ -2843,6 +3001,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get map_details => '세부 정보';
+
+  @override
+  String map_contactRemoved(String name) {
+    return '$name을(를) 연락처에서 제거했습니다';
+  }
 
   @override
   String get map_noGps => 'GPS 없음';
@@ -3368,6 +3531,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get common_clear => '지우기';
 
   @override
+  String get common_reset => '초기화';
+
+  @override
   String get common_clearSearch => '검색어 지우기';
 
   @override
@@ -3771,7 +3937,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get repeater_advancedSettingsSubtitle => '숙련된 운영자를 위한 세부 조정';
 
   @override
-  String get repeater_pathHashMode => '경로 내 노드 ID 크기';
+  String get repeater_pathHashMode => 'ID 해시 크기';
 
   @override
   String get repeater_pathHashModeHelper =>
@@ -4726,6 +4892,56 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get neighbors_tabList => 'List';
+
+  @override
+  String get neighbors_tabMap => 'Map';
+
+  @override
+  String get neighbors_discoverTooltip => 'Send discovery request';
+
+  @override
+  String get neighbors_discoverySent =>
+      'Discovery request sent to the repeater.';
+
+  @override
+  String neighbors_discoveryFailed(String error) {
+    return 'Discovery failed: $error';
+  }
+
+  @override
+  String get neighbors_eraseTooltip => 'Erase all neighbors';
+
+  @override
+  String get neighbors_eraseConfirm =>
+      'This removes every neighbor from the repeater. They will reappear as adverts are heard.';
+
+  @override
+  String get neighbors_erased => 'All neighbors erased.';
+
+  @override
+  String neighbors_eraseFailed(String error) {
+    return 'Failed to erase neighbors: $error';
+  }
+
+  @override
+  String neighbors_fetchedOfTotal(int fetched, int total) {
+    return '$fetched of $total fetched';
+  }
+
+  @override
+  String get neighbors_retryRemaining => 'Retry remaining';
+
+  @override
+  String get neighbors_mapNoNeighborLocations =>
+      'No neighbors have a location to map.';
+
+  @override
+  String neighbors_mapHiddenWithoutLocation(int count) {
+    return '$count neighbors without location hidden.';
+  }
+
+  @override
   String get channelPath_title => '패킷 경로';
 
   @override
@@ -5457,38 +5673,34 @@ class AppLocalizationsKo extends AppLocalizations {
       'MeshCore Open이 실행 중이 아닙니다. 앱을 연 뒤 답장을 다시 보내세요.';
 
   @override
-  String get settings_exportBookmarks => 'Export bookmarks to Markdown';
+  String get export_messagesTitle => '메시지';
 
   @override
-  String get settings_exportBookmarksSubtitle =>
-      'Share or save bookmarked messages as a Markdown file.';
+  String get export_messagesDescription => '북마크한 메시지를 Markdown 파일로 저장합니다.';
 
   @override
-  String get settings_exportBookmarksSuccess => 'Bookmarks exported.';
+  String get export_locationsTitle => '연락처 위치';
 
   @override
-  String get settings_exportBookmarksNoBookmarks => 'No bookmarks to export.';
+  String get export_locationsDescription => '위치가 알려진 연락처를 지도 앱용 GPX 파일로 저장합니다.';
 
   @override
-  String get settings_gpxExportRepeaters => 'GPX로 전송/방 관리 서버';
+  String get settings_exportBookmarks => '북마크';
 
   @override
-  String get settings_gpxExportRepeatersSubtitle =>
-      'GPX 파일에 위치 정보를 포함하여 반복자/룸 서버를 내보냅니다.';
+  String get settings_exportBookmarksSuccess => '북마크를 내보냈습니다.';
 
   @override
-  String get settings_gpxExportContacts => 'GPX 형식으로 내보내기';
+  String get settings_exportBookmarksNoBookmarks => '내보낼 북마크가 없습니다.';
 
   @override
-  String get settings_gpxExportContactsSubtitle =>
-      'GPX 파일에 위치 정보를 포함하여 동행하는 기능을 내보냅니다.';
+  String get settings_gpxExportRepeaters => '리피터 및 방';
 
   @override
-  String get settings_gpxExportAll => '모든 연락처를 GPX 형식으로 내보내기';
+  String get settings_gpxExportContacts => '사용자 / 컴패니언';
 
   @override
-  String get settings_gpxExportAllSubtitle =>
-      '위치 정보가 있는 모든 연락처를 GPX 파일로 내보냅니다.';
+  String get settings_gpxExportAll => '모든 연락처';
 
   @override
   String get settings_gpxExportSuccess => 'GPX 파일이 성공적으로 내보내졌습니다.';
@@ -5538,52 +5750,59 @@ class AppLocalizationsKo extends AppLocalizations {
   String get contactsSettings_title => '연락처 설정';
 
   @override
-  String get contactsSettings_autoAddTitle => '자동 검색';
+  String get contactsSettings_autoAddTitle => '연락처 자동 추가';
 
   @override
-  String get contactsSettings_otherTitle => '다른 연락 관련 설정';
+  String get contactsSettings_autoAddDescription =>
+      '새로 수신된 이 유형의 노드를 라디오의 연락처에 추가합니다. 나머지는 나중에 \'연락처 찾기\'에서 추가할 수 있습니다.';
 
   @override
-  String get contactsSettings_autoAddUsersTitle => '자동으로 사용자 추가';
+  String get contactsSettings_otherTitle => '연락처 목록 한도';
 
   @override
-  String get contactsSettings_autoAddUsersSubtitle =>
-      '동반자가 자동으로 발견한 사용자를 추가할 수 있도록 합니다.';
+  String get contactsSettings_autoAddUsersTitle => '사용자';
 
   @override
-  String get contactsSettings_autoAddRepeatersTitle => '자동으로 중계기 추가';
+  String get contactsSettings_autoAddRepeatersTitle => '리피터';
 
   @override
-  String get contactsSettings_autoAddRepeatersSubtitle =>
-      '애완동물이 발견한 무선 라디오를 자동으로 추가할 수 있도록 설정합니다.';
+  String get contactsSettings_autoAddRoomServersTitle => '방 서버';
 
   @override
-  String get contactsSettings_autoAddRoomServersTitle => '자동으로 방 서버 추가';
+  String get contactsSettings_autoAddSensorsTitle => '센서';
 
   @override
-  String get contactsSettings_autoAddRoomServersSubtitle =>
-      '애완동물이 발견한 방 서버를 자동으로 추가할 수 있도록 설정합니다.';
-
-  @override
-  String get contactsSettings_autoAddSensorsTitle => '자동으로 센서 추가';
-
-  @override
-  String get contactsSettings_autoAddSensorsSubtitle =>
-      '애완동물이 발견한 센서를 자동으로 추가할 수 있도록 설정합니다.';
-
-  @override
-  String get contactsSettings_overwriteOldestTitle => '가장 오래된 것을 덮어쓰기';
+  String get contactsSettings_overwriteOldestTitle => '가장 오래된 연락처 덮어쓰기';
 
   @override
   String get contactsSettings_overwriteOldestSubtitle =>
-      '연락처 목록이 가득 차면, 가장 오래된 (선호하지 않은) 연락처가 대체됩니다.';
+      '라디오의 연락처 목록이 가득 차면 즐겨찾기가 아닌 가장 오래된 연락처를 교체합니다.';
 
   @override
-  String get contactsSettings_evictDiscoveredContactsTitle => '발견된 연락처 삭제';
+  String get contactsSettings_hopLimit => '홉 수 제한';
+
+  @override
+  String contactsSettings_hopLimitOption(int hops) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hops,
+      locale: localeName,
+      other: '$hops',
+      one: '1 (직접 연결만)',
+      zero: '제한 없음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contactsSettings_hopLimitSubtitle =>
+      '라디오는 이 값보다 적은 홉의 연락처만 자동 추가합니다. \'연락처 찾기\'에는 모두 저장됩니다.';
+
+  @override
+  String get contactsSettings_evictDiscoveredContactsTitle => '발견된 연락처 제한';
 
   @override
   String contactsSettings_evictDiscoveredContactsSubtitle(int limit) {
-    return '활성화하면 발견된 연락처 목록이 $limit개의 한도에 도달했을 때 가장 오래된 발견된 연락처를 삭제합니다.';
+    return '앱은 \"연락처 찾기\" 목록을 $limit개 항목으로 제한합니다. 한도에 도달하면 오래된 연락처부터 삭제됩니다. 끄면 제한이 없습니다.';
   }
 
   @override
@@ -5901,7 +6120,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get background_serviceTitle => 'MeshCore 실행 중';
 
   @override
-  String get background_serviceText => 'BLE 연결 유지 중';
+  String get background_serviceText => '라디오 연결 유지 중';
 
   @override
   String appSettings_translationModelDeleted(String name) {
@@ -5941,10 +6160,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get map_centerMap => '지도 중앙 맞추기';
-
-  @override
-  String get chrome_bluetoothRequiresChromium =>
-      '웹 블루투스는 Chromium 기반 브라우저가 필요합니다.';
 
   @override
   String channels_communityShortId(String id) {
@@ -6096,11 +6311,11 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'repeated $count times',
-      one: 'repeated once',
-      zero: 'no repeater heard',
+      other: '$count회 재전송',
+      one: '1회 재전송',
+      zero: '수신한 반복기 없음',
     );
-    return 'Packet $number: $_temp0';
+    return '패킷 $number: $_temp0';
   }
 
   @override
@@ -6108,26 +6323,26 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'repeated $count times',
-      one: 'repeated once',
-      zero: 'no repeater heard',
+      other: '$count회 재전송',
+      one: '1회 재전송',
+      zero: '수신한 반복기 없음',
     );
-    return 'Recovery packet: $_temp0';
+    return '복구 패킷: $_temp0';
   }
 
   @override
-  String get imageSend_preparingPreview => 'Preparing preview…';
+  String get imageSend_preparingPreview => '미리보기 준비 중…';
 
   @override
-  String get imageSend_tryAnother => 'Try another version';
+  String get imageSend_tryAnother => '다른 버전 시도';
 
   @override
   String get imageSend_versionsHint =>
-      'Each version is reconstructed a little differently. Pick the one that looks most like your photo.';
+      '각 버전은 조금씩 다르게 복원됩니다. 사진과 가장 비슷한 것을 선택하세요.';
 
   @override
   String imageSend_versionLabel(int number) {
-    return 'Version $number';
+    return '버전 $number';
   }
 
   @override
@@ -6135,8 +6350,8 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count packets',
-      one: '1 packet',
+      other: '패킷 $count개',
+      one: '패킷 1개',
     );
     return '$_temp0';
   }
@@ -6779,12 +6994,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_contactSettingsSaved => '연락처 설정을 저장했습니다';
 
   @override
-  String get settings_batteryToggleHint => '탭하여 퍼센트와 전압 전환';
-
-  @override
-  String get settings_publicKeyCopyHint => '공개 키 복사';
-
-  @override
   String get settings_locationClearHelper => '위치를 삭제하려면 두 입력란을 모두 비워 두세요.';
 
   @override
@@ -6928,9 +7137,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get tcpSectionTitle => 'TCP / IP';
-
-  @override
   String get tcpConnectedToHeader => '연결 대상';
 
   @override
@@ -6949,6 +7155,11 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String neighbors_durationHours(int hours, int minutes) {
     return '$hours시간 $minutes분';
+  }
+
+  @override
+  String neighbors_durationDays(int days, int hours) {
+    return '${days}d ${hours}h';
   }
 
   @override
@@ -7102,26 +7313,44 @@ class AppLocalizationsKo extends AppLocalizations {
   String get messageFilter_enabled => '메시지 필터링';
 
   @override
-  String get messageFilter_enabledSubtitle => '채널 메시지에 적용됩니다';
+  String get messageFilter_filteringSection => '필터링';
+
+  @override
+  String get messageFilter_enabledSubtitle => '채널 메뉴에서 끄지 않는 한 모든 채널에 적용됩니다';
+
+  @override
+  String get messageFilter_info =>
+      '채널의 스팸과 반복된 메시지를 숨깁니다. 앱 안에서만 동작하며 컴패니언 라디오에는 영향을 주지 않습니다.';
 
   @override
   String get messageFilter_displayTitle => '필터링된 메시지';
 
   @override
-  String get messageFilter_displayPlaceholder => '작은 안내 표시';
-
-  @override
   String get messageFilter_displayHide => '완전히 숨기기';
 
   @override
-  String get messageFilter_displayHideHelp => '숨겨진 메시지는 필터링된 메시지 목록에 남아 있습니다.';
+  String get messageFilter_displayHideSubtitle => '필터링된 메시지를 안내 표시 없이 숨깁니다';
 
   @override
   String get messageFilter_rulesSection => '내 규칙';
 
   @override
+  String messageFilter_rulesCount(int count) {
+    return '규칙 ($count)';
+  }
+
+  @override
+  String get messageFilter_rulesTitle => '규칙';
+
+  @override
+  String get messageFilter_rulesHint => '단어, 문구 또는 발신자 이름으로 메시지를 숨깁니다';
+
+  @override
+  String get messageFilter_rulesEmptyTitle => '아직 규칙이 없습니다';
+
+  @override
   String get messageFilter_rulesEmpty =>
-      '아직 규칙이 없습니다. 단어, 문구 또는 발신자 이름을 추가하면 일치하는 메시지를 숨깁니다.';
+      '단어, 문구 또는 발신자 이름을 추가하면 일치하는 메시지를 숨깁니다';
 
   @override
   String get messageFilter_addRule => '규칙 추가';
@@ -7166,6 +7395,64 @@ class AppLocalizationsKo extends AppLocalizations {
   String get messageFilter_ruleSaved => '규칙을 저장했습니다';
 
   @override
+  String messageFilter_rulesDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '규칙 $count개를 삭제했습니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get messageFilter_deleteRulesTitle => '규칙을 삭제하시겠습니까?';
+
+  @override
+  String messageFilter_deleteRulesConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '메시지 필터에서 규칙 $count개를 삭제하시겠습니까?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String messageFilter_rulesTurnedOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '규칙 $count개를 켰습니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String messageFilter_rulesTurnedOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '규칙 $count개를 껐습니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get messageFilter_searchRules => '규칙 검색';
+
+  @override
+  String get messageFilter_rulesNoResults => '일치하는 규칙이 없습니다';
+
+  @override
+  String get messageFilter_selectRules => '규칙 선택';
+
+  @override
+  String get messageFilter_turnOn => '켜기';
+
+  @override
+  String get messageFilter_turnOff => '끄기';
+
+  @override
   String get messageFilter_automaticSection => '자동';
 
   @override
@@ -7173,15 +7460,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get messageFilter_duplicatesSubtitle =>
-      '같은 메시지를 다시 보냈거나 여러 발신자가 보낸 경우';
+      '한 사람이 다시 보내거나 3명 이상이 보낸 같은 메시지';
 
   @override
-  String get messageFilter_repeatSends => '반복으로 간주할 전송 횟수';
-
-  @override
-  String messageFilter_repeatSendsSubtitle(int count) {
-    return '같은 발신자가 10분 안에 같은 메시지를 $count번 보내면 숨깁니다';
+  String messageFilter_repeatSendsCount(int count) {
+    return '반복으로 간주할 전송 횟수: $count';
   }
+
+  @override
+  String get messageFilter_repeatSendsHint => '한 사람, 각 전송이 이전 전송 후 10분 이내';
 
   @override
   String get messageFilter_repeatedCharacters => '반복된 문자';
@@ -7191,19 +7478,26 @@ class AppLocalizationsKo extends AppLocalizations {
       '같은 문자가 길게 반복되는 경우, 예: \"aaaaaaaaaaaaaaaaaaaa\"';
 
   @override
-  String get messageFilter_learning => '스팸 표시에서 학습';
+  String get messageFilter_learning => '스팸 신고에서 학습';
 
   @override
   String messageFilter_learningSubtitle(int spam, int notSpam) {
-    return '스팸 $spam개, 스팸 아님 $notSpam개 예시';
+    return '스팸 $spam개, 스팸 아님 $notSpam개 표시됨';
   }
 
   @override
   String get messageFilter_resetLearning => '학습 초기화';
 
   @override
+  String get messageFilter_resetLearningSubtitle =>
+      '스팸으로 표시한 메시지와 최근 메시지에서 학습한 내용을 모두 지웁니다';
+
+  @override
+  String get messageFilter_resetLearningNothing => '아직 학습한 내용이 없습니다';
+
+  @override
   String get messageFilter_resetLearningConfirm =>
-      '스팸 및 스팸 아님 표시로 학습한 내용을 모두 지울까요? 내 규칙은 그대로 유지됩니다.';
+      '필터가 학습한 내용을 모두 지우시겠습니까? 내 규칙은 그대로 유지됩니다.';
 
   @override
   String messageFilter_filteredMessages(int count) {
@@ -7211,7 +7505,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get messageFilter_filteredMessagesEmpty => '필터링된 메시지가 없습니다.';
+  String get messageFilter_filteredMessagesSubtitle =>
+      '모든 채널에서 최근 필터링된 메시지 목록 (최대 200개)';
+
+  @override
+  String get messageFilter_filteredMessagesEmpty => '필터링된 메시지가 없습니다';
 
   @override
   String get messageFilter_ghostSingle => '숨겨진 메시지 · 눌러서 보기';
@@ -7364,15 +7662,15 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get chatCompression_title => 'Compression';
+  String get chatCompression_title => '압축';
 
   @override
   String chatCompression_label(String mode) {
-    return 'Compression: $mode';
+    return '압축: $mode';
   }
 
   @override
-  String get chatCompression_off => 'Off';
+  String get chatCompression_off => '끔';
 
   @override
   String get chatCompression_smaz => 'SMAZ';
@@ -7381,83 +7679,940 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatCompression_cyr2lat => 'Cyr2Lat';
 
   @override
-  String get chatCompression_changeHint => 'Change compression for this chat';
-
-  @override
   String get chatCompression_sheetSubtitle =>
-      'Applies to messages you send in this chat. Saved on this phone.';
+      '이 채팅에서 보내는 메시지에 적용됩니다. 이 휴대폰에 저장됩니다.';
 
   @override
   String get chatCompression_offDescription =>
-      'No compression. Sends your text exactly as typed. Every app can read it. Saves no bytes.';
+      '압축하지 않습니다. 입력한 그대로 전송되며 모든 앱에서 읽을 수 있습니다. 바이트는 절약되지 않습니다.';
 
   @override
   String get chatCompression_smazDescription =>
-      'Lossless compression for short text. The recipient\'s app must support SMAZ; other apps show unreadable \"s:…\" text. Only used when it makes a message smaller, so not every message is compressed.';
+      '짧은 텍스트용 무손실 압축입니다. 수신자의 앱이 SMAZ를 지원해야 하며, 지원하지 않는 앱에는 읽을 수 없는 \"s:…\" 텍스트가 표시됩니다. 메시지가 더 작아질 때만 사용되므로 모든 메시지가 압축되는 것은 아닙니다.';
 
   @override
   String get chatCompression_cyr2latDescription =>
-      'Not lossless. Swaps some Cyrillic letters for lookalike Latin ones (А→A, З→3) to save bytes. Readable in any app with no decoding, but the exact characters change, including your own sent messages here. Copying, search and technical text may be affected. Results depend on the chosen profile.';
+      '무손실이 아닙니다. 일부 키릴 문자를 비슷하게 생긴 라틴 문자(А→A, З→3)로 바꿔 바이트를 절약합니다. 디코딩 없이 모든 앱에서 읽을 수 있지만, 여기서 보낸 내 메시지를 포함해 실제 문자가 바뀝니다. 복사, 검색, 기술적인 텍스트에 영향을 줄 수 있습니다. 결과는 선택한 프로필에 따라 달라집니다.';
 
   @override
-  String get chatCompression_profile => 'Cyr2Lat profile';
+  String get chatCompression_profile => 'Cyr2Lat 프로필';
 
   @override
   String get chatCompression_noStorageId =>
-      'Can\'t change compression until this channel has synced from the radio.';
+      '이 채널이 라디오에서 동기화될 때까지 압축 설정을 변경할 수 없습니다.';
 
   @override
-  String get chatCompression_saveFailed =>
-      'Couldn\'t save the compression setting. Showing the saved setting.';
+  String get chatCompression_saveFailed => '압축 설정을 저장하지 못했습니다. 저장된 설정을 표시합니다.';
 
   @override
-  String get messageMeta_smazCompressed => 'SMAZ compressed';
+  String get messageMeta_smazCompressed => 'SMAZ 압축됨';
 
   @override
-  String get addContact_title => 'Add Contact';
+  String get addContact_title => '연락처 추가';
 
   @override
   String get addContact_infoBanner =>
-      'If you know the public key of someone you want to contact, you can add them manually without waiting for them to advert.';
+      '연락하려는 상대의 공개 키를 알고 있다면 상대가 광고(advert)를 보낼 때까지 기다리지 않고 직접 추가할 수 있습니다.';
 
   @override
-  String get addContact_contactType => 'Contact Type';
+  String get addContact_contactType => '연락처 유형';
 
   @override
-  String get addContact_name => 'Name';
+  String get addContact_name => '이름';
 
   @override
-  String get addContact_nameRequired => 'Please enter a name';
+  String get addContact_nameRequired => '이름을 입력하세요';
 
   @override
-  String get addContact_publicKeyHex => 'Public Key (hex)';
+  String get addContact_publicKeyHex => '공개 키(16진수)';
 
   @override
-  String get addContact_publicKeyRequired => 'Please enter a public key';
+  String get addContact_publicKeyRequired => '공개 키를 입력하세요';
 
   @override
-  String get addContact_publicKeyInvalid =>
-      'Public key must be 64 hex characters (32 bytes)';
+  String get addContact_publicKeyInvalid => '공개 키는 16진수 64자(32바이트)여야 합니다';
 
   @override
   String get addContact_clipboardKeyLoaded =>
-      'Public key filled in. Choose a contact type, enter a name, and tap save.';
+      '공개 키를 입력했습니다. 연락처 유형을 선택하고 이름을 입력한 뒤 저장을 누르세요.';
 
   @override
-  String get addContact_fromDiscovered => 'Add from Discovered Contacts';
+  String get addContact_fromDiscovered => '발견된 연락처에서 추가';
 
   @override
-  String get addContact_saveFailed => 'Failed to add contact.';
+  String get addContact_saveFailed => '연락처를 추가하지 못했습니다.';
 
   @override
-  String get coordinateMap_title => 'Location';
+  String get coordinateMap_title => '위치';
 
   @override
-  String get coordinate_copyLocation => 'Copy location';
+  String get coordinate_copyLocation => '위치 복사';
 
   @override
-  String get coordinate_openInMaps => 'Open in maps';
+  String get coordinate_openInMaps => '지도에서 열기';
 
   @override
-  String get coordinate_copied => 'Location copied';
+  String get coordinate_copied => '위치를 복사했습니다';
+
+  @override
+  String get chess_menuGames => '체스 게임';
+
+  @override
+  String chess_menuGamesCount(int count) {
+    return '체스 게임 ($count)';
+  }
+
+  @override
+  String get chess_sheetTitle => '체스';
+
+  @override
+  String get chess_sectionNewGame => '새 게임';
+
+  @override
+  String get chess_sectionYourGames => '내 게임';
+
+  @override
+  String get chess_sectionInvites => '열린 초대';
+
+  @override
+  String get chess_sectionLive => '진행 중인 게임';
+
+  @override
+  String get chess_sectionFinished => '종료된 게임';
+
+  @override
+  String get chess_newChallenge => '누군가에게 도전';
+
+  @override
+  String get chess_newChallengeSubtitle => '이 채널에서 최근 메시지를 보낸 사람 중에서 선택';
+
+  @override
+  String get chess_newOpenInvite => '공개 초대 올리기';
+
+  @override
+  String get chess_newOpenInviteSubtitle => '이 채널의 누구나 수락할 수 있습니다';
+
+  @override
+  String get chess_emptyTitle => '아직 게임이 없습니다';
+
+  @override
+  String get chess_emptySubtitle =>
+      '누군가에게 도전하거나 공개 초대를 올려 보세요. 채널의 누구나 관전할 수 있습니다.';
+
+  @override
+  String chess_vs(String white, String black) {
+    return '$white 대 $black';
+  }
+
+  @override
+  String get chess_unknownPlayer => '알 수 없음';
+
+  @override
+  String chess_rowChallenge(String inviter, String target) {
+    return '$inviter님이 $target님에게 도전했습니다';
+  }
+
+  @override
+  String get chess_rowYourOpenInvite => '내 공개 초대';
+
+  @override
+  String chess_rowYourChallenge(String name) {
+    return '$name님에게 도전했습니다';
+  }
+
+  @override
+  String chess_rowInviteFrom(String name) {
+    return '$name님과의 게임';
+  }
+
+  @override
+  String get chess_rowStarting => '게임 시작을 기다리는 중';
+
+  @override
+  String chess_rowMoveTurn(int number, String turn) {
+    return '$number수 · $turn';
+  }
+
+  @override
+  String chess_rowOpenInvite(String name) {
+    return '$name님이 게임 상대를 찾고 있습니다';
+  }
+
+  @override
+  String chess_rowChallengedYou(String name) {
+    return '$name님이 도전했습니다';
+  }
+
+  @override
+  String chess_rowInviteDetails(String deadline) {
+    return '수당 제한 시간: $deadline';
+  }
+
+  @override
+  String get chess_accept => '수락';
+
+  @override
+  String get chess_decline => '거절';
+
+  @override
+  String get chess_remove => '제거';
+
+  @override
+  String get chess_cancelInvite => '초대 취소';
+
+  @override
+  String get chess_cancelInviteTitle => '이 초대를 취소하시겠습니까?';
+
+  @override
+  String get chess_sendFailed => '전송하지 못했습니다. 라디오 연결을 확인하세요.';
+
+  @override
+  String chess_challengeSent(String name) {
+    return '$name님에게 도전을 보냈습니다';
+  }
+
+  @override
+  String get chess_inviteSent => '공개 초대를 올렸습니다';
+
+  @override
+  String get chess_pickOpponent => '도전할 상대';
+
+  @override
+  String get chess_noRecentSenders => '이 채널에 최근 메시지를 보낸 사람이 없습니다.';
+
+  @override
+  String get chess_deadlineLabel => '수당 제한 시간';
+
+  @override
+  String get chess_deadlineNone => '제한 없음';
+
+  @override
+  String get chess_deadline15m => '15분';
+
+  @override
+  String get chess_deadline1h => '1시간';
+
+  @override
+  String get chess_deadline6h => '6시간';
+
+  @override
+  String get chess_deadline1d => '1일';
+
+  @override
+  String get chess_deadline3d => '3일';
+
+  @override
+  String get chess_colourLabel => '내 색';
+
+  @override
+  String get chess_colourRandom => '무작위';
+
+  @override
+  String get chess_colourWhite => '백';
+
+  @override
+  String get chess_colourBlack => '흑';
+
+  @override
+  String get chess_sendChallenge => '도전 보내기';
+
+  @override
+  String get chess_postInvite => '초대 올리기';
+
+  @override
+  String get chess_gameGone => '이 게임은 더 이상 사용할 수 없습니다.';
+
+  @override
+  String chess_playerYou(String name) {
+    return '$name (나)';
+  }
+
+  @override
+  String get chess_toMoveChip => '차례';
+
+  @override
+  String get chess_statusYourMove => '내 차례';
+
+  @override
+  String chess_statusWaiting(String name) {
+    return '$name님을 기다리는 중';
+  }
+
+  @override
+  String chess_statusToMove(String name) {
+    return '$name님의 차례';
+  }
+
+  @override
+  String chess_statusTimeLeft(String time) {
+    return '이 수의 남은 시간 $time';
+  }
+
+  @override
+  String get chess_statusOverdue => '이 수의 제한 시간이 끝났습니다';
+
+  @override
+  String chess_statusDrawOffered(String name) {
+    return '$name님이 무승부를 제안했습니다';
+  }
+
+  @override
+  String get chess_statusUnknownPosition => '다음 수가 오면 판이 표시됩니다.';
+
+  @override
+  String get chess_statusUnverified => '플레이어가 아직 확인되지 않았습니다. 업데이트를 요청해 확인하세요.';
+
+  @override
+  String get chess_statusPlayersUnchecked => '플레이어 미확인: 이 휴대폰이 초대를 수신하지 못했습니다.';
+
+  @override
+  String get chess_statusMoveUnconfirmed =>
+      '내 수가 전송되지 않았을 수 있습니다. \"업데이트 요청\"을 눌러 다시 보내세요.';
+
+  @override
+  String get chess_actionResign => '기권';
+
+  @override
+  String get chess_actionOfferDraw => '무승부 제안';
+
+  @override
+  String get chess_actionAcceptDraw => '무승부 수락';
+
+  @override
+  String get chess_actionClaimTimeout => '시간 초과 승리 요청';
+
+  @override
+  String get chess_actionNudge => '업데이트 요청';
+
+  @override
+  String get chess_actionNudgeTooltip => '플레이어에게 최신 수를 다시 보내 달라고 요청합니다';
+
+  @override
+  String get chess_resignConfirmTitle => '이 게임을 기권하시겠습니까?';
+
+  @override
+  String get chess_resignConfirmBody => '상대가 승리합니다.';
+
+  @override
+  String get chess_movesTitle => '기보';
+
+  @override
+  String get chess_noMovesYet => '아직 수가 없습니다';
+
+  @override
+  String get chess_movesMissed => '(누락)';
+
+  @override
+  String get chess_promoteTitle => '승급할 기물';
+
+  @override
+  String get chess_pieceQueen => '퀸';
+
+  @override
+  String get chess_pieceRook => '룩';
+
+  @override
+  String get chess_pieceBishop => '비숍';
+
+  @override
+  String get chess_pieceKnight => '나이트';
+
+  @override
+  String get chess_pieceKing => '킹';
+
+  @override
+  String get chess_piecePawn => '폰';
+
+  @override
+  String chess_squareWhitePiece(String square, String piece) {
+    return '$square: 백 $piece';
+  }
+
+  @override
+  String chess_squareBlackPiece(String square, String piece) {
+    return '$square: 흑 $piece';
+  }
+
+  @override
+  String get chess_resultDraw => '무승부';
+
+  @override
+  String chess_resultWon(String name) {
+    return '$name님 승리';
+  }
+
+  @override
+  String chess_resultWithReason(String result, String reason) {
+    return '$result · $reason';
+  }
+
+  @override
+  String get chess_endCheckmate => '체크메이트';
+
+  @override
+  String get chess_endResignation => '기권';
+
+  @override
+  String get chess_endTimeout => '시간 초과';
+
+  @override
+  String get chess_endDrawAgreed => '합의 무승부';
+
+  @override
+  String get chess_endStalemate => '스테일메이트';
+
+  @override
+  String get chess_endInsufficient => '체크메이트에 필요한 기물 부족';
+
+  @override
+  String get chess_endFiftyMoves => '50수 규칙';
+
+  @override
+  String get chess_endRepetition => '동일 국면 반복';
+
+  @override
+  String get chess_endCancelled => '초대가 취소되었습니다';
+
+  @override
+  String get chess_endDeclined => '도전이 거절되었습니다';
+
+  @override
+  String get chess_endExpired => '초대가 만료되었습니다';
+
+  @override
+  String get chess_endTaken => '다른 사람이 먼저 수락했습니다';
+
+  @override
+  String chess_timeMinutes(int minutes) {
+    return '$minutes분';
+  }
+
+  @override
+  String chess_timeHours(int hours, int minutes) {
+    return '$hours시간 $minutes분';
+  }
+
+  @override
+  String chess_timeDays(int days, int hours) {
+    return '$days일 $hours시간';
+  }
+
+  @override
+  String get chess_notificationSender => '체스';
+
+  @override
+  String chess_notifyChallenge(String name) {
+    return '$name님이 게임을 도전했습니다';
+  }
+
+  @override
+  String chess_notifyAccepted(String name) {
+    return '$name님이 게임을 수락했습니다';
+  }
+
+  @override
+  String chess_notifyAcceptedYourMove(String name) {
+    return '$name님이 게임을 수락했습니다. 백이며 내 차례입니다.';
+  }
+
+  @override
+  String chess_notifyDeclined(String name) {
+    return '$name님이 도전을 거절했습니다';
+  }
+
+  @override
+  String get chess_notifyTaken => '다른 사람이 그 게임을 먼저 수락했습니다';
+
+  @override
+  String get chess_notifyGameStartedYourMove => '게임이 시작되었습니다. 백이며 내 차례입니다.';
+
+  @override
+  String chess_notifyYourMove(String name, String move) {
+    return '$name님이 $move을(를) 두었습니다. 내 차례입니다.';
+  }
+
+  @override
+  String chess_notifyGameOver(String name) {
+    return '$name님과의 게임이 종료되었습니다';
+  }
+
+  @override
+  String chess_notifyResigned(String name) {
+    return '$name님이 기권했습니다. 승리했습니다.';
+  }
+
+  @override
+  String chess_notifyDrawOffered(String name) {
+    return '$name님이 무승부를 제안했습니다';
+  }
+
+  @override
+  String chess_notifyDrawAccepted(String name) {
+    return '$name님이 무승부를 수락했습니다';
+  }
+
+  @override
+  String chess_notifyTimeout(String name) {
+    return '$name님이 시간 초과 승리를 요청했습니다';
+  }
+
+  @override
+  String get messageUrlImageLoadFailed => 'Unable to load image';
+
+  @override
+  String get repeater_accessRegionsTitle => 'Access and regions';
+
+  @override
+  String get repeater_aclAdd => 'Add companion';
+
+  @override
+  String get repeater_aclAddAction => 'Add companion';
+
+  @override
+  String get repeater_aclEmpty => 'No companions in the ACL';
+
+  @override
+  String get repeater_aclInvalidPubkey =>
+      'Enter the full public key (64 hex characters)';
+
+  @override
+  String repeater_aclLoadFailed(String error) {
+    return 'Could not load the ACL: $error';
+  }
+
+  @override
+  String get repeater_aclLoadHint =>
+      'Tap refresh to load the ACL from the repeater';
+
+  @override
+  String get repeater_aclManualAdd => 'Add';
+
+  @override
+  String get repeater_aclManualEntry => 'Public key';
+
+  @override
+  String get repeater_aclManualEntryHelper =>
+      'Full public key in hex (64 characters)';
+
+  @override
+  String get repeater_aclNoCompanionsFound => 'No companions found';
+
+  @override
+  String get repeater_aclRefresh => 'Refresh ACL';
+
+  @override
+  String repeater_aclRemoveAction(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String repeater_aclRemoveConfirmMessage(String name) {
+    return 'Remove $name from the ACL?';
+  }
+
+  @override
+  String get repeater_aclRemoveConfirmTitle => 'Remove from ACL';
+
+  @override
+  String get repeater_aclRemoveTooltip => 'Remove from ACL';
+
+  @override
+  String get repeater_aclRole => 'Role';
+
+  @override
+  String get repeater_aclRoleAdmin => 'Admin';
+
+  @override
+  String get repeater_aclRoleGuest => 'Guest';
+
+  @override
+  String get repeater_aclRoleReadOnly => 'Read-only';
+
+  @override
+  String get repeater_aclRoleReadWrite => 'Read-write';
+
+  @override
+  String get repeater_aclScreenTitle => 'Access control list';
+
+  @override
+  String get repeater_aclSearch => 'Search companions';
+
+  @override
+  String get repeater_aclTileSubtitle =>
+      'Companions allowed to log in to this repeater';
+
+  @override
+  String get repeater_aclTitle => 'Access control';
+
+  @override
+  String get repeater_aclUnknownNode => 'Unknown node';
+
+  @override
+  String get repeater_cliCommandCopied => 'Command copied';
+
+  @override
+  String get repeater_cliResendCommand => 'Resend command';
+
+  @override
+  String get repeater_regionsAdd => 'Add region';
+
+  @override
+  String get repeater_regionsAddAction => 'Add region';
+
+  @override
+  String get repeater_regionsDefault => 'Default region';
+
+  @override
+  String get repeater_regionsDefaultHelper =>
+      'Scope used for this repeater\'s own traffic';
+
+  @override
+  String get repeater_regionsDefaultNone => 'None';
+
+  @override
+  String get repeater_regionsEmpty => 'No regions defined';
+
+  @override
+  String get repeater_regionsFloodAllowed => 'Flood allowed';
+
+  @override
+  String get repeater_regionsFloodAllowTooltip => 'Allow flooding';
+
+  @override
+  String get repeater_regionsFloodDenied => 'Flood denied';
+
+  @override
+  String get repeater_regionsFloodDenyTooltip => 'Deny flooding';
+
+  @override
+  String get repeater_regionsHome => 'Home region';
+
+  @override
+  String get repeater_regionsHomeHelper =>
+      'Where this repeater sits in the region tree';
+
+  @override
+  String repeater_regionsLoadFailed(String error) {
+    return 'Could not load regions: $error';
+  }
+
+  @override
+  String get repeater_regionsLoadHint =>
+      'Tap refresh to load regions from the repeater';
+
+  @override
+  String get repeater_regionsRefresh => 'Refresh regions';
+
+  @override
+  String repeater_regionsRemoveAction(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String repeater_regionsRemoveConfirmMessage(String name) {
+    return 'Remove $name from the repeater?';
+  }
+
+  @override
+  String get repeater_regionsRemoveConfirmTitle => 'Remove region';
+
+  @override
+  String get repeater_regionsRemoveTooltip => 'Remove region';
+
+  @override
+  String get repeater_regionsScreenTitle => 'Repeater regions';
+
+  @override
+  String get repeater_regionsTileSubtitle =>
+      'Flood regions and home region for this repeater';
+
+  @override
+  String get repeater_regionsTitle => 'Regions';
+
+  @override
+  String get repeater_regionsWildcard => 'Unscoped (*)';
+
+  @override
+  String get repeater_startOta => 'OTA 시작';
+
+  @override
+  String get repeater_startOtaConfirm => '리피터가 OTA 모드로 전환됩니다. 계속하시겠습니까?';
+
+  @override
+  String get repeater_startOtaSubtitle => '리피터가 OTA 모드로 전환됩니다';
+
+  @override
+  String deviceInfo_lastConnectedAgo(String time) {
+    return '마지막 연결: $time';
+  }
+
+  @override
+  String get deviceInfo_lastConnectedJustNow => '마지막 연결: 방금';
+
+  @override
+  String get deviceInfo_storage => '저장 공간';
+
+  @override
+  String deviceInfo_storageOf(String total) {
+    return '/ ${total}KB';
+  }
+
+  @override
+  String deviceInfo_ofMax(String max) {
+    return '/ $max';
+  }
+
+  @override
+  String deviceInfo_volts(String volts) {
+    return '${volts}V';
+  }
+
+  @override
+  String get deviceInfo_device => '장치';
+
+  @override
+  String get deviceInfo_model => '모델';
+
+  @override
+  String get deviceInfo_buildDate => '빌드 날짜';
+
+  @override
+  String get deviceInfo_runningSince => '가동 시작';
+
+  @override
+  String get deviceInfo_radioClock => '무전기 시계';
+
+  @override
+  String deviceInfo_clockBehind(String duration) {
+    return '$duration 느림';
+  }
+
+  @override
+  String deviceInfo_clockAhead(String duration) {
+    return '$duration 빠름';
+  }
+
+  @override
+  String get deviceInfo_clockInSync => '동기화됨';
+
+  @override
+  String get deviceInfo_connection => '연결';
+
+  @override
+  String get deviceInfo_link => '연결 방식';
+
+  @override
+  String get deviceInfo_connectedSince => '연결 시작';
+
+  @override
+  String get deviceInfo_lastConnected => '마지막 연결';
+
+  @override
+  String get deviceInfo_signal => '신호';
+
+  @override
+  String get deviceInfo_signalUpdated => '10초마다 업데이트';
+
+  @override
+  String deviceInfo_dbm(int dbm) {
+    return '$dbm dBm';
+  }
+
+  @override
+  String get deviceInfo_blePin => '블루투스 PIN';
+
+  @override
+  String get deviceInfo_pinFixed => '고정';
+
+  @override
+  String get deviceInfo_pinNotFixed => '고정 안 됨';
+
+  @override
+  String get deviceInfo_pinNotFixedHint => '무작위 또는 123456';
+
+  @override
+  String get deviceInfo_reportPinNotFixed => '고정 안 됨(무작위 또는 기본값)';
+
+  @override
+  String get deviceInfo_locationSet => '설정됨';
+
+  @override
+  String get deviceInfo_locationNotSet => '설정 안 됨';
+
+  @override
+  String get deviceInfo_showPin => 'PIN 보기';
+
+  @override
+  String get deviceInfo_hidePin => 'PIN 숨기기';
+
+  @override
+  String get deviceInfo_frequency => '주파수';
+
+  @override
+  String deviceInfo_khz(String khz) {
+    return '$khz kHz';
+  }
+
+  @override
+  String get deviceInfo_txPower => '송신 전력';
+
+  @override
+  String get deviceInfo_hashSize => '해시 크기';
+
+  @override
+  String get deviceInfo_repeat => '반복 모드';
+
+  @override
+  String get deviceInfo_on => '켬';
+
+  @override
+  String get deviceInfo_off => '끔';
+
+  @override
+  String get deviceInfo_airtimeDescription => '무전기 시작 이후 합계';
+
+  @override
+  String get deviceInfo_privacy => '개인 정보 보호';
+
+  @override
+  String get deviceInfo_transmit => '송신';
+
+  @override
+  String get deviceInfo_receive => '수신';
+
+  @override
+  String get deviceInfo_telemetryDescription =>
+      '내 무전기에서 읽음, 페이지를 열거나 새로 고칠 때 업데이트';
+
+  @override
+  String get deviceInfo_asText => '텍스트 형식';
+
+  @override
+  String get deviceInfo_viewAsText => '텍스트로 보기';
+
+  @override
+  String get deviceInfo_copied => '장치 정보가 복사되었습니다';
+
+  @override
+  String get deviceInfo_saved => '장치 정보가 저장되었습니다';
+
+  @override
+  String get deviceInfo_reportGenerated => '생성 시각';
+
+  @override
+  String get deviceInfo_protocolVersion => '프로토콜 버전';
+
+  @override
+  String get deviceInfo_customVars => '사용자 지정 변수';
+
+  @override
+  String get deviceInfo_maxTxPower => '최대 송신 전력';
+
+  @override
+  String get deviceInfo_noiseFloor => '잡음 수준';
+
+  @override
+  String get deviceInfo_lastRssi => '마지막 RSSI';
+
+  @override
+  String get deviceInfo_lastSnr => '마지막 SNR';
+
+  @override
+  String deviceInfo_db(String db) {
+    return '$db dB';
+  }
+
+  @override
+  String deviceInfo_durationDays(int days, int hours) {
+    return '$days일 $hours시간';
+  }
+
+  @override
+  String deviceInfo_durationHours(int hours, int minutes) {
+    return '$hours시간 $minutes분';
+  }
+
+  @override
+  String deviceInfo_durationMinutes(int minutes, int seconds) {
+    return '$minutes분 $seconds초';
+  }
+
+  @override
+  String deviceInfo_durationSeconds(int seconds) {
+    return '$seconds초';
+  }
+
+  @override
+  String deviceInfo_forDays(int days, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days일',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours시간',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String deviceInfo_forDaysOnly(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days일',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours시간',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deviceInfo_forMinutes(int minutes) {
+    return '$minutes분';
+  }
+
+  @override
+  String deviceInfo_forSeconds(int seconds) {
+    return '$seconds초';
+  }
+
+  @override
+  String deviceInfo_dayTime(String day, String time) {
+    return '$day $time';
+  }
+
+  @override
+  String deviceInfo_valueWithDetail(String value, String detail) {
+    return '$value ($detail)';
+  }
+
+  @override
+  String get deviceInfo_app => '앱';
+
+  @override
+  String get shareContact_title => '연락처 공유';
+
+  @override
+  String get shareContact_scanHint => '스캔하여 이 연락처 추가';
+
+  @override
+  String get shareContact_copyKey => '키 복사';
+
+  @override
+  String get shareContact_shareFailed => '연락처를 공유하지 못했습니다';
+
+  @override
+  String get shareContact_info =>
+      '누군가와 직접 채팅하려면 상대방의 연락처에 내가 있고 내 연락처에도 상대방이 있어야 합니다.';
 }

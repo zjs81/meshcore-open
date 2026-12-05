@@ -88,6 +88,7 @@ Opens a card at the bottom of the map showing the node's status, type, last-seen
 - **Rooms**: "Join Room" and "Manage Server"
 - **Chat nodes and sensors in your contacts**: "Update location" (see below)
 - **All nodes**: "Details" opens the full node info sheet
+- **Saved contacts** (chat, repeater, room, or sensor): **Remove from contacts** sits under **Details**, right-aligned, as a compact red text button with a delete icon. The same action is in the **⋮** menu beside the center and close buttons. Both use the same confirmation as the contacts list: the contact is removed from the radio, and chat history is deleted unless you choose to keep it. If auto-add is on for that type, the dialog warns that the radio will add it back the next time it advertises. After the radio confirms, the card closes, the marker leaves the map, and a snackbar names the contact. While the radio is disconnected the button and the menu item stay visible but disabled and grey. Discovered contacts, and nodes that appear only on the online map, do not offer it. The contact stays in Discovered contacts; with discovery contacts shown, it can appear on the map again the next time you open the map.
 
 ### Update Location
 **Update location** asks the node for its telemetry. If the reply includes a GPS position, the marker moves there right away and the last-seen time updates; a snackbar confirms it. You can also refresh a node's position from its Telemetry screen: any telemetry reply with a GPS position updates the map the same way.
@@ -221,13 +222,13 @@ Settings → App Settings → Map Display → Offline Map Cache
 ## GPX Export
 
 ### How to Access
-Settings → Export section
+Settings → Export Data → Contact locations
 
 ### What It Does
 Exports contacts with GPS coordinates to a `.gpx` file via the OS share sheet. Three export options:
-- **Export Repeaters**: Repeater and Room contacts with locations
-- **Export Contacts**: Chat contacts with locations
-- **Export All**: All contacts with locations
+- **Repeaters and Rooms**: Repeater and Room contacts with locations
+- **Users / Companions**: Chat contacts with locations
+- **All contacts**: All contacts with locations
 
 Each waypoint includes: name, lat/lon, type label, and public key hex.
 
@@ -237,7 +238,7 @@ Each waypoint includes: name, lat/lon, type label, and public key hex.
 
 The phone's own GPS is **never used**. All location data comes from the mesh:
 
-1. **Device self-location**: Read from firmware device-info response. Set manually in Settings → Location, or updated automatically if the device has a GPS module.
+1. **Device self-location**: Read from firmware device-info response. Set manually in Settings → Location (type the coordinates or pick them on a map), or updated automatically if the device has a GPS module.
 2. **Remote node locations**: Extracted from advertisement packets received over the mesh. Encoded as integer lat/lon × 1,000,000.
 3. **Telemetry replies**: A GPS position in a node's telemetry (from **Update location** or the Telemetry screen) replaces its advert position until the node adverts again. Telemetry positions have about 11 m precision (Cayenne LPP).
 
