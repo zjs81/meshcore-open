@@ -1776,6 +1776,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Показывать линии связи между узлами с онлайн-карты';
 
   @override
+  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+
+  @override
+  String get appSettings_useOnlineMapForPathsSubtitle =>
+      'Use repeater locations from the online map when reconstructing message paths';
+
+  @override
   String get appSettings_timeFilter => 'Фильтр по времени';
 
   @override
@@ -5201,6 +5208,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get channelPath_noHopDetails =>
       'Детали хопов для этого пакета не предоставлены.';
+
+  @override
+  String get channelPath_loadingOnlineMap =>
+      'Loading repeater locations from the online map...';
 
   @override
   String get channelPath_messageDetails => 'Детали сообщения';

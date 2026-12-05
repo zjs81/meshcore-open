@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -25,6 +27,7 @@ import 'package:meshcore_open/services/chat_text_scale_service.dart';
 import 'package:meshcore_open/services/image_codec_service.dart';
 import 'package:meshcore_open/services/map_tile_cache_service.dart';
 import 'package:meshcore_open/services/message_retry_service.dart';
+import 'package:meshcore_open/services/notification_service.dart';
 import 'package:meshcore_open/services/path_history_service.dart';
 import 'package:meshcore_open/services/received_image_store.dart';
 import 'package:meshcore_open/services/storage_service.dart';
@@ -38,6 +41,8 @@ import 'package:meshcore_open/widgets/message_bubble_frame.dart';
 import 'package:meshcore_open/widgets/received_image_message.dart';
 import 'package:meshcore_open/widgets/shared_contact_card.dart';
 
+import '../services/fake_web_notifications_plugin.dart';
+
 final _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _contactShareHex =
@@ -48,6 +53,8 @@ const _markerToken = 'm:45.515232,-122.678385|Camp|poi';
 const _urlText = 'Check https://example.com/photo.png';
 const _png1x1 =
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==';
+const _validPng1x1 =
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jQAAAAABJRU5ErkJggg==';
 
 (MeshCoreConnector, List<SingleChildWidget>, ReceivedImageStore)? _shared;
 
@@ -55,10 +62,17 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   final tempDir = Directory.systemTemp.createTempSync('copy_messages_test');
+  final notificationService = NotificationService();
+  final previousImageHttpClientProvider = debugNetworkImageHttpClientProvider;
   String? copiedText;
   late bool previousLoadLinkImages;
 
   setUpAll(() async {
+    notificationService.resetForTest();
+    notificationService.webPluginForTest = FakeWebNotificationsPlugin();
+    notificationService.suppressNotifications(true);
+    FlutterLocalNotificationsPlatform.instance = _NoopNotificationsPlatform();
+
     previousLoadLinkImages = MessageUrlImageHelper.loadLinkImages.value;
     MessageUrlImageHelper.loadLinkImages.value = false;
 
@@ -82,6 +96,9 @@ void main() {
   });
 
   tearDownAll(() {
+    notificationService.suppressNotifications(false);
+    notificationService.resetForTest();
+    debugNetworkImageHttpClientProvider = previousImageHttpClientProvider;
     MessageUrlImageHelper.loadLinkImages.value = previousLoadLinkImages;
     _shared = null;
     if (tempDir.existsSync()) {
@@ -282,7 +299,7 @@ void main() {
       tester.view.resetPhysicalSize();
       tester.view.resetDevicePixelRatio();
 
-      await _tearDown(tester);
+      await _tearDown(tester, previousImageHttpClientProvider);
     });
 
     testWidgets('copies regular, @[username], and special DM messages '
@@ -399,7 +416,7 @@ void main() {
       );
       expect(copiedText, '@[Maya] DM mention sent');
 
-      await _tearDown(tester);
+      await _tearDown(tester, previousImageHttpClientProvider);
     });
 
     testWidgets('copies sent and received channel replies with @[username] '
@@ -520,7 +537,7 @@ void main() {
       );
       expect(copiedText, 'Plain outgoing');
 
-      await _tearDown(tester);
+      await _tearDown(tester, previousImageHttpClientProvider);
     });
   });
 }
@@ -530,6 +547,8 @@ Future<void> _pump(
   List<SingleChildWidget> providers,
   Widget home,
 ) async {
+  debugNetworkImageHttpClientProvider = () =>
+      _TestImageHttpClient(Uint8List.fromList(base64Decode(_validPng1x1)));
   await tester.pumpWidget(
     MultiProvider(
       providers: providers,
@@ -556,8 +575,12 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
-Future<void> _tearDown(WidgetTester tester) async {
+Future<void> _tearDown(
+  WidgetTester tester,
+  HttpClientProvider? previousImageHttpClientProvider,
+) async {
   await tester.pumpWidget(const SizedBox());
+  debugNetworkImageHttpClientProvider = previousImageHttpClientProvider;
   await tester.pump(const Duration(hours: 2));
 }
 
@@ -616,4 +639,85 @@ _connect(WidgetTester tester) async {
     ],
     imageStore,
   );
+}
+
+class _TestImageHttpClient implements HttpClient {
+  _TestImageHttpClient(this._imageBytes);
+
+  final Uint8List _imageBytes;
+
+  @override
+  bool autoUncompress = true;
+
+  @override
+  Future<HttpClientRequest> getUrl(Uri url) async =>
+      _TestImageHttpRequest(_imageBytes);
+
+  @override
+  void close({bool force = false}) {}
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _NoopNotificationsPlatform extends FlutterLocalNotificationsPlatform {
+  @override
+  Future<void> cancel({required int id}) async {}
+}
+
+class _TestImageHttpRequest implements HttpClientRequest {
+  _TestImageHttpRequest(this._imageBytes);
+
+  final Uint8List _imageBytes;
+
+  @override
+  final HttpHeaders headers = _TestHttpHeaders();
+
+  @override
+  Future<HttpClientResponse> close() async =>
+      _TestImageHttpResponse(_imageBytes);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _TestHttpHeaders implements HttpHeaders {
+  @override
+  void add(String name, Object value, {bool preserveHeaderCase = false}) {}
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _TestImageHttpResponse extends Stream<List<int>>
+    implements HttpClientResponse {
+  _TestImageHttpResponse(this._imageBytes);
+
+  final Uint8List _imageBytes;
+
+  @override
+  int get statusCode => HttpStatus.ok;
+
+  @override
+  int get contentLength => _imageBytes.length;
+
+  @override
+  HttpClientResponseCompressionState get compressionState =>
+      HttpClientResponseCompressionState.notCompressed;
+
+  @override
+  StreamSubscription<List<int>> listen(
+    void Function(List<int>)? onData, {
+    Function? onError,
+    void Function()? onDone,
+    bool? cancelOnError,
+  }) => Stream<List<int>>.value(_imageBytes).listen(
+    onData,
+    onError: onError,
+    onDone: onDone,
+    cancelOnError: cancelOnError,
+  );
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
