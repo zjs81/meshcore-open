@@ -106,6 +106,8 @@ class SettingsValueSlider extends StatelessWidget {
             max: max.toDouble(),
             divisions: max > min ? max - min : null,
             label: '$clamped',
+            // Without this, screen readers read the value as a percentage.
+            semanticFormatterCallback: (next) => '${next.round()}',
             onChanged: (next) => onChanged(next.round()),
           ),
         ],
