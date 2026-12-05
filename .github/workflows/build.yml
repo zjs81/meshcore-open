@@ -209,6 +209,12 @@ jobs:
           flutter-version-file: pubspec.yaml
           cache: true
       - run: flutter pub get
+      - uses: actions/cache@v4
+        with:
+          path: web/fallback-fonts
+          key: web-fallback-fonts-${{ hashFiles('scripts/web-fallback-fonts.json', 'web/fallback-fonts/LICENSE.txt') }}
+      - run: flutter precache --web
+      - run: dart run scripts/web_fallback_fonts.dart
       - run: flutter build web --release --no-pub --no-web-resources-cdn
 
   publish-linux-assets:

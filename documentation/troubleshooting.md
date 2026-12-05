@@ -18,7 +18,7 @@ Use Chrome, Edge or another Chromium browser for Bluetooth and USB, or Firefox o
 
 ## Text shows as boxes in the browser
 
-The web app loads its rendering engine and the Roboto font from its own server. Emoji and scripts its bundled fonts lack, such as Chinese, Japanese, Korean, Arabic or Thai, still use fallback fonts from `fonts.gstatic.com`. If a network, extension or content policy blocks that host, these characters show as boxes; with the app in Chinese, Japanese or Korean, most of the interface does too.
+The web app loads its rendering engine and all its fonts from its own server, including the fallback fonts for emoji and scripts such as Chinese, Japanese, Korean, Arabic or Thai. If a self-hosted build skipped `dart run scripts/web_fallback_fonts.dart`, the fonts are missing from `build/web/fallback-fonts/`: these characters show as boxes (with the app in Chinese, Japanese or Korean, most of the interface does too), and the app does not fall back to `fonts.gstatic.com`. Run the script, then build again (see [Web (self-host)](../README.md#web-self-host)).
 
 ## Unexpected disconnect
 
