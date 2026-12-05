@@ -1763,8 +1763,8 @@ class MeshCoreConnector extends ChangeNotifier {
     return _cachedChannelsUnreadTotal;
   }
 
-  /// Recalculates both cached unread totals from scratch.
-  /// Called when unread state is first loaded.
+  /// Recalculates both cached unread totals from scratch, e.g. when unread
+  /// state is loaded or cleared.
   void _recalculateCachedUnreadTotals() {
     _recalculateCachedContactsUnreadTotal();
     _recalculateCachedChannelsUnreadTotal();
@@ -10456,7 +10456,10 @@ class MeshCoreConnector extends ChangeNotifier {
       // Nothing to show offline (for example after a review-only session).
       _channels.clear();
       _cachedChannels = [];
+      _contactUnreadCount.clear();
+      _recalculateCachedUnreadTotals();
       notifyListeners();
+      syncAppBadge();
       return;
     }
     await _loadOfflineState(keyHex);
@@ -10479,6 +10482,8 @@ class MeshCoreConnector extends ChangeNotifier {
     // reloads from storage.
     _messageStateOwnerKey = keyHex;
     _channels.clear();
+    _cachedChannels = [];
+    _recalculateCachedChannelsUnreadTotal();
     try {
       await loadContactCache();
       if (superseded()) return;
@@ -10493,6 +10498,7 @@ class MeshCoreConnector extends ChangeNotifier {
         ..addAll(_cachedChannels);
       _applyChannelOrder();
       _recalculateCachedChannelsUnreadTotal();
+      syncAppBadge();
       for (final contact in List<Contact>.of(_contacts)) {
         await _loadMessagesForContact(contact.publicKeyHex);
         if (superseded()) return;

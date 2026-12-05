@@ -226,6 +226,33 @@ void main() {
     expect(channels.map((c) => c.name), ['Base Camp']);
   });
 
+  test('a review session without a remembered radio leaves no unread '
+      'counts behind', () async {
+    await LastRadioStore().clear();
+    final connector = _newConnector();
+    connector.reviewRadioFactoryForTest = () =>
+        ReviewRadio(scheduledMessageInterval: const Duration(hours: 1));
+    await connector.restoreLastRadio();
+
+    await connector.connectReview();
+    await _waitFor(
+      () => connector.contacts.length >= 6 && connector.channels.length >= 3,
+    );
+    connector.sendReviewTestMessage();
+    connector.sendReviewTestMessage();
+    await _waitFor(
+      () =>
+          connector.getTotalContactsUnreadCount() > 0 &&
+          connector.getTotalChannelsUnreadCount() > 0,
+    );
+
+    await connector.disconnect();
+    expect(connector.contacts, isEmpty);
+    expect(connector.channels, isEmpty);
+    expect(connector.getTotalContactsUnreadCount(), 0);
+    expect(connector.getTotalChannelsUnreadCount(), 0);
+  });
+
   test('without a remembered radio nothing is loaded', () async {
     await LastRadioStore().clear();
     final connector = _newConnector();
