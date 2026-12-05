@@ -3043,14 +3043,17 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       _cancelReply();
     }
     _textFieldFocusNode.requestFocus();
-    connector.sendChannelMessage(
-      widget.channel,
-      messageText,
-      originalText: translation.originalText,
-      translatedLanguageCode: translation.languageCode,
-      translationModelId: translation.modelId,
-      region: replyRegion,
-      replyTo: replyTo,
+    dispatchChatSend(
+      connector.sendChannelMessage(
+        widget.channel,
+        messageText,
+        originalText: translation.originalText,
+        translatedLanguageCode: translation.languageCode,
+        translationModelId: translation.modelId,
+        region: replyRegion,
+        replyTo: replyTo,
+      ),
+      logTag: 'ChannelChat',
     );
     // Only a dispatched send starts the cooldown.
     _sendGuard.markDispatched();
@@ -3063,7 +3066,10 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       if (!ensureRadioConnected(context)) return;
       if (!_sendGuard.checkCooldown(context)) return;
       final connector = context.read<MeshCoreConnector>();
-      unawaited(connector.resendChannelMessage(widget.channel, message));
+      dispatchChatSend(
+        connector.resendChannelMessage(widget.channel, message),
+        logTag: 'ChannelChat',
+      );
       _sendGuard.markDispatched();
     });
   }
@@ -3724,7 +3730,10 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     if (emojiIndex == null) return; // Unknown emoji, skip
     final hash = message.computeReactionHash();
     final reactionText = ReactionHelper.encodeReaction(hash, emojiIndex);
-    connector.sendChannelMessage(widget.channel, reactionText);
+    dispatchChatSend(
+      connector.sendChannelMessage(widget.channel, reactionText),
+      logTag: 'ChannelChat',
+    );
   }
 
   Future<void> _confirmClearChat() async {

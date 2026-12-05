@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -106,6 +108,16 @@ Future<OutgoingTranslation?> translateOutgoingText(
     );
   }
   return OutgoingTranslation(text);
+}
+
+/// Starts [send] without waiting for it and logs any error. A failed channel
+/// message is already marked failed on its bubble.
+void dispatchChatSend(Future<void> send, {String logTag = 'Chat'}) {
+  unawaited(
+    send.catchError((Object e) {
+      appLogger.warn('Send failed: $e', tag: logTag);
+    }),
+  );
 }
 
 /// Shares the radio's own position as a map marker through [send]. Uses the
