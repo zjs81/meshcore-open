@@ -495,6 +495,10 @@ class MeshCoreConnector extends ChangeNotifier {
   static const Duration _commandAckTimeout = Duration(seconds: 5);
   Map<String, String>? _currentCustomVars;
 
+  /// The connected radio sent its custom variables on this link. Until then
+  /// [currentCustomVars] is null, so screens never show the previous radio's.
+  bool _customVarsReceivedThisLink = false;
+
   /// Maps repeater pubkey-prefix hex (12 hex chars = first 6 bytes) → the
   /// repeater's RTC clock at the moment of the most recent successful login.
   /// Reported by firmware in the login-success push frame at byte offset 8.
@@ -884,7 +888,8 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   int? get firmwareVerCode => _firmwareVerCode;
-  Map<String, String>? get currentCustomVars => _currentCustomVars;
+  Map<String, String>? get currentCustomVars =>
+      _customVarsReceivedThisLink ? _currentCustomVars : null;
   int? get batteryMillivolts => _batteryMillivolts;
   int? get storageUsedKb => _storageUsedKb;
   int? get storageTotalKb => _storageTotalKb;
@@ -4394,6 +4399,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
   void _resetConnectionHandshakeState() {
     _selfPublicKey = null;
+    _customVarsReceivedThisLink = false;
     // Partially received images belong to the previous session's sender prefix.
     _imageTransport?.reassembler.clear();
     _selfName = null;
@@ -10319,6 +10325,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _pendingRepeaterAcks.clear();
 
     _selfPublicKey = null;
+    _customVarsReceivedThisLink = false;
     _awaitingSelfInfo = false;
     _selfInfoRetryTimer?.cancel();
     _selfInfoRetryTimer = null;
@@ -10624,6 +10631,7 @@ class MeshCoreConnector extends ChangeNotifier {
     final buf = BufferReader(frame.sublist(1));
     try {
       _currentCustomVars = _parseKeyValueString(buf.readCString());
+      _customVarsReceivedThisLink = true;
       // Reflect current GPS state in the polling timer (handles initial
       // device state on connect as well as external CLI/USB toggles).
       if (_currentCustomVars?['gps'] == '1') {
