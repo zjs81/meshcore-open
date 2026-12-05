@@ -15,6 +15,8 @@ Appearance has two related controls:
 
 A custom or preset theme sets its own brightness (a dark background makes a dark theme), so while one is active, none of the System / Light / Dark buttons is selected. Tapping one of them goes back to the standard MeshCore theme in that mode.
 
+On web, the loading screen follows the browser's light or dark setting, not these controls, because the page cannot read the app's theme before the app starts. The browser bar, or the installed app's title bar, keeps that color while the app runs.
+
 ## Themes Screen
 
 The screen has three sections. Tap a theme to use it right away; the active theme is marked as selected.
