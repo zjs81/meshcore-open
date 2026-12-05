@@ -275,6 +275,17 @@ class _ChatBackgroundPickerState extends State<ChatBackgroundPicker> {
             max: ChatBackground.maxFade,
             divisions: 8,
             label: '${(value.fade * 100).round()}%',
+            semanticFormatterCallback: (fade) {
+              // Where Slider draws the thumb for value.fade (same arithmetic).
+              const range = ChatBackground.maxFade - ChatBackground.minFade;
+              final thumb =
+                  ((value.fade - ChatBackground.minFade) / range * 8).round() /
+                      8 *
+                      range +
+                  ChatBackground.minFade;
+              final shown = (fade - thumb).abs() < 0.05 ? value.fade : fade;
+              return '${(shown * 100).round()}%';
+            },
             onChanged: (fade) => widget.onChanged(value.withFade(fade)),
           ),
         ],

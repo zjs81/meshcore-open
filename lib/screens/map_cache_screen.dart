@@ -616,6 +616,7 @@ class _MapCacheScreenState extends State<MapCacheScreen> {
                         max: 18,
                         divisions: 15,
                         labels: RangeLabels('$_minZoom', '$_maxZoom'),
+                        semanticFormatterCallback: (zoom) => '${zoom.round()}',
                         onChanged: _isDownloading
                             ? null
                             : (values) {

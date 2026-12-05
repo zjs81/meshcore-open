@@ -3844,6 +3844,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                             min: 0,
                             max: 100,
                             divisions: 100,
+                            semanticFormatterCallback: (value) =>
+                                _getTimeFilterLabel(_sliderValueToHours(value)),
                             onChanged: (value) {
                               final hours = _sliderValueToHours(value);
                               service.setMapTimeFilterHours(hours);
