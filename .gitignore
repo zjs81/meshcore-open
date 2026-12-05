@@ -97,3 +97,7 @@ keystore.properties
 
 # Written by scripts/onnx.sh off (ONNX-free build)
 /pubspec_overrides.yaml
+
+# Downloaded by scripts/web_fallback_fonts.dart
+/web/fallback-fonts/*
+!/web/fallback-fonts/LICENSE.txt

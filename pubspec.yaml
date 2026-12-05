@@ -21,8 +21,8 @@ version: 99.0.4+30
 environment:
   sdk: ^3.9.2
   # Everyone builds with this exact Flutter release; pub get refuses others.
-  # CI reads it via flutter-version-file. Keep scripts/appimage-tools.json in
-  # step when changing it.
+  # CI reads it via flutter-version-file. Keep scripts/appimage-tools.json and
+  # scripts/web-fallback-fonts.json (README, Web) in step when changing it.
   flutter: 3.47.9
 
 # Dependencies specify other packages that your package needs in order to work.
@@ -200,7 +200,6 @@ build_pipe:
       platforms:
         web:
           build:
-            build_command: flutter build web --release --pwa-strategy=none
-            # Strongly recommended: disables the default service worker which often causes more cache headaches
+            build_command: flutter build web --release --no-web-resources-cdn
             add_version_query_param: true
             # This is the key flag! It appends ?v=<your pubspec version> to bootstrap/JS files
