@@ -197,6 +197,8 @@ Do not add a second duration, and do not reveal the controls with a plain `if` t
 
 Sliders that belong to a setting use `SettingsValueSlider` with a 24px `icon` (`ListTile.leading`) so the title and slider line up with adjacent rows. Put the selected number in the title (a localized string with the count). The slider's drag label repeats that number; it is not the only place the value appears. Screen readers read that number as the slider's value (`semanticFormatterCallback`), not a percentage of the range.
 
+Any other `Slider` or `RangeSlider` sets `semanticFormatterCallback` to the value text it shows, so screen readers do not read a percentage of the range. With `divisions` set, Flutter calls the formatter with the thumb's position (the value rounded to the nearest step from `min`, not the value itself) and with one step either side for the increase and decrease actions. When the value can fall between steps (Line of Sight antenna heights, chat background Fade), work out the thumb's position the same way and return the real value's text when the argument matches it, otherwise the argument's text.
+
 ### Model downloads
 
 Image models, translation models, and the restore prompt that fetches missing models all use `ModelDownloadList` (`lib/widgets/model_download_list.dart`). Do not add a second download form (a dropdown of presets, a separate filename row, or a one-off progress bar).
@@ -348,7 +350,7 @@ Follow the same pattern for any new remote-value screen. Exception: the read-onl
 - [ ] Colours from `colorScheme` or theme extensions; no raw `Colors.*` or `MeshPalette.ink/bg/line` in chrome.
 - [ ] Text styles from `textTheme` or `MeshTheme.mono`; nothing below 12.
 - [ ] Settings rows use `MeshNavTile` / `SwitchListTile` inside `MeshSettingsTileTheme`; cards are `MeshCard` with a `SectionHeader`.
-- [ ] A switch that reveals more controls uses `SettingsReveal`. A settings slider uses `SettingsValueSlider` so the selected value stays in the title.
+- [ ] A switch that reveals more controls uses `SettingsReveal`. A settings slider uses `SettingsValueSlider` so the selected value stays in the title; any other `Slider` or `RangeSlider` sets `semanticFormatterCallback`.
 - [ ] Overflow menus rely on `MeshTheme.popupMenuTheme`, use `MeshMenuItemRow`, have a localized `tooltip`, place screen-specific items above a `PopupMenuDivider` followed by Connect/Disconnect and Settings (omitting any leading divider when empty), and place destructive items last in `scheme.error`; segmented buttons use `MeshSegmentLabel`.
 - [ ] Every `IconButton` and FAB has a localized `tooltip`.
 - [ ] Tap targets at least 48×48.
