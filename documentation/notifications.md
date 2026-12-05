@@ -147,6 +147,7 @@ The notification system prevents notification storms:
 
 ## Notification Clearing
 
+- **Connecting a different radio, or entering or leaving review mode**: Cancels all notifications, since they point at a channel slot or contact of the previous radio
 - **Opening a contact chat**: Cancels the OS notification and resets unread count
 - **Opening a channel**: Cancels the channel notification and resets unread count
 - **Mark as read / Mark All as Read** on the Channels screen: Same as opening the channel, for one channel or all of them

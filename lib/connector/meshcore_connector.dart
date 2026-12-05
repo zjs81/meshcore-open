@@ -4723,6 +4723,9 @@ class MeshCoreConnector extends ChangeNotifier {
 
     _activeTransport = MeshCoreTransportType.bluetooth;
     if (wasReviewMode) {
+      // Notifications name a channel slot or contact key; a review one left
+      // behind would act on the real radio loaded next.
+      await _notificationService.cancelAll();
       // Write the debounced unread counts now so they cannot land after the
       // review data has been deleted.
       await _unreadStore.flush();
