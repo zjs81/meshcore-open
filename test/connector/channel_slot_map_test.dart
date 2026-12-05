@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart' as crypto;
+import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
@@ -12,6 +15,7 @@ import 'package:meshcore_open/review_mode/review_frames.dart';
 import 'package:meshcore_open/review_mode/review_radio.dart';
 import 'package:meshcore_open/review_mode/review_script.dart';
 import 'package:meshcore_open/services/message_retry_service.dart';
+import 'package:meshcore_open/services/notification_service.dart';
 import 'package:meshcore_open/services/path_history_service.dart';
 import 'package:meshcore_open/services/storage_service.dart';
 import 'package:meshcore_open/storage/channel_message_store.dart';
@@ -95,6 +99,8 @@ class _TestRadio extends ReviewRadio {
 
   List<int> codes() => [for (final f in sent) f.isEmpty ? -1 : f[0]];
 }
+
+class _NoopNotificationsPlatform extends FlutterLocalNotificationsPlatform {}
 
 late MeshCoreConnector _connector;
 
@@ -474,5 +480,84 @@ void main() {
     expect(stored, hasLength(cap));
     expect(stored.first, 'busy 50');
     expect(stored.last, 'busy ${cap + 49}');
+  });
+
+  group('channel notifications', () {
+    const channel = MethodChannel('dexterous.com/flutter/local_notifications');
+    final cancelledIds = <Object?>[];
+
+    setUp(() async {
+      cancelledIds.clear();
+      NotificationService().resetForTest();
+      AndroidFlutterLocalNotificationsPlugin.registerWith();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            if (call.method == 'initialize') return true;
+            if (call.method == 'cancel') {
+              final args = call.arguments;
+              cancelledIds.add(args is Map ? args['id'] : args);
+            }
+            return null;
+          });
+      await NotificationService().initialize();
+    });
+
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+      FlutterLocalNotificationsPlatform.instance = _NoopNotificationsPlatform();
+      NotificationService().resetForTest();
+    });
+
+    /// Connects with the GET_CHANNEL for slot 2 held back for a moment and
+    /// returns the notification IDs cancelled while it was held, that is
+    /// after slot 1's CHANNEL_INFO and before the sync completed.
+    Future<List<Object?>> connectHoldingSlot2(Map<int, String> savedMap) async {
+      late final _TestRadio radio;
+      final whileHeld = Completer<List<Object?>>();
+      bool? confirmedWhileHeld;
+      radio = _TestRadio(
+        swallow: (frame) {
+          if (frame[0] != cmdGetChannel ||
+              frame[1] != 2 ||
+              whileHeld.isCompleted) {
+            return false;
+          }
+          Future<void>.delayed(const Duration(milliseconds: 300), () {
+            confirmedWhileHeld = _connector.channelMapConfirmed;
+            whileHeld.complete(List<Object?>.of(cancelledIds));
+            radio.deliver(frame);
+          });
+          return true;
+        },
+      );
+      await _connect(radio, seed: () => _seedSlotMap(savedMap));
+      final ids = await whileHeld.future;
+      expect(confirmedWhileHeld, isFalse);
+      return ids;
+    }
+
+    test('a slot that now holds another channel closes its notification '
+        'when its CHANNEL_INFO arrives', () async {
+      final whileHeld = await connectHoldingSlot2({
+        0: _id(_psk(0)),
+        1: ghostId,
+        2: _id(_psk(2)),
+      });
+      expect(whileHeld, contains(1.hashCode));
+    });
+
+    test(
+      'a slot that still holds the same channel keeps its notification',
+      () async {
+        final whileHeld = await connectHoldingSlot2({
+          0: _id(_psk(0)),
+          1: hikingId,
+          2: _id(_psk(2)),
+        });
+        expect(whileHeld, isNot(contains(1.hashCode)));
+        expect(cancelledIds, isNot(contains(1.hashCode)));
+      },
+    );
   });
 }

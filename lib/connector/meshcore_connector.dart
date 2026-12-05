@@ -9411,6 +9411,19 @@ class MeshCoreConnector extends ChangeNotifier {
     final channel = Channel.fromFrame(frame);
     if (channel == null) return;
     _unconfirmedChannelSlots.remove(channel.index);
+    // Notifications carry only the slot, so one for the slot's old channel
+    // would open, reply to, mark read or mute the new one until the sync
+    // applies the map. An empty map may not be loaded yet; _applyChannelMap
+    // clears those then.
+    if (_slotChannelIds.isNotEmpty &&
+        _slotChannelIds[channel.index] != channel.storageId) {
+      unawaited(
+        _notificationService.clearChannelNotification(
+          channel.index,
+          getTotalUnreadCount(),
+        ),
+      );
+    }
 
     debugPrint(
       '[ChannelSync] Received channel ${channel.index}: ${channel.isEmpty ? "empty" : channel.name}',
