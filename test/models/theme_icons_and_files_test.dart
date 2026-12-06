@@ -9,6 +9,7 @@ import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
 import 'package:meshcore_open/theme/theme_icons.dart';
+import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/utils/theme_file.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -101,6 +102,34 @@ void main() {
         isNull,
       );
     });
+  });
+
+  testWidgets('on web, pictures are shrunk to a lossless WebP', (tester) async {
+    PlatformInfo.debugIsWebOverride = true;
+    addTearDown(() => PlatformInfo.debugIsWebOverride = null);
+    final shrunk = await tester.runAsync(() async {
+      final recorder = ui.PictureRecorder();
+      Canvas(recorder).drawRect(
+        const Rect.fromLTWH(0, 0, 400, 100),
+        Paint()..color = const Color(0xFFFF0000),
+      );
+      final image = await recorder.endRecording().toImage(400, 200);
+      final data = await image.toByteData(format: ui.ImageByteFormat.png);
+      return shrinkThemeIconImage(data!.buffer.asUint8List());
+    });
+    expect(String.fromCharCodes(shrunk!.sublist(8, 16)), 'WEBPVP8L');
+    final pixels = await tester.runAsync(() async {
+      final codec = await ui.instantiateImageCodec(shrunk);
+      final image = (await codec.getNextFrame()).image;
+      expect((image.width, image.height), (128, 64));
+      final data = await image.toByteData(
+        format: ui.ImageByteFormat.rawStraightRgba,
+      );
+      return data!.buffer.asUint8List();
+    });
+    // Red top half, transparent bottom half, kept exactly.
+    expect(pixels!.sublist(0, 4), [255, 0, 0, 255]);
+    expect(pixels.sublist(pixels.length - 4), [0, 0, 0, 0]);
   });
 
   group('jsonl files', () {
