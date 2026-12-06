@@ -20,6 +20,10 @@ Use Chrome, Edge or another Chromium browser for Bluetooth and USB, or Firefox o
 
 The web app loads its rendering engine and the Roboto font from its own server. Emoji and scripts its bundled fonts lack, such as Chinese, Japanese, Korean, Arabic or Thai, still use fallback fonts from `fonts.gstatic.com`. If a network, extension or content policy blocks that host, these characters show as boxes; with the app in Chinese, Japanese or Korean, most of the interface does too.
 
+## Old messages missing in the browser
+
+The web app keeps messages in the browser's storage, which holds about 5 million characters per site and also holds contacts, settings and chat backgrounds. To leave room for new messages, contacts and settings, the app removes the oldest messages across all chats once the saved data passes its limit. A removed message can still show until the app is reloaded.
+
 ## Unexpected disconnect
 
 BLE and TCP retry an unexpected disconnect with exponential backoff; manual disconnects do not trigger reconnect. USB requires reconnecting from the USB tab of **Connect a radio**. If a TCP companion still drops in the background on Android, allow background activity (App Settings → Notifications → **Background Activity**) and check the phone's Wi-Fi power-saving settings. When a connection is lost, the app stays on the current screen, read-only. If reconnect continues to fail, check power, firmware, adapter state, and competing clients.
