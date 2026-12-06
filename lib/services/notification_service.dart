@@ -1019,7 +1019,12 @@ class NotificationService {
     _cancelAllGeneration++;
     _dropAllPendingConversationUpdates();
     _conversations.clear();
-    await _notifications.cancelAll();
+    if (!await _ensureInitialized()) return;
+    try {
+      await _notifications.cancelAll();
+    } catch (e) {
+      debugPrint('Failed to cancel notifications: $e');
+    }
     await _updateBadge(0);
   }
 
