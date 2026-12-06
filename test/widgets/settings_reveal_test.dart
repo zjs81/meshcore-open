@@ -85,6 +85,35 @@ void main() {
     expect(find.text('Nested option'), findsNothing);
   });
 
+  testWidgets('SettingsValueSlider reads the number, not a percentage', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SettingsValueSlider(
+            icon: Icons.repeat,
+            title: 'Sends: 3',
+            value: 3,
+            min: 2,
+            max: 5,
+            onChanged: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    final node = find.semantics
+        .byPredicate((node) => node.flagsCollection.isSlider)
+        .evaluate()
+        .single;
+    expect(node.value, '3');
+    expect(node.increasedValue, '4');
+    expect(node.decreasedValue, '2');
+    semantics.dispose();
+  });
+
   testWidgets(
     'AppSettingsScreen hides Image Messages sub-options until enabled and uses SettingsReveal',
     (tester) async {
