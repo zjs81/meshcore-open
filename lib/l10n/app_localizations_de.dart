@@ -9005,4 +9005,86 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Um direkt mit jemandem zu chatten, muss die Person Sie in ihren Kontakten haben und Sie die Person in Ihren.';
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Firmware und Betreiberinformationen';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Betreiberinformationen';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Firmware-Version kopiert';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Betreiberinformationen kopiert';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Keine Antwort vom Repeater';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Die Firmware dieses Repeaters teilt weder ihre Version noch Betreiberinformationen mit. Erforderlich ist v1.12 oder neuer.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Admin-Details';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Jeder Wert wird erst beim Antippen abgefragt';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Zum Laden tippen';
+
+  @override
+  String get repeaterInfo_lastReset => 'Letzter Neustart';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Abschaltung: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'In dieser Firmware nicht verfügbar';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Auf dieser Platine nicht verfügbar';
+
+  @override
+  String get repeaterInfo_power => 'Stromversorgung';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Solar: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Extern: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Laden: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: keine Antwort';
+  }
+
+  @override
+  String get common_yes => 'Ja';
+
+  @override
+  String get common_no => 'Nein';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Nicht festgelegt';
 }

@@ -8971,4 +8971,84 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get shareContact_info =>
       'A közvetlen csevegéshez mindkét félnek szerepelnie kell a másik kapcsolatai között.';
+
+  @override
+  String get repeater_deviceInfoSubtitle => 'Firmware és üzemeltető információ';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Üzemeltető információ';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Firmware-verzió másolva';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied => 'Üzemeltető információ másolva';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Nincs válasz az átjátszótól';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Ennek az átjátszónak a firmware-e nem osztja meg sem a verzióját, sem az üzemeltető információt. Ehhez v1.12 vagy újabb firmware szükséges.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Admin adatok';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Minden értéket csak koppintásra kér le';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Koppintson a betöltéshez';
+
+  @override
+  String get repeaterInfo_lastReset => 'Utolsó újraindulás';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Leállás: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Ebben a firmware-ben nem érhető el';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Ezen a panelen nem érhető el';
+
+  @override
+  String get repeaterInfo_power => 'Tápellátás';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Napelem: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Külső: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Töltés: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: nincs válasz';
+  }
+
+  @override
+  String get common_yes => 'Igen';
+
+  @override
+  String get common_no => 'Nem';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Nincs beállítva';
 }

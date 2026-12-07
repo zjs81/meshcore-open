@@ -8975,6 +8975,88 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Para conversar diretamente com alguém, vocês precisam ter um ao outro nos contatos.';
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Firmware e informações sobre o operador';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Informações sobre o operador';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Versão do firmware copiada';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Informações sobre o operador copiadas';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Sem resposta do repetidor';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'O firmware deste repetidor não compartilha a versão nem as informações sobre o operador. É necessária a v1.12 ou mais recente.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Detalhes de administrador';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Solicitados só quando você toca em um';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Toque para solicitar';
+
+  @override
+  String get repeaterInfo_lastReset => 'Último reinício';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Desligamento: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Indisponível neste firmware';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Indisponível nesta placa';
+
+  @override
+  String get repeaterInfo_power => 'Alimentação';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Painel solar: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Externo: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Carregando: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: sem resposta';
+  }
+
+  @override
+  String get common_yes => 'Sim';
+
+  @override
+  String get common_no => 'Não';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Não definidas';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -17646,4 +17728,84 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get shareContact_info =>
       'Para conversar diretamente com alguém, ambos têm de ter o contacto um do outro.';
+
+  @override
+  String get repeater_deviceInfoSubtitle => 'Firmware e info do operador';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Info do operador';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Versão do firmware copiada';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied => 'Info do operador copiada';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Sem resposta do repetidor';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'O firmware deste repetidor não partilha a versão nem a info do operador. Precisa da v1.12 ou posterior.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Detalhes de admin';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Só são pedidos quando toca num deles';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Toque para pedir';
+
+  @override
+  String get repeaterInfo_lastReset => 'Último reset';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Encerramento: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Indisponível neste firmware';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Indisponível nesta placa';
+
+  @override
+  String get repeaterInfo_power => 'Alimentação';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Painel solar: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Externo: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'A carregar: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: sem resposta';
+  }
+
+  @override
+  String get common_yes => 'Sim';
+
+  @override
+  String get common_no => 'Não';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Não definida';
 }

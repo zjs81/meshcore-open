@@ -504,6 +504,11 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Reported by firmware in the login-success push frame at byte offset 8.
   final Map<String, DateTime> _repeaterLoginClocks = {};
 
+  /// Same key → the phone time of the most recent successful login and the
+  /// node's firmware level from that reply (byte 13), null when the reply
+  /// is too short to hold it.
+  final Map<String, ({DateTime at, int? firmwareLevel})> _repeaterLogins = {};
+
   // Channel syncing state (sequential pattern)
   bool _isSyncingChannels = false;
   bool _channelSyncInFlight = false;
@@ -881,6 +886,13 @@ class MeshCoreConnector extends ChangeNotifier {
     if (publicKey.length < 6) return null;
     final prefix = pubKeyToHex(publicKey.sublist(0, 6));
     return _repeaterLoginClocks[prefix];
+  }
+
+  /// The most recent successful login to this repeater or room, looked up
+  /// by the contact's full public key.
+  ({DateTime at, int? firmwareLevel})? repeaterLogin(Uint8List publicKey) {
+    if (publicKey.length < 6) return null;
+    return _repeaterLogins[pubKeyToHex(publicKey.sublist(0, 6))];
   }
 
   void rememberNonRepeatRadioState(MeshCoreRadioStateSnapshot snapshot) {
@@ -10619,15 +10631,21 @@ class MeshCoreConnector extends ChangeNotifier {
     return result;
   }
 
-  /// Parse PUSH_CODE_LOGIN_SUCCESS (0x85) frame and stash the repeater's
-  /// reported clock. Frame layout (firmware companion_radio/MyMesh.cpp:678+):
+  /// Parse PUSH_CODE_LOGIN_SUCCESS (0x85) frame: note the login and the
+  /// node's firmware level, and stash the repeater's reported clock. Frame
+  /// layout (firmware companion_radio/MyMesh.cpp:678+):
   ///   [0]=0x85, [1]=permissions, [2..7]=pubkey prefix (6 bytes),
   ///   [8..11]=repeater RTC unix seconds (LE), [12]=ACL perms, [13]=fw level
-  /// The timestamp is only present in the v7+ "new login response" — older
-  /// firmware emits a shorter frame that we silently skip.
+  /// The timestamp is only present in the "new login response" and the
+  /// level from companion v1.9.0; older firmware emits a shorter frame.
   void _handleLoginSuccess(Uint8List frame) {
-    if (frame.length < 12) return;
+    if (frame.length < 8) return;
     final prefix = pubKeyToHex(frame.sublist(2, 8));
+    _repeaterLogins[prefix] = (
+      at: DateTime.now(),
+      firmwareLevel: frame.length >= 14 ? frame[13] : null,
+    );
+    if (frame.length < 12) return;
     final ts = ByteData.sublistView(frame, 8, 12).getUint32(0, Endian.little);
     if (ts == 0) return;
     _repeaterLoginClocks[prefix] = DateTime.fromMillisecondsSinceEpoch(

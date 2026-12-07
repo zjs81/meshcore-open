@@ -8993,4 +8993,87 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Za neposreden klepet z nekom morata imeti drug drugega med stiki.';
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Vdelana programska oprema in informacije o operaterju';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Informacije o operaterju';
+
+  @override
+  String get repeaterInfo_firmwareCopied =>
+      'Različica vdelane programske opreme kopirana';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Informacije o operaterju kopirane';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Ni odgovora repetitorja';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Vdelana programska oprema tega repetitorja ne sporoča različice ali informacij o operaterju. Potrebna je v1.12 ali novejša.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Podrobnosti za skrbnika';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Zahtevajo se šele, ko jih tapnete';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Tapnite za nalaganje';
+
+  @override
+  String get repeaterInfo_lastReset => 'Zadnja ponastavitev';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Izklop: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Ni v tej vdelani programski opremi';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Ni na voljo na tej plošči';
+
+  @override
+  String get repeaterInfo_power => 'Napajanje';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Sončni panel: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Zunanje: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Polnjenje: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: ni odgovora';
+  }
+
+  @override
+  String get common_yes => 'Da';
+
+  @override
+  String get common_no => 'Ne';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Niso nastavljene';
 }

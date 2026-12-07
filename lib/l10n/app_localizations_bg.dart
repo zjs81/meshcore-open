@@ -8988,4 +8988,85 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get shareContact_info =>
       'За да си пишете директно с някого, той трябва да ви има в контактите си, а вие трябва да го имате във вашите.';
+
+  @override
+  String get repeater_deviceInfoSubtitle => 'Фърмуер и информация за оператора';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Информация за оператора';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Версията на фърмуера е копирана';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Информацията за оператора е копирана';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Няма отговор от повторителя';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Фърмуерът на този повторител не споделя нито версията си, нито информацията за оператора. Изисква се v1.12 или по-нова.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Администраторски данни';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Всяка стойност се заявява само при докосване';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Докоснете, за да заредите';
+
+  @override
+  String get repeaterInfo_lastReset => 'Последно рестартиране';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Изключване: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Не е налично в този фърмуер';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Не е налично на тази платка';
+
+  @override
+  String get repeaterInfo_power => 'Захранване';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Соларно: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Външно: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Зареждане: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: няма отговор';
+  }
+
+  @override
+  String get common_yes => 'Да';
+
+  @override
+  String get common_no => 'Не';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Не е зададена';
 }

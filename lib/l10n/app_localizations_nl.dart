@@ -8949,4 +8949,87 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Om rechtstreeks met iemand te chatten, moeten jullie elkaar allebei in je contacten hebben.';
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Firmware en informatie over de operator';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Informatie over de operator';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Firmwareversie gekopieerd';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Informatie over de operator gekopieerd';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Geen antwoord van de repeater';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'De firmware van deze repeater deelt geen versie of informatie over de operator. Hiervoor is v1.12 of nieuwer nodig.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Beheerdersdetails';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Alleen opgevraagd als je erop tikt';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Tik om op te vragen';
+
+  @override
+  String get repeaterInfo_lastReset => 'Laatste herstart';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Uitschakeling: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware =>
+      'Niet ondersteund door deze firmware';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Niet beschikbaar op dit board';
+
+  @override
+  String get repeaterInfo_power => 'Voeding';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Zonnepaneel: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Extern: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Opladen: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: geen antwoord';
+  }
+
+  @override
+  String get common_yes => 'Ja';
+
+  @override
+  String get common_no => 'Nee';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Niet ingesteld';
 }
