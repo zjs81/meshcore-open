@@ -451,7 +451,7 @@
   "chat_compressOutgoingMessages": "Сжимать исходящие сообщения",
   "chat_floodForced": "Flood (принудительно)",
   "chat_directForced": "Прямой (принудительно)",
-  "chat_hopsForced": "{count} хоп(ов) (принудительно)",
+  "chat_hopsForced": "{count} {count, plural, one{хоп} few{хопа} many{хопов} other{хопов}} (принудительно)",
   "chat_floodAuto": "Flood (авто)",
   "chat_direct": "Прямой",
   "chat_poiShared": "Точка интереса отправлена",

@@ -662,7 +662,7 @@
   "chat_compressOutgoingMessages": "Komprimovať odoslané správy",
   "chat_floodForced": "Flood (vynútený)",
   "chat_directForced": "Priame (donútené)",
-  "chat_hopsForced": "{count} skokov (nutené)",
+  "chat_hopsForced": "{count} {count, plural, =1{skok} few{skoky} other{skokov}} (nutené)",
   "@chat_hopsForced": {
     "placeholders": {
       "count": {

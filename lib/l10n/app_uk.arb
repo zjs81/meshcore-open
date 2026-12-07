@@ -657,7 +657,7 @@
   "chat_compressOutgoingMessages": "Стискати вихідні повідомлення",
   "chat_floodForced": "Flood (примусово)",
   "chat_directForced": "Напряму (примусово)",
-  "chat_hopsForced": "{count} переходів (примусово)",
+  "chat_hopsForced": "{count} {count, plural, =1{перехід} few{переходи} many{переходів} other{переходів}} (примусово)",
   "@chat_hopsForced": {
     "placeholders": {
       "count": {

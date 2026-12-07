@@ -673,7 +673,7 @@
   "chat_compressOutgoingMessages": "Uitgaande berichten comprimeren",
   "chat_floodForced": "Flood (afgedwongen)",
   "chat_directForced": "Direct (afgedwongen)",
-  "chat_hopsForced": "{count} hops (afgedwongen)",
+  "chat_hopsForced": "{count} {count, plural, =1{hop} other{hops}} (afgedwongen)",
   "@chat_hopsForced": {
     "placeholders": {
       "count": {

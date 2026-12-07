@@ -3012,7 +3012,15 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count skokov (vsiljeno)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'skokov',
+      few: 'skoki',
+      two: 'skoka',
+      one: 'skok',
+    );
+    return '$count $_temp0 (vsiljeno)';
   }
 
   @override

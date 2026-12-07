@@ -675,7 +675,7 @@
   "chat_compressOutgoingMessages": "Komprimieren ausgehender Nachrichten",
   "chat_floodForced": "Flood (erzwungen)",
   "chat_directForced": "Direkt (erzwungen)",
-  "chat_hopsForced": "{count} Sprünge (erzwungen)",
+  "chat_hopsForced": "{count} {count, plural, =1{Sprung} other{Sprünge}} (erzwungen)",
   "@chat_hopsForced": {
     "placeholders": {
       "count": {
