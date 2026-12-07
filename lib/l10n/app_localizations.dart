@@ -5188,7 +5188,7 @@ abstract class AppLocalizations {
   /// No description provided for @chat_hopsForced.
   ///
   /// In en, this message translates to:
-  /// **'{count} hops (forced)'**
+  /// **'{count} {count, plural, =1{hop} other{hops}} (forced)'**
   String chat_hopsForced(int count);
 
   /// No description provided for @chat_floodAuto.
@@ -6267,7 +6267,7 @@ abstract class AppLocalizations {
   /// No description provided for @login_savePasswordSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Password will be stored securely on this device'**
+  /// **'Password will be saved on this device'**
   String get login_savePasswordSubtitle;
 
   /// No description provided for @login_repeaterDescription.
@@ -14853,6 +14853,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To chat directly with someone, they must have you in their contacts and you must have them in yours.'**
   String get shareContact_info;
+
+  /// No description provided for @repeater_deviceInfoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware and operator info'**
+  String get repeater_deviceInfoSubtitle;
+
+  /// No description provided for @repeaterInfo_operatorInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator Info'**
+  String get repeaterInfo_operatorInfo;
+
+  /// No description provided for @repeaterInfo_firmwareCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware version copied'**
+  String get repeaterInfo_firmwareCopied;
+
+  /// No description provided for @repeaterInfo_operatorInfoCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator info copied'**
+  String get repeaterInfo_operatorInfoCopied;
+
+  /// No description provided for @repeaterInfo_ownerInfoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply from the repeater'**
+  String get repeaterInfo_ownerInfoFailed;
+
+  /// No description provided for @repeaterInfo_needsFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'This repeater\'s firmware doesn\'t share its version or operator info. It needs v1.12 or newer.'**
+  String get repeaterInfo_needsFirmware;
+
+  /// No description provided for @repeaterInfo_adminDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Details'**
+  String get repeaterInfo_adminDetails;
+
+  /// No description provided for @repeaterInfo_adminDetailsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked only when you tap one'**
+  String get repeaterInfo_adminDetailsDescription;
+
+  /// No description provided for @repeaterInfo_tapToLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to load'**
+  String get repeaterInfo_tapToLoad;
+
+  /// No description provided for @repeaterInfo_lastReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Reset'**
+  String get repeaterInfo_lastReset;
+
+  /// No description provided for @repeaterInfo_shutdownReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Shutdown: {reason}'**
+  String repeaterInfo_shutdownReason(String reason);
+
+  /// No description provided for @repeaterInfo_notOnFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on this firmware'**
+  String get repeaterInfo_notOnFirmware;
+
+  /// No description provided for @repeaterInfo_notOnBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on this board'**
+  String get repeaterInfo_notOnBoard;
+
+  /// The repeater's power supply: USB, solar, external power and charger
+  ///
+  /// In en, this message translates to:
+  /// **'Power'**
+  String get repeaterInfo_power;
+
+  /// No description provided for @repeaterInfo_powerUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'USB: {state}'**
+  String repeaterInfo_powerUsb(String state);
+
+  /// No description provided for @repeaterInfo_powerSolar.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar: {state}'**
+  String repeaterInfo_powerSolar(String state);
+
+  /// External power supply
+  ///
+  /// In en, this message translates to:
+  /// **'External: {state}'**
+  String repeaterInfo_powerExternal(String state);
+
+  /// Whether the battery is charging
+  ///
+  /// In en, this message translates to:
+  /// **'Charging: {state}'**
+  String repeaterInfo_powerCharger(String state);
+
+  /// No description provided for @repeaterInfo_noReply.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: no reply'**
+  String repeaterInfo_noReply(String item);
+
+  /// No description provided for @common_yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get common_yes;
+
+  /// No description provided for @common_no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get common_no;
+
+  /// Value of the Operator Info cell when the node's owner never set any
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get repeaterInfo_operatorInfoNotSet;
 }
 
 class _AppLocalizationsDelegate

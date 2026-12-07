@@ -675,7 +675,7 @@
   "chat_compressOutgoingMessages": "Komprimieren ausgehender Nachrichten",
   "chat_floodForced": "Flood (erzwungen)",
   "chat_directForced": "Direkt (erzwungen)",
-  "chat_hopsForced": "{count} Sprünge (erzwungen)",
+  "chat_hopsForced": "{count} {count, plural, =1{Sprung} other{Sprünge}} (erzwungen)",
   "@chat_hopsForced": {
     "placeholders": {
       "count": {
@@ -945,7 +945,7 @@
   "login_password": "Passwort",
   "login_enterPassword": "Passwort eingeben",
   "login_savePassword": "Passwort speichern",
-  "login_savePasswordSubtitle": "Das Passwort wird auf diesem Gerät sicher gespeichert.",
+  "login_savePasswordSubtitle": "Das Passwort wird auf diesem Gerät gespeichert",
   "login_repeaterDescription": "Geben Sie das Repeater-Passwort ein, um auf Einstellungen und Status zuzugreifen.",
   "login_roomDescription": "Geben Sie das Raumkennwort ein, um auf die Einstellungen und den Status zuzugreifen.",
   "login_routing": "Routen",
@@ -4232,5 +4232,27 @@
   "deviceInfo_reportPinNotFixed": "Nicht festgelegt (zufällig oder Standard)",
   "deviceInfo_locationSet": "Festgelegt",
   "deviceInfo_locationNotSet": "Nicht festgelegt",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} Tag} other{{days} Tage}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} Tag} other{{days} Tage}}",
+  "repeater_deviceInfoSubtitle": "Firmware und Betreiberinformationen",
+  "repeaterInfo_operatorInfo": "Betreiberinformationen",
+  "repeaterInfo_firmwareCopied": "Firmware-Version kopiert",
+  "repeaterInfo_operatorInfoCopied": "Betreiberinformationen kopiert",
+  "repeaterInfo_ownerInfoFailed": "Keine Antwort vom Repeater",
+  "repeaterInfo_needsFirmware": "Die Firmware dieses Repeaters teilt weder ihre Version noch Betreiberinformationen mit. Erforderlich ist v1.12 oder neuer.",
+  "repeaterInfo_adminDetails": "Admin-Details",
+  "repeaterInfo_adminDetailsDescription": "Jeder Wert wird erst beim Antippen abgefragt",
+  "repeaterInfo_tapToLoad": "Zum Laden tippen",
+  "repeaterInfo_lastReset": "Letzter Neustart",
+  "repeaterInfo_shutdownReason": "Abschaltung: {reason}",
+  "repeaterInfo_notOnFirmware": "In dieser Firmware nicht verfügbar",
+  "repeaterInfo_notOnBoard": "Auf dieser Platine nicht verfügbar",
+  "repeaterInfo_power": "Stromversorgung",
+  "repeaterInfo_powerUsb": "USB: {state}",
+  "repeaterInfo_powerSolar": "Solar: {state}",
+  "repeaterInfo_powerExternal": "Extern: {state}",
+  "repeaterInfo_powerCharger": "Laden: {state}",
+  "repeaterInfo_noReply": "{item}: keine Antwort",
+  "common_yes": "Ja",
+  "common_no": "Nein",
+  "repeaterInfo_operatorInfoNotSet": "Nicht festgelegt"
 }

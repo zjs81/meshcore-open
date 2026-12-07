@@ -39,4 +39,4 @@
 
 ## Documentation maintenance
 
-Keep user instructions in `documentation/` and use [ble-protocol.md](documentation/ble-protocol.md) as the canonical protocol reference. Update affected guides, feature limitations, and screenshots when changing user-facing behavior. Read [CONTRIBUTING.md](CONTRIBUTING.md) for branch and review requirements.
+Keep user instructions in `documentation/` and use [ble-protocol.md](documentation/ble-protocol.md) as the canonical protocol reference. Update affected guides, feature limitations, and screenshots when changing user-facing behavior. When changing the app name or logo, update every file listed in [app-name-and-icon.md](documentation/app-name-and-icon.md). Read [CONTRIBUTING.md](CONTRIBUTING.md) for branch and review requirements.

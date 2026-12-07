@@ -3481,7 +3481,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get login_savePassword => 'パスワードを保存する';
 
   @override
-  String get login_savePasswordSubtitle => 'パスワードは、このデバイスに安全に保存されます。';
+  String get login_savePasswordSubtitle => 'パスワードはこのデバイスに保存されます';
 
   @override
   String get login_repeaterDescription =>
@@ -8612,4 +8612,83 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get shareContact_info =>
       '相手と直接チャットするには、相手の連絡先にあなたが、あなたの連絡先に相手が登録されている必要があります。';
+
+  @override
+  String get repeater_deviceInfoSubtitle => 'ファームウェアと運営者情報';
+
+  @override
+  String get repeaterInfo_operatorInfo => '運営者情報';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'ファームウェアのバージョンをコピーしました';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied => '運営者情報をコピーしました';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'リピータから応答がありません';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'このリピータのファームウェアはバージョンや運営者情報を提供しません。v1.12 以降が必要です。';
+
+  @override
+  String get repeaterInfo_adminDetails => '管理者向けの詳細';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription => 'タップした項目のみ取得します';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'タップして読み込む';
+
+  @override
+  String get repeaterInfo_lastReset => '前回のリセット';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'シャットダウン: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'このファームウェアでは非対応';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'このボードでは利用不可';
+
+  @override
+  String get repeaterInfo_power => '電源';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'ソーラー: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return '外部電源: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return '充電: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: 応答なし';
+  }
+
+  @override
+  String get common_yes => 'はい';
+
+  @override
+  String get common_no => 'いいえ';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => '未設定';
 }

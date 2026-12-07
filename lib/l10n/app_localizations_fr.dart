@@ -3012,7 +3012,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count sauts (forcés)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'sauts (forcés)',
+      one: 'saut (forcé)',
+    );
+    return '$count $_temp0';
   }
 
   @override
@@ -3634,7 +3640,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Le mot de passe sera stocké en toute sécurité sur cet appareil.';
+      'Le mot de passe sera enregistré sur cet appareil';
 
   @override
   String get login_repeaterDescription =>
@@ -9015,4 +9021,86 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Pour discuter directement avec quelqu\'un, cette personne doit vous avoir dans ses contacts et vous devez l\'avoir dans les vôtres.';
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Firmware et informations sur le propriétaire';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Informations sur le propriétaire';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Version du firmware copiée';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Informations sur le propriétaire copiées';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Pas de réponse du répéteur';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Le firmware de ce répéteur ne partage ni sa version ni les informations sur le propriétaire. Il faut la v1.12 ou une version ultérieure.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Détails administrateur';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Chaque valeur n\'est demandée que si vous la touchez';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Touchez pour charger';
+
+  @override
+  String get repeaterInfo_lastReset => 'Dernier redémarrage';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Arrêt : $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Non disponible sur ce firmware';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Non disponible sur cette carte';
+
+  @override
+  String get repeaterInfo_power => 'Alimentation';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB : $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Solaire : $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Externe : $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Charge : $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item : pas de réponse';
+  }
+
+  @override
+  String get common_yes => 'Oui';
+
+  @override
+  String get common_no => 'Non';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Non définies';
 }

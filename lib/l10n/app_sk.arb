@@ -662,7 +662,7 @@
   "chat_compressOutgoingMessages": "Komprimovať odoslané správy",
   "chat_floodForced": "Flood (vynútený)",
   "chat_directForced": "Priame (donútené)",
-  "chat_hopsForced": "{count} skokov (nutené)",
+  "chat_hopsForced": "{count} {count, plural, =1{skok} few{skoky} other{skokov}} (nutené)",
   "@chat_hopsForced": {
     "placeholders": {
       "count": {
@@ -932,7 +932,7 @@
   "login_password": "Heslo",
   "login_enterPassword": "Zadajte heslo",
   "login_savePassword": "Uložiť heslo",
-  "login_savePasswordSubtitle": "Heslo bude bezpečne uložené na tomto zariadení.",
+  "login_savePasswordSubtitle": "Heslo bude uložené na tomto zariadení",
   "login_repeaterDescription": "Zadajte heslo opakovača, aby ste získali prístup k nastaveniam a stavu.",
   "login_roomDescription": "Zadajte heslo do miestnosti na prístup k nastaveniam a stavu.",
   "login_routing": "Rútiace",
@@ -4159,5 +4159,27 @@
   "deviceInfo_reportPinNotFixed": "Nie je pevný (náhodný alebo predvolený)",
   "deviceInfo_locationSet": "Nastavená",
   "deviceInfo_locationNotSet": "Nenastavená",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} deň} few{{days} dni} many{{days} dňa} other{{days} dní}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} deň} few{{days} dni} many{{days} dňa} other{{days} dní}}",
+  "repeater_deviceInfoSubtitle": "Firmvér a informácie o prevádzkovateľovi",
+  "repeaterInfo_operatorInfo": "Informácie o prevádzkovateľovi",
+  "repeaterInfo_firmwareCopied": "Verzia firmvéru skopírovaná",
+  "repeaterInfo_operatorInfoCopied": "Informácie o prevádzkovateľovi skopírované",
+  "repeaterInfo_ownerInfoFailed": "Opakovač neodpovedá",
+  "repeaterInfo_needsFirmware": "Firmvér tohto opakovača nezdieľa svoju verziu ani informácie o prevádzkovateľovi. Je potrebná verzia v1.12 alebo novšia.",
+  "repeaterInfo_adminDetails": "Údaje pre administrátora",
+  "repeaterInfo_adminDetailsDescription": "Každá hodnota sa vyžiada až po klepnutí",
+  "repeaterInfo_tapToLoad": "Klepnutím načítate",
+  "repeaterInfo_lastReset": "Posledný reštart",
+  "repeaterInfo_shutdownReason": "Vypnutie: {reason}",
+  "repeaterInfo_notOnFirmware": "V tomto firmvéri nie je k dispozícii",
+  "repeaterInfo_notOnBoard": "Na tejto doske nie je k dispozícii",
+  "repeaterInfo_power": "Napájanie",
+  "repeaterInfo_powerUsb": "USB: {state}",
+  "repeaterInfo_powerSolar": "Solárne: {state}",
+  "repeaterInfo_powerExternal": "Externé: {state}",
+  "repeaterInfo_powerCharger": "Nabíjanie: {state}",
+  "repeaterInfo_noReply": "{item}: bez odpovede",
+  "common_yes": "Áno",
+  "common_no": "Nie",
+  "repeaterInfo_operatorInfoNotSet": "Nenastavené"
 }

@@ -3013,7 +3013,14 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count skokov (nutené)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'skokov',
+      few: 'skoky',
+      one: 'skok',
+    );
+    return '$count $_temp0 (nutené)';
   }
 
   @override
@@ -3630,7 +3637,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Heslo bude bezpečne uložené na tomto zariadení.';
+      'Heslo bude uložené na tomto zariadení';
 
   @override
   String get login_repeaterDescription =>
@@ -8996,4 +9003,87 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Ak chcete s niekým písať priamo, musíte sa mať navzájom v kontaktoch.';
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Firmvér a informácie o prevádzkovateľovi';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Informácie o prevádzkovateľovi';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Verzia firmvéru skopírovaná';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Informácie o prevádzkovateľovi skopírované';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Opakovač neodpovedá';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Firmvér tohto opakovača nezdieľa svoju verziu ani informácie o prevádzkovateľovi. Je potrebná verzia v1.12 alebo novšia.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Údaje pre administrátora';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Každá hodnota sa vyžiada až po klepnutí';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Klepnutím načítate';
+
+  @override
+  String get repeaterInfo_lastReset => 'Posledný reštart';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Vypnutie: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware =>
+      'V tomto firmvéri nie je k dispozícii';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Na tejto doske nie je k dispozícii';
+
+  @override
+  String get repeaterInfo_power => 'Napájanie';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Solárne: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Externé: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Nabíjanie: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: bez odpovede';
+  }
+
+  @override
+  String get common_yes => 'Áno';
+
+  @override
+  String get common_no => 'Nie';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Nenastavené';
 }

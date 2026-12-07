@@ -653,7 +653,7 @@
   "chat_compressOutgoingMessages": "Компресиране на изходящи съобщения",
   "chat_floodForced": "Flood (принудително)",
   "chat_directForced": "Директно (принудително)",
-  "chat_hopsForced": "{count} скока (принудително)",
+  "chat_hopsForced": "{count} {count, plural, =1{скок} other{скока}} (принудително)",
   "@chat_hopsForced": {
     "placeholders": {
       "count": {
@@ -923,7 +923,7 @@
   "login_password": "Парола",
   "login_enterPassword": "Въведете парола",
   "login_savePassword": "Запази паролата",
-  "login_savePasswordSubtitle": "Паролата ще бъде съхранена сигурно на това устройство.",
+  "login_savePasswordSubtitle": "Паролата ще бъде запазена на това устройство",
   "login_repeaterDescription": "Въведете паролата на повторителя, за да получите достъп до настройките и статуса.",
   "login_roomDescription": "Въведете паролата на стаята, за да получите достъп до настройките и статуса.",
   "login_routing": "Маршрутизиране",
@@ -4097,5 +4097,27 @@
   "deviceInfo_reportPinNotFixed": "Не е фиксиран (случаен или по подразбиране)",
   "deviceInfo_locationSet": "Зададено",
   "deviceInfo_locationNotSet": "Не е зададено",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} ден} other{{days} дни}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} ден} other{{days} дни}}",
+  "repeater_deviceInfoSubtitle": "Фърмуер и информация за оператора",
+  "repeaterInfo_operatorInfo": "Информация за оператора",
+  "repeaterInfo_firmwareCopied": "Версията на фърмуера е копирана",
+  "repeaterInfo_operatorInfoCopied": "Информацията за оператора е копирана",
+  "repeaterInfo_ownerInfoFailed": "Няма отговор от повторителя",
+  "repeaterInfo_needsFirmware": "Фърмуерът на този повторител не споделя нито версията си, нито информацията за оператора. Изисква се v1.12 или по-нова.",
+  "repeaterInfo_adminDetails": "Администраторски данни",
+  "repeaterInfo_adminDetailsDescription": "Всяка стойност се заявява само при докосване",
+  "repeaterInfo_tapToLoad": "Докоснете, за да заредите",
+  "repeaterInfo_lastReset": "Последно рестартиране",
+  "repeaterInfo_shutdownReason": "Изключване: {reason}",
+  "repeaterInfo_notOnFirmware": "Не е налично в този фърмуер",
+  "repeaterInfo_notOnBoard": "Не е налично на тази платка",
+  "repeaterInfo_power": "Захранване",
+  "repeaterInfo_powerUsb": "USB: {state}",
+  "repeaterInfo_powerSolar": "Соларно: {state}",
+  "repeaterInfo_powerExternal": "Външно: {state}",
+  "repeaterInfo_powerCharger": "Зареждане: {state}",
+  "repeaterInfo_noReply": "{item}: няма отговор",
+  "common_yes": "Да",
+  "common_no": "Не",
+  "repeaterInfo_operatorInfoNotSet": "Не е зададена"
 }

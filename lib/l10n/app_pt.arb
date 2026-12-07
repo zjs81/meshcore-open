@@ -645,7 +645,7 @@
   "chat_compressOutgoingMessages": "Comprimir mensagens enviadas",
   "chat_floodForced": "Flood (forçado)",
   "chat_directForced": "Direto (forçado)",
-  "chat_hopsForced": "{count} saltos (forçado)",
+  "chat_hopsForced": "{count} {count, plural, =1{salto} other{saltos}} (forçado)",
   "@chat_hopsForced": {
     "placeholders": {
       "count": {
@@ -915,7 +915,7 @@
   "login_password": "Senha",
   "login_enterPassword": "Insira a senha",
   "login_savePassword": "Salvar senha",
-  "login_savePasswordSubtitle": "A senha será armazenada com segurança neste dispositivo.",
+  "login_savePasswordSubtitle": "A senha será salva neste dispositivo",
   "login_repeaterDescription": "Insira a senha do repetidor para acessar as configurações e o status.",
   "login_roomDescription": "Insira a senha da sala para acessar as configurações e o status.",
   "login_routing": "Rotas",
@@ -4159,5 +4159,27 @@
   "deviceInfo_reportPinNotFixed": "Não fixo (aleatório ou padrão)",
   "deviceInfo_locationSet": "Definida",
   "deviceInfo_locationNotSet": "Não definida",
-  "deviceInfo_forDaysOnly": "{days, plural, =1{1 dia} other{{days} dias}}"
+  "deviceInfo_forDaysOnly": "{days, plural, =1{1 dia} other{{days} dias}}",
+  "repeater_deviceInfoSubtitle": "Firmware e informações sobre o operador",
+  "repeaterInfo_operatorInfo": "Informações sobre o operador",
+  "repeaterInfo_firmwareCopied": "Versão do firmware copiada",
+  "repeaterInfo_operatorInfoCopied": "Informações sobre o operador copiadas",
+  "repeaterInfo_ownerInfoFailed": "Sem resposta do repetidor",
+  "repeaterInfo_needsFirmware": "O firmware deste repetidor não compartilha a versão nem as informações sobre o operador. É necessária a v1.12 ou mais recente.",
+  "repeaterInfo_adminDetails": "Detalhes de administrador",
+  "repeaterInfo_adminDetailsDescription": "Solicitados só quando você toca em um",
+  "repeaterInfo_tapToLoad": "Toque para solicitar",
+  "repeaterInfo_lastReset": "Último reinício",
+  "repeaterInfo_shutdownReason": "Desligamento: {reason}",
+  "repeaterInfo_notOnFirmware": "Indisponível neste firmware",
+  "repeaterInfo_notOnBoard": "Indisponível nesta placa",
+  "repeaterInfo_power": "Alimentação",
+  "repeaterInfo_powerUsb": "USB: {state}",
+  "repeaterInfo_powerSolar": "Painel solar: {state}",
+  "repeaterInfo_powerExternal": "Externo: {state}",
+  "repeaterInfo_powerCharger": "Carregando: {state}",
+  "repeaterInfo_noReply": "{item}: sem resposta",
+  "common_yes": "Sim",
+  "common_no": "Não",
+  "repeaterInfo_operatorInfoNotSet": "Não definidas"
 }

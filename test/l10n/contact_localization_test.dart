@@ -61,8 +61,22 @@ void main() {
       expect(_contact(pathOverride: 0).pathLabel(l10n), 'Direct (forced)');
     });
 
-    test('override > 0 -> hops (forced)', () {
+    test('override == 1 -> singular hop (forced)', () {
+      expect(_contact(pathOverride: 1).pathLabel(l10n), '1 hop (forced)');
+    });
+
+    test('override > 1 -> plural hops (forced)', () {
+      expect(_contact(pathOverride: 2).pathLabel(l10n), '2 hops (forced)');
       expect(_contact(pathOverride: 3).pathLabel(l10n), '3 hops (forced)');
+    });
+
+    test('forced hops use each plural form in Russian', () async {
+      final ru = await AppLocalizations.delegate.load(const Locale('ru'));
+      String label(int hops) => _contact(pathOverride: hops).pathLabel(ru);
+      expect(label(1), '1 хоп (принудительно)');
+      expect(label(2), '2 хопа (принудительно)');
+      expect(label(5), '5 хопов (принудительно)');
+      expect(label(21), '21 хоп (принудительно)');
     });
 
     test('override takes precedence over pathLength', () {

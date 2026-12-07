@@ -31,6 +31,7 @@ English, French, Spanish, German, Polish, Slovenian, Portuguese, Italian, Chines
 ### How It Works
 - All UI strings go through Flutter's ARB localization system
 - Language can follow the system locale or be explicitly overridden
+- A system language the app does not support falls back to English (see the Language setting for an iOS and macOS exception)
 - Changes take effect immediately
 
 ---
@@ -276,6 +277,8 @@ On Android, a foreground service (`background_service.dart`) keeps the connectio
 Enable URL images per contact in Chat → overflow → Contact Settings, or per channel in Channels → long-press (right-click on desktop) → Edit. Supported references include direct PNG/JPEG/WebP URLs, pyx.li links, ibb.co sharing pages, and IPFS references/gateway URLs.
 
 The message sends a reference; image retrieval needs internet access and makes requests to the relevant host or gateway. This differs from [image packets transmitted over the mesh](image-messages.md). With previews disabled, the chat may indicate that a message contains a possible image URL.
+
+On web, the browser loads a preview only when the host allows cross-origin requests (CORS). If the host does not, no preview appears and only the message text shows, with no notice. ibb.co sharing pages never preview on web, and pyx.li links may not either.
 
 ## Share an Image via IPFS
 

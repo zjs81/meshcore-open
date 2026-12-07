@@ -3045,7 +3045,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count skoków (wymuszonych)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'skoków (wymuszonych)',
+      many: 'skoków (wymuszonych)',
+      few: 'skoki (wymuszone)',
+      one: 'skok (wymuszony)',
+    );
+    return '$count $_temp0';
   }
 
   @override
@@ -3665,7 +3673,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Hasło będzie bezpiecznie przechowywane na tym urządzeniu.';
+      'Hasło zostanie zapisane na tym urządzeniu';
 
   @override
   String get login_repeaterDescription =>
@@ -9059,4 +9067,86 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Aby pisać z kimś bezpośrednio, ta osoba musi mieć Cię w kontaktach, a Ty ją w swoich.';
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Oprogramowanie i informacje o operatorze';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Informacje o operatorze';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Skopiowano wersję oprogramowania';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Skopiowano informacje o operatorze';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Brak odpowiedzi od przekaźnika';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Oprogramowanie tego przekaźnika nie udostępnia wersji ani informacji o operatorze. Wymagana jest wersja v1.12 lub nowsza.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Szczegóły dla administratora';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Pobierane dopiero po dotknięciu';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Dotknij, aby pobrać';
+
+  @override
+  String get repeaterInfo_lastReset => 'Ostatni restart';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Wyłączenie: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Niedostępne w tym oprogramowaniu';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Niedostępne na tej płytce';
+
+  @override
+  String get repeaterInfo_power => 'Zasilanie';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Panel słoneczny: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Zewnętrzne: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Ładowanie: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: brak odpowiedzi';
+  }
+
+  @override
+  String get common_yes => 'Tak';
+
+  @override
+  String get common_no => 'Nie';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Nieustawione';
 }

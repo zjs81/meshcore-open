@@ -663,7 +663,7 @@
   "chat_compressOutgoingMessages": "Kompresuj wychodzące wiadomości",
   "chat_floodForced": "Flood (wymuszony)",
   "chat_directForced": "Bezpośrednio (wymuszono)",
-  "chat_hopsForced": "{count} skoków (wymuszonych)",
+  "chat_hopsForced": "{count} {count, plural, one{skok (wymuszony)} few{skoki (wymuszone)} many{skoków (wymuszonych)} other{skoków (wymuszonych)}}",
   "@chat_hopsForced": {
     "placeholders": {
       "count": {
@@ -933,7 +933,7 @@
   "login_password": "Hasło",
   "login_enterPassword": "Wprowadź hasło",
   "login_savePassword": "Zapisz hasło",
-  "login_savePasswordSubtitle": "Hasło będzie bezpiecznie przechowywane na tym urządzeniu.",
+  "login_savePasswordSubtitle": "Hasło zostanie zapisane na tym urządzeniu",
   "login_repeaterDescription": "Wprowadź hasło do przekaźnika, aby uzyskać dostęp do ustawień i stanu.",
   "login_roomDescription": "Wprowadź hasło do pokoju, aby uzyskać dostęp do ustawień i statusu.",
   "login_routing": "Trasowanie",
@@ -4368,5 +4368,27 @@
   "deviceInfo_reportPinNotFixed": "Niestały (losowy lub domyślny)",
   "deviceInfo_locationSet": "Ustawiona",
   "deviceInfo_locationNotSet": "Nieustawiona",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} dzień} few{{days} dni} many{{days} dni} other{{days} dnia}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} dzień} few{{days} dni} many{{days} dni} other{{days} dnia}}",
+  "repeater_deviceInfoSubtitle": "Oprogramowanie i informacje o operatorze",
+  "repeaterInfo_operatorInfo": "Informacje o operatorze",
+  "repeaterInfo_firmwareCopied": "Skopiowano wersję oprogramowania",
+  "repeaterInfo_operatorInfoCopied": "Skopiowano informacje o operatorze",
+  "repeaterInfo_ownerInfoFailed": "Brak odpowiedzi od przekaźnika",
+  "repeaterInfo_needsFirmware": "Oprogramowanie tego przekaźnika nie udostępnia wersji ani informacji o operatorze. Wymagana jest wersja v1.12 lub nowsza.",
+  "repeaterInfo_adminDetails": "Szczegóły dla administratora",
+  "repeaterInfo_adminDetailsDescription": "Pobierane dopiero po dotknięciu",
+  "repeaterInfo_tapToLoad": "Dotknij, aby pobrać",
+  "repeaterInfo_lastReset": "Ostatni restart",
+  "repeaterInfo_shutdownReason": "Wyłączenie: {reason}",
+  "repeaterInfo_notOnFirmware": "Niedostępne w tym oprogramowaniu",
+  "repeaterInfo_notOnBoard": "Niedostępne na tej płytce",
+  "repeaterInfo_power": "Zasilanie",
+  "repeaterInfo_powerUsb": "USB: {state}",
+  "repeaterInfo_powerSolar": "Panel słoneczny: {state}",
+  "repeaterInfo_powerExternal": "Zewnętrzne: {state}",
+  "repeaterInfo_powerCharger": "Ładowanie: {state}",
+  "repeaterInfo_noReply": "{item}: brak odpowiedzi",
+  "common_yes": "Tak",
+  "common_no": "Nie",
+  "repeaterInfo_operatorInfoNotSet": "Nieustawione"
 }

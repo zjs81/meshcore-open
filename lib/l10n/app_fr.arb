@@ -667,7 +667,7 @@
   "chat_compressOutgoingMessages": "Compresser les messages sortants",
   "chat_floodForced": "Flood (forcé)",
   "chat_directForced": "Direct (forcé)",
-  "chat_hopsForced": "{count} sauts (forcés)",
+  "chat_hopsForced": "{count} {count, plural, =1{saut (forcé)} other{sauts (forcés)}}",
   "@chat_hopsForced": {
     "placeholders": {
       "count": {
@@ -937,7 +937,7 @@
   "login_password": "Mot de passe",
   "login_enterPassword": "Entrez votre mot de passe",
   "login_savePassword": "Sauvegarder le mot de passe",
-  "login_savePasswordSubtitle": "Le mot de passe sera stocké en toute sécurité sur cet appareil.",
+  "login_savePasswordSubtitle": "Le mot de passe sera enregistré sur cet appareil",
   "login_repeaterDescription": "Entrez le mot de passe du répéteur pour accéder aux paramètres et à l'état.",
   "login_roomDescription": "Entrez le mot de passe de la pièce pour accéder aux paramètres et à l'état.",
   "login_routing": "Redirection",
@@ -4231,5 +4231,27 @@
   "deviceInfo_reportPinNotFixed": "Non fixe (aléatoire ou par défaut)",
   "deviceInfo_locationSet": "Défini",
   "deviceInfo_locationNotSet": "Non défini",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} jour} other{{days} jours}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} jour} other{{days} jours}}",
+  "repeater_deviceInfoSubtitle": "Firmware et informations sur le propriétaire",
+  "repeaterInfo_operatorInfo": "Informations sur le propriétaire",
+  "repeaterInfo_firmwareCopied": "Version du firmware copiée",
+  "repeaterInfo_operatorInfoCopied": "Informations sur le propriétaire copiées",
+  "repeaterInfo_ownerInfoFailed": "Pas de réponse du répéteur",
+  "repeaterInfo_needsFirmware": "Le firmware de ce répéteur ne partage ni sa version ni les informations sur le propriétaire. Il faut la v1.12 ou une version ultérieure.",
+  "repeaterInfo_adminDetails": "Détails administrateur",
+  "repeaterInfo_adminDetailsDescription": "Chaque valeur n'est demandée que si vous la touchez",
+  "repeaterInfo_tapToLoad": "Touchez pour charger",
+  "repeaterInfo_lastReset": "Dernier redémarrage",
+  "repeaterInfo_shutdownReason": "Arrêt : {reason}",
+  "repeaterInfo_notOnFirmware": "Non disponible sur ce firmware",
+  "repeaterInfo_notOnBoard": "Non disponible sur cette carte",
+  "repeaterInfo_power": "Alimentation",
+  "repeaterInfo_powerUsb": "USB : {state}",
+  "repeaterInfo_powerSolar": "Solaire : {state}",
+  "repeaterInfo_powerExternal": "Externe : {state}",
+  "repeaterInfo_powerCharger": "Charge : {state}",
+  "repeaterInfo_noReply": "{item} : pas de réponse",
+  "common_yes": "Oui",
+  "common_no": "Non",
+  "repeaterInfo_operatorInfoNotSet": "Non définies"
 }

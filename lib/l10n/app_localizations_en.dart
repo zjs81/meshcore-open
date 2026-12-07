@@ -2966,7 +2966,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count hops (forced)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hops',
+      one: 'hop',
+    );
+    return '$count $_temp0 (forced)';
   }
 
   @override
@@ -3579,7 +3585,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Password will be stored securely on this device';
+      'Password will be saved on this device';
 
   @override
   String get login_repeaterDescription =>
@@ -8878,4 +8884,84 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shareContact_info =>
       'To chat directly with someone, they must have you in their contacts and you must have them in yours.';
+
+  @override
+  String get repeater_deviceInfoSubtitle => 'Firmware and operator info';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Operator Info';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Firmware version copied';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied => 'Operator info copied';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'No reply from the repeater';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'This repeater\'s firmware doesn\'t share its version or operator info. It needs v1.12 or newer.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Admin Details';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Asked only when you tap one';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Tap to load';
+
+  @override
+  String get repeaterInfo_lastReset => 'Last Reset';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Shutdown: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Not on this firmware';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Not available on this board';
+
+  @override
+  String get repeaterInfo_power => 'Power';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Solar: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'External: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Charging: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: no reply';
+  }
+
+  @override
+  String get common_yes => 'Yes';
+
+  @override
+  String get common_no => 'No';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Not set';
 }
