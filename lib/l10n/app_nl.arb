@@ -3198,6 +3198,8 @@
   "gif_loadFailedRetry": "Kan GIF niet laden\nTik om opnieuw te proberen",
   "qr_cameraPermissionDenied": "Cameratoestemming geweigerd.\nSchakel cameratoegang in bij de instellingen.",
   "qr_cameraUnsupported": "Camera wordt niet ondersteund op dit apparaat.",
+  "qr_cameraUnavailableTitle": "Camera niet beschikbaar",
+  "qr_cameraUnavailableDesktop": "De app kan de camera niet gebruiken op Windows en Linux. Scan in plaats daarvan een QR-code uit een afbeelding.",
   "qr_cameraStartFailed": "Kan de camera niet starten.\n{details}",
   "imageMessages_downloadFailedWithError": "Het afbeeldingsmodel kon niet worden gedownload: {error}",
   "map_nodeId": "ID",

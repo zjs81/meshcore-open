@@ -1,10 +1,28 @@
+import 'dart:convert';
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:zxing2/qrcode.dart'
+    show
+        BinaryBitmap,
+        DecodeHintType,
+        DecodeHints,
+        HybridBinarizer,
+        QRCodeReader,
+        ReaderException,
+        ResultMetadataType,
+        RGBLuminanceSource;
 
 import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
 import '../theme/mesh_theme.dart';
+import '../utils/platform_info.dart';
+import 'empty_state.dart';
 
 /// Size of the square scan window cut out of the overlay.
 const double _scanWindowSize = 250;
@@ -31,6 +49,134 @@ void showInvalidQrSnackBar(BuildContext context, String message) {
     backgroundColor: MeshPalette.warn,
     duration: const Duration(seconds: 2),
   );
+}
+
+/// Longest side a picture is scaled down to before zxing2 reads it, so large
+/// photos decode quickly.
+const int _maxQrPictureSide = 1600;
+
+/// mobile_scanner reads pictures only on Android, iOS and macOS and has no
+/// camera on Windows and Linux. Web, Windows and Linux read pictures with
+/// zxing2 instead.
+bool get _pluginSupportsPlatform =>
+    !PlatformInfo.isWeb &&
+    (defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS);
+
+/// Lets the user choose a picture and returns the first QR code in it that
+/// [validator] accepts. Shows a snackbar and returns null when the picker
+/// fails, the picture has no QR code, or no code is valid.
+Future<String?> pickQrCodeFromPicture(
+  BuildContext context, {
+  required bool Function(String data) validator,
+  required String invalidMessage,
+}) async {
+  final XFile? image;
+  try {
+    image = await ImagePicker().pickImage(source: ImageSource.gallery);
+  } catch (e) {
+    if (context.mounted) {
+      showDismissibleSnackBar(
+        context,
+        content: Text(context.l10n.contacts_qrGalleryFailed),
+        backgroundColor: MeshPalette.warn,
+        duration: const Duration(seconds: 2),
+      );
+    }
+    return null;
+  }
+  if (image == null || !context.mounted) return null;
+
+  List<String> values;
+  try {
+    values = await _readQrCodes(image);
+  } catch (e) {
+    values = const [];
+  }
+  if (!context.mounted) return null;
+
+  for (final value in values) {
+    if (validator(value)) return value;
+  }
+  if (values.isNotEmpty) {
+    showInvalidQrSnackBar(context, invalidMessage);
+  } else {
+    showDismissibleSnackBar(
+      context,
+      content: Text(context.l10n.contacts_noQrCodeFound),
+      backgroundColor: MeshPalette.warn,
+      duration: const Duration(seconds: 2),
+    );
+  }
+  return null;
+}
+
+Future<List<String>> _readQrCodes(XFile image) async {
+  if (!_pluginSupportsPlatform) {
+    final value = await decodeQrPicture(await image.readAsBytes());
+    return value == null ? const [] : [value];
+  }
+  final controller = MobileScannerController();
+  try {
+    final capture = await controller.analyzeImage(image.path);
+    return [
+      for (final barcode in capture?.barcodes ?? const <Barcode>[])
+        if (barcode.rawValue case final value? when value.isNotEmpty) value,
+    ];
+  } finally {
+    controller.dispose();
+  }
+}
+
+/// Decodes a picture with Flutter's image codecs and reads a QR code from its
+/// pixels with zxing2. Returns null when there is no readable QR code.
+@visibleForTesting
+Future<String?> decodeQrPicture(Uint8List bytes) async {
+  final codec = await ui.instantiateImageCodecWithSize(
+    await ui.ImmutableBuffer.fromUint8List(bytes),
+    getTargetSize: (width, height) {
+      final scale = _maxQrPictureSide / math.max(width, height);
+      if (scale >= 1) return const ui.TargetImageSize();
+      return ui.TargetImageSize(
+        width: (width * scale).round(),
+        height: (height * scale).round(),
+      );
+    },
+  );
+  final frame = await codec.getNextFrame();
+  codec.dispose();
+  final picture = frame.image;
+  final pixels = await picture.toByteData(format: ui.ImageByteFormat.rawRgba);
+  final width = picture.width;
+  final height = picture.height;
+  picture.dispose();
+  if (pixels == null) return null;
+
+  // RGBA bytes read as ints swap red and blue, which zxing2's luminance
+  // weighs the same.
+  final source = RGBLuminanceSource(
+    width,
+    height,
+    pixels.buffer.asInt32List(pixels.offsetInBytes, width * height),
+  );
+  try {
+    final result = QRCodeReader().decode(
+      BinaryBitmap(HybridBinarizer(source)),
+      hints: DecodeHints()..put(DecodeHintType.tryHarder),
+    );
+    // zxing2 turns non-ASCII bytes into U+FFFD, so read a code that is one
+    // byte segment, as the app makes them, as UTF-8. The text is one
+    // character per byte only when no other segment is present.
+    if (result.resultMetadata[ResultMetadataType.byteSegments] case [
+      final List<int> bytes,
+    ] when bytes.length == result.text.length) {
+      return utf8.decode(Uint8List.fromList(bytes), allowMalformed: true);
+    }
+    return result.text;
+  } on ReaderException {
+    return null;
+  }
 }
 
 /// A reusable QR code scanner widget that can be embedded anywhere.
@@ -76,6 +222,9 @@ class QrScannerWidget extends StatefulWidget {
   /// Debounce duration to prevent duplicate scans
   final Duration debounceDuration;
 
+  /// Opens the picture picker; offered as a button where there is no camera
+  final VoidCallback? onPickPicture;
+
   const QrScannerWidget({
     super.key,
     required this.onScanned,
@@ -88,6 +237,7 @@ class QrScannerWidget extends StatefulWidget {
     this.instructions,
     this.continuousScanning = false,
     this.debounceDuration = const Duration(milliseconds: 500),
+    this.onPickPicture,
   });
 
   @override
@@ -188,6 +338,24 @@ class _QrScannerWidgetState extends State<QrScannerWidget>
 
   @override
   Widget build(BuildContext context) {
+    // mobile_scanner has no camera on Windows and Linux, so say so instead of
+    // starting a camera that never opens.
+    if (!PlatformInfo.isWeb && !_pluginSupportsPlatform) {
+      final onPickPicture = widget.onPickPicture;
+      return EmptyState(
+        icon: Icons.videocam_off,
+        title: context.l10n.qr_cameraUnavailableTitle,
+        subtitle: context.l10n.qr_cameraUnavailableDesktop,
+        action: onPickPicture == null
+            ? null
+            : FilledButton.icon(
+                onPressed: onPickPicture,
+                icon: const Icon(Icons.photo_library),
+                label: Text(context.l10n.contacts_qrFromGallery),
+              ),
+      );
+    }
+
     // The camera preview is dark, so keep the system bar icons light, and lift
     // the controls above the navigation bar the app draws behind.
     return AnnotatedRegion<SystemUiOverlayStyle>(

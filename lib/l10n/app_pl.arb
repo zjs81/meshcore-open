@@ -3330,6 +3330,8 @@
   "gif_loadFailedRetry": "Nie można wczytać GIF-a\nDotknij, aby spróbować ponownie",
   "qr_cameraPermissionDenied": "Odmowa dostępu do aparatu.\nWłącz dostęp do aparatu w ustawieniach.",
   "qr_cameraUnsupported": "Aparat nie jest obsługiwany na tym urządzeniu.",
+  "qr_cameraUnavailableTitle": "Aparat niedostępny",
+  "qr_cameraUnavailableDesktop": "Aplikacja nie może używać aparatu w systemach Windows i Linux. Zamiast tego zeskanuj kod QR z obrazu.",
   "qr_cameraStartFailed": "Nie udało się uruchomić aparatu.\n{details}",
   "imageMessages_downloadFailedWithError": "Nie udało się pobrać modelu obrazów: {error}",
   "map_nodeId": "ID",

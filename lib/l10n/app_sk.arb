@@ -3319,6 +3319,8 @@
   "gif_loadFailedRetry": "GIF sa nepodarilo načítať\nKlepnutím skúste znova",
   "qr_cameraPermissionDenied": "Povolenie kamery bolo zamietnuté.\nPovoľte prístup ku kamere v nastaveniach.",
   "qr_cameraUnsupported": "Kamera nie je na tomto zariadení podporovaná.",
+  "qr_cameraUnavailableTitle": "Kamera nie je k dispozícii",
+  "qr_cameraUnavailableDesktop": "Aplikácia nemôže v systémoch Windows a Linux používať kameru. Namiesto toho naskenujte QR kód z obrázka.",
   "qr_cameraStartFailed": "Kameru sa nepodarilo spustiť.\n{details}",
   "imageMessages_downloadFailedWithError": "Model obrázkov sa nepodarilo stiahnuť: {error}",
   "map_nodeId": "ID",

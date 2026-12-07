@@ -3183,6 +3183,8 @@
   "gif_loadFailedRetry": "GIF-a ni mogoče naložiti\nTapnite za ponovni poskus",
   "qr_cameraPermissionDenied": "Dovoljenje za kamero zavrnjeno.\nOmogočite dostop do kamere v nastavitvah.",
   "qr_cameraUnsupported": "Kamera na tej napravi ni podprta.",
+  "qr_cameraUnavailableTitle": "Kamera ni na voljo",
+  "qr_cameraUnavailableDesktop": "Aplikacija v sistemih Windows in Linux ne more uporabljati kamere. Namesto tega skenirajte kodo QR iz slike.",
   "qr_cameraStartFailed": "Kamere ni bilo mogoče zagnati.\n{details}",
   "imageMessages_downloadFailedWithError": "Slikovnega modela ni bilo mogoče prenesti: {error}",
   "map_nodeId": "ID",

@@ -7047,6 +7047,13 @@ class AppLocalizationsSl extends AppLocalizations {
   String get qr_cameraUnsupported => 'Kamera na tej napravi ni podprta.';
 
   @override
+  String get qr_cameraUnavailableTitle => 'Kamera ni na voljo';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'Aplikacija v sistemih Windows in Linux ne more uporabljati kamere. Namesto tega skenirajte kodo QR iz slike.';
+
+  @override
   String qr_cameraStartFailed(String details) {
     return 'Kamere ni bilo mogoče zagnati.\n$details';
   }

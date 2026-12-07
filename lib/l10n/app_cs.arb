@@ -3563,6 +3563,8 @@
   "gif_loadFailedRetry": "GIF nelze načíst\nKlepnutím to zkusit znovu",
   "qr_cameraPermissionDenied": "Přístup ke kameře byl zamítnut.\nPovolte přístup ke kameře v nastavení.",
   "qr_cameraUnsupported": "Kamera není na tomto zařízení podporována.",
+  "qr_cameraUnavailableTitle": "Kamera není k dispozici",
+  "qr_cameraUnavailableDesktop": "Aplikace nemůže v systémech Windows a Linux používat kameru. Místo toho naskenujte QR kód z obrázku.",
   "qr_cameraStartFailed": "Kameru se nepodařilo spustit.\n{details}",
   "@qr_cameraStartFailed": {
     "placeholders": {

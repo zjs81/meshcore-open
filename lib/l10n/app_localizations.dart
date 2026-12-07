@@ -11777,6 +11777,18 @@ abstract class AppLocalizations {
   /// **'Camera not supported on this device.'**
   String get qr_cameraUnsupported;
 
+  /// No description provided for @qr_cameraUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera not available'**
+  String get qr_cameraUnavailableTitle;
+
+  /// No description provided for @qr_cameraUnavailableDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'The app can\'t use the camera on Windows and Linux. Scan a QR code from a picture instead.'**
+  String get qr_cameraUnavailableDesktop;
+
   /// No description provided for @qr_cameraStartFailed.
   ///
   /// In en, this message translates to:

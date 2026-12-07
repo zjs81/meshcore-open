@@ -2601,6 +2601,8 @@
   "gif_loadFailedRetry": "Не удаётся загрузить GIF\nНажмите, чтобы повторить",
   "qr_cameraPermissionDenied": "Доступ к камере запрещён.\nВключите доступ к камере в настройках.",
   "qr_cameraUnsupported": "Камера не поддерживается на этом устройстве.",
+  "qr_cameraUnavailableTitle": "Камера недоступна",
+  "qr_cameraUnavailableDesktop": "Приложение не может использовать камеру в Windows и Linux. Вместо этого отсканируйте QR-код с изображения.",
   "qr_cameraStartFailed": "Не удалось запустить камеру.\n{details}",
   "imageMessages_downloadFailedWithError": "Не удалось загрузить модель изображений: {error}",
   "map_nodeId": "ID",

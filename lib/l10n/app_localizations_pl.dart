@@ -7108,6 +7108,13 @@ class AppLocalizationsPl extends AppLocalizations {
       'Aparat nie jest obsługiwany na tym urządzeniu.';
 
   @override
+  String get qr_cameraUnavailableTitle => 'Aparat niedostępny';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'Aplikacja nie może używać aparatu w systemach Windows i Linux. Zamiast tego zeskanuj kod QR z obrazu.';
+
+  @override
   String qr_cameraStartFailed(String details) {
     return 'Nie udało się uruchomić aparatu.\n$details';
   }

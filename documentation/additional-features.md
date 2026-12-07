@@ -89,7 +89,7 @@ Both are off by default. Settings saved before this selector existed are kept.
 From Channels screen → "+" FAB → "Scan a QR Code"
 
 ### What the User Sees
-A live QR scanner view with instruction text overlay.
+A live QR scanner view with instruction text overlay. The picture button in the app bar (**Scan QR from Gallery**) reads a QR code from a saved picture and handles it like a camera scan. On Windows and Linux there is no camera: the screen says so and offers the same picture button. See [Import from a QR Code](contacts.md#import-from-a-qr-code) for how each platform reads QR codes.
 
 ### Key Interactions
 - **Community QR code** (shared by another member):

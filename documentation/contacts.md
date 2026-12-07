@@ -139,7 +139,18 @@ Use the Discovered Contacts overflow menu to move the list of heard-but-not-adde
 
 ### Import from a QR Code
 
-Choose **Scan QR Code** from the Add Contact page. Allow camera access and scan a compatible contact QR code, or use **Scan QR from Gallery** on the scanner screen to import a QR code from a saved image. Contact QR import is separate from community QR scanning; use Channels for community codes.
+Choose **Scan QR Code** from the Add Contact page. Allow camera access and scan a compatible contact QR code, or use **Scan QR from Gallery** (the picture button in the app bar) to import a QR code from a saved picture. Contact QR import is separate from community QR scanning; use Channels for community codes.
+
+How each platform reads QR codes:
+
+| Platform | Camera | Saved picture |
+|---|---|---|
+| Android | Yes | Scanner plugin (ML Kit) |
+| iOS, macOS | Yes | Scanner plugin (Apple Vision) |
+| Web | Yes, where the browser allows camera access | Read in the app (zxing2) |
+| Windows, Linux | No: the scanner says the camera is not available and offers **Scan QR from Gallery** | Read in the app (zxing2) |
+
+The scanner plugin has no camera or picture reader on Windows and Linux, and no picture reader on web, so those platforms decode the picture's pixels with the zxing2 package. Large photos are scaled down to 1600 pixels on the longest side first.
 
 ## Contact Sharing Format
 
