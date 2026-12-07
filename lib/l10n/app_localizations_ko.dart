@@ -5709,9 +5709,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_gpxExportNoContacts => '수출할 연락처가 없습니다.';
 
   @override
-  String get settings_gpxExportNotAvailable => '귀하의 장치/운영체제에서는 지원되지 않습니다.';
-
-  @override
   String get settings_gpxExportError => '데이터 내보내기 과정에서 오류가 발생했습니다.';
 
   @override

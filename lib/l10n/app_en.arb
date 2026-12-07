@@ -3386,7 +3386,6 @@
   "settings_gpxExportAll": "All contacts",
   "settings_gpxExportSuccess": "Successfully exported GPX file.",
   "settings_gpxExportNoContacts": "No contacts to export.",
-  "settings_gpxExportNotAvailable": "Not supported on your device/OS",
   "settings_gpxExportError": "There was an error when exporting.",
   "settings_gpxExportRepeatersRoom": "Repeater & room server locations",
   "settings_gpxExportChat": "Companion locations",

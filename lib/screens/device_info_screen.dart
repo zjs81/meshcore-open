@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:file_selector/file_selector.dart';
@@ -8,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
@@ -21,6 +19,8 @@ import '../models/companion_radio_stats.dart';
 import '../services/app_settings_service.dart';
 import '../storage/last_radio_store.dart';
 import '../theme/mesh_theme.dart';
+import '../utils/app_logger.dart';
+import '../utils/file_save.dart';
 import '../utils/radio_actions.dart';
 import '../utils/platform_info.dart';
 import '../utils/radio_guard.dart';
@@ -1527,49 +1527,31 @@ class _DeviceInfoTextScreen extends StatelessWidget {
     );
   }
 
-  /// A download on web, a save dialog on desktop, the share sheet on phones
-  /// (which have no save dialog), like the other exports.
   Future<void> _save(BuildContext buttonContext) async {
     final l10n = buttonContext.l10n;
     final name =
         'meshcore-open-device-info_'
         '${DateFormat('yyyy-MM-dd_HHmmss', 'en').format(generatedAt)}.txt';
-    final file = XFile.fromData(
-      Uint8List.fromList(utf8.encode(report)),
-      name: name,
-      mimeType: 'text/plain',
-    );
     try {
-      if (PlatformInfo.isWeb) {
-        await file.saveTo(name);
-      } else if (PlatformInfo.isDesktop) {
-        final location = await getSaveLocation(
-          suggestedName: name,
-          acceptedTypeGroups: const [_textFileType],
-        );
-        if (location == null) return;
-        await file.saveTo(location.path);
-      } else {
-        final result = await SharePlus.instance.share(
-          ShareParams(
-            subject: l10n.settings_deviceInfo,
-            files: [file],
-            fileNameOverrides: [name],
-            sharePositionOrigin: shareOriginOf(buttonContext),
-          ),
-        );
-        if (result.status == ShareResultStatus.dismissed) return;
-      }
-      if (!buttonContext.mounted) return;
+      final saved = await saveTextFile(
+        report,
+        fileName: name,
+        mimeType: 'text/plain',
+        typeGroup: _textFileType,
+        subject: l10n.settings_deviceInfo,
+        sharePositionOrigin: shareOriginOf(buttonContext),
+      );
+      if (saved == null || !buttonContext.mounted) return;
       showDismissibleSnackBar(
         buttonContext,
         content: Text(l10n.deviceInfo_saved),
       );
     } catch (e) {
+      appLogger.warn('Device info save failed: $e', tag: 'DeviceInfo');
       if (!buttonContext.mounted) return;
       showDismissibleSnackBar(
         buttonContext,
-        content: Text('${l10n.settings_gpxExportError} $e'),
+        content: Text(l10n.settings_gpxExportError),
       );
     }
   }

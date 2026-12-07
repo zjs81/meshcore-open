@@ -5569,9 +5569,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_gpxExportNoContacts => '没有可导出的联系人';
 
   @override
-  String get settings_gpxExportNotAvailable => '您的设备/操作系统不支持';
-
-  @override
   String get settings_gpxExportError => '导出时出错';
 
   @override

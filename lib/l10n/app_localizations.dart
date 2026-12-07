@@ -10091,12 +10091,6 @@ abstract class AppLocalizations {
   /// **'No contacts to export.'**
   String get settings_gpxExportNoContacts;
 
-  /// No description provided for @settings_gpxExportNotAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Not supported on your device/OS'**
-  String get settings_gpxExportNotAvailable;
-
   /// No description provided for @settings_gpxExportError.
   ///
   /// In en, this message translates to:

@@ -1902,7 +1902,6 @@
   "export_locationsDescription": "Kontakty ze znaną lokalizacją, zapisane jako plik GPX dla aplikacji z mapami.",
   "settings_gpxExportRepeaters": "Przekaźniki i pokoje",
   "settings_gpxExportSuccess": "Pomyślnie wyeksportowano plik GPX.",
-  "settings_gpxExportNotAvailable": "Nie obsługiwane na Twoim urządzeniu/systemie operacyjnym",
   "settings_gpxExportError": "Wystąpił błąd podczas eksportowania.",
   "settings_gpxExportRepeatersRoom": "Lokalizacje przekaźników i roomserverów",
   "settings_gpxExportAll": "Wszystkie kontakty",

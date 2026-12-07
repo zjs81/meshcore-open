@@ -225,7 +225,7 @@ Settings → App Settings → Map Display → Offline Map Cache
 Settings → Export Data → Contact locations
 
 ### What It Does
-Exports contacts with GPS coordinates to a `.gpx` file via the OS share sheet. Three export options:
+Exports contacts with GPS coordinates to a `.gpx` file: the share sheet on phones, a save dialog on desktop, and a download on web. Three export options:
 - **Repeaters and Rooms**: Repeater and Room contacts with locations
 - **Users / Companions**: Chat contacts with locations
 - **All contacts**: All contacts with locations

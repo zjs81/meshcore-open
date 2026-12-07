@@ -2951,7 +2951,6 @@
   "settings_gpxExportAll": "Všechny kontakty",
   "settings_gpxExportSuccess": "Soubor GPX byl úspěšně exportován.",
   "settings_gpxExportNoContacts": "Žádné kontakty k exportu.",
-  "settings_gpxExportNotAvailable": "Na vašem zařízení/OS není podporováno",
   "settings_gpxExportError": "Při exportu došlo k chybě.",
   "settings_gpxExportRepeatersRoom": "Polohy opakovačů a room serverů",
   "settings_gpxExportChat": "Polohy companionů",

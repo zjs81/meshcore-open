@@ -5999,10 +5999,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settings_gpxExportNoContacts => 'Нет контактов для экспорта.';
 
   @override
-  String get settings_gpxExportNotAvailable =>
-      'Не поддерживается на вашем устройстве/ОС';
-
-  @override
   String get settings_gpxExportError => 'Произошла ошибка при экспорте.';
 
   @override

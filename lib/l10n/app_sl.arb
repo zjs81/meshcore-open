@@ -1807,7 +1807,6 @@
   "settings_gpxExportSuccess": "Uspešno izvoz GPX datoteke.",
   "settings_gpxExportShareText": "Podatki kart izvoženi iz meshcore-open",
   "settings_gpxExportNoContacts": "Ni stikov za izvoz.",
-  "settings_gpxExportNotAvailable": "Ni podprto na vašem napravi/operacijskem sistemu",
   "settings_gpxExportShareSubject": "meshcore-open izvoz podatkov GPX karte",
   "pathTrace_someHopsNoLocation": "Enemu ali več skokom manjka lokacija!",
   "map_tapToAdd": "Pritisnite na vozlišča, da jih dodate poti.",

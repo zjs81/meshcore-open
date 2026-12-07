@@ -1977,7 +1977,6 @@
   "settings_gpxExportContacts": "Utenti / Companion",
   "settings_gpxExportSuccess": "Esportazione del file GPX completata con successo.",
   "settings_gpxExportNoContacts": "Nessun contatto da esportare.",
-  "settings_gpxExportNotAvailable": "Non supportato sul tuo dispositivo/Sistema Operativo",
   "settings_gpxExportError": "Si è verificato un errore durante l'esportazione.",
   "settings_gpxExportAll": "Tutti i contatti",
   "settings_gpxExportChat": "Posizioni dei compagni",

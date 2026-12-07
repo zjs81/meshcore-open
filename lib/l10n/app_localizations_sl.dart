@@ -5966,10 +5966,6 @@ class AppLocalizationsSl extends AppLocalizations {
   String get settings_gpxExportNoContacts => 'Ni stikov za izvoz.';
 
   @override
-  String get settings_gpxExportNotAvailable =>
-      'Ni podprto na vašem napravi/operacijskem sistemu';
-
-  @override
   String get settings_gpxExportError => 'Pri izvozu je prišlo do napake.';
 
   @override

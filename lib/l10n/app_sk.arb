@@ -1869,7 +1869,6 @@
   "settings_gpxExportContacts": "Používatelia / Companiony",
   "settings_gpxExportSuccess": "Úspešne exportovaný súbor GPX.",
   "settings_gpxExportNoContacts": "Žiadne kontakty na export.",
-  "settings_gpxExportNotAvailable": "Nie je podporované na vašom zariadení/operáciomnom systéme",
   "settings_gpxExportRepeatersRoom": "Umiestnenia opakovačov a serverov miestností",
   "settings_gpxExportError": "Vyskytol sa chyba počas exportu.",
   "settings_gpxExportRepeaters": "Opakovače a miestnosti",

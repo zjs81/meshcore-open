@@ -1869,7 +1869,6 @@
   "settings_gpxExportChat": "Местоположения на спътници",
   "settings_gpxExportError": "Възникна грешка при изнасяне.",
   "settings_gpxExportRepeatersRoom": "Местоположения на повторител и сървър на стаята",
-  "settings_gpxExportNotAvailable": "Не е поддържан на вашето устройство/ОС",
   "settings_gpxExportAllContacts": "Местоположения на всички контакти",
   "settings_gpxExportShareText": "Картинни данни изнесени от meshcore-open",
   "settings_gpxExportShareSubject": "meshcore-open износ на данни за карта в формат GPX",

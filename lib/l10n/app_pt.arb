@@ -1799,7 +1799,6 @@
   "export_locationsDescription": "Contatos com localização conhecida, salvos como arquivo GPX para apps de mapas.",
   "settings_gpxExportRepeaters": "Repetidores e salas",
   "settings_gpxExportSuccess": "Arquivo GPX exportado com sucesso.",
-  "settings_gpxExportNotAvailable": "Não suportado no seu dispositivo/SO",
   "settings_gpxExportError": "Ocorreu um erro ao exportar.",
   "settings_gpxExportAll": "Todos os contatos",
   "settings_gpxExportContacts": "Usuários / Companheiros",

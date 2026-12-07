@@ -6021,10 +6021,6 @@ class AppLocalizationsPl extends AppLocalizations {
       'Brak kontaktów do wyeksportowania.';
 
   @override
-  String get settings_gpxExportNotAvailable =>
-      'Nie obsługiwane na Twoim urządzeniu/systemie operacyjnym';
-
-  @override
   String get settings_gpxExportError => 'Wystąpił błąd podczas eksportowania.';
 
   @override

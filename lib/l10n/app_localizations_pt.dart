@@ -5973,10 +5973,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settings_gpxExportNoContacts => 'Nenhum contato para exportar.';
 
   @override
-  String get settings_gpxExportNotAvailable =>
-      'Não suportado no seu dispositivo/SO';
-
-  @override
   String get settings_gpxExportError => 'Ocorreu um erro ao exportar.';
 
   @override
@@ -14838,10 +14834,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get settings_gpxExportNoContacts => 'Sem contactos para exportar.';
-
-  @override
-  String get settings_gpxExportNotAvailable =>
-      'Não suportado no seu dispositivo/SO';
 
   @override
   String get settings_gpxExportError => 'Ocorreu um erro ao exportar.';

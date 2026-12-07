@@ -5698,9 +5698,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_gpxExportNoContacts => 'エクスポートする連絡先は存在しません。';
 
   @override
-  String get settings_gpxExportNotAvailable => 'このデバイス/OSではサポートされていません';
-
-  @override
   String get settings_gpxExportError => 'エクスポート時にエラーが発生しました。';
 
   @override

@@ -1927,7 +1927,6 @@
   "settings_gpxExportRepeaters": "Repetidores y salas",
   "settings_gpxExportSuccess": "Archivo GPX exportado con éxito.",
   "settings_gpxExportNoContacts": "No hay contactos para exportar.",
-  "settings_gpxExportNotAvailable": "No compatible con tu dispositivo o sistema operativo",
   "settings_gpxExportError": "Hubo un error al exportar.",
   "settings_gpxExportAll": "Todos los contactos",
   "settings_gpxExportContacts": "Usuarios / Compañeros",

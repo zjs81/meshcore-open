@@ -2117,7 +2117,6 @@
   "settings_gpxExportAll": "모든 연락처",
   "settings_gpxExportSuccess": "GPX 파일이 성공적으로 내보내졌습니다.",
   "settings_gpxExportNoContacts": "수출할 연락처가 없습니다.",
-  "settings_gpxExportNotAvailable": "귀하의 장치/운영체제에서는 지원되지 않습니다.",
   "settings_gpxExportError": "데이터 내보내기 과정에서 오류가 발생했습니다.",
   "settings_gpxExportRepeatersRoom": "중계 장치 및 서버 위치",
   "settings_gpxExportChat": "함께 방문할 장소",

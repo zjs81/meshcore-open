@@ -1803,7 +1803,6 @@
   "export_locationsTitle": "联系人位置",
   "export_locationsDescription": "位置已知的联系人，保存为 GPX 文件，供地图应用使用。",
   "settings_gpxExportRepeaters": "转发节点和房间",
-  "settings_gpxExportNotAvailable": "您的设备/操作系统不支持",
   "settings_gpxExportSuccess": "GPX 文件导出成功",
   "settings_gpxExportError": "导出时出错",
   "settings_gpxExportRepeatersRoom": "转发节点与房间服务器位置",
