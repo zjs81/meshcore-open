@@ -947,7 +947,7 @@
   "login_showPassword": "Wachtwoord tonen",
   "login_hidePassword": "Wachtwoord verbergen",
   "login_savePassword": "Wachtwoord opslaan",
-  "login_savePasswordSubtitle": "Het wachtwoord wordt veilig op dit apparaat opgeslagen.",
+  "login_savePasswordSubtitle": "Het wachtwoord wordt op dit apparaat opgeslagen",
   "login_repeaterDescription": "Het beheerderswachtwoord geeft toegang tot instellingen en de CLI. Een gastwachtwoord (of leeg) toont alleen de status.",
   "login_roomDescription": "Voer het wachtwoord van de room in voor gast- of beheerderstoegang.",
   "login_advanced": "Geavanceerd",

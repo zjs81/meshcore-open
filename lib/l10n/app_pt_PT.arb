@@ -984,7 +984,7 @@
   "login_showPassword": "Mostrar palavra-passe",
   "login_hidePassword": "Esconder palavra-passe",
   "login_savePassword": "Guardar palavra-passe",
-  "login_savePasswordSubtitle": "A palavra-passe será guardada de forma segura neste dispositivo",
+  "login_savePasswordSubtitle": "A palavra-passe será guardada neste dispositivo",
   "login_repeaterDescription": "A palavra-passe de admin desbloqueia as definições e o CLI. Uma palavra-passe de convidado (ou vazia) mostra apenas o estado.",
   "login_roomDescription": "Introduza a palavra-passe da sala para acesso de convidado ou admin.",
   "login_advanced": "Avançado",

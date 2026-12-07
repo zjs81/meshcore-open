@@ -3665,7 +3665,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Hasło będzie bezpiecznie przechowywane na tym urządzeniu.';
+      'Hasło zostanie zapisane na tym urządzeniu';
 
   @override
   String get login_repeaterDescription =>

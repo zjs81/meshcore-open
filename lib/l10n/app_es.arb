@@ -937,7 +937,7 @@
   "login_password": "Contraseña",
   "login_enterPassword": "Introduce la contraseña",
   "login_savePassword": "Guardar contraseña",
-  "login_savePasswordSubtitle": "La contraseña se almacenará de forma segura en este dispositivo.",
+  "login_savePasswordSubtitle": "La contraseña se guardará en este dispositivo",
   "login_repeaterDescription": "Introduce la contraseña del repetidor para acceder como invitado o administrador.",
   "login_roomDescription": "Introduce la contraseña de la sala para acceder como invitado o administrador.",
   "login_routing": "Enrutamiento",

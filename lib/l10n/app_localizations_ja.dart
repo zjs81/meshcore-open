@@ -3481,7 +3481,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get login_savePassword => 'パスワードを保存する';
 
   @override
-  String get login_savePasswordSubtitle => 'パスワードは、このデバイスに安全に保存されます。';
+  String get login_savePasswordSubtitle => 'パスワードはこのデバイスに保存されます';
 
   @override
   String get login_repeaterDescription =>

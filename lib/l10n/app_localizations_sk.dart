@@ -3630,7 +3630,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Heslo bude bezpečne uložené na tomto zariadení.';
+      'Heslo bude uložené na tomto zariadení';
 
   @override
   String get login_repeaterDescription =>

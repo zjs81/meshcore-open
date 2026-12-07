@@ -3430,7 +3430,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get login_savePassword => '保存密码';
 
   @override
-  String get login_savePasswordSubtitle => '密码将安全地存储在此设备上';
+  String get login_savePasswordSubtitle => '密码将保存在此设备上';
 
   @override
   String get login_repeaterDescription => '输入转发节点密码以访问设置和状态。';

@@ -3626,7 +3626,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Heslo bude bezpečně uloženo v tomto zařízení';
+      'Heslo bude uloženo v tomto zařízení';
 
   @override
   String get login_repeaterDescription =>

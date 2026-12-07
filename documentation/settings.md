@@ -238,7 +238,7 @@ Both backup pages open without a radio and show a banner while it is disconnecte
 
 ### Create Backup
 
-A password protects the backup file. Leave the password blank to create an unprotected file. Backups may contain your radio's private key, channel keys, messages and saved passwords, so store them carefully.
+A password protects the backup file. Leave the password blank to create an unprotected file. Backups may contain your radio's private key, channel keys, messages and saved repeater and room passwords (part of App Settings), so store them carefully.
 
 Choose individual items to include, or tap **Select All** to include everything. Location settings include the saved coordinates, GPS enable state and interval, contact discovery options, and privacy/adverts settings. The private-key option is off by default because it changes the radio's identity when restored. Some radios do not allow identity backup or restore, and the app will let you know if this feature is unavailable.
 

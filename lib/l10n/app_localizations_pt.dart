@@ -3626,7 +3626,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'A senha será armazenada com segurança neste dispositivo.';
+      'A senha será salva neste dispositivo';
 
   @override
   String get login_repeaterDescription =>
@@ -12555,7 +12555,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get login_savePasswordSubtitle =>
-      'A palavra-passe será guardada de forma segura neste dispositivo';
+      'A palavra-passe será guardada neste dispositivo';
 
   @override
   String get login_repeaterDescription =>

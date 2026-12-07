@@ -3639,7 +3639,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Пароль буде надійно збережено на цьому пристрої.';
+      'Пароль буде збережено на цьому пристрої';
 
   @override
   String get login_repeaterDescription =>

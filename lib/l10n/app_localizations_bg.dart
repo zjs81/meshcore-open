@@ -3634,7 +3634,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Паролата ще бъде съхранена сигурно на това устройство.';
+      'Паролата ще бъде запазена на това устройство';
 
   @override
   String get login_repeaterDescription =>

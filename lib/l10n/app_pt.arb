@@ -915,7 +915,7 @@
   "login_password": "Senha",
   "login_enterPassword": "Insira a senha",
   "login_savePassword": "Salvar senha",
-  "login_savePasswordSubtitle": "A senha será armazenada com segurança neste dispositivo.",
+  "login_savePasswordSubtitle": "A senha será salva neste dispositivo",
   "login_repeaterDescription": "Insira a senha do repetidor para acessar as configurações e o status.",
   "login_roomDescription": "Insira a senha da sala para acessar as configurações e o status.",
   "login_routing": "Rotas",

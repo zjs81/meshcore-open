@@ -3643,7 +3643,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Пароль будет надёжно сохранён на этом устройстве';
+      'Пароль будет сохранён на этом устройстве';
 
   @override
   String get login_repeaterDescription =>

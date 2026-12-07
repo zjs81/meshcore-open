@@ -1105,7 +1105,7 @@
   "login_password": "パスワード",
   "login_enterPassword": "パスワードを入力してください",
   "login_savePassword": "パスワードを保存する",
-  "login_savePasswordSubtitle": "パスワードは、このデバイスに安全に保存されます。",
+  "login_savePasswordSubtitle": "パスワードはこのデバイスに保存されます",
   "login_repeaterDescription": "設定やステータスにアクセスするために、リピータのパスワードを入力してください。",
   "login_roomDescription": "設定やステータスへのアクセスには、部屋のパスワードを入力してください。",
   "login_routing": "経路設定",

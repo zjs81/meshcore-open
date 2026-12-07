@@ -3634,7 +3634,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Le mot de passe sera stocké en toute sécurité sur cet appareil.';
+      'Le mot de passe sera enregistré sur cet appareil';
 
   @override
   String get login_repeaterDescription =>

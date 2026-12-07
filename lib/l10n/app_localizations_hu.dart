@@ -3626,7 +3626,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'A jelszó biztonságosan lesz tárolva ezen az eszközön';
+      'A jelszó el lesz mentve ezen az eszközön';
 
   @override
   String get login_repeaterDescription =>

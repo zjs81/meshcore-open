@@ -915,7 +915,7 @@
   "login_password": "Geslo",
   "login_enterPassword": "Vnesite geslo",
   "login_savePassword": "Shrani geslo",
-  "login_savePasswordSubtitle": "Geslo bo shranjeno varno na tem pripravem.",
+  "login_savePasswordSubtitle": "Geslo bo shranjeno v tej napravi",
   "login_repeaterDescription": "Vnesite geslo za ponovljalnik, da dostopite do nastavitev in statusa.",
   "login_roomDescription": "Vnesite geslo v sobo za dostop do nastavitev in statusa.",
   "login_routing": "Usmerjanje",

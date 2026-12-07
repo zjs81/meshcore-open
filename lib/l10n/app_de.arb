@@ -945,7 +945,7 @@
   "login_password": "Passwort",
   "login_enterPassword": "Passwort eingeben",
   "login_savePassword": "Passwort speichern",
-  "login_savePasswordSubtitle": "Das Passwort wird auf diesem Gerät sicher gespeichert.",
+  "login_savePasswordSubtitle": "Das Passwort wird auf diesem Gerät gespeichert",
   "login_repeaterDescription": "Geben Sie das Repeater-Passwort ein, um auf Einstellungen und Status zuzugreifen.",
   "login_roomDescription": "Geben Sie das Raumkennwort ein, um auf die Einstellungen und den Status zuzugreifen.",
   "login_routing": "Routen",

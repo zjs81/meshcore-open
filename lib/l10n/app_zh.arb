@@ -943,7 +943,7 @@
   "login_password": "密码",
   "login_enterPassword": "请输入密码",
   "login_savePassword": "保存密码",
-  "login_savePasswordSubtitle": "密码将安全地存储在此设备上",
+  "login_savePasswordSubtitle": "密码将保存在此设备上",
   "login_repeaterDescription": "输入转发节点密码以访问设置和状态。",
   "login_roomDescription": "输入房间服务器密码以访问设置和状态。",
   "login_routing": "路由",

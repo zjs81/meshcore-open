@@ -6267,7 +6267,7 @@ abstract class AppLocalizations {
   /// No description provided for @login_savePasswordSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Password will be stored securely on this device'**
+  /// **'Password will be saved on this device'**
   String get login_savePasswordSubtitle;
 
   /// No description provided for @login_repeaterDescription.
