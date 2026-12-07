@@ -5705,6 +5705,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Área de Transferência Está Vazia.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Não foi possível ler a Área de Transferência. Permita o acesso à Área de Transferência no navegador e tente novamente.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Dados de Contato Inválidos';
 
   @override
@@ -14568,6 +14572,10 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get contacts_clipboardEmpty => 'A área de transferência está vazia.';
+
+  @override
+  String get contacts_clipboardReadFailed =>
+      'Não foi possível ler a área de transferência. Permita o acesso à área de transferência no browser e tente novamente.';
 
   @override
   String get contacts_invalidAdvertFormat => 'Dados de contacto inválidos';

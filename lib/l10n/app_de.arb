@@ -1903,6 +1903,7 @@
   "appSettings_languageRu": "Russisch",
   "contacts_invalidAdvertFormat": "Ungültige Kontaktdaten",
   "contacts_clipboardEmpty": "Die Zwischenablage ist leer.",
+  "contacts_clipboardReadFailed": "Die Zwischenablage konnte nicht gelesen werden. Erlauben Sie den Zugriff auf die Zwischenablage im Browser und versuchen Sie es erneut.",
   "appSettings_languageUk": "Ukrainisch",
   "appSettings_enableMessageTracing": "Nachrichtenverfolgung aktivieren",
   "appSettings_enableMessageTracingSubtitle": "Detaillierte Routing- und Zeitmetadaten für Nachrichten anzeigen",

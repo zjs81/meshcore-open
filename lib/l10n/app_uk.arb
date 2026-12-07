@@ -1816,6 +1816,7 @@
   "contacts_floodAdvert": "Flood-оголошення",
   "contacts_copyAdvertToClipboard": "Копіювати оголошення",
   "contacts_clipboardEmpty": "Буфер обміну порожній",
+  "contacts_clipboardReadFailed": "Не вдалося прочитати буфер обміну. Дозвольте доступ до буфера обміну в браузері й спробуйте ще раз.",
   "appSettings_languageRu": "Російська",
   "appSettings_enableMessageTracing": "Показувати повний шлях ретрансляторів у повідомленнях",
   "appSettings_enableMessageTracingSubtitle": "Також показувати кількість повторів і час проходження. Утримуйте повідомлення й виберіть «Шлях», щоб побачити всі подробиці.",

@@ -5716,6 +5716,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Die Zwischenablage ist leer.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Die Zwischenablage konnte nicht gelesen werden. Erlauben Sie den Zugriff auf die Zwischenablage im Browser und versuchen Sie es erneut.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Ungültige Kontaktdaten';
 
   @override

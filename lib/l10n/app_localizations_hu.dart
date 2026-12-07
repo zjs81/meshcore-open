@@ -5706,6 +5706,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get contacts_clipboardEmpty => 'A vágólap üres.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Nem sikerült beolvasni a vágólapot. Engedélyezze a vágólap elérését a böngészőben, és próbálja újra.';
+
+  @override
   String get contacts_invalidAdvertFormat =>
       'Érvénytelen kapcsolattartási adatok';
 

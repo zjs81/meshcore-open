@@ -9685,6 +9685,12 @@ abstract class AppLocalizations {
   /// **'Clipboard is empty.'**
   String get contacts_clipboardEmpty;
 
+  /// Snackbar on Add Contact when Add Contact from Clipboard cannot read the clipboard. Mostly web: the browser refused the read (permission denied or not given). Also shown in the rare case Windows cannot open the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the clipboard. Allow clipboard access in the browser and try again.'**
+  String get contacts_clipboardReadFailed;
+
   /// No description provided for @contacts_invalidAdvertFormat.
   ///
   /// In en, this message translates to:

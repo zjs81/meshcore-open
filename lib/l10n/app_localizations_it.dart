@@ -5711,6 +5711,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get contacts_clipboardEmpty => 'La clipboard è vuota.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Impossibile leggere la clipboard. Consenti l\'accesso alla clipboard nel browser e riprova.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Dati di contatto non validi';
 
   @override

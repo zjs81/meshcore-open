@@ -5705,6 +5705,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get contacts_clipboardEmpty => 'El portapapeles está vacío.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'No se pudo leer el portapapeles. Permite el acceso al portapapeles en el navegador y vuelve a intentarlo.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Formato de anuncio no válido';
 
   @override

@@ -323,6 +323,38 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('refused clipboard read shows the read failed snackbar', (
+    tester,
+  ) async {
+    final connector = await _connectedConnector(tester);
+
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+          if (call.method == 'Clipboard.getData') {
+            throw PlatformException(
+              code: 'paste_fail',
+              message: 'Clipboard.getData failed.',
+            );
+          }
+          return null;
+        });
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    await tester.pumpWidget(
+      _wrapApp(connector: connector, home: const AddContactScreen()),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(_l10n.contacts_addContactFromClipboard));
+    await tester.pumpAndSettle();
+    expect(find.text(_l10n.contacts_clipboardReadFailed), findsOneWidget);
+    expect(find.text(_l10n.contacts_clipboardEmpty), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('rejects adding own public key manually', (tester) async {
     final connector = await _connectedConnector(tester);
 

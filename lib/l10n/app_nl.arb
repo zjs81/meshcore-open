@@ -1837,6 +1837,7 @@
   "appSettings_enableMessageTracing": "Volledig repeaterpad in berichten tonen",
   "appSettings_enableMessageTracingSubtitle": "Toont ook herhalingsaantallen en reistijden. Houd een bericht ingedrukt en kies Pad voor alle details.",
   "contacts_clipboardEmpty": "Klembord is leeg.",
+  "contacts_clipboardReadFailed": "Kan het klembord niet lezen. Sta toegang tot het klembord toe in de browser en probeer het opnieuw.",
   "contacts_addContactFromClipboard": "Contact uit klembord toevoegen",
   "contacts_scanQrCode": "QR-code scannen",
   "contacts_scanQrInstructions": "Richt de camera op een QR-code van een MeshCore-contact",

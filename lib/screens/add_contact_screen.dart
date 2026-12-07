@@ -148,7 +148,19 @@ class _AddContactScreenState extends State<AddContactScreen> {
 
   Future<void> _importFromClipboard() async {
     if (_isBusy) return;
-    final clipboardData = await Clipboard.getData('text/plain');
+    final ClipboardData? clipboardData;
+    try {
+      clipboardData = await Clipboard.getData('text/plain');
+    } on PlatformException catch (e) {
+      // Browsers can refuse the read; Windows can fail to open or read it.
+      appLogger.warn('Clipboard read failed: $e', tag: 'AddContactScreen');
+      if (!mounted) return;
+      showDismissibleSnackBar(
+        context,
+        content: Text(context.l10n.contacts_clipboardReadFailed),
+      );
+      return;
+    }
     if (!mounted) return;
 
     final parsed = parseContactClipboard(clipboardData?.text);

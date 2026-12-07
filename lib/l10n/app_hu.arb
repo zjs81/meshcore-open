@@ -2112,6 +2112,7 @@
     }
   },
   "contacts_clipboardEmpty": "A vágólap üres.",
+  "contacts_clipboardReadFailed": "Nem sikerült beolvasni a vágólapot. Engedélyezze a vágólap elérését a böngészőben, és próbálja újra.",
   "contacts_invalidAdvertFormat": "Érvénytelen kapcsolattartási adatok",
   "contacts_contactImported": "A névjegy importálása megtörtént.",
   "contacts_contactImportFailed": "Nem sikerült importálni a névjegyet.",

@@ -1817,6 +1817,7 @@
   "contacts_floodAdvert": "Rozgłoszenie flood",
   "contacts_copyAdvertToClipboard": "Kopiuj rozgłoszenie do schowka",
   "contacts_clipboardEmpty": "Schowek jest pusty.",
+  "contacts_clipboardReadFailed": "Nie można odczytać schowka. Zezwól na dostęp do schowka w przeglądarce i spróbuj ponownie.",
   "contacts_invalidAdvertFormat": "Nieprawidłowe dane kontaktowe",
   "contacts_addContactFromClipboard": "Dodaj kontakt z schowka",
   "contacts_contactImported": "Kontakt został zaimportowany.",

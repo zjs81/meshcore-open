@@ -5686,6 +5686,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Schránka je prázdná.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Schránku nelze přečíst. Povolte v prohlížeči přístup ke schránce a zkuste to znovu.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Neplatná data kontaktu';
 
   @override

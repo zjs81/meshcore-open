@@ -5453,6 +5453,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get contacts_clipboardEmpty => '클립보드가 비어 있습니다.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      '클립보드를 읽을 수 없습니다. 브라우저에서 클립보드 접근을 허용한 후 다시 시도하세요.';
+
+  @override
   String get contacts_invalidAdvertFormat => '유효하지 않은 연락 정보';
 
   @override

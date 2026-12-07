@@ -5445,6 +5445,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get contacts_clipboardEmpty => 'クリップボードは空です。';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'クリップボードを読み取れませんでした。ブラウザでクリップボードへのアクセスを許可して、もう一度お試しください。';
+
+  @override
   String get contacts_invalidAdvertFormat => '無効な連絡先情報';
 
   @override

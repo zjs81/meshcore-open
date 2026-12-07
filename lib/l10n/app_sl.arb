@@ -1779,6 +1779,7 @@
   "contacts_floodAdvert": "Flood oglas",
   "contacts_invalidAdvertFormat": "Neveljavni kontaktne podatke",
   "contacts_clipboardEmpty": "Odložišče je prazno.",
+  "contacts_clipboardReadFailed": "Odložišča ni bilo mogoče prebrati. V brskalniku dovolite dostop do odložišča in poskusite znova.",
   "contacts_copyAdvertToClipboard": "Kopiraj oglas v odložišče",
   "contacts_addContactFromClipboard": "Dodaj stik iz odložišča",
   "contacts_zeroHopContactAdvertSent": "Poslano po oglasu.",

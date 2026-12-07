@@ -1771,6 +1771,7 @@
   "contacts_pathTraceTo": "Rastrear rota para {name}",
   "contacts_invalidAdvertFormat": "Dados de Contato Inválidos",
   "contacts_clipboardEmpty": "Área de Transferência Está Vazia.",
+  "contacts_clipboardReadFailed": "Não foi possível ler a Área de Transferência. Permita o acesso à Área de Transferência no navegador e tente novamente.",
   "appSettings_languageUk": "Ucraniano",
   "contacts_contactImported": "Contato foi importado.",
   "contacts_zeroHopAdvert": "Anúncio Zero Hop",

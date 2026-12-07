@@ -1922,6 +1922,7 @@
   "contacts_copyAdvertToClipboard": "Copia Annuncio negli Appunti",
   "contacts_addContactFromClipboard": "Aggiungere contatto dalla clipboard",
   "contacts_clipboardEmpty": "La clipboard è vuota.",
+  "contacts_clipboardReadFailed": "Impossibile leggere la clipboard. Consenti l'accesso alla clipboard nel browser e riprova.",
   "contacts_scanQrCode": "Scansiona codice QR",
   "contacts_scanQrInstructions": "Inquadra un codice QR di un contatto MeshCore",
   "contacts_qrFromGallery": "Scansiona QR dalla galleria",

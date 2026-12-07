@@ -1535,6 +1535,7 @@
   "contacts_chatTraceRoute": "Rota do trace do caminho",
   "contacts_pathTraceTo": "Trace da rota para {name}",
   "contacts_clipboardEmpty": "A área de transferência está vazia.",
+  "contacts_clipboardReadFailed": "Não foi possível ler a área de transferência. Permita o acesso à área de transferência no browser e tente novamente.",
   "contacts_invalidAdvertFormat": "Dados de contacto inválidos",
   "contacts_contactImported": "O contacto foi importado.",
   "contacts_contactImportFailed": "Falha ao importar o contacto.",

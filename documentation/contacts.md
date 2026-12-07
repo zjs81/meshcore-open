@@ -114,6 +114,7 @@ Open **Add Contact** from the Contacts overflow menu or the person-add floating 
 
 - **Manual entry**: Pick the **Contact Type** (Chat, Repeater, Room, or Sensor), enter a **Name**, paste or enter the 64-character hex **Public Key** (leading/trailing whitespace and an optional `0x` prefix are handled automatically), and tap the checkmark (`✓`) to save.
 - **Add Contact from Clipboard**: Imports `meshcore://` contact URIs and `<PUBKEY:TYPE:NAME>` chat share tokens directly, or detects a bare 64-hex-char public key and fills the Public Key field so you can pick the type, enter a name, and save.
+  On web, if the browser refuses clipboard access, a message asks you to allow it in the browser and try again.
 - **Add from Discovered Contacts**: Opens the Discovered Contacts screen.
 - **Scan QR Code**: Opens the QR scanner.
 

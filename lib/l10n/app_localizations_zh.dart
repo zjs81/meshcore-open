@@ -5333,6 +5333,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contacts_clipboardEmpty => '剪贴板为空';
 
   @override
+  String get contacts_clipboardReadFailed => '无法读取剪贴板。请在浏览器中允许访问剪贴板，然后重试。';
+
+  @override
   String get contacts_invalidAdvertFormat => '无效的联系人信息格式';
 
   @override

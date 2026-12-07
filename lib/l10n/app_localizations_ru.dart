@@ -5724,6 +5724,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Буфер обмена пуст.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Не удалось прочитать буфер обмена. Разрешите доступ к буферу обмена в браузере и попробуйте снова.';
+
+  @override
   String get contacts_invalidAdvertFormat =>
       'Недействительные контактные данные';
 

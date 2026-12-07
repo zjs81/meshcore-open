@@ -1771,6 +1771,7 @@
   "contacts_chatTraceRoute": "Spåra rutt",
   "contacts_pathTraceTo": "Spåra rutt till {name}",
   "contacts_clipboardEmpty": "Urklipp är tomt.",
+  "contacts_clipboardReadFailed": "Kunde inte läsa Urklipp. Tillåt åtkomst till Urklipp i webbläsaren och försök igen.",
   "appSettings_languageRu": "Ryska",
   "contacts_contactImportFailed": "Kontakt kunde inte importeras.",
   "contacts_zeroHopAdvert": "Nollhoppsannons",

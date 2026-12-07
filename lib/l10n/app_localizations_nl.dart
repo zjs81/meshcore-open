@@ -5683,6 +5683,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Klembord is leeg.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Kan het klembord niet lezen. Sta toegang tot het klembord toe in de browser en probeer het opnieuw.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Ongeldige contactgegevens';
 
   @override

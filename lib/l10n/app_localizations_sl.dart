@@ -5695,6 +5695,10 @@ class AppLocalizationsSl extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Odložišče je prazno.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Odložišča ni bilo mogoče prebrati. V brskalniku dovolite dostop do odložišča in poskusite znova.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Neveljavni kontaktne podatke';
 
   @override
