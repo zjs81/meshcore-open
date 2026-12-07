@@ -295,8 +295,9 @@ void main() {
           desktop ? findsOneWidget : findsNothing,
         );
         if (desktop) {
-          Navigator.of(tester.element(find.byType(BottomSheet))).pop();
+          await tester.sendKeyEvent(LogicalKeyboardKey.escape);
           await _settle(tester);
+          expect(find.byType(BottomSheet), findsNothing);
         }
 
         await _rightClick(
@@ -397,8 +398,9 @@ void main() {
         Future<void> expectSheet() async {
           expect(find.byType(BottomSheet), findsOneWidget);
           expect(RightClickMenuArea.debugBrowserMenuOff, browser);
-          Navigator.of(tester.element(find.byType(BottomSheet))).pop();
+          await tester.sendKeyEvent(LogicalKeyboardKey.escape);
           await _settle(tester);
+          expect(find.byType(BottomSheet), findsNothing);
         }
 
         // With nothing selected, every right-click opens the sheet, even
@@ -555,6 +557,11 @@ void main() {
         platform == _Platform.desktopBrowser,
       );
       expect(find.byType(BottomSheet), desktop ? findsOneWidget : findsNothing);
+      if (desktop) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await _settle(tester);
+        expect(find.byType(BottomSheet), findsNothing);
+      }
 
       debugDefaultTargetPlatformOverride = null;
       await _clear(tester);
