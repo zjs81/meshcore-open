@@ -36,6 +36,8 @@ Preset menus offer **Customize a copy** (opens the editor on a copy under "My th
 
 Halloween, Thanksgiving, Christmas, and New Year's themes, each with its own colors, chat background picture, tab and send icons, and map markers. You can pick one at any time, like any other theme. This section also holds the **Switch automatically** toggle; see [Automatic holiday themes](#automatic-holiday-themes).
 
+On web, these pictures, and JPEG XL pictures in themes made on other devices, show only in browsers that can display JPEG XL, such as Chrome 155, Firefox 158 and Safari 17 or later. Other browsers, such as Edge, show the default icons and no background picture, and drop the background picture of such themes when importing them.
+
 ## Automatic Holiday Themes
 
 **Switch automatically** is **on by default**, including for people who already chose a theme before updating. While it is on, each holiday's theme is shown in place of your own theme from **17 days before the holiday until the end of the holiday itself**:
@@ -67,7 +69,7 @@ Tap **Create theme** (or **Edit** / **Customize a copy**) to open the editor. A 
 - **Accent**: buttons, highlights, and your own chat bubbles. A warning appears when the accent is hard to see on the background.
 - Colors can be chosen from swatches or entered as a hex color.
 - **Chat background**: none, a color, or a picture, with a fade slider. It is shown in chats that have no background of their own. Turn on **Use in every chat** to also replace backgrounds set on individual chats.
-- **Icons**: swap the Contacts, Channels, and Map tab icons, the send button, the Settings icon, and the Repeater, Room, and Sensor avatars. Tap an icon to choose another named icon or **Use a picture** from your gallery; **Use the default icon** resets it. Pictures are stored as lossless JPEG XL.
+- **Icons**: swap the Contacts, Channels, and Map tab icons, the send button, the Settings icon, and the Repeater, Room, and Sensor avatars. Tap an icon to choose another named icon or **Use a picture** from your gallery; **Use the default icon** resets it. Pictures are stored as lossless JPEG XL, or lossless WebP on web, where browsers can't create JPEG XL.
 - **Map markers**: swap the map markers for chat nodes, repeaters, rooms, sensors, and your own position the same way.
 
 **Save and use** saves the theme and makes it active.
@@ -93,7 +95,7 @@ Each direct chat and channel can have its own background. Open the chat, then **
 
 Changes apply live behind the sheet and affect only that chat. If the active theme has **Use in every chat** on, the sheet says so, and the theme's background is shown until you turn that option off in the theme. Holiday themes include a background picture that appears in chats without their own background.
 
-Backgrounds are tied to the channel or contact, not the radio, so they follow the chat if you connect a different radio. Pictures are re-encoded as JPEG XL; on web they are kept in browser storage.
+Backgrounds are tied to the channel or contact, not the radio, so they follow the chat if you connect a different radio. Pictures are re-encoded as JPEG XL. On web they are re-encoded as WebP, because browsers can't create JPEG XL, and kept in browser storage.
 
 ## Holiday Message Animations
 

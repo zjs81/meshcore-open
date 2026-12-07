@@ -8,7 +8,7 @@ ChatBackgroundImageStore createChatBackgroundImageStore() =>
     _PrefsChatBackgroundImageStore();
 
 /// Web: pictures are base64 in preferences (browser local storage). They are
-/// small JPEG XL files, so a handful fit comfortably in the storage quota.
+/// WebP files of a few hundred KB, so a handful fit in the storage quota.
 class _PrefsChatBackgroundImageStore implements ChatBackgroundImageStore {
   static const _prefix = 'chat_bg_image_';
 

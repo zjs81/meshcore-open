@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:koni_jxl_flutter/koni_jxl_flutter.dart';
 import 'package:meshcore_open/models/chat_background.dart';
 import 'package:meshcore_open/models/custom_theme.dart';
@@ -10,6 +11,7 @@ import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/services/chat_background_image_store.dart';
 import 'package:meshcore_open/services/chat_background_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
+import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/chat_background.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -188,6 +190,26 @@ void main() {
       );
     });
 
+    testWidgets('are stored as lossy WebP on web', (tester) async {
+      PlatformInfo.debugIsWebOverride = true;
+      addTearDown(() => PlatformInfo.debugIsWebOverride = null);
+      final id = await tester.runAsync(() async {
+        return service.addImage(await _pngBytes(1600, 800));
+      });
+      final stored = images.images[id]!;
+      expect(String.fromCharCodes(stored.sublist(0, 4)), 'RIFF');
+      expect(String.fromCharCodes(stored.sublist(8, 16)), 'WEBPVP8 ');
+      final size = await tester.runAsync(() async {
+        final codec = await ui.instantiateImageCodec(stored);
+        final image = (await codec.getNextFrame()).image;
+        final s = Size(image.width.toDouble(), image.height.toDouble());
+        image.dispose();
+        codec.dispose();
+        return s;
+      });
+      expect(size, const Size(1080, 540));
+    });
+
     testWidgets('travel with themes and come back as stored pictures', (
       tester,
     ) async {
@@ -229,6 +251,18 @@ void main() {
         expect(images.images.containsKey(orphan), isFalse);
       });
     });
+  });
+
+  testWidgets('WebP pictures saved on web are shown', (tester) async {
+    final webp = img.encodeWebP(img.Image(width: 4, height: 4));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ChatBackgroundLayer(
+          background: const ChatBackground.image('id').withInlineImage(webp),
+        ),
+      ),
+    );
+    expect(tester.widget<Image>(find.byType(Image)).image, isA<MemoryImage>());
   });
 
   testWidgets('ChatBackdrop paints the resolved background', (tester) async {
