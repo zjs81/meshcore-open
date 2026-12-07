@@ -31,6 +31,7 @@ English, French, Spanish, German, Polish, Slovenian, Portuguese, Italian, Chines
 ### How It Works
 - All UI strings go through Flutter's ARB localization system
 - Language can follow the system locale or be explicitly overridden
+- A system language the app does not support falls back to English (see the Language setting for an iOS and macOS exception)
 - Changes take effect immediately
 
 ---
