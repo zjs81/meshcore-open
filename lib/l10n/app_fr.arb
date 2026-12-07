@@ -3316,6 +3316,8 @@
   "gif_loadFailedRetry": "Impossible de charger le GIF\nTouchez pour réessayer",
   "qr_cameraPermissionDenied": "Autorisation de la caméra refusée.\nVeuillez activer l'accès à la caméra dans les réglages.",
   "qr_cameraUnsupported": "Caméra non prise en charge sur cet appareil.",
+  "qr_cameraUnavailableTitle": "Caméra non disponible",
+  "qr_cameraUnavailableDesktop": "L'application ne peut pas utiliser la caméra sous Windows et Linux. Scannez plutôt un QR code depuis une image.",
   "qr_cameraStartFailed": "Échec du démarrage de la caméra.\n{details}",
   "imageMessages_downloadFailedWithError": "Le modèle d'image n'a pas pu être téléchargé : {error}",
   "map_nodeId": "ID",

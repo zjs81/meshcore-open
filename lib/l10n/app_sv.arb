@@ -3177,6 +3177,8 @@
   "gif_loadFailedRetry": "Det gick inte att ladda GIF\nTryck för att försöka igen",
   "qr_cameraPermissionDenied": "Kamerabehörighet nekades.\nAktivera kameraåtkomst i inställningarna.",
   "qr_cameraUnsupported": "Kameran stöds inte på den här enheten.",
+  "qr_cameraUnavailableTitle": "Kameran är inte tillgänglig",
+  "qr_cameraUnavailableDesktop": "Appen kan inte använda kameran på Windows och Linux. Skanna en QR-kod från en bild i stället.",
   "qr_cameraStartFailed": "Det gick inte att starta kameran.\n{details}",
   "imageMessages_downloadFailedWithError": "Bildmodellen kunde inte laddas ned: {error}",
   "map_nodeId": "ID",

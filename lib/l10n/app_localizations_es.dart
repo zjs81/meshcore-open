@@ -7061,6 +7061,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cámara no compatible con este dispositivo.';
 
   @override
+  String get qr_cameraUnavailableTitle => 'Cámara no disponible';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'La app no puede usar la cámara en Windows y Linux. Escanea un código QR desde una imagen.';
+
+  @override
   String qr_cameraStartFailed(String details) {
     return 'No se pudo iniciar la cámara.\n$details';
   }

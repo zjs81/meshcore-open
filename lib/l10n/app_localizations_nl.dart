@@ -7028,6 +7028,13 @@ class AppLocalizationsNl extends AppLocalizations {
       'Camera wordt niet ondersteund op dit apparaat.';
 
   @override
+  String get qr_cameraUnavailableTitle => 'Camera niet beschikbaar';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'De app kan de camera niet gebruiken op Windows en Linux. Scan in plaats daarvan een QR-code uit een afbeelding.';
+
+  @override
   String qr_cameraStartFailed(String details) {
     return 'Kan de camera niet starten.\n$details';
   }

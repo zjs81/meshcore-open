@@ -3187,6 +3187,8 @@
   "gif_loadFailedRetry": "无法加载 GIF\n点按重试",
   "qr_cameraPermissionDenied": "相机权限被拒绝。\n请在设置中启用相机访问。",
   "qr_cameraUnsupported": "此设备不支持相机。",
+  "qr_cameraUnavailableTitle": "相机不可用",
+  "qr_cameraUnavailableDesktop": "在 Windows 和 Linux 上，应用无法使用相机。请改为从图片中扫描二维码。",
   "qr_cameraStartFailed": "无法启动相机。\n{details}",
   "imageMessages_downloadFailedWithError": "无法下载图像模型：{error}",
   "map_nodeId": "ID",

@@ -3277,6 +3277,8 @@
   "gif_loadFailedRetry": "Не вдається завантажити GIF\nТоркніться, щоб повторити",
   "qr_cameraPermissionDenied": "Доступ до камери заборонено.\nУвімкніть доступ до камери в налаштуваннях.",
   "qr_cameraUnsupported": "Камера не підтримується на цьому пристрої.",
+  "qr_cameraUnavailableTitle": "Камера недоступна",
+  "qr_cameraUnavailableDesktop": "Застосунок не може використовувати камеру у Windows і Linux. Натомість відскануйте QR-код із зображення.",
   "qr_cameraStartFailed": "Не вдалося запустити камеру.\n{details}",
   "imageMessages_downloadFailedWithError": "Не вдалося завантажити модель зображень: {error}",
   "map_nodeId": "ID",

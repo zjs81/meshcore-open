@@ -7053,6 +7053,13 @@ class AppLocalizationsPt extends AppLocalizations {
       'Câmera não compatível com este dispositivo.';
 
   @override
+  String get qr_cameraUnavailableTitle => 'Câmera indisponível';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'O app não pode usar a câmera no Windows e no Linux. Escaneie um código QR de uma imagem.';
+
+  @override
   String qr_cameraStartFailed(String details) {
     return 'Falha ao iniciar a câmera.\n$details';
   }
@@ -16005,6 +16012,13 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get qr_cameraUnsupported => 'Câmara não suportada neste dispositivo.';
+
+  @override
+  String get qr_cameraUnavailableTitle => 'Câmara indisponível';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'A app não pode usar a câmara no Windows e no Linux. Em alternativa, leia um código QR a partir de uma imagem.';
 
   @override
   String qr_cameraStartFailed(String details) {

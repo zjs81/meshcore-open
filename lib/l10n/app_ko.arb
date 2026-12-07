@@ -3316,6 +3316,8 @@
   "gif_loadFailedRetry": "GIF를 불러올 수 없습니다\n탭하여 다시 시도",
   "qr_cameraPermissionDenied": "카메라 권한이 거부되었습니다.\n설정에서 카메라 접근을 허용해 주세요.",
   "qr_cameraUnsupported": "이 기기는 카메라를 지원하지 않습니다.",
+  "qr_cameraUnavailableTitle": "카메라를 사용할 수 없음",
+  "qr_cameraUnavailableDesktop": "Windows와 Linux에서는 앱이 카메라를 사용할 수 없습니다. 대신 이미지에서 QR 코드를 스캔하세요.",
   "qr_cameraStartFailed": "카메라를 시작하지 못했습니다.\n{details}",
   "imageMessages_downloadFailedWithError": "이미지 모델을 다운로드하지 못했습니다: {error}",
   "map_nodeId": "ID",

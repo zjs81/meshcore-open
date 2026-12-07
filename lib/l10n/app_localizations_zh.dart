@@ -6590,6 +6590,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get qr_cameraUnsupported => '此设备不支持相机。';
 
   @override
+  String get qr_cameraUnavailableTitle => '相机不可用';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      '在 Windows 和 Linux 上，应用无法使用相机。请改为从图片中扫描二维码。';
+
+  @override
   String qr_cameraStartFailed(String details) {
     return '无法启动相机。\n$details';
   }

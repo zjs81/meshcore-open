@@ -6735,6 +6735,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get qr_cameraUnsupported => 'この端末ではカメラがサポートされていません。';
 
   @override
+  String get qr_cameraUnavailableTitle => 'カメラを利用できません';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'WindowsとLinuxではアプリからカメラを使用できません。代わりに画像からQRコードをスキャンしてください。';
+
+  @override
   String qr_cameraStartFailed(String details) {
     return 'カメラを起動できませんでした。\n$details';
   }

@@ -4030,6 +4030,8 @@
   "gif_loadFailedRetry": "Can't load GIF\nTap to retry",
   "qr_cameraPermissionDenied": "Camera permission denied.\nPlease enable camera access in settings.",
   "qr_cameraUnsupported": "Camera not supported on this device.",
+  "qr_cameraUnavailableTitle": "Camera not available",
+  "qr_cameraUnavailableDesktop": "The app can't use the camera on Windows and Linux. Scan a QR code from a picture instead.",
   "qr_cameraStartFailed": "Failed to start camera.\n{details}",
   "@qr_cameraStartFailed": {"placeholders": {"details": {"type": "String"}}},
   "imageMessages_downloadFailedWithError": "The image model could not be downloaded: {error}",

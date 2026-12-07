@@ -3336,6 +3336,8 @@
   "gif_loadFailedRetry": "A GIF nem tölthető be\nKoppintson az újrapróbáláshoz",
   "qr_cameraPermissionDenied": "Kamera-engedély megtagadva.\nEngedélyezze a kamera hozzáférést a beállításokban.",
   "qr_cameraUnsupported": "A kamera nem támogatott ezen az eszközön.",
+  "qr_cameraUnavailableTitle": "A kamera nem érhető el",
+  "qr_cameraUnavailableDesktop": "Az alkalmazás Windows és Linux rendszeren nem tudja használni a kamerát. Olvasson be helyette egy QR-kódot egy képről.",
   "qr_cameraStartFailed": "A kamera indítása sikertelen.\n{details}",
   "imageMessages_downloadFailedWithError": "A képmodell letöltése sikertelen: {error}",
   "map_nodeId": "ID",

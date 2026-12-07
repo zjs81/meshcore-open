@@ -7048,6 +7048,13 @@ class AppLocalizationsHu extends AppLocalizations {
       'A kamera nem támogatott ezen az eszközön.';
 
   @override
+  String get qr_cameraUnavailableTitle => 'A kamera nem érhető el';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'Az alkalmazás Windows és Linux rendszeren nem tudja használni a kamerát. Olvasson be helyette egy QR-kódot egy képről.';
+
+  @override
   String qr_cameraStartFailed(String details) {
     return 'A kamera indítása sikertelen.\n$details';
   }
