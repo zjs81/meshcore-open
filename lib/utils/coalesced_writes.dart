@@ -15,7 +15,7 @@ class CoalescedWrites {
 
   final Duration delay;
   final Map<String, Future<void> Function()> _pending = {};
-  final Set<Future<void>> _inFlight = {};
+  final Map<String, Set<Future<void>>> _inFlight = {};
   Timer? _timer;
 
   bool get hasPending => _pending.isNotEmpty;
@@ -36,23 +36,46 @@ class CoalescedWrites {
   /// Runs every queued write now. All writes are started synchronously before
   /// the first await, so a store that reads its scoped key on entry still sees
   /// the key that was current when the write was queued.
-  Future<void> flush() {
+  Future<void> flush() async {
     _timer?.cancel();
     _timer = null;
-    final writes = _pending.values.toList();
+    final writes = Map.of(_pending);
     _pending.clear();
+    for (final entry in writes.entries) {
+      _startWrite(entry.key, entry.value);
+    }
+    await Future.wait(_inFlight.values.expand((writes) => writes));
+  }
+
+  /// Runs the pending write for [key] and waits for its in-flight writes.
+  /// Other keys keep their scheduled batching window.
+  Future<void> flushKey(String key) async {
+    final write = _pending.remove(key);
+    if (_pending.isEmpty) {
+      _timer?.cancel();
+      _timer = null;
+    }
+    if (write != null) _startWrite(key, write);
+    final inFlight = _inFlight[key];
+    if (inFlight != null) await Future.wait(inFlight);
+  }
+
+  void _startWrite(String key, Future<void> Function() write) {
     // Callers fire and forget, so a failed write is logged rather than left
     // as an unhandled async error, and never stops the other writes.
-    for (final write in writes) {
-      try {
-        final future = write().catchError(_logFailure);
-        _inFlight.add(future);
-        unawaited(future.whenComplete(() => _inFlight.remove(future)));
-      } catch (error) {
-        _logFailure(error);
-      }
+    try {
+      final future = write().catchError(_logFailure);
+      final inFlight = _inFlight.putIfAbsent(key, () => {});
+      inFlight.add(future);
+      unawaited(
+        future.whenComplete(() {
+          inFlight.remove(future);
+          if (inFlight.isEmpty) _inFlight.remove(key);
+        }),
+      );
+    } catch (error) {
+      _logFailure(error);
     }
-    return Future.wait(_inFlight.toList()).then((_) {});
   }
 
   static void _logFailure(Object error) {

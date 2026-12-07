@@ -1137,6 +1137,7 @@ class MeshCoreConnector extends ChangeNotifier {
         generation == _messageHistoryGeneration &&
         scope == _messageStore.publicKeyHex;
     final page = await _readSettledPage(
+      writeKey: _conversationWriteKey(contactKeyHex),
       current: current,
       window: () => _conversations[contactKeyHex] ?? const <Message>[],
       archived: () => _messageStore.archivedCount(contactKeyHex),
@@ -1178,11 +1179,12 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
-  /// Reads a stored page once queued writes have landed, and again whenever
-  /// the in-memory [window] or the [archived] count moved during the read.
+  /// Reads a stored page once writes for its history have landed, and again
+  /// whenever the in-memory [window] or [archived] count moved during the read.
   /// Returns null when [current] turns false, or when [older] history is
   /// requested and none is archived.
   Future<P?> _readSettledPage<M, P>({
+    required String writeKey,
     required bool Function() current,
     required List<M> Function() window,
     required int? Function() archived,
@@ -1190,7 +1192,7 @@ class MeshCoreConnector extends ChangeNotifier {
     bool older = false,
   }) async {
     while (true) {
-      await _coalescedWrites.flush();
+      await _coalescedWrites.flushKey(writeKey);
       if (!current()) return null;
       final archivedBefore = archived();
       if (older && archivedBefore == 0) return null;
@@ -1243,6 +1245,7 @@ class MeshCoreConnector extends ChangeNotifier {
         generation == _messageHistoryGeneration &&
         scope == _messageStore.publicKeyHex;
     final page = await _readSettledPage(
+      writeKey: _conversationWriteKey(contactKeyHex),
       current: current,
       window: () => _conversations[contactKeyHex] ?? const <Message>[],
       archived: () => _messageStore.archivedCount(contactKeyHex),
@@ -1689,10 +1692,15 @@ class MeshCoreConnector extends ChangeNotifier {
 
   int _canonicalSlot(int slot) => _canonicalSlotIn(_slotChannelIds, slot);
 
+  static String _channelWriteKey(String channelId) => 'channel:$channelId';
+
+  static String _conversationWriteKey(String contactKeyHex) =>
+      'conversation:$contactKeyHex';
+
   Future<void> _saveChannelMessages(int slot, List<ChannelMessage> messages) {
     final id = _channelIdForSlot(slot);
     if (id == null) return Future<void>.value();
-    _coalescedWrites.cancel('channel:$id');
+    _coalescedWrites.cancel(_channelWriteKey(id));
     return _channelMessageStore.saveChannelMessages(id, messages);
   }
 
@@ -1702,7 +1710,7 @@ class MeshCoreConnector extends ChangeNotifier {
   void _scheduleChannelSave(int slot) {
     final id = _channelIdForSlot(slot);
     if (id == null) return;
-    _coalescedWrites.schedule('channel:$id', () {
+    _coalescedWrites.schedule(_channelWriteKey(id), () {
       final currentSlot = _slotForChannelId(id);
       final messages = currentSlot == null
           ? null
@@ -1715,7 +1723,7 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Queues a save of the conversation with [contactKeyHex]; skipped when the
   /// conversation is gone by the time it runs.
   void _scheduleConversationSave(String contactKeyHex) {
-    _coalescedWrites.schedule('conversation:$contactKeyHex', () {
+    _coalescedWrites.schedule(_conversationWriteKey(contactKeyHex), () {
       final messages = _conversations[contactKeyHex];
       if (messages == null) return Future<void>.value();
       return _messageStore.saveMessages(contactKeyHex, messages);
@@ -2337,6 +2345,7 @@ class MeshCoreConnector extends ChangeNotifier {
       if (!current()) return;
     } else {
       final page = await _readSettledPage(
+        writeKey: _channelWriteKey(channelId),
         current: current,
         window: () =>
             _channelMessages[channelIndex] ?? const <ChannelMessage>[],
@@ -2390,6 +2399,7 @@ class MeshCoreConnector extends ChangeNotifier {
         scope == _channelMessageStore.publicKeyHex &&
         _slotChannelIds[slot] == channelId;
     final page = await _readSettledPage(
+      writeKey: _channelWriteKey(channelId),
       current: current,
       window: () => _channelMessages[slot] ?? const <ChannelMessage>[],
       archived: () => _channelMessageStore.archivedCount(channelId),
@@ -7408,7 +7418,7 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Removes everything persisted for [channelId]: messages, settings,
   /// region, images and its place in the channel order.
   Future<void> _clearChannelStorage(String channelId) async {
-    _coalescedWrites.cancel('channel:$channelId');
+    _coalescedWrites.cancel(_channelWriteKey(channelId));
     await _channelMessageStore.clearChannelMessages(channelId);
     await _channelSettingsStore.clearChannel(channelId);
     await _channelRegionStore.clearRegion(channelId);

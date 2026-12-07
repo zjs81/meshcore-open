@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
+import 'package:meshcore_open/storage/contact_discovery_store.dart';
+import 'package:meshcore_open/storage/last_radio_store.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -44,6 +46,45 @@ void main() {
 
     connector.handleFrameForTest([pushCodeContactDeleted, ...key]);
     expect(connector.contacts, isEmpty);
+  });
+
+  test('contact sync keeps discovery cache writes batched', () async {
+    final radioKey = 'aa' * pubKeySize;
+    await LastRadioStore().save(
+      LastRadio(
+        publicKeyHex: radioKey,
+        name: 'Saved radio',
+        transport: LastRadio.transportTcp,
+        savedAt: DateTime.fromMillisecondsSinceEpoch(0),
+      ),
+    );
+    final connector = MeshCoreConnector();
+    addTearDown(connector.dispose);
+    await connector.restoreLastRadio();
+    final discovery = ContactDiscoveryStore()..setPublicKeyHex = radioKey;
+    const names = ['Alice', 'Bob', 'Carol'];
+
+    connector.handleFrameForTest([
+      respCodeContactsStart,
+      names.length,
+      0,
+      0,
+      0,
+    ]);
+    for (final (index, name) in names.indexed) {
+      final key = Uint8List(pubKeySize)..fillRange(0, pubKeySize, index + 1);
+      connector.handleFrameForTest(_contactFrame(respCodeContact, key, name));
+    }
+
+    expect(connector.discoveredContacts.map((contact) => contact.name), names);
+    expect(PrefsManager.instance.getString(discovery.keyFor), isNull);
+
+    connector.handleFrameForTest([respCodeEndOfContacts, 0, 0, 0, 0]);
+    await connector.flushPendingWrites();
+    expect(
+      (await discovery.loadContacts()).map((contact) => contact.name),
+      names,
+    );
   });
 
   test('CONTACTS_FULL raises the storage-full signal', () async {
