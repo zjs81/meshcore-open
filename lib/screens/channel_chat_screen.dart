@@ -41,6 +41,7 @@ import '../services/image_chunk_transport.dart';
 import '../services/image_codec_service.dart';
 import '../services/message_filter/message_filter_service.dart';
 import '../services/message_filter/message_filter_text.dart';
+import '../services/notification_service.dart';
 import '../services/received_image_store.dart';
 import '../services/translation_service.dart';
 import '../utils/image_save.dart';
@@ -666,15 +667,18 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                 context.l10n.messageFilter_channelToggle,
               ),
             ),
-          PopupMenuItem(
-            value: 'notifications',
-            child: _menuRow(
-              channelNotificationModeIcon(notificationMode),
-              context.l10n.channels_notificationModeTooltip(
-                channelNotificationModeLabel(context, notificationMode),
+          // Hidden in a browser that cannot show notifications, as in App
+          // Settings.
+          if (NotificationService().isSupported)
+            PopupMenuItem(
+              value: 'notifications',
+              child: _menuRow(
+                channelNotificationModeIcon(notificationMode),
+                context.l10n.channels_notificationModeTooltip(
+                  channelNotificationModeLabel(context, notificationMode),
+                ),
               ),
             ),
-          ),
           PopupMenuItem(
             value: 'compression',
             child: _menuRow(

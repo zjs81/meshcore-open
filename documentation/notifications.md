@@ -42,7 +42,7 @@ Message notifications can be answered without opening the app, from the notifica
 - **Reply** sends through the connected radio exactly like the chat screen: same length limits, SMAZ and Cyr2Lat handling, and retries. Your reply is then added to the notification.
 - **Replies over the message limit** are split at word boundaries into up to 3 messages. Longer replies are not sent; a "Reply not sent" notification asks you to open the app.
 - **Mark as read** clears the unread count on the phone only. MeshCore has no read receipts, so nothing is sent over the mesh.
-- **Mute channel** (phone and watch) sets that channel to **Muted**, the same as choosing Muted from the bell icon in the channel chat. If the app no longer knows that channel, it only closes the notification.
+- **Mute channel** (phone and watch) sets that channel to **Muted**, the same as choosing Muted from the **Notifications** item in the channel chat menu. If the app no longer knows that channel, it only closes the notification.
 - If the radio is disconnected, the conversation is no longer on the radio, the radio reports a send error, or the app isn't running, a "Reply not sent" notification explains why. The reply is not queued. If a split reply fails partway, earlier parts may already have been sent.
 - Replies are sent as typed; composer translation is not applied.
 
@@ -62,7 +62,7 @@ The flag merges `android/app/src/androidAuto/` (the `com.google.android.gms.car.
 
 - New direct and channel messages appear on the car display and can be read aloud.
 - Reply by voice or with a suggested reply; replies follow the rules above (splitting, failure notifications, no translation).
-- Android Auto shows **Reply** and **Mark as read**. **Mute channel** is marked as a mute action, but Android Auto only documents reply and mark-as-read for messaging apps, so mute may not appear in the car; use the phone, a watch, or the bell icon.
+- Android Auto shows **Reply** and **Mark as read**. **Mute channel** is marked as a mute action, but Android Auto only documents reply and mark-as-read for messaging apps, so mute may not appear in the car; use the phone, a watch, or the **Notifications** item in the channel chat menu.
 - Setup: none beyond allowing MeshCore Open notifications. The app must be running with the radio connected, as for any notification.
 
 Limitations:
@@ -79,7 +79,7 @@ Tapping a direct or channel message notification opens that chat while a radio i
 
 ### Web
 
-The web client shows notifications in browsers with the Notification API and service workers. In a browser without them, the Notifications section in App Settings is hidden.
+The web client shows notifications in browsers with the Notification API and service workers. In a browser without them, the Notifications section in App Settings and the [per-channel notification controls](#per-channel-notification-modes) are hidden.
 
 - **Asking**: some browsers show their permission prompt only right after a tap, so the app never asks on connect. Tap **Turn on** in the card at the top of the Contacts and Channels lists, or turn on **Enable Notifications** in App Settings. The card appears once a radio is connected, while the browser has not been asked and Enable Notifications is on; **Turn on** or close hides it for good, and it also goes once permission is answered in App Settings.
 - **Blocked**: when the site is blocked, the browser cannot ask again. Enable Notifications stays off and says to allow notifications for this site in the browser settings.
@@ -135,8 +135,10 @@ Each channel supports three notification modes:
 
 Set the mode from:
 
-- The notifications icon in the channel chat app bar (tap to open the mode picker)
+- The **Notifications** item in the channel chat menu (⋮), which shows the current mode and opens the mode picker
 - Long-press a channel in the channels list → **Notification settings** → select mode
+
+The channels list shows the mode icon on channels that are not set to All messages. On web, in a browser that cannot show notifications, the menu item, the long-press row and the icon are hidden.
 
 The **Mute channel** notification action (Android and web) sets the channel to **Muted**; it cannot choose another mode.
 

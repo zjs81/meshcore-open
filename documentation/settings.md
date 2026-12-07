@@ -134,7 +134,7 @@ A dedicated sub-screen for app-level preferences (nothing here is sent to the de
 - **Channel message notifications**: New channel message alerts
 - **Advertisement notifications**: New node discovery alerts
 
-Individual channels can be muted from the channel chat bell icon, the channel list, or the channel notification. Replying from notifications, watches, and Android Auto is described in [Notifications](notifications.md).
+Individual channels can be muted from the **Notifications** item in the channel chat menu, the channel list, or the channel notification. Replying from notifications, watches, and Android Auto is described in [Notifications](notifications.md).
 
 ### Messaging
 - **Jump to Oldest Unread**: When opening a chat, scrolls to the oldest unread message instead of the newest
