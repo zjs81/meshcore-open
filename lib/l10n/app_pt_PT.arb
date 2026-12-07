@@ -805,7 +805,7 @@
   "chat_compressOutgoingMessages": "Comprimir mensagens enviadas",
   "chat_floodForced": "Flood (forçado)",
   "chat_directForced": "Direto (forçado)",
-  "chat_hopsForced": "{count} hops (forçado)",
+  "chat_hopsForced": "{count} {count, plural, =1{hop} other{hops}} (forçado)",
   "chat_floodAuto": "Flood (auto)",
   "chat_direct": "Direto",
   "chat_poiShared": "POI partilhado",

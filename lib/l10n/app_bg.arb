@@ -653,7 +653,7 @@
   "chat_compressOutgoingMessages": "Компресиране на изходящи съобщения",
   "chat_floodForced": "Flood (принудително)",
   "chat_directForced": "Директно (принудително)",
-  "chat_hopsForced": "{count} скока (принудително)",
+  "chat_hopsForced": "{count} {count, plural, =1{скок} other{скока}} (принудително)",
   "@chat_hopsForced": {
     "placeholders": {
       "count": {

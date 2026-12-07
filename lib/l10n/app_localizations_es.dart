@@ -3008,7 +3008,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count saltos (forzados)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'saltos (forzados)',
+      one: 'salto (forzado)',
+    );
+    return '$count $_temp0';
   }
 
   @override

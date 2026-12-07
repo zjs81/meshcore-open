@@ -1279,7 +1279,7 @@
   "chat_compressOutgoingMessages": "Komprimovat odchozí zprávy",
   "chat_floodForced": "Flood (vynuceno)",
   "chat_directForced": "Přímo (vynuceno)",
-  "chat_hopsForced": "{count} skoků (vynuceno)",
+  "chat_hopsForced": "{count} {count, plural, =1{skok} few{skoky} many{skoku} other{skoků}} (vynuceno)",
   "@chat_hopsForced": {
     "placeholders": {
       "count": {

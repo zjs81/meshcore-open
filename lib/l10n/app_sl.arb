@@ -645,7 +645,7 @@
   "chat_compressOutgoingMessages": "Stisnite izhodne sporočila",
   "chat_floodForced": "Flood (vsiljeno)",
   "chat_directForced": "Nezglašen (nasilje)",
-  "chat_hopsForced": "{count} skokov (vsiljeno)",
+  "chat_hopsForced": "{count} {count, plural, =1{skok} =2{skoka} few{skoki} other{skokov}} (vsiljeno)",
   "@chat_hopsForced": {
     "placeholders": {
       "count": {
