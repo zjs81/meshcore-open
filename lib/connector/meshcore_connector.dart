@@ -58,6 +58,7 @@ import 'meshcore_connector_usb.dart';
 import 'meshcore_connector_tcp.dart';
 import '../storage/bookmark_store.dart';
 import '../storage/channel_message_store.dart';
+import '../storage/history_archive.dart';
 import '../storage/channel_order_store.dart';
 import '../storage/channel_settings_store.dart';
 import '../storage/channel_region_store.dart';
@@ -1192,7 +1193,8 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   /// Reads a stored page once writes for its history have landed, and again
-  /// whenever the in-memory [window] or [archived] count moved during the read.
+  /// whenever the in-memory [window] or [archived] count moved, or a trim
+  /// removed stored entries, during the read.
   /// Returns null when [current] turns false, or when [older] history is
   /// requested and none is archived.
   Future<P?> _readSettledPage<M, P>({
@@ -1208,10 +1210,13 @@ class MeshCoreConnector extends ChangeNotifier {
       if (!current()) return null;
       final archivedBefore = archived();
       if (older && archivedBefore == 0) return null;
+      final trims = HistoryArchive.trims;
       final snapshot = List<M>.of(window());
       final page = await read(archivedBefore, snapshot);
       if (!current()) return null;
-      if (listEquals(snapshot, window()) && archivedBefore == archived()) {
+      if (listEquals(snapshot, window()) &&
+          archivedBefore == archived() &&
+          trims == HistoryArchive.trims) {
         return page;
       }
     }

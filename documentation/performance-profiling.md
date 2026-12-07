@@ -39,7 +39,19 @@ before heap inspection separate from collection pauses caused by diagnostics.
 
 Native apps store direct messages, channel messages, and route histories in
 `history_v1.db` in the application support directory. Small preferences remain
-in SharedPreferences. Web builds continue to use browser preferences.
+in SharedPreferences. Web builds continue to use browser preferences
+(localStorage), which Chromium and Firefox limit to 5,242,880 characters per
+origin for all preferences together. Once preferences pass 3.5 million
+characters (about 3.8 million once the plugin escapes them), the web app
+removes the oldest direct and channel messages across all chats, other
+radios' included, until 3 million or fewer remain; route histories and other
+preferences, such as chat backgrounds, are kept. When other preferences alone
+pass 3 million, no messages are removed and the storage can fill. It checks
+at startup, before any chat loads, and after each message save. Removed
+messages the app still holds in memory stay out of later saves and show until
+the app is reloaded. Safari and other WebKit browsers count a value with any
+character outside Latin-1, such as an emoji or a curly apostrophe, twice, so
+there storage can fill before the trim starts.
 
 The first launch after upgrading imports existing histories. The database has a
 schema version and a separate import version, so a completed import is skipped

@@ -45,6 +45,7 @@ import 'services/ui_view_state_service.dart';
 import 'services/chat_background_service.dart';
 import 'services/timeout_prediction_service.dart';
 import 'storage/prefs_manager.dart';
+import 'storage/history_archive.dart';
 import 'storage/history_store.dart';
 import 'theme/mesh_theme.dart';
 import 'utils/app_logger.dart';
@@ -215,6 +216,9 @@ void main() async {
     link: ConnectorChessLink(connector, settings: appSettingsService),
   );
 
+  // Web only: makes room under the browser's storage limit before any chat
+  // loads.
+  await HistoryArchive.trimOldest(HistoryStore.instance);
   await connector.restoreLastRadio();
 
   runApp(
