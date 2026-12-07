@@ -59,6 +59,7 @@ import '../widgets/chat_composer.dart';
 import '../widgets/chat_send_pipeline.dart';
 import '../widgets/chat_zoom_wrapper.dart';
 import '../widgets/message_bubble_frame.dart';
+import '../widgets/message_hover_actions.dart';
 import '../widgets/reaction_chips.dart';
 import '../widgets/right_click_menu_area.dart';
 import '../widgets/emoji_picker.dart';
@@ -1217,6 +1218,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     final textColor = colors.text;
     final metaColor = colors.meta;
     const bodyFontSize = 14.0;
+    final readOnly = isRadioReadOnly(context.read<MeshCoreConnector>());
 
     Widget buildTextContent() {
       return Row(
@@ -1272,302 +1274,318 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                   onSecondaryTapUp: PlatformInfo.usesDesktopInput
                       ? (_) => _showMessageActions(message)
                       : null,
-                  child: MessageBubbleFrame(
+                  child: MessageHoverActions(
                     isOutgoing: isOutgoing,
-                    isBookmarked: message.isBookmarked,
-                    compact: gifId != null,
-                    maxWidth: constraints.maxWidth,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (!isOutgoing) ...[
+                    onReply: readOnly ? null : () => _setReplyingTo(message),
+                    onMoreOptions: _selecting
+                        ? null
+                        : () => _showMessageActions(message),
+                    child: MessageBubbleFrame(
+                      isOutgoing: isOutgoing,
+                      isBookmarked: message.isBookmarked,
+                      compact: gifId != null,
+                      maxWidth: constraints.maxWidth,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (!isOutgoing) ...[
+                            Padding(
+                              padding: gifId != null
+                                  ? const EdgeInsets.only(
+                                      left: 8,
+                                      top: 4,
+                                      bottom: 4,
+                                    )
+                                  : EdgeInsets.zero,
+                              child: Text(
+                                message.senderName,
+                                style: TextStyle(
+                                  fontSize: 13 * textScale,
+                                  fontWeight: FontWeight.w700,
+                                  color: textColor,
+                                ),
+                              ),
+                            ),
+                            if (gifId == null) const SizedBox(height: 2),
+                          ],
+                          if (showFilterBanner)
+                            FilteredMessageBanner(
+                              reason: messageFilterReasonLabel(
+                                context.l10n,
+                                message.filterReason,
+                                message.filterDetail,
+                              ),
+                              color: textColor,
+                              textScale: textScale,
+                              onNotSpam: () => _markNotSpam(message),
+                              onHide: () => _hideFilteredMessage(message),
+                            ),
+                          if (message.replyToMessageId != null) ...[
+                            _buildReplyPreview(message, textScale),
+                            const SizedBox(height: 8),
+                          ],
+                          if (contactShare != null)
+                            SharedContactCard(
+                              share: contactShare,
+                              isOutgoing: isOutgoing,
+                              textScale: textScale,
+                              textColor: textColor,
+                              metaColor: textColor.withValues(alpha: 0.7),
+                            )
+                          else if (poi != null)
+                            _buildPoiMessage(
+                              context,
+                              poi,
+                              isOutgoing,
+                              textScale,
+                              message.senderName,
+                            )
+                          else if (gifId != null)
+                            Stack(
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: GifMessage(
+                                    url:
+                                        'https://media.giphy.com/media/$gifId/giphy.gif',
+                                    backgroundColor: Colors.transparent,
+                                    fallbackTextColor: textColor.withValues(
+                                      alpha: 0.7,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            )
+                          else if (urlImagesEnabled)
+                            MessageUrlImageFutureBuilder(
+                              messageId: message.messageId,
+                              text: message.text,
+                              publicGateway: publicIpfsGateway,
+                              builder: (context, snapshot) {
+                                final imageAttachment = snapshot.data;
+
+                                if (imageAttachment != null) {
+                                  return Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: 4,
+                                        ),
+                                        child: Align(
+                                          alignment: isOutgoing
+                                              ? Alignment.centerRight
+                                              : Alignment.centerLeft,
+                                          child: MessageUrlImagePreview(
+                                            imageUrl: imageAttachment,
+                                          ),
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 8),
+                                        child: TranslatedMessageContent(
+                                          displayText: translatedDisplayText,
+                                          originalText: originalDisplayText,
+                                          style: TextStyle(
+                                            color: textColor,
+                                            fontSize: bodyFontSize * textScale,
+                                          ),
+                                          originalStyle: TextStyle(
+                                            fontSize: bodyFontSize * textScale,
+                                            fontStyle: FontStyle.italic,
+                                            color: textColor.withValues(
+                                              alpha: 0.72,
+                                            ),
+                                          ),
+                                          backgroundColor: colors.background,
+                                          onSecondaryTap:
+                                              PlatformInfo.usesDesktopInput
+                                              ? () =>
+                                                    _showMessageActions(message)
+                                              : null,
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                }
+
+                                return buildTextContent();
+                              },
+                            )
+                          else
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (settingsService.settings.loadLinkImages &&
+                                    MessageUrlImageHelper.hasPotentialImageUrl(
+                                      message.text,
+                                    ))
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 4),
+                                    child: Text(
+                                      context.l10n.urlImage_possible,
+                                      style: TextStyle(
+                                        color: metaColor,
+                                        fontSize: 12 * textScale,
+                                      ),
+                                    ),
+                                  ),
+                                buildTextContent(),
+                              ],
+                            ),
+                          if (displayPath.isNotEmpty) ...[
+                            const SizedBox(height: 3),
+                            Padding(
+                              padding: gifId != null
+                                  ? const EdgeInsets.symmetric(horizontal: 8)
+                                  : EdgeInsets.zero,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _RouteRegionChips(
+                                    sameLine: regionOnHopsLine,
+                                    children: [
+                                      RouteChip(
+                                        isDirect:
+                                            (message.pathLength ?? -1) >= 0,
+                                        hops: displayHopCount,
+                                      ),
+                                      if (message.region?.isNotEmpty ?? false)
+                                        Padding(
+                                          padding: regionOnHopsLine
+                                              ? EdgeInsets.zero
+                                              : const EdgeInsets.only(top: 2),
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 6,
+                                              vertical: 2,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color:
+                                                  scheme.surfaceContainerHigh,
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                    MeshRadii.xs,
+                                                  ),
+                                              border: Border.all(
+                                                color: scheme.outlineVariant,
+                                              ),
+                                            ),
+                                            child: Text(
+                                              _displayRegion(message.region!),
+                                              style: MeshTheme.mono(
+                                                fontSize: 12 * textScale,
+                                                color: metaColor,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                  if (enableTracing) ...[
+                                    const SizedBox(width: 4),
+                                    Flexible(
+                                      child: Text(
+                                        context.l10n.channels_via(
+                                          _formatPathPrefixes(
+                                            displayPath,
+                                            displayPathHashWidth,
+                                          ),
+                                        ),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: MeshTheme.mono(
+                                          fontSize: 12 * textScale,
+                                          color: metaColor,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ],
+                          const SizedBox(height: 3),
                           Padding(
                             padding: gifId != null
                                 ? const EdgeInsets.only(
                                     left: 8,
-                                    top: 4,
+                                    right: 8,
                                     bottom: 4,
                                   )
                                 : EdgeInsets.zero,
-                            child: Text(
-                              message.senderName,
-                              style: TextStyle(
-                                fontSize: 13 * textScale,
-                                fontWeight: FontWeight.w700,
-                                color: textColor,
-                              ),
-                            ),
-                          ),
-                          if (gifId == null) const SizedBox(height: 2),
-                        ],
-                        if (showFilterBanner)
-                          FilteredMessageBanner(
-                            reason: messageFilterReasonLabel(
-                              context.l10n,
-                              message.filterReason,
-                              message.filterDetail,
-                            ),
-                            color: textColor,
-                            textScale: textScale,
-                            onNotSpam: () => _markNotSpam(message),
-                            onHide: () => _hideFilteredMessage(message),
-                          ),
-                        if (message.replyToMessageId != null) ...[
-                          _buildReplyPreview(message, textScale),
-                          const SizedBox(height: 8),
-                        ],
-                        if (contactShare != null)
-                          SharedContactCard(
-                            share: contactShare,
-                            isOutgoing: isOutgoing,
-                            textScale: textScale,
-                            textColor: textColor,
-                            metaColor: textColor.withValues(alpha: 0.7),
-                          )
-                        else if (poi != null)
-                          _buildPoiMessage(
-                            context,
-                            poi,
-                            isOutgoing,
-                            textScale,
-                            message.senderName,
-                          )
-                        else if (gifId != null)
-                          Stack(
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: GifMessage(
-                                  url:
-                                      'https://media.giphy.com/media/$gifId/giphy.gif',
-                                  backgroundColor: Colors.transparent,
-                                  fallbackTextColor: textColor.withValues(
-                                    alpha: 0.7,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          )
-                        else if (urlImagesEnabled)
-                          MessageUrlImageFutureBuilder(
-                            messageId: message.messageId,
-                            text: message.text,
-                            publicGateway: publicIpfsGateway,
-                            builder: (context, snapshot) {
-                              final imageAttachment = snapshot.data;
-
-                              if (imageAttachment != null) {
-                                return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 4,
-                                      ),
-                                      child: Align(
-                                        alignment: isOutgoing
-                                            ? Alignment.centerRight
-                                            : Alignment.centerLeft,
-                                        child: MessageUrlImagePreview(
-                                          imageUrl: imageAttachment,
-                                        ),
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.only(top: 8),
-                                      child: TranslatedMessageContent(
-                                        displayText: translatedDisplayText,
-                                        originalText: originalDisplayText,
-                                        style: TextStyle(
-                                          color: textColor,
-                                          fontSize: bodyFontSize * textScale,
-                                        ),
-                                        originalStyle: TextStyle(
-                                          fontSize: bodyFontSize * textScale,
-                                          fontStyle: FontStyle.italic,
-                                          color: textColor.withValues(
-                                            alpha: 0.72,
-                                          ),
-                                        ),
-                                        backgroundColor: colors.background,
-                                        onSecondaryTap:
-                                            PlatformInfo.usesDesktopInput
-                                            ? () => _showMessageActions(message)
-                                            : null,
-                                      ),
-                                    ),
-                                  ],
-                                );
-                              }
-
-                              return buildTextContent();
-                            },
-                          )
-                        else
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              if (settingsService.settings.loadLinkImages &&
-                                  MessageUrlImageHelper.hasPotentialImageUrl(
-                                    message.text,
-                                  ))
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 4),
-                                  child: Text(
-                                    context.l10n.urlImage_possible,
-                                    style: TextStyle(
-                                      color: metaColor,
-                                      fontSize: 12 * textScale,
-                                    ),
-                                  ),
-                                ),
-                              buildTextContent(),
-                            ],
-                          ),
-                        if (displayPath.isNotEmpty) ...[
-                          const SizedBox(height: 3),
-                          Padding(
-                            padding: gifId != null
-                                ? const EdgeInsets.symmetric(horizontal: 8)
-                                : EdgeInsets.zero,
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                            child: Wrap(
+                              spacing: 4,
+                              runSpacing: 2,
+                              crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
-                                _RouteRegionChips(
-                                  sameLine: regionOnHopsLine,
-                                  children: [
-                                    RouteChip(
-                                      isDirect: (message.pathLength ?? -1) >= 0,
-                                      hops: displayHopCount,
-                                    ),
-                                    if (message.region?.isNotEmpty ?? false)
-                                      Padding(
-                                        padding: regionOnHopsLine
-                                            ? EdgeInsets.zero
-                                            : const EdgeInsets.only(top: 2),
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 6,
-                                            vertical: 2,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: scheme.surfaceContainerHigh,
-                                            borderRadius: BorderRadius.circular(
-                                              MeshRadii.xs,
-                                            ),
-                                            border: Border.all(
-                                              color: scheme.outlineVariant,
-                                            ),
-                                          ),
-                                          child: Text(
-                                            _displayRegion(message.region!),
-                                            style: MeshTheme.mono(
-                                              fontSize: 12 * textScale,
-                                              color: metaColor,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                  ],
+                                Text(
+                                  formatChatTime(context, message.timestamp),
+                                  style: MeshTheme.mono(
+                                    fontSize: 12 * textScale,
+                                    color: metaColor,
+                                  ),
                                 ),
-                                if (enableTracing) ...[
-                                  const SizedBox(width: 4),
-                                  Flexible(
-                                    child: Text(
-                                      context.l10n.channels_via(
-                                        _formatPathPrefixes(
-                                          displayPath,
-                                          displayPathHashWidth,
-                                        ),
-                                      ),
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: MeshTheme.mono(
-                                        fontSize: 12 * textScale,
+                                if (message.hasFutureTimestamp)
+                                  FutureTimestampIndicator(
+                                    size: 16 * textScale,
+                                  ),
+                                if (showCompressionIndicator &&
+                                    message.isSmazCompressed)
+                                  CompressionIndicator(
+                                    size: 14 * textScale,
+                                    color: metaColor,
+                                  ),
+                                if (enableTracing &&
+                                    !isOutgoing &&
+                                    message.repeatCount > 0)
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.repeat,
+                                        size: 14 * textScale,
                                         color: metaColor,
                                       ),
-                                    ),
+                                      const SizedBox(width: 2),
+                                      Text(
+                                        '${message.repeatCount}',
+                                        style: MeshTheme.mono(
+                                          fontSize: 12 * textScale,
+                                          color: metaColor,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ],
+                                if (isOutgoing)
+                                  MessageStatusIcon(
+                                    size: 16 * textScale,
+                                    isAcked: false,
+                                    isChannel: true,
+                                    repeatCount: message.repeatCount,
+                                    resendProgress: context
+                                        .read<MeshCoreConnector>()
+                                        .channelResendProgress(
+                                          message.messageId,
+                                        ),
+                                    hopShortfall: context
+                                        .read<MeshCoreConnector>()
+                                        .channelHopShortfall(message.messageId),
+                                    isPending:
+                                        message.status ==
+                                        ChannelMessageStatus.pending,
+                                    isFailed:
+                                        message.status ==
+                                        ChannelMessageStatus.failed,
+                                    onColor: metaColor,
+                                  ),
                               ],
                             ),
                           ),
                         ],
-                        const SizedBox(height: 3),
-                        Padding(
-                          padding: gifId != null
-                              ? const EdgeInsets.only(
-                                  left: 8,
-                                  right: 8,
-                                  bottom: 4,
-                                )
-                              : EdgeInsets.zero,
-                          child: Wrap(
-                            spacing: 4,
-                            runSpacing: 2,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              Text(
-                                formatChatTime(context, message.timestamp),
-                                style: MeshTheme.mono(
-                                  fontSize: 12 * textScale,
-                                  color: metaColor,
-                                ),
-                              ),
-                              if (message.hasFutureTimestamp)
-                                FutureTimestampIndicator(size: 16 * textScale),
-                              if (showCompressionIndicator &&
-                                  message.isSmazCompressed)
-                                CompressionIndicator(
-                                  size: 14 * textScale,
-                                  color: metaColor,
-                                ),
-                              if (enableTracing &&
-                                  !isOutgoing &&
-                                  message.repeatCount > 0)
-                                Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      Icons.repeat,
-                                      size: 14 * textScale,
-                                      color: metaColor,
-                                    ),
-                                    const SizedBox(width: 2),
-                                    Text(
-                                      '${message.repeatCount}',
-                                      style: MeshTheme.mono(
-                                        fontSize: 12 * textScale,
-                                        color: metaColor,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              if (isOutgoing)
-                                MessageStatusIcon(
-                                  size: 16 * textScale,
-                                  isAcked: false,
-                                  isChannel: true,
-                                  repeatCount: message.repeatCount,
-                                  resendProgress: context
-                                      .read<MeshCoreConnector>()
-                                      .channelResendProgress(message.messageId),
-                                  hopShortfall: context
-                                      .read<MeshCoreConnector>()
-                                      .channelHopShortfall(message.messageId),
-                                  isPending:
-                                      message.status ==
-                                      ChannelMessageStatus.pending,
-                                  isFailed:
-                                      message.status ==
-                                      ChannelMessageStatus.failed,
-                                  onColor: metaColor,
-                                ),
-                            ],
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
@@ -1591,9 +1609,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     if (_selecting) {
       return _buildSelectableRow(message, messageBody);
     }
-    if (!isOutgoing &&
-        !PlatformInfo.isDesktop &&
-        !isRadioReadOnly(context.read<MeshCoreConnector>())) {
+    if (!isOutgoing && !PlatformInfo.isDesktop && !readOnly) {
       return _SwipeReplyBubble(
         maxSwipeOffset: maxSwipeOffset,
         replySwipeThreshold: replySwipeThreshold,
@@ -2458,90 +2474,97 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
             const SizedBox(width: 6),
           ],
           Flexible(
-            child: Container(
-              padding: const EdgeInsets.all(4),
-              decoration: BoxDecoration(
-                color: isOutgoing ? bubbleTheme.me : scheme.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(MeshRadii.lg),
-                border: Border.all(
+            child: MessageHoverActions(
+              isOutgoing: isOutgoing,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              onMoreOptions: _selecting ? null : () => _showImageActions(entry),
+              child: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
                   color: isOutgoing
-                      ? bubbleTheme.meBorder
-                      : scheme.outlineVariant,
-                  width: 1,
+                      ? bubbleTheme.me
+                      : scheme.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(MeshRadii.lg),
+                  border: Border.all(
+                    color: isOutgoing
+                        ? bubbleTheme.meBorder
+                        : scheme.outlineVariant,
+                    width: 1,
+                  ),
                 ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (!isOutgoing)
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (!isOutgoing)
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          left: 8,
+                          top: 4,
+                          bottom: 4,
+                        ),
+                        child: Text(
+                          _imageSenderLabel(entry),
+                          style: TextStyle(
+                            fontSize: 13 * textScale,
+                            fontWeight: FontWeight.w700,
+                            color: textColor,
+                          ),
+                        ),
+                      ),
+                    ReceivedImageMessage(
+                      streamId: entry.streamId,
+                      isOutgoing: isOutgoing,
+                      fallbackTextColor: textColor,
+                      // The placeholder's "no model installed" tap lands here.
+                      // `focusImageMessages` scrolls straight to the image block
+                      // — it sits below six other sections, so the plain screen
+                      // would open at the top with no sign of what was tapped for.
+                      onOpenCodecSettings: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              const AppSettingsScreen(focusImageMessages: true),
+                        ),
+                      ),
+                    ),
                     Padding(
                       padding: const EdgeInsets.only(
                         left: 8,
-                        top: 4,
+                        right: 8,
                         bottom: 4,
                       ),
-                      child: Text(
-                        _imageSenderLabel(entry),
-                        style: TextStyle(
-                          fontSize: 13 * textScale,
-                          fontWeight: FontWeight.w700,
-                          color: textColor,
-                        ),
-                      ),
-                    ),
-                  ReceivedImageMessage(
-                    streamId: entry.streamId,
-                    isOutgoing: isOutgoing,
-                    fallbackTextColor: textColor,
-                    // The placeholder's "no model installed" tap lands here.
-                    // `focusImageMessages` scrolls straight to the image block
-                    // — it sits below six other sections, so the plain screen
-                    // would open at the top with no sign of what was tapped for.
-                    onOpenCodecSettings: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) =>
-                            const AppSettingsScreen(focusImageMessages: true),
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(
-                      left: 8,
-                      right: 8,
-                      bottom: 4,
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          formatChatTime(context, entry.firstSeen),
-                          style: MeshTheme.mono(
-                            fontSize: 12 * textScale,
-                            color: metaColor,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            formatChatTime(context, entry.firstSeen),
+                            style: MeshTheme.mono(
+                              fontSize: 12 * textScale,
+                              color: metaColor,
+                            ),
                           ),
-                        ),
-                        if (isOutgoing) ...[
-                          const SizedBox(width: 4),
-                          // Same status as channel text: repeats heard, here
-                          // for the least-heard data chunk.
-                          MessageStatusIcon(
-                            size: 16 * textScale,
-                            isAcked: false,
-                            isChannel: true,
-                            repeatCount: entry.minDataChunkEchoes ?? 0,
-                            resendProgress: context
-                                .watch<MeshCoreConnector>()
-                                .imageResendProgress(
-                                  entry.channelIndex,
-                                  entry.imgId,
-                                ),
-                            onColor: metaColor,
-                          ),
+                          if (isOutgoing) ...[
+                            const SizedBox(width: 4),
+                            // Same status as channel text: repeats heard, here
+                            // for the least-heard data chunk.
+                            MessageStatusIcon(
+                              size: 16 * textScale,
+                              isAcked: false,
+                              isChannel: true,
+                              repeatCount: entry.minDataChunkEchoes ?? 0,
+                              resendProgress: context
+                                  .watch<MeshCoreConnector>()
+                                  .imageResendProgress(
+                                    entry.channelIndex,
+                                    entry.imgId,
+                                  ),
+                              onColor: metaColor,
+                            ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

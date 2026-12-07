@@ -120,6 +120,7 @@ The app bar overflow menu (⋮) has **Filter messages in this channel** (shown w
 - **Mobile**: Swipe an **incoming** message left to trigger reply (with haptic feedback). You cannot swipe your own outgoing messages. Swipe reply is not available in the desktop apps.
 - **Desktop browser**: Drag an incoming message left with the mouse from the sender name, timestamp row or avatar to reply; a drag over the message text selects it.
 - **All platforms**: Long-press → "Reply"
+- **With a mouse, trackpad or hovering pen** (any platform): point at a message, incoming or your own, and click the **Reply** button beside it. Hidden while offline, on image messages and when there is no room beside the bubble; see [buttons beside a message](chat-and-messaging.md#buttons-beside-a-message)
 - Reply banner appears above the input bar with the quoted message (tap X to cancel)
 - A known original region is selected for the reply by default. Tap the region chip to cross it out and use the channel’s effective region instead. This temporary choice does not change channel settings; see [reply regions](regions.md#reply-using-the-original-region).
 - Sent replies are prefixed `@[{senderName}] {text}`
@@ -127,7 +128,7 @@ The app bar overflow menu (⋮) has **Filter messages in this channel** (shown w
 
 ### Message Path Viewing
 
-- **All platforms**: Long-press (or right-click in a desktop app or desktop browser) a message bubble → "Path"
+- **All platforms**: Long-press a message bubble (or right-click it in a desktop app or desktop browser, or click **More options** beside it with a mouse) then "Path"
 - Opens the Channel Message Path Screen (see [Additional Features](additional-features.md))
 
 ### Channel Auto-Resend

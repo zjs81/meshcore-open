@@ -180,6 +180,10 @@ Long-pressing directly on a detected GPS coordinate opens the coordinate action 
 
 In a desktop app, or in a desktop browser on macOS, Windows or Linux whose main pointer is a mouse or trackpad (not an Android tablet showing desktop sites), message text can be selected with the mouse and copied with Cmd+C or Ctrl+C. In a desktop browser, right-click does what a long-press does on messages, contacts, channels, routes, the maps and the BLE debug log; text fields, empty space and selected message text keep the browser's menu. On a touchscreen computer, a long-press on message text selects a word; long-press the sender name or timestamp for the menu.
 
+### Buttons Beside a Message
+
+On any platform, a mouse, trackpad or hovering pen over a message shows round buttons beside its bubble: **Reply** on channel text messages, yours included, and **More options**, which opens the message menu. Direct chats, rooms, image messages and channels while offline get More options only. Each message shows what fits beside its own bubble: both, More options only, or none; in a desktop app or desktop browser a long bubble narrows instead to keep More options. Touch and Tab never show them, and they hide while dragging and selecting. Screen readers reach them after each message in the desktop apps and all browsers; the phone apps are unchanged.
+
 ## Selecting Several Messages
 
 Channel, direct and room chats share the same multi-select. Choose **Select messages** in the message menu; while selecting, tapping or long-pressing any message toggles it (it shows as selected immediately, with no double-tap delay) and the back button clears the selection. Chat-text double-tap-to-reset-zoom is turned off while selecting.
