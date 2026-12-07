@@ -46,17 +46,28 @@ static void my_application_activate(GApplication* application) {
   if (use_header_bar) {
     GtkHeaderBar* header_bar = GTK_HEADER_BAR(gtk_header_bar_new());
     gtk_widget_show(GTK_WIDGET(header_bar));
-    gtk_header_bar_set_title(header_bar, "meshcore_open");
+    gtk_header_bar_set_title(header_bar, "MeshCore Open");
     gtk_header_bar_set_show_close_button(header_bar, TRUE);
     gtk_window_set_titlebar(window, GTK_WIDGET(header_bar));
   } else {
-    gtk_window_set_title(window, "meshcore_open");
+    gtk_window_set_title(window, "MeshCore Open");
   }
 
   gtk_window_set_default_size(window, 1280, 720);
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
   fl_dart_project_set_dart_entrypoint_arguments(project, self->dart_entrypoint_arguments);
+
+  // X11 shows this icon; Wayland takes the icon from the .desktop file. GDK
+  // drops the 1024 px picture on X11, so it is loaded at 256 px.
+  g_autofree gchar* icon_path =
+      g_build_filename(fl_dart_project_get_assets_path(project), "assets",
+                       "images", "mesh-icon.png", nullptr);
+  g_autoptr(GdkPixbuf) icon =
+      gdk_pixbuf_new_from_file_at_size(icon_path, 256, 256, nullptr);
+  if (icon != nullptr) {
+    gtk_window_set_icon(window, icon);
+  }
 
   FlView* view = fl_view_new(project);
   GdkRGBA background_color;
