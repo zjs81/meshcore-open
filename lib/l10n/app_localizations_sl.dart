@@ -3640,8 +3640,7 @@ class AppLocalizationsSl extends AppLocalizations {
   String get login_savePassword => 'Shrani geslo';
 
   @override
-  String get login_savePasswordSubtitle =>
-      'Geslo bo shranjeno varno na tem pripravem.';
+  String get login_savePasswordSubtitle => 'Geslo bo shranjeno v tej napravi';
 
   @override
   String get login_repeaterDescription =>

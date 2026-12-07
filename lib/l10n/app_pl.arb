@@ -933,7 +933,7 @@
   "login_password": "Hasło",
   "login_enterPassword": "Wprowadź hasło",
   "login_savePassword": "Zapisz hasło",
-  "login_savePasswordSubtitle": "Hasło będzie bezpiecznie przechowywane na tym urządzeniu.",
+  "login_savePasswordSubtitle": "Hasło zostanie zapisane na tym urządzeniu",
   "login_repeaterDescription": "Wprowadź hasło do przekaźnika, aby uzyskać dostęp do ustawień i stanu.",
   "login_roomDescription": "Wprowadź hasło do pokoju, aby uzyskać dostęp do ustawień i statusu.",
   "login_routing": "Trasowanie",

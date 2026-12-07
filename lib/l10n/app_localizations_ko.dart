@@ -3481,7 +3481,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get login_savePassword => '비밀번호 저장';
 
   @override
-  String get login_savePasswordSubtitle => '비밀번호는 이 장치에 안전하게 저장됩니다.';
+  String get login_savePasswordSubtitle => '비밀번호는 이 장치에 저장됩니다';
 
   @override
   String get login_repeaterDescription => '반복기 비밀번호를 입력하여 설정 및 상태를 확인하십시오.';

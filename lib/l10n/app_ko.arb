@@ -1087,7 +1087,7 @@
   "login_password": "비밀번호",
   "login_enterPassword": "비밀번호를 입력하세요",
   "login_savePassword": "비밀번호 저장",
-  "login_savePasswordSubtitle": "비밀번호는 이 장치에 안전하게 저장됩니다.",
+  "login_savePasswordSubtitle": "비밀번호는 이 장치에 저장됩니다",
   "login_repeaterDescription": "반복기 비밀번호를 입력하여 설정 및 상태를 확인하십시오.",
   "login_roomDescription": "설정 및 상태에 액세스하려면 방 비밀번호를 입력하세요.",
   "login_routing": "라우팅",

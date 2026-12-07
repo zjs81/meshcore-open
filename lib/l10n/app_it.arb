@@ -982,7 +982,7 @@
   "login_password": "Password",
   "login_enterPassword": "Inserisci password",
   "login_savePassword": "Salva password",
-  "login_savePasswordSubtitle": "La password verrà memorizzata in modo sicuro su questo dispositivo.",
+  "login_savePasswordSubtitle": "La password verrà salvata su questo dispositivo",
   "login_repeaterDescription": "Inserisci la password del ripetitore per accedere alle impostazioni e allo stato.",
   "login_roomDescription": "Inserisci la password della stanza per accedere alle impostazioni e allo stato.",
   "login_routing": "Instradamento",

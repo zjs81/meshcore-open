@@ -3620,7 +3620,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Het wachtwoord wordt veilig op dit apparaat opgeslagen.';
+      'Het wachtwoord wordt op dit apparaat opgeslagen';
 
   @override
   String get login_repeaterDescription =>

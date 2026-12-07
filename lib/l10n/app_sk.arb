@@ -932,7 +932,7 @@
   "login_password": "Heslo",
   "login_enterPassword": "Zadajte heslo",
   "login_savePassword": "Uložiť heslo",
-  "login_savePasswordSubtitle": "Heslo bude bezpečne uložené na tomto zariadení.",
+  "login_savePasswordSubtitle": "Heslo bude uložené na tomto zariadení",
   "login_repeaterDescription": "Zadajte heslo opakovača, aby ste získali prístup k nastaveniam a stavu.",
   "login_roomDescription": "Zadajte heslo do miestnosti na prístup k nastaveniam a stavu.",
   "login_routing": "Rútiace",

@@ -1971,7 +1971,7 @@
   "login_showPassword": "Show password",
   "login_hidePassword": "Hide password",
   "login_savePassword": "Save password",
-  "login_savePasswordSubtitle": "Password will be stored securely on this device",
+  "login_savePasswordSubtitle": "Password will be saved on this device",
   "login_repeaterDescription": "The admin password unlocks settings and the CLI. A guest password (or blank) shows status only.",
   "login_roomDescription": "Enter the room password for guest or admin access.",
   "login_advanced": "Advanced",

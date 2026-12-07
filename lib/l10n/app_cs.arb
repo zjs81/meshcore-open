@@ -1599,7 +1599,7 @@
   "login_showPassword": "Zobrazit heslo",
   "login_hidePassword": "Skrýt heslo",
   "login_savePassword": "Uložit heslo",
-  "login_savePasswordSubtitle": "Heslo bude bezpečně uloženo v tomto zařízení",
+  "login_savePasswordSubtitle": "Heslo bude uloženo v tomto zařízení",
   "login_repeaterDescription": "Heslo správce odemkne nastavení a CLI. Heslo hosta (nebo prázdné) zobrazí pouze stav.",
   "login_roomDescription": "Zadejte heslo k room pro přístup hosta nebo správce.",
   "login_advanced": "Pokročilé",

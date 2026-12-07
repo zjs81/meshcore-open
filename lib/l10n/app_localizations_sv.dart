@@ -3598,8 +3598,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get login_savePassword => 'Spara lösenord';
 
   @override
-  String get login_savePasswordSubtitle =>
-      'Lösenord kommer att lagras säkert på enheten.';
+  String get login_savePasswordSubtitle => 'Lösenordet sparas på enheten';
 
   @override
   String get login_repeaterDescription =>

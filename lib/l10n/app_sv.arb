@@ -916,7 +916,7 @@
   "login_password": "Lösenord",
   "login_enterPassword": "Ange lösenord",
   "login_savePassword": "Spara lösenord",
-  "login_savePasswordSubtitle": "Lösenord kommer att lagras säkert på enheten.",
+  "login_savePasswordSubtitle": "Lösenordet sparas på enheten",
   "login_repeaterDescription": "Ange repeaterns lösenord för gäst- eller administratörsåtkomst.",
   "login_roomDescription": "Ange rummets lösenord för att komma åt inställningar och status.",
   "login_routing": "Ruttning",

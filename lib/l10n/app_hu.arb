@@ -1138,7 +1138,7 @@
   "login_password": "Jelszó",
   "login_enterPassword": "Adja meg a jelszót",
   "login_savePassword": "Jelszó mentése",
-  "login_savePasswordSubtitle": "A jelszó biztonságosan lesz tárolva ezen az eszközön",
+  "login_savePasswordSubtitle": "A jelszó el lesz mentve ezen az eszközön",
   "login_repeaterDescription": "Az adminisztrátori jelszó feloldja a beállításokat és a CLI-t. A vendégjelszó (vagy üresen hagyva) csak az állapotot mutatja.",
   "login_roomDescription": "Adja meg a szoba jelszavát a vendég vagy adminisztrátori hozzáféréshez.",
   "login_routing": "Útválasztás",

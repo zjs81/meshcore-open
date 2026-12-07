@@ -933,7 +933,7 @@
   "login_password": "Пароль",
   "login_enterPassword": "Введіть пароль",
   "login_savePassword": "Зберегти пароль",
-  "login_savePasswordSubtitle": "Пароль буде надійно збережено на цьому пристрої.",
+  "login_savePasswordSubtitle": "Пароль буде збережено на цьому пристрої",
   "login_repeaterDescription": "Введіть пароль ретранслятора для доступу до налаштувань та статусу.",
   "login_roomDescription": "Введіть пароль кімнати для доступу до налаштувань та статусу.",
   "login_routing": "Маршрутизація",
