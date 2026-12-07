@@ -85,6 +85,43 @@ void main() {
     expect(finished, isTrue);
   });
 
+  test('flushKey waits only for writes to that key', () async {
+    final writes = CoalescedWrites(delay: const Duration(days: 1));
+    addTearDown(writes.dispose);
+    final first = Completer<void>();
+    final second = Completer<void>();
+    final unrelated = Completer<void>();
+    writes.schedule('conversation:a', () => first.future);
+    writes.schedule('conversation:b', () => unrelated.future);
+    final flushAll = writes.flush();
+
+    var discoverySaved = false;
+    writes.schedule('discovered', () async => discoverySaved = true);
+    var latestStarted = false;
+    writes.schedule('conversation:a', () {
+      latestStarted = true;
+      return second.future;
+    });
+    var finished = false;
+    final flushConversation = writes.flushKey('conversation:a').then((_) {
+      finished = true;
+    });
+    expect(latestStarted, isTrue);
+
+    second.complete();
+    await _wait(0);
+    expect(finished, isFalse);
+
+    first.complete();
+    await _wait(0);
+    expect(finished, isTrue);
+    expect(discoverySaved, isFalse);
+
+    unrelated.complete();
+    await Future.wait([flushAll, flushConversation, writes.flush()]);
+    expect(discoverySaved, isTrue);
+  });
+
   test(
     'a later flush waits for both existing and newly queued writes',
     () async {
