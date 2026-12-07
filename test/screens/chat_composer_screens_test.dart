@@ -29,6 +29,7 @@ import 'package:meshcore_open/services/translation_service.dart';
 import 'package:meshcore_open/services/ui_view_state_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
+import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/chat_background.dart';
 import 'package:meshcore_open/widgets/chat_composer.dart';
 import 'package:meshcore_open/widgets/message_bubble_frame.dart';
@@ -111,6 +112,37 @@ void main() {
     expect(quote, findsNothing);
     await _tearDown(tester);
   });
+
+  for (final isWeb in [false, true]) {
+    testWidgets('channel chat ${isWeb ? 'has no' : 'offers the'} image action '
+        '${isWeb ? 'on web' : 'in the apps'}', (tester) async {
+      final (connector, providers) = _shared ??= await _connect(tester);
+      PlatformInfo.debugIsWebOverride = isWeb;
+      addTearDown(() => PlatformInfo.debugIsWebOverride = null);
+      await _pump(
+        tester,
+        providers,
+        ChannelChatScreen(channel: connector.channels[0]),
+      );
+      final settings = tester
+          .element(find.byType(ChannelChatScreen))
+          .read<AppSettingsService>();
+      await tester.runAsync(() => settings.setImageMessagesEnabled(true));
+      addTearDown(
+        () => tester.runAsync(() => settings.setImageMessagesEnabled(false)),
+      );
+      await _settle(tester);
+
+      await tester.tap(find.byTooltip(_l10n.chat_selectSendAction));
+      await _settle(tester);
+      expect(find.text(_l10n.chat_sendGif), findsOneWidget);
+      expect(
+        find.text(_l10n.chat_sendImageLora),
+        isWeb ? findsNothing : findsOneWidget,
+      );
+      await _tearDown(tester);
+    });
+  }
 }
 
 Future<void> _pump(

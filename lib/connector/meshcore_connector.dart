@@ -9074,6 +9074,8 @@ class MeshCoreConnector extends ChangeNotifier {
   /// not 0xAE1C — or that arrive before an [ImageChunkTransport] is installed —
   /// are ignored without disturbing any other behaviour.
   void _handleIncomingChannelData(Uint8List frame) {
+    // Web: the image model is too big for a browser (image-messages.md).
+    if (PlatformInfo.isWeb) return;
     // Anchor the post-RX backoff for our own next channel send, exactly as
     // _handleIncomingChannelMessage does.
     _lastChannelMsgRxTime = DateTime.now();

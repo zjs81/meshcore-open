@@ -2869,9 +2869,12 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                 c.isChannelCyr2LatEnabled(widget.channel.index),
           ),
         );
-    final showImageAction = context.select<AppSettingsService, bool>(
-      (s) => s.settings.imageMessagesEnabled,
-    );
+    // Web: the image model is too big for a browser (image-messages.md).
+    final showImageAction =
+        context.select<AppSettingsService, bool>(
+          (s) => s.settings.imageMessagesEnabled,
+        ) &&
+        !PlatformInfo.isWeb;
     final showIpfsAction = context.select<AppSettingsService, bool>(
       (s) => s.settings.uploadIpfsEndpoint.trim().isNotEmpty,
     );
