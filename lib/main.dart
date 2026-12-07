@@ -539,6 +539,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
             locale: _localeFromSetting(
               settingsService.settings.languageOverride,
             ),
+            localeListResolutionCallback: resolveAppLocale,
             theme: customTheme != null
                 ? MeshTheme.fromCustom(customTheme)
                 : MeshTheme.light(),
