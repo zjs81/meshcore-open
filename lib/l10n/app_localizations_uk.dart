@@ -9046,4 +9046,87 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Щоб спілкуватися з кимось напряму, ви обоє маєте бути в контактах одне одного.';
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Прошивка та інформація про оператора';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Інформація про оператора';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Версію прошивки скопійовано';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Інформацію про оператора скопійовано';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed =>
+      'Немає відповіді від ретранслятора';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Прошивка цього ретранслятора не повідомляє версію та інформацію про оператора. Потрібна v1.12 або новіша.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Відомості для адміністратора';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Запитуються лише після торкання';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Торкніться, щоб завантажити';
+
+  @override
+  String get repeaterInfo_lastReset => 'Останній перезапуск';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Вимкнення: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Немає в цій прошивці';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Недоступно на цій платі';
+
+  @override
+  String get repeaterInfo_power => 'Живлення';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Сонячна панель: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Зовнішнє: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Заряджання: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: немає відповіді';
+  }
+
+  @override
+  String get common_yes => 'Так';
+
+  @override
+  String get common_no => 'Ні';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Не задана';
 }

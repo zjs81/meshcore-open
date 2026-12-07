@@ -8615,4 +8615,83 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get shareContact_info =>
       '누군가와 직접 채팅하려면 상대방의 연락처에 내가 있고 내 연락처에도 상대방이 있어야 합니다.';
+
+  @override
+  String get repeater_deviceInfoSubtitle => '펌웨어 및 운영자 정보';
+
+  @override
+  String get repeaterInfo_operatorInfo => '운영자 정보';
+
+  @override
+  String get repeaterInfo_firmwareCopied => '펌웨어 버전이 복사되었습니다';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied => '운영자 정보가 복사되었습니다';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => '리피터에서 응답이 없습니다';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      '이 리피터의 펌웨어는 버전이나 운영자 정보를 제공하지 않습니다. v1.12 이상이 필요합니다.';
+
+  @override
+  String get repeaterInfo_adminDetails => '관리자 세부 정보';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription => '탭한 항목만 요청합니다';
+
+  @override
+  String get repeaterInfo_tapToLoad => '탭하여 불러오기';
+
+  @override
+  String get repeaterInfo_lastReset => '마지막 리셋';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return '종료: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => '이 펌웨어에서 지원 안 됨';
+
+  @override
+  String get repeaterInfo_notOnBoard => '이 보드에서 사용할 수 없음';
+
+  @override
+  String get repeaterInfo_power => '전원';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return '태양광: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return '외부 전원: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return '충전: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: 응답 없음';
+  }
+
+  @override
+  String get common_yes => '예';
+
+  @override
+  String get common_no => '아니요';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => '설정 안 됨';
 }

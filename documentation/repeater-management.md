@@ -2,7 +2,7 @@
 
 ## Overview
 
-Repeater Management provides tools for administering MeshCore repeater and room server nodes. It includes device status monitoring, CLI access, telemetry reading, neighbor discovery, and remote configuration.
+Repeater Management provides tools for administering MeshCore repeater and room server nodes. It includes device info, device status monitoring, CLI access, telemetry reading, neighbor discovery, and remote configuration.
 
 ## How to Access
 
@@ -33,13 +33,32 @@ The central management screen showing:
 
 | Card | Destination | Visibility |
 |---|---|---|
+| Device Info | Repeater Device Info Screen | All users on repeaters; admins on rooms |
 | Status | Repeater Status Screen | All users |
 | Telemetry | Telemetry Screen | All users |
 | Neighbors | Neighbors Screen | All users |
 | CLI | Repeater CLI Screen | Admin only |
 | Settings | Repeater Settings Screen | Admin only |
 
-The battery chemistry selector and CLI/Settings cards are hidden from guest users.
+The battery chemistry selector and CLI/Settings cards are hidden from guest users. Rooms share their firmware and operator info only with admins, so the Device Info card is hidden from room guests.
+
+---
+
+## Repeater Device Info
+
+### What the User Sees
+
+- **Header card**: name, node type, role chip (Admin or Guest) and path chip. Under it, the public key row opens Share Contact (QR code for the repeater, Copy Key, Share), and the location row (when the repeater's location is known) opens the Location page: the map, ready to pan and zoom, with the name, the coordinates, Copy and Open in maps under it
+- **Device**: Firmware and Operator Info, each with a copy button. Operator Info is left out when the repeater has none
+- **Admin Details** (admins only): Model, Build Date, Last Reset (with the shutdown reason on nRF52 boards) and Power (USB, solar, external power and charging, Yes or No as the board reports them; USB or solar is left out when the board can't detect it, a board that can't detect external power or charging reports No, and the battery is on Status). Each value says "Tap to load" until tapped
+
+### Key Interactions
+
+- Repeaters on firmware v1.12 or newer (firmware level 2 in the login reply) are asked for their firmware and operator info once per login (`REQ_TYPE_GET_OWNER_INFO`, any login). Once the page has shown them, opening it again in the same login sends nothing. Refresh in the app bar asks again. Older repeaters are never asked: guests see that they need v1.12 or newer, and admins get Firmware and Operator Info as taps, as on rooms
+- Admin values are fetched only when tapped, one CLI command per tap: `board`, `ver`, `get pwrmgt.bootreason` and `power` (v1.18+). A loaded value shows a refresh icon; tapping it asks again for that value alone. Firmware that doesn't know a command shows "Not on this firmware"; boards that can't tell the reset reason show "Not available on this board"
+- Rooms have no owner info request, so for room admins Firmware and Operator Info are taps too (`ver`, `get owner.info`); one `ver` reply fills Firmware and Build Date
+- Admin values can't be tapped while the firmware and operator info request is out, so the radio's send confirmations for the two can't be mixed up. When a room or older repeater has no operator info, the cell shows "Not set"
+- Values are kept until the next login. No reply: an error card with Retry while nothing is shown yet, otherwise a snackbar (a failed refresh or admin value keeps what is already shown; a value not loaded yet goes back to "Tap to load")
 
 ---
 
