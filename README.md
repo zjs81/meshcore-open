@@ -315,6 +315,8 @@ Then serve `build/web/` from your own host. See [install/web](https://meshcoreop
 
 With `--no-web-resources-cdn` the app loads its rendering engine and the Roboto font from your host instead of Google's CDN. Emoji and scripts the bundled fonts lack, such as Chinese, Japanese, Korean, Arabic or Thai, still use fallback fonts from `fonts.gstatic.com` (see [troubleshooting](documentation/troubleshooting.md#text-shows-as-boxes-in-the-browser)).
 
+In browsers without a built-in QR code reader, such as Firefox, the QR scanners use the zxing-wasm decoder from `web/zxing-wasm/` (see its [README](web/zxing-wasm/README.md)), served from your host instead of jsDelivr. They work without internet access as long as your host is reachable, or once the decoder has loaded or is cached.
+
 ### Building for Release
 
 **Android APK:**

@@ -27,6 +27,10 @@ import 'empty_state.dart';
 /// Size of the square scan window cut out of the overlay.
 const double _scanWindowSize = 250;
 
+/// The web app's copy of the zxing-wasm decoder (web/zxing-wasm/), relative
+/// to the page's base href. Browsers without BarcodeDetector use it.
+const String zxingWasmScriptUrl = 'zxing-wasm/3.1.6/index.js';
+
 /// Full-screen spinner shown in place of the scanner while a scanned code is
 /// being processed (stops the camera and prevents duplicate detections).
 class QrScannerProcessingBody extends StatelessWidget {
@@ -255,6 +259,12 @@ class _QrScannerWidgetState extends State<QrScannerWidget>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // Load the decoder from the app's own host, not jsDelivr.
+    if (PlatformInfo.isWeb) {
+      MobileScannerPlatform.instance.setBarcodeLibraryScriptUrl(
+        zxingWasmScriptUrl,
+      );
+    }
     _controller = MobileScannerController(
       detectionSpeed: DetectionSpeed.normal,
       facing: CameraFacing.back,
