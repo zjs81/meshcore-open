@@ -11,6 +11,7 @@ import 'package:meshcore_open/services/network_map/network_map_upload_service.da
 import 'package:meshcore_open/services/translation_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
+import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/image_codec_models_section.dart';
 import 'package:meshcore_open/widgets/settings_reveal.dart';
 import 'package:provider/provider.dart';
@@ -213,6 +214,62 @@ void main() {
       expect(find.text(spec.label), findsNothing);
     },
   );
+
+  testWidgets('AppSettingsScreen hides the image message switch and model on '
+      'web', (tester) async {
+    PlatformInfo.debugIsWebOverride = true;
+    addTearDown(() => PlatformInfo.debugIsWebOverride = null);
+    final settings = AppSettingsService();
+    await settings.loadSettings();
+    await settings.setImageMessagesEnabled(true);
+    final connector = MeshCoreConnector();
+    final translation = TranslationService(settings);
+    final codec = ImageCodecService(
+      settings,
+      settingsStore: InMemoryImageCodecSettingsStore(
+        const ImageCodecPreferences(enabled: true),
+      ),
+    );
+    final uploads = NetworkMapUploadService(
+      connector: connector,
+      settings: settings,
+    );
+    addTearDown(connector.dispose);
+    addTearDown(translation.dispose);
+    addTearDown(codec.dispose);
+    addTearDown(uploads.dispose);
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: settings),
+          ChangeNotifierProvider.value(value: connector),
+          ChangeNotifierProvider.value(value: translation),
+          ChangeNotifierProvider.value(value: codec),
+          ChangeNotifierProvider.value(value: uploads),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const AppSettingsScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(AppSettingsScreen)),
+    );
+    await tester.scrollUntilVisible(
+      find.text(l10n.appSettings_ipfsImageLinks),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(l10n.imageMessages_enableTitle), findsNothing);
+    expect(find.byType(ImageCodecModelsSection), findsNothing);
+  });
 
   for (final scale in [1.3, 2.0]) {
     testWidgets(
