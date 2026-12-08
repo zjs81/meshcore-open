@@ -8,7 +8,7 @@ MeshCore Open is a cross-platform application for communicating with MeshCore Lo
 
 **Website:** [meshcoreopen.org](https://meshcoreopen.org/) · **Network map:** [map.meshcoreopen.org](https://map.meshcoreopen.org/)
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/zjs81/meshcore-open">
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.meshcore.meshcore_open%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fzjs81%2Fmeshcore-open%22%2C%22author%22%3A%22zjs81%22%2C%22name%22%3A%22MeshCore%20Open%22%7D">
         <img src="assets/badges/badge_obtainium.png" height="80" align="center" alt="Get it on Obtainium"/>
 </a>
 
