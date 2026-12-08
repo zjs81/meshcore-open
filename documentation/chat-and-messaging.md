@@ -53,7 +53,7 @@ The composer is a rounded bubble at the bottom of the chat with one round button
 - **Byte counter**: appears in the bottom-right of the bubble once a message passes 70 % of the limit, and turns red near the limit
 - **Translation button** (inside the bubble, right): Shown only when translation is enabled in App Settings. Tap to configure outgoing-message translation language and on/off toggle.
 - **Reply preview**: In channel chat, replying shows the quoted message at the top of the bubble with a **✕** to cancel and, when the original had a region, the region chip
-- On desktop: Enter/Numpad Enter also submits
+- With a hardware keyboard (browsers, desktop apps, iPhone and iPad): Enter or Numpad Enter sends, Shift+Enter starts a new line. In the Android app, Enter and Shift+Enter both start a new line
 - When a GIF is selected, the bubble shows a GIF preview with a remove button; Enter sends it
 - With no radio connected, the bubble says so and a **Connect** button takes the place of the round button
 

@@ -191,6 +191,7 @@ Icon sizes in use: 24 for tile and banner icons, 20 for menu icons and small act
 - One round button beside the bubble, 44 drawn in a 48 touch target: `+` (the action menu) while the field is empty, Send in `primary` once there is text. The swap fades and scales for 150 ms, instantly when `MediaQuery.disableAnimations` is set.
 - Offline, `OfflineComposerBar` uses the same panel, bubble and height, with Connect in place of the round button (below the bubble on narrow or large-text layouts). `ConnectButton` itself shows the "Reconnecting…" chip (spinner and label, or the spinner alone in a narrow app bar, on a `surfaceContainerHigh` pill, readable over a chat background) while a connect or an automatic reconnect is under way, in the app bar and in this bar alike.
 - Full-width strips that are not part of the draft (image send progress) go in `header`, above the bubble.
+- Keys: the field keeps `TextInputAction.send` (the soft keyboard's Send key). Hardware keyboards on web, the desktop apps and iOS run that action on Enter and also on Shift+Enter, so `onSubmitted` adds a new line instead while `HardwareKeyboard.instance.isShiftPressed`.
 
 ### Reveal on enable
 
