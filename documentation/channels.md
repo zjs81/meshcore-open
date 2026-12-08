@@ -65,7 +65,7 @@ Name limits count the `#` and any community prefix, so the name stored on the ra
 |---|---|
 | Mark as read | Clears the channel's unread count and notification; a snackbar offers **Undo**, which brings the count back. Disabled while the channel has no unread messages |
 | Edit | Change name, PSK (with a dice icon to generate a random PSK), or "Enable URL images" toggle (previews image links; requires internet). Compression is chosen inside the channel chat (see below) |
-| Mute / Unmute | Toggle push notification suppression for this channel |
+| Notification settings | Choose all messages, mentions only or muted for this channel. Hidden on web in a browser that cannot show notifications; see [Notifications on web](notifications.md#web) |
 | Delete | Remove the channel from the device and delete its messages, settings, region and images (confirmation required) |
 
 Channel history and settings belong to the channel's key, not its slot on the radio. A slot reused for another channel (here or in another app) starts empty, editing a channel's PSK starts a fresh history, and adding a channel again with its old PSK brings its history back.
@@ -80,7 +80,7 @@ Tap a channel card to open the channel chat screen.
 - Channel name
 - Subtitle: channel type and effective region when set, with `(default)` when inherited
 - Tap the title or landscape icon to select a region; see [Regions](regions.md)
-- Overflow menu (⋮) → **Notifications**: choose all messages, mentions only or muted for this channel. The row shows the current mode
+- Overflow menu (⋮) → **Notifications**: choose all messages, mentions only or muted for this channel. The row shows the current mode. Hidden on web in a browser that cannot show notifications; see [Notifications on web](notifications.md#web)
 - Overflow menu (⋮) → **Edit channel** and **Delete channel**: the same sheet and confirmation as a long-press in the channel list
 - Overflow menu (⋮) → **Bookmarks**: opens the **Bookmarks** screen scoped to this channel, with a split pill at the top to switch between **All** and `#channel` (plus in-screen search, copy, and single or bulk removal with confirmation).
 - Overflow menu (⋮) → **Chat background**: a color or picture, with a fade slider, behind this channel only. See [Chat backgrounds](themes.md#chat-backgrounds). Holiday greetings in new messages play a short animation, as in [direct chat](chat-and-messaging.md#message-list)
@@ -117,8 +117,10 @@ The app bar overflow menu (⋮) has **Filter messages in this channel** (shown w
 
 ### Replies (Channel Chat Only)
 
-- **Mobile**: Swipe an **incoming** message left to trigger reply (with haptic feedback). You cannot swipe your own outgoing messages. Swipe reply is not available on desktop.
+- **Mobile**: Swipe an **incoming** message left to trigger reply (with haptic feedback). You cannot swipe your own outgoing messages. Swipe reply is not available in the desktop apps.
+- **Desktop browser**: Drag an incoming message left with the mouse from the sender name, timestamp row or avatar to reply; a drag over the message text selects it.
 - **All platforms**: Long-press → "Reply"
+- **With a mouse, trackpad or hovering pen** (any platform): point at a message, incoming or your own, and click the **Reply** button beside it. Hidden while offline, on image messages and when there is no room beside the bubble; see [buttons beside a message](chat-and-messaging.md#buttons-beside-a-message)
 - Reply banner appears above the input bar with the quoted message (tap X to cancel)
 - A known original region is selected for the reply by default. Tap the region chip to cross it out and use the channel’s effective region instead. This temporary choice does not change channel settings; see [reply regions](regions.md#reply-using-the-original-region).
 - Sent replies are prefixed `@[{senderName}] {text}`
@@ -127,7 +129,7 @@ The app bar overflow menu (⋮) has **Filter messages in this channel** (shown w
 
 ### Message Path Viewing
 
-- **All platforms**: Long-press (or right-click on desktop) a message bubble → "Path"
+- **All platforms**: Long-press a message bubble (or right-click it in a desktop app or desktop browser, or click **More options** beside it with a mouse) then "Path"
 - Opens the Channel Message Path Screen (see [Additional Features](additional-features.md))
 
 ### Channel Auto-Resend
@@ -148,7 +150,7 @@ Where your radio only hears nearby repeaters, turn on **Also count different nea
 | Mark as Unread | Incoming messages only | Marks this message and all subsequent incoming messages as unread |
 | Delete | All messages | Removes locally (not from mesh) |
 
-Long-pressing directly on a detected GPS coordinate opens the coordinate action sheet (**Copy location** and **Open in maps**) instead of this message menu; long-press non-coordinate text in the message (or right-click on desktop) for channel message actions.
+Long-pressing directly on a detected GPS coordinate opens the coordinate action sheet (**Copy location** and **Open in maps**) instead of this message menu; long-press non-coordinate text in the message (or right-click in a desktop app or desktop browser) for channel message actions.
 
 ## Communities
 

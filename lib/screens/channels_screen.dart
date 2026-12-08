@@ -13,6 +13,7 @@ import '../l10n/l10n.dart';
 import '../services/app_settings_service.dart'
     show AppSettingsService, ChannelNotificationMode;
 import '../services/message_filter/message_filter_service.dart';
+import '../services/notification_service.dart';
 import '../services/ui_view_state_service.dart';
 import '../models/channel.dart';
 import '../models/community.dart';
@@ -469,7 +470,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
         },
         onLongPress: () =>
             _showChannelActions(this.context, connector, channel),
-        onSecondaryTap: PlatformInfo.isDesktop
+        onSecondaryTap: PlatformInfo.usesDesktopInput
             ? () => _showChannelActions(this.context, connector, channel)
             : null,
         child: Row(
@@ -588,7 +589,9 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (notificationMode != ChannelNotificationMode.all) ...[
+                    // No mode icon in a browser that cannot notify.
+                    if (notificationMode != ChannelNotificationMode.all &&
+                        NotificationService().isSupported) ...[
                       Icon(
                         channelNotificationModeIcon(notificationMode),
                         size: 18,
@@ -663,22 +666,24 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                   }
                 },
               ),
-              // Notification mode selection
-              ListTile(
-                leading: const Icon(Icons.notifications_outlined),
-                title: Text(sheetContext.l10n.channels_notificationSettings),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () async {
-                  Navigator.pop(sheetContext);
-                  await Future.delayed(const Duration(milliseconds: 100));
-                  if (parentContext.mounted) {
-                    showChannelNotificationModeSheet(
-                      parentContext,
-                      channel.muteKey,
-                    );
-                  }
-                },
-              ),
+              // Hidden in a browser that cannot show notifications, as in
+              // App Settings.
+              if (NotificationService().isSupported)
+                ListTile(
+                  leading: const Icon(Icons.notifications_outlined),
+                  title: Text(sheetContext.l10n.channels_notificationSettings),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () async {
+                    Navigator.pop(sheetContext);
+                    await Future.delayed(const Duration(milliseconds: 100));
+                    if (parentContext.mounted) {
+                      showChannelNotificationModeSheet(
+                        parentContext,
+                        channel.muteKey,
+                      );
+                    }
+                  },
+                ),
               ListTile(
                 enabled: !readOnly,
                 leading: Icon(

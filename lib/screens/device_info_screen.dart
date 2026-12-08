@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:file_selector/file_selector.dart';
@@ -8,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
@@ -21,6 +19,8 @@ import '../models/companion_radio_stats.dart';
 import '../services/app_settings_service.dart';
 import '../storage/last_radio_store.dart';
 import '../theme/mesh_theme.dart';
+import '../utils/app_logger.dart';
+import '../utils/file_save.dart';
 import '../utils/radio_actions.dart';
 import '../utils/platform_info.dart';
 import '../utils/radio_guard.dart';
@@ -28,6 +28,7 @@ import '../utils/route_transitions.dart';
 import '../utils/share_origin.dart';
 import '../widgets/adaptive_app_bar_title.dart';
 import '../widgets/chat_day_separator.dart';
+import '../widgets/detail_card.dart';
 import '../widgets/mesh_nav_tile.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/node_info_sheet.dart';
@@ -516,11 +517,11 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
               ..._section(
                 l10n.radioStats_sectionAirtime,
                 [
-                  _Cell(
+                  DetailCell(
                     l10n.deviceInfo_transmit,
                     _compactDuration(l10n, Duration(seconds: stats.txAirSecs)),
                   ),
-                  _Cell(
+                  DetailCell(
                     l10n.deviceInfo_receive,
                     _compactDuration(l10n, Duration(seconds: stats.rxAirSecs)),
                   ),
@@ -537,13 +538,16 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
               ..._section(
                 l10n.deviceInfo_privacy,
                 [
-                  _Cell(l10n.settings_multiAck, _onOff(l10n, c.multiAcks != 0)),
-                  _Cell(
+                  DetailCell(
+                    l10n.settings_multiAck,
+                    _onOff(l10n, c.multiAcks != 0),
+                  ),
+                  DetailCell(
                     l10n.settings_advertLocation,
                     _onOff(l10n, c.advertLocationPolicy != 0),
                   ),
                   if (_locationText(c) case final location?)
-                    _Cell(l10n.settings_location, location, wide: true),
+                    DetailCell(l10n.settings_location, location, wide: true),
                 ],
                 two,
                 tail: MeshNavTile(
@@ -619,7 +623,20 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
             summary,
           if (key != null) ...[
             const Divider(height: 1),
-            _KeyRow(name: _deviceName(c), publicKeyHex: key),
+            DetailLinkRow(
+              icon: Icons.key,
+              text: key,
+              hint: context.l10n.shareContact_title,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => ShareContactScreen(
+                    name: _deviceName(c),
+                    publicKeyHex: key,
+                  ),
+                ),
+              ),
+            ),
           ],
         ],
       ),
@@ -628,7 +645,7 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
 
   List<Widget> _section(
     String label,
-    List<_Cell> cells,
+    List<DetailCell> cells,
     bool twoColumns, {
     String? description,
     Widget? tail,
@@ -636,7 +653,7 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
     if (cells.isEmpty && tail == null) return const [];
     return [
       SectionHeader(label, description: description),
-      _DetailCard(cells: cells, twoColumns: twoColumns, tail: tail),
+      DetailCard(cells: cells, twoColumns: twoColumns, tail: tail),
     ];
   }
 
@@ -730,7 +747,7 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
     ];
   }
 
-  List<_Cell> _deviceCells(BuildContext context, MeshCoreConnector c) {
+  List<DetailCell> _deviceCells(BuildContext context, MeshCoreConnector c) {
     final l10n = context.l10n;
     final grouped = NumberFormat.decimalPattern(
       Localizations.localeOf(context).toString(),
@@ -744,17 +761,17 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
         ? c.firmwareBuildDate
         : saved?.firmwareBuildDate;
     return [
-      if (model != null) _Cell(l10n.deviceInfo_model, model, wide: true),
-      if (firmware != null) _Cell(l10n.settings_infoFirmware, firmware),
-      if (buildDate != null) _Cell(l10n.deviceInfo_buildDate, buildDate),
+      if (model != null) DetailCell(l10n.deviceInfo_model, model, wide: true),
+      if (firmware != null) DetailCell(l10n.settings_infoFirmware, firmware),
+      if (buildDate != null) DetailCell(l10n.deviceInfo_buildDate, buildDate),
       if (_storageKnown(c))
-        _Cell(
+        DetailCell(
           l10n.deviceInfo_storage,
           '${grouped.format(c.storageUsedKb!)} '
           '${l10n.deviceInfo_storageOf(grouped.format(c.storageTotalKb!))}',
         ),
       if (offset != null)
-        _Cell(
+        DetailCell(
           l10n.deviceInfo_radioClock,
           _clockText(l10n, offset),
           sub: _timeWithSeconds(context, DateTime.now().add(offset)),
@@ -764,7 +781,7 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
     ];
   }
 
-  List<_Cell> _connectionCells(BuildContext context, MeshCoreConnector c) {
+  List<DetailCell> _connectionCells(BuildContext context, MeshCoreConnector c) {
     final l10n = context.l10n;
     final link = _link(l10n, c);
     final connectedAt = c.isConnected ? c.connectedAt : null;
@@ -774,14 +791,14 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
     final pin = bluetooth ? c.blePin : null;
     return [
       if (link != null)
-        _Cell(
+        DetailCell(
           l10n.deviceInfo_link,
           link.$2,
           sub: _linkAddress(c),
           monoSub: true,
         ),
       if (connectedAt != null)
-        _Cell(
+        DetailCell(
           l10n.deviceInfo_connectedSince,
           // The time alone for today.
           isSameChatDay(connectedAt, DateTime.now())
@@ -806,7 +823,7 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
           },
         ),
       if (savedAt != null)
-        _Cell(
+        DetailCell(
           l10n.deviceInfo_lastConnected,
           l10n.deviceInfo_dayTime(
             formatChatDayLabel(context, savedAt),
@@ -814,13 +831,13 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
           ),
         ),
       if (rssi != null)
-        _Cell(
+        DetailCell(
           l10n.deviceInfo_signal,
           l10n.deviceInfo_dbm(rssi),
           sub: l10n.deviceInfo_signalUpdated,
         ),
       if (pin != null && pin > 0)
-        _Cell(
+        DetailCell(
           l10n.deviceInfo_blePin,
           _showPin ? '$pin'.padLeft(6, '0') : '••••••',
           sub: l10n.deviceInfo_pinFixed,
@@ -833,7 +850,7 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
           ),
         )
       else if (pin == 0)
-        _Cell(
+        DetailCell(
           l10n.deviceInfo_blePin,
           l10n.deviceInfo_pinNotFixed,
           sub: l10n.deviceInfo_pinNotFixedHint,
@@ -842,7 +859,7 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
   }
 
   /// Radio parameters, formatted like Radio Settings shows them.
-  List<_Cell> _radioCells(AppLocalizations l10n, MeshCoreConnector c) {
+  List<DetailCell> _radioCells(AppLocalizations l10n, MeshCoreConnector c) {
     final freq = c.currentFreqHz;
     final khz = c.currentBwHz == null ? null : c.currentBwHz! / 1000;
     final sf = c.currentSf;
@@ -853,31 +870,33 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
     final repeat = c.clientRepeat;
     return [
       if (freq != null)
-        _Cell(
+        DetailCell(
           l10n.deviceInfo_frequency,
           l10n.losFrequencyValue((freq / 1000.0).toStringAsFixed(3)),
           wide: true,
         ),
       if (khz != null)
-        _Cell(
+        DetailCell(
           l10n.settings_bandwidth,
           l10n.deviceInfo_khz(
             khz == khz.roundToDouble() ? '${khz.toInt()}' : '$khz',
           ),
         ),
-      if (sf != null) _Cell(l10n.settings_spreadingFactor, 'SF$sf'),
-      if (uiCr != null) _Cell(l10n.settings_codingRate, '4/$uiCr'),
-      if (tx != null) _Cell(l10n.deviceInfo_txPower, l10n.deviceInfo_dbm(tx)),
-      _Cell(l10n.deviceInfo_hashSize, switch (c.pathHashByteWidth) {
+      if (sf != null) DetailCell(l10n.settings_spreadingFactor, 'SF$sf'),
+      if (uiCr != null) DetailCell(l10n.settings_codingRate, '4/$uiCr'),
+      if (tx != null)
+        DetailCell(l10n.deviceInfo_txPower, l10n.deviceInfo_dbm(tx)),
+      DetailCell(l10n.deviceInfo_hashSize, switch (c.pathHashByteWidth) {
         2 => l10n.repeater_pathHashModeOption1,
         3 => l10n.repeater_pathHashModeOption2,
         _ => l10n.repeater_pathHashModeOption0,
       }),
-      if (repeat != null) _Cell(l10n.deviceInfo_repeat, _onOff(l10n, repeat)),
+      if (repeat != null)
+        DetailCell(l10n.deviceInfo_repeat, _onOff(l10n, repeat)),
     ];
   }
 
-  List<_Cell> _telemetryCells(BuildContext context, bool imperial) {
+  List<DetailCell> _telemetryCells(BuildContext context, bool imperial) {
     final l10n = context.l10n;
     final grouped = NumberFormat.decimalPattern(
       Localizations.localeOf(context).toString(),
@@ -886,7 +905,7 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
       for (final channel in _telemetry ?? const <Map<String, dynamic>>[])
         if (channel['values'] case final Map<String, dynamic> values) ...[
           if (values['temperature'] case final num celsius)
-            _Cell(
+            DetailCell(
               channel['channel'] == 1
                   ? l10n.telemetry_mcuTemperatureLabel
                   : l10n.telemetry_temperatureLabel,
@@ -895,12 +914,12 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
                   : '${celsius.toStringAsFixed(1)}°C',
             ),
           if (values['humidity'] case final num humidity)
-            _Cell(
+            DetailCell(
               l10n.telemetry_humidityLabel,
               l10n.common_percentValue(humidity.round()),
             ),
           if (values['pressure'] case final num pressure)
-            _Cell(
+            DetailCell(
               l10n.telemetry_pressureLabel,
               l10n.telemetry_pressureValue(grouped.format(pressure)),
             ),
@@ -1064,7 +1083,7 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
 
     final telemetry = connected
         ? _telemetryCells(context, imperial)
-        : const <_Cell>[];
+        : const <DetailCell>[];
     if (telemetry.isNotEmpty) {
       heading(l10n.contact_telemetry);
       for (final cell in telemetry) {
@@ -1218,61 +1237,6 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
   }
 }
 
-/// The radio's public key. Opens [ShareContactScreen].
-class _KeyRow extends StatelessWidget {
-  final String name;
-  final String publicKeyHex;
-
-  const _KeyRow({required this.name, required this.publicKeyHex});
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return MergeSemantics(
-      child: Semantics(
-        button: true,
-        hint: context.l10n.shareContact_title,
-        child: InkWell(
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute<void>(
-              builder: (_) =>
-                  ShareContactScreen(name: name, publicKeyHex: publicKeyHex),
-            ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-            child: Row(
-              children: [
-                Icon(Icons.key, size: 20, color: scheme.onSurfaceVariant),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    publicKeyHex,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: MeshTheme.mono(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: scheme.onSurface,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Icon(
-                  Icons.chevron_right,
-                  size: 24,
-                  color: scheme.onSurfaceVariant,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// [StatTile]s two to a row (one at large text); a last odd tile spans.
 class _TileGrid extends StatelessWidget {
   final List<Widget> tiles;
@@ -1305,152 +1269,6 @@ class _TileGrid extends StatelessWidget {
               ),
           ],
         ],
-      ),
-    );
-  }
-}
-
-/// A label over a value in a [_DetailCard].
-class _Cell {
-  final String label;
-  final String value;
-  final String? sub;
-  final bool monoSub;
-  final bool wide;
-  final Widget? trailing;
-
-  /// Runs an action; a chevron ends the cell and [hint] names the action.
-  final VoidCallback? onTap;
-  final String? hint;
-
-  const _Cell(
-    this.label,
-    this.value, {
-    this.sub,
-    this.monoSub = false,
-    this.wide = false,
-    this.trailing,
-    this.onTap,
-    this.hint,
-  });
-}
-
-/// [_Cell]s two to a row with lines between rows. A wide cell, or a cell
-/// left alone on its row, spans both columns. [tail] goes under a line.
-class _DetailCard extends StatelessWidget {
-  final List<_Cell> cells;
-  final bool twoColumns;
-  final Widget? tail;
-
-  const _DetailCard({required this.cells, required this.twoColumns, this.tail});
-
-  @override
-  Widget build(BuildContext context) {
-    final rows = <List<_Cell>>[];
-    _Cell? waiting;
-    for (final cell in cells) {
-      if (!twoColumns || cell.wide) {
-        if (waiting != null) rows.add([waiting]);
-        waiting = null;
-        rows.add([cell]);
-      } else if (waiting == null) {
-        waiting = cell;
-      } else {
-        rows.add([waiting, cell]);
-        waiting = null;
-      }
-    }
-    if (waiting != null) rows.add([waiting]);
-    return MeshCard(
-      padding: EdgeInsets.zero,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final (i, row) in rows.indexed) ...[
-            if (i > 0) const Divider(height: 1),
-            if (row.length == 1)
-              _CellView(row.first)
-            else
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(child: _CellView(row[0])),
-                  Expanded(child: _CellView(row[1])),
-                ],
-              ),
-          ],
-          if (tail != null) ...[
-            if (rows.isNotEmpty) const Divider(height: 1),
-            tail!,
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _CellView extends StatelessWidget {
-  final _Cell cell;
-
-  const _CellView(this.cell);
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final secondary = scheme.onSurfaceVariant;
-    // One screen reader unit; a trailing button (the PIN eye) stays apart.
-    final text = MergeSemantics(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            cell.label,
-            style: theme.textTheme.bodyMedium?.copyWith(color: secondary),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            cell.value,
-            style: MeshTheme.mono(
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
-              color: scheme.onSurface,
-            ),
-          ),
-          if (cell.sub case final sub?) ...[
-            const SizedBox(height: 2),
-            Text(
-              sub,
-              style: cell.monoSub
-                  ? MeshTheme.mono(fontSize: 12, color: secondary)
-                  : theme.textTheme.bodySmall?.copyWith(color: secondary),
-            ),
-          ],
-        ],
-      ),
-    );
-    final trailing =
-        cell.trailing ??
-        (cell.onTap == null
-            ? null
-            : Icon(Icons.chevron_right, size: 20, color: secondary));
-    final content = Padding(
-      padding: EdgeInsets.fromLTRB(16, 10, cell.trailing == null ? 16 : 4, 10),
-      child: trailing == null
-          ? text
-          : Row(
-              children: [
-                Expanded(child: text),
-                trailing,
-              ],
-            ),
-    );
-    if (cell.onTap == null) return content;
-    return MergeSemantics(
-      child: Semantics(
-        button: true,
-        hint: cell.hint,
-        child: InkWell(onTap: cell.onTap, child: content),
       ),
     );
   }
@@ -1527,49 +1345,31 @@ class _DeviceInfoTextScreen extends StatelessWidget {
     );
   }
 
-  /// A download on web, a save dialog on desktop, the share sheet on phones
-  /// (which have no save dialog), like the other exports.
   Future<void> _save(BuildContext buttonContext) async {
     final l10n = buttonContext.l10n;
     final name =
         'meshcore-open-device-info_'
         '${DateFormat('yyyy-MM-dd_HHmmss', 'en').format(generatedAt)}.txt';
-    final file = XFile.fromData(
-      Uint8List.fromList(utf8.encode(report)),
-      name: name,
-      mimeType: 'text/plain',
-    );
     try {
-      if (PlatformInfo.isWeb) {
-        await file.saveTo(name);
-      } else if (PlatformInfo.isDesktop) {
-        final location = await getSaveLocation(
-          suggestedName: name,
-          acceptedTypeGroups: const [_textFileType],
-        );
-        if (location == null) return;
-        await file.saveTo(location.path);
-      } else {
-        final result = await SharePlus.instance.share(
-          ShareParams(
-            subject: l10n.settings_deviceInfo,
-            files: [file],
-            fileNameOverrides: [name],
-            sharePositionOrigin: shareOriginOf(buttonContext),
-          ),
-        );
-        if (result.status == ShareResultStatus.dismissed) return;
-      }
-      if (!buttonContext.mounted) return;
+      final saved = await saveTextFile(
+        report,
+        fileName: name,
+        mimeType: 'text/plain',
+        typeGroup: _textFileType,
+        subject: l10n.settings_deviceInfo,
+        sharePositionOrigin: shareOriginOf(buttonContext),
+      );
+      if (saved == null || !buttonContext.mounted) return;
       showDismissibleSnackBar(
         buttonContext,
         content: Text(l10n.deviceInfo_saved),
       );
     } catch (e) {
+      appLogger.warn('Device info save failed: $e', tag: 'DeviceInfo');
       if (!buttonContext.mounted) return;
       showDismissibleSnackBar(
         buttonContext,
-        content: Text('${l10n.settings_gpxExportError} $e'),
+        content: Text(l10n.settings_gpxExportError),
       );
     }
   }

@@ -126,7 +126,7 @@ A dedicated sub-screen for app-level preferences (nothing here is sent to the de
 - **Color theme**: Opens the Themes screen: the standard MeshCore theme, built-in presets, holiday themes, and your own themes (create, edit, share codes, `.jsonl` import/export). See [Themes](themes.md)
 - **Automatic holiday themes** (on by default, toggled on the Themes screen as **Switch automatically**): Shows the Halloween, Thanksgiving, Christmas, or New Year's theme from 17 days before each holiday through the day itself, then restores your own theme. Picking any theme or Light/Dark keeps your choice for the rest of that holiday; turn the toggle off to stop it entirely. See [Automatic holiday themes](themes.md#automatic-holiday-themes)
 - **Holiday message animations** (on by default): Plays a short animation when a holiday greeting arrives in or is sent from an open chat. See [Holiday message animations](themes.md#holiday-message-animations)
-- **Language**: System default or one of 19 languages (English, French, Spanish, German, Polish, Slovenian, Portuguese, Italian, Chinese, Swedish, Dutch, Slovak, Czech, Bulgarian, Russian, Ukrainian, Hungarian, Japanese, Korean)
+- **Language**: System default or one of 19 languages (English, French, Spanish, German, Polish, Slovenian, Portuguese, Italian, Chinese, Swedish, Dutch, Slovak, Czech, Bulgarian, Russian, Ukrainian, Hungarian, Japanese, Korean). System default uses the first of the system's preferred languages the app supports, or English when it supports none (on iOS and macOS, a device region set to Portugal picks Portuguese (Portugal) instead)
 
 ### Notifications
 - **Master enable/disable**: Requests OS permission when enabling. On web it asks the browser; when the browser has blocked the site, the row says to allow notifications in the browser settings instead. A browser without the Notification API or service workers does not show this section. See [Notifications on web](notifications.md#web)
@@ -134,7 +134,7 @@ A dedicated sub-screen for app-level preferences (nothing here is sent to the de
 - **Channel message notifications**: New channel message alerts
 - **Advertisement notifications**: New node discovery alerts
 
-Individual channels can be muted from the channel chat bell icon, the channel list, or the channel notification. Replying from notifications, watches, and Android Auto is described in [Notifications](notifications.md).
+Individual channels can be muted from the **Notifications** item in the channel chat menu, the channel list, or the channel notification. Replying from notifications, watches, and Android Auto is described in [Notifications](notifications.md).
 
 ### Messaging
 - **Jump to Oldest Unread**: When opening a chat, scrolls to the oldest unread message instead of the newest
@@ -238,7 +238,7 @@ Both backup pages open without a radio and show a banner while it is disconnecte
 
 ### Create Backup
 
-A password protects the backup file. Leave the password blank to create an unprotected file. Backups may contain your radio's private key, channel keys, messages and saved passwords, so store them carefully.
+A password protects the backup file. Leave the password blank to create an unprotected file. Backups may contain your radio's private key, channel keys, messages and saved repeater and room passwords (part of App Settings), so store them carefully.
 
 Choose individual items to include, or tap **Select All** to include everything. Location settings include the saved coordinates, GPS enable state and interval, contact discovery options, and privacy/adverts settings. The private-key option is off by default because it changes the radio's identity when restored. Some radios do not allow identity backup or restore, and the app will let you know if this feature is unavailable.
 
@@ -259,9 +259,9 @@ A radio connection is required to restore radio settings and contact or channel 
 Two sections:
 
 - **Messages**: **Bookmarks** saves your bookmarked messages as a Markdown file
-- **Contact locations**: saves contacts with a known location as a GPX file for map apps: **Repeaters and Rooms**, **Users / Companions**, or **All contacts** (not available on web)
+- **Contact locations**: saves contacts with a known location as a GPX file for map apps: **Repeaters and Rooms**, **Users / Companions**, or **All contacts**
 
-Each opens the share sheet (or a save dialog on desktop). A snackbar reports success, nothing to export, not available, or an error.
+Each saves the file like the app's other exports: the share sheet on phones, a save dialog on desktop, and a download on web. A snackbar reports success, nothing to export, or an error. Closing the share sheet or save dialog shows nothing.
 
 ---
 

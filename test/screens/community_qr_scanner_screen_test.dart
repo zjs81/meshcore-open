@@ -1,7 +1,7 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -135,5 +135,40 @@ void main() {
 
     expect(find.text(_l10n.channels_invalidQrCode), findsOneWidget);
     expect(find.text(_l10n.channels_qrAddFailed), findsNothing);
+  });
+
+  testWidgets('a community QR in a chosen picture opens the join sheet', (
+    tester,
+  ) async {
+    final qr = jsonEncode({
+      'type': 'meshcore_community',
+      'v': 1,
+      'name': 'Valley',
+      'k': base64Url.encode(List<int>.filled(32, 7)),
+    });
+    const picker = MethodChannel('plugins.flutter.io/image_picker');
+    const scanner = MethodChannel(
+      'dev.steenbakker.mobile_scanner/scanner/method',
+    );
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(picker, (call) async => '/qr.png');
+    messenger.setMockMethodCallHandler(scanner, (call) async {
+      if (call.method != 'analyzeImage') return null;
+      return {
+        'data': [
+          {'rawValue': qr, 'format': 256},
+        ],
+      };
+    });
+    addTearDown(() {
+      messenger.setMockMethodCallHandler(picker, null);
+      messenger.setMockMethodCallHandler(scanner, null);
+    });
+    await _pumpScanner(tester, _FakeConnector());
+
+    await tester.tap(find.byTooltip(_l10n.contacts_qrFromGallery));
+    await _pumpFrames(tester);
+
+    expect(find.text(_l10n.community_joinTitle), findsOneWidget);
   });
 }

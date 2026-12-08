@@ -22,6 +22,7 @@ import '../widgets/mesh_ui.dart';
 import '../widgets/path_map_scaffold.dart';
 import '../widgets/quick_switch_bar.dart';
 import '../widgets/sync_progress_overlay.dart';
+import '../widgets/right_click_menu_area.dart';
 import '../icons/los_icon.dart';
 import '../theme/mesh_theme.dart';
 
@@ -413,6 +414,11 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
                 PolylineLayer(polylines: _buildSegmentPolylines(_result!)),
               MarkerLayer(
                 markers: _buildMarkers(endpoints, _primaryObstructions()),
+              ),
+              // Last, so it also covers the markers.
+              const RightClickMenuArea(
+                behavior: HitTestBehavior.translucent,
+                child: SizedBox.expand(),
               ),
             ],
           ),

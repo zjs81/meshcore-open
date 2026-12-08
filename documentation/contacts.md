@@ -114,6 +114,7 @@ Open **Add Contact** from the Contacts overflow menu or the person-add floating 
 
 - **Manual entry**: Pick the **Contact Type** (Chat, Repeater, Room, or Sensor), enter a **Name**, paste or enter the 64-character hex **Public Key** (leading/trailing whitespace and an optional `0x` prefix are handled automatically), and tap the checkmark (`✓`) to save.
 - **Add Contact from Clipboard**: Imports `meshcore://` contact URIs and `<PUBKEY:TYPE:NAME>` chat share tokens directly, or detects a bare 64-hex-char public key and fills the Public Key field so you can pick the type, enter a name, and save.
+  On web, if the browser refuses clipboard access, a message asks you to allow it in the browser and try again.
 - **Add from Discovered Contacts**: Opens the Discovered Contacts screen.
 - **Scan QR Code**: Opens the QR scanner.
 
@@ -133,13 +134,24 @@ On the Discovered Contacts screen, tap the radar icon (**Scan for nearby nodes**
 
 Use the Discovered Contacts overflow menu to move the list of heard-but-not-added nodes between devices or radios.
 
-- **Export discovered contacts** writes `meshcore_discovered_contacts.json`. On desktop a save dialog opens; on mobile the OS share sheet opens. The file holds each node's public key, name, type, flags, GPS position, timestamps, and its last advert packet. It contains no private keys and no routing paths (a path is only valid from the radio that learned it). On web the file is shared or downloaded through the browser.
+- **Export discovered contacts** writes `meshcore_discovered_contacts.json`. On desktop a save dialog opens; on mobile the OS share sheet opens. The file holds each node's public key, name, type, flags, GPS position, timestamps, and its last advert packet. It contains no private keys and no routing paths (a path is only valid from the radio that learned it). On web the file downloads.
 - **Import discovered contacts** opens a file picker for a `.json` export (up to 2 MB) and requires a connected radio; imports go to that radio's discovered list. Nodes already in your contact list or discovered list, duplicates within the file, and your own node are skipped. Entries that can't be read (for example a public key that isn't 32 bytes) are skipped individually instead of failing the whole file. Imported nodes get no routing path, and future timestamps are clamped to now. When discovered-contact eviction is on, the list is trimmed back to its limit afterwards. A snackbar reports how many were imported, skipped, and unreadable, or that the file isn't a discovered-contacts export.
 - Imported nodes go into the discovered list of the radio you're connected to. When eviction of discovered contacts is on, the list is trimmed back to the 500 most recently seen nodes the next time it loads.
 
 ### Import from a QR Code
 
-Choose **Scan QR Code** from the Add Contact page. Allow camera access and scan a compatible contact QR code, or use **Scan QR from Gallery** on the scanner screen to import a QR code from a saved image. Contact QR import is separate from community QR scanning; use Channels for community codes.
+Choose **Scan QR Code** from the Add Contact page. Allow camera access and scan a compatible contact QR code, or use **Scan QR from Gallery** (the picture button in the app bar) to import a QR code from a saved picture. Contact QR import is separate from community QR scanning; use Channels for community codes.
+
+How each platform reads QR codes:
+
+| Platform | Camera | Saved picture |
+|---|---|---|
+| Android | Yes | Scanner plugin (ML Kit) |
+| iOS, macOS | Yes | Scanner plugin (Apple Vision) |
+| Web | Yes, where the browser allows camera access | Read in the app (zxing2) |
+| Windows, Linux | No: the scanner says the camera is not available and offers **Scan QR from Gallery** | Read in the app (zxing2) |
+
+The scanner plugin has no camera or picture reader on Windows and Linux, and no picture reader on web, so those platforms decode the picture's pixels with the zxing2 package. Large photos are scaled down to 1600 pixels on the longest side first.
 
 ## Contact Sharing Format
 

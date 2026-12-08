@@ -31,6 +31,7 @@ English, French, Spanish, German, Polish, Slovenian, Portuguese, Italian, Chines
 ### How It Works
 - All UI strings go through Flutter's ARB localization system
 - Language can follow the system locale or be explicitly overridden
+- A system language the app does not support falls back to English (see the Language setting for an iOS and macOS exception)
 - Changes take effect immediately
 
 ---
@@ -89,7 +90,7 @@ Both are off by default. Settings saved before this selector existed are kept.
 From Channels screen → "+" FAB → "Scan a QR Code"
 
 ### What the User Sees
-A live QR scanner view with instruction text overlay.
+A live QR scanner view with instruction text overlay. The picture button in the app bar (**Scan QR from Gallery**) reads a QR code from a saved picture and handles it like a camera scan. On Windows and Linux there is no camera: the screen says so and offers the same picture button. See [Import from a QR Code](contacts.md#import-from-a-qr-code) for how each platform reads QR codes.
 
 ### Key Interactions
 - **Community QR code** (shared by another member):
@@ -110,7 +111,7 @@ A live QR scanner view with instruction text overlay.
 ## Channel Message Path Viewing
 
 ### How to Access
-In a channel chat, long-press a message (or right-click on desktop) and choose Path.
+In a channel chat, long-press a message (or right-click in a desktop app or desktop browser) and choose Path.
 
 ### What the User Sees
 - Summary card: sender, time, repeat count, path type, observed hops, and region when known (see [Regions](regions.md))
@@ -130,7 +131,7 @@ In a channel chat, long-press a message (or right-click on desktop) and choose P
 **Access**: Settings → BLE Debug Log
 
 Two views:
-- **Frames**: Each BLE frame with direction, description, hex preview, timestamp. Long-press to copy hex.
+- **Frames**: Each BLE frame with direction, description, hex preview, timestamp. Tap, long-press or right-click to copy hex.
 - **Raw Log RX**: Decoded LoRa packets with route type, payload type, path bytes, and summary.
 
 ### App Debug Log
@@ -198,7 +199,7 @@ An ML-based service that predicts expected delivery timeouts:
 An optional on-device translation service powered by an embedded LLM (llamadart, running GGUF models). Translation inference runs on-device; messages are not uploaded for inference. Installing models requires internet access.
 
 ### How to Access
-Open App Settings → Translation, download/select a model, and enable translation. Then long-press an incoming message and choose "Translate message" (right-click on desktop). Automatic incoming translation is a separate toggle; pre-send translation has its own composer control.
+Open App Settings → Translation, download/select a model, and enable translation. Then long-press an incoming message and choose "Translate message" (or right-click in a desktop app or desktop browser). Automatic incoming translation is a separate toggle; pre-send translation has its own composer control.
 
 ### How It Works
 - Model files are managed by `TranslationFileStore`; download progress is shown in-place
@@ -240,7 +241,7 @@ URLs and `meshcore://` URIs in received messages are automatically detected and 
 Settings → Export Data → Contact locations (three options: Repeaters and Rooms, Users / Companions, All contacts).
 
 ### What It Does
-Exports contacts with GPS coordinates to a `.gpx` file via the OS share sheet. Not available on web.
+Exports contacts with GPS coordinates to a `.gpx` file: the share sheet on phones, a save dialog on desktop, and a download on web.
 
 ---
 
@@ -273,9 +274,11 @@ On Android, a foreground service (`background_service.dart`) keeps the connectio
 
 ## URL Image Previews
 
-Enable URL images per contact in Chat → overflow → Contact Settings, or per channel in Channels → long-press (right-click on desktop) → Edit. Supported references include direct PNG/JPEG/WebP URLs, pyx.li links, ibb.co sharing pages, and IPFS references/gateway URLs.
+Enable URL images per contact in Chat → overflow → Contact Settings, or per channel in Channels → long-press (or right-click in a desktop app or desktop browser) → Edit. Supported references include direct PNG/JPEG/WebP URLs, pyx.li links, ibb.co sharing pages, and IPFS references/gateway URLs.
 
 The message sends a reference; image retrieval needs internet access and makes requests to the relevant host or gateway. This differs from [image packets transmitted over the mesh](image-messages.md). With previews disabled, the chat may indicate that a message contains a possible image URL.
+
+On web, the browser loads a preview only when the host allows cross-origin requests (CORS). If the host does not, no preview appears and only the message text shows, with no notice. ibb.co sharing pages never preview on web, and pyx.li links may not either.
 
 ## Share an Image via IPFS
 

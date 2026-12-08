@@ -5,7 +5,6 @@ import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
@@ -14,6 +13,7 @@ import '../l10n/contact_localization.dart';
 import '../models/contact.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/contact_search.dart';
+import '../utils/file_save.dart';
 import '../utils/platform_info.dart';
 import '../utils/share_origin.dart';
 import '../widgets/app_bar.dart';
@@ -181,7 +181,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
       child: MeshCard(
         onTap: () => _addContact(context, contact, connector),
         onLongPress: () => _showContactContextMenu(contact, connector),
-        onSecondaryTap: PlatformInfo.isDesktop
+        onSecondaryTap: PlatformInfo.usesDesktopInput
             ? () => _showContactContextMenu(contact, connector)
             : null,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -422,51 +422,18 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
 
     try {
       const filename = 'meshcore_discovered_contacts.json';
-      final exportFile = XFile.fromData(
-        Uint8List.fromList(utf8.encode(json)),
+      final saved = await saveTextFile(
+        json,
+        fileName: filename,
         mimeType: 'application/json',
-        name: filename,
+        typeGroup: const XTypeGroup(label: 'JSON', extensions: ['json']),
+        subject: filename,
+        sharePositionOrigin: shareOrigin,
       );
-
-      if (PlatformInfo.isDesktop) {
-        final location = await getSaveLocation(
-          suggestedName: filename,
-          acceptedTypeGroups: [
-            const XTypeGroup(label: 'JSON', extensions: ['json']),
-          ],
-        );
-        if (!mounted) return;
-        if (location == null) return;
-        await exportFile.saveTo(location.path);
-        if (!mounted) return;
-        messenger.showSnackBar(
-          SnackBar(
-            content: Text(l10n.discoveredContacts_exported(location.path)),
-          ),
-        );
-        return;
-      }
-
-      // Mobile shares the in-memory file; web shares it or, without the Web
-      // Share API, downloads it (reported as `unavailable`).
-      final result = await SharePlus.instance.share(
-        ShareParams(
-          subject: filename,
-          files: [exportFile],
-          fileNameOverrides: const [filename],
-          sharePositionOrigin: shareOrigin,
-        ),
+      if (saved == null || !mounted) return;
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.discoveredContacts_exported(saved))),
       );
-      if (!mounted) return;
-      final delivered =
-          result.status == ShareResultStatus.success ||
-          (PlatformInfo.isWeb &&
-              result.status == ShareResultStatus.unavailable);
-      if (delivered) {
-        messenger.showSnackBar(
-          SnackBar(content: Text(l10n.discoveredContacts_exported(filename))),
-        );
-      }
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(

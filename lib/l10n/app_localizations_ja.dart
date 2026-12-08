@@ -3481,7 +3481,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get login_savePassword => 'パスワードを保存する';
 
   @override
-  String get login_savePasswordSubtitle => 'パスワードは、このデバイスに安全に保存されます。';
+  String get login_savePasswordSubtitle => 'パスワードはこのデバイスに保存されます';
 
   @override
   String get login_repeaterDescription =>
@@ -5456,6 +5456,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get contacts_clipboardEmpty => 'クリップボードは空です。';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'クリップボードを読み取れませんでした。ブラウザでクリップボードへのアクセスを許可して、もう一度お試しください。';
+
+  @override
   String get contacts_invalidAdvertFormat => '無効な連絡先情報';
 
   @override
@@ -5696,9 +5700,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settings_gpxExportNoContacts => 'エクスポートする連絡先は存在しません。';
-
-  @override
-  String get settings_gpxExportNotAvailable => 'このデバイス/OSではサポートされていません';
 
   @override
   String get settings_gpxExportError => 'エクスポート時にエラーが発生しました。';
@@ -6733,6 +6734,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get qr_cameraUnsupported => 'この端末ではカメラがサポートされていません。';
+
+  @override
+  String get qr_cameraUnavailableTitle => 'カメラを利用できません';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'WindowsとLinuxではアプリからカメラを使用できません。代わりに画像からQRコードをスキャンしてください。';
 
   @override
   String qr_cameraStartFailed(String details) {
@@ -8611,4 +8619,83 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mention_recent => '最近';
+
+  @override
+  String get repeater_deviceInfoSubtitle => 'ファームウェアと運営者情報';
+
+  @override
+  String get repeaterInfo_operatorInfo => '運営者情報';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'ファームウェアのバージョンをコピーしました';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied => '運営者情報をコピーしました';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'リピータから応答がありません';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'このリピータのファームウェアはバージョンや運営者情報を提供しません。v1.12 以降が必要です。';
+
+  @override
+  String get repeaterInfo_adminDetails => '管理者向けの詳細';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription => 'タップした項目のみ取得します';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'タップして読み込む';
+
+  @override
+  String get repeaterInfo_lastReset => '前回のリセット';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'シャットダウン: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'このファームウェアでは非対応';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'このボードでは利用不可';
+
+  @override
+  String get repeaterInfo_power => '電源';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'ソーラー: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return '外部電源: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return '充電: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: 応答なし';
+  }
+
+  @override
+  String get common_yes => 'はい';
+
+  @override
+  String get common_no => 'いいえ';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => '未設定';
 }

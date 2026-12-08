@@ -1,19 +1,16 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:meshcore_open/utils/gpx_export.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../connector/meshcore_connector.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
 import '../services/app_settings_service.dart';
 import '../theme/theme_icons.dart';
+import '../utils/app_logger.dart';
 import '../utils/bookmark_markdown_export.dart';
-import '../utils/platform_info.dart';
+import '../utils/file_save.dart';
 import '../utils/share_origin.dart';
 import '../widgets/adaptive_app_bar_title.dart';
 import '../widgets/mesh_ui.dart';
@@ -75,7 +72,7 @@ class ExportScreen extends StatelessWidget {
                       _gpxExport(
                         context,
                         exporter,
-                        l10n.map_repeater,
+                        l10n.settings_gpxExportRepeaters,
                         l10n.settings_gpxExportRepeatersRoom,
                         'meshcore_repeaters_',
                       );
@@ -90,7 +87,7 @@ class ExportScreen extends StatelessWidget {
                       _gpxExport(
                         context,
                         exporter,
-                        l10n.map_repeater,
+                        l10n.settings_gpxExportContacts,
                         l10n.settings_gpxExportChat,
                         'meshcore_contacts_',
                       );
@@ -106,7 +103,7 @@ class ExportScreen extends StatelessWidget {
                       _gpxExport(
                         context,
                         exporter,
-                        l10n.map_repeater,
+                        l10n.settings_gpxExportAll,
                         l10n.settings_gpxExportAllContacts,
                         'meshcore_all_',
                       );
@@ -151,32 +148,15 @@ class ExportScreen extends StatelessWidget {
           '-${exportedAt.month.toString().padLeft(2, '0')}'
           '-${exportedAt.day.toString().padLeft(2, '0')}';
       final filename = 'meshcore-open-bookmarks_$date.md';
-      final file = XFile.fromData(
-        Uint8List.fromList(utf8.encode(markdown)),
-        name: filename,
+      final saved = await saveTextFile(
+        markdown,
+        fileName: filename,
         mimeType: 'text/markdown',
+        typeGroup: _markdownFileType,
+        subject: l10n.settings_exportBookmarks,
+        sharePositionOrigin: shareOriginOf(context),
       );
-
-      if (PlatformInfo.isWeb) {
-        await file.saveTo(filename);
-      } else if (PlatformInfo.isDesktop) {
-        final location = await getSaveLocation(
-          suggestedName: filename,
-          acceptedTypeGroups: const [_markdownFileType],
-        );
-        if (location == null || !context.mounted) return;
-        await file.saveTo(location.path);
-      } else {
-        final result = await SharePlus.instance.share(
-          ShareParams(
-            subject: l10n.settings_exportBookmarks,
-            files: [file],
-            fileNameOverrides: [filename],
-            sharePositionOrigin: shareOriginOf(context),
-          ),
-        );
-        if (result.status == ShareResultStatus.dismissed) return;
-      }
+      if (saved == null) return;
       if (context.mounted) {
         showDismissibleSnackBar(
           context,
@@ -184,10 +164,11 @@ class ExportScreen extends StatelessWidget {
         );
       }
     } catch (error) {
+      appLogger.warn('Bookmarks export failed: $error', tag: 'Export');
       if (context.mounted) {
         showDismissibleSnackBar(
           context,
-          content: Text('${l10n.settings_gpxExportError} $error'),
+          content: Text(l10n.settings_gpxExportError),
         );
       }
     }
@@ -209,11 +190,10 @@ class ExportScreen extends StatelessWidget {
       l10n.settings_gpxExportShareSubject,
       sharePositionOrigin: shareOriginOf(context),
     );
-    if (!context.mounted) return;
+    if (result == gpxExportCancelled || !context.mounted) return;
     final message = switch (result) {
       gpxExportSuccess => l10n.settings_gpxExportSuccess,
       gpxExportNoContacts => l10n.settings_gpxExportNoContacts,
-      gpxExportNotAvailable => l10n.settings_gpxExportNotAvailable,
       gpxExportFailed => l10n.settings_gpxExportError,
       _ => l10n.settings_gpxExportError,
     };

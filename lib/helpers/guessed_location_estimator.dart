@@ -158,7 +158,8 @@ int _guessSeed(Uint8List publicKey) {
   var seed = 0x811C9DC5;
   for (final byte in publicKey) {
     seed ^= byte;
-    seed = (seed * 0x01000193) & 0x7FFFFFFF;
+    // 0x01000193 = 2^24 + 0x193, split to stay exact in JavaScript numbers.
+    seed = (seed * 0x193 + ((seed & 0xFF) << 24)) & 0x7FFFFFFF;
   }
   return seed;
 }

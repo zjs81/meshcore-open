@@ -4,12 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:gpx/gpx.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
-import 'package:path_provider/path_provider.dart';
-import 'dart:io';
-import '../utils/platform_info.dart';
-
-import 'package:share_plus/share_plus.dart';
 import 'package:file_selector/file_selector.dart';
+
+import 'file_save.dart';
 
 class ContactExport {
   final String name;
@@ -32,7 +29,6 @@ const int gpxExportFailed = -1;
 const int gpxExportSuccess = 1;
 const int gpxExportNoContacts = 2;
 const int gpxExportCancelled = 3;
-const int gpxExportNotAvailable = 4;
 
 class GpxExport {
   final MeshCoreConnector _connector;
@@ -150,7 +146,13 @@ class GpxExport {
         )
         .toList();
 
-    return GpxWriter().asString(gpx, pretty: true);
+    // Pretty printing folds whitespace in text; keep text values as written.
+    return GpxWriter()
+        .asXml(gpx)
+        .toXmlString(
+          pretty: true,
+          preserveWhitespace: (node) => node.childElements.isEmpty,
+        );
   }
 
   Future<int> exportGPX(
@@ -161,19 +163,12 @@ class GpxExport {
     String subject, {
     Rect? sharePositionOrigin,
   }) async {
-    if (PlatformInfo.isWeb) {
-      debugPrint("GPX export is not supported on Web.");
-      return gpxExportNotAvailable;
-    }
     if (_contacts.isEmpty) {
       debugPrint("No repeaters to export – nothing to share.");
       return gpxExportNoContacts;
     }
 
     try {
-      final xml = buildGpx(name, description);
-
-      // 2. Save to file
       final timestamp = DateTime.now()
           .toUtc()
           .toIso8601String()
@@ -181,55 +176,16 @@ class GpxExport {
           .replaceAll('.', '-')
           .split('T')
           .join('_');
-      final suggestedName = '$filename$timestamp.gpx';
-
-      // share_plus cannot share files on desktop: Linux throws outright
-      // ("Sharing files not supported on Linux") and Windows only supports it
-      // from build 10.0.17763 up. Desktops have a real file system and a save
-      // dialog, so write the file where the user asks instead of sharing it.
-      if (PlatformInfo.isDesktop) {
-        final location = await getSaveLocation(
-          suggestedName: suggestedName,
-          acceptedTypeGroups: const [
-            XTypeGroup(label: 'GPX', extensions: ['gpx']),
-          ],
-        );
-        if (location == null) {
-          debugPrint('Save dialog was dismissed / cancelled by user.');
-          return gpxExportCancelled;
-        }
-        await File(location.path).writeAsString(xml);
-        return gpxExportSuccess;
-      }
-
-      final dir = await getApplicationDocumentsDirectory();
-      final path = '${dir.path}/$suggestedName';
-
-      final file = File(path);
-      await file.writeAsString(xml);
-
-      final result = await SharePlus.instance.share(
-        ShareParams(
-          text: shareText,
-          subject: subject,
-          files: [XFile(path)],
-          sharePositionOrigin: sharePositionOrigin,
-        ),
+      final saved = await saveTextFile(
+        buildGpx(name, description),
+        fileName: '$filename$timestamp.gpx',
+        mimeType: 'application/gpx+xml',
+        typeGroup: const XTypeGroup(label: 'GPX', extensions: ['gpx']),
+        shareText: shareText,
+        subject: subject,
+        sharePositionOrigin: sharePositionOrigin,
       );
-
-      await file.delete();
-
-      switch (result.status) {
-        case ShareResultStatus.success:
-          debugPrint('Share successful – user completed the action.');
-          return gpxExportSuccess;
-        case ShareResultStatus.dismissed:
-          debugPrint('Share sheet was dismissed / cancelled by user.');
-          return gpxExportCancelled;
-        case ShareResultStatus.unavailable:
-          debugPrint('Sharing is not available on this platform / context.');
-          return gpxExportNotAvailable;
-      }
+      return saved == null ? gpxExportCancelled : gpxExportSuccess;
     } catch (e, stack) {
       debugPrint('Export or share failed: $e\n$stack');
     }

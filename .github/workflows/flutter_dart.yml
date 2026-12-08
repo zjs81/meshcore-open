@@ -30,6 +30,11 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Check web fallback font pins
+        run: |
+          flutter precache --web
+          dart run scripts/web_fallback_fonts.dart --check
+
       - name: Analyze code
         run: flutter analyze --fatal-infos --fatal-warnings
 

@@ -3021,7 +3021,15 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count переходів (примусово)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'переходів',
+      many: 'переходів',
+      few: 'переходи',
+      one: 'перехід',
+    );
+    return '$count $_temp0 (примусово)';
   }
 
   @override
@@ -3639,7 +3647,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Пароль буде надійно збережено на цьому пристрої.';
+      'Пароль буде збережено на цьому пристрої';
 
   @override
   String get login_repeaterDescription =>
@@ -5738,6 +5746,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Буфер обміну порожній';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Не вдалося прочитати буфер обміну. Дозвольте доступ до буфера обміну в браузері й спробуйте ще раз.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Недійсні контактні дані';
 
   @override
@@ -5999,10 +6011,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settings_gpxExportNoContacts => 'Немає контактів для експорту.';
-
-  @override
-  String get settings_gpxExportNotAvailable =>
-      'Не підтримується на вашому пристрої/операційній системі';
 
   @override
   String get settings_gpxExportError => 'Сталась помилка під час експорту.';
@@ -7091,6 +7099,13 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get qr_cameraUnsupported =>
       'Камера не підтримується на цьому пристрої.';
+
+  @override
+  String get qr_cameraUnavailableTitle => 'Камера недоступна';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'Застосунок не може використовувати камеру у Windows і Linux. Натомість відскануйте QR-код із зображення.';
 
   @override
   String qr_cameraStartFailed(String details) {
@@ -9052,4 +9067,87 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get mention_recent => 'Нещодавні';
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Прошивка та інформація про оператора';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Інформація про оператора';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Версію прошивки скопійовано';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Інформацію про оператора скопійовано';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed =>
+      'Немає відповіді від ретранслятора';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Прошивка цього ретранслятора не повідомляє версію та інформацію про оператора. Потрібна v1.12 або новіша.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Відомості для адміністратора';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Запитуються лише після торкання';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Торкніться, щоб завантажити';
+
+  @override
+  String get repeaterInfo_lastReset => 'Останній перезапуск';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Вимкнення: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Немає в цій прошивці';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Недоступно на цій платі';
+
+  @override
+  String get repeaterInfo_power => 'Живлення';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Сонячна панель: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Зовнішнє: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Заряджання: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: немає відповіді';
+  }
+
+  @override
+  String get common_yes => 'Так';
+
+  @override
+  String get common_no => 'Ні';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Не задана';
 }

@@ -379,6 +379,58 @@ void main() {
     expect(_plus, findsOneWidget);
   });
 
+  testWidgets(
+    'Shift+Enter adds a new line at the cursor or over a selection, Enter sends',
+    (tester) async {
+      final h = await _harness(tester);
+      await tester.pumpWidget(_app(h));
+      await _type(tester, 'ab');
+      h.controller.selection = const TextSelection.collapsed(offset: 1);
+
+      // Hardware Enter reaches the field as the send action, with or without
+      // Shift (web, desktop apps, iOS).
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.testTextInput.receiveAction(TextInputAction.send);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pump();
+      expect(h.sends, 0);
+      expect(h.controller.text, 'a\nb');
+      expect(h.controller.selection, const TextSelection.collapsed(offset: 2));
+      expect(h.focusNode.hasFocus, isTrue);
+
+      await tester.testTextInput.receiveAction(TextInputAction.send);
+      await tester.pump();
+      expect(h.sends, 1);
+
+      await _type(tester, 'abcd');
+      h.controller.selection = const TextSelection(
+        baseOffset: 3,
+        extentOffset: 1,
+      );
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.testTextInput.receiveAction(TextInputAction.send);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pump();
+      expect(h.controller.text, 'a\nd');
+      expect(h.controller.selection, const TextSelection.collapsed(offset: 2));
+    },
+  );
+
+  testWidgets('Shift+Enter adds no new line past the byte limit', (
+    tester,
+  ) async {
+    final h = await _harness(tester);
+    await tester.pumpWidget(_app(h, maxBytes: 3));
+    await _type(tester, 'abc');
+
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.pump();
+    expect(h.sends, 0);
+    expect(h.controller.text, 'abc');
+  });
+
   testWidgets('translate button sits inside the bubble when enabled', (
     tester,
   ) async {

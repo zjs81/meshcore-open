@@ -361,6 +361,25 @@ class ChatComposer extends StatelessWidget {
       focusNode: focusNode,
       hintText: context.l10n.chat_typeMessage,
       onSubmitted: (_) {
+        // Hardware Enter runs the send action with or without Shift (web,
+        // desktop apps, iOS), so Shift+Enter adds a new line here instead.
+        if (HardwareKeyboard.instance.isShiftPressed) {
+          Actions.invoke(
+            focusNode.context!,
+            ReplaceTextIntent(
+              controller.value.copyWith(
+                selection: TextSelection.collapsed(
+                  offset: controller.selection.end,
+                ),
+              ),
+              '\n',
+              controller.selection,
+              SelectionChangedCause.keyboard,
+            ),
+          );
+          focusNode.requestFocus();
+          return;
+        }
         if (acceptSelected()) return;
         onSend();
       },

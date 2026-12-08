@@ -3014,7 +3014,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count salti (forzati)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'salti (forzati)',
+      one: 'salto (forzato)',
+    );
+    return '$count $_temp0';
   }
 
   @override
@@ -3631,7 +3637,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'La password verrà memorizzata in modo sicuro su questo dispositivo.';
+      'La password verrà salvata su questo dispositivo';
 
   @override
   String get login_repeaterDescription =>
@@ -5722,6 +5728,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get contacts_clipboardEmpty => 'La clipboard è vuota.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Impossibile leggere la clipboard. Consenti l\'accesso alla clipboard nel browser e riprova.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Dati di contatto non validi';
 
   @override
@@ -5979,10 +5989,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settings_gpxExportNoContacts => 'Nessun contatto da esportare.';
-
-  @override
-  String get settings_gpxExportNotAvailable =>
-      'Non supportato sul tuo dispositivo/Sistema Operativo';
 
   @override
   String get settings_gpxExportError =>
@@ -7061,6 +7067,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get qr_cameraUnsupported =>
       'Fotocamera non supportata su questo dispositivo.';
+
+  @override
+  String get qr_cameraUnavailableTitle => 'Fotocamera non disponibile';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'L\'app non può usare la fotocamera su Windows e Linux. Scansiona invece un codice QR da un\'immagine.';
 
   @override
   String qr_cameraStartFailed(String details) {
@@ -9002,4 +9015,86 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get mention_recent => 'Recente';
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Firmware e informazioni sull\'operatore';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Informazioni sull\'operatore';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Versione firmware copiata';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Informazioni sull\'operatore copiate';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Nessuna risposta dal ripetitore';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Il firmware di questo ripetitore non fornisce né la versione né le informazioni sull\'operatore. Serve la v1.12 o successiva.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Dettagli amministratore';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Richiesti solo quando ne tocchi uno';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Tocca per richiedere';
+
+  @override
+  String get repeaterInfo_lastReset => 'Ultimo riavvio';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Spegnimento: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Non supportato da questo firmware';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Non disponibile su questa scheda';
+
+  @override
+  String get repeaterInfo_power => 'Alimentazione';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Pannello solare: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Esterno: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Ricarica: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: nessuna risposta';
+  }
+
+  @override
+  String get common_yes => 'Sì';
+
+  @override
+  String get common_no => 'No';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Non impostate';
 }

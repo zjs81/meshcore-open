@@ -57,6 +57,8 @@ import 'package:meshcore_open/screens/privacy_settings_screen.dart';
 import 'package:meshcore_open/screens/radio_settings_screen.dart';
 import 'package:meshcore_open/screens/region_management_screen.dart';
 import 'package:meshcore_open/screens/repeater_cli_screen.dart';
+import 'package:meshcore_open/screens/node_location_screen.dart';
+import 'package:meshcore_open/screens/repeater_device_info_screen.dart';
 import 'package:meshcore_open/screens/repeater_hub_screen.dart';
 import 'package:meshcore_open/screens/repeater_settings_screen.dart';
 import 'package:meshcore_open/screens/repeater_status_screen.dart';
@@ -414,6 +416,16 @@ final Map<String, _ScreenBuilder> _screens = {
     repeater: _contactOfType(c, advTypeRepeater),
     password: '',
     isAdmin: true,
+  ),
+  'RepeaterDeviceInfo': (c) => RepeaterDeviceInfoScreen(
+    repeater: _contactOfType(c, advTypeRepeater),
+    isAdmin: true,
+  ),
+  'NodeLocation': (c) => NodeLocationScreen(
+    name: _contactOfType(c, advTypeRepeater).name,
+    type: advTypeRepeater,
+    latitude: 45.515232,
+    longitude: -122.678385,
   ),
   'RepeaterStatus': (c) => RepeaterStatusScreen(
     repeater: _contactOfType(c, advTypeRepeater),

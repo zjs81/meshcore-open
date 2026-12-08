@@ -58,6 +58,10 @@ abstract class HistoryStore {
     int maxEntries = 1000,
   });
 
+  /// Characters to remove to get back under the store's size target, or 0
+  /// while it is under its limit. Only web has a limit.
+  int get excessLength => 0;
+
   Future<void> close() async {}
 }
 
