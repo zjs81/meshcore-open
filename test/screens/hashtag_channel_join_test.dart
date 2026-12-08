@@ -102,6 +102,12 @@ void main() {
       tester,
       () => connector.channels.any((c) => c.name == '#testing'),
     );
+    // The name lands in the channel list while the radio is still answering
+    // the rest of the refresh. The chat for it opens after that refresh.
+    await _flushUntil(
+      tester,
+      () => find.text('#testing').evaluate().isNotEmpty,
+    );
     await _settle(tester);
 
     expect(
