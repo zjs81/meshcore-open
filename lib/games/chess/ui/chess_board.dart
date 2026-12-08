@@ -71,6 +71,8 @@ class _ChessBoardViewState extends State<ChessBoardView> {
   List<ChessBoardPiece> _pieces = const [];
   bool _animate = false;
   Timer? _fadeTimer;
+  double? _lastCell;
+  bool _confirming = false;
 
   @override
   void initState() {
@@ -85,7 +87,10 @@ class _ChessBoardViewState extends State<ChessBoardView> {
   @override
   void didUpdateWidget(ChessBoardView old) {
     super.didUpdateWidget(old);
-    if (old.fen == widget.fen) return;
+    if (old.fen == widget.fen) {
+      if (old.flipped != widget.flipped) _animate = false;
+      return;
+    }
     _selected = null;
     final reduce = MediaQuery.disableAnimationsOf(context);
     final layout = layoutChessPieces(
@@ -127,7 +132,7 @@ class _ChessBoardViewState extends State<ChessBoardView> {
       widget.legalMoves.where((m) => m.startsWith(square));
 
   Future<void> _onTap(String square) async {
-    if (!_interactive) return;
+    if (!_interactive || _confirming) return;
     final selected = _selected;
     if (selected != null) {
       final moves = _movesFrom(
@@ -135,15 +140,20 @@ class _ChessBoardViewState extends State<ChessBoardView> {
       ).where((m) => m.substring(2, 4) == square).toList();
       if (moves.isNotEmpty) {
         setState(() => _selected = null);
-        var uci = moves.first;
-        if (moves.length > 1) {
-          final promotion = await _pickPromotion(moves);
-          if (!mounted || promotion == null) return;
-          uci = promotion;
+        _confirming = true;
+        try {
+          var uci = moves.first;
+          if (moves.length > 1) {
+            final promotion = await _pickPromotion(moves);
+            if (!mounted || promotion == null) return;
+            uci = promotion;
+          }
+          final play = await _confirmMove(uci);
+          if (!mounted || !play) return;
+          widget.onMove?.call(uci);
+        } finally {
+          _confirming = false;
         }
-        final play = await _confirmMove(uci);
-        if (!mounted || !play) return;
-        widget.onMove?.call(uci);
         return;
       }
     }
@@ -243,6 +253,9 @@ class _ChessBoardViewState extends State<ChessBoardView> {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final cell = constraints.maxWidth / 8;
+          final resized = _lastCell != null && (_lastCell! - cell).abs() > 0.01;
+          _lastCell = cell;
+          final effectiveSlide = resized ? Duration.zero : slide;
           return Stack(
             children: [
               Column(
@@ -266,7 +279,8 @@ class _ChessBoardViewState extends State<ChessBoardView> {
                     ),
                 ],
               ),
-              for (final piece in _pieces) _slidingPiece(piece, cell, slide),
+              for (final piece in _pieces)
+                _slidingPiece(piece, cell, effectiveSlide),
               IgnorePointer(
                 child: Column(
                   children: [
@@ -297,15 +311,12 @@ class _ChessBoardViewState extends State<ChessBoardView> {
     final spot = _squareOffset(piece.square, cell);
     // The piece vectors report shouldRepaint: false. Without its own layer,
     // a sliding piece is not drawn on web until the position animation ends.
-    Widget graphic = Center(child: chessPieceWidget(piece.piece, cell * 0.92));
-    if (piece.fading) {
-      graphic = AnimatedOpacity(
-        duration: slide,
-        curve: Curves.easeInOut,
-        opacity: 0,
-        child: graphic,
-      );
-    }
+    final Widget graphic = AnimatedOpacity(
+      duration: slide,
+      curve: Curves.easeInOut,
+      opacity: piece.fading ? 0 : 1,
+      child: Center(child: chessPieceWidget(piece.piece, cell * 0.92)),
+    );
     return AnimatedPositioned(
       key: ValueKey<int>(piece.id),
       duration: slide,

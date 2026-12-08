@@ -1,6 +1,7 @@
 import 'package:chess/chess.dart' as rules;
 import 'package:chess_vectors_flutter/chess_vectors_flutter.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/games/chess/chess_game.dart';
@@ -215,6 +216,162 @@ void main() {
     });
     await tester.pump();
     expect(start - _eFilePawn(tester).dy, closeTo(100, 8));
+    expect(
+      tester
+          .widgetList<AnimatedPositioned>(find.byType(AnimatedPositioned))
+          .every((piece) => piece.duration == Duration.zero),
+      isTrue,
+    );
+  });
+
+  testWidgets('capture fades out the captured piece over the slide duration', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    var fen = '4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1';
+    String? uci;
+    late StateSetter setBoard;
+    await tester.pumpWidget(
+      _boardApp(
+        StatefulBuilder(
+          builder: (context, setState) {
+            setBoard = setState;
+            return SizedBox(
+              width: 400,
+              child: ChessBoardView(fen: fen, lastMoveUci: uci),
+            );
+          },
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.byType(BlackPawn), findsOneWidget);
+
+    setBoard(() {
+      fen = _play(fen, 'e4d5');
+      uci = 'e4d5';
+    });
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 125));
+
+    final blackPawn = find.byType(BlackPawn);
+    expect(blackPawn, findsOneWidget);
+    final fadeFinder = find
+        .ancestor(of: blackPawn, matching: find.byType(FadeTransition))
+        .first;
+    final fadeTransition = tester.widget<FadeTransition>(fadeFinder);
+    final renderOpacity = tester.renderObject<RenderAnimatedOpacity>(
+      fadeFinder,
+    );
+    expect(fadeTransition.opacity.value, greaterThan(0.0));
+    expect(fadeTransition.opacity.value, lessThan(1.0));
+    expect(renderOpacity.opacity.value, greaterThan(0.0));
+    expect(renderOpacity.opacity.value, lessThan(1.0));
+
+    await tester.pump(const Duration(milliseconds: 125));
+    await tester.pump();
+    expect(find.byType(BlackPawn), findsNothing);
+  });
+
+  testWidgets('flipping after a move snaps pieces without sliding', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    var fen = ChessGame.startFen;
+    String? uci;
+    var flipped = false;
+    late StateSetter setBoard;
+    await tester.pumpWidget(
+      _boardApp(
+        StatefulBuilder(
+          builder: (context, setState) {
+            setBoard = setState;
+            return SizedBox(
+              width: 400,
+              child: ChessBoardView(
+                fen: fen,
+                lastMoveUci: uci,
+                flipped: flipped,
+              ),
+            );
+          },
+        ),
+      ),
+    );
+    await tester.pump();
+
+    setBoard(() {
+      fen = _play(ChessGame.startFen, 'e2e4');
+      uci = 'e2e4';
+    });
+    await tester.pump();
+    expect(
+      tester
+          .widgetList<AnimatedPositioned>(find.byType(AnimatedPositioned))
+          .every((piece) => piece.duration == chessPieceSlideDuration),
+      isTrue,
+    );
+
+    setBoard(() {
+      flipped = true;
+    });
+    await tester.pump();
+    expect(
+      tester
+          .widgetList<AnimatedPositioned>(find.byType(AnimatedPositioned))
+          .every((piece) => piece.duration == Duration.zero),
+      isTrue,
+    );
+  });
+
+  testWidgets('resizing after a move snaps pieces without sliding', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    var fen = ChessGame.startFen;
+    String? uci;
+    var width = 400.0;
+    late StateSetter setBoard;
+    await tester.pumpWidget(
+      _boardApp(
+        StatefulBuilder(
+          builder: (context, setState) {
+            setBoard = setState;
+            return SizedBox(
+              width: width,
+              child: ChessBoardView(fen: fen, lastMoveUci: uci),
+            );
+          },
+        ),
+      ),
+    );
+    await tester.pump();
+
+    setBoard(() {
+      fen = _play(ChessGame.startFen, 'e2e4');
+      uci = 'e2e4';
+    });
+    await tester.pump();
+    expect(
+      tester
+          .widgetList<AnimatedPositioned>(find.byType(AnimatedPositioned))
+          .every((piece) => piece.duration == chessPieceSlideDuration),
+      isTrue,
+    );
+
+    setBoard(() {
+      width = 320.0;
+    });
+    await tester.pump();
     expect(
       tester
           .widgetList<AnimatedPositioned>(find.byType(AnimatedPositioned))
