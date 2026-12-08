@@ -86,4 +86,25 @@ void main() {
       expect(buildSetPathHashModeFrame(3), [cmdSetPathHashMode, 0, 2]);
     });
   });
+
+  test('buildRunCliCommandFrame writes command 66 and UTF-8 bytes', () {
+    expect(
+      buildRunCliCommandFrame('get name'),
+      [cmdRunCliCommand, ...utf8.encode('get name')],
+    );
+    expect(
+      buildRunCliCommandFrame('get radio.fem.rxgain'),
+      [cmdRunCliCommand, ...utf8.encode('get radio.fem.rxgain')],
+    );
+    expect(respCodeCliReply, 29);
+  });
+
+  test('buildRunCliCommandFrame rejects empty and oversized commands', () {
+    expect(() => buildRunCliCommandFrame(''), throwsArgumentError);
+    expect(() => buildRunCliCommandFrame('x'), throwsArgumentError);
+    expect(
+      () => buildRunCliCommandFrame('a' * maxFrameSize),
+      throwsArgumentError,
+    );
+  });
 }

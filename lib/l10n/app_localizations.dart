@@ -16297,6 +16297,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Play move'**
   String get chess_moveConfirmPlay;
+
+  /// No description provided for @companionCli_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion CLI'**
+  String get companionCli_title;
+
+  /// No description provided for @companionCli_noReply.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply received.'**
+  String get companionCli_noReply;
+
+  /// No description provided for @companionCli_requiresFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires firmware v1.18+ (ver code 14+)'**
+  String get companionCli_requiresFirmware;
+
+  /// No description provided for @settings_companionCliSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Run commands on this companion radio'**
+  String get settings_companionCliSubtitle;
 }
 
 class _AppLocalizationsDelegate
