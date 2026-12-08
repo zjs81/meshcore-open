@@ -90,6 +90,9 @@ import '../widgets/holiday_animations.dart';
 
 /// Opens [joined.channel]. A channel this tap just added announces that on
 /// the screen it opens, so the snackbar is not left on the chat underneath.
+///
+/// The unread count is taken before the new screen marks the channel read,
+/// so an existing channel still shows its unread divider.
 Future<void> openJoinedHashtagChannel(
   BuildContext context,
   HashtagJoin joined,
@@ -97,10 +100,16 @@ Future<void> openJoinedHashtagChannel(
   final notice = joined.created
       ? context.l10n.channels_channelAdded(joined.channel.name)
       : null;
+  final unread = context
+      .read<MeshCoreConnector>()
+      .getUnreadCountForChannelIndex(joined.channel.index);
   return Navigator.of(context).push<void>(
     MaterialPageRoute<void>(
-      builder: (_) =>
-          _JoinedHashtagChannel(channel: joined.channel, notice: notice),
+      builder: (_) => _JoinedHashtagChannel(
+        channel: joined.channel,
+        notice: notice,
+        initialUnreadCount: unread,
+      ),
     ),
   );
 }
@@ -108,8 +117,13 @@ Future<void> openJoinedHashtagChannel(
 class _JoinedHashtagChannel extends StatefulWidget {
   final Channel channel;
   final String? notice;
+  final int initialUnreadCount;
 
-  const _JoinedHashtagChannel({required this.channel, required this.notice});
+  const _JoinedHashtagChannel({
+    required this.channel,
+    required this.notice,
+    required this.initialUnreadCount,
+  });
 
   @override
   State<_JoinedHashtagChannel> createState() => _JoinedHashtagChannelState();
@@ -129,7 +143,10 @@ class _JoinedHashtagChannelState extends State<_JoinedHashtagChannel> {
 
   @override
   Widget build(BuildContext context) {
-    return ChannelChatScreen(channel: widget.channel);
+    return ChannelChatScreen(
+      channel: widget.channel,
+      initialUnreadCount: widget.initialUnreadCount,
+    );
   }
 }
 

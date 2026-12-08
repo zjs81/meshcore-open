@@ -193,6 +193,22 @@ void main() {
       channel,
       'Already on #ridge',
     );
+    final ridge = connector.channels.firstWhere((c) => c.name == '#ridge');
+    connector.handleFrameForTest(
+      ReviewFrames.channelMessage(
+        channelIndex: ridge.index,
+        sender: 'Maya',
+        message: 'Unread on the ridge',
+        timestampSecs: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      ),
+    );
+    await _waitUntil(
+      tester,
+      () => connector
+          .getChannelMessages(ridge)
+          .any((m) => m.text == 'Unread on the ridge'),
+    );
+    expect(connector.getUnreadCountForChannelIndex(ridge.index), 1);
 
     await tester.tapAt(findSpanOffset(tester, '#ridge'));
     await _pumpUntil(tester, () => find.text('#ridge').evaluate().isNotEmpty);
@@ -201,6 +217,11 @@ void main() {
     expect(connector.channels.where((c) => c.name == '#ridge'), hasLength(1));
     expect(connector.channels.length, before + 1);
     expect(find.text('#ridge'), findsWidgets);
+    final opened = tester
+        .widgetList<ChannelChatScreen>(find.byType(ChannelChatScreen))
+        .lastWhere((screen) => screen.channel.name == '#ridge');
+    expect(opened.initialUnreadCount, 1);
+    expect(connector.getUnreadCountForChannelIndex(ridge.index), 0);
     await _tearDown(tester);
   });
 
