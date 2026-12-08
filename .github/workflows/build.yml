@@ -331,7 +331,7 @@ jobs:
         run: |
           set -euo pipefail
           version="$(sed -n 's/^version: *//p' pubspec.yaml)"
-          scripts/release/nix_flake.sh dist "$version" "https://github.com/${GH_REPO}/releases/download/${TAG}"
+          bash scripts/release/nix_flake.sh dist "$version" "https://github.com/${GH_REPO}/releases/download/${TAG}"
       - name: Write checksums
         run: |
           set -euo pipefail
