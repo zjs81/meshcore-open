@@ -857,7 +857,7 @@
       }
     }
   },
-  "mapCache_boundsLabel": "N {north}, S {south}, E {east}, W {west}",
+  "mapCache_boundsLabel": "N {north}, S {south}, Ö {east}, V {west}",
   "@mapCache_boundsLabel": {
     "placeholders": {
       "north": {

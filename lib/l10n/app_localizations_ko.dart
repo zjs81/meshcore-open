@@ -3359,39 +3359,39 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get mapCache_cachedTilesLabel => 'Cached tiles';
+  String get mapCache_cachedTilesLabel => '캐시된 타일';
 
   @override
-  String get mapCache_cachedTileSummaryLabel => 'Cached tile summary';
+  String get mapCache_cachedTileSummaryLabel => '캐시된 타일 요약';
 
   @override
   String mapCache_bulkDownloadDisabledForSource(String source) {
-    return 'Offline bulk downloads are disabled for $source.';
+    return '$source에서는 오프라인 일괄 다운로드를 사용할 수 없습니다.';
   }
 
   @override
   String mapCache_bulkDownloadDisabledInConfig(String source) {
-    return 'Offline bulk downloads are disabled for $source in this app configuration.';
+    return '이 앱 설정에서는 $source의 오프라인 일괄 다운로드를 사용할 수 없습니다.';
   }
 
   @override
   String mapCache_summarySource(String source) {
-    return 'Source: $source';
+    return '소스: $source';
   }
 
   @override
   String mapCache_summaryCachedTilesForSource(int count) {
-    return 'Cached tiles for source: $count';
+    return '소스의 캐시된 타일: $count';
   }
 
   @override
   String mapCache_summaryCachedInSelection(int count) {
-    return 'Cached in selected area/zoom: $count';
+    return '선택한 영역/줌의 캐시: $count';
   }
 
   @override
   String mapCache_summaryApproxCacheSize(String size) {
-    return 'Approx cache size: $size';
+    return '캐시 크기(대략): $size';
   }
 
   @override
@@ -3401,7 +3401,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String east,
     String west,
   ) {
-    return 'N $north, S $south, E $east, W $west';
+    return '북 $north, 남 $south, 동 $east, 서 $west';
   }
 
   @override

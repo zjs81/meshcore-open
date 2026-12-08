@@ -824,9 +824,9 @@
       }
     }
   },
-  "mapCache_cachedTilesLabel": "Cached tiles",
-  "mapCache_cachedTileSummaryLabel": "Cached tile summary",
-  "mapCache_bulkDownloadDisabledForSource": "Offline bulk downloads are disabled for {source}.",
+  "mapCache_cachedTilesLabel": "Zapisane kafelki",
+  "mapCache_cachedTileSummaryLabel": "Podsumowanie zapisanych kafelków",
+  "mapCache_bulkDownloadDisabledForSource": "Zbiorcze pobieranie offline jest wyłączone dla źródła {source}.",
   "@mapCache_bulkDownloadDisabledForSource": {
     "placeholders": {
       "source": {
@@ -834,7 +834,7 @@
       }
     }
   },
-  "mapCache_bulkDownloadDisabledInConfig": "Offline bulk downloads are disabled for {source} in this app configuration.",
+  "mapCache_bulkDownloadDisabledInConfig": "Zbiorcze pobieranie offline jest wyłączone dla źródła {source} w tej konfiguracji aplikacji.",
   "@mapCache_bulkDownloadDisabledInConfig": {
     "placeholders": {
       "source": {
@@ -842,7 +842,7 @@
       }
     }
   },
-  "mapCache_summarySource": "Source: {source}",
+  "mapCache_summarySource": "Źródło: {source}",
   "@mapCache_summarySource": {
     "placeholders": {
       "source": {
@@ -850,7 +850,7 @@
       }
     }
   },
-  "mapCache_summaryCachedTilesForSource": "Cached tiles for source: {count}",
+  "mapCache_summaryCachedTilesForSource": "Zapisane kafelki dla źródła: {count}",
   "@mapCache_summaryCachedTilesForSource": {
     "placeholders": {
       "count": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "mapCache_summaryCachedInSelection": "Cached in selected area/zoom: {count}",
+  "mapCache_summaryCachedInSelection": "Zapisano w wybranym obszarze/zoomie: {count}",
   "@mapCache_summaryCachedInSelection": {
     "placeholders": {
       "count": {
@@ -866,7 +866,7 @@
       }
     }
   },
-  "mapCache_summaryApproxCacheSize": "Approx cache size: {size}",
+  "mapCache_summaryApproxCacheSize": "Przybliżony rozmiar pamięci podręcznej: {size}",
   "@mapCache_summaryApproxCacheSize": {
     "placeholders": {
       "size": {

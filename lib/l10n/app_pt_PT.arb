@@ -960,7 +960,7 @@
   "mapCache_summaryCachedTilesForSource": "Tiles em cache para a origem: {count}",
   "mapCache_summaryCachedInSelection": "Em cache na área/zoom selecionados: {count}",
   "mapCache_summaryApproxCacheSize": "Tamanho aprox. da cache: {size}",
-  "mapCache_boundsLabel": "N {north}, S {south}, E {east}, W {west}",
+  "mapCache_boundsLabel": "N {north}, S {south}, E {east}, O {west}",
   "time_justNow": "Agora mesmo",
   "time_minutesAgo": "há {minutes} min",
   "time_hoursAgo": "há {hours} h",

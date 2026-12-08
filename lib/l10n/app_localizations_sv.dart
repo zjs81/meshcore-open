@@ -3519,7 +3519,7 @@ class AppLocalizationsSv extends AppLocalizations {
     String east,
     String west,
   ) {
-    return 'N $north, S $south, E $east, W $west';
+    return 'N $north, S $south, Ö $east, V $west';
   }
 
   @override
