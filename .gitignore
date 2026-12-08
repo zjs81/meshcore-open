@@ -89,9 +89,6 @@ keystore.properties
 .vscode/settings.json
 .contextstream/
 
-# Cloudflare Wrangler
-.wrangler
-
 # Claude Code local working dir (worktrees, jobs, settings)
 .claude/
 
