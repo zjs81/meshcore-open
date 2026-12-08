@@ -74,7 +74,10 @@ jobs:
           set -euo pipefail
           flutter pub get
           flutter precache --web
-          dart run scripts/web_fallback_fonts.dart
+          # Releases before the self-hosted fonts don't have this script.
+          if [ -f scripts/web_fallback_fonts.dart ]; then
+            dart run scripts/web_fallback_fonts.dart
+          fi
           flutter build web --release --no-pub --no-web-resources-cdn --base-href "${BASE_PATH}/app/"
 
       - name: Assemble the site
