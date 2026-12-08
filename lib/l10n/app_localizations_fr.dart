@@ -9023,6 +9023,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pour discuter directement avec quelqu\'un, cette personne doit vous avoir dans ses contacts et vous devez l\'avoir dans les vôtres.';
 
   @override
+  String get mention_suggestions => 'Suggestions de mention';
+
+  @override
+  String get mention_recent => 'Récent';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware et informations sur le propriétaire';
 

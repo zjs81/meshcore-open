@@ -4369,6 +4369,8 @@
   "deviceInfo_locationSet": "Ustawiona",
   "deviceInfo_locationNotSet": "Nieustawiona",
   "deviceInfo_forDaysOnly": "{days, plural, one{{days} dzień} few{{days} dni} many{{days} dni} other{{days} dnia}}",
+  "mention_suggestions": "Podpowiedzi wzmianek",
+  "mention_recent": "Ostatnie",
   "repeater_deviceInfoSubtitle": "Oprogramowanie i informacje o operatorze",
   "repeaterInfo_operatorInfo": "Informacje o operatorze",
   "repeaterInfo_firmwareCopied": "Skopiowano wersję oprogramowania",

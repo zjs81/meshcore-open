@@ -9009,6 +9009,12 @@ class AppLocalizationsSl extends AppLocalizations {
       'Za neposreden klepet z nekom morata imeti drug drugega med stiki.';
 
   @override
+  String get mention_suggestions => 'Predlogi omemb';
+
+  @override
+  String get mention_recent => 'Nedavno';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Vdelana programska oprema in informacije o operaterju';
 

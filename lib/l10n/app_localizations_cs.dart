@@ -8998,6 +8998,12 @@ class AppLocalizationsCs extends AppLocalizations {
       'Abyste si s někým mohli psát přímo, musí vás mít ve svých kontaktech a vy jeho ve svých.';
 
   @override
+  String get mention_suggestions => 'Návrhy zmínek';
+
+  @override
+  String get mention_recent => 'Nedávné';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware a informace o provozovateli';
 

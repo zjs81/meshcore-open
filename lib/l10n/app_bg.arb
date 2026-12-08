@@ -4098,6 +4098,8 @@
   "deviceInfo_locationSet": "Зададено",
   "deviceInfo_locationNotSet": "Не е зададено",
   "deviceInfo_forDaysOnly": "{days, plural, one{{days} ден} other{{days} дни}}",
+  "mention_suggestions": "Предложения за споменаване",
+  "mention_recent": "Скорошни",
   "repeater_deviceInfoSubtitle": "Фърмуер и информация за оператора",
   "repeaterInfo_operatorInfo": "Информация за оператора",
   "repeaterInfo_firmwareCopied": "Версията на фърмуера е копирана",

@@ -16,7 +16,7 @@ On Android, swiping the app away from recent apps does not end review mode: the 
 
 ## What the Simulated Radio Provides
 
-- 6 contacts (4 people, the **Hilltop Repeater** and the **Trailhead Room**), the **Public** channel and 2 more channels (**Hiking Group** and **Local Net**), with seeded message history.
+- 8 contacts (Maya, Jordan, Sam, Ranger Pat, Big Brother, the **Hilltop Repeater**, **z-repeater**, and the **Trailhead Room**), the **Public** channel and 2 more channels (**Hiking Group** and **Local Net**), with seeded message history.
 - The room accepts any password. Repeater login always fails, because repeater administration needs real hardware.
 - A new incoming message about every 45 seconds, alternating between direct and channel messages.
 - Automatic replies to messages you send to a person or the room: the ACK arrives after about 1.5 seconds and the reply about 4 seconds later. Channel messages get a reply from a channel member about 4 seconds after sending.

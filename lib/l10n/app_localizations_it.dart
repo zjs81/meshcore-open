@@ -9011,6 +9011,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Per chattare direttamente con qualcuno, ognuno dei due deve avere l\'altro nei propri contatti.';
 
   @override
+  String get mention_suggestions => 'Suggerimenti di menzione';
+
+  @override
+  String get mention_recent => 'Recente';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware e informazioni sull\'operatore';
 

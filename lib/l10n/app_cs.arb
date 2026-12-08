@@ -4716,6 +4716,8 @@
   "deviceInfo_locationSet": "Nastavena",
   "deviceInfo_locationNotSet": "Nenastavena",
   "deviceInfo_forDaysOnly": "{days, plural, one{{days} den} few{{days} dny} many{{days} dne} other{{days} dní}}",
+  "mention_suggestions": "Návrhy zmínek",
+  "mention_recent": "Nedávné",
   "repeater_deviceInfoSubtitle": "Firmware a informace o provozovateli",
   "repeaterInfo_operatorInfo": "Informace o provozovateli",
   "repeaterInfo_firmwareCopied": "Verze firmwaru zkopírována",

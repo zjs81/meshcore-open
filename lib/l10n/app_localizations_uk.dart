@@ -9063,6 +9063,12 @@ class AppLocalizationsUk extends AppLocalizations {
       'Щоб спілкуватися з кимось напряму, ви обоє маєте бути в контактах одне одного.';
 
   @override
+  String get mention_suggestions => 'Пропозиції згадок';
+
+  @override
+  String get mention_recent => 'Нещодавні';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Прошивка та інформація про оператора';
 

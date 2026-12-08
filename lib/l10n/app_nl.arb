@@ -3999,6 +3999,8 @@
   "deviceInfo_locationSet": "Ingesteld",
   "deviceInfo_locationNotSet": "Niet ingesteld",
   "deviceInfo_forDaysOnly": "{days, plural, one{{days} dag} other{{days} dagen}}",
+  "mention_suggestions": "Vermeldingssuggesties",
+  "mention_recent": "Recent",
   "repeater_deviceInfoSubtitle": "Firmware en informatie over de operator",
   "repeaterInfo_operatorInfo": "Informatie over de operator",
   "repeaterInfo_firmwareCopied": "Firmwareversie gekopieerd",

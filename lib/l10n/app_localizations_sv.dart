@@ -8929,6 +8929,12 @@ class AppLocalizationsSv extends AppLocalizations {
       'För att chatta direkt med någon måste ni ha varandra bland era kontakter.';
 
   @override
+  String get mention_suggestions => 'Förslag på omnämnanden';
+
+  @override
+  String get mention_recent => 'Senaste';
+
+  @override
   String get repeater_deviceInfoSubtitle => 'Firmware och operatörsinformation';
 
   @override

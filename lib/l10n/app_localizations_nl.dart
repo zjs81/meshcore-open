@@ -8964,6 +8964,12 @@ class AppLocalizationsNl extends AppLocalizations {
       'Om rechtstreeks met iemand te chatten, moeten jullie elkaar allebei in je contacten hebben.';
 
   @override
+  String get mention_suggestions => 'Vermeldingssuggesties';
+
+  @override
+  String get mention_recent => 'Recent';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware en informatie over de operator';
 

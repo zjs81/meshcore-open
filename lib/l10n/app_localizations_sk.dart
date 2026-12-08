@@ -9005,6 +9005,12 @@ class AppLocalizationsSk extends AppLocalizations {
       'Ak chcete s niekým písať priamo, musíte sa mať navzájom v kontaktoch.';
 
   @override
+  String get mention_suggestions => 'Návrhy zmienok';
+
+  @override
+  String get mention_recent => 'Nedávne';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmvér a informácie o prevádzkovateľovi';
 

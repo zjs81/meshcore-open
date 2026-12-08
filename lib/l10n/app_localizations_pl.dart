@@ -9069,6 +9069,12 @@ class AppLocalizationsPl extends AppLocalizations {
       'Aby pisać z kimś bezpośrednio, ta osoba musi mieć Cię w kontaktach, a Ty ją w swoich.';
 
   @override
+  String get mention_suggestions => 'Podpowiedzi wzmianek';
+
+  @override
+  String get mention_recent => 'Ostatnie';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Oprogramowanie i informacje o operatorze';
 

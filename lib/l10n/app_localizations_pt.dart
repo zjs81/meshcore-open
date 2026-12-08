@@ -8990,6 +8990,12 @@ class AppLocalizationsPt extends AppLocalizations {
       'Para conversar diretamente com alguém, vocês precisam ter um ao outro nos contatos.';
 
   @override
+  String get mention_suggestions => 'Sugestões de menção';
+
+  @override
+  String get mention_recent => 'Recente';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware e informações sobre o operador';
 
@@ -17754,6 +17760,12 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get shareContact_info =>
       'Para conversar diretamente com alguém, ambos têm de ter o contacto um do outro.';
+
+  @override
+  String get mention_suggestions => 'Sugestões de menção';
+
+  @override
+  String get mention_recent => 'Recente';
 
   @override
   String get repeater_deviceInfoSubtitle => 'Firmware e info do operador';

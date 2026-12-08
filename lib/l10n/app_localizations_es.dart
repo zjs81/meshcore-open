@@ -9000,6 +9000,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Para chatear directamente con alguien, esa persona debe tenerte en sus contactos y tú debes tenerla en los tuyos.';
 
   @override
+  String get mention_suggestions => 'Sugerencias de mención';
+
+  @override
+  String get mention_recent => 'Reciente';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware e información del propietario';
 

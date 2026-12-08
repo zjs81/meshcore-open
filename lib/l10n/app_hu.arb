@@ -4199,6 +4199,8 @@
   "deviceInfo_locationSet": "Beállítva",
   "deviceInfo_locationNotSet": "Nincs beállítva",
   "deviceInfo_forDaysOnly": "{days, plural, one{{days} nap} other{{days} nap}}",
+  "mention_suggestions": "Említési javaslatok",
+  "mention_recent": "Legutóbbi",
   "repeater_deviceInfoSubtitle": "Firmware és üzemeltető információ",
   "repeaterInfo_operatorInfo": "Üzemeltető információ",
   "repeaterInfo_firmwareCopied": "Firmware-verzió másolva",

@@ -9020,6 +9020,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Um direkt mit jemandem zu chatten, muss die Person Sie in ihren Kontakten haben und Sie die Person in Ihren.';
 
   @override
+  String get mention_suggestions => 'Erwähnungsvorschläge';
+
+  @override
+  String get mention_recent => 'Kürzlich';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware und Betreiberinformationen';
 

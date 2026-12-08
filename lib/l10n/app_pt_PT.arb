@@ -2374,6 +2374,8 @@
   "deviceInfo_locationSet": "Definida",
   "deviceInfo_locationNotSet": "Não definida",
   "deviceInfo_forDaysOnly": "{days, plural, =1{1 dia} other{{days} dias}}",
+  "mention_suggestions": "Sugestões de menção",
+  "mention_recent": "Recente",
   "repeater_deviceInfoSubtitle": "Firmware e info do operador",
   "repeaterInfo_operatorInfo": "Info do operador",
   "repeaterInfo_firmwareCopied": "Versão do firmware copiada",

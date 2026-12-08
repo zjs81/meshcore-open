@@ -714,13 +714,7 @@ class _TranslationLanguageDialogContentState
                 border: OutlineInputBorder(),
               ),
               onChanged: (value) {
-                final normalized = value.trim().toLowerCase();
-                setState(() {
-                  _filtered = supportedTranslationLanguages.where((option) {
-                    return option.label.toLowerCase().contains(normalized) ||
-                        option.code.toLowerCase().contains(normalized);
-                  }).toList();
-                });
+                setState(() => _filtered = matchTranslationLanguages(value));
               },
             ),
             const SizedBox(height: 12),

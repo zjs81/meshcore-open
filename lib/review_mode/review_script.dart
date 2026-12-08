@@ -137,6 +137,26 @@ class ReviewScript {
       lastAdvertAgoSecs: 120,
     ),
     ReviewContact(
+      name: 'z-repeater',
+      publicKeyHex:
+          '7a7265706561746572a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a501',
+      type: advTypeRepeater,
+      pathHex: 'a1',
+      latitude: 45.5512,
+      longitude: -122.7011,
+      lastAdvertAgoSecs: 300,
+    ),
+    ReviewContact(
+      name: 'Big Brother',
+      publicKeyHex:
+          'b16b2074686572a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a502',
+      type: advTypeChat,
+      pathHex: 'a1c4',
+      latitude: 45.5110,
+      longitude: -122.6804,
+      lastAdvertAgoSecs: 480,
+    ),
+    ReviewContact(
       name: 'Trailhead Room',
       publicKeyHex:
           '08d33503ee27d4c13055d0cefec5e730be4ef2e41cd6cfce434936ec1e7c9d4b',

@@ -3402,6 +3402,8 @@
   "deviceInfo_locationSet": "Задана",
   "deviceInfo_locationNotSet": "Не задана",
   "deviceInfo_forDaysOnly": "{days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}",
+  "mention_suggestions": "Подсказки упоминаний",
+  "mention_recent": "Недавние",
   "repeater_deviceInfoSubtitle": "Прошивка и информация об операторе",
   "repeaterInfo_operatorInfo": "Информация об операторе",
   "repeaterInfo_firmwareCopied": "Версия прошивки скопирована",

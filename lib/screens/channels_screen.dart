@@ -19,6 +19,7 @@ import '../models/channel.dart';
 import '../models/community.dart';
 import '../storage/community_store.dart';
 import '../theme/mesh_theme.dart';
+import '../utils/fuzzy_search.dart';
 import '../utils/radio_guard.dart';
 import '../utils/route_transitions.dart';
 import '../widgets/channel_notification_mode_sheet.dart';
@@ -816,56 +817,96 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     MeshCoreConnector connector,
     UiViewStateService viewState,
   ) {
-    var filtered = channels.where((channel) {
-      if (viewState.channelsSearchText.isEmpty) return true;
-      final label = _normalizeChannelName(channel);
-      return label.toLowerCase().contains(
-        viewState.channelsSearchText.toLowerCase(),
-      );
+    final query = viewState.channelsSearchText;
+    final indexed = [
+      for (var i = 0; i < channels.length; i++)
+        (index: i, channel: channels[i]),
+    ];
+    var filtered = indexed.where((entry) {
+      if (query.isEmpty) return true;
+      return fuzzyMatch(
+            _normalizeChannelName(entry.channel),
+            query,
+            typos: true,
+            loosest: FuzzyRank.typo,
+          ) !=
+          null;
     }).toList();
 
-    int compareByName(Channel a, Channel b) {
-      final nameA = _normalizeChannelName(a);
-      final nameB = _normalizeChannelName(b);
+    int compareByName(
+      ({int index, Channel channel}) a,
+      ({int index, Channel channel}) b,
+    ) {
+      final nameA = _normalizeChannelName(a.channel);
+      final nameB = _normalizeChannelName(b.channel);
       return nameA.toLowerCase().compareTo(nameB.toLowerCase());
     }
 
-    switch (viewState.channelsSortOption) {
-      case ChannelSortOption.manual:
-        break;
-      case ChannelSortOption.latestMessages:
-        // Filtered messages don't bump a channel, matching the preview.
-        // Ordered by local arrival time: sender clocks can be far off.
-        // Looked up once per channel: the lookup can scan back through
-        // filtered messages, and the comparator runs O(n log n) times.
-        final epoch = DateTime(1970);
-        final latest = <Channel, DateTime>{
-          for (final channel in filtered)
-            channel:
-                connector.latestVisibleChannelMessage(channel)?.receivedAt ??
-                epoch,
-        };
-        filtered.sort((a, b) {
-          final timeCompare = latest[b]!.compareTo(latest[a]!);
+    // Looked up once per channel: the lookup can scan back through filtered
+    // messages, and the comparator runs O(n log n) times.
+    final epoch = DateTime(1970);
+    final latest =
+        viewState.channelsSortOption == ChannelSortOption.latestMessages
+        ? <Channel, DateTime>{
+            for (final entry in filtered)
+              entry.channel:
+                  connector
+                      .latestVisibleChannelMessage(entry.channel)
+                      ?.receivedAt ??
+                  epoch,
+          }
+        : const <Channel, DateTime>{};
+
+    int tie(
+      ({int index, Channel channel}) a,
+      ({int index, Channel channel}) b,
+    ) {
+      switch (viewState.channelsSortOption) {
+        case ChannelSortOption.manual:
+          return a.index.compareTo(b.index);
+        case ChannelSortOption.latestMessages:
+          // Filtered messages don't bump a channel, matching the preview.
+          // Ordered by local arrival time: sender clocks can be far off.
+          final timeCompare = latest[b.channel]!.compareTo(latest[a.channel]!);
           if (timeCompare != 0) return timeCompare;
           return compareByName(a, b);
-        });
-        break;
-      case ChannelSortOption.unread:
-        filtered.sort((a, b) {
-          final aUnread = connector.getUnreadCountForChannel(a);
-          final bUnread = connector.getUnreadCountForChannel(b);
-          final unreadCompare = bUnread.compareTo(aUnread);
+        case ChannelSortOption.unread:
+          final unreadCompare = connector
+              .getUnreadCountForChannel(b.channel)
+              .compareTo(connector.getUnreadCountForChannel(a.channel));
           if (unreadCompare != 0) return unreadCompare;
           return compareByName(a, b);
-        });
-        break;
-      case ChannelSortOption.name:
-        filtered.sort(compareByName);
-        break;
+        case ChannelSortOption.name:
+          return compareByName(a, b);
+      }
     }
 
-    return filtered;
+    if (query.isEmpty) {
+      if (viewState.channelsSortOption != ChannelSortOption.manual) {
+        filtered.sort(tie);
+      }
+    } else {
+      filtered.sort((a, b) {
+        final byRank = compareFuzzyMatches(
+          fuzzyMatch(
+            _normalizeChannelName(a.channel),
+            query,
+            typos: true,
+            loosest: FuzzyRank.typo,
+          ),
+          fuzzyMatch(
+            _normalizeChannelName(b.channel),
+            query,
+            typos: true,
+            loosest: FuzzyRank.typo,
+          ),
+        );
+        if (byRank != 0) return byRank;
+        return tie(a, b);
+      });
+    }
+
+    return [for (final entry in filtered) entry.channel];
   }
 
   String _normalizeChannelName(Channel channel) {

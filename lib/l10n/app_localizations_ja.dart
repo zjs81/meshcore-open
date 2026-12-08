@@ -8615,6 +8615,12 @@ class AppLocalizationsJa extends AppLocalizations {
       '相手と直接チャットするには、相手の連絡先にあなたが、あなたの連絡先に相手が登録されている必要があります。';
 
   @override
+  String get mention_suggestions => 'メンション候補';
+
+  @override
+  String get mention_recent => '最近';
+
+  @override
   String get repeater_deviceInfoSubtitle => 'ファームウェアと運営者情報';
 
   @override

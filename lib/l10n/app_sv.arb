@@ -4155,6 +4155,8 @@
   "deviceInfo_locationSet": "Angiven",
   "deviceInfo_locationNotSet": "Inte angiven",
   "deviceInfo_forDaysOnly": "{days, plural, =1{1 dag} other{{days} dagar}}",
+  "mention_suggestions": "Förslag på omnämnanden",
+  "mention_recent": "Senaste",
   "repeater_deviceInfoSubtitle": "Firmware och operatörsinformation",
   "repeaterInfo_operatorInfo": "Operatörsinformation",
   "repeaterInfo_firmwareCopied": "Firmwareversion kopierad",

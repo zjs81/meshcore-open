@@ -9053,6 +9053,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Чтобы общаться с кем-то напрямую, вы должны быть в контактах друг у друга.';
 
   @override
+  String get mention_suggestions => 'Подсказки упоминаний';
+
+  @override
+  String get mention_recent => 'Недавние';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Прошивка и информация об операторе';
 

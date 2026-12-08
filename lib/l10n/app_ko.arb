@@ -4470,6 +4470,8 @@
   "deviceInfo_locationSet": "설정됨",
   "deviceInfo_locationNotSet": "설정 안 됨",
   "deviceInfo_forDaysOnly": "{days, plural, other{{days}일}}",
+  "mention_suggestions": "멘션 제안",
+  "mention_recent": "최근",
   "repeater_deviceInfoSubtitle": "펌웨어 및 운영자 정보",
   "repeaterInfo_operatorInfo": "운영자 정보",
   "repeaterInfo_firmwareCopied": "펌웨어 버전이 복사되었습니다",
