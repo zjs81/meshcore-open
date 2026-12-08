@@ -8603,6 +8603,33 @@ class AppLocalizationsJa extends AppLocalizations {
       '相手と直接チャットするには、相手の連絡先にあなたが、あなたの連絡先に相手が登録されている必要があります。';
 
   @override
+  String chat_joinHashtagTitle(String tag) {
+    return '#$tag に参加しますか？';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody => '公開ハッシュタグチャンネルを追加します。誰でも参加できます。';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return '$community のコミュニティ用ハッシュタグチャンネルを追加します。参加できるのはそのコミュニティのメンバーだけです。';
+  }
+
+  @override
+  String get chat_joinHashtagAction => '参加';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return '#$tag に参加できませんでした';
+  }
+
+  @override
+  String get mention_suggestions => 'メンション候補';
+
+  @override
+  String get mention_recent => '最近';
+
+  @override
   String get repeater_deviceInfoSubtitle => 'ファームウェアと運営者情報';
 
   @override

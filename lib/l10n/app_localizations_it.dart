@@ -9013,6 +9013,34 @@ class AppLocalizationsIt extends AppLocalizations {
       'Per chattare direttamente con qualcuno, ognuno dei due deve avere l\'altro nei propri contatti.';
 
   @override
+  String chat_joinHashtagTitle(String tag) {
+    return 'Unirsi a #$tag?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'Aggiunge un canale hashtag pubblico. Chiunque può unirsi.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'Aggiunge un canale hashtag della comunità $community. Solo i membri di quella comunità possono unirsi.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Unisciti';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Impossibile unirsi a #$tag';
+  }
+
+  @override
+  String get mention_suggestions => 'Suggerimenti di menzione';
+
+  @override
+  String get mention_recent => 'Recente';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware e informazioni sull\'operatore';
 

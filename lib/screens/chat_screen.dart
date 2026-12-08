@@ -14,6 +14,7 @@ import '../utils/radio_guard.dart';
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
 import '../helpers/chat_jump.dart';
+import '../helpers/hashtag_channel_join.dart';
 import '../helpers/cyr2lat.dart';
 import '../helpers/message_url_image_helper.dart';
 import '../helpers/path_helper.dart';
@@ -26,6 +27,7 @@ import '../helpers/gif_helper.dart';
 import '../helpers/ipfs_link_attach_flow.dart';
 import '../helpers/contact_share_message.dart';
 import '../helpers/marker_message.dart';
+import '../helpers/mention_autocomplete.dart';
 import '../helpers/message_search.dart';
 import '../widgets/chat_search_results.dart';
 import '../models/channel_message.dart';
@@ -46,6 +48,7 @@ import '../widgets/reaction_chips.dart';
 import '../widgets/right_click_menu_area.dart';
 import '../widgets/chat_day_separator.dart';
 import 'bookmarks_screen.dart';
+import 'channel_chat_screen.dart';
 import 'channel_message_path_screen.dart';
 import 'chat_compression_screen.dart';
 import 'contacts_screen.dart' show confirmRemoveContact;
@@ -136,6 +139,13 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     if (!identical(_activeOwner, this)) return;
     _activeOwner = null;
     _connector?.setActiveContact(null);
+  }
+
+  /// A hashtag in a direct message joins a public hashtag channel.
+  Future<void> _onHashtagTap(String tag) async {
+    final joined = await joinHashtagFromMessage(context, tag: tag);
+    if (!mounted || joined == null) return;
+    await openJoinedHashtagChannel(context, joined);
   }
 
   @override
@@ -861,6 +871,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                     : () => _showMessageActions(message, contact),
                 onRetryReaction: (msg, emoji) =>
                     _sendReaction(msg, contact, emoji),
+                onHashtagTap: _onHashtagTap,
               );
               final isUnreadAnchor =
                   _unreadDividerMessageId != null &&
@@ -941,6 +952,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       sendTooltip: context.l10n.chat_sendMessageTo(
         _resolveContact(connector).name,
       ),
+      mentionCandidates: () => _mentionCandidates(connector),
       actionsBuilder: () {
         final showIpfsAction = context
             .read<AppSettingsService>()
@@ -1108,6 +1120,30 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   }
 
   int _resolveContactIndex = -1;
+
+  List<MentionCandidate> _mentionCandidates(MeshCoreConnector connector) {
+    final current = _resolveContact(connector);
+    final preferred = <String>[];
+    if (current.type == advTypeRoom) {
+      final seen = <String>{};
+      for (final message in connector.getMessages(current).reversed) {
+        if (message.isOutgoing) continue;
+        final name = _roomAuthorOf(connector, message)?.name.trim() ?? '';
+        if (name.isEmpty || !seen.add(name.toLowerCase())) continue;
+        preferred.add(name);
+        if (preferred.length >= 24) break;
+      }
+    }
+    if (preferred.isEmpty) preferred.add(current.name);
+    return buildMentionCandidates(
+      preferred: preferred,
+      others: [for (final contact in connector.contacts) contact.name],
+      excludeName: connector.selfName,
+      preferredSubtitle: current.type == advTypeRoom
+          ? context.l10n.mention_recent
+          : null,
+    );
+  }
 
   Contact _resolveContact(MeshCoreConnector connector) {
     if (_resolveContactIndex >= 0 &&
@@ -1868,6 +1904,7 @@ class _MessageBubble extends StatelessWidget {
   final VoidCallback? onLongPress;
   final VoidCallback? onMoreOptions;
   final void Function(Message message, String emoji)? onRetryReaction;
+  final ValueChanged<String>? onHashtagTap;
   final double textScale;
   final String sourceId;
   final bool isBookmarked;
@@ -1882,6 +1919,7 @@ class _MessageBubble extends StatelessWidget {
     this.onLongPress,
     this.onMoreOptions,
     this.onRetryReaction,
+    this.onHashtagTap,
   });
 
   @override
@@ -1944,6 +1982,7 @@ class _MessageBubble extends StatelessWidget {
               onSecondaryTap: PlatformInfo.usesDesktopInput
                   ? onLongPress
                   : null,
+              onHashtagTap: onHashtagTap,
             ),
           ),
         ],
@@ -2099,6 +2138,7 @@ class _MessageBubble extends StatelessWidget {
                                                 PlatformInfo.usesDesktopInput
                                                 ? onLongPress
                                                 : null,
+                                            onHashtagTap: onHashtagTap,
                                           ),
                                         ),
                                       ],

@@ -6,6 +6,7 @@ import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../helpers/coordinate_parser.dart';
+import '../helpers/hashtag_parser.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
 import '../screens/coordinate_map_screen.dart';
@@ -54,7 +55,10 @@ class LinkHandler {
   }
 
   /// Returns an interactive rich-text widget (selectable on desktop) with URL,
-  /// email, and GPS coordinate detection.
+  /// email, hashtag, and GPS coordinate detection.
+  ///
+  /// Hashtags use [defaultLinkStyle] and call [onHashtagTap] with the name
+  /// without `#`. With no callback they stay ordinary text.
   static Widget buildLinkifyText({
     required BuildContext context,
     required String text,
@@ -63,6 +67,7 @@ class LinkHandler {
     TextStyle? coordinateStyle,
     Color? backgroundColor,
     VoidCallback? onSecondaryTap,
+    ValueChanged<String>? onHashtagTap,
     bool selectable = true,
   }) {
     return _InteractiveMessageText(
@@ -72,6 +77,7 @@ class LinkHandler {
       coordinateStyle: coordinateStyle,
       backgroundColor: backgroundColor,
       onSecondaryTap: onSecondaryTap,
+      onHashtagTap: onHashtagTap,
       selectable: selectable,
     );
   }
@@ -276,6 +282,7 @@ class _InteractiveMessageText extends StatefulWidget {
   final TextStyle? coordinateStyle;
   final Color? backgroundColor;
   final VoidCallback? onSecondaryTap;
+  final ValueChanged<String>? onHashtagTap;
   final bool selectable;
 
   const _InteractiveMessageText({
@@ -285,6 +292,7 @@ class _InteractiveMessageText extends StatefulWidget {
     this.coordinateStyle,
     this.backgroundColor,
     this.onSecondaryTap,
+    this.onHashtagTap,
     this.selectable = true,
   });
 
@@ -360,6 +368,13 @@ class _InteractiveMessageTextState extends State<_InteractiveMessageText> {
         },
       );
     }
+    if (element is HashtagElement) {
+      return TapGestureRecognizer()
+        ..onTap = () {
+          if (!mounted) return;
+          widget.onHashtagTap?.call(element.tag);
+        };
+    }
     if (element is LinkableElement) {
       return TapGestureRecognizer()
         ..onTap = () {
@@ -382,6 +397,15 @@ class _InteractiveMessageTextState extends State<_InteractiveMessageText> {
         style: effectiveCoordinateStyle,
         recognizer: item.recognizer,
         mouseCursor: SystemMouseCursors.click,
+      );
+    }
+    if (element is HashtagElement) {
+      final tappable = widget.onHashtagTap != null;
+      return TextSpan(
+        text: element.text,
+        style: tappable ? effectiveLinkStyle : widget.style,
+        recognizer: tappable ? item.recognizer : null,
+        mouseCursor: tappable ? SystemMouseCursors.click : null,
       );
     }
     if (element is LinkableElement) {

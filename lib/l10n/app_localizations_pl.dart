@@ -9075,6 +9075,34 @@ class AppLocalizationsPl extends AppLocalizations {
       'Aby pisać z kimś bezpośrednio, ta osoba musi mieć Cię w kontaktach, a Ty ją w swoich.';
 
   @override
+  String chat_joinHashtagTitle(String tag) {
+    return 'Dołączyć do #$tag?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'To dodaje publiczny kanał hashtag. Każdy może do niego dołączyć.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'To dodaje kanał hashtag społeczności $community. Tylko członkowie tej społeczności mogą dołączyć.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Dołącz';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Nie udało się dołączyć do #$tag';
+  }
+
+  @override
+  String get mention_suggestions => 'Podpowiedzi wzmianek';
+
+  @override
+  String get mention_recent => 'Ostatnie';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Oprogramowanie i informacje o operatorze';
 

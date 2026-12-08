@@ -8930,6 +8930,34 @@ class AppLocalizationsSv extends AppLocalizations {
       'För att chatta direkt med någon måste ni ha varandra bland era kontakter.';
 
   @override
+  String chat_joinHashtagTitle(String tag) {
+    return 'Gå med i #$tag?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'Det här lägger till en offentlig hashtagkanal. Vem som helst kan gå med.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'Det här lägger till en gemenskapshashtagkanal för $community. Bara medlemmar i den gemenskapen kan gå med.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Gå med';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Det gick inte att gå med i #$tag';
+  }
+
+  @override
+  String get mention_suggestions => 'Förslag på omnämnanden';
+
+  @override
+  String get mention_recent => 'Senaste';
+
+  @override
   String get repeater_deviceInfoSubtitle => 'Firmware och operatörsinformation';
 
   @override

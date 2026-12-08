@@ -231,6 +231,7 @@ Exports contacts with GPS coordinates to a `.gpx` file: the share sheet on phone
 - **All contacts**: All contacts with locations
 
 Each waypoint includes: name, lat/lon, type label, and public key hex.
+Some map apps, such as Organic Maps, show the export's title (for example **All contacts**) as the list name.
 
 ---
 

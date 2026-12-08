@@ -8967,6 +8967,34 @@ class AppLocalizationsNl extends AppLocalizations {
       'Om rechtstreeks met iemand te chatten, moeten jullie elkaar allebei in je contacten hebben.';
 
   @override
+  String chat_joinHashtagTitle(String tag) {
+    return 'Deelnemen aan #$tag?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'Dit voegt een openbaar hashtagkanaal toe. Iedereen kan deelnemen.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'Dit voegt een community-hashtagkanaal toe voor $community. Alleen leden van die community kunnen deelnemen.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Deelnemen';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Deelnemen aan #$tag is mislukt';
+  }
+
+  @override
+  String get mention_suggestions => 'Vermeldingssuggesties';
+
+  @override
+  String get mention_recent => 'Recent';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware en informatie over de operator';
 

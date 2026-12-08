@@ -40,7 +40,7 @@ Pull-to-refresh re-fetches the full contact list from the device. Telemetry loca
 
 A toolbar at the top provides:
 
-**Search**: Matches contact name (case-insensitive) or public key hex prefix. Names that start with the query are listed before other name matches, then key-prefix matches. Within each group the selected sort still applies. Debounced at 300ms.
+**Search**: Matches a contact name, or a public-key hex prefix when the name does not. Names ignore case, accents and separators, so `zrepeater`, `z repeater` and `Z_Repeater` all find `z-repeater`. Initials (`bb` for Big Brother) and a single typo match too. Exact and prefix hits come first, then a word start, a substring, a looser match, and finally a key prefix. Within a group the selected sort still applies. Debounced at 300ms.
 
 **Sort options**:
 - Latest Messages (by most recent message)

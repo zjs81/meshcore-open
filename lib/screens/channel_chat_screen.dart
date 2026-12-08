@@ -18,6 +18,7 @@ import '../models/community.dart';
 import '../storage/community_store.dart';
 import '../utils/platform_info.dart';
 import '../helpers/chat_jump.dart';
+import '../helpers/hashtag_channel_join.dart';
 import '../helpers/chat_scroll_controller.dart';
 import '../connector/meshcore_protocol.dart';
 import '../helpers/cyr2lat.dart';
@@ -25,6 +26,7 @@ import '../helpers/gif_helper.dart';
 import '../helpers/ipfs_link_attach_flow.dart';
 import '../helpers/contact_share_message.dart';
 import '../helpers/marker_message.dart';
+import '../helpers/mention_autocomplete.dart';
 import '../helpers/message_search.dart';
 import '../widgets/chat_search_results.dart';
 import '../helpers/message_url_image_helper.dart';
@@ -95,6 +97,68 @@ import '../widgets/mcoimg/mcoimg_editor_flow.dart';
 import '../widgets/mcoimg/mcoimg_message_bubble.dart';
 import '../widgets/chat_background.dart';
 import '../widgets/holiday_animations.dart';
+
+/// Opens [joined.channel]. A channel this tap just added announces that on
+/// the screen it opens, so the snackbar is not left on the chat underneath.
+///
+/// The unread count is taken before the new screen marks the channel read,
+/// so an existing channel still shows its unread divider.
+Future<void> openJoinedHashtagChannel(
+  BuildContext context,
+  HashtagJoin joined,
+) {
+  final notice = joined.created
+      ? context.l10n.channels_channelAdded(joined.channel.name)
+      : null;
+  final unread = context
+      .read<MeshCoreConnector>()
+      .getUnreadCountForChannelIndex(joined.channel.index);
+  return Navigator.of(context).push<void>(
+    MaterialPageRoute<void>(
+      builder: (_) => _JoinedHashtagChannel(
+        channel: joined.channel,
+        notice: notice,
+        initialUnreadCount: unread,
+      ),
+    ),
+  );
+}
+
+class _JoinedHashtagChannel extends StatefulWidget {
+  final Channel channel;
+  final String? notice;
+  final int initialUnreadCount;
+
+  const _JoinedHashtagChannel({
+    required this.channel,
+    required this.notice,
+    required this.initialUnreadCount,
+  });
+
+  @override
+  State<_JoinedHashtagChannel> createState() => _JoinedHashtagChannelState();
+}
+
+class _JoinedHashtagChannelState extends State<_JoinedHashtagChannel> {
+  @override
+  void initState() {
+    super.initState();
+    final notice = widget.notice;
+    if (notice == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      showDismissibleSnackBar(context, content: Text(notice));
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ChannelChatScreen(
+      channel: widget.channel,
+      initialUnreadCount: widget.initialUnreadCount,
+    );
+  }
+}
 
 class ChannelChatScreen extends StatefulWidget {
   final Channel channel;
@@ -294,6 +358,26 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
         _communitiesLoaded = true;
       });
     }
+  }
+
+  /// A hashtag in this channel joins that community's hashtag when the
+  /// channel belongs to one, and a public hashtag otherwise.
+  Future<void> _onHashtagTap(String tag) async {
+    if (!_communitiesLoaded) await _loadCommunities();
+    if (!mounted) return;
+    final community = _communityIndex.getCommunityForChannel(widget.channel);
+    final joined = await joinHashtagFromMessage(
+      context,
+      tag: tag,
+      community: community,
+    );
+    if (!mounted || joined == null) return;
+    final channel = joined.channel;
+    if (channel.index == widget.channel.index &&
+        channel.pskHex == widget.channel.pskHex) {
+      return;
+    }
+    await openJoinedHashtagChannel(context, joined);
   }
 
   void _clearDividerAtBottom() {
@@ -1296,6 +1380,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
               onSecondaryTap: PlatformInfo.usesDesktopInput
                   ? () => _showMessageActions(message)
                   : null,
+              onHashtagTap: _onHashtagTap,
             ),
           ),
         ],
@@ -1467,6 +1552,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                                               ? () =>
                                                     _showMessageActions(message)
                                               : null,
+                                          onHashtagTap: _onHashtagTap,
                                         ),
                                       ),
                                     ],
@@ -1583,6 +1669,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                               spacing: 4,
                               runSpacing: 2,
                               crossAxisAlignment: WrapCrossAlignment.center,
+
                               children: [
                                 Text(
                                   formatChatTime(context, message.timestamp),
@@ -3075,6 +3162,26 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
   static String _replyPrefix(ChannelMessage replyTo) =>
       '@[${replyTo.senderName}] ';
 
+  List<MentionCandidate> _mentionCandidates() {
+    final connector = context.read<MeshCoreConnector>();
+    final preferred = <String>[];
+    final seen = <String>{};
+    for (final message
+        in connector.getChannelMessages(widget.channel).reversed) {
+      if (message.isOutgoing) continue;
+      final name = message.senderName.trim();
+      if (name.isEmpty || !seen.add(name.toLowerCase())) continue;
+      preferred.add(name);
+      if (preferred.length >= 24) break;
+    }
+    return buildMentionCandidates(
+      preferred: preferred,
+      others: [for (final contact in connector.contacts) contact.name],
+      excludeName: connector.selfName,
+      preferredSubtitle: context.l10n.mention_recent,
+    );
+  }
+
   /// Compression is stored on this phone under the channel's storage ID, so
   /// it can change while the radio is offline, but not before the slot has
   /// one.
@@ -3150,6 +3257,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
           : null,
       onSend: _sendMessage,
       sendTooltip: context.l10n.chat_sendMessage,
+      mentionCandidates: () => _mentionCandidates(),
       header: [if (_imageSendTotal > 0) _buildImageSendProgress(scheme)],
       replyPreview: replyTo == null
           ? null

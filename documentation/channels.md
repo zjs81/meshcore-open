@@ -104,7 +104,8 @@ Messages also show a region label when known, independently of message tracing. 
 
 ### Message Types in Chat
 
-- **Plain text** with linkified URLs and interactive decimal GPS coordinates (tap to open the **Location** map, long-press for **Copy location** / **Open in maps**; see [Inline GPS Coordinates](chat-and-messaging.md#inline-gps-coordinates))
+- **Plain text** with linkified URLs, tappable hashtags, and interactive decimal GPS coordinates (tap a coordinate to open the **Location** map, long-press for **Copy location** / **Open in maps**; see [Inline GPS Coordinates](chat-and-messaging.md#inline-gps-coordinates))
+- **Hashtags**: a `#name` in a message is styled as a link. Tap it to open that channel when it is already on the radio, or confirm **Join #name?** and the app adds it with the same key as **Join a Hashtag Channel**. In a community channel the new channel is a community hashtag for that community. In any other channel, and in a direct message, it is a public hashtag. A bare `#`, a `#` glued to a word, trailing punctuation, and a `#` inside a URL are not links. The radio must be connected; a full channel list uses the same "all slots are in use" message as Add Channel.
 - **GIFs** (`g:{gifId}`) rendered inline via Giphy CDN
 - **Location pins** (`m:{lat},{lon}|{label}|`) shown as tappable location cards
 - **Mesh images** sent as GRP_DATA chunks and reconstructed locally ([setup and limitations](image-messages.md))
@@ -124,6 +125,7 @@ The app bar overflow menu (⋮) has **Filter messages in this channel** (shown w
 - Reply banner appears above the input bar with the quoted message (tap X to cancel)
 - A known original region is selected for the reply by default. Tap the region chip to cross it out and use the channel’s effective region instead. This temporary choice does not change channel settings; see [reply regions](regions.md#reply-using-the-original-region).
 - Sent replies are prefixed `@[{senderName}] {text}`
+- Typing `@` in the composer suggests nicknames (recent senders in this channel, then contacts) and inserts the same `@[Name] ` token. See [Mentions](chat-and-messaging.md#input-bar).
 - Received replies show a bordered quote block inside the bubble; tapping scrolls to the original. Reply previews render GIF thumbnails and location pin icons, not just text.
 
 ### Message Path Viewing

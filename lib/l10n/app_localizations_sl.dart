@@ -9012,6 +9012,34 @@ class AppLocalizationsSl extends AppLocalizations {
       'Za neposreden klepet z nekom morata imeti drug drugega med stiki.';
 
   @override
+  String chat_joinHashtagTitle(String tag) {
+    return 'Se pridružim #$tag?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'To doda javni hashtag kanal. Pridruži se lahko kdorkoli.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'To doda hashtag kanal skupnosti $community. Pridružijo se lahko samo člani te skupnosti.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Pridruži se';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Pridružitev #$tag ni uspela';
+  }
+
+  @override
+  String get mention_suggestions => 'Predlogi omemb';
+
+  @override
+  String get mention_recent => 'Nedavno';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Vdelana programska oprema in informacije o operaterju';
 
