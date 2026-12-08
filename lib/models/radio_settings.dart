@@ -152,6 +152,16 @@ class RadioSettings {
       ),
     ),
     (
+      'India',
+      RadioSettings(
+        frequencyMHz: 867.200,
+        bandwidth: LoRaBandwidth.bw62_5,
+        spreadingFactor: LoRaSpreadingFactor.sf7,
+        codingRate: LoRaCodingRate.cr4_5,
+        txPowerDbm: 22,
+      ),
+    ),
+    (
       'New Zealand',
       RadioSettings(
         frequencyMHz: 917.375,
