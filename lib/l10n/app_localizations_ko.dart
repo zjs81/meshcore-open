@@ -8702,4 +8702,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get repeaterInfo_operatorInfoNotSet => '설정 안 됨';
+
+  @override
+  String get mcoimg_drawAction => 'Draw image (MCOimg)';
+
+  @override
+  String get mcoimg_received => 'Image received';
+
+  @override
+  String get mcoimg_cannotSend => 'MCOimg does not fit in one packet';
+
+  @override
+  String get mcoimg_saved => 'Image saved';
 }

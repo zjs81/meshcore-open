@@ -74,7 +74,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "cs": [
@@ -155,7 +159,11 @@
     "repeater_regionsWildcard",
     "repeater_startOta",
     "repeater_startOtaConfirm",
-    "repeater_startOtaSubtitle"
+    "repeater_startOtaSubtitle",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "de": [
@@ -233,7 +241,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "es": [
@@ -311,7 +323,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "fr": [
@@ -389,7 +405,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "hu": [
@@ -467,7 +487,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "it": [
@@ -545,7 +569,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "ja": [
@@ -623,7 +651,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "ko": [
@@ -701,7 +733,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "nl": [
@@ -779,7 +815,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "pl": [
@@ -857,7 +897,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "pt": [
@@ -935,7 +979,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "pt_PT": [
@@ -1013,7 +1061,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "ru": [
@@ -1091,7 +1143,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "sk": [
@@ -1169,7 +1225,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "sl": [
@@ -1247,7 +1307,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "sv": [
@@ -1325,7 +1389,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "uk": [
@@ -1403,7 +1471,11 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ],
 
   "zh": [
@@ -1481,6 +1553,10 @@
     "repeater_regionsScreenTitle",
     "repeater_regionsTileSubtitle",
     "repeater_regionsTitle",
-    "repeater_regionsWildcard"
+    "repeater_regionsWildcard",
+    "mcoimg_drawAction",
+    "mcoimg_received",
+    "mcoimg_cannotSend",
+    "mcoimg_saved"
   ]
 }

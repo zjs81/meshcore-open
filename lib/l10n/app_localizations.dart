@@ -14985,6 +14985,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not set'**
   String get repeaterInfo_operatorInfoNotSet;
+
+  /// Composer action that opens the MCOimg drawing editor
+  ///
+  /// In en, this message translates to:
+  /// **'Draw image (MCOimg)'**
+  String get mcoimg_drawAction;
+
+  /// Notification summary for a received MCOimg image
+  ///
+  /// In en, this message translates to:
+  /// **'Image received'**
+  String get mcoimg_received;
+
+  /// Shown when an MCOimg image is too large to send
+  ///
+  /// In en, this message translates to:
+  /// **'MCOimg does not fit in one packet'**
+  String get mcoimg_cannotSend;
+
+  /// Confirmation after saving an MCOimg image as PNG
+  ///
+  /// In en, this message translates to:
+  /// **'Image saved'**
+  String get mcoimg_saved;
 }
 
 class _AppLocalizationsDelegate

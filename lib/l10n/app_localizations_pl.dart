@@ -9149,4 +9149,16 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get repeaterInfo_operatorInfoNotSet => 'Nieustawione';
+
+  @override
+  String get mcoimg_drawAction => 'Draw image (MCOimg)';
+
+  @override
+  String get mcoimg_received => 'Image received';
+
+  @override
+  String get mcoimg_cannotSend => 'MCOimg does not fit in one packet';
+
+  @override
+  String get mcoimg_saved => 'Image saved';
 }

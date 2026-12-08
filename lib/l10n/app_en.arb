@@ -5313,5 +5313,13 @@
   "common_yes": "Yes",
   "common_no": "No",
   "repeaterInfo_operatorInfoNotSet": "Not set",
-  "@repeaterInfo_operatorInfoNotSet": {"description": "Value of the Operator Info cell when the node's owner never set any"}
+  "@repeaterInfo_operatorInfoNotSet": {"description": "Value of the Operator Info cell when the node's owner never set any"},
+  "mcoimg_drawAction": "Draw image (MCOimg)",
+  "@mcoimg_drawAction": {"description": "Composer action that opens the MCOimg drawing editor"},
+  "mcoimg_received": "Image received",
+  "@mcoimg_received": {"description": "Notification summary for a received MCOimg image"},
+  "mcoimg_cannotSend": "MCOimg does not fit in one packet",
+  "@mcoimg_cannotSend": {"description": "Shown when an MCOimg image is too large to send"},
+  "mcoimg_saved": "Image saved",
+  "@mcoimg_saved": {"description": "Confirmation after saving an MCOimg image as PNG"}
 }

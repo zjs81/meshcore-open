@@ -9070,6 +9070,18 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get repeaterInfo_operatorInfoNotSet => 'Não definidas';
+
+  @override
+  String get mcoimg_drawAction => 'Draw image (MCOimg)';
+
+  @override
+  String get mcoimg_received => 'Image received';
+
+  @override
+  String get mcoimg_cannotSend => 'MCOimg does not fit in one packet';
+
+  @override
+  String get mcoimg_saved => 'Image saved';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
