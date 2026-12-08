@@ -39,9 +39,18 @@ import '../services/image_chunk_transport.dart'
         dataTypeAeicImage,
         kImageReassemblyTtl,
         outPathUnknown,
+        ParsedChannelData,
+        parseChannelDataFrame,
         parseImageChunkHeader,
         respCodeChannelDataRecv,
         senderPrefixFromKey;
+import '../services/mcoimg/mcoimg_incoming.dart';
+import '../services/mcoimg/mcoimg_transport.dart'
+    show
+        McoimgChannelDispatch,
+        decodeMcoimgEnvelope,
+        isMcoimgChannelDataType,
+        mcoimgAppDataType;
 import '../services/image_codec_service.dart';
 import '../services/received_image_store.dart';
 import '../services/message_filter/message_filter_service.dart';
@@ -400,6 +409,7 @@ class MeshCoreConnector extends ChangeNotifier {
   ReceivedImageStore? _receivedImageStore;
   void Function(ImageChunkOutcome outcome)? _onImageChunk;
   void Function(int senderPrefix)? _onImageSenderPrefix;
+  void Function(McoimgIncomingChannelData data)? _onMcoimgChannelData;
   DateTime _lastRadioRxTime = DateTime.fromMillisecondsSinceEpoch(0);
   DateTime _lastContactMsgRxTime = DateTime.fromMillisecondsSinceEpoch(0);
   DateTime _lastChannelMsgRxTime = DateTime.fromMillisecondsSinceEpoch(0);
@@ -2481,6 +2491,7 @@ class MeshCoreConnector extends ChangeNotifier {
     MessageFilterService? messageFilterService,
     void Function(ImageChunkOutcome outcome)? onImageChunk,
     void Function(int senderPrefix)? onImageSenderPrefix,
+    void Function(McoimgIncomingChannelData data)? onMcoimgChannelData,
   }) {
     _retryService = retryService;
     _pathHistoryService = pathHistoryService;
@@ -2497,6 +2508,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _receivedImageStore = receivedImageStore;
     _onImageChunk = onImageChunk;
     _onImageSenderPrefix = onImageSenderPrefix;
+    _onMcoimgChannelData = onMcoimgChannelData;
     _bleDebugLogService = bleDebugLogService;
     _appDebugLogService = appDebugLogService;
     _backgroundService = backgroundService;
@@ -6236,6 +6248,23 @@ class MeshCoreConnector extends ChangeNotifier {
     return sent;
   }
 
+  /// Sends one MCOimg application payload as a single GRP_DATA packet on
+  /// [channelIndex] using the registered MCO Advanced data type `0x0120`.
+  ///
+  /// The command ACK only means the radio queued the packet; GRP_DATA is never
+  /// acknowledged end to end. Exactly one packet is emitted — no fragmentation,
+  /// parity or marker message.
+  Future<bool> sendMcoimgChannelData({
+    required int channelIndex,
+    required Uint8List payload,
+  }) {
+    return sendChannelData(
+      channelIndex: channelIndex,
+      dataType: mcoimgAppDataType,
+      payload: payload,
+    );
+  }
+
   Future<bool> _transmitImageBlobs(
     List<Uint8List> blobs, {
     required int channelIndex,
@@ -7239,7 +7268,7 @@ class MeshCoreConnector extends ChangeNotifier {
     for (final frame in frames) {
       if (frame[0] != respCodeChannelDataRecv) {
         _handleIncomingChannelMessage(frame);
-      } else if (_appSettingsService?.settings.imageMessagesEnabled ?? false) {
+      } else {
         _handleIncomingChannelData(frame);
       }
     }
@@ -7592,14 +7621,11 @@ class MeshCoreConnector extends ChangeNotifier {
         if (_isSyncingQueuedMessages) {
           _handleQueuedMessageReceived();
         }
-        // Advance the sync state machine ALWAYS (above), but only reassemble
-        // when the feature is actually on. Without this the "disabled" feature
-        // still reassembles, persists and displays received images: the store
-        // keeps them and channel_chat_screen renders every stored entry, so a
-        // user who never enabled image messages would see them appear.
-        if (_appSettingsService?.settings.imageMessagesEnabled ?? false) {
-          _handleIncomingChannelData(frame);
-        }
+        // Advance the sync state machine ALWAYS (above). Dispatch is
+        // type-specific inside _handleIncomingChannelData: MCOimg is decoded
+        // whenever it arrives; AEIC keeps its own imageMessagesEnabled gate so a
+        // user who never enabled AEIC image messages does not receive them.
+        _handleIncomingChannelData(frame);
         break;
       case respCodeSent:
         _handleMessageSent(frame);
@@ -8950,7 +8976,11 @@ class MeshCoreConnector extends ChangeNotifier {
     final isStructuredPayload =
         trimmed.startsWith('g:') ||
         trimmed.startsWith('m:') ||
-        trimmed.startsWith('V1|');
+        trimmed.startsWith('V1|') ||
+        // MCOimg text tokens are opaque Base91 and must reach the radio byte
+        // for byte; SMAZ/Cyr2Lat would corrupt them.
+        trimmed.startsWith('im3:') ||
+        trimmed.startsWith('im4:');
     if (!isStructuredPayload) {
       if (isContactSmazEnabled(contact.publicKeyHex)) {
         final encoded = Smaz.encodeIfSmaller(text);
@@ -8985,7 +9015,12 @@ class MeshCoreConnector extends ChangeNotifier {
   ) {
     final trimmed = text.trim();
     final isStructuredPayload =
-        trimmed.startsWith('g:') || trimmed.startsWith('m:');
+        trimmed.startsWith('g:') ||
+        trimmed.startsWith('m:') ||
+        // MCOimg text tokens are opaque Base91 and must reach the radio byte
+        // for byte; SMAZ/Cyr2Lat would corrupt them.
+        trimmed.startsWith('im3:') ||
+        trimmed.startsWith('im4:');
     if (!isStructuredPayload) {
       if (isChannelSmazEnabled(channelIndex)) {
         final encoded = Smaz.encodeIfSmaller(text);
@@ -9087,18 +9122,56 @@ class MeshCoreConnector extends ChangeNotifier {
     ).hasMatch(text);
   }
 
-  /// Handles RESP_CODE_CHANNEL_DATA_RECV (GRP_DATA). Frames whose dataType is
-  /// not 0xAE1C — or that arrive before an [ImageChunkTransport] is installed —
-  /// are ignored without disturbing any other behaviour.
+  /// Handles RESP_CODE_CHANNEL_DATA_RECV (GRP_DATA). The frame is parsed once
+  /// and dispatched by application data type: MCOimg `0x0120` is handled
+  /// whenever the envelope decodes, independent of the AEIC model; AEIC
+  /// `0xAE1C` keeps its existing `imageMessagesEnabled` gate; anything else is
+  /// ignored without disturbing other behaviour.
   void _handleIncomingChannelData(Uint8List frame) {
-    // Web: the image model is too big for a browser (image-messages.md).
-    if (PlatformInfo.isWeb) return;
     // Anchor the post-RX backoff for our own next channel send, exactly as
     // _handleIncomingChannelMessage does.
     _lastChannelMsgRxTime = DateTime.now();
+    final parsed = parseChannelDataFrame(frame);
+    if (parsed == null) return;
+    if (isMcoimgChannelDataType(parsed.dataType)) {
+      _handleIncomingMcoimgChannelData(parsed);
+      return;
+    }
+    if (parsed.dataType != dataTypeAeicImage) return;
+    // Web: the AEIC image model is too big for a browser (image-messages.md).
+    // MCOimg is pure Dart and is handled above regardless of platform.
+    if (PlatformInfo.isWeb) return;
+    if (!(_appSettingsService?.settings.imageMessagesEnabled ?? false)) return;
     final outcome = _imageTransport?.handleFrame(frame);
     if (outcome == null) return; // Not an AEIC image chunk.
     _onImageChunk?.call(outcome);
+    notifyListeners();
+  }
+
+  /// Decodes the MCO Advanced envelope from a parsed response-27 frame and
+  /// forwards image payloads to [onMcoimgChannelData]. Non-image subtypes
+  /// (MCMP/MCOtxt/unknown) are left alone.
+  void _handleIncomingMcoimgChannelData(ParsedChannelData parsed) {
+    final envelope = decodeMcoimgEnvelope(parsed.payload);
+    if (envelope == null) return;
+    switch (envelope.dispatch) {
+      case McoimgChannelDispatch.imageV3:
+      case McoimgChannelDispatch.imageV4:
+      case McoimgChannelDispatch.unsupportedImageVersion:
+        break;
+      case McoimgChannelDispatch.notApplicable:
+      case McoimgChannelDispatch.notAnImage:
+        return;
+    }
+    final incoming = McoimgIncomingChannelData(
+      channelIndex: parsed.channelIndex,
+      channelId: channelIdForSlot(parsed.channelIndex),
+      snrRaw: parsed.snrRaw,
+      senderName: envelope.senderName,
+      envelope: envelope,
+      receivedAt: DateTime.now(),
+    );
+    _onMcoimgChannelData?.call(incoming);
     notifyListeners();
   }
 

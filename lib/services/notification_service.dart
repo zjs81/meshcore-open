@@ -16,6 +16,7 @@ import '../helpers/reaction_helper.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/locale_tag.dart';
 import '../models/app_settings.dart';
+import 'mcoimg/mcoimg_transport.dart';
 import '../storage/prefs_manager.dart';
 import '../utils/platform_info.dart';
 import '../utils/web_app_badge.dart';
@@ -503,6 +504,9 @@ class NotificationService {
     }
     if (ReceivedImageRef.parse(trimmed) != null) {
       return l10n.notification_sentImage;
+    }
+    if (isMcoimgTextToken(trimmed)) {
+      return l10n.mcoimg_received;
     }
     if (GifHelper.parseGif(trimmed) != null) {
       return l10n.notification_sentGif;
