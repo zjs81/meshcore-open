@@ -146,7 +146,13 @@ class GpxExport {
         )
         .toList();
 
-    return GpxWriter().asString(gpx, pretty: true);
+    // Pretty printing folds whitespace in text; keep text values as written.
+    return GpxWriter()
+        .asXml(gpx)
+        .toXmlString(
+          pretty: true,
+          preserveWhitespace: (node) => node.childElements.isEmpty,
+        );
   }
 
   Future<int> exportGPX(

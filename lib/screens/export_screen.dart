@@ -72,7 +72,7 @@ class ExportScreen extends StatelessWidget {
                       _gpxExport(
                         context,
                         exporter,
-                        l10n.map_repeater,
+                        l10n.settings_gpxExportRepeaters,
                         l10n.settings_gpxExportRepeatersRoom,
                         'meshcore_repeaters_',
                       );
@@ -87,7 +87,7 @@ class ExportScreen extends StatelessWidget {
                       _gpxExport(
                         context,
                         exporter,
-                        l10n.map_repeater,
+                        l10n.settings_gpxExportContacts,
                         l10n.settings_gpxExportChat,
                         'meshcore_contacts_',
                       );
@@ -103,7 +103,7 @@ class ExportScreen extends StatelessWidget {
                       _gpxExport(
                         context,
                         exporter,
-                        l10n.map_repeater,
+                        l10n.settings_gpxExportAll,
                         l10n.settings_gpxExportAllContacts,
                         'meshcore_all_',
                       );
