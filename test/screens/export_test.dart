@@ -114,8 +114,10 @@ void main() {
       final wpt = gpx.wpts.singleWhere((w) => w.name == c.name.trim());
       expect(wpt.lat, closeTo(c.latitude!, 1e-9));
       expect(wpt.lon, closeTo(c.longitude!, 1e-9));
-      expect(wpt.desc, contains(c.publicKeyHex));
-      expect(wpt.desc, contains(c.typeLabelRaw));
+      expect(
+        wpt.desc,
+        'Type: ${c.typeLabelRaw}\nPublic Key: ${c.publicKeyHex}',
+      );
       if (c.rawPacket != null) expect(xml, contains('meshcore://'));
     }
 
@@ -195,9 +197,9 @@ void main() {
     );
     // The file is written in real time, the rest runs in test time. A few
     // more rounds after the sheet closes let any snackbar show.
-    Future<void> export() async {
+    Future<void> export([String? row]) async {
       final before = shares.length;
-      await tester.tap(find.text(l10n.settings_gpxExportRepeaters));
+      await tester.tap(find.text(row ?? l10n.settings_gpxExportRepeaters));
       for (var i = 0, after = 0; i < 200 && after < 5; i++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 20)),
@@ -218,9 +220,23 @@ void main() {
     expect(find.text(l10n.settings_gpxExportError), findsNothing);
     expect(find.text(l10n.settings_gpxExportSuccess), findsNothing);
 
+    // Each file is named after the row that made it.
+    for (final row in [
+      l10n.settings_gpxExportRepeaters,
+      l10n.settings_gpxExportContacts,
+      l10n.settings_gpxExportAll,
+    ]) {
+      await export(row);
+      final file = File((shares.last['paths'] as List).single as String);
+      expect(
+        GpxReader().fromString(file.readAsStringSync()).metadata?.name,
+        row,
+      );
+    }
+
     fail = true;
     await export();
-    expect(shares, hasLength(2));
+    expect(shares, hasLength(5));
     expect(find.text(l10n.settings_gpxExportError), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
