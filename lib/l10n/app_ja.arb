@@ -4467,5 +4467,7 @@
   "deviceInfo_reportPinNotFixed": "固定なし（ランダムまたはデフォルト）",
   "deviceInfo_locationSet": "設定済み",
   "deviceInfo_locationNotSet": "未設定",
-  "deviceInfo_forDaysOnly": "{days, plural, other{{days}日}}"
+  "deviceInfo_forDaysOnly": "{days, plural, other{{days}日}}",
+  "mention_suggestions": "メンション候補",
+  "mention_recent": "最近"
 }

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../helpers/snack_bar_builder.dart';
+import '../utils/fuzzy_search.dart';
 import '../l10n/l10n.dart';
 import '../models/message_filter.dart';
 import '../services/message_filter/message_filter_service.dart';
@@ -207,12 +208,14 @@ class _MessageFilterRulesScreenState extends State<MessageFilterRulesScreen> {
     final l10n = context.l10n;
     final service = context.watch<MessageFilterService>();
     final rules = service.rules;
-    final query = _query.trim().toLowerCase();
+    final query = _query.trim();
     final visible = query.isEmpty
         ? rules
         : [
             for (final r in rules)
-              if (r.pattern.toLowerCase().contains(query)) r,
+              if (fuzzyMatch(r.pattern, query, loosest: FuzzyRank.substring) !=
+                  null)
+                r,
           ];
     final selected = [
       for (final r in rules)

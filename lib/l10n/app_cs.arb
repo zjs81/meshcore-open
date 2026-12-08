@@ -4713,5 +4713,7 @@
   "deviceInfo_reportPinNotFixed": "Není pevný (náhodný nebo výchozí)",
   "deviceInfo_locationSet": "Nastavena",
   "deviceInfo_locationNotSet": "Nenastavena",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} den} few{{days} dny} many{{days} dne} other{{days} dní}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} den} few{{days} dny} many{{days} dne} other{{days} dní}}",
+  "mention_suggestions": "Návrhy zmínek",
+  "mention_recent": "Nedávné"
 }

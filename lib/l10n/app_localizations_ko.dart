@@ -8615,4 +8615,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get shareContact_info =>
       '누군가와 직접 채팅하려면 상대방의 연락처에 내가 있고 내 연락처에도 상대방이 있어야 합니다.';
+
+  @override
+  String get mention_suggestions => '멘션 제안';
+
+  @override
+  String get mention_recent => '최근';
 }

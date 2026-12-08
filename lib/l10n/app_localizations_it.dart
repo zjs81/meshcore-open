@@ -8996,4 +8996,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Per chattare direttamente con qualcuno, ognuno dei due deve avere l\'altro nei propri contatti.';
+
+  @override
+  String get mention_suggestions => 'Suggerimenti di menzione';
+
+  @override
+  String get mention_recent => 'Recente';
 }

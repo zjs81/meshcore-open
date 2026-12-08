@@ -9046,4 +9046,10 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Щоб спілкуватися з кимось напряму, ви обоє маєте бути в контактах одне одного.';
+
+  @override
+  String get mention_suggestions => 'Пропозиції згадок';
+
+  @override
+  String get mention_recent => 'Нещодавні';
 }

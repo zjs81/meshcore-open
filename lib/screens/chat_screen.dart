@@ -26,6 +26,7 @@ import '../helpers/gif_helper.dart';
 import '../helpers/ipfs_link_attach_flow.dart';
 import '../helpers/contact_share_message.dart';
 import '../helpers/marker_message.dart';
+import '../helpers/mention_autocomplete.dart';
 import '../helpers/message_search.dart';
 import '../widgets/chat_search_results.dart';
 import '../models/channel_message.dart';
@@ -933,6 +934,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       sendTooltip: context.l10n.chat_sendMessageTo(
         _resolveContact(connector).name,
       ),
+      mentionCandidates: () => _mentionCandidates(connector),
       actionsBuilder: () {
         final showIpfsAction = context
             .read<AppSettingsService>()
@@ -1083,6 +1085,30 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   }
 
   int _resolveContactIndex = -1;
+
+  List<MentionCandidate> _mentionCandidates(MeshCoreConnector connector) {
+    final current = _resolveContact(connector);
+    final preferred = <String>[];
+    if (current.type == advTypeRoom) {
+      final seen = <String>{};
+      for (final message in connector.getMessages(current).reversed) {
+        if (message.isOutgoing) continue;
+        final name = _roomAuthorOf(connector, message)?.name.trim() ?? '';
+        if (name.isEmpty || !seen.add(name.toLowerCase())) continue;
+        preferred.add(name);
+        if (preferred.length >= 24) break;
+      }
+    }
+    if (preferred.isEmpty) preferred.add(current.name);
+    return buildMentionCandidates(
+      preferred: preferred,
+      others: [for (final contact in connector.contacts) contact.name],
+      excludeName: connector.selfName,
+      preferredSubtitle: current.type == advTypeRoom
+          ? context.l10n.mention_recent
+          : null,
+    );
+  }
 
   Contact _resolveContact(MeshCoreConnector connector) {
     if (_resolveContactIndex >= 0 &&

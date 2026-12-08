@@ -8439,4 +8439,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareContact_info => '要与某人直接聊天，双方的联系人中都必须有对方。';
+
+  @override
+  String get mention_suggestions => '提及建议';
+
+  @override
+  String get mention_recent => '最近';
 }

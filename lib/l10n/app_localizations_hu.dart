@@ -8971,4 +8971,10 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get shareContact_info =>
       'A közvetlen csevegéshez mindkét félnek szerepelnie kell a másik kapcsolatai között.';
+
+  @override
+  String get mention_suggestions => 'Említési javaslatok';
+
+  @override
+  String get mention_recent => 'Legutóbbi';
 }

@@ -139,13 +139,7 @@ class _MessageTranslationSheetState extends State<_MessageTranslationSheet> {
   }
 
   void _updateFilter(String query) {
-    final normalized = query.trim().toLowerCase();
-    setState(() {
-      _filtered = supportedTranslationLanguages.where((option) {
-        return option.label.toLowerCase().contains(normalized) ||
-            option.code.toLowerCase().contains(normalized);
-      }).toList();
-    });
+    setState(() => _filtered = matchTranslationLanguages(query));
   }
 
   Widget _buildSwitchTile(BuildContext context) {

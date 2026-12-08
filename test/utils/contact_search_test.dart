@@ -64,8 +64,21 @@ void main() {
 
   test('hash search accepts 0x, spaces, and angle brackets', () {
     expect(_ranked(contacts, '0x6060'), ['CR1']);
-    expect(_ranked(contacts, '60 60'), ['CR1']);
-    expect(_ranked(contacts, '<6060>'), ['CR1']);
+    // Spaces and brackets are separators, so the name matches too, ahead of
+    // the key-only hit.
+    expect(_ranked(contacts, '60 60'), ['6060 Hub', 'Node 6060', 'CR1']);
+    expect(_ranked(contacts, '<6060>'), ['6060 Hub', 'Node 6060', 'CR1']);
+  });
+
+  test('zrepeater matches a hyphenated name ahead of a weaker hit', () {
+    final named = [
+      _contact('z-repeater', [0x01]),
+      _contact('North Repeater', [0x02]),
+      _contact('Zig Repeater', [0x03]),
+    ];
+    expect(_ranked(named, 'zrepeater'), ['z-repeater']);
+    expect(_ranked(named, 'z repeater'), ['z-repeater']);
+    expect(matchesContactQuery(named[0], 'Z_Repeater'), isTrue);
   });
 
   test('a single hex digit does not match every key', () {
@@ -96,7 +109,7 @@ void main() {
         query: 'my',
         aliases: ['My contact'],
       ),
-      ContactQueryRank.namePrefix,
+      ContactQueryRank.prefix,
     );
     expect(
       rankLabeledKeyQuery(
@@ -105,7 +118,7 @@ void main() {
         query: 'radio',
         aliases: ['My contact'],
       ),
-      ContactQueryRank.nameContains,
+      ContactQueryRank.wordStart,
     );
     expect(
       rankLabeledKeyQuery(

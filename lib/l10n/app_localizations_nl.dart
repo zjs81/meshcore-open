@@ -8949,4 +8949,10 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Om rechtstreeks met iemand te chatten, moeten jullie elkaar allebei in je contacten hebben.';
+
+  @override
+  String get mention_suggestions => 'Vermeldingssuggesties';
+
+  @override
+  String get mention_recent => 'Recent';
 }

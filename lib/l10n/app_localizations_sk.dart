@@ -8989,4 +8989,10 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Ak chcete s niekým písať priamo, musíte sa mať navzájom v kontaktoch.';
+
+  @override
+  String get mention_suggestions => 'Návrhy zmienok';
+
+  @override
+  String get mention_recent => 'Nedávne';
 }

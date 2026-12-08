@@ -4162,5 +4162,7 @@
   "deviceInfo_reportPinNotFixed": "未固定（随机或默认）",
   "deviceInfo_locationSet": "已设置",
   "deviceInfo_locationNotSet": "未设置",
-  "deviceInfo_forDaysOnly": "{days, plural, other{{days} 天}}"
+  "deviceInfo_forDaysOnly": "{days, plural, other{{days} 天}}",
+  "mention_suggestions": "提及建议",
+  "mention_recent": "最近"
 }

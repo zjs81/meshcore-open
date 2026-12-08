@@ -4196,5 +4196,7 @@
   "deviceInfo_reportPinNotFixed": "Nem rögzített (véletlenszerű vagy alapértelmezett)",
   "deviceInfo_locationSet": "Beállítva",
   "deviceInfo_locationNotSet": "Nincs beállítva",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} nap} other{{days} nap}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} nap} other{{days} nap}}",
+  "mention_suggestions": "Említési javaslatok",
+  "mention_recent": "Legutóbbi"
 }

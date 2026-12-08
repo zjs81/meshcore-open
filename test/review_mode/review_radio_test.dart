@@ -107,18 +107,31 @@ void main() {
     expect(readUint32LE(out.first, 1), ReviewScript.contacts.length);
     expect(out.last[0], respCodeEndOfContacts);
     final contacts = out.sublist(1, out.length - 1);
-    expect(contacts, hasLength(6));
+    expect(contacts, hasLength(ReviewScript.contacts.length));
     for (final f in contacts) {
       expect(f.length, contactFrameSize);
     }
     final parsed = contacts.map((f) => Contact.fromFrame(f)!).toList();
     expect(parsed.map((c) => c.name), ReviewScript.contacts.map((c) => c.name));
-    expect(parsed.where((c) => c.type == advTypeChat), hasLength(4));
-    expect(parsed.where((c) => c.type == advTypeRepeater), hasLength(1));
+    expect(
+      parsed.where((c) => c.type == advTypeChat),
+      hasLength(
+        ReviewScript.contacts.where((c) => c.type == advTypeChat).length,
+      ),
+    );
+    expect(
+      parsed.where((c) => c.type == advTypeRepeater),
+      hasLength(
+        ReviewScript.contacts.where((c) => c.type == advTypeRepeater).length,
+      ),
+    );
     expect(parsed.where((c) => c.type == advTypeRoom), hasLength(1));
     expect(parsed[1].pathLength, 2);
     expect(parsed[0].latitude, closeTo(45.5231, 1e-6));
-    expect(parsed.map((c) => c.publicKeyHex).toSet(), hasLength(6));
+    expect(
+      parsed.map((c) => c.publicKeyHex).toSet(),
+      hasLength(ReviewScript.contacts.length),
+    );
 
     // Incremental sync with a current 'since' returns nothing new.
     final since = readUint32LE(out.last, 1);

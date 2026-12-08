@@ -9036,4 +9036,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Чтобы общаться с кем-то напрямую, вы должны быть в контактах друг у друга.';
+
+  @override
+  String get mention_suggestions => 'Подсказки упоминаний';
+
+  @override
+  String get mention_recent => 'Недавние';
 }

@@ -8975,6 +8975,12 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Para conversar diretamente com alguém, vocês precisam ter um ao outro nos contatos.';
+
+  @override
+  String get mention_suggestions => 'Sugestões de menção';
+
+  @override
+  String get mention_recent => 'Recente';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -17646,4 +17652,10 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get shareContact_info =>
       'Para conversar diretamente com alguém, ambos têm de ter o contacto um do outro.';
+
+  @override
+  String get mention_suggestions => 'Sugestões de menção';
+
+  @override
+  String get mention_recent => 'Recente';
 }

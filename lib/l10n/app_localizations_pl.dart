@@ -9052,4 +9052,10 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Aby pisać z kimś bezpośrednio, ta osoba musi mieć Cię w kontaktach, a Ty ją w swoich.';
+
+  @override
+  String get mention_suggestions => 'Podpowiedzi wzmianek';
+
+  @override
+  String get mention_recent => 'Ostatnie';
 }

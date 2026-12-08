@@ -3399,5 +3399,7 @@
   "deviceInfo_reportPinNotFixed": "Не задан (случайный или по умолчанию)",
   "deviceInfo_locationSet": "Задана",
   "deviceInfo_locationNotSet": "Не задана",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}",
+  "mention_suggestions": "Подсказки упоминаний",
+  "mention_recent": "Недавние"
 }

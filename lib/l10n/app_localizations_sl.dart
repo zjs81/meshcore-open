@@ -8993,4 +8993,10 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Za neposreden klepet z nekom morata imeti drug drugega med stiki.';
+
+  @override
+  String get mention_suggestions => 'Predlogi omemb';
+
+  @override
+  String get mention_recent => 'Nedavno';
 }

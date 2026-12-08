@@ -4334,5 +4334,7 @@
   "deviceInfo_reportPinNotFixed": "Ni fiksen (naključen ali privzet)",
   "deviceInfo_locationSet": "Nastavljena",
   "deviceInfo_locationNotSet": "Ni nastavljena",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} dan} two{{days} dneva} few{{days} dnevi} other{{days} dni}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} dan} two{{days} dneva} few{{days} dnevi} other{{days} dni}}",
+  "mention_suggestions": "Predlogi omemb",
+  "mention_recent": "Nedavno"
 }

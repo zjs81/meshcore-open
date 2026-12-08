@@ -9005,4 +9005,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Um direkt mit jemandem zu chatten, muss die Person Sie in ihren Kontakten haben und Sie die Person in Ihren.';
+
+  @override
+  String get mention_suggestions => 'Erwähnungsvorschläge';
+
+  @override
+  String get mention_recent => 'Kürzlich';
 }

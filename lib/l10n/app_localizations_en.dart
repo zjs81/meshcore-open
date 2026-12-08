@@ -8871,4 +8871,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shareContact_info =>
       'To chat directly with someone, they must have you in their contacts and you must have them in yours.';
+
+  @override
+  String get mention_suggestions => 'Mention suggestions';
+
+  @override
+  String get mention_recent => 'Recent';
 }

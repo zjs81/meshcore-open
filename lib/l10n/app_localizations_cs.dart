@@ -8981,4 +8981,10 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Abyste si s někým mohli psát přímo, musí vás mít ve svých kontaktech a vy jeho ve svých.';
+
+  @override
+  String get mention_suggestions => 'Návrhy zmínek';
+
+  @override
+  String get mention_recent => 'Nedávné';
 }

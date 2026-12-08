@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
-import '../helpers/message_search.dart';
+import '../utils/fuzzy_search.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
 import '../models/channel.dart';
@@ -165,16 +165,20 @@ class _FilteredMessagesScreenState extends State<FilteredMessagesScreen> {
   List<(Channel, ChannelMessage)> _searchResults(
     List<(Channel, ChannelMessage)> entries,
   ) {
-    final needle = normalizeSearchQuery(_searchQuery);
-    if (needle.isEmpty) return entries;
+    if (_searchQuery.trim().isEmpty) return entries;
     final l10n = context.l10n;
-    bool matches(Channel channel, ChannelMessage message) => [
-      channel.name.isEmpty
-          ? l10n.channels_channelIndex(channel.index)
-          : channel.name,
-      message.senderName,
-      message.text,
-    ].any((value) => value.toLowerCase().contains(needle));
+    bool matches(Channel channel, ChannelMessage message) =>
+        [
+          channel.name.isEmpty
+              ? l10n.channels_channelIndex(channel.index)
+              : channel.name,
+          message.senderName,
+          message.text,
+        ].any(
+          (value) =>
+              fuzzyMatch(value, _searchQuery, loosest: FuzzyRank.substring) !=
+              null,
+        );
     return [
       for (final e in entries)
         if (matches(e.$1, e.$2)) e,

@@ -122,6 +122,7 @@ The app bar overflow menu (⋮) has **Filter messages in this channel** (shown w
 - Reply banner appears above the input bar with the quoted message (tap X to cancel)
 - A known original region is selected for the reply by default. Tap the region chip to cross it out and use the channel’s effective region instead. This temporary choice does not change channel settings; see [reply regions](regions.md#reply-using-the-original-region).
 - Sent replies are prefixed `@[{senderName}] {text}`
+- Typing `@` in the composer suggests nicknames (recent senders in this channel, then contacts) and inserts the same `@[Name] ` token. See [Mentions](chat-and-messaging.md#input-bar).
 - Received replies show a bordered quote block inside the bubble; tapping scrolls to the original. Reply previews render GIF thumbnails and location pin icons, not just text.
 
 ### Message Path Viewing

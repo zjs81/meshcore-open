@@ -4095,5 +4095,7 @@
   "deviceInfo_reportPinNotFixed": "Не е фиксиран (случаен или по подразбиране)",
   "deviceInfo_locationSet": "Зададено",
   "deviceInfo_locationNotSet": "Не е зададено",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} ден} other{{days} дни}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} ден} other{{days} дни}}",
+  "mention_suggestions": "Предложения за споменаване",
+  "mention_recent": "Скорошни"
 }

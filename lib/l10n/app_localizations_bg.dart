@@ -8988,4 +8988,10 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get shareContact_info =>
       'За да си пишете директно с някого, той трябва да ви има в контактите си, а вие трябва да го имате във вашите.';
+
+  @override
+  String get mention_suggestions => 'Предложения за споменаване';
+
+  @override
+  String get mention_recent => 'Скорошни';
 }

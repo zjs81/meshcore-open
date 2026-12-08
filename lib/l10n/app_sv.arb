@@ -4152,5 +4152,7 @@
   "deviceInfo_reportPinNotFixed": "Inte fast (slumpmässig eller standard)",
   "deviceInfo_locationSet": "Angiven",
   "deviceInfo_locationNotSet": "Inte angiven",
-  "deviceInfo_forDaysOnly": "{days, plural, =1{1 dag} other{{days} dagar}}"
+  "deviceInfo_forDaysOnly": "{days, plural, =1{1 dag} other{{days} dagar}}",
+  "mention_suggestions": "Förslag på omnämnanden",
+  "mention_recent": "Senaste"
 }

@@ -3996,5 +3996,7 @@
   "deviceInfo_reportPinNotFixed": "Niet vast (willekeurig of standaard)",
   "deviceInfo_locationSet": "Ingesteld",
   "deviceInfo_locationNotSet": "Niet ingesteld",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} dag} other{{days} dagen}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} dag} other{{days} dagen}}",
+  "mention_suggestions": "Vermeldingssuggesties",
+  "mention_recent": "Recent"
 }

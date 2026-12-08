@@ -4229,5 +4229,7 @@
   "deviceInfo_reportPinNotFixed": "Non fixe (aléatoire ou par défaut)",
   "deviceInfo_locationSet": "Défini",
   "deviceInfo_locationNotSet": "Non défini",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} jour} other{{days} jours}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} jour} other{{days} jours}}",
+  "mention_suggestions": "Suggestions de mention",
+  "mention_recent": "Récent"
 }

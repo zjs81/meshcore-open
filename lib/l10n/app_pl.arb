@@ -4366,5 +4366,7 @@
   "deviceInfo_reportPinNotFixed": "Niestały (losowy lub domyślny)",
   "deviceInfo_locationSet": "Ustawiona",
   "deviceInfo_locationNotSet": "Nieustawiona",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} dzień} few{{days} dni} many{{days} dni} other{{days} dnia}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} dzień} few{{days} dni} many{{days} dni} other{{days} dnia}}",
+  "mention_suggestions": "Podpowiedzi wzmianek",
+  "mention_recent": "Ostatnie"
 }

@@ -14841,6 +14841,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To chat directly with someone, they must have you in their contacts and you must have them in yours.'**
   String get shareContact_info;
+
+  /// Accessibility label for the nickname list above the message composer
+  ///
+  /// In en, this message translates to:
+  /// **'Mention suggestions'**
+  String get mention_suggestions;
+
+  /// Subtitle on a mention suggestion for someone who recently posted in this chat
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get mention_recent;
 }
 
 class _AppLocalizationsDelegate

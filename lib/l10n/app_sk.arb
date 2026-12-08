@@ -4157,5 +4157,7 @@
   "deviceInfo_reportPinNotFixed": "Nie je pevný (náhodný alebo predvolený)",
   "deviceInfo_locationSet": "Nastavená",
   "deviceInfo_locationNotSet": "Nenastavená",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} deň} few{{days} dni} many{{days} dňa} other{{days} dní}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} deň} few{{days} dni} many{{days} dňa} other{{days} dní}}",
+  "mention_suggestions": "Návrhy zmienok",
+  "mention_recent": "Nedávne"
 }
