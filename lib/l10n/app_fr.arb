@@ -1919,7 +1919,6 @@
   "export_locationsDescription": "Contacts dont l'emplacement est connu, enregistrés dans un fichier GPX pour les applications de cartographie.",
   "settings_gpxExportRepeaters": "Répéteurs et salons",
   "settings_gpxExportNoContacts": "Aucun contact à exporter.",
-  "settings_gpxExportNotAvailable": "Non pris en charge sur votre appareil/Système d'exploitation",
   "settings_gpxExportError": "Une erreur s'est produite lors de l'exportation.",
   "settings_gpxExportRepeatersRoom": "Emplacements des répéteurs et room servers",
   "settings_gpxExportContacts": "Utilisateurs / Compagnons",

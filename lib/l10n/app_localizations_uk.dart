@@ -6009,10 +6009,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settings_gpxExportNoContacts => 'Немає контактів для експорту.';
 
   @override
-  String get settings_gpxExportNotAvailable =>
-      'Не підтримується на вашому пристрої/операційній системі';
-
-  @override
   String get settings_gpxExportError => 'Сталась помилка під час експорту.';
 
   @override

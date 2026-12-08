@@ -241,7 +241,7 @@ URLs and `meshcore://` URIs in received messages are automatically detected and 
 Settings → Export Data → Contact locations (three options: Repeaters and Rooms, Users / Companions, All contacts).
 
 ### What It Does
-Exports contacts with GPS coordinates to a `.gpx` file via the OS share sheet. Not available on web.
+Exports contacts with GPS coordinates to a `.gpx` file: the share sheet on phones, a save dialog on desktop, and a download on web.
 
 ---
 

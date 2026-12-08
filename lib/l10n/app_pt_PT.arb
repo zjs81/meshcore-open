@@ -1596,7 +1596,6 @@
   "settings_gpxExportAll": "Todos os contactos",
   "settings_gpxExportSuccess": "Ficheiro GPX exportado com sucesso.",
   "settings_gpxExportNoContacts": "Sem contactos para exportar.",
-  "settings_gpxExportNotAvailable": "Não suportado no seu dispositivo/SO",
   "settings_gpxExportError": "Ocorreu um erro ao exportar.",
   "settings_gpxExportRepeatersRoom": "Localizações de repetidores e salas",
   "settings_gpxExportChat": "Localizações de companions",

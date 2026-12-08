@@ -526,6 +526,24 @@ void main() {
     expect(suggested, endsWith('.txt'));
     expect(File(path).readAsStringSync(), report);
     expect(saved, findsOneWidget);
+
+    // A folder that does not exist: the write fails and only the message
+    // shows, without the exception text.
+    final error = _l10n.settings_gpxExportError;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/file_selector'),
+          (call) async => '${tempDir.path}/missing/device-info.txt',
+        );
+    ScaffoldMessenger.of(
+      tester.element(find.text(_l10n.common_save)),
+    ).removeCurrentSnackBar();
+    await tester.tap(find.text(_l10n.common_save));
+    await _until(
+      tester,
+      () => find.textContaining(error).evaluate().isNotEmpty,
+    );
+    expect(find.text(error), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 

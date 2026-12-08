@@ -1049,7 +1049,6 @@
   "export_locationsDescription": "Контакты с известным местоположением, сохранённые как файл GPX для картографических приложений.",
   "settings_gpxExportRepeaters": "Репитеры и комнаты",
   "settings_gpxExportContacts": "Пользователи / Компаньоны",
-  "settings_gpxExportNotAvailable": "Не поддерживается на вашем устройстве/ОС",
   "settings_gpxExportError": "Произошла ошибка при экспорте.",
   "settings_gpxExportRepeatersRoom": "Местоположения повторителей и серверов комнат",
   "settings_gpxExportChat": "Местоположения спутников",

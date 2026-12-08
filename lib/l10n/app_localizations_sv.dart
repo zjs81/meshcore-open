@@ -5927,10 +5927,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settings_gpxExportNoContacts => 'Inga kontakter att exportera.';
 
   @override
-  String get settings_gpxExportNotAvailable =>
-      'Stöds inte på din enhet/operativsystem';
-
-  @override
   String get settings_gpxExportError =>
       'Det uppstod ett fel när data exporterades.';
 

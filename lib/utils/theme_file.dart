@@ -1,12 +1,10 @@
 import 'dart:convert';
-import 'dart:typed_data';
 import 'dart:ui' show Rect;
 
 import 'package:file_selector/file_selector.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../models/custom_theme.dart';
-import 'platform_info.dart';
+import 'file_save.dart';
 
 /// File extension for exported themes: JSON Lines, one theme per line, each
 /// line the same JSON as a theme's share code.
@@ -75,37 +73,15 @@ Future<ThemeFileResult> exportThemesFile(
   required String fileStem,
   Rect? sharePositionOrigin,
 }) async {
-  final fileName = '$fileStem.$kThemeFileExtension';
-  final bytes = Uint8List.fromList(utf8.encode(encodeThemesJsonl(themes)));
-  final file = XFile.fromData(
-    bytes,
-    name: fileName,
-    mimeType: 'application/jsonl',
-  );
   try {
-    if (PlatformInfo.isWeb) {
-      await file.saveTo(fileName);
-      return ThemeFileResult.saved;
-    }
-    if (PlatformInfo.isDesktop) {
-      final location = await getSaveLocation(
-        suggestedName: fileName,
-        acceptedTypeGroups: const [_typeGroup],
-      );
-      if (location == null) return ThemeFileResult.cancelled;
-      await file.saveTo(location.path);
-      return ThemeFileResult.saved;
-    }
-    final result = await SharePlus.instance.share(
-      ShareParams(
-        files: [file],
-        fileNameOverrides: [fileName],
-        sharePositionOrigin: sharePositionOrigin,
-      ),
+    final saved = await saveTextFile(
+      encodeThemesJsonl(themes),
+      fileName: '$fileStem.$kThemeFileExtension',
+      mimeType: 'application/jsonl',
+      typeGroup: _typeGroup,
+      sharePositionOrigin: sharePositionOrigin,
     );
-    return result.status == ShareResultStatus.dismissed
-        ? ThemeFileResult.cancelled
-        : ThemeFileResult.saved;
+    return saved == null ? ThemeFileResult.cancelled : ThemeFileResult.saved;
   } catch (_) {
     return ThemeFileResult.failed;
   }

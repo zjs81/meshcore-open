@@ -5993,10 +5993,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settings_gpxExportNoContacts => 'Keine Kontakte zum Exportieren.';
 
   @override
-  String get settings_gpxExportNotAvailable =>
-      'Nicht auf Ihrem Gerät/Betriebssystem unterstützt';
-
-  @override
   String get settings_gpxExportError =>
       'Beim Export ist ein Fehler aufgetreten.';
 

@@ -5980,10 +5980,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get settings_gpxExportNoContacts => 'Žiadne kontakty na export.';
 
   @override
-  String get settings_gpxExportNotAvailable =>
-      'Nie je podporované na vašom zariadení/operáciomnom systéme';
-
-  @override
   String get settings_gpxExportError => 'Vyskytol sa chyba počas exportu.';
 
   @override

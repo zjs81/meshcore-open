@@ -5976,9 +5976,6 @@ class AppLocalizationsHu extends AppLocalizations {
       'Nincsenek exportálandó névjegyek.';
 
   @override
-  String get settings_gpxExportNotAvailable => 'Az Ön eszköze/OS nem támogatja';
-
-  @override
   String get settings_gpxExportError => 'Hiba történt az exportálás során.';
 
   @override

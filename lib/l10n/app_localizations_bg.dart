@@ -5981,10 +5981,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get settings_gpxExportNoContacts => 'Няма контакти за изlexport.';
 
   @override
-  String get settings_gpxExportNotAvailable =>
-      'Не е поддържан на вашето устройство/ОС';
-
-  @override
   String get settings_gpxExportError => 'Възникна грешка при изнасяне.';
 
   @override

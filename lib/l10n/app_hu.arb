@@ -2203,7 +2203,6 @@
   "settings_gpxExportAll": "Összes kapcsolat",
   "settings_gpxExportSuccess": "A GPX fájl sikeresen exportálva.",
   "settings_gpxExportNoContacts": "Nincsenek exportálandó névjegyek.",
-  "settings_gpxExportNotAvailable": "Az Ön eszköze/OS nem támogatja",
   "settings_gpxExportError": "Hiba történt az exportálás során.",
   "settings_gpxExportRepeatersRoom": "Repeater és szobaszerver helyei",
   "settings_gpxExportChat": "Társ helyek",

@@ -1998,7 +1998,6 @@
   "settings_gpxExportChat": "Kontaktstandorte",
   "settings_gpxExportNoContacts": "Keine Kontakte zum Exportieren.",
   "settings_gpxExportError": "Beim Export ist ein Fehler aufgetreten.",
-  "settings_gpxExportNotAvailable": "Nicht auf Ihrem Gerät/Betriebssystem unterstützt",
   "settings_gpxExportSuccess": "GPX-Datei erfolgreich exportiert.",
   "settings_gpxExportAllContacts": "Alle Kontaktstandorte",
   "settings_gpxExportShareSubject": "GPX-Kartendaten aus meshcore-open exportieren",

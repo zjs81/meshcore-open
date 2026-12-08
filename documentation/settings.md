@@ -259,9 +259,9 @@ A radio connection is required to restore radio settings and contact or channel 
 Two sections:
 
 - **Messages**: **Bookmarks** saves your bookmarked messages as a Markdown file
-- **Contact locations**: saves contacts with a known location as a GPX file for map apps: **Repeaters and Rooms**, **Users / Companions**, or **All contacts** (not available on web)
+- **Contact locations**: saves contacts with a known location as a GPX file for map apps: **Repeaters and Rooms**, **Users / Companions**, or **All contacts**
 
-Each opens the share sheet (or a save dialog on desktop). A snackbar reports success, nothing to export, not available, or an error.
+Each saves the file like the app's other exports: the share sheet on phones, a save dialog on desktop, and a download on web. A snackbar reports success, nothing to export, or an error. Closing the share sheet or save dialog shows nothing.
 
 ---
 

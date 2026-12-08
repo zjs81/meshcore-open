@@ -5966,10 +5966,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settings_gpxExportNoContacts => 'Žádné kontakty k exportu.';
 
   @override
-  String get settings_gpxExportNotAvailable =>
-      'Na vašem zařízení/OS není podporováno';
-
-  @override
   String get settings_gpxExportError => 'Při exportu došlo k chybě.';
 
   @override

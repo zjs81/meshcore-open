@@ -1797,7 +1797,6 @@
   "settings_gpxExportAll": "Alla kontakter",
   "settings_gpxExportSuccess": "Har exporterat GPX-fil med framgång",
   "settings_gpxExportNoContacts": "Inga kontakter att exportera.",
-  "settings_gpxExportNotAvailable": "Stöds inte på din enhet/operativsystem",
   "settings_gpxExportRepeatersRoom": "Repeater- och rumsserverplatser",
   "export_messagesTitle": "Meddelanden",
   "export_messagesDescription": "Bokmärkta meddelanden, sparade som en Markdown-fil.",

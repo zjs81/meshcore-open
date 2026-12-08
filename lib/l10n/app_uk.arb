@@ -1874,7 +1874,6 @@
   "settings_gpxExportRepeaters": "Ретранслятори та кімнати",
   "settings_gpxExportSuccess": "Успішно експортовано файл GPX.",
   "settings_gpxExportNoContacts": "Немає контактів для експорту.",
-  "settings_gpxExportNotAvailable": "Не підтримується на вашому пристрої/операційній системі",
   "settings_gpxExportError": "Сталась помилка під час експорту.",
   "settings_gpxExportAll": "Усі контакти",
   "settings_gpxExportContacts": "Користувачі / Компаньйони",

@@ -1898,7 +1898,6 @@
   "settings_gpxExportRepeaters": "Repeaters en rooms",
   "settings_gpxExportSuccess": "GPX-bestand succesvol geëxporteerd.",
   "settings_gpxExportNoContacts": "Geen contacten om te exporteren.",
-  "settings_gpxExportNotAvailable": "Niet ondersteund op je apparaat/besturingssysteem",
   "settings_gpxExportError": "Er was een fout bij het exporteren.",
   "settings_gpxExportContacts": "Gebruikers / Companions",
   "settings_gpxExportAll": "Alle contacten",
