@@ -5764,6 +5764,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Schowek jest pusty.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Nie można odczytać schowka. Zezwól na dostęp do schowka w przeglądarce i spróbuj ponownie.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Nieprawidłowe dane kontaktowe';
 
   @override

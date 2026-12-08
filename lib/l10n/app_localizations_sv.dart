@@ -5672,6 +5672,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Urklipp är tomt.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Kunde inte läsa Urklipp. Tillåt åtkomst till Urklipp i webbläsaren och försök igen.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Ogiltiga kontaktuppgifter';
 
   @override

@@ -1870,6 +1870,7 @@
   "contacts_chatTraceRoute": "Ruta de trazado",
   "appSettings_languageUk": "Ucraniano",
   "contacts_clipboardEmpty": "El portapapeles está vacío.",
+  "contacts_clipboardReadFailed": "No se pudo leer el portapapeles. Permite el acceso al portapapeles en el navegador y vuelve a intentarlo.",
   "appSettings_languageRu": "Ruso",
   "appSettings_enableMessageTracing": "Habilitar seguimiento de mensajes",
   "appSettings_enableMessageTracingSubtitle": "Mostrar metadatos detallados de enrutamiento y tiempo para los mensajes",

@@ -5746,6 +5746,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Буфер обміну порожній';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Не вдалося прочитати буфер обміну. Дозвольте доступ до буфера обміну в браузері й спробуйте ще раз.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Недійсні контактні дані';
 
   @override

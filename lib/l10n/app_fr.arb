@@ -1874,6 +1874,7 @@
   "appSettings_enableMessageTracing": "Activer le traçage des messages",
   "appSettings_enableMessageTracingSubtitle": "Afficher les métadonnées détaillées de routage et de synchronisation des messages",
   "contacts_clipboardEmpty": "Le presse-papiers est vide.",
+  "contacts_clipboardReadFailed": "Impossible de lire le presse-papiers. Autorisez l'accès au presse-papiers dans le navigateur et réessayez.",
   "contacts_contactImported": "Le contact a été importé.",
   "contacts_floodAdvert": "Annonce flood",
   "contacts_contactImportFailed": "Échec de l'importation du contact.",

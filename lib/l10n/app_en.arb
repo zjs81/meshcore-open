@@ -3218,6 +3218,10 @@
     }
   },
   "contacts_clipboardEmpty": "Clipboard is empty.",
+  "contacts_clipboardReadFailed": "Couldn't read the clipboard. Allow clipboard access in the browser and try again.",
+  "@contacts_clipboardReadFailed": {
+    "description": "Snackbar on Add Contact when Add Contact from Clipboard cannot read the clipboard. Mostly web: the browser refused the read (permission denied or not given). Also shown in the rare case Windows cannot open the clipboard."
+  },
   "contacts_invalidAdvertFormat": "Invalid contact data",
   "contacts_contactImported": "Contact has been imported.",
   "contacts_contactImportFailed": "Failed to import contact.",

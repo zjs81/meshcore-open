@@ -1808,6 +1808,7 @@
   "contacts_chatTraceRoute": "Sledovať trasu lúča",
   "contacts_pathTraceTo": "Sledovať trasu k {name}",
   "contacts_clipboardEmpty": "Schránka je prázdna.",
+  "contacts_clipboardReadFailed": "Schránku sa nepodarilo prečítať. Povoľte v prehliadači prístup k schránke a skúste to znova.",
   "appSettings_languageUk": "Ukrajinčina",
   "contacts_contactImportFailed": "Kontakt sa nepodarilo importovať.",
   "contacts_zeroHopAdvert": "Inzerát Zero Hop",

@@ -5721,6 +5721,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Schránka je prázdna.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Schránku sa nepodarilo prečítať. Povoľte v prehliadači prístup k schránke a skúste to znova.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Neplatné kontaktné údaje';
 
   @override

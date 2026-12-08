@@ -2156,6 +2156,7 @@
     }
   },
   "contacts_clipboardEmpty": "クリップボードは空です。",
+  "contacts_clipboardReadFailed": "クリップボードを読み取れませんでした。ブラウザでクリップボードへのアクセスを許可して、もう一度お試しください。",
   "contacts_invalidAdvertFormat": "無効な連絡先情報",
   "contacts_contactImported": "連絡先が登録されました。",
   "contacts_contactImportFailed": "連絡先のインポートに失敗しました。",

@@ -5726,6 +5726,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Клипборда е празна.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Клипбордът не може да бъде прочетен. Разрешете достъпа до клипборда в браузъра и опитайте отново.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Невалидни данни за контакт';
 
   @override

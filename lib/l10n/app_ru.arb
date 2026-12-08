@@ -994,6 +994,7 @@
   "appSettings_enableMessageTracingSubtitle": "Показывать подробные метаданные о маршрутизации и времени для сообщений",
   "contacts_floodAdvert": "Flood-анонс",
   "contacts_clipboardEmpty": "Буфер обмена пуст.",
+  "contacts_clipboardReadFailed": "Не удалось прочитать буфер обмена. Разрешите доступ к буферу обмена в браузере и попробуйте снова.",
   "contacts_copyAdvertToClipboard": "Копировать анонс в буфер обмена",
   "contacts_ShareContact": "Копировать контакт в буфер обмена",
   "contacts_zeroHopContactAdvertFailed": "Не удалось отправить контакт.",

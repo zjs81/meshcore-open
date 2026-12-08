@@ -9,6 +9,7 @@ import '../services/app_settings_service.dart';
 import '../services/chat_background_service.dart';
 import '../theme/mesh_theme.dart';
 import '../theme/theme_icons.dart';
+import '../utils/app_logger.dart';
 import '../utils/theme_file.dart';
 import '../widgets/adaptive_app_bar_title.dart';
 import '../widgets/mesh_ui.dart';
@@ -345,7 +346,13 @@ class ThemesScreen extends StatelessWidget {
     BuildContext context,
     AppSettingsService settingsService,
   ) async {
-    final clipboard = await Clipboard.getData(Clipboard.kTextPlain);
+    ClipboardData? clipboard;
+    try {
+      clipboard = await Clipboard.getData(Clipboard.kTextPlain);
+    } on PlatformException catch (e) {
+      // A refused read (browser permission, Windows) opens the dialog empty.
+      appLogger.warn('Clipboard read failed: $e', tag: 'ThemesScreen');
+    }
     if (!context.mounted) return;
     final controller = TextEditingController(
       text: CustomTheme.fromShareCode(clipboard?.text ?? '', newId: '') != null

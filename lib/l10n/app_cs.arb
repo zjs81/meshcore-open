@@ -2789,6 +2789,7 @@
     }
   },
   "contacts_clipboardEmpty": "Schránka je prázdná.",
+  "contacts_clipboardReadFailed": "Schránku nelze přečíst. Povolte v prohlížeči přístup ke schránce a zkuste to znovu.",
   "contacts_invalidAdvertFormat": "Neplatná data kontaktu",
   "contacts_contactImported": "Kontakt byl importován.",
   "contacts_contactImportFailed": "Kontakt se nepodařilo importovat.",

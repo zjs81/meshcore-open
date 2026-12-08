@@ -5736,6 +5736,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Le presse-papiers est vide.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Impossible de lire le presse-papiers. Autorisez l\'accès au presse-papiers dans le navigateur et réessayez.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Données de contact non valides';
 
   @override
