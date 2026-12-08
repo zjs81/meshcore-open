@@ -13,6 +13,9 @@ import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
+import '../games/chess/chess_channel_notices.dart';
+import '../games/chess/chess_service.dart';
+import '../games/chess/ui/chess_channel_card.dart';
 import '../games/chess/ui/chess_games_sheet.dart';
 import '../models/community.dart';
 import '../storage/community_store.dart';
@@ -222,6 +225,9 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
 
   String? _unreadDividerMessageId;
   _TranscriptLayout? _transcriptLayout;
+  List<ChannelTimelineSlot>? _cachedSlots;
+  _TranscriptLayout? _cachedSlotsLayout;
+  int? _cachedSlotsNoticesSig;
   ReceivedImageStore? _watchedImageStore;
   int _imageStoreVersion = 0;
   int _mcoimgStoreVersion = 0;
@@ -326,12 +332,16 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
         var totalEntries = messages.length;
         final layout = _transcriptLayout;
         if (layout != null && layout.length > 0) {
-          final entryIndex = layout.ids.indexOf(layout.entryIdFor(anchor));
+          final slots = _channelSlots(context, layout, messages, listen: false);
+          final entryIndex = slots.indexWhere(
+            (slot) =>
+                slot.notice == null && slot.id == layout.entryIdFor(anchor),
+          );
           if (entryIndex >= 0) {
             // Entries are newest first, so the anchor has entryIndex
             // newer entries below it.
             unreadEntries = entryIndex + 1;
-            totalEntries = layout.length;
+            totalEntries = slots.length;
           }
         }
         _scrollController.jumpToEstimatedOffset(
@@ -668,19 +678,26 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     await WidgetsBinding.instance.endOfFrame;
     if (!mounted) return;
     final layout = _transcriptLayout;
-    final index = layout == null || !loaded()
+    final messages = connector.getChannelMessages(widget.channel);
+    final slots = layout == null
+        ? const <ChannelTimelineSlot>[]
+        : _channelSlots(context, layout, messages, listen: false);
+    final targetId = layout?.entryIdFor(messageId);
+    final index = !loaded() || targetId == null
         ? -1
-        : layout.ids.indexOf(layout.entryIdFor(messageId));
+        : slots.indexWhere(
+            (slot) => slot.notice == null && slot.id == targetId,
+          );
     final found =
         index >= 0 &&
         await scrollListToIndex(
           controller: _scrollController,
           targetIndex: index,
-          itemCount: layout!.length,
+          itemCount: slots.length + (_isLoadingOlder ? 1 : 0),
           isMounted: () => mounted,
         );
     if (!mounted) return;
-    if (!found) {
+    if (!found || targetId == null) {
       showDismissibleSnackBar(
         context,
         content: Text(context.l10n.chatSearch_jumpFailed),
@@ -688,7 +705,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       return;
     }
     _highlightTimer?.cancel();
-    setState(() => _highlightedMessageId = layout.entryIdFor(messageId));
+    setState(() => _highlightedMessageId = targetId);
     _highlightTimer = Timer(const Duration(seconds: 2), () {
       if (mounted) setState(() => _highlightedMessageId = null);
     });
@@ -711,6 +728,14 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
             _toggleChannelFiltering();
           case 'notifications':
             showChannelNotificationModeSheet(context, muteKey);
+          case 'gameNotices':
+            final storageId = widget.channel.storageId;
+            final settings = _gameNoticeSettings(context);
+            if (storageId == null || settings == null) break;
+            settings.setChannelGameNotices(
+              storageId,
+              !settings.gameNoticesVisible(storageId),
+            );
           case 'compression':
             _openCompressionScreen();
           case 'region':
@@ -788,6 +813,19 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                 context.l10n.channels_notificationModeTooltip(
                   channelNotificationModeLabel(context, notificationMode),
                 ),
+              ),
+            ),
+          if (widget.channel.storageId != null &&
+              _gameNoticeSettings(context) != null)
+            PopupMenuItem(
+              value: 'gameNotices',
+              child: _menuRow(
+                _gameNoticeSettings(
+                      context,
+                    )!.gameNoticesVisible(widget.channel.storageId)
+                    ? Icons.check_box
+                    : Icons.check_box_outline_blank,
+                context.l10n.channels_gameNotices,
               ),
             ),
           PopupMenuItem(
@@ -1055,12 +1093,17 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                             context,
                             messages,
                           );
+                          final slots = _channelSlots(
+                            context,
+                            layout,
+                            messages,
+                          );
                           // Fewer entries than messages means the message filter
                           // hid or collapsed some.
                           final hidesMessages = layout.length < messages.length;
                           if (hidesMessages) _scheduleHiddenHistoryBackfill();
 
-                          if (layout.length == 0) {
+                          if (slots.isEmpty) {
                             final canLoadOlder =
                                 hidesMessages && !_olderHistoryExhausted;
                             return EmptyState(
@@ -1092,12 +1135,16 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
 
                           final urlImagesEnabled = connector
                               .isChannelUrlImagesEnabled(widget.channel.index);
-                          final rowCount = layout.length;
+                          final rowCount = slots.length;
                           final itemCount =
                               rowCount + (_isLoadingOlder ? 1 : 0);
 
-                          // Auto-scroll to bottom if user is already at bottom
-                          final newestEntryId = layout.ids.first;
+                          // Auto-scroll to bottom if user is already at bottom.
+                          // The time is part of the id so an updated chess card
+                          // scrolls when the reader is already at the bottom.
+                          final newestSlot = slots.first;
+                          final newestEntryId =
+                              '${newestSlot.id}@${newestSlot.at.millisecondsSinceEpoch}';
                           final selectionCount = _selectedIds.length;
                           WidgetsBinding.instance.addPostFrameCallback((_) {
                             if (!mounted) return;
@@ -1147,12 +1194,28 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                                         ),
                                       );
                                     }
-                                    final row = layout.rowAt(index, messages);
+                                    final slot = slots[index];
+                                    final notice = slot.notice;
+                                    if (notice != null) {
+                                      return _chessNoticeRow(
+                                        context,
+                                        index: index,
+                                        slots: slots,
+                                        notice: notice,
+                                      );
+                                    }
+                                    final layoutIndex = slot.layoutIndex!;
+                                    final row = layout.rowAt(
+                                      layoutIndex,
+                                      messages,
+                                    );
                                     // Duplicate-id rows use a stable value key
                                     // (not a fresh GlobalKey) so toggling one
                                     // row does not remount every visible row.
                                     final Key messageKey;
-                                    if (layout.keyedIndices.contains(index)) {
+                                    if (layout.keyedIndices.contains(
+                                      layoutIndex,
+                                    )) {
                                       messageKey = _messageKeys.putIfAbsent(
                                         row.id,
                                         GlobalKey.new,
@@ -1209,10 +1272,8 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                                           final startsDay =
                                               index == rowCount - 1 ||
                                               !isSameChatDay(
-                                                layout
-                                                    .rowAt(index + 1, messages)
-                                                    .receivedAt,
-                                                row.receivedAt,
+                                                slots[index + 1].at,
+                                                slot.at,
                                               );
                                           if (row.id == _highlightedMessageId) {
                                             bubble = AnimatedContainer(
@@ -1265,6 +1326,110 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                 ],
               ),
             ),
+    );
+  }
+
+  AppSettingsService? _gameNoticeSettings(BuildContext context) {
+    try {
+      return context.read<AppSettingsService>();
+    } on ProviderNotFoundException {
+      return null;
+    }
+  }
+
+  static int _noticesSignature(List<ChessChannelNotice> notices) {
+    var sig = notices.length;
+    for (final notice in notices) {
+      sig = Object.hash(sig, notice.id, notice.at.millisecondsSinceEpoch);
+    }
+    return sig;
+  }
+
+  List<ChannelTimelineSlot> _channelSlots(
+    BuildContext context,
+    _TranscriptLayout layout,
+    List<ChannelMessage> messages, {
+    bool listen = true,
+  }) {
+    final notices = _channelChessNotices(context, listen: listen);
+    final sig = _noticesSignature(notices);
+    if (identical(layout, _cachedSlotsLayout) &&
+        sig == _cachedSlotsNoticesSig &&
+        _cachedSlots != null) {
+      return _cachedSlots!;
+    }
+    final slots = mergeChannelTimeline(
+      rows: [
+        for (var i = 0; i < layout.length; i++)
+          ChannelTimelineRow(
+            at: layout.rowAt(i, messages).receivedAt,
+            id: layout.ids[i],
+          ),
+      ],
+      notices: notices,
+    );
+    _cachedSlots = slots;
+    _cachedSlotsLayout = layout;
+    _cachedSlotsNoticesSig = sig;
+    return slots;
+  }
+
+  /// Chess cards for this channel, or none when the providers this screen's
+  /// tests omit are absent, or when the channel hides game notices.
+  ///
+  /// [listen] is false when this runs outside [build], so a search or unread
+  /// jump can place a message among the cards without subscribing.
+  List<ChessChannelNotice> _channelChessNotices(
+    BuildContext context, {
+    bool listen = true,
+  }) {
+    final storageId = widget.channel.storageId;
+    if (storageId == null) return const [];
+    final ChessService chess;
+    try {
+      chess = listen
+          ? context.watch<ChessService>()
+          : context.read<ChessService>();
+    } on ProviderNotFoundException {
+      return const [];
+    }
+    var visible = true;
+    try {
+      visible = listen
+          ? context.select<AppSettingsService, bool>(
+              (s) => s.gameNoticesVisible(storageId),
+            )
+          : context.read<AppSettingsService>().gameNoticesVisible(storageId);
+    } on ProviderNotFoundException {
+      visible = true;
+    }
+    if (!visible) return const [];
+    return chessChannelNotices(chess.gamesForChannel(storageId));
+  }
+
+  Widget _chessNoticeRow(
+    BuildContext context, {
+    required int index,
+    required List<ChannelTimelineSlot> slots,
+    required ChessChannelNotice notice,
+  }) {
+    final game = context.read<ChessService>().game(
+      notice.channelId,
+      notice.gameId,
+    );
+    final tile = game == null
+        ? const SizedBox.shrink()
+        : ChessChannelNoticeTile(game: game, kind: notice.kind);
+    final startsDay =
+        index == slots.length - 1 ||
+        !isSameChatDay(slots[index + 1].at, slots[index].at);
+    if (!startsDay) return tile;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ChatDaySeparator(day: slots[index].at),
+        tile,
+      ],
     );
   }
 

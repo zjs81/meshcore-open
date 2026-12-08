@@ -9725,4 +9725,52 @@ class AppLocalizationsSv extends AppLocalizations {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes byte';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name startade ett schackparti med $opponent';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name spelade $move';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name gav upp';
+  }
+
+  @override
+  String get chess_noticeWatch => 'Titta';
+
+  @override
+  String get appSettings_gameNotices => 'Spelaviseringar i kanaler';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      'Visar schackpartier i kanalschatten. Du kan dölja dem för en kanal i dess meny. Att dölja dem stoppar inte partiet.';
+
+  @override
+  String get channels_gameNotices => 'Spelaviseringar';
+
+  @override
+  String get channels_gameNoticesShown => 'Visas i den här kanalen';
+
+  @override
+  String get channels_gameNoticesHidden => 'Dolda i den här kanalen';
+
+  @override
+  String get channels_gameNoticesDefault => 'Enligt appens inställning';
+
+  @override
+  String get chess_moveConfirmTitle => 'Spela detta drag?';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return 'Är du säker på att du vill spela $move?';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => 'Spela draget';
 }

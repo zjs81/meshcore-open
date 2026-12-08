@@ -9825,4 +9825,52 @@ class AppLocalizationsFr extends AppLocalizations {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes octets';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name a commencé une partie d\'échecs avec $opponent';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name a joué $move';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name a abandonné';
+  }
+
+  @override
+  String get chess_noticeWatch => 'Regarder';
+
+  @override
+  String get appSettings_gameNotices => 'Annonces de parties dans les canaux';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      'Affiche les parties d\'échecs dans le canal. Vous pouvez les masquer pour un canal dans son menu. Les masquer n\'arrête pas la partie.';
+
+  @override
+  String get channels_gameNotices => 'Annonces de parties';
+
+  @override
+  String get channels_gameNoticesShown => 'Affichées dans ce canal';
+
+  @override
+  String get channels_gameNoticesHidden => 'Masquées dans ce canal';
+
+  @override
+  String get channels_gameNoticesDefault => 'Réglage de l\'application';
+
+  @override
+  String get chess_moveConfirmTitle => 'Jouer ce coup ?';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return 'Voulez-vous vraiment jouer $move ?';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => 'Jouer le coup';
 }

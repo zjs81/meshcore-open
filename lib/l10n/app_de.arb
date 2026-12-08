@@ -4533,5 +4533,18 @@
   "mcoimg_fitNone": "Keine kleinere Version passt. Vereinfachen Sie die Zeichnung oder verwenden Sie weniger Farben.",
   "mcoimg_fitSearching": "Passende Versionen werden gesucht…",
   "mcoimg_useThisVersion": "Diese Version verwenden",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} Bytes"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} Bytes",
+  "chess_noticeStarted": "{name} hat eine Schachpartie mit {opponent} begonnen",
+  "chess_noticePlayed": "{name} hat {move} gespielt",
+  "chess_noticeResigned": "{name} hat aufgegeben",
+  "chess_noticeWatch": "Zuschauen",
+  "appSettings_gameNotices": "Spielhinweise in Kanälen",
+  "appSettings_gameNoticesSubtitle": "Zeigt Schachpartien im Kanal. Für einen Kanal kannst du sie im Menü ausblenden. Das Spiel läuft weiter.",
+  "channels_gameNotices": "Spielhinweise",
+  "channels_gameNoticesShown": "In diesem Kanal sichtbar",
+  "channels_gameNoticesHidden": "In diesem Kanal ausgeblendet",
+  "channels_gameNoticesDefault": "Entspricht der App-Einstellung",
+  "chess_moveConfirmTitle": "Diesen Zug spielen?",
+  "chess_moveConfirmBody": "Möchten Sie {move} wirklich spielen?",
+  "chess_moveConfirmPlay": "Zug spielen"
 }

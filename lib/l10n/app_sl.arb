@@ -4637,5 +4637,18 @@
   "mcoimg_fitNone": "Nobena manjša različica ne gre. Poenostavite risbo ali uporabite manj barv.",
   "mcoimg_fitSearching": "Iskanje različic, ki gredo ...",
   "mcoimg_useThisVersion": "Uporabi to različico",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} bajtov"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} bajtov",
+  "chess_noticeStarted": "{name} je začel šahovsko partijo z {opponent}",
+  "chess_noticePlayed": "{name} je odigral {move}",
+  "chess_noticeResigned": "{name} je predal",
+  "chess_noticeWatch": "Glej",
+  "appSettings_gameNotices": "Obvestila o igrah v kanalih",
+  "appSettings_gameNoticesSubtitle": "Prikaže šahovske partije v klepetu kanala. Za en kanal jih lahko skrijete v njegovem meniju. Skrivanje igre ne ustavi.",
+  "channels_gameNotices": "Obvestila o igrah",
+  "channels_gameNoticesShown": "Prikazano v tem kanalu",
+  "channels_gameNoticesHidden": "Skrito v tem kanalu",
+  "channels_gameNoticesDefault": "Po nastavitvi aplikacije",
+  "chess_moveConfirmTitle": "Odigrati to potezo?",
+  "chess_moveConfirmBody": "Ali res želite odigrati {move}?",
+  "chess_moveConfirmPlay": "Odigraj potezo"
 }

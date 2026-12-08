@@ -9808,4 +9808,52 @@ class AppLocalizationsSl extends AppLocalizations {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes bajtov';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name je začel šahovsko partijo z $opponent';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name je odigral $move';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name je predal';
+  }
+
+  @override
+  String get chess_noticeWatch => 'Glej';
+
+  @override
+  String get appSettings_gameNotices => 'Obvestila o igrah v kanalih';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      'Prikaže šahovske partije v klepetu kanala. Za en kanal jih lahko skrijete v njegovem meniju. Skrivanje igre ne ustavi.';
+
+  @override
+  String get channels_gameNotices => 'Obvestila o igrah';
+
+  @override
+  String get channels_gameNoticesShown => 'Prikazano v tem kanalu';
+
+  @override
+  String get channels_gameNoticesHidden => 'Skrito v tem kanalu';
+
+  @override
+  String get channels_gameNoticesDefault => 'Po nastavitvi aplikacije';
+
+  @override
+  String get chess_moveConfirmTitle => 'Odigrati to potezo?';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return 'Ali res želite odigrati $move?';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => 'Odigraj potezo';
 }

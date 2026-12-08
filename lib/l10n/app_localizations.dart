@@ -16219,6 +16219,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'MCOimg {version} · {bytes} bytes'**
   String mcoimg_sizeBody(String version, int bytes);
+
+  /// Channel notice when a chess game begins
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a chess game with {opponent}'**
+  String chess_noticeStarted(String name, String opponent);
+
+  /// Channel notice for the latest chess move
+  ///
+  /// In en, this message translates to:
+  /// **'{name} played {move}'**
+  String chess_noticePlayed(String name, String move);
+
+  /// Channel notice when a player resigns
+  ///
+  /// In en, this message translates to:
+  /// **'{name} resigned'**
+  String chess_noticeResigned(String name);
+
+  /// Button that opens a chess game to watch
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get chess_noticeWatch;
+
+  /// Settings switch for chess notices in channel chats
+  ///
+  /// In en, this message translates to:
+  /// **'Game notices in channels'**
+  String get appSettings_gameNotices;
+
+  /// Explains the chess notice switch and that hiding notices does not stop the game
+  ///
+  /// In en, this message translates to:
+  /// **'Show chess games in the channel chat. Hide them for one channel from its menu. Hiding them does not stop the game.'**
+  String get appSettings_gameNoticesSubtitle;
+
+  /// Channel menu item that shows or hides chess notices
+  ///
+  /// In en, this message translates to:
+  /// **'Game notices'**
+  String get channels_gameNotices;
+
+  /// This channel shows chess notices, overriding the app default
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in this channel'**
+  String get channels_gameNoticesShown;
+
+  /// This channel hides chess notices, overriding the app default
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden in this channel'**
+  String get channels_gameNoticesHidden;
+
+  /// This channel follows the app default for chess notices
+  ///
+  /// In en, this message translates to:
+  /// **'Using the app default'**
+  String get channels_gameNoticesDefault;
+
+  /// Title of the dialog shown before a chess move is sent
+  ///
+  /// In en, this message translates to:
+  /// **'Play this move?'**
+  String get chess_moveConfirmTitle;
+
+  /// Asks the player to confirm the chosen chess move
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to play {move}?'**
+  String chess_moveConfirmBody(String move);
+
+  /// Confirms and sends the chosen chess move
+  ///
+  /// In en, this message translates to:
+  /// **'Play move'**
+  String get chess_moveConfirmPlay;
 }
 
 class _AppLocalizationsDelegate

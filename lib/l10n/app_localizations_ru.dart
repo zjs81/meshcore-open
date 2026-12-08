@@ -9856,4 +9856,52 @@ class AppLocalizationsRu extends AppLocalizations {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes байт';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name начал партию в шахматы с $opponent';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name сыграл $move';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name сдался';
+  }
+
+  @override
+  String get chess_noticeWatch => 'Смотреть';
+
+  @override
+  String get appSettings_gameNotices => 'Уведомления об играх в каналах';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      'Показывает шахматные партии в чате канала. Для одного канала их можно скрыть в его меню. Скрытие не останавливает игру.';
+
+  @override
+  String get channels_gameNotices => 'Уведомления об играх';
+
+  @override
+  String get channels_gameNoticesShown => 'Показаны в этом канале';
+
+  @override
+  String get channels_gameNoticesHidden => 'Скрыты в этом канале';
+
+  @override
+  String get channels_gameNoticesDefault => 'Как в настройках приложения';
+
+  @override
+  String get chess_moveConfirmTitle => 'Сделать этот ход?';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return 'Вы уверены, что хотите сыграть $move?';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => 'Сделать ход';
 }

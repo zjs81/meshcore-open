@@ -9774,4 +9774,52 @@ class AppLocalizationsHu extends AppLocalizations {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes bájt';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name sakkjátszmát kezdett $opponent ellen';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name ezt lépte: $move';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name feladta';
+  }
+
+  @override
+  String get chess_noticeWatch => 'Megtekintés';
+
+  @override
+  String get appSettings_gameNotices => 'Játszmaértesítések a csatornákon';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      'Megjeleníti a sakkjátszmákat a csatorna csevegésében. Egy csatornán a menüjéből elrejtheted. Az elrejtés nem állítja le a játszmát.';
+
+  @override
+  String get channels_gameNotices => 'Játszmaértesítések';
+
+  @override
+  String get channels_gameNoticesShown => 'Látszik ezen a csatornán';
+
+  @override
+  String get channels_gameNoticesHidden => 'Rejtve ezen a csatornán';
+
+  @override
+  String get channels_gameNoticesDefault => 'Az alkalmazás alapértelmezése';
+
+  @override
+  String get chess_moveConfirmTitle => 'Meglépi ezt a lépést?';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return 'Biztosan ezt szeretnéd lépni: $move?';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => 'Lépés';
 }

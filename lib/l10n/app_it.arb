@@ -4532,5 +4532,18 @@
   "mcoimg_fitNone": "Nessuna versione più piccola ci sta. Semplifica il disegno o usa meno colori.",
   "mcoimg_fitSearching": "Ricerca di versioni che ci stanno…",
   "mcoimg_useThisVersion": "Usa questa versione",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} byte"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} byte",
+  "chess_noticeStarted": "{name} ha iniziato una partita a scacchi con {opponent}",
+  "chess_noticePlayed": "{name} ha giocato {move}",
+  "chess_noticeResigned": "{name} ha abbandonato",
+  "chess_noticeWatch": "Guarda",
+  "appSettings_gameNotices": "Avvisi delle partite nei canali",
+  "appSettings_gameNoticesSubtitle": "Mostra le partite di scacchi nella chat del canale. Puoi nasconderle per un canale dal suo menu. Nasconderle non interrompe la partita.",
+  "channels_gameNotices": "Avvisi delle partite",
+  "channels_gameNoticesShown": "Visibili in questo canale",
+  "channels_gameNoticesHidden": "Nascosti in questo canale",
+  "channels_gameNoticesDefault": "Secondo l'impostazione dell'app",
+  "chess_moveConfirmTitle": "Giocare questa mossa?",
+  "chess_moveConfirmBody": "Vuoi davvero giocare {move}?",
+  "chess_moveConfirmPlay": "Gioca la mossa"
 }

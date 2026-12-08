@@ -9787,6 +9787,54 @@ class AppLocalizationsPt extends AppLocalizations {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes bytes';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name começou uma partida de xadrez com $opponent';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name jogou $move';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name abandonou';
+  }
+
+  @override
+  String get chess_noticeWatch => 'Assistir';
+
+  @override
+  String get appSettings_gameNotices => 'Avisos de jogos nos canais';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      'Mostra as partidas de xadrez no bate-papo do canal. Você pode ocultá-las em um canal pelo menu dele. Ocultar não interrompe o jogo.';
+
+  @override
+  String get channels_gameNotices => 'Avisos de jogos';
+
+  @override
+  String get channels_gameNoticesShown => 'Visíveis neste canal';
+
+  @override
+  String get channels_gameNoticesHidden => 'Ocultos neste canal';
+
+  @override
+  String get channels_gameNoticesDefault => 'Conforme o ajuste do aplicativo';
+
+  @override
+  String get chess_moveConfirmTitle => 'Jogar este lance?';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return 'Tem certeza de que quer jogar $move?';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => 'Jogar';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -19550,4 +19598,52 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes bytes';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name começou uma partida de xadrez com $opponent';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name jogou $move';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name desistiu';
+  }
+
+  @override
+  String get chess_noticeWatch => 'Ver';
+
+  @override
+  String get appSettings_gameNotices => 'Avisos de jogos nos canais';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      'Mostra as partidas de xadrez na conversa do canal. Pode ocultá-las num canal no menu desse canal. Ocultar não interrompe o jogo.';
+
+  @override
+  String get channels_gameNotices => 'Avisos de jogos';
+
+  @override
+  String get channels_gameNoticesShown => 'Visíveis neste canal';
+
+  @override
+  String get channels_gameNoticesHidden => 'Ocultos neste canal';
+
+  @override
+  String get channels_gameNoticesDefault => 'Conforme a definição da aplicação';
+
+  @override
+  String get chess_moveConfirmTitle => 'Jogar este lance?';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return 'Tem a certeza de que quer jogar $move?';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => 'Jogar';
 }

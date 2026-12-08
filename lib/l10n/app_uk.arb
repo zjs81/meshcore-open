@@ -4378,5 +4378,18 @@
   "mcoimg_fitNone": "Меншої версії, що вміститься, немає. Спростіть малюнок або використайте менше кольорів.",
   "mcoimg_fitSearching": "Пошук відповідних версій…",
   "mcoimg_useThisVersion": "Використати цю версію",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} байтів"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} байтів",
+  "chess_noticeStarted": "{name} почав партію в шахи з {opponent}",
+  "chess_noticePlayed": "{name} зіграв {move}",
+  "chess_noticeResigned": "{name} здався",
+  "chess_noticeWatch": "Дивитися",
+  "appSettings_gameNotices": "Сповіщення про ігри в каналах",
+  "appSettings_gameNoticesSubtitle": "Показує шахові партії в чаті каналу. Для одного каналу їх можна сховати в його меню. Приховування не зупиняє гру.",
+  "channels_gameNotices": "Сповіщення про ігри",
+  "channels_gameNoticesShown": "Показані в цьому каналі",
+  "channels_gameNoticesHidden": "Сховані в цьому каналі",
+  "channels_gameNoticesDefault": "Як у налаштуваннях застосунку",
+  "chess_moveConfirmTitle": "Зіграти цей хід?",
+  "chess_moveConfirmBody": "Ви впевнені, що хочете зіграти {move}?",
+  "chess_moveConfirmPlay": "Зіграти хід"
 }

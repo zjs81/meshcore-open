@@ -4465,5 +4465,18 @@
   "mcoimg_fitNone": "没有能放下的更小版本。请简化绘图或减少颜色。",
   "mcoimg_fitSearching": "正在寻找能放下的版本…",
   "mcoimg_useThisVersion": "使用此版本",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} 字节"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} 字节",
+  "chess_noticeStarted": "{name} 与 {opponent} 开始了一盘国际象棋",
+  "chess_noticePlayed": "{name} 走了 {move}",
+  "chess_noticeResigned": "{name} 认输了",
+  "chess_noticeWatch": "观战",
+  "appSettings_gameNotices": "频道中的对局提示",
+  "appSettings_gameNoticesSubtitle": "在频道聊天中显示国际象棋对局。可以在某个频道的菜单里单独隐藏。隐藏不会中断对局。",
+  "channels_gameNotices": "对局提示",
+  "channels_gameNoticesShown": "在此频道显示",
+  "channels_gameNoticesHidden": "在此频道隐藏",
+  "channels_gameNoticesDefault": "使用应用默认设置",
+  "chess_moveConfirmTitle": "走这一步？",
+  "chess_moveConfirmBody": "确定要走 {move} 吗？",
+  "chess_moveConfirmPlay": "走棋"
 }

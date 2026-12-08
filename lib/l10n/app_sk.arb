@@ -4460,5 +4460,18 @@
   "mcoimg_fitNone": "Žiadna menšia verzia sa nezmestí. Zjednodušte kresbu alebo použite menej farieb.",
   "mcoimg_fitSearching": "Hľadajú sa verzie, ktoré sa zmestia…",
   "mcoimg_useThisVersion": "Použiť túto verziu",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} bajtov"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} bajtov",
+  "chess_noticeStarted": "{name} začal šachovú partiu s {opponent}",
+  "chess_noticePlayed": "{name} zahral {move}",
+  "chess_noticeResigned": "{name} sa vzdal",
+  "chess_noticeWatch": "Sledovať",
+  "appSettings_gameNotices": "Herné oznámenia v kanáloch",
+  "appSettings_gameNoticesSubtitle": "Zobrazuje šachové partie v chate kanála. Pri jednom kanáli ich môžete skryť v jeho ponuke. Skrytie partiu nezastaví.",
+  "channels_gameNotices": "Herné oznámenia",
+  "channels_gameNoticesShown": "Zobrazené v tomto kanáli",
+  "channels_gameNoticesHidden": "Skryté v tomto kanáli",
+  "channels_gameNoticesDefault": "Podľa nastavenia aplikácie",
+  "chess_moveConfirmTitle": "Zahrať tento ťah?",
+  "chess_moveConfirmBody": "Naozaj chcete zahrať {move}?",
+  "chess_moveConfirmPlay": "Zahrať ťah"
 }

@@ -9679,4 +9679,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes bytes';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name started a chess game with $opponent';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name played $move';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name resigned';
+  }
+
+  @override
+  String get chess_noticeWatch => 'Watch';
+
+  @override
+  String get appSettings_gameNotices => 'Game notices in channels';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      'Show chess games in the channel chat. Hide them for one channel from its menu. Hiding them does not stop the game.';
+
+  @override
+  String get channels_gameNotices => 'Game notices';
+
+  @override
+  String get channels_gameNoticesShown => 'Shown in this channel';
+
+  @override
+  String get channels_gameNoticesHidden => 'Hidden in this channel';
+
+  @override
+  String get channels_gameNoticesDefault => 'Using the app default';
+
+  @override
+  String get chess_moveConfirmTitle => 'Play this move?';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return 'Are you sure you want to play $move?';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => 'Play move';
 }

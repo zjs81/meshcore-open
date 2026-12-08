@@ -9767,4 +9767,52 @@ class AppLocalizationsNl extends AppLocalizations {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes bytes';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name begon een schaakpartij met $opponent';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name speelde $move';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name gaf op';
+  }
+
+  @override
+  String get chess_noticeWatch => 'Kijken';
+
+  @override
+  String get appSettings_gameNotices => 'Spelmeldingen in kanalen';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      'Toont schaakpartijen in de kanaalchat. Je kunt ze voor één kanaal verbergen via het menu. Verbergen stopt het spel niet.';
+
+  @override
+  String get channels_gameNotices => 'Spelmeldingen';
+
+  @override
+  String get channels_gameNoticesShown => 'Zichtbaar in dit kanaal';
+
+  @override
+  String get channels_gameNoticesHidden => 'Verborgen in dit kanaal';
+
+  @override
+  String get channels_gameNoticesDefault => 'Volgens de app-instelling';
+
+  @override
+  String get chess_moveConfirmTitle => 'Deze zet spelen?';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return 'Weet je zeker dat je $move wilt spelen?';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => 'Zet spelen';
 }
