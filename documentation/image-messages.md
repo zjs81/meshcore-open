@@ -87,42 +87,168 @@ parity packet and no separate marker message. (A single application packet is
 not a single physical transmission — existing DM retries and repeater
 forwarding still apply, and no image-specific retries are added.)
 
-- The binary channel budget is the maximum channel app payload (spec: **165
-  bytes**) minus the ULEB128 sender-name length, the UTF-8 sender-name bytes and
-  the one subtype byte. The live budget uses the smaller of that spec value and
-  the radio's verified effective limit.
+- The binary channel budget is **163 bytes** of channel app payload, minus the
+  ULEB128 sender-name length, the UTF-8 sender-name bytes and the one subtype
+  byte. The spec and newer firmware (`MAX_GROUP_DATA_LENGTH`) allow 165, but
+  v1.15 companion radios (172-byte frames) refuse to send, and silently drop
+  on receive, channel data over 163 bytes, so the app stays at 163 for every
+  radio. Until the radio
+  name is known the budget assumes a 31-byte name (as channel text does) and
+  binary Send stays disabled; an empty name is never sent.
 - Text budgets come from the shared protocol helpers for channel text and direct
   messages. Base91 length depends on the encoded bits, so fit is always judged on
   the final string length, never an expansion ratio.
-- The editor and send preview show the exact on-transport bytes, a one-packet
-  count and an estimated **local one-packet airtime** (unknown when the radio
-  settings are not known). Oversize images cannot be sent; the preview says
-  "Does not fit" rather than implying a multi-packet send.
+- The airtime is a **local one-packet estimate** for this radio's settings
+  (unknown when they are not known). It counts the whole packet: header and
+  path length (2 bytes), region transport codes on a scoped flood (4), path
+  bytes on a direct DM route, the channel hash (1) or DM destination and source
+  hashes (2), the MAC (2) and the encrypted plaintext padded to 16-byte blocks.
+  The plaintext is `dataType(2) | length(1) | app payload` for binary images,
+  `timestamp(4) | flags(1) | "name: " | token` for channel text and
+  `timestamp(4) | flags(1) | token` for DMs.
+- Oversize images cannot be sent: the preview shows the bytes over the budget
+  and "Does not fit" instead of a packet count.
 
 ### Creating and sending
 
 1. In a chat, tap **+** and choose **Draw image (MCOimg)**.
-2. Draw on the canvas (pencil, eraser, fill, eyedropper, dot, line, rectangle,
-   ellipse, text) or **Import a picture**. Import offers size, palette and
-   dithering controls with a decode-accurate preview and exact byte cost.
-3. Choose **Preview & send**. The app automatically picks the smallest valid
-   equivalent encoding for the transport: binary channel data when the radio
-   supports it (firmware code 11+), otherwise `im3:`/`im4:` text — and in direct
-   messages always text. For pure raster drawings it compares v3 and v4 and
-   prefers v3 on a tie; drawings that contain vector figures or text are sent as
-   v4 so they stay editable.
+2. Draw on the canvas (see [Editor](#editor)) or **Import a picture**. The
+   import refuses files over 40 MB and checks the size a picture declares
+   before decoding it: large JPEGs are decoded at a reduced scale, other
+   formats over about 16 million pixels are refused. Only the first frame of
+   an animation is used, and JPEG orientation is applied. The import screen
+   offers:
+   - **Crop**: drag the rectangle or its corners; the shape is locked to the
+     picture's (Original), Square, or Free.
+   - **Size and colors**: the longest side (8–256), every reference palette
+     by name, **Pixel art** scaling (nearest pixel, exact colors) or
+     **Photo** scaling (area average), and optional dithering. A picture with
+     64 colors or fewer starts as pixel art, in the smallest palette that
+     holds every one of its colors exactly, when there is one; other pictures
+     start as photos at 64 pixels.
+   - **Transparency**, for pictures with see-through pixels: MCOimg pixels are
+     either fully transparent or solid, so partly see-through pixels become
+     transparent below the chosen opacity, or everything is blended onto a
+     background color. Opaque pixels never use the transparent color.
+   - **Preview**: the cropped original beside the decoded result, with its
+     size, palette, version, transport, bytes and estimated one-packet
+     airtime. The preview updates in the background a moment after each
+     change.
+
+   The import keeps the chosen palette and size when they fit. When they
+   don't, it tries the same colors in a smaller palette, then fewer colors or
+   a smaller size, picks the closest-looking result that fits, and says which
+   it used. **Try harder** searches with stronger compression until you cancel
+   it. If nothing fits, the preview shows how many bytes over it is; **Use in
+   editor** still takes the picture into the editor to simplify, and in
+   channels **Send as a photo instead** switches to the photo sender.
+3. Choose **Preview & send**. The preview encodes in the background and picks
+   the smallest valid equivalent encoding for the transport: binary channel
+   data when the radio supports it (firmware code 11+), otherwise `im3:`/`im4:`
+   text — and in direct messages always text. Pure raster drawings get v3 and
+   v4, preferring v3 on a tie. Drawings with lines, shapes or text are sent as
+   v4 so they stay editable; **Flatten to v3** turns them into pixels and is
+   only used when picked.
 4. The preview lists the format, transport, bytes used, packet count and
-   estimated airtime. Send emits exactly one channel datagram or one text
-   message.
+   estimated airtime. The quick (Normal) encoding can be sent as soon as it
+   shows. On phones and desktop a stronger (High) encoding keeps running in the
+   background and replaces it if it is smaller before you send; it can take a
+   long time and is stopped when the preview closes. The preview re-encodes
+   when the radio name, connection or transport changes, and Send stays
+   disabled while encoding, while the image does not fit, or if the encoded
+   bytes don't decode back. An image that does not fit offers **Optimize to fit**,
+   which returns to the editor with the smaller version.
+5. Send re-checks the size against the current connection, gives the image a
+   fresh nonce and emits exactly one channel datagram or one text message.
+   **Keep editing**, a refused send or a radio error returns to the editor
+   with the drawing kept; a snackbar says what happened. Nothing is resent
+   automatically. A binary channel image shows as pending in the chat and is
+   marked sent or failed when the radio answers; a failed one offers
+   **Retry**, which sends the same image again with a fresh nonce. Leaving the
+   editor with changes asks before discarding the drawing.
+
+### Editor
+
+A new drawing starts at 16 × 16 pixels in the Master 16 palette; the 128 × 128
+preset suits shapes and text. **Canvas size** offers 8–256 presets and any
+width × height from 1 to 256; existing pixels are resampled and shapes scale
+with the canvas. **Palette** lists every reference palette by name with its
+colors; switching moves pixels and shapes to the nearest colors of the new
+palette. An imported picture keeps its original, so size and palette changes
+re-quantise from it until you paint on the pixels.
+
+- **Pixel tools:** pencil (a fast stroke leaves no gaps, a tap paints one
+  pixel), eraser, fill bucket (exact color match) and eyedropper (picks the
+  color shown: a shape on top, else the pixel). The eraser makes pixels
+  transparent: the first erase reserves one unused palette color as the
+  transparent color and removes the canvas background, so v3 and v4 show the
+  same see-through pixels. If every palette color is already in the picture,
+  the eraser says so.
+- **Shape tools:** dot, line, rectangle, ellipse (drag its box), path (tap the
+  corners, then **Finish path** or Enter) and curve (a quadratic curve whose
+  depth can be changed or flipped once selected). New shapes use the line
+  color, fill color (or no fill), line width and **Closed shape** option.
+- **Text:** tap to place a text box; set the text, size, alignment and box
+  width. Text is checked with the MCOtxt encoder as you type. Tap existing
+  text with the text tool, or select it, to edit it. Glyphs are not sent, so
+  other apps may draw the letters differently.
+- **Select and move:** tap a shape to select it, drag to move it, and use the
+  bar under the canvas to recolor it (pick a swatch), change its width, hide,
+  reorder or delete it. **Layers** (a sheet on phones, a side panel on wide
+  screens) lists the pixel layer and every shape top first; the pixel layer
+  can sit above or below any shape. Hidden layers stay editable but are not
+  sent.
+- **Custom color** mixes any RGB color and shows the nearest palette color
+  it maps to. Drawings with shapes or text may use at most 64 colors (the v4
+  limit); the editor refuses a 65th.
+- Every gesture or action is one undo step. Pinch, the scroll wheel or the
+  zoom buttons zoom; two fingers, the middle or right mouse button or the
+  **Move view** tool pan; **Fit to view** resets. The pixel grid can be turned
+  off in the menu. **Clear** and leaving with changes ask first.
+- Keyboard: Ctrl+Z undo, Ctrl+Shift+Z or Ctrl+Y redo, Delete removes the
+  selection, Enter finishes a path, Esc deselects, 0 fits the view, + and −
+  zoom, and one key per tool (V select, H move view, B pencil, E eraser,
+  G fill, I eyedropper, D dot, L line, R rectangle, O ellipse, P path,
+  C curve, T text).
+- Under the canvas the editor shows the drawing's encoded size, measured in
+  the background a quarter second after each change: for example
+  `MCOimg v3 · 48 / 160 bytes · fits` or `… · 12 over` for the chat's
+  transport, or only the body size when opened without one. When the drawing
+  does not fit, **Optimize to fit** offers a smaller version as one undoable
+  change.
 
 ### Receiving and viewing
 
-Binary MCOimg images are decoded from the `0x0120` envelope and shown as typed
-channel messages; text images are recognised from their stored `im3:`/`im4:`
-token. Both render as a scaled thumbnail with a transparency checkerboard, offer
-full-screen viewing, and let you copy the payload. Raster images sample
-nearest-neighbour; vector documents are drawn with the specified geometry and
-clipping.
+Binary MCOimg images are decoded from the `0x0120` envelope and shown in the
+channel with the sender, time, hop count and SNR; text images are recognised
+from their stored `im3:`/`im4:` token, in channels and direct messages alike.
+Only a message that is exactly one token and decodes fully counts as an image;
+anything else, including a malformed token, stays ordinary text. A token or
+binary image in a format this version can't draw (an unknown version or codec
+feature) shows "Unsupported image format", with the original text kept for
+text images.
+
+Thumbnails keep the picture's shape over a transparency checkerboard. Tap one
+to open it full screen, where you can pinch or scroll to zoom. Images can be
+saved as PNG (a save dialog on desktop, the share sheet elsewhere) and copied
+as their standard `im3:`/`im4:` text, also for binary images, so other MCOimg
+clients can paste them. A v4 image sent as a reply shows "Reply to <name>".
+Raster images sample nearest-neighbour; vector documents are drawn with the
+specified geometry and clipping. Each image is decoded once and cached; saved
+history decodes in the background.
+
+Received images follow channel text: they count as unread, notify as "Image
+received" (never the encoded text), respect mute and mentions-only, and show as
+"Image" in the channel list preview and count when sorting channels by latest
+message. The
+message filter treats images as images, not words: text rules, repeat
+detection and learned spam never hide them, but a sender rule hides images
+from that sender name. Image tokens are never translated.
+
+Your own binary images appear in the chat at once with their local send
+status; a send that fails stays in the chat marked "Not sent" with a Retry
+button. Binary images are saved per radio with the channel's history:
+channel-history backups include them, and deleting the channel removes them.
 
 The envelope sender name is a claimed display name, not a public-key
 authenticated identity, and is not matched to a contact by name. Received

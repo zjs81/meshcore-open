@@ -157,7 +157,7 @@ void main() async {
   // MCOimg binary channel images are independent of the AEIC pipeline: pure
   // Dart codecs, no model download, no web exclusion.
   final mcoimgMessageStore = McoimgMessageStore(
-    selfNameProvider: () => connector.selfName,
+    scopeProvider: () => connector.storageKeyHex,
   );
 
   // Initialize app logger
@@ -214,8 +214,19 @@ void main() async {
     // does not carry), so onImageChunk would be a second, channel-blind path.
     onImageSenderPrefix: (prefix) => imageReassembler.selfPrefix = prefix,
     // MCOimg decodes straight from the envelope; the store handles dedup and
-    // persistence.
-    onMcoimgChannelData: (data) => mcoimgMessageStore.addIncoming(data),
+    // persistence, and reports whether the image was new (for unread counts
+    // and notifications). An image the message filter hides is not kept
+    // decoded in memory.
+    onMcoimgChannelData: (data) =>
+        mcoimgMessageStore.addIncoming(
+          data,
+          cacheDecode: !connector.isMcoimgImageHidden(
+            data.channelIndex,
+            data.senderName,
+          ),
+        ) !=
+        null,
+    onChannelStorageCleared: mcoimgMessageStore.clearChannel,
   );
 
   final networkMapUploadService = NetworkMapUploadService(

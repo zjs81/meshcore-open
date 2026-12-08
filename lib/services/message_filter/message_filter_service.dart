@@ -163,7 +163,11 @@ class MessageFilterService extends ChangeNotifier {
     if (!isChannelFiltered(channelId)) return null;
     if (isOutgoing || isReaction) return null;
     if (text.trim().isEmpty) return null;
-    if (MessageFilterText.isStructuredPayload(text)) return null;
+    if (MessageFilterText.isStructuredPayload(text)) {
+      return MessageFilterText.isImageToken(text)
+          ? _matchSenderRules(sender)
+          : null;
+    }
 
     // Always record (even when a rule matches) so floods keep being caught.
     final mentionsSomeone = isReply || MessageFilterText.hasMention(text);
@@ -212,13 +216,28 @@ class MessageFilterService extends ChangeNotifier {
     required String text,
   }) {
     if (!isChannelFiltered(channelId)) return null;
-    if (text.trim().isEmpty || MessageFilterText.isStructuredPayload(text)) {
-      return null;
+    if (text.trim().isEmpty) return null;
+    if (MessageFilterText.isStructuredPayload(text)) {
+      return MessageFilterText.isImageToken(text)
+          ? _matchSenderRules(sender)
+          : null;
     }
     return _matchRules(sender, text);
   }
 
-  FilterVerdict? _matchRules(String sender, String text) {
+  /// The sender-rule verdict for an image from [sender] in [channelId], or
+  /// null. Images are not text, so text rules, duplicate checks and the
+  /// classifier never apply to them; this records nothing and can be re-run
+  /// whenever the rules change.
+  FilterVerdict? senderRuleVerdict({
+    required String channelId,
+    required String sender,
+  }) {
+    if (!isChannelFiltered(channelId)) return null;
+    return _matchSenderRules(sender);
+  }
+
+  FilterVerdict? _matchSenderRules(String sender) {
     for (final rule in _rules) {
       if (!rule.enabled || rule.field == FilterRuleField.text) continue;
       if (MessageFilterText.matchesSender(rule, sender)) {
@@ -228,6 +247,12 @@ class MessageFilterService extends ChangeNotifier {
         );
       }
     }
+    return null;
+  }
+
+  FilterVerdict? _matchRules(String sender, String text) {
+    final bySender = _matchSenderRules(sender);
+    if (bySender != null) return bySender;
     for (final rule in _rules) {
       if (!rule.enabled || rule.field == FilterRuleField.sender) continue;
       if (MessageFilterText.matchesText(rule, text)) {

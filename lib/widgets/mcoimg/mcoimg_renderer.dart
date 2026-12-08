@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 
 import '../../helpers/mcoimg/mcoimg_palette.dart';
@@ -94,7 +95,13 @@ class McoimgRender extends StatelessWidget {
     final canvas = Canvas(recorder);
     canvas.scale(pxWidth / logical.width, pxHeight / logical.height);
     painter.paint(canvas, logical);
-    final image = await recorder.endRecording().toImage(pxWidth, pxHeight);
+    final picture = recorder.endRecording();
+    final ui.Image image;
+    try {
+      image = await picture.toImage(pxWidth, pxHeight);
+    } finally {
+      picture.dispose();
+    }
     try {
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
       if (data == null) return null;
@@ -122,7 +129,6 @@ class McoimgRasterPainter extends CustomPainter {
     if (image.width == 0 || image.height == 0) return;
     final cellWidth = size.width / image.width;
     final cellHeight = size.height / image.height;
-    final paint = Paint()..isAntiAlias = false;
     final transparent = image.transparentColor;
     final palette = MCOImagePalette.colorsFor(image.paletteProfile);
 
@@ -133,17 +139,18 @@ class McoimgRasterPainter extends CustomPainter {
       canvas.drawRect(Offset.zero & size, Paint()..color = background!);
     }
 
-    for (var y = 0; y < image.height; y++) {
-      for (var x = 0; x < image.width; x++) {
-        final pixel = image.pixels[y * image.width + x];
-        if (transparent != null && pixel == transparent) continue;
-        paint.color = _colorForPixel(image.paletteProfile, pixel, palette);
-        canvas.drawRect(
-          Rect.fromLTWH(x * cellWidth, y * cellHeight, cellWidth, cellHeight),
-          paint,
-        );
-      }
-    }
+    final picture = McoimgRasterPictureCache.pictureFor(
+      width: image.width,
+      height: image.height,
+      pixels: image.pixels,
+      transparentColor: transparent,
+      colorFor: (pixel) => _colorForPixel(image.paletteProfile, pixel, palette),
+      key: image.paletteProfile,
+    );
+    canvas.save();
+    canvas.scale(cellWidth, cellHeight);
+    canvas.drawPicture(picture);
+    canvas.restore();
   }
 
   static Color _colorForPixel(
@@ -344,22 +351,18 @@ class McoimgVectorPainter extends CustomPainter {
         :final pixels,
         :final transparentColor,
       ):
-        final paint = Paint()
-          ..isAntiAlias = false
-          ..style = PaintingStyle.fill;
-        for (var pixelY = 0; pixelY < height; pixelY++) {
-          for (var pixelX = 0; pixelX < width; pixelX++) {
-            final colorValue = pixels[pixelY * width + pixelX];
-            if (transparentColor != null && colorValue == transparentColor) {
-              continue;
-            }
-            paint.color = _profileColor(colorValue);
-            canvas.drawRect(
-              Rect.fromLTWH(x + pixelX.toDouble(), y + pixelY.toDouble(), 1, 1),
-              paint,
-            );
-          }
-        }
+        final picture = McoimgRasterPictureCache.pictureFor(
+          width: width,
+          height: height,
+          pixels: pixels,
+          transparentColor: transparentColor,
+          colorFor: _profileColor,
+          key: document.paletteProfile,
+        );
+        canvas.save();
+        canvas.translate(x.toDouble(), y.toDouble());
+        canvas.drawPicture(picture);
+        canvas.restore();
     }
   }
 
@@ -498,6 +501,97 @@ class _EllipseMetrics {
     required this.semiMajor,
     required this.semiMinor,
     required this.angle,
+  });
+}
+
+/// Recorded raster pictures, one rectangle per run of equal pixels in a row,
+/// in pixel units. Painting a cached picture replaces one draw call per pixel
+/// on every frame; the geometry is the same.
+abstract final class McoimgRasterPictureCache {
+  static const int _limit = 48;
+  static final Map<int, _RasterPicture> _pictures = <int, _RasterPicture>{};
+
+  static ui.Picture pictureFor({
+    required int width,
+    required int height,
+    required List<int> pixels,
+    required int? transparentColor,
+    required Color Function(int pixel) colorFor,
+    required Object key,
+  }) {
+    final cacheKey = Object.hash(
+      key,
+      width,
+      height,
+      transparentColor,
+      Object.hashAll(pixels),
+    );
+    final cached = _pictures.remove(cacheKey);
+    // The hash only finds the entry; the content decides, so a collision
+    // never shows another picture.
+    if (cached != null &&
+        cached.key == key &&
+        cached.width == width &&
+        cached.height == height &&
+        cached.transparentColor == transparentColor &&
+        listEquals(cached.pixels, pixels)) {
+      _pictures[cacheKey] = cached;
+      return cached.picture;
+    }
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+    final paint = Paint()
+      ..isAntiAlias = false
+      ..style = PaintingStyle.fill;
+    for (var y = 0; y < height; y++) {
+      var x = 0;
+      while (x < width) {
+        final pixel = pixels[y * width + x];
+        var end = x + 1;
+        while (end < width && pixels[y * width + end] == pixel) {
+          end++;
+        }
+        if (transparentColor == null || pixel != transparentColor) {
+          paint.color = colorFor(pixel);
+          canvas.drawRect(
+            Rect.fromLTWH(x.toDouble(), y.toDouble(), (end - x).toDouble(), 1),
+            paint,
+          );
+        }
+        x = end;
+      }
+    }
+    final picture = recorder.endRecording();
+    _pictures[cacheKey] = _RasterPicture(
+      key: key,
+      width: width,
+      height: height,
+      transparentColor: transparentColor,
+      pixels: List<int>.unmodifiable(pixels),
+      picture: picture,
+    );
+    while (_pictures.length > _limit) {
+      _pictures.remove(_pictures.keys.first);
+    }
+    return picture;
+  }
+}
+
+class _RasterPicture {
+  final Object key;
+  final int width;
+  final int height;
+  final int? transparentColor;
+  final List<int> pixels;
+  final ui.Picture picture;
+
+  const _RasterPicture({
+    required this.key,
+    required this.width,
+    required this.height,
+    required this.transparentColor,
+    required this.pixels,
+    required this.picture,
   });
 }
 

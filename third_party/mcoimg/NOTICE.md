@@ -41,6 +41,28 @@ Local modifications (kept to a minimum, and the only edits):
    self-contained. The live transport budget helper
    (`lib/services/mcoimg/mcoimg_transport.dart`) re-derives the effective
    limit from the connected radio and uses the smaller of the two.
+3. `mcoimg_v4_codec.dart`: decode budgets for untrusted payloads. Repeat and
+   group commands let a few bits expand into many figures, and the number of
+   raster layers is limited only by input length, so the decoder now enforces
+   the limits in `MCOImageV4DecodeLimits` (one constants block at the top of
+   the file) through a per-decode `_V4DecodeBudget`:
+   - at most 16,384 figures in total, counting group nodes and every repeated
+     copy;
+   - at most 65,536 path points and 8,192 text runes in total, copies included;
+   - at most 262,144 raster-layer pixels across all layers (four full 256x256
+     layers);
+   - groups nested at most 8 deep.
+
+   Repeats (`REPEAT_LAST`, `REPEAT_SHORT`, `REPEAT_BACK`, `REPEAT_COLOR_RUN`,
+   top level and inside groups) charge the full cost of the copied figure,
+   multiplied by the run count, before any copy is built. Newly read figures
+   are charged as they are read. Exceeding a limit throws the codec's existing
+   `MCOImageInvalidPayloadException`. `_readExtendedCommand` gained the
+   `budget` and `groupDepth` parameters for this; wire format and encoder are
+   unchanged.
+
+The v3 codec and the MCOtxt runtime need no budget changes: v3 canvases are
+capped at 256x256, and every MCOtxt symbol consumes at least two input bits.
 
 ### MCOtxt runtime — `lib/MCOtxt/`
 

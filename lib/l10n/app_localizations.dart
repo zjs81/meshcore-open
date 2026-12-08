@@ -15009,6 +15009,1162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Image saved'**
   String get mcoimg_saved;
+
+  /// No description provided for @mcoimg_startTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a drawing'**
+  String get mcoimg_startTitle;
+
+  /// Option to start a blank MCOimg drawing
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a new MCOimg'**
+  String get mcoimg_drawNew;
+
+  /// No description provided for @mcoimg_drawShapes.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw with shapes and text'**
+  String get mcoimg_drawShapes;
+
+  /// Option to import a picture as an MCOimg
+  ///
+  /// In en, this message translates to:
+  /// **'Import a picture'**
+  String get mcoimg_importPicture;
+
+  /// Shown when a picked image cannot be decoded
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read that image'**
+  String get mcoimg_couldNotReadImage;
+
+  /// Encoding choice label: format version and byte size
+  ///
+  /// In en, this message translates to:
+  /// **'{version} ({bytes}B)'**
+  String mcoimg_versionSizeChoice(String version, int bytes);
+
+  /// Import dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Import image'**
+  String get mcoimg_importTitle;
+
+  /// Label for image dimensions or byte size
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get mcoimg_size;
+
+  /// Label for the color palette
+  ///
+  /// In en, this message translates to:
+  /// **'Palette'**
+  String get mcoimg_palette;
+
+  /// Monochrome palette option
+  ///
+  /// In en, this message translates to:
+  /// **'Monochrome'**
+  String get mcoimg_paletteMonochrome;
+
+  /// Master palette option with color count
+  ///
+  /// In en, this message translates to:
+  /// **'Master {colors}'**
+  String mcoimg_paletteMaster(int colors);
+
+  /// Dithering switch label
+  ///
+  /// In en, this message translates to:
+  /// **'Dither'**
+  String get mcoimg_dither;
+
+  /// Image dimensions
+  ///
+  /// In en, this message translates to:
+  /// **'{width} × {height}'**
+  String mcoimg_dimensions(int width, int height);
+
+  /// Note that the palette or size was reduced to fit one packet
+  ///
+  /// In en, this message translates to:
+  /// **'Using {profile}, {width} × {height} to fit one packet'**
+  String mcoimg_usingProfileToFit(String profile, int width, int height);
+
+  /// Encoding summary in the import dialog
+  ///
+  /// In en, this message translates to:
+  /// **'{version} · {transport}\n{bytes} / {budget} bytes · 1 packet'**
+  String mcoimg_encodingSummary(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  );
+
+  /// Encoding summary when the image is too large
+  ///
+  /// In en, this message translates to:
+  /// **'{version} · {transport}\n{bytes} / {budget} bytes · 1 packet · DOES NOT FIT'**
+  String mcoimg_encodingSummaryDoesNotFit(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  );
+
+  /// Accept the imported image and open it in the editor
+  ///
+  /// In en, this message translates to:
+  /// **'Use in editor'**
+  String get mcoimg_useInEditor;
+
+  /// Transport label for binary channel messages
+  ///
+  /// In en, this message translates to:
+  /// **'Channel data'**
+  String get mcoimg_transportChannelData;
+
+  /// Transport label for text channel messages
+  ///
+  /// In en, this message translates to:
+  /// **'Channel text'**
+  String get mcoimg_transportChannelText;
+
+  /// Transport label for direct messages
+  ///
+  /// In en, this message translates to:
+  /// **'Direct message'**
+  String get mcoimg_transportDirectMessage;
+
+  /// Title of the send preview sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Send MCOimg'**
+  String get mcoimg_sendTitle;
+
+  /// Format row label
+  ///
+  /// In en, this message translates to:
+  /// **'MCOimg {version}'**
+  String mcoimg_formatLabel(String version);
+
+  /// Byte usage of the encoded image
+  ///
+  /// In en, this message translates to:
+  /// **'{bytes} / {budget} bytes'**
+  String mcoimg_bytesUsed(int bytes, int budget);
+
+  /// Estimated radio airtime label
+  ///
+  /// In en, this message translates to:
+  /// **'Airtime'**
+  String get mcoimg_airtime;
+
+  /// Shown when airtime cannot be estimated
+  ///
+  /// In en, this message translates to:
+  /// **'unknown'**
+  String get mcoimg_airtimeUnknown;
+
+  /// Warning shown when the chosen encoding is not equivalent to the drawing
+  ///
+  /// In en, this message translates to:
+  /// **'This encoding converts the drawing; colors or editability may change.'**
+  String get mcoimg_conversionWarning;
+
+  /// Send button label when the image is too large
+  ///
+  /// In en, this message translates to:
+  /// **'Does not fit'**
+  String get mcoimg_doesNotFit;
+
+  /// Tooltip for saving an image as PNG
+  ///
+  /// In en, this message translates to:
+  /// **'Save as PNG'**
+  String get mcoimg_saveAsPng;
+
+  /// Tooltip for copying the raw image payload
+  ///
+  /// In en, this message translates to:
+  /// **'Copy payload'**
+  String get mcoimg_copyPayload;
+
+  /// Confirmation after copying the payload
+  ///
+  /// In en, this message translates to:
+  /// **'Image payload copied'**
+  String get mcoimg_payloadCopied;
+
+  /// Placeholder for an image format that cannot be shown
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported image format'**
+  String get mcoimg_unsupportedFormat;
+
+  /// Placeholder for a received image whose decoding timed out or failed; a Retry button follows
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t show this image'**
+  String get mcoimg_decodeFailed;
+
+  /// Title of the drawing editor
+  ///
+  /// In en, this message translates to:
+  /// **'Draw MCOimg'**
+  String get mcoimg_editorTitle;
+
+  /// Title of the text prompt and the text tool
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get mcoimg_textTitle;
+
+  /// Hint in the text prompt
+  ///
+  /// In en, this message translates to:
+  /// **'Text to draw'**
+  String get mcoimg_textHint;
+
+  /// Canvas size menu item and dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Canvas size'**
+  String get mcoimg_canvasSize;
+
+  /// Button that opens the send preview
+  ///
+  /// In en, this message translates to:
+  /// **'Preview & send'**
+  String get mcoimg_previewAndSend;
+
+  /// Pencil tool
+  ///
+  /// In en, this message translates to:
+  /// **'Pencil'**
+  String get mcoimg_toolPencil;
+
+  /// Eraser tool
+  ///
+  /// In en, this message translates to:
+  /// **'Eraser'**
+  String get mcoimg_toolEraser;
+
+  /// Fill tool
+  ///
+  /// In en, this message translates to:
+  /// **'Fill'**
+  String get mcoimg_toolFill;
+
+  /// Color picker tool
+  ///
+  /// In en, this message translates to:
+  /// **'Pick color'**
+  String get mcoimg_toolPickColor;
+
+  /// Dot tool
+  ///
+  /// In en, this message translates to:
+  /// **'Dot'**
+  String get mcoimg_toolDot;
+
+  /// Line tool
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get mcoimg_toolLine;
+
+  /// Rectangle tool
+  ///
+  /// In en, this message translates to:
+  /// **'Rectangle'**
+  String get mcoimg_toolRectangle;
+
+  /// Ellipse tool
+  ///
+  /// In en, this message translates to:
+  /// **'Ellipse'**
+  String get mcoimg_toolEllipse;
+
+  /// Redo action tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get mcoimg_redo;
+
+  /// How many bytes an image is over its one-packet budget
+  ///
+  /// In en, this message translates to:
+  /// **'{bytes} bytes over'**
+  String mcoimg_bytesOver(int bytes);
+
+  /// Label for the local one-packet airtime estimate of an image
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated airtime (1 packet, this radio)'**
+  String get mcoimg_airtimeOnePacket;
+
+  /// Shown while the image send preview is being encoded
+  ///
+  /// In en, this message translates to:
+  /// **'Encoding…'**
+  String get mcoimg_encoding;
+
+  /// Send preview: a slower, stronger compression is running in the background while the current result can already be sent
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for a smaller encoding. You can send now.'**
+  String get mcoimg_compressingFurther;
+
+  /// Why image Send is disabled while the radio name is unknown
+  ///
+  /// In en, this message translates to:
+  /// **'Send is available once the radio\'s name is known.'**
+  String get mcoimg_senderNameUnknown;
+
+  /// Why image Send is disabled while disconnected
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a radio to send this image.'**
+  String get mcoimg_radioDisconnected;
+
+  /// Why image Send is disabled when the encoded image fails its decode check
+  ///
+  /// In en, this message translates to:
+  /// **'This encoding didn\'t decode back correctly, so it can\'t be sent.'**
+  String get mcoimg_previewFailed;
+
+  /// Shown when no image encoding could be made from the drawing
+  ///
+  /// In en, this message translates to:
+  /// **'This drawing can\'t be encoded. Try fewer colors or less text.'**
+  String get mcoimg_encodeFailed;
+
+  /// Explicit choice to send a drawing with lines, shapes or text as a flattened v3 raster
+  ///
+  /// In en, this message translates to:
+  /// **'Flatten to v3 (not editable, text becomes pixels)'**
+  String get mcoimg_flattenToV3;
+
+  /// Warning under the flattened v3 image choice
+  ///
+  /// In en, this message translates to:
+  /// **'Lines, shapes and text become pixels. Receivers can\'t edit them.'**
+  String get mcoimg_flattenWarning;
+
+  /// Button that closes the image send preview and returns to the editor
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get mcoimg_keepEditing;
+
+  /// Snackbar when sending an image failed
+  ///
+  /// In en, this message translates to:
+  /// **'The image wasn\'t sent. Your drawing is kept.'**
+  String get mcoimg_sendFailed;
+
+  /// Snackbar when the radio did not confirm an image send in time
+  ///
+  /// In en, this message translates to:
+  /// **'The radio didn\'t confirm the image, so it may not have been sent. Your drawing is kept.'**
+  String get mcoimg_sendUnconfirmed;
+
+  /// Snackbar when an image no longer fits its packet at send time
+  ///
+  /// In en, this message translates to:
+  /// **'The image no longer fits one packet. Your drawing is kept.'**
+  String get mcoimg_sendNoLongerFits;
+
+  /// Snackbar when the radio connection or transport changed before an image was sent
+  ///
+  /// In en, this message translates to:
+  /// **'The connection changed. Check the preview and send again.'**
+  String get mcoimg_sendConnectionChanged;
+
+  /// Channel list preview and viewer title for an MCOimg image message
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get mcoimg_imagePreview;
+
+  /// Signal-to-noise ratio of a received image packet
+  ///
+  /// In en, this message translates to:
+  /// **'SNR {snr} dB'**
+  String mcoimg_snr(String snr);
+
+  /// Label above the original text of an image message this app cannot show
+  ///
+  /// In en, this message translates to:
+  /// **'Original text'**
+  String get mcoimg_unsupportedTokenText;
+
+  /// Shown on an outgoing image whose send failed
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get mcoimg_sendFailedRow;
+
+  /// Under an image the radio did not confirm sending; it may or may not have gone out
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed'**
+  String get mcoimg_sendUnconfirmedRow;
+
+  /// Editor tool that selects and moves shapes
+  ///
+  /// In en, this message translates to:
+  /// **'Select and move'**
+  String get mcoimg_toolSelect;
+
+  /// Editor tool that pans the zoomed canvas
+  ///
+  /// In en, this message translates to:
+  /// **'Move view'**
+  String get mcoimg_toolPan;
+
+  /// Editor tool that draws a polyline by tapping its corners
+  ///
+  /// In en, this message translates to:
+  /// **'Path'**
+  String get mcoimg_toolPath;
+
+  /// Editor tool that draws a curved line
+  ///
+  /// In en, this message translates to:
+  /// **'Curve'**
+  String get mcoimg_toolWave;
+
+  /// Style button for the outline color of new shapes; also the pencil color
+  ///
+  /// In en, this message translates to:
+  /// **'Line color'**
+  String get mcoimg_strokeColor;
+
+  /// Style button for the inside color of new shapes
+  ///
+  /// In en, this message translates to:
+  /// **'Fill color'**
+  String get mcoimg_fillColor;
+
+  /// Fill choice that leaves the inside of a shape empty
+  ///
+  /// In en, this message translates to:
+  /// **'No fill'**
+  String get mcoimg_noFill;
+
+  /// Current outline width of new shapes
+  ///
+  /// In en, this message translates to:
+  /// **'Line width {width}'**
+  String mcoimg_strokeWidthValue(int width);
+
+  /// Button that makes the line width smaller
+  ///
+  /// In en, this message translates to:
+  /// **'Thinner line'**
+  String get mcoimg_thinner;
+
+  /// Button that makes the line width larger
+  ///
+  /// In en, this message translates to:
+  /// **'Thicker line'**
+  String get mcoimg_thicker;
+
+  /// Option that joins the last corner of a path or curve back to the first
+  ///
+  /// In en, this message translates to:
+  /// **'Closed shape'**
+  String get mcoimg_closedShape;
+
+  /// Button that ends the path being drawn
+  ///
+  /// In en, this message translates to:
+  /// **'Finish path'**
+  String get mcoimg_finishPath;
+
+  /// Title of the editor layers panel
+  ///
+  /// In en, this message translates to:
+  /// **'Layers'**
+  String get mcoimg_layers;
+
+  /// Name of the raster layer in the layers panel
+  ///
+  /// In en, this message translates to:
+  /// **'Pixel layer'**
+  String get mcoimg_pixelLayer;
+
+  /// Name of a text layer in the layers panel
+  ///
+  /// In en, this message translates to:
+  /// **'Text: {text}'**
+  String mcoimg_layerText(String text);
+
+  /// Name of a group of shapes in the layers panel
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get mcoimg_layerGroup;
+
+  /// Moves the selected layer one step up
+  ///
+  /// In en, this message translates to:
+  /// **'Bring forward'**
+  String get mcoimg_bringForward;
+
+  /// Moves the selected layer one step down
+  ///
+  /// In en, this message translates to:
+  /// **'Send backward'**
+  String get mcoimg_sendBackward;
+
+  /// Makes a hidden layer visible
+  ///
+  /// In en, this message translates to:
+  /// **'Show layer'**
+  String get mcoimg_showLayer;
+
+  /// Hides a layer; hidden layers are not sent
+  ///
+  /// In en, this message translates to:
+  /// **'Hide layer'**
+  String get mcoimg_hideLayer;
+
+  /// Note in the layers panel
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden layers stay here but are not sent.'**
+  String get mcoimg_hiddenNotSent;
+
+  /// Applies the current line color, fill and width to the selected shape
+  ///
+  /// In en, this message translates to:
+  /// **'Use current colors and width'**
+  String get mcoimg_applyStyle;
+
+  /// Edits the selected text
+  ///
+  /// In en, this message translates to:
+  /// **'Edit text'**
+  String get mcoimg_editText;
+
+  /// Makes the selected curve bend more
+  ///
+  /// In en, this message translates to:
+  /// **'Deeper curve'**
+  String get mcoimg_deeperCurve;
+
+  /// Makes the selected curve bend less
+  ///
+  /// In en, this message translates to:
+  /// **'Shallower curve'**
+  String get mcoimg_shallowerCurve;
+
+  /// Bends the selected curve to the other side
+  ///
+  /// In en, this message translates to:
+  /// **'Flip curve'**
+  String get mcoimg_flipCurve;
+
+  /// Editor zoom button
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get mcoimg_zoomIn;
+
+  /// Editor zoom button
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get mcoimg_zoomOut;
+
+  /// Shows the whole canvas
+  ///
+  /// In en, this message translates to:
+  /// **'Fit to view'**
+  String get mcoimg_fitToView;
+
+  /// Shows or hides grid lines between pixels
+  ///
+  /// In en, this message translates to:
+  /// **'Pixel grid'**
+  String get mcoimg_pixelGrid;
+
+  /// Heading for entering any canvas width and height
+  ///
+  /// In en, this message translates to:
+  /// **'Custom size'**
+  String get mcoimg_customSize;
+
+  /// Canvas width field
+  ///
+  /// In en, this message translates to:
+  /// **'Width'**
+  String get mcoimg_width;
+
+  /// Canvas height field
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get mcoimg_height;
+
+  /// Allowed range for a canvas width or height
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 256'**
+  String get mcoimg_sizeRange;
+
+  /// Applies the entered canvas size
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get mcoimg_apply;
+
+  /// Heading for small canvas sizes suited to pixel art
+  ///
+  /// In en, this message translates to:
+  /// **'Pixel drawing'**
+  String get mcoimg_pixelPresets;
+
+  /// Heading for large canvas sizes suited to shapes and text
+  ///
+  /// In en, this message translates to:
+  /// **'Shapes and text'**
+  String get mcoimg_vectorPresets;
+
+  /// Grayscale palette with this many shades
+  ///
+  /// In en, this message translates to:
+  /// **'Grayscale {colors}'**
+  String mcoimg_paletteGrayscale(int colors);
+
+  /// Palette picked from a wide range of colors, with this many colors
+  ///
+  /// In en, this message translates to:
+  /// **'Wide range {colors}'**
+  String mcoimg_paletteDynamic(int colors);
+
+  /// Marks the palette the drawing uses
+  ///
+  /// In en, this message translates to:
+  /// **'Current palette'**
+  String get mcoimg_paletteCurrent;
+
+  /// Note in the palette picker
+  ///
+  /// In en, this message translates to:
+  /// **'Colors already drawn change to the nearest color in the new palette.'**
+  String get mcoimg_paletteRemapNote;
+
+  /// Opens the custom color picker
+  ///
+  /// In en, this message translates to:
+  /// **'Custom color'**
+  String get mcoimg_customColor;
+
+  /// Label of the color the user mixed
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get mcoimg_customColorRequested;
+
+  /// Label of the palette color that will be used
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest in palette'**
+  String get mcoimg_customColorNearest;
+
+  /// Red slider
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get mcoimg_red;
+
+  /// Green slider
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get mcoimg_green;
+
+  /// Blue slider
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get mcoimg_blue;
+
+  /// Picks the nearest palette color
+  ///
+  /// In en, this message translates to:
+  /// **'Use color'**
+  String get mcoimg_useColor;
+
+  /// Screen-reader label of a color swatch
+  ///
+  /// In en, this message translates to:
+  /// **'Color {hex}'**
+  String mcoimg_colorSwatch(String hex);
+
+  /// Label of the transparent color
+  ///
+  /// In en, this message translates to:
+  /// **'Transparent'**
+  String get mcoimg_transparent;
+
+  /// Title of the clear canvas confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the canvas?'**
+  String get mcoimg_clearTitle;
+
+  /// Body of the clear canvas confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you drew will be removed.'**
+  String get mcoimg_clearMessage;
+
+  /// Title of the leave-editor confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this drawing?'**
+  String get mcoimg_discardTitle;
+
+  /// Body of the leave-editor confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes to this drawing will be lost.'**
+  String get mcoimg_discardMessage;
+
+  /// Leaves the editor without keeping the drawing
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get mcoimg_discard;
+
+  /// Shown when a drawing with shapes or text would go over 64 colors
+  ///
+  /// In en, this message translates to:
+  /// **'This drawing already uses 64 colors. Pick a color it already uses.'**
+  String get mcoimg_tooManyColors;
+
+  /// Shown when the eraser cannot reserve a transparent color
+  ///
+  /// In en, this message translates to:
+  /// **'Every color of this palette is in the picture, so none is left to mark as transparent.'**
+  String get mcoimg_noTransparentColor;
+
+  /// Shown when a palette change has to fill transparent pixels because the new palette has no free color
+  ///
+  /// In en, this message translates to:
+  /// **'This palette has no color to spare for transparency, so see-through parts are now white.'**
+  String get mcoimg_transparencyDropped;
+
+  /// Error under the text field when MCOtxt cannot encode the text
+  ///
+  /// In en, this message translates to:
+  /// **'This text has characters that can\'t be sent.'**
+  String get mcoimg_textUnsupported;
+
+  /// Current text size in canvas cells
+  ///
+  /// In en, this message translates to:
+  /// **'Text size {size}'**
+  String mcoimg_fontSize(int size);
+
+  /// Option that makes the text box run to the right edge of the canvas
+  ///
+  /// In en, this message translates to:
+  /// **'Box reaches the right edge'**
+  String get mcoimg_textBoxFullWidth;
+
+  /// Width of the text box in canvas cells
+  ///
+  /// In en, this message translates to:
+  /// **'Box width {width}'**
+  String mcoimg_textBoxWidth(int width);
+
+  /// Text alignment
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get mcoimg_alignLeft;
+
+  /// Text alignment
+  ///
+  /// In en, this message translates to:
+  /// **'Center'**
+  String get mcoimg_alignCenter;
+
+  /// Text alignment
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get mcoimg_alignRight;
+
+  /// Shown while the drawing's encoded size is being measured
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring size…'**
+  String get mcoimg_sizePending;
+
+  /// Live encoded size of the drawing when it fits one packet
+  ///
+  /// In en, this message translates to:
+  /// **'MCOimg {version} · {bytes} / {budget} bytes · fits'**
+  String mcoimg_sizeFits(String version, int bytes, int budget);
+
+  /// Live encoded size of the drawing when it is too large
+  ///
+  /// In en, this message translates to:
+  /// **'MCOimg {version} · {bytes} / {budget} bytes · {over} over'**
+  String mcoimg_sizeOver(String version, int bytes, int budget, int over);
+
+  /// Screen-reader label of the editor canvas
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing canvas, {width} × {height}'**
+  String mcoimg_canvasLabel(int width, int height);
+
+  /// Editor overflow menu
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get mcoimg_moreOptions;
+
+  /// Title of the add or edit text sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get mcoimg_textSheetTitle;
+
+  /// Snackbar when an imported picture is over the file size or pixel limit
+  ///
+  /// In en, this message translates to:
+  /// **'That picture is too large to import'**
+  String get mcoimg_importTooLarge;
+
+  /// Section header for the crop controls in the import screen
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get mcoimg_importCrop;
+
+  /// Crop aspect ratio option: same shape as the picture
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get mcoimg_cropAspectOriginal;
+
+  /// Crop aspect ratio option: 1:1
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get mcoimg_cropAspectSquare;
+
+  /// Crop aspect ratio option: any shape
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get mcoimg_cropAspectFree;
+
+  /// Button that selects the whole picture again
+  ///
+  /// In en, this message translates to:
+  /// **'Reset crop'**
+  String get mcoimg_cropReset;
+
+  /// Screen reader label for the crop rectangle
+  ///
+  /// In en, this message translates to:
+  /// **'Crop area. Drag to move it, or drag a corner to resize it.'**
+  String get mcoimg_cropAreaLabel;
+
+  /// Section header for the original and result previews
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get mcoimg_importPreview;
+
+  /// Caption under the original picture
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get mcoimg_importOriginal;
+
+  /// Caption under the decoded MCOimg result
+  ///
+  /// In en, this message translates to:
+  /// **'As sent'**
+  String get mcoimg_importResult;
+
+  /// Section header for size, palette and scaling controls
+  ///
+  /// In en, this message translates to:
+  /// **'Size and colors'**
+  String get mcoimg_importQuality;
+
+  /// Label for the pixel art / photo scaling choice
+  ///
+  /// In en, this message translates to:
+  /// **'Scaling'**
+  String get mcoimg_scaling;
+
+  /// Scaling option that keeps hard edges
+  ///
+  /// In en, this message translates to:
+  /// **'Pixel art'**
+  String get mcoimg_scalingPixelArt;
+
+  /// Scaling option that blends pixels smoothly
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get mcoimg_scalingPhoto;
+
+  /// Explains the scaling options
+  ///
+  /// In en, this message translates to:
+  /// **'Pixel art keeps hard edges and exact colors. Photo blends neighboring pixels for smoother shading.'**
+  String get mcoimg_scalingHelp;
+
+  /// Palette name: standard color palette
+  ///
+  /// In en, this message translates to:
+  /// **'{count} colors'**
+  String mcoimg_paletteColors(int count);
+
+  /// Palette name: grayscale palette
+  ///
+  /// In en, this message translates to:
+  /// **'{count} shades of gray'**
+  String mcoimg_paletteGrays(int count);
+
+  /// Palette name: color set taken from the 512-color table
+  ///
+  /// In en, this message translates to:
+  /// **'{count} colors, extended set'**
+  String mcoimg_paletteExtended(int count);
+
+  /// Note under the palette when no color changes
+  ///
+  /// In en, this message translates to:
+  /// **'This palette has every color in the picture.'**
+  String get mcoimg_paletteExact;
+
+  /// Section header for transparency controls
+  ///
+  /// In en, this message translates to:
+  /// **'Transparency'**
+  String get mcoimg_transparency;
+
+  /// Explains how partial transparency is handled
+  ///
+  /// In en, this message translates to:
+  /// **'MCOimg pixels are either fully see-through or solid. Partly see-through pixels become transparent or are blended onto a background color.'**
+  String get mcoimg_transparencyHelp;
+
+  /// Transparency option: keep see-through pixels
+  ///
+  /// In en, this message translates to:
+  /// **'Keep transparent'**
+  String get mcoimg_transparencyKeep;
+
+  /// Transparency option: blend onto a background color
+  ///
+  /// In en, this message translates to:
+  /// **'Fill background'**
+  String get mcoimg_transparencyFill;
+
+  /// Slider title for the transparency threshold
+  ///
+  /// In en, this message translates to:
+  /// **'Transparent below {percent}% opacity'**
+  String mcoimg_transparencyThreshold(int percent);
+
+  /// Label for the background color swatches
+  ///
+  /// In en, this message translates to:
+  /// **'Background color'**
+  String get mcoimg_backgroundColor;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get mcoimg_colorWhite;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'Light gray'**
+  String get mcoimg_colorLightGray;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'Dark gray'**
+  String get mcoimg_colorDarkGray;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get mcoimg_colorBlack;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get mcoimg_colorRed;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get mcoimg_colorGreen;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get mcoimg_colorBlue;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get mcoimg_colorYellow;
+
+  /// Label for the encoded size in bytes
+  ///
+  /// In en, this message translates to:
+  /// **'Bytes'**
+  String get mcoimg_bytesLabel;
+
+  /// Label for the MCOimg version and transport
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get mcoimg_format;
+
+  /// Version and transport, e.g. MCOimg v3 · Channel data
+  ///
+  /// In en, this message translates to:
+  /// **'MCOimg {version} · {transport}'**
+  String mcoimg_formatValue(String version, String transport);
+
+  /// Shown while the preview is being recalculated
+  ///
+  /// In en, this message translates to:
+  /// **'Updating preview…'**
+  String get mcoimg_updatingPreview;
+
+  /// Button that runs a slower search for a smaller encoding
+  ///
+  /// In en, this message translates to:
+  /// **'Try harder'**
+  String get mcoimg_tryHarder;
+
+  /// Explains the Try harder button
+  ///
+  /// In en, this message translates to:
+  /// **'Searches longer for a smaller encoding. This can take a while.'**
+  String get mcoimg_tryHarderHelp;
+
+  /// Shown while the slower search runs
+  ///
+  /// In en, this message translates to:
+  /// **'Trying harder…'**
+  String get mcoimg_tryingHarder;
+
+  /// Title of the notice when the image does not fit one packet
+  ///
+  /// In en, this message translates to:
+  /// **'Too big to send as is'**
+  String get mcoimg_tooBigTitle;
+
+  /// Explains what to do when the image does not fit
+  ///
+  /// In en, this message translates to:
+  /// **'It is {over} bytes over the one-packet limit. You can still open it in the editor and simplify it, or pick a smaller size or palette.'**
+  String mcoimg_tooBigBody(int over);
+
+  /// Button that switches to the photo image sender
+  ///
+  /// In en, this message translates to:
+  /// **'Send as a photo instead'**
+  String get mcoimg_sendAsPhoto;
+
+  /// Title and button for finding a version of the drawing that fits one packet
+  ///
+  /// In en, this message translates to:
+  /// **'Optimize to fit'**
+  String get mcoimg_optimizeToFit;
+
+  /// Explains the Optimize to fit screen
+  ///
+  /// In en, this message translates to:
+  /// **'The drawing does not fit in one packet. Pick a version that does. Nothing changes until you choose one.'**
+  String get mcoimg_optimizeToFitHelp;
+
+  /// Caption under the current drawing
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get mcoimg_optimizeToFitCurrent;
+
+  /// Alternative that keeps every color
+  ///
+  /// In en, this message translates to:
+  /// **'Same colors, smaller palette'**
+  String get mcoimg_fitExactPalette;
+
+  /// Alternative with a smaller palette
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer colors: {palette}'**
+  String mcoimg_fitPalette(String palette);
+
+  /// Alternative with a smaller canvas
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller: {width} × {height}'**
+  String mcoimg_fitSize(int width, int height);
+
+  /// Alternative with a smaller canvas and palette
+  ///
+  /// In en, this message translates to:
+  /// **'{width} × {height}, {palette}'**
+  String mcoimg_fitSizeAndPalette(int width, int height, String palette);
+
+  /// Shown when no alternative fits
+  ///
+  /// In en, this message translates to:
+  /// **'No smaller version fits. Simplify the drawing or use fewer colors.'**
+  String get mcoimg_fitNone;
+
+  /// Shown while alternatives are calculated
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for versions that fit…'**
+  String get mcoimg_fitSearching;
+
+  /// Button that applies the chosen alternative
+  ///
+  /// In en, this message translates to:
+  /// **'Use this version'**
+  String get mcoimg_useThisVersion;
+
+  /// Live encoded size of the drawing when the transport is not known yet
+  ///
+  /// In en, this message translates to:
+  /// **'MCOimg {version} · {bytes} bytes'**
+  String mcoimg_sizeBody(String version, int bytes);
 }
 
 class _AppLocalizationsDelegate

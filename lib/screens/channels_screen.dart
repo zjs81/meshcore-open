@@ -12,6 +12,8 @@ import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
 import '../services/app_settings_service.dart'
     show AppSettingsService, ChannelNotificationMode;
+import '../services/mcoimg/mcoimg_message_store.dart';
+import '../services/mcoimg/mcoimg_transport.dart';
 import '../services/message_filter/message_filter_service.dart';
 import '../services/notification_service.dart';
 import '../services/ui_view_state_service.dart';
@@ -92,6 +94,26 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     super.dispose();
   }
 
+  McoimgMessageStore? _mcoimgStore;
+
+  /// Newest MCOimg channel image of [channel] that the message filter does
+  /// not hide.
+  McoimgStoredMessage? _latestImage(
+    MeshCoreConnector connector,
+    Channel channel,
+  ) {
+    final store = _mcoimgStore;
+    final channelId = channel.storageId;
+    if (store == null || channelId == null) return null;
+    unawaited(store.ensureChannelLoaded(channelId));
+    return store.latestForChannel(
+      channelId,
+      isHidden: (m) =>
+          !m.isOutgoing &&
+          connector.isMcoimgImageHidden(channel.index, m.senderName),
+    );
+  }
+
   String _relativeTime(DateTime t) {
     final diff = DateTime.now().difference(t);
     final l10n = context.l10n;
@@ -110,6 +132,11 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
       context.watch<MessageFilterService>();
     } on ProviderNotFoundException {
       // No message filter in this tree (tests); previews ignore it.
+    }
+    try {
+      _mcoimgStore = context.watch<McoimgMessageStore>();
+    } on ProviderNotFoundException {
+      _mcoimgStore = null;
     }
 
     final readOnly = isRadioReadOnly(connector);
@@ -429,18 +456,26 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     // Last message preview. Messages hidden by the message filter never
     // become the preview.
     final lastMessage = connector.latestVisibleChannelMessage(channel);
+    final lastImage = _latestImage(connector, channel);
+    final imageIsLatest =
+        lastImage != null &&
+        (lastMessage == null ||
+            lastImage.receivedAt.isAfter(lastMessage.receivedAt));
     final lastMessageText = lastMessage?.text ?? '';
     final lastShare = parseContactShare(lastMessageText);
-    final lastPreview =
-        lastMessageText.isNotEmpty &&
-            GifHelper.parseGif(lastMessageText) != null
+    final lastPreview = imageIsLatest || isMcoimgTextToken(lastMessageText)
+        ? context.l10n.mcoimg_imagePreview
+        : lastMessageText.isNotEmpty &&
+              GifHelper.parseGif(lastMessageText) != null
         ? context.l10n.chat_receivedGif
         : lastShare != null
         ? context.l10n.contactShare_preview(
             lastShare.name.isEmpty ? lastShare.shortKey : lastShare.name,
           )
         : lastMessageText;
-    final lastTime = lastMessage?.timestamp;
+    final lastTime = imageIsLatest
+        ? lastImage.timestamp
+        : lastMessage?.timestamp;
 
     final channelLabel = channel.name.isEmpty
         ? context.l10n.channels_channelIndex(channel.index)
@@ -839,11 +874,16 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
         // Looked up once per channel: the lookup can scan back through
         // filtered messages, and the comparator runs O(n log n) times.
         final epoch = DateTime(1970);
+        DateTime latestFor(Channel channel) {
+          final text =
+              connector.latestVisibleChannelMessage(channel)?.receivedAt ??
+              epoch;
+          final image = _latestImage(connector, channel)?.receivedAt ?? epoch;
+          return image.isAfter(text) ? image : text;
+        }
+
         final latest = <Channel, DateTime>{
-          for (final channel in filtered)
-            channel:
-                connector.latestVisibleChannelMessage(channel)?.receivedAt ??
-                epoch,
+          for (final channel in filtered) channel: latestFor(channel),
         };
         filtered.sort((a, b) {
           final timeCompare = latest[b]!.compareTo(latest[a]!);

@@ -11,6 +11,7 @@ import '../helpers/contact_share_message.dart';
 import '../helpers/gif_helper.dart';
 import '../utils/app_logger.dart';
 import 'app_settings_service.dart';
+import 'mcoimg/mcoimg_transport.dart';
 import 'translation_file_store.dart';
 
 class TranslationResult {
@@ -633,6 +634,10 @@ class TranslationService extends ChangeNotifier {
     }
     // A shared contact card is data: translating it would mangle the token.
     if (parseContactShare(trimmed) != null) {
+      return false;
+    }
+    // An MCOimg image token is Base91 data, not language.
+    if (isMcoimgTextToken(trimmed)) {
       return false;
     }
     return !(trimmed.startsWith('m:') ||

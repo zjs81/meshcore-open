@@ -217,6 +217,51 @@ void main() {
     expect(prefs.getKeys(), {'messages_unreadable'});
   });
 
+  test('image histories saved as lists are imported and merged', () async {
+    final prefs = PrefsManager.instance;
+    // Saved to preferences before the database existed.
+    await prefs.setString(
+      'mcoimg_messages_a_chan',
+      '[{"id":"1","timestamp":1}]',
+    );
+    await store.migratePreferences();
+    expect(prefs.containsKey('mcoimg_messages_a_chan'), isFalse);
+    expect(
+      await store.getString('mcoimg_messages_a_chan'),
+      '[{"id":"1","timestamp":1}]',
+    );
+
+    // A run without the database saved its own images (and a status change).
+    await store.setString(
+      'mcoimg_messages_a_chan',
+      '[{"id":"1","timestamp":1},{"id":"2","timestamp":5,"status":"pending"},'
+          '{"timestamp":3}]',
+    );
+    await prefs.setString(
+      'mcoimg_messages_a_chan',
+      '[{"id":"2","timestamp":5,"status":"sent"},{"id":"3","timestamp":4}]',
+    );
+    await prefs.setString(
+      'mcoimg_messages_b_chan',
+      '[{"id":"9","timestamp":1}]',
+    );
+    await prefs.setString('mcoimg_messages_bad', '{"not":"a list"}');
+
+    await store.adoptFallbackHistories();
+
+    expect(jsonDecode((await store.getString('mcoimg_messages_a_chan'))!), [
+      {'id': '1', 'timestamp': 1},
+      {'timestamp': 3},
+      {'id': '3', 'timestamp': 4},
+      {'id': '2', 'timestamp': 5, 'status': 'sent'},
+    ]);
+    expect(
+      await store.getString('mcoimg_messages_b_chan'),
+      '[{"id":"9","timestamp":1}]',
+    );
+    expect(prefs.getKeys(), {'mcoimg_messages_bad'});
+  });
+
   test('initialize falls back to preferences and flags the run', () async {
     // No path provider is registered here, so the database cannot be opened.
     await HistoryStore.initialize();

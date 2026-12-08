@@ -409,7 +409,14 @@ class MeshCoreConnector extends ChangeNotifier {
   ReceivedImageStore? _receivedImageStore;
   void Function(ImageChunkOutcome outcome)? _onImageChunk;
   void Function(int senderPrefix)? _onImageSenderPrefix;
-  void Function(McoimgIncomingChannelData data)? _onMcoimgChannelData;
+
+  /// Stores an incoming MCOimg image; returns true when it was new (not an
+  /// echo or a malformed body).
+  bool Function(McoimgIncomingChannelData data)? _onMcoimgChannelData;
+
+  /// Removes the MCOimg images kept for a channel; called when the channel
+  /// is deleted and when its chat is cleared.
+  Future<void> Function(String channelId)? _onChannelStorageCleared;
   DateTime _lastRadioRxTime = DateTime.fromMillisecondsSinceEpoch(0);
   DateTime _lastContactMsgRxTime = DateTime.fromMillisecondsSinceEpoch(0);
   DateTime _lastChannelMsgRxTime = DateTime.fromMillisecondsSinceEpoch(0);
@@ -2491,7 +2498,8 @@ class MeshCoreConnector extends ChangeNotifier {
     MessageFilterService? messageFilterService,
     void Function(ImageChunkOutcome outcome)? onImageChunk,
     void Function(int senderPrefix)? onImageSenderPrefix,
-    void Function(McoimgIncomingChannelData data)? onMcoimgChannelData,
+    bool Function(McoimgIncomingChannelData data)? onMcoimgChannelData,
+    Future<void> Function(String channelId)? onChannelStorageCleared,
   }) {
     _retryService = retryService;
     _pathHistoryService = pathHistoryService;
@@ -2509,6 +2517,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _onImageChunk = onImageChunk;
     _onImageSenderPrefix = onImageSenderPrefix;
     _onMcoimgChannelData = onMcoimgChannelData;
+    _onChannelStorageCleared = onChannelStorageCleared;
     _bleDebugLogService = bleDebugLogService;
     _appDebugLogService = appDebugLogService;
     _backgroundService = backgroundService;
@@ -7469,6 +7478,7 @@ class MeshCoreConnector extends ChangeNotifier {
     await _channelSettingsStore.clearChannel(channelId);
     await _channelRegionStore.clearRegion(channelId);
     await _receivedImageStore?.deleteImagesForChannelId(channelId);
+    await _onChannelStorageCleared?.call(channelId);
     if (_channelOrder.remove(channelId)) {
       await _channelOrderStore.saveChannelOrder(_channelOrder);
     }
@@ -9163,16 +9173,51 @@ class MeshCoreConnector extends ChangeNotifier {
       case McoimgChannelDispatch.notAnImage:
         return;
     }
+    // Channel data is held back until the slot map is confirmed (see
+    // _handleFrame), so the slot is trustworthy here. A slot with no channel
+    // has nowhere to show the image, as for channel text.
+    final channelId = channelIdForSlot(parsed.channelIndex);
+    if (channelId == null) return;
     final incoming = McoimgIncomingChannelData(
       channelIndex: parsed.channelIndex,
-      channelId: channelIdForSlot(parsed.channelIndex),
+      channelId: channelId,
       snrRaw: parsed.snrRaw,
+      pathLenByte: parsed.pathLenByte,
       senderName: envelope.senderName,
       envelope: envelope,
       receivedAt: DateTime.now(),
     );
-    _onMcoimgChannelData?.call(incoming);
+    final isNew = _onMcoimgChannelData?.call(incoming) ?? false;
+    if (isNew &&
+        !isMcoimgImageHidden(parsed.channelIndex, envelope.senderName)) {
+      // The same unread and notification decisions as channel text (mute,
+      // mentions-only, active channel), without adding a text message to the
+      // channel history: the image lives in the MCOimg store.
+      final message = ChannelMessage(
+        senderKey: null,
+        senderName: envelope.senderName,
+        text: NotificationService.binaryImageText,
+        timestamp: incoming.receivedAt,
+        receivedAt: incoming.receivedAt,
+        isOutgoing: false,
+        status: ChannelMessageStatus.sent,
+        channelIndex: parsed.channelIndex,
+      );
+      _maybeIncrementChannelUnread(message, isNew: true);
+      _maybeNotifyChannelMessage(message);
+    }
     notifyListeners();
+  }
+
+  /// Whether the message filter hides MCOimg images from [senderName] on
+  /// [channelIndex]. Only sender rules apply to images (the claimed envelope
+  /// name, which is not authenticated).
+  bool isMcoimgImageHidden(int channelIndex, String senderName) {
+    return _messageFilterService?.senderRuleVerdict(
+          channelId: _messageFilterChannelIdForSlot(channelIndex),
+          sender: senderName,
+        ) !=
+        null;
   }
 
   void _handleIncomingChannelMessage(Uint8List frame) async {
@@ -11393,6 +11438,8 @@ class MeshCoreConnector extends ChangeNotifier {
     final channelId = _channelIdForSlot(channelIndex);
     if (channelId != null) {
       unawaited(_channelMessageStore.clearChannelMessages(channelId));
+      // Binary images live in their own store, not the message list.
+      unawaited(_onChannelStorageCleared?.call(channelId));
     }
     markChannelRead(channelIndex);
     notifyListeners();

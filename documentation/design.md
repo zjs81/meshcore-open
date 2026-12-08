@@ -233,6 +233,20 @@ A dialog that offers several missing models (backup restore) uses the same rows 
 
 The channel's games list is a `showMeshSheet` with a `DraggableScrollableSheet`, the same layout as the Add channel sheet. Starting a game closes it and opens a second sheet, so sheets are never stacked.
 
+### Drawing canvas (MCOimg editor)
+
+`McoimgEditorScreen` (`lib/screens/mcoimg_editor_screen.dart`) with its parts in `lib/widgets/mcoimg/`: `McoimgCanvas`, `McoimgToolBar`, `McoimgStyleBar`, `McoimgSwatchRow`, `McoimgLayersPanel` and the palette sheets in `mcoimg_palette_picker.dart`.
+
+- The artwork keeps its own colours in every theme; everything around it uses `ColorScheme` roles. The page behind the canvas is `surfaceContainer`, the transparency checkerboard `surfaceContainerLowest` / `surfaceContainerHighest`, the pixel grid `outlineVariant`, the canvas frame `outline`, and the selection box and path corners `primary` over an `onPrimary` halo so they show on any artwork.
+- Shape previews are drawn by the same `McoimgVectorPainter` as the saved figure, so what you drag is what you get.
+- Tool buttons, style buttons, swatches and layer actions are 48×48 with a tooltip and a semantics label (tools also name their hotkey); the selected tool uses `IconButton.isSelected`, a selected swatch a 3px `primary` ring **and** a check mark. Swatches announce their hex value.
+- Phones: canvas on top, then the size readout, the selection bar (when something is selected), the tool row, the style row (wraps at large text) and one swatch row; the tool and swatch rows scroll sideways. Layers open in a `showMeshSheet`. From 840 wide the layers panel sits beside the canvas (340 wide).
+- The controls under the canvas scroll vertically in at most 60% of the height, so the canvas always keeps at least 40% (landscape phones, large text). When the canvas is short the zoom buttons sit in a row.
+- Input: one finger, the mouse or a stylus draws with the current tool. Two fingers, a trackpad pinch or swipe, the middle or right mouse button, or the Move-view tool zoom and pan. On desktop, Ctrl/Cmd + scroll zooms by the scroll amount and plain scroll pans; the canvas takes these scroll events so the page behind it doesn't move. Inside a scrolling dialog, a drag that starts on a draggable control (the import crop box and its handles) moves the control, not the list.
+- Zoom buttons float in the canvas corner like map chrome (`surfaceContainerLow`, `outlineVariant` border).
+- The size readout is `MeshTheme.mono` 13 with an icon: `primary` check when it fits, `error` when over, an hourglass while measuring. The words say fits or over, so colour is never the only signal.
+- Choices (palette, canvas size, text, custom colour, layers) are sheets with `BottomSheetHeader`; Clear and leaving with unsaved changes are `AlertDialog`s with an `error` action.
+
 ### Progress bars
 
 A thin bar at the top of a screen or list shows that something is running. Bars inside content (model downloads, image send progress) are not covered here.

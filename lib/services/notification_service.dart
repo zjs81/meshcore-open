@@ -493,10 +493,15 @@ class NotificationService {
     await requestPermissions();
   }
 
+  /// Message text the connector passes for a binary channel image, which has
+  /// no text of its own; shown as "Image received".
+  static const String binaryImageText = '\u0001mcoimg-binary';
+
   /// Summarizes structured payloads (reactions, images, GIFs, shared
   /// locations) with the same parsers the chat bubbles use; other text is
   /// returned unchanged.
   static String formatNotificationText(String text, AppLocalizations l10n) {
+    if (text == binaryImageText) return l10n.mcoimg_received;
     final trimmed = text.trim();
     final reaction = ReactionHelper.parseReaction(trimmed);
     if (reaction != null) {

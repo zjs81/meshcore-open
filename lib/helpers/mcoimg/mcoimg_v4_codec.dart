@@ -9,6 +9,101 @@ import 'mcoimg_types.dart';
 import 'mcoimg_v3_codec.dart';
 import 'mcoimg_v4_model.dart';
 
+/// Decode budgets for untrusted v4 payloads (MeshCore Open local
+/// modification, see third_party/mcoimg/NOTICE.md). Repeat and group commands
+/// let a few bits expand into many figures, so every decoded document is
+/// limited in total, counting repeated copies. A payload over any limit is
+/// rejected as invalid.
+abstract final class MCOImageV4DecodeLimits {
+  /// Figures in the document, group nodes and every repeated copy included.
+  static const int maxFigures = 16384;
+
+  /// Path points summed over every path figure, copies included.
+  static const int maxPathPoints = 65536;
+
+  /// Text runes summed over every text figure, copies included.
+  static const int maxTextRunes = 8192;
+
+  /// Raster layer pixels summed over all layers: four full 256x256 canvases.
+  static const int maxRasterPixels = 4 * 256 * 256;
+
+  /// Groups nested inside groups.
+  static const int maxGroupDepth = 8;
+}
+
+class _V4DecodeBudget {
+  int _figures = 0;
+  int _pathPoints = 0;
+  int _textRunes = 0;
+  int _rasterPixels = 0;
+
+  /// Charges a newly read figure. Group children are charged when they are
+  /// read, so a group node counts only itself here.
+  void chargeNew(MCOImageV4Figure figure) => _charge(_cost(figure, false), 1);
+
+  /// Charges the node of a group that is about to be read.
+  void chargeGroupNode() => _charge(const _V4FigureCost(figures: 1), 1);
+
+  /// Charges [count] translated copies of [source], before they are built.
+  void chargeCopies(MCOImageV4Figure source, int count) =>
+      _charge(_cost(source, true), count);
+
+  void _charge(_V4FigureCost cost, int count) {
+    _figures += cost.figures * count;
+    _pathPoints += cost.pathPoints * count;
+    _textRunes += cost.textRunes * count;
+    _rasterPixels += cost.rasterPixels * count;
+    if (_figures > MCOImageV4DecodeLimits.maxFigures ||
+        _pathPoints > MCOImageV4DecodeLimits.maxPathPoints ||
+        _textRunes > MCOImageV4DecodeLimits.maxTextRunes ||
+        _rasterPixels > MCOImageV4DecodeLimits.maxRasterPixels) {
+      throw const MCOImageInvalidPayloadException(
+        'MCOimg v4 payload exceeds the decode budget',
+      );
+    }
+  }
+
+  static _V4FigureCost _cost(MCOImageV4Figure figure, bool recursive) {
+    switch (figure) {
+      case MCOImageV4Path(:final points):
+        return _V4FigureCost(figures: 1, pathPoints: points.length);
+      case MCOImageV4Text(:final text):
+        return _V4FigureCost(figures: 1, textRunes: text.runes.length);
+      case MCOImageV4RasterLayer(:final width, :final height):
+        return _V4FigureCost(figures: 1, rasterPixels: width * height);
+      case MCOImageV4Group(:final figures) when recursive:
+        var total = const _V4FigureCost(figures: 1);
+        for (final child in figures) {
+          total = total + _cost(child, true);
+        }
+        return total;
+      default:
+        return const _V4FigureCost(figures: 1);
+    }
+  }
+}
+
+class _V4FigureCost {
+  final int figures;
+  final int pathPoints;
+  final int textRunes;
+  final int rasterPixels;
+
+  const _V4FigureCost({
+    required this.figures,
+    this.pathPoints = 0,
+    this.textRunes = 0,
+    this.rasterPixels = 0,
+  });
+
+  _V4FigureCost operator +(_V4FigureCost other) => _V4FigureCost(
+    figures: figures + other.figures,
+    pathPoints: pathPoints + other.pathPoints,
+    textRunes: textRunes + other.textRunes,
+    rasterPixels: rasterPixels + other.rasterPixels,
+  );
+}
+
 class MCOImageV4Codec {
   static const String textPrefix = 'im4:';
   static const int version = 4;
@@ -480,6 +575,7 @@ class MCOImageV4Codec {
     var currentTextFontSize = MCOImageV4Text.defaultFontSizeFor(width);
     final figures = <MCOImageV4Figure>[];
     final history = <MCOImageV4Figure>[];
+    final budget = _V4DecodeBudget();
 
     void addFigure(MCOImageV4Figure figure) {
       _validateFigure(figure, width, height, paletteProfile, palette.length);
@@ -513,6 +609,7 @@ class MCOImageV4Codec {
           }
           final dx = _zigZagDecode(reader.readBits(xBits + 1));
           final dy = _zigZagDecode(reader.readBits(yBits + 1));
+          budget.chargeCopies(history.last, 1);
           final repeated = history.last
               .translated(dx, dy)
               .withStyle(currentStyle);
@@ -526,6 +623,7 @@ class MCOImageV4Codec {
           final shortBits = _deltaWidths[reader.readBits(2)];
           final dx = _zigZagDecode(reader.readBits(shortBits));
           final dy = _zigZagDecode(reader.readBits(shortBits));
+          budget.chargeCopies(history.last, 1);
           final repeated = history.last
               .translated(dx, dy)
               .withStyle(currentStyle);
@@ -545,6 +643,8 @@ class MCOImageV4Codec {
             localColorFromProfileRef: optionalLocalColorFromProfileRef,
             textAlign: currentTextAlign,
             textFontSize: currentTextFontSize,
+            budget: budget,
+            groupDepth: 0,
           );
           currentStyle = result.style;
           currentTextAlign = result.textAlign ?? currentTextAlign;
@@ -563,6 +663,7 @@ class MCOImageV4Codec {
             yBits: yBits,
             scalarBits: scalarBits,
           );
+          budget.chargeNew(figure);
           addFigure(figure);
       }
     }
@@ -2100,11 +2201,16 @@ class MCOImageV4Codec {
     required int? Function() localColorFromProfileRef,
     required MCOImageV4TextAlign textAlign,
     required int textFontSize,
+    required _V4DecodeBudget budget,
+    required int groupDepth,
   }) {
-    _V4ExtendedReadResult one(MCOImageV4Figure figure) => _V4ExtendedReadResult(
-      style: style,
-      figures: <MCOImageV4Figure>[figure],
-    );
+    _V4ExtendedReadResult one(MCOImageV4Figure figure) {
+      budget.chargeNew(figure);
+      return _V4ExtendedReadResult(
+        style: style,
+        figures: <MCOImageV4Figure>[figure],
+      );
+    }
 
     final subop = reader.readBits(_extBits);
     switch (subop) {
@@ -2262,10 +2368,13 @@ class MCOImageV4Codec {
           dx = _zigZagDecode(reader.readBits(xBits + 1));
           dy = _zigZagDecode(reader.readBits(yBits + 1));
         }
-        return one(
-          history[history.length - distance]
-              .translated(dx, dy)
-              .withStyle(style),
+        final source = history[history.length - distance];
+        budget.chargeCopies(source, 1);
+        return _V4ExtendedReadResult(
+          style: style,
+          figures: <MCOImageV4Figure>[
+            source.translated(dx, dy).withStyle(style),
+          ],
         );
       case _extRepeatColorRun:
         if (history.isEmpty) {
@@ -2287,6 +2396,7 @@ class MCOImageV4Codec {
         }
         final count = reader.readCompactUint() + 2;
         final hasColorChanges = reader.readBit();
+        budget.chargeCopies(history.last, count);
         final figures = <MCOImageV4Figure>[];
         var previous = history.last;
         var currentRunStyle = style;
@@ -2303,17 +2413,16 @@ class MCOImageV4Codec {
         }
         return _V4ExtendedReadResult(style: currentRunStyle, figures: figures);
       case _extDotRun:
-        return _V4ExtendedReadResult(
-          style: style,
-          figures: _readDotRun(
-            reader,
-            style,
-            width: width,
-            height: height,
-            xBits: xBits,
-            yBits: yBits,
-          ),
+        final dots = _readDotRun(
+          reader,
+          style,
+          width: width,
+          height: height,
+          xBits: xBits,
+          yBits: yBits,
         );
+        dots.forEach(budget.chargeNew);
+        return _V4ExtendedReadResult(style: style, figures: dots);
       case _extPathOrthogonal:
         return one(
           _readOrthogonalPath(
@@ -2367,6 +2476,7 @@ class MCOImageV4Codec {
           yBits: yBits,
           scalarBits: scalarBits,
         );
+        budget.chargeNew(textFigure);
         return _V4ExtendedReadResult(
           style: style,
           textAlign: textFigure.align,
@@ -2390,7 +2500,13 @@ class MCOImageV4Codec {
           ),
         );
       case _extGroup:
+        if (groupDepth >= MCOImageV4DecodeLimits.maxGroupDepth) {
+          throw const MCOImageInvalidPayloadException(
+            'MCOimg v4 groups are nested too deeply',
+          );
+        }
         final count = reader.readCompactUint() + 1;
+        budget.chargeGroupNode();
         var nestedStyle = style;
         var nestedTextAlign = textAlign;
         var nestedTextFontSize = textFontSize;
@@ -2434,6 +2550,7 @@ class MCOImageV4Codec {
               }
               final dx = _zigZagDecode(reader.readBits(xBits + 1));
               final dy = _zigZagDecode(reader.readBits(yBits + 1));
+              budget.chargeCopies(nestedHistory.last, 1);
               addNestedFigures(<MCOImageV4Figure>[
                 nestedHistory.last.translated(dx, dy).withStyle(nestedStyle),
               ]);
@@ -2446,6 +2563,7 @@ class MCOImageV4Codec {
               final shortBits = _deltaWidths[reader.readBits(2)];
               final dx = _zigZagDecode(reader.readBits(shortBits));
               final dy = _zigZagDecode(reader.readBits(shortBits));
+              budget.chargeCopies(nestedHistory.last, 1);
               addNestedFigures(<MCOImageV4Figure>[
                 nestedHistory.last.translated(dx, dy).withStyle(nestedStyle),
               ]);
@@ -2464,24 +2582,26 @@ class MCOImageV4Codec {
                 localColorFromProfileRef: localColorFromProfileRef,
                 textAlign: nestedTextAlign,
                 textFontSize: nestedTextFontSize,
+                budget: budget,
+                groupDepth: groupDepth + 1,
               );
               nestedStyle = result.style;
               nestedTextAlign = result.textAlign ?? nestedTextAlign;
               nestedTextFontSize = result.textFontSize ?? nestedTextFontSize;
               addNestedFigures(result.figures);
             default:
-              addNestedFigures(<MCOImageV4Figure>[
-                _readFigure(
-                  nestedOpcode,
-                  reader,
-                  nestedStyle,
-                  width: width,
-                  height: height,
-                  xBits: xBits,
-                  yBits: yBits,
-                  scalarBits: scalarBits,
-                ),
-              ]);
+              final figure = _readFigure(
+                nestedOpcode,
+                reader,
+                nestedStyle,
+                width: width,
+                height: height,
+                xBits: xBits,
+                yBits: yBits,
+                scalarBits: scalarBits,
+              );
+              budget.chargeNew(figure);
+              addNestedFigures(<MCOImageV4Figure>[figure]);
           }
         }
         return _V4ExtendedReadResult(

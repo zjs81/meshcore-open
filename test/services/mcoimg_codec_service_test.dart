@@ -58,18 +58,18 @@ void main() {
   });
 
   group('budget maths', () {
-    test('four-byte name leaves 159 body bytes at 165 limit', () {
+    test('four-byte name leaves 157 body bytes at the 163 limit', () {
       final budget = mcoimgBinaryBudget(senderName: 'Zach');
-      expect(budget.limit, mcoimgSpecChannelDataLimit);
+      expect(budget.limit, mcoimgEffectiveChannelDataLimit);
       expect(budget.namePrefixBytes, 1);
       expect(budget.senderBytes, 4);
-      expect(budget.maxBodyBytes, 159);
+      expect(budget.maxBodyBytes, 157);
     });
 
     test('multibyte UTF-8 name counts actual bytes', () {
       final budget = mcoimgBinaryBudget(senderName: 'Ünïcödé');
       expect(budget.senderBytes, 11);
-      expect(budget.maxBodyBytes, 152);
+      expect(budget.maxBodyBytes, 150);
     });
 
     test('boundary: budget-1, exact, budget+1', () {

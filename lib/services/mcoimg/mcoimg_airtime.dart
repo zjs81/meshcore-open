@@ -1,16 +1,15 @@
 import '../../utils/lora_airtime.dart';
+import 'mcoimg_transport.dart';
 
 /// Estimated on-air size and airtime of ONE MCOimg packet.
 ///
-/// This models the local transmitter occupancy of a single MeshCore packet; it
-/// is not total mesh occupancy and is not a delivery time. When the radio
-/// parameters are missing or invalid [airtime] is null and the UI must show
-/// "unknown" rather than fabricate a value.
+/// This is the local transmitter's time for a single MeshCore packet; it is
+/// not total mesh occupancy and not a delivery time. When the radio parameters
+/// are missing or invalid [airtime] is null and the UI shows "unknown".
 class McoimgAirtimeEstimate {
   final Duration? airtime;
 
-  /// Estimated on-air bytes of the single packet (payload only; MeshCore
-  /// routing/scope overhead is included only when [scopeBytes] is supplied).
+  /// Estimated bytes of the whole packet on air.
   final int wireBytes;
 
   const McoimgAirtimeEstimate({required this.airtime, required this.wireBytes});
@@ -18,42 +17,76 @@ class McoimgAirtimeEstimate {
   bool get hasAirtime => airtime != null;
 }
 
-/// MeshCore per-packet transport overhead that is independent of the payload:
-/// one source-hash and one destination-hash byte plus the two-byte MAC that
-/// wraps the encrypted application region.
-///
-/// These values are NOT derivable from this repository and may drift with
-/// firmware; callers should treat the result as a lower bound and verify on
-/// hardware (see documentation/image-messages.md).
-const int kMcoimgGrpRoutingOverheadBytes = 4;
-
-/// AES-128 block size firmware pads the encrypted application region to.
+/// AES-128 block size the firmware zero-pads the encrypted region to.
 const int _cipherBlockBytes = 16;
+
+/// Two-byte MAC firmware puts in front of the ciphertext (CIPHER_MAC_SIZE).
+const int _macBytes = 2;
+
+/// Packet header byte plus the path-length byte (Packet::writeTo).
+const int _packetHeaderBytes = 2;
+
+/// Transport codes a scoped flood carries (two uint16, Packet::writeTo).
+const int _transportCodeBytes = 4;
+
+/// Name prefix assumed for channel text when the radio name is unknown: the
+/// longest name firmware keeps (31 bytes), as `maxChannelMessageBytes(null)`.
+const int mcoimgUnknownSenderNameBytes = 31;
+
+/// Plaintext firmware encrypts for one MCOimg packet:
+///
+/// - binary channel (`BaseChatMesh::sendGroupData`): `dataType(2) | len(1) |
+///   appPayload`, where [payloadBytes] is the full app payload including the
+///   sender-name prefix;
+/// - channel text (`sendGroupMessage`): `timestamp(4) | flags(1) | name |
+///   ": " | token`;
+/// - direct text (`composeMsgPacket`): `timestamp(4) | flags(1) | token`.
+int mcoimgPacketPlaintextBytes({
+  required McoimgTransportKind transport,
+  required int payloadBytes,
+  int senderNameBytes = mcoimgUnknownSenderNameBytes,
+}) {
+  final payload = payloadBytes < 0 ? 0 : payloadBytes;
+  return switch (transport) {
+    McoimgTransportKind.channelBinary => 3 + payload,
+    McoimgTransportKind.channelText => 5 + senderNameBytes + 2 + payload,
+    McoimgTransportKind.directText => 5 + payload,
+  };
+}
 
 /// Estimates the on-air bytes and airtime of one MCOimg packet.
 ///
-/// [appPayloadBytes] is the application payload carried inside the encrypted
-/// region: `dataType(2) + app payload` for a binary channel image, or the UTF-8
-/// text token length for a text/DM image. [scopeBytes] is the optional
-/// flood-scope/path prefix length, when known.
+/// [payloadBytes] is the full binary app payload (sender-name prefix included)
+/// or the UTF-8 token length. On air the packet is header and path length (2),
+/// transport codes when [scoped] (4), [pathBytes] on a direct route, the
+/// channel hash (1) or destination and source hashes (2 for DMs), the MAC (2)
+/// and the plaintext zero-padded to 16-byte AES blocks.
 McoimgAirtimeEstimate estimateMcoimgPacketAirtime({
-  required int appPayloadBytes,
-  required bool isBinaryChannel,
+  required McoimgTransportKind transport,
+  required int payloadBytes,
+  int senderNameBytes = mcoimgUnknownSenderNameBytes,
+  bool scoped = false,
+  int pathBytes = 0,
   required int? spreadingFactor,
   required int? bandwidthHz,
   required int? codingRate,
-  int scopeBytes = 0,
 }) {
-  // Binary channel GRP_DATA carries a leading 16-bit data type that the text
-  // transports do not.
-  final dataTypeBytes = isBinaryChannel ? 2 : 0;
-  final rawPlaintext = appPayloadBytes + dataTypeBytes;
-  final plaintext = rawPlaintext < 0 ? 0 : rawPlaintext;
+  final plaintext = mcoimgPacketPlaintextBytes(
+    transport: transport,
+    payloadBytes: payloadBytes,
+    senderNameBytes: senderNameBytes,
+  );
   final padded =
       ((plaintext + _cipherBlockBytes - 1) ~/ _cipherBlockBytes) *
       _cipherBlockBytes;
-  final scope = scopeBytes < 0 ? 0 : scopeBytes;
-  final wireBytes = kMcoimgGrpRoutingOverheadBytes + scope + padded;
+  final hashBytes = transport == McoimgTransportKind.directText ? 2 : 1;
+  final wireBytes =
+      _packetHeaderBytes +
+      (scoped ? _transportCodeBytes : 0) +
+      (pathBytes < 0 ? 0 : pathBytes) +
+      hashBytes +
+      _macBytes +
+      padded;
 
   final cr = codingRate == null ? null : normalizeCodingRate(codingRate);
   if (!areLoRaParamsValid(

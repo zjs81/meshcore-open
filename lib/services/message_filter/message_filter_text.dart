@@ -1,5 +1,6 @@
 import '../../models/app_settings.dart' show defaultCyr2LatCharMap;
 import '../../models/message_filter.dart';
+import '../mcoimg/mcoimg_transport.dart';
 
 /// Text helpers shared by the message filter: normalization (so look-alike
 /// characters, accents and invisible characters cannot dodge a rule), rule
@@ -165,11 +166,18 @@ class MessageFilterText {
     return _repeatedChars.hasMatch(_fold(text));
   }
 
-  /// GIF / structured payloads (same check as the channel send path).
+  /// GIF / structured payloads (same check as the channel send path), and
+  /// standalone MCOimg image tokens.
   static bool isStructuredPayload(String text) {
     final trimmed = text.trim();
-    return trimmed.startsWith('g:') || trimmed.startsWith('m:');
+    return trimmed.startsWith('g:') ||
+        trimmed.startsWith('m:') ||
+        isImageToken(text);
   }
+
+  /// True when [text] is a standalone `im3:`/`im4:` image token. Images are
+  /// not prose: only sender rules apply to them.
+  static bool isImageToken(String text) => isMcoimgTextToken(text);
 
   static final Map<String, RegExp> _wholeWordCache = {};
 

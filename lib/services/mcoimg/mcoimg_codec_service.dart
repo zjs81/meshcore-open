@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import '../../helpers/mcoimg/channel_app_data_helper.dart';
@@ -162,29 +163,69 @@ class McoimgCodecService {
 
   // ---- candidate construction --------------------------------------------
 
-  /// Builds a binary-channel candidate from a canonical [body].
+  /// Binary budget for [senderName]; an unknown name assumes the longest name
+  /// firmware keeps, like `maxChannelMessageBytes(null)`.
+  static McoimgBinaryBudget binaryBudgetFor(
+    String? senderName, {
+    int effectiveLimit = mcoimgEffectiveChannelDataLimit,
+  }) {
+    if (senderName == null || senderName.isEmpty) {
+      return McoimgBinaryBudget(
+        limit: effectiveLimit,
+        namePrefixBytes: 1,
+        senderBytes: mcoimgUnknownSenderNameBytes,
+      );
+    }
+    return mcoimgBinaryBudget(
+      senderName: senderName,
+      effectiveLimit: effectiveLimit,
+    );
+  }
+
+  static int _senderNameBytes(String? senderName) {
+    if (senderName == null || senderName.isEmpty) {
+      return mcoimgUnknownSenderNameBytes;
+    }
+    final bytes = utf8.encode(senderName).length;
+    return bytes > mcoimgUnknownSenderNameBytes
+        ? mcoimgUnknownSenderNameBytes
+        : bytes;
+  }
+
+  /// A copy of [body] with packet nonce [nonce]. Both v3 and v4 bodies start
+  /// with the one-byte nonce, outside the compressed image.
+  static Uint8List withNonce(Uint8List body, int nonce) {
+    final copy = Uint8List.fromList(body);
+    copy[0] = nonce & 0xff;
+    return copy;
+  }
+
+  /// Builds a binary-channel candidate from a canonical [body]. A null or
+  /// empty [senderName] is measured against the conservative unknown-name
+  /// budget.
   McoimgEncodingCandidate binaryCandidate({
     required McoimgVersion version,
     required Uint8List body,
-    required String senderName,
+    required String? senderName,
     required int? spreadingFactor,
     required int? bandwidthHz,
     required int? codingRate,
-    int effectiveLimit = mcoimgSpecChannelDataLimit,
+    int effectiveLimit = mcoimgEffectiveChannelDataLimit,
+    bool scoped = false,
     bool equivalent = true,
+    bool flattened = false,
   }) {
     final appPayload = ChannelAppDataHelper.appPayloadWithoutSender(
       subtypeId: mcoimgImageSubtype,
       version: version.number,
       body: body,
     );
-    final budget = mcoimgBinaryBudget(
-      senderName: senderName,
-      effectiveLimit: effectiveLimit,
-    );
+    final budget = binaryBudgetFor(senderName, effectiveLimit: effectiveLimit);
+    final used = budget.usedBytes(body.length);
     final airtime = estimateMcoimgPacketAirtime(
-      appPayloadBytes: appPayload.length,
-      isBinaryChannel: true,
+      transport: McoimgTransportKind.channelBinary,
+      payloadBytes: used,
+      scoped: scoped,
       spreadingFactor: spreadingFactor,
       bandwidthHz: bandwidthHz,
       codingRate: codingRate,
@@ -195,16 +236,19 @@ class McoimgCodecService {
       body: body,
       appPayload: appPayload,
       textToken: null,
-      onTransportSize: budget.usedBytes(body.length),
+      onTransportSize: used,
       budget: budget.limit,
       airtime: airtime.airtime,
       wireBytes: airtime.wireBytes,
       preview: decodeBody(version: version, body: body),
       equivalent: equivalent,
+      flattened: flattened,
     );
   }
 
   /// Builds a text candidate (channel fallback or DM) from a canonical [body].
+  /// [senderName] only affects the channel-text airtime estimate (firmware
+  /// prefixes `"<name>: "`); null assumes the longest name.
   McoimgEncodingCandidate textCandidate({
     required McoimgVersion version,
     required Uint8List body,
@@ -213,14 +257,21 @@ class McoimgCodecService {
     required int? spreadingFactor,
     required int? bandwidthHz,
     required int? codingRate,
+    String? senderName,
+    bool scoped = false,
+    int pathBytes = 0,
     bool equivalent = true,
+    bool flattened = false,
   }) {
     assert(transport.isText);
-    final token = _textTokenFor(version, body);
+    final token = textTokenFor(version, body);
     final tokenBytes = mcoimgTextTokenBytes(token);
     final airtime = estimateMcoimgPacketAirtime(
-      appPayloadBytes: tokenBytes,
-      isBinaryChannel: false,
+      transport: transport,
+      payloadBytes: tokenBytes,
+      senderNameBytes: _senderNameBytes(senderName),
+      scoped: scoped,
+      pathBytes: pathBytes,
       spreadingFactor: spreadingFactor,
       bandwidthHz: bandwidthHz,
       codingRate: codingRate,
@@ -237,102 +288,146 @@ class McoimgCodecService {
       wireBytes: airtime.wireBytes,
       preview: decodeBody(version: version, body: body),
       equivalent: equivalent,
+      flattened: flattened,
     );
   }
 
-  String _textTokenFor(McoimgVersion version, Uint8List body) {
+  /// The exact `im3:`/`im4:` token for [body].
+  String textTokenFor(McoimgVersion version, Uint8List body) {
     return switch (version) {
       McoimgVersion.v3 => MCOImageV3Codec.textFromBody(body),
       McoimgVersion.v4 => _v4.textFromBody(body),
     };
   }
 
-  /// Builds the v3 and v4 candidates for a finished editor [document] on
-  /// [transport]. v3 flattens vector figures away, so it is only marked
-  /// equivalent for pure raster documents; v4 always preserves the document.
+  /// Builds the candidates for a finished editor [document] measured against
+  /// [sendContext].
+  ///
+  /// A pure raster document gets v3 and v4 (the same pixels), both equivalent.
+  /// Any other document (visible lines, shapes or text) gets v4 only; v3 is added just when
+  /// [flattenedV3] (the document flattened to pixels) is given, marked
+  /// [McoimgEncodingCandidate.flattened] so it is never picked automatically.
+  /// A version the codec cannot encode (e.g. v4 with more than 64 colors) is
+  /// left out; an empty list means nothing could be encoded.
   List<McoimgEncodingCandidate> candidatesForDocument({
     required McoimgEditorDocument document,
-    required McoimgTransportKind transport,
-    required String senderName,
-    required int effectiveLimit,
-    required int textBudgetBytes,
-    int? spreadingFactor,
-    int? bandwidthHz,
-    int? codingRate,
+    required McoimgSendContext sendContext,
+    MCOImage? flattenedV3,
     int compressionLevel = mcoImageCompressionLevelHigh,
   }) {
     final candidates = <McoimgEncodingCandidate>[];
-    final v3Body = encodeV3Body(
-      document.toV3Image(),
-      compressionLevel: compressionLevel,
-    );
-    candidates.add(
-      _wrapDocumentCandidate(
-        version: McoimgVersion.v3,
-        body: v3Body,
-        transport: transport,
-        senderName: senderName,
-        effectiveLimit: effectiveLimit,
-        textBudgetBytes: textBudgetBytes,
-        spreadingFactor: spreadingFactor,
-        bandwidthHz: bandwidthHz,
-        codingRate: codingRate,
-        equivalent: !document.hasVectorContent,
+    final pureRaster = document.isPureRaster;
+    final MCOImage? v3Image = pureRaster ? document.toV3Image() : flattenedV3;
+    if (v3Image != null) {
+      final v3Body = _tryEncode(
+        () => encodeV3Body(v3Image, compressionLevel: compressionLevel),
+      );
+      if (v3Body != null) {
+        candidates.add(
+          _wrapDocumentCandidate(
+            version: McoimgVersion.v3,
+            body: v3Body,
+            sendContext: sendContext,
+            equivalent: pureRaster,
+            flattened: !pureRaster,
+          ),
+        );
+      }
+    }
+    final v4Body = _tryEncode(
+      () => encodeV4Body(
+        document.toV4Document(),
+        compressionLevel: compressionLevel,
       ),
     );
-    final v4Body = encodeV4Body(
-      document.toV4Document(),
-      compressionLevel: compressionLevel,
-    );
-    candidates.add(
-      _wrapDocumentCandidate(
-        version: McoimgVersion.v4,
-        body: v4Body,
-        transport: transport,
-        senderName: senderName,
-        effectiveLimit: effectiveLimit,
-        textBudgetBytes: textBudgetBytes,
-        spreadingFactor: spreadingFactor,
-        bandwidthHz: bandwidthHz,
-        codingRate: codingRate,
-      ),
-    );
+    if (v4Body != null) {
+      candidates.add(
+        _wrapDocumentCandidate(
+          version: McoimgVersion.v4,
+          body: v4Body,
+          sendContext: sendContext,
+        ),
+      );
+    }
     return candidates;
   }
+
+  static Uint8List? _tryEncode(Uint8List Function() encode) {
+    try {
+      return encode();
+    } on MCOImageCodecException {
+      return null;
+    } on FormatException {
+      return null;
+    }
+  }
+
+  /// Wraps [body] as a candidate for [sendContext]'s transport.
+  McoimgEncodingCandidate candidateForContext({
+    required McoimgVersion version,
+    required Uint8List body,
+    required McoimgSendContext sendContext,
+    bool equivalent = true,
+    bool flattened = false,
+  }) => _wrapDocumentCandidate(
+    version: version,
+    body: body,
+    sendContext: sendContext,
+    equivalent: equivalent,
+    flattened: flattened,
+  );
 
   McoimgEncodingCandidate _wrapDocumentCandidate({
     required McoimgVersion version,
     required Uint8List body,
-    required McoimgTransportKind transport,
-    required String senderName,
-    required int effectiveLimit,
-    required int textBudgetBytes,
-    required int? spreadingFactor,
-    required int? bandwidthHz,
-    required int? codingRate,
+    required McoimgSendContext sendContext,
     bool equivalent = true,
+    bool flattened = false,
   }) {
-    if (transport.isBinary) {
+    if (sendContext.transport.isBinary) {
       return binaryCandidate(
         version: version,
         body: body,
-        senderName: senderName,
-        effectiveLimit: effectiveLimit,
-        spreadingFactor: spreadingFactor,
-        bandwidthHz: bandwidthHz,
-        codingRate: codingRate,
+        senderName: sendContext.senderName,
+        effectiveLimit: sendContext.binaryLimit,
+        spreadingFactor: sendContext.spreadingFactor,
+        bandwidthHz: sendContext.bandwidthHz,
+        codingRate: sendContext.codingRate,
+        scoped: sendContext.scoped,
         equivalent: equivalent,
+        flattened: flattened,
       );
     }
     return textCandidate(
       version: version,
       body: body,
-      transport: transport,
-      budgetBytes: textBudgetBytes,
-      spreadingFactor: spreadingFactor,
-      bandwidthHz: bandwidthHz,
-      codingRate: codingRate,
+      transport: sendContext.transport,
+      budgetBytes: sendContext.textBudgetBytes,
+      spreadingFactor: sendContext.spreadingFactor,
+      bandwidthHz: sendContext.bandwidthHz,
+      codingRate: sendContext.codingRate,
+      senderName: sendContext.senderName,
+      scoped: sendContext.scoped,
+      pathBytes: sendContext.pathBytes,
       equivalent: equivalent,
+      flattened: flattened,
     );
   }
+}
+
+/// Send-preview order: explicit flatten choices last, then fitting candidates
+/// that decode, then ones that keep the whole drawing, then the smallest,
+/// tie-breaking on v3 for pure raster. The first entry is the automatic
+/// choice.
+int compareMcoimgCandidates(
+  McoimgEncodingCandidate a,
+  McoimgEncodingCandidate b,
+) {
+  if (a.flattened != b.flattened) return a.flattened ? 1 : -1;
+  if (a.canSend != b.canSend) return a.canSend ? -1 : 1;
+  if (a.equivalent != b.equivalent) return a.equivalent ? -1 : 1;
+  final bySize = a.onTransportSize.compareTo(b.onTransportSize);
+  if (bySize != 0) return bySize;
+  if (a.version == b.version) return 0;
+  return a.version == McoimgVersion.v3 ? -1 : 1;
 }

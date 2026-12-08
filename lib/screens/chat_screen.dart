@@ -2045,18 +2045,9 @@ class _MessageBubble extends StatelessWidget {
                                 textToken: message.text,
                                 isOutgoing: isOutgoing,
                                 maxSize: 200,
-                                onOpenFullScreen: () => showDialog<void>(
-                                  context: context,
-                                  builder: (context) => Dialog(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(12),
-                                      child: McoimgMessageBubble(
-                                        textToken: message.text,
-                                        maxSize: 320,
-                                      ),
-                                    ),
-                                  ),
-                                ),
+                                title: isOutgoing ? null : senderName,
+                                textScale: textScale,
+                                metaColor: metaColor,
                               )
                             else if (urlImagesEnabled)
                               MessageUrlImageFutureBuilder(

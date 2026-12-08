@@ -87,11 +87,7 @@ class SqliteHistoryStore extends HistoryStore {
       if (value is! String || value.isEmpty) continue;
       try {
         final decoded = jsonDecode(value);
-        if (HistoryStore.isSequenceKey(key)
-            ? decoded is! List
-            : decoded is! Map) {
-          continue;
-        }
+        if (_expectsList(key) ? decoded is! List : decoded is! Map) continue;
       } on FormatException {
         appLogger.warn('Leaving unreadable history $key in preferences');
         continue;
@@ -136,9 +132,14 @@ class SqliteHistoryStore extends HistoryStore {
       } on FormatException {
         continue;
       }
-      if (sequence ? decoded is! List : decoded is! Map) continue;
+      if (_expectsList(key) ? decoded is! List : decoded is! Map) continue;
       if ((await _header(key)).isEmpty) {
         await setString(key, value);
+      } else if (HistoryStore.isListValueKey(key)) {
+        await setString(
+          key,
+          _mergeListValue(await getString(key), decoded as List),
+        );
       } else if (sequence) {
         final merged = await readEntries(key);
         final positions = {
@@ -160,6 +161,37 @@ class SqliteHistoryStore extends HistoryStore {
         throw StateError('Could not finish merging fallback histories');
       }
     }
+  }
+
+  static bool _expectsList(String key) =>
+      HistoryStore.isSequenceKey(key) || HistoryStore.isListValueKey(key);
+
+  /// Rows of a whole-list history ([HistoryStore.isListValueKey]) from both
+  /// runs, one per `id` (the fallback run's copy wins), oldest first.
+  static String _mergeListValue(String? stored, List<Object?> fallback) {
+    Object? decoded;
+    try {
+      decoded = stored == null ? null : jsonDecode(stored);
+    } on FormatException {
+      decoded = null;
+    }
+    final rows = <String, Object?>{};
+    String idOf(Object? row) {
+      final id = row is Map ? row['id'] : null;
+      return id is String && id.isNotEmpty ? 'id:$id' : jsonEncode(row);
+    }
+
+    for (final row in [if (decoded is List) ...decoded, ...fallback]) {
+      rows[idOf(row)] = row;
+    }
+    int timeOf(Object? row) {
+      final time = row is Map ? row['timestamp'] : null;
+      return time is int ? time : 0;
+    }
+
+    final merged = rows.values.toList();
+    mergeSort(merged, compare: (a, b) => timeOf(a).compareTo(timeOf(b)));
+    return jsonEncode(merged);
   }
 
   static String _entryId(String entry) {
