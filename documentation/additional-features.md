@@ -227,11 +227,12 @@ An emoji picker inline with common reactions. Selected reactions appear below th
 ## Linkification
 
 ### What It Does
-URLs and `meshcore://` URIs in received messages are automatically detected and rendered as tappable links.
+URLs and `meshcore://` URIs in received messages are automatically detected and rendered as tappable links. A hashtag such as `#testing` uses the same link style. Tapping it opens that hashtag channel, or asks you to join it. See [Hashtags](channels.md#message-display).
 
 ### How It Works
 - Powered by the `flutter_linkify` package via `link_handler.dart`
 - Tapping a URL opens the system browser; tapping a `meshcore://` URI imports the contact
+- Tapping a hashtag joins a public hashtag channel, or a community hashtag when the message is in a community channel. The key is the same one **Join a Hashtag Channel** derives. A `#` inside a URL is left as part of the link.
 
 ---
 

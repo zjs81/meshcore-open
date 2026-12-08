@@ -8448,6 +8448,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareContact_info => '要与某人直接聊天，双方的联系人中都必须有对方。';
 
   @override
+  String chat_joinHashtagTitle(String tag) {
+    return '加入 #$tag？';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody => '这将添加一个公开标签频道。任何人都可以加入。';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return '这将为$community添加一个社区标签频道。只有该社区的成员可以加入。';
+  }
+
+  @override
+  String get chat_joinHashtagAction => '加入';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return '无法加入 #$tag';
+  }
+
+  @override
   String get mention_suggestions => '提及建议';
 
   @override

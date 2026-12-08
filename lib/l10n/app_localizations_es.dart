@@ -9000,6 +9000,28 @@ class AppLocalizationsEs extends AppLocalizations {
       'Para chatear directamente con alguien, esa persona debe tenerte en sus contactos y tú debes tenerla en los tuyos.';
 
   @override
+  String chat_joinHashtagTitle(String tag) {
+    return '¿Unirse a #$tag?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'Esto añade un canal de hashtag público. Cualquiera puede unirse.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'Esto añade un canal de hashtag de la comunidad $community. Solo los miembros de esa comunidad pueden unirse.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Unirse';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'No se pudo unir a #$tag';
+  }
+
+  @override
   String get mention_suggestions => 'Sugerencias de mención';
 
   @override

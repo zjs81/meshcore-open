@@ -9053,6 +9053,28 @@ class AppLocalizationsRu extends AppLocalizations {
       'Чтобы общаться с кем-то напрямую, вы должны быть в контактах друг у друга.';
 
   @override
+  String chat_joinHashtagTitle(String tag) {
+    return 'Присоединиться к #$tag?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'Будет добавлен публичный хэштег-канал. Присоединиться может кто угодно.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'Будет добавлен хэштег-канал сообщества $community. Присоединиться могут только его участники.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Войти';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Не удалось присоединиться к #$tag';
+  }
+
+  @override
   String get mention_suggestions => 'Подсказки упоминаний';
 
   @override

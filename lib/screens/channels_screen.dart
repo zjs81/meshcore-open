@@ -34,8 +34,10 @@ import '../widgets/qr_code_display.dart';
 import '../widgets/quick_switch_bar.dart';
 import '../widgets/sync_progress_overlay.dart';
 import '../widgets/unread_badge.dart';
+import '../helpers/channel_slots.dart';
 import '../helpers/contact_share_message.dart';
 import '../helpers/gif_helper.dart';
+import '../helpers/hashtag_channel.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../helpers/utf8_length_limiter.dart';
 import 'bookmarks_screen.dart';
@@ -1424,39 +1426,45 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                                       connector,
                                     );
                                     if (nextIndex == null) return;
-                                    final String channelName;
-
-                                    final Uint8List psk;
-                                    if (isRegularHashtag) {
-                                      channelName = '#$hashtag';
-                                      // Regular hashtag - public derivation using SHA256
-                                      psk = Channel.derivePskFromHashtag(
-                                        hashtag,
+                                    if (!isRegularHashtag &&
+                                        selectedCommunity == null) {
+                                      showDismissibleSnackBar(
+                                        sheetContext,
+                                        content: Text(
+                                          sheetContext
+                                              .l10n
+                                              .community_selectCommunity,
+                                        ),
                                       );
-                                    } else {
-                                      // Community hashtag - HMAC derivation from community secret
-                                      if (selectedCommunity == null) {
-                                        showDismissibleSnackBar(
-                                          sheetContext,
-                                          content: Text(
-                                            sheetContext
-                                                .l10n
-                                                .community_selectCommunity,
-                                          ),
-                                        );
-                                        return;
-                                      }
-                                      channelName =
-                                          '${selectedCommunity!.name} #$hashtag';
-                                      psk = selectedCommunity!
-                                          .deriveCommunityHashtagPsk(hashtag);
+                                      return;
+                                    }
+                                    final spec = HashtagChannelSpec.fromTag(
+                                      hashtag,
+                                      community: isRegularHashtag
+                                          ? null
+                                          : selectedCommunity,
+                                    );
+                                    if (spec == null) {
+                                      showDismissibleSnackBar(
+                                        context,
+                                        content: Text(
+                                          sheetContext
+                                              .l10n
+                                              .channels_enterChannelName,
+                                        ),
+                                      );
+                                      return;
+                                    }
+                                    if (!isRegularHashtag) {
                                       // Track in community's hashtag list
                                       await _communityStore.addHashtagChannel(
                                         selectedCommunity!.id,
-                                        hashtag,
+                                        spec.tag,
                                       );
                                       _loadCommunities();
                                     }
+                                    final channelName = spec.name;
+                                    final psk = spec.psk;
 
                                     if (sheetContext.mounted) {
                                       Navigator.pop(sheetContext);
@@ -1759,33 +1767,11 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     );
   }
 
-  /// Picks a free channel slot at the moment the user commits, or shows why
-  /// none can be used. Slots are only trusted after a complete channel sync:
-  /// while syncing, a slot that hasn't been fetched yet looks empty and
-  /// writing to it would overwrite the channel stored on the radio.
   int? _resolveFreeChannelSlot(
     BuildContext context,
     MeshCoreConnector connector,
   ) {
-    if (connector.isSyncingChannels || !connector.hasLoadedChannels) {
-      showDismissibleSnackBar(
-        context,
-        content: Text(context.l10n.channels_waitForSync),
-      );
-      return null;
-    }
-    final index = _findNextAvailableIndex(
-      connector.channels,
-      connector.maxChannels,
-      connector.unconfirmedChannelSlots,
-    );
-    if (index == null) {
-      showDismissibleSnackBar(
-        context,
-        content: Text(context.l10n.channels_noFreeSlots),
-      );
-    }
-    return index;
+    return resolveFreeChannelSlot(context, connector);
   }
 
   void _addPublicChannel(BuildContext context, MeshCoreConnector connector) {
@@ -1798,18 +1784,6 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
       context,
       content: Text(context.l10n.channels_publicChannelAdded),
     );
-  }
-
-  int? _findNextAvailableIndex(
-    List<Channel> channels,
-    int maxChannels,
-    Set<int> unconfirmedSlots,
-  ) {
-    final usedIndices = {...channels.map((c) => c.index), ...unconfirmedSlots};
-    for (int i = 0; i < maxChannels; i++) {
-      if (!usedIndices.contains(i)) return i;
-    }
-    return null;
   }
 
   void _showManageCommunitiesDialog(BuildContext context) {
