@@ -1872,6 +1872,8 @@
   "qr_cameraUnavailableTitle": "Câmara indisponível",
   "qr_cameraUnavailableDesktop": "A app não pode usar a câmara no Windows e no Linux. Em alternativa, leia um código QR a partir de uma imagem.",
   "qr_cameraStartFailed": "Falha ao iniciar a câmara.\n{details}",
+  "qr_flash": "Flash",
+  "qr_switchCamera": "Mudar de câmara",
   "imageMessages_downloadFailedWithError": "Não foi possível transferir o modelo de imagem: {error}",
   "map_nodeId": "ID",
   "map_markerHideHint": "Esconder: escondido até sair do mapa.",

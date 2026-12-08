@@ -3180,6 +3180,8 @@
   "qr_cameraUnavailableTitle": "Kameran är inte tillgänglig",
   "qr_cameraUnavailableDesktop": "Appen kan inte använda kameran på Windows och Linux. Skanna en QR-kod från en bild i stället.",
   "qr_cameraStartFailed": "Det gick inte att starta kameran.\n{details}",
+  "qr_flash": "Blixt",
+  "qr_switchCamera": "Byt kamera",
   "imageMessages_downloadFailedWithError": "Bildmodellen kunde inte laddas ned: {error}",
   "map_nodeId": "ID",
   "map_markerHideHint": "Dölj: dold tills du lämnar kartan.",

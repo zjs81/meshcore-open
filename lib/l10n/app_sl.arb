@@ -3186,6 +3186,8 @@
   "qr_cameraUnavailableTitle": "Kamera ni na voljo",
   "qr_cameraUnavailableDesktop": "Aplikacija v sistemih Windows in Linux ne more uporabljati kamere. Namesto tega skenirajte kodo QR iz slike.",
   "qr_cameraStartFailed": "Kamere ni bilo mogoče zagnati.\n{details}",
+  "qr_flash": "Bliskavica",
+  "qr_switchCamera": "Preklopi kamero",
   "imageMessages_downloadFailedWithError": "Slikovnega modela ni bilo mogoče prenesti: {error}",
   "map_nodeId": "ID",
   "map_markerHideHint": "Skrij: skrito, dokler ne zapustite zemljevida.",

@@ -7128,6 +7128,12 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get qr_flash => 'Lampa błyskowa';
+
+  @override
+  String get qr_switchCamera => 'Przełącz aparat';
+
+  @override
   String imageMessages_downloadFailedWithError(String error) {
     return 'Nie udało się pobrać modelu obrazów: $error';
   }

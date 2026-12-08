@@ -3201,6 +3201,8 @@
   "qr_cameraUnavailableTitle": "Camera niet beschikbaar",
   "qr_cameraUnavailableDesktop": "De app kan de camera niet gebruiken op Windows en Linux. Scan in plaats daarvan een QR-code uit een afbeelding.",
   "qr_cameraStartFailed": "Kan de camera niet starten.\n{details}",
+  "qr_flash": "Flitser",
+  "qr_switchCamera": "Camera wisselen",
   "imageMessages_downloadFailedWithError": "Het afbeeldingsmodel kon niet worden gedownload: {error}",
   "map_nodeId": "ID",
   "map_markerHideHint": "Verbergen: verborgen totdat je de kaart verlaat.",

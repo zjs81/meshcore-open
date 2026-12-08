@@ -6748,6 +6748,12 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get qr_flash => 'フラッシュ';
+
+  @override
+  String get qr_switchCamera => 'カメラを切り替え';
+
+  @override
   String imageMessages_downloadFailedWithError(String error) {
     return '画像モデルをダウンロードできませんでした：$error';
   }

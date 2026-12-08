@@ -7061,6 +7061,12 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get qr_flash => 'Vaku';
+
+  @override
+  String get qr_switchCamera => 'Kamera váltása';
+
+  @override
   String imageMessages_downloadFailedWithError(String error) {
     return 'A képmodell letöltése sikertelen: $error';
   }

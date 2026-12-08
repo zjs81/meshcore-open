@@ -3333,6 +3333,8 @@
   "qr_cameraUnavailableTitle": "Aparat niedostępny",
   "qr_cameraUnavailableDesktop": "Aplikacja nie może używać aparatu w systemach Windows i Linux. Zamiast tego zeskanuj kod QR z obrazu.",
   "qr_cameraStartFailed": "Nie udało się uruchomić aparatu.\n{details}",
+  "qr_flash": "Lampa błyskowa",
+  "qr_switchCamera": "Przełącz aparat",
   "imageMessages_downloadFailedWithError": "Nie udało się pobrać modelu obrazów: {error}",
   "map_nodeId": "ID",
   "map_markerHideHint": "Ukryj: ukryty do czasu opuszczenia mapy.",

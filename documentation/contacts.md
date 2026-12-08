@@ -153,6 +153,8 @@ How each platform reads QR codes:
 
 The scanner plugin has no camera or picture reader on Windows and Linux, and no picture reader on web, so those platforms decode the picture's pixels with the zxing2 package. Large photos are scaled down to 1600 pixels on the longest side first.
 
+The flash button shows only for a camera with a flash, so not on web, on Macs or with most front cameras.
+
 ## Contact Sharing Format
 
 Contacts are shared using the `meshcore://` URI scheme:

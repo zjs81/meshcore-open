@@ -3319,6 +3319,8 @@
   "qr_cameraUnavailableTitle": "Fotocamera non disponibile",
   "qr_cameraUnavailableDesktop": "L'app non può usare la fotocamera su Windows e Linux. Scansiona invece un codice QR da un'immagine.",
   "qr_cameraStartFailed": "Avvio della fotocamera non riuscito.\n{details}",
+  "qr_flash": "Flash",
+  "qr_switchCamera": "Cambia fotocamera",
   "imageMessages_downloadFailedWithError": "Impossibile scaricare il modello di immagine: {error}",
   "map_nodeId": "ID",
   "map_markerHideHint": "Nascondi: resta nascosto finché non lasci la mappa.",

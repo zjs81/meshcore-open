@@ -7085,6 +7085,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get qr_flash => 'Blitz';
+
+  @override
+  String get qr_switchCamera => 'Kamera wechseln';
+
+  @override
   String imageMessages_downloadFailedWithError(String error) {
     return 'Das Bildmodell konnte nicht heruntergeladen werden: $error';
   }

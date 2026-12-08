@@ -7113,6 +7113,12 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get qr_flash => 'Спалах';
+
+  @override
+  String get qr_switchCamera => 'Перемкнути камеру';
+
+  @override
   String imageMessages_downloadFailedWithError(String error) {
     return 'Не вдалося завантажити модель зображень: $error';
   }

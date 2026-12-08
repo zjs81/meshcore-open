@@ -7065,6 +7065,12 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get qr_flash => 'Flash';
+
+  @override
+  String get qr_switchCamera => 'Alternar câmera';
+
+  @override
   String imageMessages_downloadFailedWithError(String error) {
     return 'Não foi possível baixar o modelo de imagem: $error';
   }
@@ -16024,6 +16030,12 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String qr_cameraStartFailed(String details) {
     return 'Falha ao iniciar a câmara.\n$details';
   }
+
+  @override
+  String get qr_flash => 'Flash';
+
+  @override
+  String get qr_switchCamera => 'Mudar de câmara';
 
   @override
   String imageMessages_downloadFailedWithError(String error) {

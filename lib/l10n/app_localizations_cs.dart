@@ -7066,6 +7066,12 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get qr_flash => 'Blesk';
+
+  @override
+  String get qr_switchCamera => 'Přepnout kameru';
+
+  @override
   String imageMessages_downloadFailedWithError(String error) {
     return 'Model obrázků se nepodařilo stáhnout: $error';
   }

@@ -11795,6 +11795,18 @@ abstract class AppLocalizations {
   /// **'Failed to start camera.\n{details}'**
   String qr_cameraStartFailed(String details);
 
+  /// QR scanner: tooltip and screen-reader name of the camera flash (torch) button
+  ///
+  /// In en, this message translates to:
+  /// **'Flash'**
+  String get qr_flash;
+
+  /// QR scanner: tooltip and screen-reader name of the button that switches between the front and back camera
+  ///
+  /// In en, this message translates to:
+  /// **'Switch camera'**
+  String get qr_switchCamera;
+
   /// No description provided for @imageMessages_downloadFailedWithError.
   ///
   /// In en, this message translates to:
