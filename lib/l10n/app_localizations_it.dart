@@ -7081,6 +7081,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get qr_flash => 'Flash';
+
+  @override
+  String get qr_switchCamera => 'Cambia fotocamera';
+
+  @override
   String imageMessages_downloadFailedWithError(String error) {
     return 'Impossibile scaricare il modello di immagine: $error';
   }

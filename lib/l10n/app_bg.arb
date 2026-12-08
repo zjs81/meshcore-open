@@ -3300,6 +3300,8 @@
   "qr_cameraUnavailableTitle": "Камерата не е налична",
   "qr_cameraUnavailableDesktop": "Приложението не може да използва камерата в Windows и Linux. Вместо това сканирайте QR код от изображение.",
   "qr_cameraStartFailed": "Камерата не можа да се стартира.\n{details}",
+  "qr_flash": "Светкавица",
+  "qr_switchCamera": "Превключване на камерата",
   "imageMessages_downloadFailedWithError": "Моделът за изображения не можа да се изтегли: {error}",
   "map_nodeId": "ID",
   "map_markerHideHint": "Скриване: скрит, докато не напуснете картата.",

@@ -474,39 +474,52 @@ class _QrScannerWidgetState extends State<QrScannerWidget>
   }
 
   Widget _buildControls(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        if (widget.showFlashButton)
-          ValueListenableBuilder(
-            valueListenable: _controller,
-            builder: (context, state, child) {
-              return IconButton.filled(
-                onPressed: () => _controller.toggleTorch(),
+    return ValueListenableBuilder(
+      valueListenable: _controller,
+      builder: (context, state, child) {
+        // The controller throws until the camera has started. Web, Mac and
+        // most front cameras report no torch.
+        final showFlash =
+            widget.showFlashButton &&
+            state.torchState != TorchState.unavailable;
+        final showSwitch =
+            widget.showCameraSwitchButton &&
+            state.isInitialized &&
+            state.error == null;
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (showFlash)
+              IconButton.filled(
+                tooltip: context.l10n.qr_flash,
+                onPressed: state.isRunning ? _controller.toggleTorch : null,
                 icon: Icon(
                   state.torchState == TorchState.on
                       ? Icons.flash_on
                       : Icons.flash_off,
                 ),
                 style: _controlStyle,
-              );
-            },
-          ),
-        if (widget.showFlashButton && widget.showCameraSwitchButton)
-          const SizedBox(width: 24),
-        if (widget.showCameraSwitchButton)
-          IconButton.filled(
-            onPressed: () => _controller.switchCamera(),
-            icon: const Icon(Icons.cameraswitch),
-            style: _controlStyle,
-          ),
-      ],
+              ),
+            if (showFlash && showSwitch) const SizedBox(width: 24),
+            if (showSwitch)
+              IconButton.filled(
+                tooltip: context.l10n.qr_switchCamera,
+                // Disabled while the camera is stopped or restarting.
+                onPressed: state.isRunning ? _controller.switchCamera : null,
+                icon: const Icon(Icons.cameraswitch),
+                style: _controlStyle,
+              ),
+          ],
+        );
+      },
     );
   }
 
   static final ButtonStyle _controlStyle = IconButton.styleFrom(
     backgroundColor: MeshPalette.bg.withValues(alpha: 0.7),
     foregroundColor: MeshPalette.ink,
+    disabledBackgroundColor: MeshPalette.bg.withValues(alpha: 0.7),
+    disabledForegroundColor: MeshPalette.ink4,
     minimumSize: const Size(56, 56),
     iconSize: 28,
   );

@@ -7009,6 +7009,12 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get qr_flash => 'Blixt';
+
+  @override
+  String get qr_switchCamera => 'Byt kamera';
+
+  @override
   String imageMessages_downloadFailedWithError(String error) {
     return 'Bildmodellen kunde inte laddas ned: $error';
   }

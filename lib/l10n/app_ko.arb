@@ -3319,6 +3319,8 @@
   "qr_cameraUnavailableTitle": "카메라를 사용할 수 없음",
   "qr_cameraUnavailableDesktop": "Windows와 Linux에서는 앱이 카메라를 사용할 수 없습니다. 대신 이미지에서 QR 코드를 스캔하세요.",
   "qr_cameraStartFailed": "카메라를 시작하지 못했습니다.\n{details}",
+  "qr_flash": "플래시",
+  "qr_switchCamera": "카메라 전환",
   "imageMessages_downloadFailedWithError": "이미지 모델을 다운로드하지 못했습니다: {error}",
   "map_nodeId": "ID",
   "map_markerHideHint": "숨기기: 지도를 벗어날 때까지 숨겨집니다.",

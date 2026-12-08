@@ -6602,6 +6602,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get qr_flash => '闪光灯';
+
+  @override
+  String get qr_switchCamera => '切换相机';
+
+  @override
   String imageMessages_downloadFailedWithError(String error) {
     return '无法下载图像模型：$error';
   }

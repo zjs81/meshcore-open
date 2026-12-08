@@ -6759,6 +6759,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get qr_flash => '플래시';
+
+  @override
+  String get qr_switchCamera => '카메라 전환';
+
+  @override
   String imageMessages_downloadFailedWithError(String error) {
     return '이미지 모델을 다운로드하지 못했습니다: $error';
   }

@@ -3573,6 +3573,8 @@
       }
     }
   },
+  "qr_flash": "Blesk",
+  "qr_switchCamera": "Přepnout kameru",
   "imageMessages_downloadFailedWithError": "Model obrázků se nepodařilo stáhnout: {error}",
   "@imageMessages_downloadFailedWithError": {
     "placeholders": {

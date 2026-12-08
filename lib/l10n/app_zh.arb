@@ -3190,6 +3190,8 @@
   "qr_cameraUnavailableTitle": "相机不可用",
   "qr_cameraUnavailableDesktop": "在 Windows 和 Linux 上，应用无法使用相机。请改为从图片中扫描二维码。",
   "qr_cameraStartFailed": "无法启动相机。\n{details}",
+  "qr_flash": "闪光灯",
+  "qr_switchCamera": "切换相机",
   "imageMessages_downloadFailedWithError": "无法下载图像模型：{error}",
   "map_nodeId": "ID",
   "map_markerHideHint": "隐藏:离开地图前保持隐藏。",

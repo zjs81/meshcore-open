@@ -3280,6 +3280,8 @@
   "qr_cameraUnavailableTitle": "Камера недоступна",
   "qr_cameraUnavailableDesktop": "Застосунок не може використовувати камеру у Windows і Linux. Натомість відскануйте QR-код із зображення.",
   "qr_cameraStartFailed": "Не вдалося запустити камеру.\n{details}",
+  "qr_flash": "Спалах",
+  "qr_switchCamera": "Перемкнути камеру",
   "imageMessages_downloadFailedWithError": "Не вдалося завантажити модель зображень: {error}",
   "map_nodeId": "ID",
   "map_markerHideHint": "Приховати: маркер буде прихований, доки ви не покинете карту.",

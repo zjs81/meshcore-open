@@ -7040,6 +7040,12 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get qr_flash => 'Flitser';
+
+  @override
+  String get qr_switchCamera => 'Camera wisselen';
+
+  @override
   String imageMessages_downloadFailedWithError(String error) {
     return 'Het afbeeldingsmodel kon niet worden gedownload: $error';
   }

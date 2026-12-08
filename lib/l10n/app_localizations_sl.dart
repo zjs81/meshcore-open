@@ -7066,6 +7066,12 @@ class AppLocalizationsSl extends AppLocalizations {
   }
 
   @override
+  String get qr_flash => 'Bliskavica';
+
+  @override
+  String get qr_switchCamera => 'Preklopi kamero';
+
+  @override
   String imageMessages_downloadFailedWithError(String error) {
     return 'Slikovnega modela ni bilo mogoče prenesti: $error';
   }

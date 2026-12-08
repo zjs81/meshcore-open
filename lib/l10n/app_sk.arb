@@ -3322,6 +3322,8 @@
   "qr_cameraUnavailableTitle": "Kamera nie je k dispozícii",
   "qr_cameraUnavailableDesktop": "Aplikácia nemôže v systémoch Windows a Linux používať kameru. Namiesto toho naskenujte QR kód z obrázka.",
   "qr_cameraStartFailed": "Kameru sa nepodarilo spustiť.\n{details}",
+  "qr_flash": "Blesk",
+  "qr_switchCamera": "Prepnúť kameru",
   "imageMessages_downloadFailedWithError": "Model obrázkov sa nepodarilo stiahnuť: {error}",
   "map_nodeId": "ID",
   "map_markerHideHint": "Skryť: značka zostane skrytá, kým neopustíte mapu.",

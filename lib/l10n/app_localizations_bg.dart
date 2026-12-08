@@ -7073,6 +7073,12 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String get qr_flash => 'Светкавица';
+
+  @override
+  String get qr_switchCamera => 'Превключване на камерата';
+
+  @override
   String imageMessages_downloadFailedWithError(String error) {
     return 'Моделът за изображения не можа да се изтегли: $error';
   }

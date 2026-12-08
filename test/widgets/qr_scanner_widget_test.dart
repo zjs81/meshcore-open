@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -88,6 +89,83 @@ Widget _app(Widget home) {
       home: home,
     ),
   );
+}
+
+/// Camera that starts only when the test calls [finishStart].
+class _FakeCamera extends MobileScannerPlatform {
+  final starts = <Completer<MobileScannerViewAttributes>>[];
+  final torch = StreamController<TorchState>.broadcast(sync: true);
+  int torchToggles = 0;
+
+  @override
+  Stream<BarcodeCapture?> get barcodesStream => const Stream.empty();
+
+  @override
+  Stream<TorchState> get torchStateStream => torch.stream;
+
+  @override
+  Stream<double> get zoomScaleStateStream => const Stream.empty();
+
+  @override
+  Widget buildCameraView() => const SizedBox();
+
+  @override
+  Future<MobileScannerViewAttributes> start(StartOptions startOptions) {
+    final start = Completer<MobileScannerViewAttributes>();
+    starts.add(start);
+    return start.future;
+  }
+
+  @override
+  Future<void> stop() async {}
+
+  @override
+  Future<void> toggleTorch() async => torchToggles++;
+
+  @override
+  Future<void> updateScanWindow(Rect? window) async {}
+
+  @override
+  Future<void> dispose() async {}
+
+  void finishStart(
+    TorchState torch, {
+    CameraFacing facing = CameraFacing.back,
+  }) {
+    starts.last.complete(
+      MobileScannerViewAttributes(
+        cameraDirection: facing,
+        currentTorchMode: torch,
+        size: const Size(640, 480),
+      ),
+    );
+  }
+}
+
+/// Shows the scanner on [camera]; every start still pending at the end of
+/// the test is finished, as the controller's camera lock is shared.
+Future<void> _pumpScanner(WidgetTester tester, _FakeCamera camera) async {
+  final original = MobileScannerPlatform.instance;
+  MobileScannerPlatform.instance = camera;
+  addTearDown(() {
+    for (final start in camera.starts) {
+      if (!start.isCompleted) {
+        start.complete(
+          const MobileScannerViewAttributes(
+            cameraDirection: CameraFacing.back,
+            currentTorchMode: TorchState.off,
+            size: Size.zero,
+          ),
+        );
+      }
+    }
+    MobileScannerController.resetPlatformSessionOwner();
+    MobileScannerPlatform.instance = original;
+  });
+  await tester.pumpWidget(
+    _app(Scaffold(body: QrScannerWidget(onScanned: (_) {}))),
+  );
+  await tester.pump();
 }
 
 void main() {
@@ -326,6 +404,100 @@ void main() {
 
       expect(find.byType(MobileScanner), findsOneWidget);
       expect(find.text(_l10n.qr_cameraUnavailableTitle), findsNothing);
+      debugDefaultTargetPlatformOverride = null;
+    });
+  });
+
+  group('camera buttons', () {
+    testWidgets('show no button before the camera starts', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      final camera = _FakeCamera();
+      await _pumpScanner(tester, camera);
+
+      expect(find.byType(IconButton), findsNothing);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    testWidgets('Flash waits for the camera to start', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      final camera = _FakeCamera();
+      await _pumpScanner(tester, camera);
+      // Android sends the torch state before the start result.
+      camera.torch.add(TorchState.off);
+      await tester.pump();
+      await tester.tap(find.byTooltip(_l10n.qr_flash));
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      expect(camera.torchToggles, 0);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    testWidgets('show no button after the camera fails to start', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      final camera = _FakeCamera();
+      await _pumpScanner(tester, camera);
+      camera.starts.last.completeError(
+        const MobileScannerException(
+          errorCode: MobileScannerErrorCode.permissionDenied,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text(_l10n.qr_cameraPermissionDenied), findsOneWidget);
+      expect(find.byType(IconButton), findsNothing);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    testWidgets('show Flash and Switch camera on a camera with a flash', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      final camera = _FakeCamera();
+      await _pumpScanner(tester, camera);
+      camera.finishStart(TorchState.off);
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip(_l10n.qr_flash));
+      await tester.pumpAndSettle();
+      expect(camera.torchToggles, 1);
+      expect(find.byTooltip(_l10n.qr_switchCamera), findsOneWidget);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    testWidgets('web shows Switch camera but no Flash', (tester) async {
+      PlatformInfo.debugIsWebOverride = true;
+      addTearDown(() => PlatformInfo.debugIsWebOverride = null);
+      final camera = _FakeCamera();
+      await _pumpScanner(tester, camera);
+      camera.finishStart(TorchState.unavailable, facing: CameraFacing.unknown);
+      await tester.pumpAndSettle();
+
+      expect(find.byTooltip(_l10n.qr_flash), findsNothing);
+      expect(find.byTooltip(_l10n.qr_switchCamera), findsOneWidget);
+    });
+
+    testWidgets('Switch camera waits for the camera to restart', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      final camera = _FakeCamera();
+      await _pumpScanner(tester, camera);
+      camera.finishStart(TorchState.off);
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip(_l10n.qr_switchCamera));
+      await tester.pumpAndSettle();
+      expect(camera.starts, hasLength(2));
+      await tester.tap(find.byTooltip(_l10n.qr_switchCamera));
+      await tester.pumpAndSettle();
+      camera.finishStart(TorchState.unavailable, facing: CameraFacing.front);
+      await tester.pumpAndSettle();
+
+      expect(camera.starts, hasLength(2));
+      expect(tester.takeException(), isNull);
       debugDefaultTargetPlatformOverride = null;
     });
   });

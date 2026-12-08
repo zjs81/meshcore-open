@@ -3319,6 +3319,8 @@
   "qr_cameraUnavailableTitle": "カメラを利用できません",
   "qr_cameraUnavailableDesktop": "WindowsとLinuxではアプリからカメラを使用できません。代わりに画像からQRコードをスキャンしてください。",
   "qr_cameraStartFailed": "カメラを起動できませんでした。\n{details}",
+  "qr_flash": "フラッシュ",
+  "qr_switchCamera": "カメラを切り替え",
   "imageMessages_downloadFailedWithError": "画像モデルをダウンロードできませんでした：{error}",
   "map_nodeId": "ID",
   "map_markerHideHint": "非表示:マップを離れるまで非表示になります。",
