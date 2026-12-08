@@ -469,7 +469,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
         },
         onLongPress: () =>
             _showChannelActions(this.context, connector, channel),
-        onSecondaryTap: PlatformInfo.isDesktop
+        onSecondaryTap: PlatformInfo.usesDesktopInput
             ? () => _showChannelActions(this.context, connector, channel)
             : null,
         child: Row(

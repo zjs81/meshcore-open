@@ -111,7 +111,7 @@ A live QR scanner view with instruction text overlay. The picture button in the 
 ## Channel Message Path Viewing
 
 ### How to Access
-In a channel chat, long-press a message (or right-click on desktop) and choose Path.
+In a channel chat, long-press a message (or right-click in a desktop app or desktop browser) and choose Path.
 
 ### What the User Sees
 - Summary card: sender, time, repeat count, path type, observed hops, and region when known (see [Regions](regions.md))
@@ -131,7 +131,7 @@ In a channel chat, long-press a message (or right-click on desktop) and choose P
 **Access**: Settings → BLE Debug Log
 
 Two views:
-- **Frames**: Each BLE frame with direction, description, hex preview, timestamp. Long-press to copy hex.
+- **Frames**: Each BLE frame with direction, description, hex preview, timestamp. Tap, long-press or right-click to copy hex.
 - **Raw Log RX**: Decoded LoRa packets with route type, payload type, path bytes, and summary.
 
 ### App Debug Log
@@ -199,7 +199,7 @@ An ML-based service that predicts expected delivery timeouts:
 An optional on-device translation service powered by an embedded LLM (llamadart, running GGUF models). Translation inference runs on-device; messages are not uploaded for inference. Installing models requires internet access.
 
 ### How to Access
-Open App Settings → Translation, download/select a model, and enable translation. Then long-press an incoming message and choose "Translate message" (right-click on desktop). Automatic incoming translation is a separate toggle; pre-send translation has its own composer control.
+Open App Settings → Translation, download/select a model, and enable translation. Then long-press an incoming message and choose "Translate message" (or right-click in a desktop app or desktop browser). Automatic incoming translation is a separate toggle; pre-send translation has its own composer control.
 
 ### How It Works
 - Model files are managed by `TranslationFileStore`; download progress is shown in-place
@@ -274,7 +274,7 @@ On Android, a foreground service (`background_service.dart`) keeps the connectio
 
 ## URL Image Previews
 
-Enable URL images per contact in Chat → overflow → Contact Settings, or per channel in Channels → long-press (right-click on desktop) → Edit. Supported references include direct PNG/JPEG/WebP URLs, pyx.li links, ibb.co sharing pages, and IPFS references/gateway URLs.
+Enable URL images per contact in Chat → overflow → Contact Settings, or per channel in Channels → long-press (or right-click in a desktop app or desktop browser) → Edit. Supported references include direct PNG/JPEG/WebP URLs, pyx.li links, ibb.co sharing pages, and IPFS references/gateway URLs.
 
 The message sends a reference; image retrieval needs internet access and makes requests to the relevant host or gateway. This differs from [image packets transmitted over the mesh](image-messages.md). With previews disabled, the chat may indicate that a message contains a possible image URL.
 

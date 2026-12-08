@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -50,20 +51,27 @@ class _ChatZoomWrapperState extends State<ChatZoomWrapper> {
               widget.onDoubleTap?.call();
             }
           : null,
-      onScaleStart: (details) {
-        if (details.pointerCount != 2) return;
-        _startScale = service.scale;
-      },
-      onScaleUpdate: (details) {
-        if (details.pointerCount != 2) return;
-        final baseScale = _startScale ?? service.scale;
-        service.setScale(baseScale * details.scale);
-      },
-      onScaleEnd: (_) {
-        _startScale = null;
-        service.persist();
-      },
-      child: widget.child,
+      child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        // A mouse cannot pinch. Left in, a right-click that moves more than
+        // 2 px starts a scale and loses the menu.
+        supportedDevices: {...PointerDeviceKind.values}
+          ..remove(PointerDeviceKind.mouse),
+        onScaleStart: (details) {
+          if (details.pointerCount != 2) return;
+          _startScale = service.scale;
+        },
+        onScaleUpdate: (details) {
+          if (details.pointerCount != 2) return;
+          final baseScale = _startScale ?? service.scale;
+          service.setScale(baseScale * details.scale);
+        },
+        onScaleEnd: (_) {
+          _startScale = null;
+          service.persist();
+        },
+        child: widget.child,
+      ),
     );
   }
 }

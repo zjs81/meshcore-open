@@ -181,7 +181,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
       child: MeshCard(
         onTap: () => _addContact(context, contact, connector),
         onLongPress: () => _showContactContextMenu(contact, connector),
-        onSecondaryTap: PlatformInfo.isDesktop
+        onSecondaryTap: PlatformInfo.usesDesktopInput
             ? () => _showContactContextMenu(contact, connector)
             : null,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),

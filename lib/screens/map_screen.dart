@@ -48,6 +48,7 @@ import '../theme/mesh_theme.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/node_info_sheet.dart';
 import '../widgets/set_my_location_dialog.dart';
+import '../widgets/right_click_menu_area.dart';
 import '../helpers/guessed_location_estimator.dart';
 import '../helpers/marker_message.dart';
 import '../helpers/snack_bar_builder.dart';
@@ -1107,6 +1108,11 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                             label: context.l10n.pathTrace_you,
                           ),
                       ],
+                    ),
+                    // Last, so it also covers the markers.
+                    const RightClickMenuArea(
+                      behavior: HitTestBehavior.translucent,
+                      child: SizedBox.expand(),
                     ),
                   ],
                 ),

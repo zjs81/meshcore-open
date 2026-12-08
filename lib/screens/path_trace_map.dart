@@ -22,6 +22,7 @@ import 'package:meshcore_open/utils/app_logger.dart';
 import 'package:meshcore_open/helpers/snack_bar_builder.dart';
 import 'package:meshcore_open/widgets/path_map_scaffold.dart';
 import 'package:meshcore_open/widgets/path_map_ui.dart';
+import 'package:meshcore_open/widgets/right_click_menu_area.dart';
 import 'package:meshcore_open/widgets/snr_indicator.dart';
 import 'package:meshcore_open/widgets/set_my_location_dialog.dart';
 import 'package:provider/provider.dart';
@@ -1749,6 +1750,11 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
             if (markers.isEmpty) return const SizedBox.shrink();
             return MarkerLayer(markers: markers);
           },
+        ),
+        // Last, so it also covers the markers.
+        const RightClickMenuArea(
+          behavior: HitTestBehavior.translucent,
+          child: SizedBox.expand(),
         ),
       ],
     );

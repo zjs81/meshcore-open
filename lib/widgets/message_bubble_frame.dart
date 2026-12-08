@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../theme/mesh_theme.dart';
+import 'right_click_menu_area.dart';
 
 /// Colours shared by the direct-message and channel chat bubbles.
 @immutable
@@ -121,7 +122,7 @@ class MessageBubbleFrame extends StatelessWidget {
     final contentPadding = compact
         ? const EdgeInsets.all(4)
         : const EdgeInsets.symmetric(horizontal: 12, vertical: 8);
-    return Stack(
+    final bubble = Stack(
       clipBehavior: Clip.none,
       children: [
         Container(
@@ -148,6 +149,7 @@ class MessageBubbleFrame extends StatelessWidget {
           ),
       ],
     );
+    return RightClickMenuArea(child: bubble);
   }
 }
 
