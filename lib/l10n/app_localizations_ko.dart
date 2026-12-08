@@ -1678,6 +1678,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appSettings_showOnlineLinksSubtitle => '온라인 지도에 있는 노드 간 연결선을 표시';
 
   @override
+  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+
+  @override
+  String get appSettings_useOnlineMapForPathsSubtitle =>
+      'Use repeater locations from the online map when reconstructing message paths';
+
+  @override
   String get appSettings_timeFilter => '시간 필터';
 
   @override
@@ -3474,7 +3481,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get login_savePassword => '비밀번호 저장';
 
   @override
-  String get login_savePasswordSubtitle => '비밀번호는 이 장치에 안전하게 저장됩니다.';
+  String get login_savePasswordSubtitle => '비밀번호는 이 장치에 저장됩니다';
 
   @override
   String get login_repeaterDescription => '반복기 비밀번호를 입력하여 설정 및 상태를 확인하십시오.';
@@ -4950,6 +4957,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get channelPath_noHopDetails => '이 패키지에 대한 자세한 정보는 제공되지 않습니다.';
 
   @override
+  String get channelPath_loadingOnlineMap =>
+      'Loading repeater locations from the online map...';
+
+  @override
   String get channelPath_messageDetails => '메시지 세부 정보';
 
   @override
@@ -5453,6 +5464,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get contacts_clipboardEmpty => '클립보드가 비어 있습니다.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      '클립보드를 읽을 수 없습니다. 브라우저에서 클립보드 접근을 허용한 후 다시 시도하세요.';
+
+  @override
   String get contacts_invalidAdvertFormat => '유효하지 않은 연락 정보';
 
   @override
@@ -5696,9 +5711,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settings_gpxExportNoContacts => '수출할 연락처가 없습니다.';
-
-  @override
-  String get settings_gpxExportNotAvailable => '귀하의 장치/운영체제에서는 지원되지 않습니다.';
 
   @override
   String get settings_gpxExportError => '데이터 내보내기 과정에서 오류가 발생했습니다.';
@@ -6733,6 +6745,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get qr_cameraUnsupported => '이 기기는 카메라를 지원하지 않습니다.';
+
+  @override
+  String get qr_cameraUnavailableTitle => '카메라를 사용할 수 없음';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'Windows와 Linux에서는 앱이 카메라를 사용할 수 없습니다. 대신 이미지에서 QR 코드를 스캔하세요.';
 
   @override
   String qr_cameraStartFailed(String details) {
@@ -8604,4 +8623,83 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get shareContact_info =>
       '누군가와 직접 채팅하려면 상대방의 연락처에 내가 있고 내 연락처에도 상대방이 있어야 합니다.';
+
+  @override
+  String get repeater_deviceInfoSubtitle => '펌웨어 및 운영자 정보';
+
+  @override
+  String get repeaterInfo_operatorInfo => '운영자 정보';
+
+  @override
+  String get repeaterInfo_firmwareCopied => '펌웨어 버전이 복사되었습니다';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied => '운영자 정보가 복사되었습니다';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => '리피터에서 응답이 없습니다';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      '이 리피터의 펌웨어는 버전이나 운영자 정보를 제공하지 않습니다. v1.12 이상이 필요합니다.';
+
+  @override
+  String get repeaterInfo_adminDetails => '관리자 세부 정보';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription => '탭한 항목만 요청합니다';
+
+  @override
+  String get repeaterInfo_tapToLoad => '탭하여 불러오기';
+
+  @override
+  String get repeaterInfo_lastReset => '마지막 리셋';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return '종료: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => '이 펌웨어에서 지원 안 됨';
+
+  @override
+  String get repeaterInfo_notOnBoard => '이 보드에서 사용할 수 없음';
+
+  @override
+  String get repeaterInfo_power => '전원';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return '태양광: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return '외부 전원: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return '충전: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: 응답 없음';
+  }
+
+  @override
+  String get common_yes => '예';
+
+  @override
+  String get common_no => '아니요';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => '설정 안 됨';
 }

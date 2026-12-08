@@ -48,12 +48,12 @@ The top-right menu has a **Compression: Off**, **SMAZ** or **Cyr2Lat** item for 
 The composer is a rounded bubble at the bottom of the chat with one round button beside it. With a chat background set, the bubble floats over the background.
 
 - **Round button** (right): shows **+** while the field is empty and **Send** once you type. **+** opens the send action menu: **Send GIF** (GIF picker bottom sheet), **Share my location**, **Share contact**, and, when set up, image uploads
-- **Share my location**: Sends your radio's current position (from the radio, not the phone's GPS) as a location pin. You're asked for a label (default: your node name) before sending; the keyboard's Send key confirms. If the radio reports no usable position (none set, or 0,0), the item is hidden and a snackbar says "Your radio has no location set". Location shares follow the same send cooldown as typed messages and are never sent as a reply. In channel chat the menu also holds **Send low-res image over radio** when image messages are set up
+- **Share my location**: Sends your radio's current position (from the radio, not the phone's GPS) as a location pin. You're asked for a label (default: your node name) before sending; the keyboard's Send key confirms. If the radio reports no usable position (none set, or 0,0), the item is hidden and a snackbar says "Your radio has no location set". Location shares follow the same send cooldown as typed messages and are never sent as a reply. In channel chat the menu also holds **Send low-res image over radio** (not on web) when image messages are set up
 - **Text field**: Auto-capitalization, enforces the UTF-8 byte limit in real time. It grows to five lines (fewer with very large text while the keyboard is open), then scrolls
 - **Byte counter**: appears in the bottom-right of the bubble once a message passes 70 % of the limit, and turns red near the limit
 - **Translation button** (inside the bubble, right): Shown only when translation is enabled in App Settings. Tap to configure outgoing-message translation language and on/off toggle.
 - **Reply preview**: In channel chat, replying shows the quoted message at the top of the bubble with a **✕** to cancel and, when the original had a region, the region chip
-- On desktop: Enter/Numpad Enter also submits
+- With a hardware keyboard (browsers, desktop apps, iPhone and iPad): Enter or Numpad Enter sends, Shift+Enter starts a new line. In the Android app, Enter and Shift+Enter both start a new line
 - When a GIF is selected, the bubble shows a GIF preview with a remove button; Enter sends it
 - With no radio connected, the bubble says so and a **Connect** button takes the place of the round button
 
@@ -179,6 +179,10 @@ In channel chats the menu also offers **Mark as spam**, **Filter this sender** a
 Long-pressing directly on a detected GPS coordinate opens the coordinate action sheet (**Copy location** and **Open in maps**) instead of this message menu; long-press non-coordinate text in the message (or right-click in a desktop app or desktop browser) for message actions.
 
 In a desktop app, or in a desktop browser on macOS, Windows or Linux whose main pointer is a mouse or trackpad (not an Android tablet showing desktop sites), message text can be selected with the mouse and copied with Cmd+C or Ctrl+C. In a desktop browser, right-click does what a long-press does on messages, contacts, channels, routes, the maps and the BLE debug log; text fields, empty space and selected message text keep the browser's menu. On a touchscreen computer, a long-press on message text selects a word; long-press the sender name or timestamp for the menu.
+
+### Buttons Beside a Message
+
+On any platform, a mouse, trackpad or hovering pen over a message shows round buttons beside its bubble: **Reply** on channel text messages, yours included, and **More options**, which opens the message menu. Direct chats, rooms, image messages and channels while offline get More options only. Each message shows what fits beside its own bubble: both, More options only, or none; in a desktop app or desktop browser a long bubble narrows instead to keep More options. Touch and Tab never show them, and they hide while dragging and selecting. Screen readers reach them after each message in the desktop apps and all browsers; the phone apps are unchanged.
 
 ## Selecting Several Messages
 

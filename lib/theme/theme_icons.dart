@@ -3,9 +3,12 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:image/image.dart' as img;
 import 'package:koni_jxl_flutter/koni_jxl_flutter.dart';
 
 import '../connector/meshcore_protocol.dart';
+import '../utils/jxl_image.dart';
+import '../utils/platform_info.dart';
 
 /// The app icons a theme can replace. [key] is what themes store, so it must
 /// never change once released.
@@ -57,7 +60,8 @@ class ThemeIconOverride {
   /// Key in [kThemeIconCatalog].
   final String? icon;
 
-  /// Base64-encoded picture (JPEG XL; older themes may hold PNG).
+  /// Base64-encoded picture (JPEG XL, or WebP when made on web; older themes
+  /// may hold PNG).
   final String? image;
 
   /// Decoded once so the image provider keeps hitting the same cache entry.
@@ -146,7 +150,7 @@ ImageProvider? themePictureOf(ThemeIconOverride? override) {
   final bytes = override?.imageBytes;
   if (bytes != null) return themePictureProvider(bytes);
   final asset = override?.asset;
-  if (asset != null) return JxlImageProvider.asset(asset);
+  if (asset != null) return jxlAssetImage(asset);
   return null;
 }
 
@@ -161,10 +165,10 @@ bool isThemeAssetPath(Object? value) =>
     value.endsWith('.jxl') &&
     !value.contains('..');
 
-/// Image provider for theme picture bytes: JPEG XL, or PNG/JPEG from themes
-/// made before pictures were stored as JPEG XL.
+/// Image provider for picture bytes: JPEG XL, WebP saved on web, or PNG/JPEG
+/// from themes made before pictures were stored as JPEG XL.
 ImageProvider themePictureProvider(Uint8List bytes) =>
-    looksLikeJxl(bytes) ? JxlImageProvider.memory(bytes) : MemoryImage(bytes);
+    looksLikeJxl(bytes) ? jxlMemoryImage(bytes) : MemoryImage(bytes);
 
 /// Parses a theme's `icons` JSON object, keeping only known slots.
 Map<String, ThemeIconOverride> parseThemeIcons(Object? json) {
@@ -320,7 +324,7 @@ class ThemedIcon extends StatelessWidget {
         child: Image(
           image: bytes != null
               ? themePictureProvider(bytes)
-              : JxlImageProvider.asset(asset!),
+              : jxlAssetImage(asset!),
           fit: BoxFit.contain,
           gaplessPlayback: true,
           filterQuality: FilterQuality.medium,
@@ -346,9 +350,10 @@ const double kThemePictureIconScale = 1.6;
 /// keep themes and share codes light, big enough for high-DPI icons.
 const int kThemeIconImageMaxSide = 128;
 
-/// Decodes any common image format and re-encodes it as lossless JPEG XL
-/// (which keeps transparency) no larger than [kThemeIconImageMaxSide] on its
-/// longest side. Returns null when [bytes] is not a readable image.
+/// Decodes any common image format and re-encodes it as lossless JPEG XL, or
+/// lossless WebP on web (both keep transparency), no larger than
+/// [kThemeIconImageMaxSide] on its longest side. Returns null when [bytes] is
+/// not a readable image.
 Future<Uint8List?> shrinkThemeIconImage(Uint8List bytes) async {
   try {
     final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
@@ -369,6 +374,21 @@ Future<Uint8List?> shrinkThemeIconImage(Uint8List bytes) async {
     final frame = await codec.getNextFrame();
     codec.dispose();
     try {
+      if (PlatformInfo.isWeb) {
+        // Browsers can't encode JPEG XL and koni_jxl's encoder fails on web.
+        final pixels = await frame.image.toByteData(
+          format: ui.ImageByteFormat.rawStraightRgba,
+        );
+        return img.encodeWebP(
+          img.Image.fromBytes(
+            width: frame.image.width,
+            height: frame.image.height,
+            bytes: pixels!.buffer,
+            bytesOffset: pixels.offsetInBytes,
+            numChannels: 4,
+          ),
+        );
+      }
       return await encodeJxlFromUiImage(frame.image);
     } finally {
       frame.image.dispose();

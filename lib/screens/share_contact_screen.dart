@@ -6,6 +6,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../connector/meshcore_protocol.dart';
 import '../helpers/snack_bar_builder.dart';
+import '../l10n/contact_localization.dart';
 import '../l10n/l10n.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/contact_qr.dart';
@@ -14,15 +15,19 @@ import '../widgets/adaptive_app_bar_title.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/qr_code_display.dart';
 
-/// A chat contact's QR code and public key, for adding it on another phone.
+/// A node's QR code and public key, for adding it on another phone.
 class ShareContactScreen extends StatelessWidget {
   final String name;
   final String publicKeyHex;
+
+  /// `advType*` of the node, which the QR link carries.
+  final int type;
 
   const ShareContactScreen({
     super.key,
     required this.name,
     required this.publicKeyHex,
+    this.type = advTypeChat,
   });
 
   @override
@@ -36,7 +41,7 @@ class ShareContactScreen extends StatelessWidget {
     final link = buildContactQrLink(
       name: name,
       publicKeyHex: publicKeyHex,
-      type: advTypeChat,
+      type: type,
     );
     final groupedKey = [
       for (var i = 0; i < publicKeyHex.length; i += 8)
@@ -68,7 +73,7 @@ class ShareContactScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    l10n.contact_typeChat,
+                    contactTypeLabel(l10n, type),
                     textAlign: TextAlign.center,
                     style: secondary,
                   ),
@@ -122,7 +127,7 @@ class ShareContactScreen extends StatelessWidget {
                 ],
               ),
             ),
-            MeshInfoCard(l10n.shareContact_info),
+            if (type == advTypeChat) MeshInfoCard(l10n.shareContact_info),
           ],
         ),
       ),

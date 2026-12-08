@@ -1,7 +1,7 @@
 {
   "name": "meshcore-open",
   "scripts": {
-    "build": "dart run build_pipe:build",
+    "build": "flutter precache --web && dart run scripts/web_fallback_fonts.dart && dart run build_pipe:build",
     "deploy": "bun x wrangler deploy"
   }
 }

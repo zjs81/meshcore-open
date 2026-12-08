@@ -123,7 +123,7 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 39 | CMD_SEND_TELEMETRY_REQ | Request sensor telemetry |
 | 40 | CMD_GET_CUSTOM_VAR | Get custom variables |
 | 41 | CMD_SET_CUSTOM_VAR | Set a custom variable |
-| 50 | CMD_SEND_BINARY_REQ | Send binary request |
+| 50 | CMD_SEND_BINARY_REQ | Send binary request: `[50][pubkey 32][req type][...]`. Types the app sends: 0x03 telemetry, 0x05 access list, 0x06 neighbours, 0x07 owner info (repeater firmware level 2+, v1.12+; reply text "version\nname\nowner info") |
 | 54 | CMD_SET_FLOOD_SCOPE_KEY | Set flood routing scope (v8+; `cmdSetFloodScope` in the app). `[54,0,key16]` sets, `[54,0]` clears the override (radio default scope then applies), `[54,1]` sends unscoped (firmware code 12+) |
 | 55 | CMD_SEND_CONTROL_DATA | Send control data (e.g. zero-hop discovery, v8+) |
 | 56 | CMD_GET_STATS | Request companion radio stats |
@@ -165,7 +165,7 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 0x81 | PUSH_CODE_PATH_UPDATED | Better path found; carries the 32-byte public key of the updated contact |
 | 0x82 | PUSH_CODE_SEND_CONFIRMED | Delivery ACK from remote; carries ACK hash (4 bytes) + trip time (4 bytes) |
 | 0x83 | PUSH_CODE_MSG_WAITING | Offline messages queued |
-| 0x85 | PUSH_CODE_LOGIN_SUCCESS | Repeater/room login succeeded |
+| 0x85 | PUSH_CODE_LOGIN_SUCCESS | Repeater/room login succeeded: `[0x85][admin][prefix 6][clock 4][ACL permissions][firmware level]` (ACL permissions from companion v1.7.3, firmware level from v1.9.0; older companions send a shorter frame) |
 | 0x86 | PUSH_CODE_LOGIN_FAIL | Repeater/room login failed |
 | 0x87 | PUSH_CODE_STATUS_RESPONSE | Repeater status response |
 | 0x88 | PUSH_CODE_LOG_RX_DATA | Radio RX data with SNR (int8, units 1/4 dB), RSSI, and raw radio packet |

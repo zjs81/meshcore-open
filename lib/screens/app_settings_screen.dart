@@ -599,49 +599,53 @@ class AppSettingsScreen extends StatelessWidget {
           subtitle: context.l10n.appSettings_ipfsImageLinksSubtitle,
           onTap: () => _showIpfsImageLinksDialog(context, settingsService),
         ),
-        const Divider(height: 1, indent: 16),
-        _ScrollIntoViewOnce(
-          enabled: focusImageMessages,
-          child: SwitchListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 4,
-            ),
-            secondary: const Icon(Icons.image_outlined, size: 24),
-            title: Text(context.l10n.imageMessages_enableTitle),
-            subtitle: Text(context.l10n.imageMessages_enableSubtitle),
-            value: settingsService.settings.imageMessagesEnabled,
-            onChanged: (value) async {
-              // ImageCodecService.availability requires BOTH the app-level
-              // toggle and its own `enabled` preference; one switch drives both
-              // so the user is never left with a silently half-on feature.
-              final codec = _imageCodecService(context);
-              await settingsService.setImageMessagesEnabled(value);
-              await codec?.setEnabled(value);
-            },
-          ),
-        ),
-        SettingsReveal(
-          visible: settingsService.settings.imageMessagesEnabled,
-          children: [
-            SwitchListTile(
+        // Web: the image model is too big for a browser (image-messages.md).
+        if (!PlatformInfo.isWeb) ...[
+          const Divider(height: 1, indent: 16),
+          _ScrollIntoViewOnce(
+            enabled: focusImageMessages,
+            child: SwitchListTile(
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
                 vertical: 4,
               ),
-              secondary: const Icon(Icons.auto_awesome_outlined, size: 24),
-              title: Text(context.l10n.imageMessages_autoProcessTitle),
-              subtitle: Text(context.l10n.imageMessages_autoProcessSubtitle),
-              value: settingsService.settings.imageProcessAutomatically,
-              onChanged: (value) =>
-                  settingsService.setImageProcessAutomatically(value),
+              secondary: const Icon(Icons.image_outlined, size: 24),
+              title: Text(context.l10n.imageMessages_enableTitle),
+              subtitle: Text(context.l10n.imageMessages_enableSubtitle),
+              value: settingsService.settings.imageMessagesEnabled,
+              onChanged: (value) async {
+                // ImageCodecService.availability requires BOTH the app-level
+                // toggle and its own `enabled` preference; one switch drives
+                // both so the user is never left with a silently half-on
+                // feature.
+                final codec = _imageCodecService(context);
+                await settingsService.setImageMessagesEnabled(value);
+                await codec?.setEnabled(value);
+              },
             ),
-            if (_imageCodecService(context) != null) ...[
-              const Divider(height: 1, indent: 16),
-              const ImageCodecModelsSection(),
+          ),
+          SettingsReveal(
+            visible: settingsService.settings.imageMessagesEnabled,
+            children: [
+              SwitchListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 4,
+                ),
+                secondary: const Icon(Icons.auto_awesome_outlined, size: 24),
+                title: Text(context.l10n.imageMessages_autoProcessTitle),
+                subtitle: Text(context.l10n.imageMessages_autoProcessSubtitle),
+                value: settingsService.settings.imageProcessAutomatically,
+                onChanged: (value) =>
+                    settingsService.setImageProcessAutomatically(value),
+              ),
+              if (_imageCodecService(context) != null) ...[
+                const Divider(height: 1, indent: 16),
+                const ImageCodecModelsSection(),
+              ],
             ],
-          ],
-        ),
+          ),
+        ],
       ],
     );
   }
@@ -806,6 +810,16 @@ class AppSettingsScreen extends StatelessWidget {
           subtitle: Text(context.l10n.appSettings_showOnlineLinksSubtitle),
           value: settings.mapShowOnlineLinks,
           onChanged: (value) => settingsService.setMapShowOnlineLinks(value),
+        ),
+        const Divider(height: 1, indent: 16),
+        SwitchListTile(
+          contentPadding: tilePadding,
+          secondary: const Icon(Icons.route_outlined, size: 24),
+          title: Text(context.l10n.appSettings_useOnlineMapForPaths),
+          subtitle: Text(context.l10n.appSettings_useOnlineMapForPathsSubtitle),
+          value: settings.mapUseOnlineMapForPaths,
+          onChanged: (value) =>
+              settingsService.setMapUseOnlineMapForPaths(value),
         ),
         const Divider(height: 1, indent: 16),
         MeshNavTile(

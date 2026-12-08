@@ -1776,6 +1776,13 @@ class AppLocalizationsBg extends AppLocalizations {
       'Показва линии между възлите от онлайн картата';
 
   @override
+  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+
+  @override
+  String get appSettings_useOnlineMapForPathsSubtitle =>
+      'Use repeater locations from the online map when reconstructing message paths';
+
+  @override
   String get appSettings_timeFilter => 'Филтриране по време';
 
   @override
@@ -3009,7 +3016,13 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count скока (принудително)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'скока',
+      one: 'скок',
+    );
+    return '$count $_temp0 (принудително)';
   }
 
   @override
@@ -3627,7 +3640,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Паролата ще бъде съхранена сигурно на това устройство.';
+      'Паролата ще бъде запазена на това устройство';
 
   @override
   String get login_repeaterDescription =>
@@ -5192,6 +5205,10 @@ class AppLocalizationsBg extends AppLocalizations {
       'Детайлите за пакета не са предоставени.';
 
   @override
+  String get channelPath_loadingOnlineMap =>
+      'Loading repeater locations from the online map...';
+
+  @override
   String get channelPath_messageDetails => 'Подробности на съобщението';
 
   @override
@@ -5709,6 +5726,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Клипборда е празна.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Клипбордът не може да бъде прочетен. Разрешете достъпа до клипборда в браузъра и опитайте отново.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Невалидни данни за контакт';
 
   @override
@@ -5962,10 +5983,6 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get settings_gpxExportNoContacts => 'Няма контакти за изlexport.';
-
-  @override
-  String get settings_gpxExportNotAvailable =>
-      'Не е поддържан на вашето устройство/ОС';
 
   @override
   String get settings_gpxExportError => 'Възникна грешка при изнасяне.';
@@ -7042,6 +7059,13 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get qr_cameraUnsupported =>
       'Камерата не се поддържа на това устройство.';
+
+  @override
+  String get qr_cameraUnavailableTitle => 'Камерата не е налична';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'Приложението не може да използва камерата в Windows и Linux. Вместо това сканирайте QR код от изображение.';
 
   @override
   String qr_cameraStartFailed(String details) {
@@ -8977,4 +9001,85 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get shareContact_info =>
       'За да си пишете директно с някого, той трябва да ви има в контактите си, а вие трябва да го имате във вашите.';
+
+  @override
+  String get repeater_deviceInfoSubtitle => 'Фърмуер и информация за оператора';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Информация за оператора';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Версията на фърмуера е копирана';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Информацията за оператора е копирана';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Няма отговор от повторителя';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Фърмуерът на този повторител не споделя нито версията си, нито информацията за оператора. Изисква се v1.12 или по-нова.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Администраторски данни';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Всяка стойност се заявява само при докосване';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Докоснете, за да заредите';
+
+  @override
+  String get repeaterInfo_lastReset => 'Последно рестартиране';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Изключване: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Не е налично в този фърмуер';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Не е налично на тази платка';
+
+  @override
+  String get repeaterInfo_power => 'Захранване';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Соларно: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Външно: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Зареждане: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: няма отговор';
+  }
+
+  @override
+  String get common_yes => 'Да';
+
+  @override
+  String get common_no => 'Не';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Не е зададена';
 }

@@ -1747,6 +1747,13 @@ class AppLocalizationsSv extends AppLocalizations {
       'Visa anslutningslinjer mellan noder från onlinekartan';
 
   @override
+  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+
+  @override
+  String get appSettings_useOnlineMapForPathsSubtitle =>
+      'Use repeater locations from the online map when reconstructing message paths';
+
+  @override
   String get appSettings_timeFilter => 'Tidsfilter';
 
   @override
@@ -3591,8 +3598,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get login_savePassword => 'Spara lösenord';
 
   @override
-  String get login_savePasswordSubtitle =>
-      'Lösenord kommer att lagras säkert på enheten.';
+  String get login_savePasswordSubtitle => 'Lösenordet sparas på enheten';
 
   @override
   String get login_repeaterDescription =>
@@ -5147,6 +5153,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'Hoppdetaljer anges inte för det här paketet.';
 
   @override
+  String get channelPath_loadingOnlineMap =>
+      'Loading repeater locations from the online map...';
+
+  @override
   String get channelPath_messageDetails => 'Meddelandets detaljer';
 
   @override
@@ -5662,6 +5672,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Urklipp är tomt.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Kunde inte läsa Urklipp. Tillåt åtkomst till Urklipp i webbläsaren och försök igen.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Ogiltiga kontaktuppgifter';
 
   @override
@@ -5915,10 +5929,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settings_gpxExportNoContacts => 'Inga kontakter att exportera.';
-
-  @override
-  String get settings_gpxExportNotAvailable =>
-      'Stöds inte på din enhet/operativsystem';
 
   @override
   String get settings_gpxExportError =>
@@ -6985,6 +6995,13 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get qr_cameraUnsupported => 'Kameran stöds inte på den här enheten.';
+
+  @override
+  String get qr_cameraUnavailableTitle => 'Kameran är inte tillgänglig';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'Appen kan inte använda kameran på Windows och Linux. Skanna en QR-kod från en bild i stället.';
 
   @override
   String qr_cameraStartFailed(String details) {
@@ -8910,4 +8927,84 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get shareContact_info =>
       'För att chatta direkt med någon måste ni ha varandra bland era kontakter.';
+
+  @override
+  String get repeater_deviceInfoSubtitle => 'Firmware och operatörsinformation';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Operatörsinformation';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Firmwareversion kopierad';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied => 'Operatörsinformation kopierad';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Inget svar från repeatern';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Den här repeaterns firmware delar inte sin version eller operatörsinformation. Kräver v1.12 eller senare.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Administratörsdetaljer';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Hämtas bara när du trycker på en';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Tryck för att hämta';
+
+  @override
+  String get repeaterInfo_lastReset => 'Senaste omstart';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Avstängning: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Stöds inte av den här firmwaren';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Inte tillgängligt på det här kortet';
+
+  @override
+  String get repeaterInfo_power => 'Strömförsörjning';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Solpanel: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Extern: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Laddning: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: inget svar';
+  }
+
+  @override
+  String get common_yes => 'Ja';
+
+  @override
+  String get common_no => 'Nej';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Inte angiven';
 }

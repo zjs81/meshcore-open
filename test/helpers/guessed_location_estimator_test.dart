@@ -194,4 +194,39 @@ void main() {
     final (_, lat, lon, _) = result.single;
     expect(_km(_casaGrande, lat, lon), lessThan(1));
   });
+
+  test('offsets a single-anchor node by the same angle on every platform', () {
+    final result = estimateGuessedLocations(
+      _input(
+        candidates: [
+          (
+            publicKey: Uint8List.fromList([
+              for (var i = 0; i < 32; i++) (i * 37 + 11) & 0xFF,
+            ]),
+            paths: [
+              ([0xA1], 1),
+            ],
+          ),
+          (
+            publicKey: Uint8List.fromList([
+              for (var i = 0; i < 32; i++) 0xFF - i,
+            ]),
+            paths: [
+              ([0xA1], 1),
+            ],
+          ),
+        ],
+        anchors: [
+          (_key([0xA1]), 45.5298, -122.7064),
+        ],
+      ),
+    );
+
+    // Values from the Dart VM. The web must place both nodes at the same spot.
+    expect(result, hasLength(2));
+    expect(result[0].$2, closeTo(45.52747900525237, 1e-9));
+    expect(result[0].$3, closeTo(-122.70376755463148, 1e-9));
+    expect(result[1].$2, closeTo(45.532043761804466, 1e-9));
+    expect(result[1].$3, closeTo(-122.7036344706717, 1e-9));
+  });
 }

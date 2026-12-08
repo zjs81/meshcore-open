@@ -21,8 +21,8 @@ version: 99.0.4+30
 environment:
   sdk: ^3.9.2
   # Everyone builds with this exact Flutter release; pub get refuses others.
-  # CI reads it via flutter-version-file. Keep scripts/appimage-tools.json in
-  # step when changing it.
+  # CI reads it via flutter-version-file. Keep scripts/appimage-tools.json and
+  # scripts/web-fallback-fonts.json (README, Web) in step when changing it.
   flutter: 3.47.9
 
 # Dependencies specify other packages that your package needs in order to work.
@@ -54,7 +54,7 @@ dependencies:
   sqflite: ^2.4.5
   sqflite_common_ffi: ^2.4.0
   uuid: ^4.3.3
-  flutter_map: ^8.3.2
+  flutter_map: ^8.4.0
   latlong2: ^0.9.1
   flutter_local_notifications: ^22.3.1
   crypto: ^3.0.3
@@ -65,9 +65,13 @@ dependencies:
   flutter_foreground_task: ^9.2.0
   characters: ^1.4.0
   package_info_plus: ^10.2.2
-  mobile_scanner: ^7.4.2  # QR/barcode scanning
+  # QR/barcode scanning. Exact version: web/zxing-wasm/ must match the
+  # zxing-wasm version it loads on web.
+  mobile_scanner: 7.5.0
+  zxing2: ^0.2.4          # Reads QR codes from pictures on web, Windows and Linux (BSD-3, a Dart port of ZXing, Apache-2.0)
   image_picker: ^1.1.2    # Pick photos to send as compressed mesh images
   koni_jxl_flutter: ^0.1.4 # Chat background pictures stored as JPEG XL
+  image: ^4.13.1          # Encodes pictures saved on web as WebP
   qr_flutter: ^4.1.0      # QR code generation
   url_launcher: ^6.3.0    # Launch URLs in system browser
   flutter_linkify: ^6.0.0 # Auto-detect and linkify URLs in text
@@ -155,9 +159,16 @@ flutter_launcher_icons:
   android: true
   ios: true
   image_path: "mesh-icon.png"
+  image_path_ios: "assets/icons/ic_foreground.png"
   remove_alpha_ios: true
   adaptive_icon_background: "#9F9D95"
   adaptive_icon_foreground: "assets/icons/ic_foreground.png"
+  macos:
+    generate: true
+    image_path: "mesh-icon-macos.png"
+  windows:
+    generate: true
+    icon_size: 256
 
   # To add assets to your application, add an assets section, like this:
   # assets:

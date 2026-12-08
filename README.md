@@ -169,7 +169,7 @@ dependency_overrides:
     path: third_party/flutter_onnxruntime_stub
 ```
 
-Image messages then behave as on web: the app cannot send them or reconstruct received ones, and Settings says the build has no ONNX Runtime. Everything else is unchanged. While the override is active, `flutter pub get` also rewrites the committed plugin registrants (`linux/`, `windows/`, `macos/Flutter/`); switch back before committing. Linux builds in CI (`.github/workflows/build.yml`) currently use this mode because the ORT Linux release downloads are unavailable.
+Image messages are then unavailable: the app cannot send them or reconstruct received ones, and Settings says the build has no ONNX Runtime. Everything else is unchanged. While the override is active, `flutter pub get` also rewrites the committed plugin registrants (`linux/`, `windows/`, `macos/Flutter/`); switch back before committing. Linux builds in CI (`.github/workflows/build.yml`) currently use this mode because the ORT Linux release downloads are unavailable.
 
 ### Linux AppImage
 
@@ -308,12 +308,23 @@ Keep the updated lockfile with the shell configuration for reproducibility.
 Use a Chromium browser for Bluetooth and USB, or Firefox on a computer for USB. Device APIs are origin-gated, so serve the build over HTTPS.
 
 ```bash
+flutter precache --web
+dart run scripts/web_fallback_fonts.dart
 flutter build web --release --no-web-resources-cdn
 ```
 
 Then serve `build/web/` from your own host. See [install/web](https://meshcoreopen.org/install/web/) for browser support and caveats.
 
-With `--no-web-resources-cdn` the app loads its rendering engine and the Roboto font from your host instead of Google's CDN. Emoji and scripts the bundled fonts lack, such as Chinese, Japanese, Korean, Arabic or Thai, still use fallback fonts from `fonts.gstatic.com` (see [troubleshooting](documentation/troubleshooting.md#text-shows-as-boxes-in-the-browser)).
+The app then loads its rendering engine and all its fonts from your host, so visitors' browsers never contact Google's servers. The script downloads the fallback fonts Flutter would load from `fonts.gstatic.com` (emoji and scripts such as Chinese, Japanese, Korean, Arabic or Thai) into `web/fallback-fonts/`, checked against the SHA-256 checksum list in `scripts/web-fallback-fonts.json` (see [troubleshooting](documentation/troubleshooting.md#text-shows-as-boxes-in-the-browser)).
+
+When the Flutter pin in `pubspec.yaml` changes, CI fails until the checksum list matches the new release:
+
+1. With the new Flutter on PATH, run `flutter precache --web`.
+2. Run `dart run scripts/web_fallback_fonts.dart --update` to rewrite the checksum list in `scripts/web-fallback-fonts.json`.
+3. Run `dart run scripts/web_fallback_fonts.dart`, then check emoji and Chinese text in a web build.
+4. Commit the checksum list with the new pin.
+
+In browsers without a built-in QR code reader, such as Firefox, the QR scanners use the zxing-wasm decoder from `web/zxing-wasm/` (see its [README](web/zxing-wasm/README.md)), served from your host instead of jsDelivr. They work without internet access as long as your host is reachable, or once the decoder has loaded or is cached.
 
 ### Building for Release
 

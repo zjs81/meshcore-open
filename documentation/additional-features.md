@@ -31,6 +31,7 @@ English, French, Spanish, German, Polish, Slovenian, Portuguese, Italian, Chines
 ### How It Works
 - All UI strings go through Flutter's ARB localization system
 - Language can follow the system locale or be explicitly overridden
+- A system language the app does not support falls back to English (see the Language setting for an iOS and macOS exception)
 - Changes take effect immediately
 
 ---
@@ -89,7 +90,7 @@ Both are off by default. Settings saved before this selector existed are kept.
 From Channels screen → "+" FAB → "Scan a QR Code"
 
 ### What the User Sees
-A live QR scanner view with instruction text overlay.
+A live QR scanner view with instruction text overlay. The picture button in the app bar (**Scan QR from Gallery**) reads a QR code from a saved picture and handles it like a camera scan. On Windows and Linux there is no camera: the screen says so and offers the same picture button. See [Import from a QR Code](contacts.md#import-from-a-qr-code) for how each platform reads QR codes.
 
 ### Key Interactions
 - **Community QR code** (shared by another member):
@@ -240,7 +241,7 @@ URLs and `meshcore://` URIs in received messages are automatically detected and 
 Settings → Export Data → Contact locations (three options: Repeaters and Rooms, Users / Companions, All contacts).
 
 ### What It Does
-Exports contacts with GPS coordinates to a `.gpx` file via the OS share sheet. Not available on web.
+Exports contacts with GPS coordinates to a `.gpx` file: the share sheet on phones, a save dialog on desktop, and a download on web.
 
 ---
 
@@ -276,6 +277,8 @@ On Android, a foreground service (`background_service.dart`) keeps the connectio
 Enable URL images per contact in Chat → overflow → Contact Settings, or per channel in Channels → long-press (or right-click in a desktop app or desktop browser) → Edit. Supported references include direct PNG/JPEG/WebP URLs, pyx.li links, ibb.co sharing pages, and IPFS references/gateway URLs.
 
 The message sends a reference; image retrieval needs internet access and makes requests to the relevant host or gateway. This differs from [image packets transmitted over the mesh](image-messages.md). With previews disabled, the chat may indicate that a message contains a possible image URL.
+
+On web, the browser loads a preview only when the host allows cross-origin requests (CORS). If the host does not, no preview appears and only the message text shows, with no notice. ibb.co sharing pages never preview on web, and pyx.li links may not either.
 
 ## Share an Image via IPFS
 

@@ -58,6 +58,7 @@ import 'meshcore_connector_usb.dart';
 import 'meshcore_connector_tcp.dart';
 import '../storage/bookmark_store.dart';
 import '../storage/channel_message_store.dart';
+import '../storage/history_archive.dart';
 import '../storage/channel_order_store.dart';
 import '../storage/channel_settings_store.dart';
 import '../storage/channel_region_store.dart';
@@ -504,6 +505,11 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Reported by firmware in the login-success push frame at byte offset 8.
   final Map<String, DateTime> _repeaterLoginClocks = {};
 
+  /// Same key → the phone time of the most recent successful login and the
+  /// node's firmware level from that reply (byte 13), null when the reply
+  /// is too short to hold it.
+  final Map<String, ({DateTime at, int? firmwareLevel})> _repeaterLogins = {};
+
   // Channel syncing state (sequential pattern)
   bool _isSyncingChannels = false;
   bool _channelSyncInFlight = false;
@@ -883,6 +889,13 @@ class MeshCoreConnector extends ChangeNotifier {
     return _repeaterLoginClocks[prefix];
   }
 
+  /// The most recent successful login to this repeater or room, looked up
+  /// by the contact's full public key.
+  ({DateTime at, int? firmwareLevel})? repeaterLogin(Uint8List publicKey) {
+    if (publicKey.length < 6) return null;
+    return _repeaterLogins[pubKeyToHex(publicKey.sublist(0, 6))];
+  }
+
   void rememberNonRepeatRadioState(MeshCoreRadioStateSnapshot snapshot) {
     _rememberedNonRepeatRadioState = snapshot;
   }
@@ -1137,6 +1150,7 @@ class MeshCoreConnector extends ChangeNotifier {
         generation == _messageHistoryGeneration &&
         scope == _messageStore.publicKeyHex;
     final page = await _readSettledPage(
+      writeKey: _conversationWriteKey(contactKeyHex),
       current: current,
       window: () => _conversations[contactKeyHex] ?? const <Message>[],
       archived: () => _messageStore.archivedCount(contactKeyHex),
@@ -1178,11 +1192,13 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
-  /// Reads a stored page once queued writes have landed, and again whenever
-  /// the in-memory [window] or the [archived] count moved during the read.
+  /// Reads a stored page once writes for its history have landed, and again
+  /// whenever the in-memory [window] or [archived] count moved, or a trim
+  /// removed stored entries, during the read.
   /// Returns null when [current] turns false, or when [older] history is
   /// requested and none is archived.
   Future<P?> _readSettledPage<M, P>({
+    required String writeKey,
     required bool Function() current,
     required List<M> Function() window,
     required int? Function() archived,
@@ -1190,14 +1206,17 @@ class MeshCoreConnector extends ChangeNotifier {
     bool older = false,
   }) async {
     while (true) {
-      await _coalescedWrites.flush();
+      await _coalescedWrites.flushKey(writeKey);
       if (!current()) return null;
       final archivedBefore = archived();
       if (older && archivedBefore == 0) return null;
+      final trims = HistoryArchive.trims;
       final snapshot = List<M>.of(window());
       final page = await read(archivedBefore, snapshot);
       if (!current()) return null;
-      if (listEquals(snapshot, window()) && archivedBefore == archived()) {
+      if (listEquals(snapshot, window()) &&
+          archivedBefore == archived() &&
+          trims == HistoryArchive.trims) {
         return page;
       }
     }
@@ -1243,6 +1262,7 @@ class MeshCoreConnector extends ChangeNotifier {
         generation == _messageHistoryGeneration &&
         scope == _messageStore.publicKeyHex;
     final page = await _readSettledPage(
+      writeKey: _conversationWriteKey(contactKeyHex),
       current: current,
       window: () => _conversations[contactKeyHex] ?? const <Message>[],
       archived: () => _messageStore.archivedCount(contactKeyHex),
@@ -1689,10 +1709,15 @@ class MeshCoreConnector extends ChangeNotifier {
 
   int _canonicalSlot(int slot) => _canonicalSlotIn(_slotChannelIds, slot);
 
+  static String _channelWriteKey(String channelId) => 'channel:$channelId';
+
+  static String _conversationWriteKey(String contactKeyHex) =>
+      'conversation:$contactKeyHex';
+
   Future<void> _saveChannelMessages(int slot, List<ChannelMessage> messages) {
     final id = _channelIdForSlot(slot);
     if (id == null) return Future<void>.value();
-    _coalescedWrites.cancel('channel:$id');
+    _coalescedWrites.cancel(_channelWriteKey(id));
     return _channelMessageStore.saveChannelMessages(id, messages);
   }
 
@@ -1702,7 +1727,7 @@ class MeshCoreConnector extends ChangeNotifier {
   void _scheduleChannelSave(int slot) {
     final id = _channelIdForSlot(slot);
     if (id == null) return;
-    _coalescedWrites.schedule('channel:$id', () {
+    _coalescedWrites.schedule(_channelWriteKey(id), () {
       final currentSlot = _slotForChannelId(id);
       final messages = currentSlot == null
           ? null
@@ -1715,7 +1740,7 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Queues a save of the conversation with [contactKeyHex]; skipped when the
   /// conversation is gone by the time it runs.
   void _scheduleConversationSave(String contactKeyHex) {
-    _coalescedWrites.schedule('conversation:$contactKeyHex', () {
+    _coalescedWrites.schedule(_conversationWriteKey(contactKeyHex), () {
       final messages = _conversations[contactKeyHex];
       if (messages == null) return Future<void>.value();
       return _messageStore.saveMessages(contactKeyHex, messages);
@@ -2337,6 +2362,7 @@ class MeshCoreConnector extends ChangeNotifier {
       if (!current()) return;
     } else {
       final page = await _readSettledPage(
+        writeKey: _channelWriteKey(channelId),
         current: current,
         window: () =>
             _channelMessages[channelIndex] ?? const <ChannelMessage>[],
@@ -2390,6 +2416,7 @@ class MeshCoreConnector extends ChangeNotifier {
         scope == _channelMessageStore.publicKeyHex &&
         _slotChannelIds[slot] == channelId;
     final page = await _readSettledPage(
+      writeKey: _channelWriteKey(channelId),
       current: current,
       window: () => _channelMessages[slot] ?? const <ChannelMessage>[],
       archived: () => _channelMessageStore.archivedCount(channelId),
@@ -7408,7 +7435,7 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Removes everything persisted for [channelId]: messages, settings,
   /// region, images and its place in the channel order.
   Future<void> _clearChannelStorage(String channelId) async {
-    _coalescedWrites.cancel('channel:$channelId');
+    _coalescedWrites.cancel(_channelWriteKey(channelId));
     await _channelMessageStore.clearChannelMessages(channelId);
     await _channelSettingsStore.clearChannel(channelId);
     await _channelRegionStore.clearRegion(channelId);
@@ -9064,6 +9091,8 @@ class MeshCoreConnector extends ChangeNotifier {
   /// not 0xAE1C — or that arrive before an [ImageChunkTransport] is installed —
   /// are ignored without disturbing any other behaviour.
   void _handleIncomingChannelData(Uint8List frame) {
+    // Web: the image model is too big for a browser (image-messages.md).
+    if (PlatformInfo.isWeb) return;
     // Anchor the post-RX backoff for our own next channel send, exactly as
     // _handleIncomingChannelMessage does.
     _lastChannelMsgRxTime = DateTime.now();
@@ -10609,15 +10638,21 @@ class MeshCoreConnector extends ChangeNotifier {
     return result;
   }
 
-  /// Parse PUSH_CODE_LOGIN_SUCCESS (0x85) frame and stash the repeater's
-  /// reported clock. Frame layout (firmware companion_radio/MyMesh.cpp:678+):
+  /// Parse PUSH_CODE_LOGIN_SUCCESS (0x85) frame: note the login and the
+  /// node's firmware level, and stash the repeater's reported clock. Frame
+  /// layout (firmware companion_radio/MyMesh.cpp:678+):
   ///   [0]=0x85, [1]=permissions, [2..7]=pubkey prefix (6 bytes),
   ///   [8..11]=repeater RTC unix seconds (LE), [12]=ACL perms, [13]=fw level
-  /// The timestamp is only present in the v7+ "new login response" — older
-  /// firmware emits a shorter frame that we silently skip.
+  /// The timestamp is only present in the "new login response" and the
+  /// level from companion v1.9.0; older firmware emits a shorter frame.
   void _handleLoginSuccess(Uint8List frame) {
-    if (frame.length < 12) return;
+    if (frame.length < 8) return;
     final prefix = pubKeyToHex(frame.sublist(2, 8));
+    _repeaterLogins[prefix] = (
+      at: DateTime.now(),
+      firmwareLevel: frame.length >= 14 ? frame[13] : null,
+    );
+    if (frame.length < 12) return;
     final ts = ByteData.sublistView(frame, 8, 12).getUint32(0, Endian.little);
     if (ts == 0) return;
     _repeaterLoginClocks[prefix] = DateTime.fromMillisecondsSinceEpoch(

@@ -1649,6 +1649,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appSettings_showOnlineLinksSubtitle => '显示在线地图中节点之间的连接线';
 
   @override
+  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+
+  @override
+  String get appSettings_useOnlineMapForPathsSubtitle =>
+      'Use repeater locations from the online map when reconstructing message paths';
+
+  @override
   String get appSettings_timeFilter => '时间过滤器';
 
   @override
@@ -3423,7 +3430,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get login_savePassword => '保存密码';
 
   @override
-  String get login_savePasswordSubtitle => '密码将安全地存储在此设备上';
+  String get login_savePasswordSubtitle => '密码将保存在此设备上';
 
   @override
   String get login_repeaterDescription => '输入转发节点密码以访问设置和状态。';
@@ -4832,6 +4839,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get channelPath_noHopDetails => '此数据包未提供详细信息';
 
   @override
+  String get channelPath_loadingOnlineMap =>
+      'Loading repeater locations from the online map...';
+
+  @override
   String get channelPath_messageDetails => '消息详情';
 
   @override
@@ -5333,6 +5344,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contacts_clipboardEmpty => '剪贴板为空';
 
   @override
+  String get contacts_clipboardReadFailed => '无法读取剪贴板。请在浏览器中允许访问剪贴板，然后重试。';
+
+  @override
   String get contacts_invalidAdvertFormat => '无效的联系人信息格式';
 
   @override
@@ -5556,9 +5570,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settings_gpxExportNoContacts => '没有可导出的联系人';
-
-  @override
-  String get settings_gpxExportNotAvailable => '您的设备/操作系统不支持';
 
   @override
   String get settings_gpxExportError => '导出时出错';
@@ -6577,6 +6588,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get qr_cameraUnsupported => '此设备不支持相机。';
+
+  @override
+  String get qr_cameraUnavailableTitle => '相机不可用';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      '在 Windows 和 Linux 上，应用无法使用相机。请改为从图片中扫描二维码。';
 
   @override
   String qr_cameraStartFailed(String details) {
@@ -8428,4 +8446,83 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareContact_info => '要与某人直接聊天，双方的联系人中都必须有对方。';
+
+  @override
+  String get repeater_deviceInfoSubtitle => '固件和运营者信息';
+
+  @override
+  String get repeaterInfo_operatorInfo => '运营者信息';
+
+  @override
+  String get repeaterInfo_firmwareCopied => '固件版本已复制';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied => '运营者信息已复制';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => '转发节点无响应';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      '此转发节点的固件不提供版本或运营者信息。需要 v1.12 或更高版本。';
+
+  @override
+  String get repeaterInfo_adminDetails => '管理员详情';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription => '仅在点按时请求';
+
+  @override
+  String get repeaterInfo_tapToLoad => '点按加载';
+
+  @override
+  String get repeaterInfo_lastReset => '上次复位';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return '关机：$reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => '此固件不支持';
+
+  @override
+  String get repeaterInfo_notOnBoard => '此开发板不支持';
+
+  @override
+  String get repeaterInfo_power => '电源';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB：$state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return '太阳能：$state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return '外部电源：$state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return '充电：$state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item：无响应';
+  }
+
+  @override
+  String get common_yes => '是';
+
+  @override
+  String get common_no => '否';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => '未设置';
 }

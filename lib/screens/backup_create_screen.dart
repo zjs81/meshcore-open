@@ -1,17 +1,12 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
-import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../connector/meshcore_connector.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
 import '../services/app_settings_service.dart';
 import '../services/backup_service.dart';
-import '../utils/platform_info.dart';
+import '../utils/file_save.dart';
 import '../utils/share_origin.dart';
 import '../widgets/adaptive_app_bar_title.dart';
 import '../widgets/backup_item_list.dart';
@@ -132,30 +127,14 @@ class _BackupCreateScreenState extends State<BackupCreateScreen> {
           .replaceAll(RegExp(r'[. ]+$'), '');
       final filename =
           'meshcore-open_${deviceName.isEmpty ? 'radio' : deviceName}_backup_${DateTime.now().millisecondsSinceEpoch}.json';
-      final file = XFile.fromData(
-        Uint8List.fromList(utf8.encode(contents)),
-        name: filename,
+      final saved = await saveTextFile(
+        contents,
+        fileName: filename,
         mimeType: 'application/json',
+        typeGroup: backupFileType,
+        sharePositionOrigin: shareOrigin,
       );
-      if (PlatformInfo.isWeb) {
-        await file.saveTo(filename);
-      } else if (PlatformInfo.isDesktop) {
-        final location = await getSaveLocation(
-          suggestedName: filename,
-          acceptedTypeGroups: const [backupFileType],
-        );
-        if (location == null) return;
-        await file.saveTo(location.path);
-      } else {
-        final result = await SharePlus.instance.share(
-          ShareParams(
-            files: [file],
-            fileNameOverrides: [filename],
-            sharePositionOrigin: shareOrigin,
-          ),
-        );
-        if (result.status == ShareResultStatus.dismissed) return;
-      }
+      if (saved == null) return;
       if (mounted) _showMessage(l10n.backupRestore_backupComplete);
     } catch (error) {
       if (mounted) {

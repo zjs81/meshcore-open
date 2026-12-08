@@ -1774,6 +1774,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Verbindungslinien zwischen Knoten aus der Online-Karte anzeigen';
 
   @override
+  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+
+  @override
+  String get appSettings_useOnlineMapForPathsSubtitle =>
+      'Use repeater locations from the online map when reconstructing message paths';
+
+  @override
   String get appSettings_timeFilter => 'Zeitfilter';
 
   @override
@@ -3009,7 +3016,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count Sprünge (erzwungen)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sprünge',
+      one: 'Sprung',
+    );
+    return '$count $_temp0 (erzwungen)';
   }
 
   @override
@@ -3628,7 +3641,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Das Passwort wird auf diesem Gerät sicher gespeichert.';
+      'Das Passwort wird auf diesem Gerät gespeichert';
 
   @override
   String get login_repeaterDescription =>
@@ -5195,6 +5208,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Detailangaben für dieses Paket sind nicht verfügbar.';
 
   @override
+  String get channelPath_loadingOnlineMap =>
+      'Loading repeater locations from the online map...';
+
+  @override
   String get channelPath_messageDetails => 'Nachrichtendetails';
 
   @override
@@ -5716,6 +5733,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Die Zwischenablage ist leer.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Die Zwischenablage konnte nicht gelesen werden. Erlauben Sie den Zugriff auf die Zwischenablage im Browser und versuchen Sie es erneut.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Ungültige Kontaktdaten';
 
   @override
@@ -5974,10 +5995,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settings_gpxExportNoContacts => 'Keine Kontakte zum Exportieren.';
-
-  @override
-  String get settings_gpxExportNotAvailable =>
-      'Nicht auf Ihrem Gerät/Betriebssystem unterstützt';
 
   @override
   String get settings_gpxExportError =>
@@ -7054,6 +7071,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get qr_cameraUnsupported =>
       'Kamera wird auf diesem Gerät nicht unterstützt.';
+
+  @override
+  String get qr_cameraUnavailableTitle => 'Kamera nicht verfügbar';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'Die App kann die Kamera unter Windows und Linux nicht verwenden. Scannen Sie stattdessen einen QR-Code aus einem Bild.';
 
   @override
   String qr_cameraStartFailed(String details) {
@@ -8994,4 +9018,86 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Um direkt mit jemandem zu chatten, muss die Person Sie in ihren Kontakten haben und Sie die Person in Ihren.';
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Firmware und Betreiberinformationen';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Betreiberinformationen';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Firmware-Version kopiert';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Betreiberinformationen kopiert';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Keine Antwort vom Repeater';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Die Firmware dieses Repeaters teilt weder ihre Version noch Betreiberinformationen mit. Erforderlich ist v1.12 oder neuer.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Admin-Details';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Jeder Wert wird erst beim Antippen abgefragt';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Zum Laden tippen';
+
+  @override
+  String get repeaterInfo_lastReset => 'Letzter Neustart';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Abschaltung: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'In dieser Firmware nicht verfügbar';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Auf dieser Platine nicht verfügbar';
+
+  @override
+  String get repeaterInfo_power => 'Stromversorgung';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Solar: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Extern: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Laden: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: keine Antwort';
+  }
+
+  @override
+  String get common_yes => 'Ja';
+
+  @override
+  String get common_no => 'Nein';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Nicht festgelegt';
 }

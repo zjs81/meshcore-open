@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -17,11 +19,17 @@ class CoordinateMapScreen extends StatefulWidget {
   final double longitude;
   final String? label;
 
+  /// Shown in place of the floating coordinates label and the app bar
+  /// actions (a node's Location page): under the map, at most half the page,
+  /// or beside it on a short page so the map keeps room for its buttons.
+  final Widget? details;
+
   const CoordinateMapScreen({
     super.key,
     required this.latitude,
     required this.longitude,
     this.label,
+    this.details,
   });
 
   @override
@@ -70,117 +78,96 @@ class _CoordinateMapScreenState extends State<CoordinateMapScreen> {
       minContrast: 3,
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        title: AdaptiveAppBarTitle(l10n.coordinateMap_title),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.copy),
-            tooltip: l10n.coordinate_copyLocation,
-            onPressed: () =>
-                LinkHandler.copyCoordinateLocation(context, _coordinateText),
-          ),
-          IconButton(
-            icon: const Icon(Icons.open_in_new),
-            tooltip: l10n.coordinate_openInMaps,
-            onPressed: () => LinkHandler.openCoordinateInExternalMaps(
-              context,
-              widget.latitude,
-              widget.longitude,
-            ),
-          ),
-        ],
-      ),
-      body: Stack(
-        children: [
-          FlutterMap(
-            mapController: _mapController,
-            options: MapOptions(
-              initialCenter: _position,
-              initialZoom: _initialZoom,
-              minZoom: _minZoom,
-              maxZoom: _maxZoom,
-              interactionOptions: InteractionOptions(
-                flags: ~InteractiveFlag.rotate,
-                scrollZoomOptions: ScrollZoomOptions.snap(
-                  zoomRate: isDesktop ? 0.012 : 0.005,
-                ),
-                cursorKeyboardRotationOptions:
-                    CursorKeyboardRotationOptions.disabled(),
-                keyboardOptions: isDesktop
-                    ? const KeyboardOptions(
-                        enableArrowKeysPanning: true,
-                        enableWASDPanning: true,
-                        enableRFZooming: true,
-                      )
-                    : const KeyboardOptions.disabled(),
+    final map = Stack(
+      children: [
+        FlutterMap(
+          mapController: _mapController,
+          options: MapOptions(
+            initialCenter: _position,
+            initialZoom: _initialZoom,
+            minZoom: _minZoom,
+            maxZoom: _maxZoom,
+            interactionOptions: InteractionOptions(
+              flags: ~InteractiveFlag.rotate,
+              scrollZoomOptions: ScrollZoomOptions.snap(
+                zoomRate: isDesktop ? 0.012 : 0.005,
               ),
+              cursorKeyboardRotationOptions:
+                  CursorKeyboardRotationOptions.disabled(),
+              keyboardOptions: isDesktop
+                  ? const KeyboardOptions(
+                      enableArrowKeysPanning: true,
+                      enableWASDPanning: true,
+                      enableRFZooming: true,
+                    )
+                  : const KeyboardOptions.disabled(),
             ),
-            children: [
-              tileCache.buildTileLayer(context),
-              MarkerLayer(
-                markers: [
-                  Marker(
-                    point: _position,
-                    width: 48,
-                    height: 48,
-                    child: IgnorePointer(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: mapTheme.followsTheme
-                              ? mapTheme.accent
-                              : MapPalette.batteryLow,
-                          border: Border.all(
-                            color: MapPalette.markerOutline,
-                            width: 3,
-                          ),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: MapPalette.markerShadow,
-                              blurRadius: 8,
-                              offset: Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        child: const Icon(
-                          Icons.location_on,
+          ),
+          children: [
+            tileCache.buildTileLayer(context),
+            MarkerLayer(
+              markers: [
+                Marker(
+                  point: _position,
+                  width: 48,
+                  height: 48,
+                  child: IgnorePointer(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: mapTheme.followsTheme
+                            ? mapTheme.accent
+                            : MapPalette.batteryLow,
+                        border: Border.all(
                           color: MapPalette.markerOutline,
-                          size: 26,
+                          width: 3,
                         ),
+                        boxShadow: const [
+                          BoxShadow(
+                            color: MapPalette.markerShadow,
+                            blurRadius: 8,
+                            offset: Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: const Icon(
+                        Icons.location_on,
+                        color: MapPalette.markerOutline,
+                        size: 26,
                       ),
                     ),
                   ),
-                ],
-              ),
-            ],
-          ),
-          Positioned(
-            top: 12,
-            right: 12,
-            child: Column(
-              children: [
-                CoordinateMapControlButton(
-                  icon: Icons.add,
-                  tooltip: l10n.map_zoomIn,
-                  onPressed: () => _zoomBy(1),
-                ),
-                const SizedBox(height: 8),
-                CoordinateMapControlButton(
-                  icon: Icons.remove,
-                  tooltip: l10n.map_zoomOut,
-                  onPressed: () => _zoomBy(-1),
-                ),
-                const SizedBox(height: 8),
-                CoordinateMapControlButton(
-                  icon: Icons.my_location,
-                  tooltip: l10n.map_centerMap,
-                  onPressed: () => _mapController.move(_position, _initialZoom),
                 ),
               ],
             ),
+          ],
+        ),
+        Positioned(
+          top: 12,
+          right: 12,
+          child: Column(
+            children: [
+              CoordinateMapControlButton(
+                icon: Icons.add,
+                tooltip: l10n.map_zoomIn,
+                onPressed: () => _zoomBy(1),
+              ),
+              const SizedBox(height: 8),
+              CoordinateMapControlButton(
+                icon: Icons.remove,
+                tooltip: l10n.map_zoomOut,
+                onPressed: () => _zoomBy(-1),
+              ),
+              const SizedBox(height: 8),
+              CoordinateMapControlButton(
+                icon: Icons.my_location,
+                tooltip: l10n.map_centerMap,
+                onPressed: () => _mapController.move(_position, _initialZoom),
+              ),
+            ],
           ),
+        ),
+        if (widget.details == null)
           Positioned(
             left: 16,
             right: 16,
@@ -223,8 +210,66 @@ class _CoordinateMapScreenState extends State<CoordinateMapScreen> {
               ),
             ),
           ),
+      ],
+    );
+
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: true,
+        title: AdaptiveAppBarTitle(l10n.coordinateMap_title),
+        actions: [
+          if (widget.details == null) ...[
+            IconButton(
+              icon: const Icon(Icons.copy),
+              tooltip: l10n.coordinate_copyLocation,
+              onPressed: () =>
+                  LinkHandler.copyCoordinateLocation(context, _coordinateText),
+            ),
+            IconButton(
+              icon: const Icon(Icons.open_in_new),
+              tooltip: l10n.coordinate_openInMaps,
+              onPressed: () => LinkHandler.openCoordinateInExternalMaps(
+                context,
+                widget.latitude,
+                widget.longitude,
+              ),
+            ),
+          ],
         ],
       ),
+      body: switch (widget.details) {
+        null => map,
+        final details => LayoutBuilder(
+          builder: (context, constraints) {
+            final panel = SingleChildScrollView(child: details);
+            if (constraints.maxHeight < 400) {
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: map),
+                  const VerticalDivider(width: 1),
+                  SizedBox(
+                    width: math.min(360, constraints.maxWidth / 2),
+                    child: SafeArea(left: false, top: false, child: panel),
+                  ),
+                ],
+              );
+            }
+            return Column(
+              children: [
+                Expanded(child: map),
+                const Divider(height: 1),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: constraints.maxHeight / 2,
+                  ),
+                  child: SafeArea(top: false, child: panel),
+                ),
+              ],
+            );
+          },
+        ),
+      },
     );
   }
 }

@@ -63,6 +63,13 @@ class _CommunityQrScannerScreenState extends State<CommunityQrScannerScreen> {
       appBar: AppBar(
         title: AdaptiveAppBarTitle(context.l10n.channels_scanQrCode),
         centerTitle: true,
+        actions: [
+          IconButton(
+            tooltip: context.l10n.contacts_qrFromGallery,
+            icon: const Icon(Icons.photo_library),
+            onPressed: _isProcessing ? null : _pickFromGallery,
+          ),
+        ],
       ),
       body: _isProcessing
           ? const QrScannerProcessingBody()
@@ -78,8 +85,33 @@ class _CommunityQrScannerScreenState extends State<CommunityQrScannerScreen> {
               },
               instructions: context.l10n.channels_scanQrInstructions,
               themed: true,
+              onPickPicture: _pickFromGallery,
             ),
     );
+  }
+
+  Future<void> _pickFromGallery() async {
+    if (_isProcessing) return;
+
+    // Claim the flag before awaiting the picker, otherwise a camera detection
+    // can start a second join while the gallery sheet is open.
+    setState(() {
+      _isProcessing = true;
+    });
+
+    // A chosen picture skips the cancel cooldown the camera uses.
+    final data = await pickQrCodeFromPicture(
+      context,
+      validator: (data) =>
+          Community.isValidQrData(data) || parseChannelQr(data) != null,
+      invalidMessage: context.l10n.channels_invalidQrCode,
+    );
+    if (!mounted) return;
+
+    setState(() {
+      _isProcessing = false;
+    });
+    if (data != null) await _handleScannedData(context, data);
   }
 
   Future<void> _handleScannedData(BuildContext context, String data) async {

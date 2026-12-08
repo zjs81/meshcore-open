@@ -1764,6 +1764,13 @@ class AppLocalizationsHu extends AppLocalizations {
       'A csomópontok közötti kapcsolatvonalak megjelenítése az online térképről';
 
   @override
+  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+
+  @override
+  String get appSettings_useOnlineMapForPathsSubtitle =>
+      'Use repeater locations from the online map when reconstructing message paths';
+
+  @override
   String get appSettings_timeFilter => 'Időszűrő';
 
   @override
@@ -3619,7 +3626,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'A jelszó biztonságosan lesz tárolva ezen az eszközön';
+      'A jelszó el lesz mentve ezen az eszközön';
 
   @override
   String get login_repeaterDescription =>
@@ -5185,6 +5192,10 @@ class AppLocalizationsHu extends AppLocalizations {
       'Ennél a csomagnál az ugrásrészletek nincsenek megadva.';
 
   @override
+  String get channelPath_loadingOnlineMap =>
+      'Loading repeater locations from the online map...';
+
+  @override
   String get channelPath_messageDetails => 'Üzenet részletei';
 
   @override
@@ -5706,6 +5717,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get contacts_clipboardEmpty => 'A vágólap üres.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Nem sikerült beolvasni a vágólapot. Engedélyezze a vágólap elérését a böngészőben, és próbálja újra.';
+
+  @override
   String get contacts_invalidAdvertFormat =>
       'Érvénytelen kapcsolattartási adatok';
 
@@ -5963,9 +5978,6 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settings_gpxExportNoContacts =>
       'Nincsenek exportálandó névjegyek.';
-
-  @override
-  String get settings_gpxExportNotAvailable => 'Az Ön eszköze/OS nem támogatja';
 
   @override
   String get settings_gpxExportError => 'Hiba történt az exportálás során.';
@@ -7035,6 +7047,13 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get qr_cameraUnsupported =>
       'A kamera nem támogatott ezen az eszközön.';
+
+  @override
+  String get qr_cameraUnavailableTitle => 'A kamera nem érhető el';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'Az alkalmazás Windows és Linux rendszeren nem tudja használni a kamerát. Olvasson be helyette egy QR-kódot egy képről.';
 
   @override
   String qr_cameraStartFailed(String details) {
@@ -8960,4 +8979,84 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get shareContact_info =>
       'A közvetlen csevegéshez mindkét félnek szerepelnie kell a másik kapcsolatai között.';
+
+  @override
+  String get repeater_deviceInfoSubtitle => 'Firmware és üzemeltető információ';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Üzemeltető információ';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Firmware-verzió másolva';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied => 'Üzemeltető információ másolva';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Nincs válasz az átjátszótól';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Ennek az átjátszónak a firmware-e nem osztja meg sem a verzióját, sem az üzemeltető információt. Ehhez v1.12 vagy újabb firmware szükséges.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Admin adatok';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Minden értéket csak koppintásra kér le';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Koppintson a betöltéshez';
+
+  @override
+  String get repeaterInfo_lastReset => 'Utolsó újraindulás';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Leállás: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Ebben a firmware-ben nem érhető el';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Ezen a panelen nem érhető el';
+
+  @override
+  String get repeaterInfo_power => 'Tápellátás';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Napelem: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Külső: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Töltés: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: nincs válasz';
+  }
+
+  @override
+  String get common_yes => 'Igen';
+
+  @override
+  String get common_no => 'Nem';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Nincs beállítva';
 }

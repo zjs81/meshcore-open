@@ -1763,6 +1763,13 @@ class AppLocalizationsNl extends AppLocalizations {
       'Verbindingslijnen tussen nodes van de online kaart tonen';
 
   @override
+  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+
+  @override
+  String get appSettings_useOnlineMapForPathsSubtitle =>
+      'Use repeater locations from the online map when reconstructing message paths';
+
+  @override
   String get appSettings_timeFilter => 'Filter op tijd';
 
   @override
@@ -2990,7 +2997,13 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count hops (afgedwongen)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hops',
+      one: 'hop',
+    );
+    return '$count $_temp0 (afgedwongen)';
   }
 
   @override
@@ -3607,7 +3620,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Het wachtwoord wordt veilig op dit apparaat opgeslagen.';
+      'Het wachtwoord wordt op dit apparaat opgeslagen';
 
   @override
   String get login_repeaterDescription =>
@@ -5165,6 +5178,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Voor dit pakket zijn geen hopdetails beschikbaar.';
 
   @override
+  String get channelPath_loadingOnlineMap =>
+      'Loading repeater locations from the online map...';
+
+  @override
   String get channelPath_messageDetails => 'Details Bericht';
 
   @override
@@ -5683,6 +5700,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Klembord is leeg.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Kan het klembord niet lezen. Sta toegang tot het klembord toe in de browser en probeer het opnieuw.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Ongeldige contactgegevens';
 
   @override
@@ -5938,10 +5959,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settings_gpxExportNoContacts => 'Geen contacten om te exporteren.';
-
-  @override
-  String get settings_gpxExportNotAvailable =>
-      'Niet ondersteund op je apparaat/besturingssysteem';
 
   @override
   String get settings_gpxExportError => 'Er was een fout bij het exporteren.';
@@ -7009,6 +7026,13 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get qr_cameraUnsupported =>
       'Camera wordt niet ondersteund op dit apparaat.';
+
+  @override
+  String get qr_cameraUnavailableTitle => 'Camera niet beschikbaar';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'De app kan de camera niet gebruiken op Windows en Linux. Scan in plaats daarvan een QR-code uit een afbeelding.';
 
   @override
   String qr_cameraStartFailed(String details) {
@@ -8938,4 +8962,87 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Om rechtstreeks met iemand te chatten, moeten jullie elkaar allebei in je contacten hebben.';
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Firmware en informatie over de operator';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Informatie over de operator';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Firmwareversie gekopieerd';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Informatie over de operator gekopieerd';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Geen antwoord van de repeater';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'De firmware van deze repeater deelt geen versie of informatie over de operator. Hiervoor is v1.12 of nieuwer nodig.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Beheerdersdetails';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Alleen opgevraagd als je erop tikt';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Tik om op te vragen';
+
+  @override
+  String get repeaterInfo_lastReset => 'Laatste herstart';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Uitschakeling: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware =>
+      'Niet ondersteund door deze firmware';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Niet beschikbaar op dit board';
+
+  @override
+  String get repeaterInfo_power => 'Voeding';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Zonnepaneel: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Extern: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Opladen: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: geen antwoord';
+  }
+
+  @override
+  String get common_yes => 'Ja';
+
+  @override
+  String get common_no => 'Nee';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Niet ingesteld';
 }
