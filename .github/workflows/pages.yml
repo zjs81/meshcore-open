@@ -1,5 +1,8 @@
-name: Deploy blog to GitHub Pages
+name: Deploy blog and web app to GitHub Pages
 
+# The site is the blog at the root and the web app, built from a release tag,
+# under app/. The Build workflow dispatches this after each release; blog
+# changes on dev rebuild it with the newest release.
 on:
   push:
     branches:
@@ -8,6 +11,11 @@ on:
       - 'blog/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build the web app from (default is the newest release)
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -27,11 +35,60 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Pick the release to host
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          tag="$INPUT_TAG"
+          if [ -z "$tag" ]; then
+            tag="$(gh release list --exclude-drafts --limit 1 --json tagName -q '.[0].tagName')"
+          fi
+          echo "Hosting the web app from: ${tag:-none}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.release.outputs.tag != ''
+        with:
+          ref: ${{ steps.release.outputs.tag }}
+          path: app-src
+
+      - uses: subosito/flutter-action@v2
+        if: steps.release.outputs.tag != ''
+        with:
+          flutter-version-file: app-src/pubspec.yaml
+          cache: true
+
+      - name: Build the web app
+        if: steps.release.outputs.tag != ''
+        working-directory: app-src
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          set -euo pipefail
+          flutter pub get
+          flutter precache --web
+          dart run scripts/web_fallback_fonts.dart
+          flutter build web --release --no-pub --no-web-resources-cdn --base-href "${BASE_PATH}/app/"
+
+      - name: Assemble the site
+        run: |
+          set -euo pipefail
+          mkdir -p site
+          cp -r blog/. site/
+          if [ -d app-src/build/web ]; then
+            cp -r app-src/build/web site/app
+          fi
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: blog
+          path: site
 
       - id: deployment
         uses: actions/deploy-pages@v4

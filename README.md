@@ -343,13 +343,26 @@ flutter build ios --release
 **GitHub Releases:**
 
 Pushing a release tag (`BETA-*`, `PRE-BETA-*`, `Alpha*`, `RELEASE-*`, or
-`v*`) runs CI and attaches both Linux AppImages to that tag's GitHub Release:
+`v*`), or publishing a GitHub Release with a new tag, runs CI and attaches
+these files to that tag's release:
 
 - `meshcore-open-<version>-linux-x86_64.AppImage`
 - `meshcore-open-<version>-linux-aarch64.AppImage`
+- `meshcore-open-<version>-windows-x64.zip`
+- `meshcore-open-<version>-macos.zip` (unsigned, built without ONNX Runtime)
+- `meshcore-open-<version>-web.zip` (the web build, for self-hosting)
+- `meshcore-open-nix-flake.tar.gz`, a Nix flake that installs that release's
+  AppImage on x86_64 and aarch64 Linux:
+  `nix run "https://github.com/zjs81/meshcore-open/releases/download/<tag>/meshcore-open-nix-flake.tar.gz"`
+- `SHA256SUMS.txt`, the checksums of the files above
 
-If the tag has no release yet, CI creates one with generated notes. Re-running
-the workflow replaces the existing Linux assets.
+A platform that fails to build is left out and the rest are still attached.
+If the tag has no release yet, CI creates one with generated notes. CI then
+adds a Downloads section with the web app and Nix links to the release notes,
+and redeploys GitHub Pages so the hosted web app at
+<https://zjs81.github.io/meshcore-open/app/> runs the new release. Android and
+iOS builds are not attached. Re-running the workflow replaces the existing
+assets.
 
 ## Project Structure
 
