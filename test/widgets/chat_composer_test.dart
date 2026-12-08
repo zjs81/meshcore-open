@@ -849,6 +849,21 @@ void main() {
     expect(h.sends, 0);
   });
 
+  testWidgets('a mention past the byte limit is not inserted', (tester) async {
+    final h = await _harness(tester);
+    await tester.pumpWidget(
+      _app(h, maxBytes: 6, mentionCandidates: _nicknames),
+    );
+    await tester.pumpAndSettle();
+
+    await _type(tester, '@ma');
+    expect(find.text('Maya'), findsOneWidget);
+    await tester.tap(find.text('Maya'));
+    await tester.pumpAndSettle();
+    expect(h.controller.text, '@ma');
+    expect(h.sends, 0);
+  });
+
   testWidgets('Escape hides suggestions and Send still sends the draft', (
     tester,
   ) async {

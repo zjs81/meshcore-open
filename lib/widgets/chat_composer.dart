@@ -207,6 +207,8 @@ class ChatComposer extends StatelessWidget {
     return MentionSuggestionHost(
       controller: controller,
       focusNode: focusNode,
+      maxBytes: maxBytes,
+      encoder: encoder,
       candidates: mentionCandidates,
       builder: (context, suggestions, acceptSelected) {
         final bubble = DecoratedBox(

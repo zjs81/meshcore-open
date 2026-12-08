@@ -62,6 +62,13 @@ void main() {
     expect(_rank('Straße', 'strasse'), FuzzyRank.exact);
     expect(_rank('Łódź Node', 'lodz'), FuzzyRank.prefix);
     expect(_rank('Иван', 'иван'), FuzzyRank.exact);
+    // Supplementary-plane letters stay searchable (𠮷 is U+20BB7).
+    expect(_rank('𠮷田', '𠮷'), FuzzyRank.prefix);
+    expect(_rank('𠮷田', '𠮷田'), FuzzyRank.exact);
+    expect(
+      fuzzyMatch('node 𠮷田', '𠮷', loosest: FuzzyRank.substring)?.rank,
+      FuzzyRank.wordStart,
+    );
   });
 
   test('emoji and spaces stay matchable', () {

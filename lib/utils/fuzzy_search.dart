@@ -216,7 +216,6 @@ _Kind _kind(int rune) {
     return _Kind.skip;
   }
   if (_isEmoji(rune)) return _Kind.keep;
-  if (rune > 0xFFFF) return _Kind.split;
   if (rune < 128) {
     final alnum =
         (rune >= 0x30 && rune <= 0x39) ||
@@ -224,7 +223,12 @@ _Kind _kind(int rune) {
         (rune >= 0x61 && rune <= 0x7A);
     return alnum ? _Kind.keep : _Kind.split;
   }
-  if (_letterOrNumber.hasMatch(String.fromCharCode(rune))) return _Kind.keep;
+  // fromCharCode only covers the BMP. Supplementary letters such as 𠮷
+  // (U+20BB7) are real name characters and must stay searchable.
+  final text = rune > 0xFFFF
+      ? String.fromCharCodes([rune])
+      : String.fromCharCode(rune);
+  if (_letterOrNumber.hasMatch(text)) return _Kind.keep;
   return _Kind.split;
 }
 

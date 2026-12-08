@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -16,6 +18,11 @@ class MentionSuggestionHost extends StatefulWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
   final List<MentionCandidate> Function()? candidates;
+
+  /// Same budget as the composer's byte limiter. A mention that would push
+  /// the draft past this is left unapplied.
+  final int maxBytes;
+  final String Function(String)? encoder;
   final Widget Function(
     BuildContext context,
     Widget? suggestions,
@@ -28,6 +35,8 @@ class MentionSuggestionHost extends StatefulWidget {
     required this.controller,
     required this.focusNode,
     required this.builder,
+    required this.maxBytes,
+    this.encoder,
     this.candidates,
   });
 
@@ -138,11 +147,14 @@ class _MentionSuggestionHostState extends State<MentionSuggestionHost> {
     final mention = _active;
     if (mention == null || _shown.isEmpty) return false;
     final index = _index.clamp(0, _shown.length - 1);
-    widget.controller.value = applyMention(
+    final next = applyMention(
       widget.controller.value,
       mention,
       _shown[index].name,
     );
+    final encoded = widget.encoder?.call(next.text) ?? next.text;
+    if (utf8.encode(encoded).length > widget.maxBytes) return false;
+    widget.controller.value = next;
     return true;
   }
 
