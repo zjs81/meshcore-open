@@ -1,56 +1,61 @@
 import '../models/contact.dart';
+import 'fuzzy_search.dart';
 
 export 'contact_filter_types.dart';
 
-/// How closely a contact matches a search query. Lower ranks sort first.
-enum ContactQueryRank { namePrefix, nameContains, keyPrefix }
-
-/// Rank for [query], or null when the contact does not match.
+/// How closely a contact matches a search query. Earlier ranks sort first.
 ///
-/// Names that start with the query come before other substring matches.
-/// A public-key / hop-hash prefix matches only when the name does not.
+/// Name ranks follow [FuzzyRank]. A public-key / hop-hash prefix is last,
+/// and only when the name does not match.
+enum ContactQueryRank {
+  exact,
+  prefix,
+  wordStart,
+  substring,
+  subsequence,
+  typo,
+  keyPrefix,
+}
+
+/// Rank for [query], or null when [name] does not match.
+///
 /// Name-only half of [rankContactQuery], for a label that is not itself a
 /// contact (for example the "my contact" alias on the share sheet).
 ContactQueryRank? rankNameQuery(String name, String query) {
-  final normalized = query.trim().toLowerCase();
-  if (normalized.isEmpty) return ContactQueryRank.namePrefix;
-  final label = name.toLowerCase();
-  if (label.startsWith(normalized)) return ContactQueryRank.namePrefix;
-  if (label.contains(normalized)) return ContactQueryRank.nameContains;
-  return null;
+  if (query.trim().isEmpty) return ContactQueryRank.exact;
+  final match = _nameMatch(name, query);
+  if (match == null) return null;
+  return ContactQueryRank.values[match.rank.index];
 }
 
 ContactQueryRank? rankContactQuery(Contact contact, String query) {
-  final normalized = query.trim().toLowerCase();
-  if (normalized.isEmpty) return ContactQueryRank.namePrefix;
-
-  final byName = rankNameQuery(contact.name, normalized);
+  if (query.trim().isEmpty) return ContactQueryRank.exact;
+  final byName = rankNameQuery(contact.name, query);
   if (byName != null) return byName;
-  if (_publicKeyPrefixMatches(contact, normalized)) {
+  if (_publicKeyPrefixMatches(contact, query.trim().toLowerCase())) {
     return ContactQueryRank.keyPrefix;
   }
   return null;
 }
 
 /// Whether [name], any [aliases], or [publicKeyHex] matches [query] with the
-/// same prefix, substring, then hash order as [rankContactQuery].
+/// same order as [rankContactQuery].
 ContactQueryRank? rankLabeledKeyQuery({
   required String name,
   required String publicKeyHex,
   required String query,
   List<String> aliases = const [],
 }) {
-  final normalized = query.trim().toLowerCase();
-  if (normalized.isEmpty) return ContactQueryRank.namePrefix;
-  ContactQueryRank? best = rankNameQuery(name, normalized);
+  if (query.trim().isEmpty) return ContactQueryRank.exact;
+  ContactQueryRank? best = rankNameQuery(name, query);
   for (final alias in aliases) {
-    final rank = rankNameQuery(alias, normalized);
+    final rank = rankNameQuery(alias, query);
     if (rank != null && (best == null || rank.index < best.index)) {
       best = rank;
     }
   }
   if (best != null) return best;
-  final hexPrefix = _extractHexPrefix(normalized);
+  final hexPrefix = _extractHexPrefix(query.trim().toLowerCase());
   if (hexPrefix != null && publicKeyHex.toLowerCase().startsWith(hexPrefix)) {
     return ContactQueryRank.keyPrefix;
   }
@@ -65,7 +70,7 @@ bool matchesDiscoveryContactQuery(Contact contact, String query) {
   return matchesContactQuery(contact, query);
 }
 
-/// Sorts prefix matches ahead of other substring matches, then key matches.
+/// Sorts better name matches first, then key matches.
 ///
 /// [tieBreak] orders contacts that share a rank. With an empty query every
 /// contact shares the top rank, so [tieBreak] is the whole order.
@@ -77,10 +82,25 @@ int compareContactQueryRank(
 ]) {
   final left = rankContactQuery(a, query);
   final right = rankContactQuery(b, query);
-  final byRank = (left?.index ?? 3).compareTo(right?.index ?? 3);
+  final byRank = (left?.index ?? ContactQueryRank.values.length).compareTo(
+    right?.index ?? ContactQueryRank.values.length,
+  );
   if (byRank != 0) return byRank;
   return tieBreak?.call(a, b) ??
       a.name.toLowerCase().compareTo(b.name.toLowerCase());
+}
+
+/// Hex queries stay literal (`0x6060` is not the name `6060`), and they skip
+/// subsequence and typo matches so a key prefix is not buried under noisy names.
+FuzzyMatch? _nameMatch(String name, String query) {
+  final trimmed = query.trim();
+  final hex = _extractHexPrefix(trimmed.toLowerCase());
+  return fuzzyMatch(
+    name,
+    trimmed,
+    loosest: hex != null ? FuzzyRank.substring : FuzzyRank.typo,
+    typos: hex == null,
+  );
 }
 
 bool _publicKeyPrefixMatches(Contact contact, String normalizedQuery) {

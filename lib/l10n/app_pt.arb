@@ -4165,6 +4165,8 @@
   "chat_joinHashtagCommunityBody": "Isto adiciona um canal de hashtag da comunidade {community}. Só os membros dessa comunidade podem entrar.",
   "chat_joinHashtagAction": "Entrar",
   "chat_joinHashtagFailed": "Não foi possível entrar em #{tag}",
+  "mention_suggestions": "Sugestões de menção",
+  "mention_recent": "Recente",
   "repeater_deviceInfoSubtitle": "Firmware e informações sobre o operador",
   "repeaterInfo_operatorInfo": "Informações sobre o operador",
   "repeaterInfo_firmwareCopied": "Versão do firmware copiada",

@@ -9027,6 +9027,12 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Návrhy zmienok';
+
+  @override
+  String get mention_recent => 'Nedávne';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmvér a informácie o prevádzkovateľovi';
 

@@ -8636,6 +8636,12 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'メンション候補';
+
+  @override
+  String get mention_recent => '最近';
+
+  @override
   String get repeater_deviceInfoSubtitle => 'ファームウェアと運営者情報';
 
   @override

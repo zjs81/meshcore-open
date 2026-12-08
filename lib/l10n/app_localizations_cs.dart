@@ -9020,6 +9020,12 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Návrhy zmínek';
+
+  @override
+  String get mention_recent => 'Nedávné';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware a informace o provozovateli';
 

@@ -4475,6 +4475,8 @@
   "chat_joinHashtagCommunityBody": "{community}의 커뮤니티 해시태그 채널을 추가합니다. 그 커뮤니티 구성원만 참여할 수 있습니다.",
   "chat_joinHashtagAction": "참여",
   "chat_joinHashtagFailed": "#{tag}에 참여하지 못했습니다",
+  "mention_suggestions": "멘션 제안",
+  "mention_recent": "최근",
   "repeater_deviceInfoSubtitle": "펌웨어 및 운영자 정보",
   "repeaterInfo_operatorInfo": "운영자 정보",
   "repeaterInfo_firmwareCopied": "펌웨어 버전이 복사되었습니다",

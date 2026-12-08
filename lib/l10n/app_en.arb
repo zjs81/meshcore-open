@@ -5294,6 +5294,14 @@
   "@chat_joinHashtagAction": {"description": "Confirms joining the hashtag channel"},
   "chat_joinHashtagFailed": "Couldn't join #{tag}",
   "@chat_joinHashtagFailed": {"description": "Snackbar when adding the hashtag channel fails. tag does not include #.", "placeholders": {"tag": {"type": "String"}}},
+  "mention_suggestions": "Mention suggestions",
+  "@mention_suggestions": {
+    "description": "Accessibility label for the nickname list above the message composer"
+  },
+  "mention_recent": "Recent",
+  "@mention_recent": {
+    "description": "Subtitle on a mention suggestion for someone who recently posted in this chat"
+  },
   "repeater_deviceInfoSubtitle": "Firmware and operator info",
   "repeaterInfo_operatorInfo": "Operator Info",
   "repeaterInfo_firmwareCopied": "Firmware version copied",

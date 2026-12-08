@@ -9085,6 +9085,12 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Пропозиції згадок';
+
+  @override
+  String get mention_recent => 'Нещодавні';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Прошивка та інформація про оператора';
 

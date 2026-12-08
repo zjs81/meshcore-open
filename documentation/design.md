@@ -292,9 +292,11 @@ Pages that save to a radio use `SaveToRadioPage` (`lib/widgets/unsaved_changes_g
 
 ## 7. Node search
 
-Contact, repeater, room and user search all use `lib/utils/contact_search.dart`. Sort with `compareContactQueryRank`: names that start with the query, then other substring matches, then a public-key / hop-hash prefix. Use `rankLabeledKeyQuery` for a label that is not itself a contact, such as "my contact" on the share sheet. Do not filter with a separate name `contains`.
+Text search goes through `lib/utils/fuzzy_search.dart`. It lowercases, strips accents, and ignores separators, so `zrepeater` matches `z-repeater`. Ranks are exact, prefix, word start or initials, contiguous substring, a tight subsequence, then one typo. Equal ranks keep the list's existing order.
 
-That is the Contacts list and its group member picker, Discovery, Map node search, Map "send to contact", Share contact, and the Build Path repeater and room list. Channel names, chat messages, repeater CLI commands and the path-trace hex field are not this search. The map key-prefix setting is a filter, not a ranked search.
+Contact, repeater, room and user search use `lib/utils/contact_search.dart` on top of that helper. Sort with `compareContactQueryRank`. A public-key / hop-hash prefix ranks last, and only when the name does not match; a hex-looking query (`0x6060`, at least two hex digits) does not use subsequence or typo matches. Use `rankLabeledKeyQuery` for a label that is not itself a contact, such as "my contact" on the share sheet. Do not filter with a separate name `contains`.
+
+That is the Contacts list and its group member picker, Discovery, Map node search ("Search node name or ID"), Map "send to contact", Share contact, the repeater ACL picker, and the Build Path repeater and room list. The same helper, stopping at a contiguous substring so a short query stays quiet, filters channel names, chat and bookmark message search, filtered-message search, message-filter rules, repeater CLI command help, and the translation language pickers. The path-trace hex field is parsed as hops, not searched. The map key-prefix setting is a filter, not a ranked search.
 
 ## 8. App bars
 
@@ -365,7 +367,7 @@ Follow the same pattern for any new remote-value screen. Exception: the read-onl
 - [ ] Tap targets at least 48×48.
 - [ ] Right container: page for every settings entry and for forms, dialog for confirm/short input, `showMeshSheet` + `BottomSheetHeader` for choices and item actions. No gap above the sheet handle.
 - [ ] Settings stored on a radio use `SaveToRadioPage` and save only on Save; settings stored in the app apply immediately.
-- [ ] Contact, repeater, room and user search uses `compareContactQueryRank`: prefix, then substring, then hop hash.
+- [ ] Contact, repeater, room and user search uses `compareContactQueryRank` (fuzzy name ranks, then a hop hash). Other text filters use `fuzzyMatch`.
 - [ ] Loading, empty, error, offline and unknown-value states handled.
 - [ ] Top progress bars use the shared widgets (4px, theme colours); see [Progress bars](#progress-bars).
 - [ ] All strings in `app_en.arb`; checked in German or Portuguese at 1.3× and 2.0× on a narrow screen.

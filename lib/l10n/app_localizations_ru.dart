@@ -9075,6 +9075,12 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Подсказки упоминаний';
+
+  @override
+  String get mention_recent => 'Недавние';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Прошивка и информация об операторе';
 

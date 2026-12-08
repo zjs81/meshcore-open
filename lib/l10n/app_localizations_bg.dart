@@ -9025,6 +9025,12 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Предложения за споменаване';
+
+  @override
+  String get mention_recent => 'Скорошни';
+
+  @override
   String get repeater_deviceInfoSubtitle => 'Фърмуер и информация за оператора';
 
   @override

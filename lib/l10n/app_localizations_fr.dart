@@ -9045,6 +9045,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Suggestions de mention';
+
+  @override
+  String get mention_recent => 'Récent';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware et informations sur le propriétaire';
 

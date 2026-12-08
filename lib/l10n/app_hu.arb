@@ -4204,6 +4204,8 @@
   "chat_joinHashtagCommunityBody": "Ez egy közösségi hashtagcsatornát ad hozzá ehhez: {community}. Csak a közösség tagjai csatlakozhatnak.",
   "chat_joinHashtagAction": "Csatlakozás",
   "chat_joinHashtagFailed": "Nem sikerült csatlakozni ehhez: #{tag}",
+  "mention_suggestions": "Említési javaslatok",
+  "mention_recent": "Legutóbbi",
   "repeater_deviceInfoSubtitle": "Firmware és üzemeltető információ",
   "repeaterInfo_operatorInfo": "Üzemeltető információ",
   "repeaterInfo_firmwareCopied": "Firmware-verzió másolva",

@@ -26,6 +26,7 @@ import '../helpers/gif_helper.dart';
 import '../helpers/ipfs_link_attach_flow.dart';
 import '../helpers/contact_share_message.dart';
 import '../helpers/marker_message.dart';
+import '../helpers/mention_autocomplete.dart';
 import '../helpers/message_search.dart';
 import '../widgets/chat_search_results.dart';
 import '../helpers/message_url_image_helper.dart';
@@ -2942,6 +2943,26 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
   static String _replyPrefix(ChannelMessage replyTo) =>
       '@[${replyTo.senderName}] ';
 
+  List<MentionCandidate> _mentionCandidates() {
+    final connector = context.read<MeshCoreConnector>();
+    final preferred = <String>[];
+    final seen = <String>{};
+    for (final message
+        in connector.getChannelMessages(widget.channel).reversed) {
+      if (message.isOutgoing) continue;
+      final name = message.senderName.trim();
+      if (name.isEmpty || !seen.add(name.toLowerCase())) continue;
+      preferred.add(name);
+      if (preferred.length >= 24) break;
+    }
+    return buildMentionCandidates(
+      preferred: preferred,
+      others: [for (final contact in connector.contacts) contact.name],
+      excludeName: connector.selfName,
+      preferredSubtitle: context.l10n.mention_recent,
+    );
+  }
+
   /// Compression is stored on this phone under the channel's storage ID, so
   /// it can change while the radio is offline, but not before the slot has
   /// one.
@@ -3017,6 +3038,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
           : null,
       onSend: _sendMessage,
       sendTooltip: context.l10n.chat_sendMessage,
+      mentionCandidates: () => _mentionCandidates(),
       header: [if (_imageSendTotal > 0) _buildImageSendProgress(scheme)],
       replyPreview: replyTo == null
           ? null

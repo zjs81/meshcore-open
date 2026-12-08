@@ -1,3 +1,5 @@
+import '../utils/fuzzy_search.dart';
+
 enum MessageTranslationStatus { none, pending, completed, failed, skipped }
 
 extension MessageTranslationStatusValue on MessageTranslationStatus {
@@ -135,3 +137,18 @@ final List<TranslationModelRecord> translationPresetModels = [
     fileSizeBytes: 0,
   ),
 ];
+
+/// Language picker search. An empty query keeps the catalogue order.
+List<TranslationLanguageOption> matchTranslationLanguages(String query) {
+  final trimmed = query.trim();
+  if (trimmed.isEmpty) return supportedTranslationLanguages;
+  return rankByFuzzy(
+    supportedTranslationLanguages,
+    (option) => fuzzyBest(
+      [option.label, option.code],
+      trimmed,
+      typos: true,
+      loosest: FuzzyRank.typo,
+    ),
+  );
+}

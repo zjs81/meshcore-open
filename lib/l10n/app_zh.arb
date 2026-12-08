@@ -4170,6 +4170,8 @@
   "chat_joinHashtagCommunityBody": "这将为{community}添加一个社区标签频道。只有该社区的成员可以加入。",
   "chat_joinHashtagAction": "加入",
   "chat_joinHashtagFailed": "无法加入 #{tag}",
+  "mention_suggestions": "提及建议",
+  "mention_recent": "最近",
   "repeater_deviceInfoSubtitle": "固件和运营者信息",
   "repeaterInfo_operatorInfo": "运营者信息",
   "repeaterInfo_firmwareCopied": "固件版本已复制",

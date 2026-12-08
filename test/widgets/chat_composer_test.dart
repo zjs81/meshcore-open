@@ -16,7 +16,9 @@ import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
 import 'package:meshcore_open/widgets/byte_count_input.dart';
 import 'package:meshcore_open/widgets/chat_background.dart';
+import 'package:meshcore_open/helpers/mention_autocomplete.dart';
 import 'package:meshcore_open/widgets/chat_composer.dart';
+import 'package:meshcore_open/widgets/mention_suggestions.dart';
 import 'package:meshcore_open/widgets/connect_sheet.dart';
 import 'package:meshcore_open/widgets/gif_message.dart';
 import 'package:meshcore_open/widgets/message_translation_button.dart';
@@ -70,6 +72,7 @@ Widget _app(
   bool disableAnimations = false,
   Brightness brightness = Brightness.light,
   List<ChatComposerAction>? actions,
+  List<MentionCandidate> Function()? mentionCandidates,
 }) {
   final composer = ChatComposer(
     controller: h.controller,
@@ -77,6 +80,7 @@ Widget _app(
     maxBytes: maxBytes,
     onSend: () => h.sends++,
     sendTooltip: _l10n.chat_sendMessage,
+    mentionCandidates: mentionCandidates,
     actionsBuilder: () =>
         actions ??
         [
@@ -123,6 +127,13 @@ Widget _app(
     ),
   );
 }
+
+List<MentionCandidate> _nicknames() => const [
+  MentionCandidate(name: 'Big Brother', priority: 0, subtitle: 'Recent'),
+  MentionCandidate(name: 'z-repeater'),
+  MentionCandidate(name: 'Maya'),
+  MentionCandidate(name: 'Ranger 🌲 Pat'),
+];
 
 Finder get _plus => find.byTooltip(_l10n.chat_selectSendAction);
 Finder get _send => find.byTooltip(_l10n.chat_sendMessage);
@@ -765,4 +776,109 @@ void main() {
       });
     }
   }
+
+  testWidgets('@ offers nicknames and inserts @[Name]', (tester) async {
+    final h = await _harness(tester);
+    await tester.pumpWidget(_app(h, mentionCandidates: _nicknames));
+    await tester.pumpAndSettle();
+
+    await _type(tester, '@');
+    expect(find.byKey(MentionSuggestionList.listKey), findsOneWidget);
+    expect(find.text('Big Brother'), findsOneWidget);
+    expect(find.text('Recent'), findsOneWidget);
+    expect(find.text('z-repeater'), findsOneWidget);
+
+    await _type(tester, '@bigbro');
+    expect(find.text('Big Brother'), findsOneWidget);
+    expect(find.text('Maya'), findsNothing);
+    await tester.tap(find.text('Big Brother'));
+    await tester.pumpAndSettle();
+    expect(h.controller.text, '@[Big Brother] ');
+    expect(h.controller.selection.extentOffset, h.controller.text.length);
+    expect(find.byKey(MentionSuggestionList.listKey), findsNothing);
+  });
+
+  testWidgets('@ query is fuzzy, including emoji names', (tester) async {
+    final h = await _harness(tester);
+    await tester.pumpWidget(_app(h, mentionCandidates: _nicknames));
+    await tester.pumpAndSettle();
+
+    await _type(tester, '@zrepeater');
+    expect(find.text('z-repeater'), findsOneWidget);
+    expect(find.text('Big Brother'), findsNothing);
+
+    await _type(tester, '@ranger');
+    expect(find.text('Ranger 🌲 Pat'), findsOneWidget);
+    await tester.tap(find.text('Ranger 🌲 Pat'));
+    await tester.pumpAndSettle();
+    expect(h.controller.text, '@[Ranger 🌲 Pat] ');
+  });
+
+  testWidgets('@ only starts at a word boundary and space dismisses it', (
+    tester,
+  ) async {
+    final h = await _harness(tester);
+    await tester.pumpWidget(_app(h, mentionCandidates: _nicknames));
+    await tester.pumpAndSettle();
+
+    await _type(tester, 'mail@maya');
+    expect(find.byKey(MentionSuggestionList.listKey), findsNothing);
+
+    await _type(tester, 'hello @ma');
+    expect(find.text('Maya'), findsOneWidget);
+    expect(find.text('Big Brother'), findsNothing);
+
+    await _type(tester, 'hello @ma ');
+    expect(find.byKey(MentionSuggestionList.listKey), findsNothing);
+  });
+
+  testWidgets('arrows and Enter insert the highlighted nickname', (
+    tester,
+  ) async {
+    final h = await _harness(tester);
+    await tester.pumpWidget(_app(h, mentionCandidates: _nicknames));
+    await tester.pumpAndSettle();
+
+    await _type(tester, '@');
+    expect(find.text('Big Brother'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(h.controller.text, '@[z-repeater] ');
+    expect(h.sends, 0);
+  });
+
+  testWidgets('a mention past the byte limit is not inserted', (tester) async {
+    final h = await _harness(tester);
+    await tester.pumpWidget(
+      _app(h, maxBytes: 6, mentionCandidates: _nicknames),
+    );
+    await tester.pumpAndSettle();
+
+    await _type(tester, '@ma');
+    expect(find.text('Maya'), findsOneWidget);
+    await tester.tap(find.text('Maya'));
+    await tester.pumpAndSettle();
+    expect(h.controller.text, '@ma');
+    expect(h.sends, 0);
+  });
+
+  testWidgets('Escape hides suggestions and Send still sends the draft', (
+    tester,
+  ) async {
+    final h = await _harness(tester);
+    await tester.pumpWidget(_app(h, mentionCandidates: _nicknames));
+    await tester.pumpAndSettle();
+
+    await _type(tester, '@big');
+    expect(find.text('Big Brother'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pump();
+    expect(find.byKey(MentionSuggestionList.listKey), findsNothing);
+
+    await tester.tap(_send);
+    expect(h.sends, 1);
+    expect(h.controller.text, '@big');
+  });
 }

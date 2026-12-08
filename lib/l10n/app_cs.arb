@@ -4721,6 +4721,8 @@
   "chat_joinHashtagCommunityBody": "Tím se přidá hashtagový kanál komunity {community}. Připojit se mohou jen členové této komunity.",
   "chat_joinHashtagAction": "Připojit",
   "chat_joinHashtagFailed": "Nelze se připojit k #{tag}",
+  "mention_suggestions": "Návrhy zmínek",
+  "mention_recent": "Nedávné",
   "repeater_deviceInfoSubtitle": "Firmware a informace o provozovateli",
   "repeaterInfo_operatorInfo": "Informace o provozovateli",
   "repeaterInfo_firmwareCopied": "Verze firmwaru zkopírována",

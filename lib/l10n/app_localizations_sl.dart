@@ -9031,6 +9031,12 @@ class AppLocalizationsSl extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Predlogi omemb';
+
+  @override
+  String get mention_recent => 'Nedavno';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Vdelana programska oprema in informacije o operaterju';
 

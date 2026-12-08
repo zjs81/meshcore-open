@@ -9003,6 +9003,12 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Említési javaslatok';
+
+  @override
+  String get mention_recent => 'Legutóbbi';
+
+  @override
   String get repeater_deviceInfoSubtitle => 'Firmware és üzemeltető információ';
 
   @override

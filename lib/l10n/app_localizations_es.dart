@@ -9022,6 +9022,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Sugerencias de mención';
+
+  @override
+  String get mention_recent => 'Reciente';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware e información del propietario';
 

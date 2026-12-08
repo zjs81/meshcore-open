@@ -4103,6 +4103,8 @@
   "chat_joinHashtagCommunityBody": "Това добавя хаштаг канал на общността {community}. Само членовете на тази общност могат да се присъединят.",
   "chat_joinHashtagAction": "Присъедини се",
   "chat_joinHashtagFailed": "Неуспешно присъединяване към #{tag}",
+  "mention_suggestions": "Предложения за споменаване",
+  "mention_recent": "Скорошни",
   "repeater_deviceInfoSubtitle": "Фърмуер и информация за оператора",
   "repeaterInfo_operatorInfo": "Информация за оператора",
   "repeaterInfo_firmwareCopied": "Версията на фърмуера е копирана",

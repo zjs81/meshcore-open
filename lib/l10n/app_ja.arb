@@ -4475,6 +4475,8 @@
   "chat_joinHashtagCommunityBody": "{community} のコミュニティ用ハッシュタグチャンネルを追加します。参加できるのはそのコミュニティのメンバーだけです。",
   "chat_joinHashtagAction": "参加",
   "chat_joinHashtagFailed": "#{tag} に参加できませんでした",
+  "mention_suggestions": "メンション候補",
+  "mention_recent": "最近",
   "repeater_deviceInfoSubtitle": "ファームウェアと運営者情報",
   "repeaterInfo_operatorInfo": "運営者情報",
   "repeaterInfo_firmwareCopied": "ファームウェアのバージョンをコピーしました",

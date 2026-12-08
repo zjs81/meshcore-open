@@ -9091,6 +9091,12 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Podpowiedzi wzmianek';
+
+  @override
+  String get mention_recent => 'Ostatnie';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Oprogramowanie i informacje o operatorze';
 

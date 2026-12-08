@@ -4004,6 +4004,8 @@
   "chat_joinHashtagCommunityBody": "Dit voegt een community-hashtagkanaal toe voor {community}. Alleen leden van die community kunnen deelnemen.",
   "chat_joinHashtagAction": "Deelnemen",
   "chat_joinHashtagFailed": "Deelnemen aan #{tag} is mislukt",
+  "mention_suggestions": "Vermeldingssuggesties",
+  "mention_recent": "Recent",
   "repeater_deviceInfoSubtitle": "Firmware en informatie over de operator",
   "repeaterInfo_operatorInfo": "Informatie over de operator",
   "repeaterInfo_firmwareCopied": "Firmwareversie gekopieerd",

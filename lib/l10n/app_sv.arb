@@ -4160,6 +4160,8 @@
   "chat_joinHashtagCommunityBody": "Det här lägger till en gemenskapshashtagkanal för {community}. Bara medlemmar i den gemenskapen kan gå med.",
   "chat_joinHashtagAction": "Gå med",
   "chat_joinHashtagFailed": "Det gick inte att gå med i #{tag}",
+  "mention_suggestions": "Förslag på omnämnanden",
+  "mention_recent": "Senaste",
   "repeater_deviceInfoSubtitle": "Firmware och operatörsinformation",
   "repeaterInfo_operatorInfo": "Operatörsinformation",
   "repeaterInfo_firmwareCopied": "Firmwareversion kopierad",

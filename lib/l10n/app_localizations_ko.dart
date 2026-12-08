@@ -8646,6 +8646,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => '멘션 제안';
+
+  @override
+  String get mention_recent => '최근';
+
+  @override
   String get repeater_deviceInfoSubtitle => '펌웨어 및 운영자 정보';
 
   @override

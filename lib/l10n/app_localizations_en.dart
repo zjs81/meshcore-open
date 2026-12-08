@@ -8908,6 +8908,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Mention suggestions';
+
+  @override
+  String get mention_recent => 'Recent';
+
+  @override
   String get repeater_deviceInfoSubtitle => 'Firmware and operator info';
 
   @override

@@ -9033,6 +9033,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Suggerimenti di menzione';
+
+  @override
+  String get mention_recent => 'Recente';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware e informazioni sull\'operatore';
 

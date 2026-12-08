@@ -8951,6 +8951,12 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Förslag på omnämnanden';
+
+  @override
+  String get mention_recent => 'Senaste';
+
+  @override
   String get repeater_deviceInfoSubtitle => 'Firmware och operatörsinformation';
 
   @override

@@ -4083,6 +4083,8 @@
   "chat_joinHashtagCommunityBody": "Буде додано хештег-канал спільноти {community}. Приєднатися можуть лише її учасники.",
   "chat_joinHashtagAction": "Приєднатися",
   "chat_joinHashtagFailed": "Не вдалося приєднатися до #{tag}",
+  "mention_suggestions": "Пропозиції згадок",
+  "mention_recent": "Нещодавні",
   "repeater_deviceInfoSubtitle": "Прошивка та інформація про оператора",
   "repeaterInfo_operatorInfo": "Інформація про оператора",
   "repeaterInfo_firmwareCopied": "Версію прошивки скопійовано",

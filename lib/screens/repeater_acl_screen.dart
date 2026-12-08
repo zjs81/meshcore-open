@@ -520,12 +520,12 @@ class _AclAddSheetState extends State<_AclAddSheet> {
     final matches = widget.candidates
         .where((c) => matchesContactQuery(c, query))
         .toList();
-    matches.sort((a, b) {
-      if (a.isFavorite != b.isFavorite) {
-        return a.isFavorite ? -1 : 1;
-      }
-      return a.name.toLowerCase().compareTo(b.name.toLowerCase());
-    });
+    matches.sort(
+      (a, b) => compareContactQueryRank(a, b, query, (a, b) {
+        if (a.isFavorite != b.isFavorite) return a.isFavorite ? -1 : 1;
+        return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+      }),
+    );
     return matches;
   }
 

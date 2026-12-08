@@ -1,3 +1,5 @@
+import '../utils/fuzzy_search.dart';
+
 /// One searchable message, independent of DM or channel model.
 class ChatSearchEntry {
   final String id;
@@ -21,15 +23,16 @@ class ChatSearchEntry {
 
 String normalizeSearchQuery(String query) => query.trim().toLowerCase();
 
+bool _textMatches(String value, String query) {
+  return fuzzyMatch(value, query, loosest: FuzzyRank.substring) != null;
+}
+
 bool searchEntryMatches(ChatSearchEntry entry, String query) {
-  final needle = normalizeSearchQuery(query);
-  if (needle.isEmpty) return false;
-  if (entry.text.toLowerCase().contains(needle)) return true;
+  if (query.trim().isEmpty) return false;
+  if (_textMatches(entry.text, query)) return true;
   final translated = entry.translatedText;
-  if (translated != null && translated.toLowerCase().contains(needle)) {
-    return true;
-  }
-  return entry.matchSender && entry.sender.toLowerCase().contains(needle);
+  if (translated != null && _textMatches(translated, query)) return true;
+  return entry.matchSender && _textMatches(entry.sender, query);
 }
 
 /// Matches for [query], newest first. [entries] must be oldest first.

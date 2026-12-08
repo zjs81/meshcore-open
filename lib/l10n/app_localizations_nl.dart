@@ -8986,6 +8986,12 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Vermeldingssuggesties';
+
+  @override
+  String get mention_recent => 'Recent';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware en informatie over de operator';
 

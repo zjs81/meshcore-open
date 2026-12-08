@@ -4342,6 +4342,8 @@
   "chat_joinHashtagCommunityBody": "To doda hashtag kanal skupnosti {community}. Pridružijo se lahko samo člani te skupnosti.",
   "chat_joinHashtagAction": "Pridruži se",
   "chat_joinHashtagFailed": "Pridružitev #{tag} ni uspela",
+  "mention_suggestions": "Predlogi omemb",
+  "mention_recent": "Nedavno",
   "repeater_deviceInfoSubtitle": "Vdelana programska oprema in informacije o operaterju",
   "repeaterInfo_operatorInfo": "Informacije o operaterju",
   "repeaterInfo_firmwareCopied": "Različica vdelane programske opreme kopirana",

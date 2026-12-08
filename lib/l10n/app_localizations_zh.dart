@@ -8469,6 +8469,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => '提及建议';
+
+  @override
+  String get mention_recent => '最近';
+
+  @override
   String get repeater_deviceInfoSubtitle => '固件和运营者信息';
 
   @override

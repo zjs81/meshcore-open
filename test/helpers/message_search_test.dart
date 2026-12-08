@@ -56,4 +56,10 @@ void main() {
   test('query is trimmed', () {
     expect(searchEntries([_e('1', 'abc def')], '  def '), hasLength(1));
   });
+
+  test('ignores separators in the message', () {
+    final entries = [_e('1', 'Heard z-repeater on the ridge')];
+    expect(searchEntries(entries, 'zrepeater'), hasLength(1));
+    expect(searchEntries(entries, 'Z_Repeater'), hasLength(1));
+  });
 }

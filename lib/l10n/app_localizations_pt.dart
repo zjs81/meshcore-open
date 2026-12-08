@@ -9012,6 +9012,12 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get mention_suggestions => 'Sugestões de menção';
+
+  @override
+  String get mention_recent => 'Recente';
+
+  @override
   String get repeater_deviceInfoSubtitle =>
       'Firmware e informações sobre o operador';
 
@@ -17798,6 +17804,12 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String chat_joinHashtagFailed(String tag) {
     return 'Não foi possível aderir a #$tag';
   }
+
+  @override
+  String get mention_suggestions => 'Sugestões de menção';
+
+  @override
+  String get mention_recent => 'Recente';
 
   @override
   String get repeater_deviceInfoSubtitle => 'Firmware e info do operador';
