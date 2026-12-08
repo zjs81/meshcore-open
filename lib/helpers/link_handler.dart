@@ -297,6 +297,7 @@ class _InteractiveMessageTextState extends State<_InteractiveMessageText> {
   late List<({LinkifyElement element, GestureRecognizer? recognizer})> _items;
   bool _hasSelection = false;
   bool _rightPress = false;
+  int? _menuPointer;
   FocusNode? _focusNode;
   TextSpan? _lastSpan;
 
@@ -446,12 +447,16 @@ class _InteractiveMessageTextState extends State<_InteractiveMessageText> {
       return Listener(
         onPointerDown: (event) {
           _rightPress = event.buttons & kSecondaryMouseButton != 0;
-          if (!_rightPress) return;
-          if (_hasSelection) {
+          if (_rightPress && _hasSelection) {
             RightClickMenuArea.keepBrowserMenu();
-          } else {
-            widget.onSecondaryTap!();
           }
+          _menuPointer = _rightPress && !_hasSelection ? event.pointer : null;
+        },
+        // Opened on release: the text takes focus when the button goes up,
+        // so a sheet opened on press would lose it and Escape would not
+        // close it.
+        onPointerUp: (event) {
+          if (event.pointer == _menuPointer) widget.onSecondaryTap?.call();
         },
         behavior: HitTestBehavior.translucent,
         child: selectable,
