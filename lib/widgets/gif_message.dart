@@ -74,11 +74,15 @@ class _GifMessageState extends State<GifMessage> {
         });
       },
       onError: (error, _) {
+        if (!mounted) return;
         setState(() {
           _error = error;
           _isLoading = false;
         });
       },
+      // The bubble already shows a failure. A decode that finishes after the
+      // bubble is gone must not be reported to the framework.
+      reportErrors: false,
     );
     stream.addListener(_listener!);
   }
