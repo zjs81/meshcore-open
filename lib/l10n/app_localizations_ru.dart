@@ -3026,7 +3026,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count хоп(ов) (принудительно)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'хопов',
+      many: 'хопов',
+      few: 'хопа',
+      one: 'хоп',
+    );
+    return '$count $_temp0 (принудительно)';
   }
 
   @override
@@ -3643,7 +3651,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'Пароль будет надёжно сохранён на этом устройстве';
+      'Пароль будет сохранён на этом устройстве';
 
   @override
   String get login_repeaterDescription =>
@@ -5735,6 +5743,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Буфер обмена пуст.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Не удалось прочитать буфер обмена. Разрешите доступ к буферу обмена в браузере и попробуйте снова.';
+
+  @override
   String get contacts_invalidAdvertFormat =>
       'Недействительные контактные данные';
 
@@ -5997,10 +6009,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_gpxExportNoContacts => 'Нет контактов для экспорта.';
-
-  @override
-  String get settings_gpxExportNotAvailable =>
-      'Не поддерживается на вашем устройстве/ОС';
 
   @override
   String get settings_gpxExportError => 'Произошла ошибка при экспорте.';
@@ -7084,6 +7092,13 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get qr_cameraUnsupported =>
       'Камера не поддерживается на этом устройстве.';
+
+  @override
+  String get qr_cameraUnavailableTitle => 'Камера недоступна';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'Приложение не может использовать камеру в Windows и Linux. Вместо этого отсканируйте QR-код с изображения.';
 
   @override
   String qr_cameraStartFailed(String details) {
@@ -9058,4 +9073,86 @@ class AppLocalizationsRu extends AppLocalizations {
   String chat_joinHashtagFailed(String tag) {
     return 'Не удалось присоединиться к #$tag';
   }
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Прошивка и информация об операторе';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Информация об операторе';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Версия прошивки скопирована';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Информация об операторе скопирована';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Нет ответа от репитера';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'Прошивка этого репитера не сообщает версию и информацию об операторе. Нужна v1.12 или новее.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Сведения для администратора';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Запрашиваются только по нажатию';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Нажмите для загрузки';
+
+  @override
+  String get repeaterInfo_lastReset => 'Последний сброс';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Выключение: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Нет в этой прошивке';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Недоступно на этой плате';
+
+  @override
+  String get repeaterInfo_power => 'Питание';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Солнечная панель: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Внешнее: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Зарядка: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: нет ответа';
+  }
+
+  @override
+  String get common_yes => 'Да';
+
+  @override
+  String get common_no => 'Нет';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Не задана';
 }

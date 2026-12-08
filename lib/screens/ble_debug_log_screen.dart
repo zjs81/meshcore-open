@@ -8,6 +8,7 @@ import '../theme/mesh_theme.dart';
 import '../widgets/adaptive_app_bar_title.dart';
 import '../widgets/confirm_clear_dialog.dart';
 import '../widgets/mesh_ui.dart';
+import '../widgets/right_click_menu_area.dart';
 import '../helpers/snack_bar_builder.dart';
 
 enum _BleLogView { frames, rawLogRx }
@@ -149,7 +150,7 @@ class _BleDebugLogScreenState extends State<BleDebugLogScreen> {
                                 }
                               }
 
-                              return GestureDetector(
+                              final row = GestureDetector(
                                 onTap: copyHex,
                                 onLongPress: copyHex,
                                 onSecondaryTap: copyHex,
@@ -208,6 +209,7 @@ class _BleDebugLogScreenState extends State<BleDebugLogScreen> {
                                   ),
                                 ),
                               );
+                              return RightClickMenuArea(child: row);
                             }
 
                             final entry = rawEntries[index];

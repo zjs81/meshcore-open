@@ -1,9 +1,12 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/helpers/link_handler.dart';
 import 'package:meshcore_open/models/custom_theme.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
+import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/mesh_ui.dart';
 import 'package:meshcore_open/widgets/message_bubble_frame.dart';
 import 'package:meshcore_open/widgets/translated_message_content.dart';
@@ -52,6 +55,45 @@ void main() {
     expect(factors, hasLength(2));
     expect(factors, everyElement(1.5));
   });
+
+  testWidgets(
+    'Escape closes the message sheet opened by a right-click on the text',
+    (tester) async {
+      PlatformInfo.debugIsDesktopOverride = true;
+      addTearDown(() => PlatformInfo.debugIsDesktopOverride = null);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TranslatedMessageContent(
+                displayText: 'The ridge trail is washed out',
+                style: const TextStyle(fontSize: 16),
+                onSecondaryTap: () => showMeshSheet<void>(
+                  context,
+                  builder: (_) => const Text('Message menu'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.byType(SelectableText)),
+        buttons: kSecondaryMouseButton,
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pump();
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsNothing);
+    },
+    variant: TargetPlatformVariant.desktop(),
+  );
 
   testWidgets(
     'coordinate style meets WCAG AA contrast across light, dark, and custom themes',

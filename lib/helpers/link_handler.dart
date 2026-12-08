@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -12,6 +13,7 @@ import '../screens/coordinate_map_screen.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/platform_info.dart';
 import '../widgets/mesh_ui.dart';
+import '../widgets/right_click_menu_area.dart';
 
 class LinkHandler {
   static TextStyle defaultLinkStyle(BuildContext context, TextStyle base) {
@@ -301,6 +303,11 @@ class _InteractiveMessageText extends StatefulWidget {
 
 class _InteractiveMessageTextState extends State<_InteractiveMessageText> {
   late List<({LinkifyElement element, GestureRecognizer? recognizer})> _items;
+  bool _hasSelection = false;
+  bool _rightPress = false;
+  int? _menuPointer;
+  FocusNode? _focusNode;
+  TextSpan? _lastSpan;
 
   @override
   void initState() {
@@ -320,7 +327,17 @@ class _InteractiveMessageTextState extends State<_InteractiveMessageText> {
   @override
   void dispose() {
     _disposeRecognizers();
+    _focusNode?.dispose();
     super.dispose();
+  }
+
+  // SelectableText clears its selection on focus loss without calling
+  // onSelectionChanged.
+  void _handleFocusChanged() {
+    if (!_focusNode!.hasFocus &&
+        SchedulerBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      _hasSelection = false;
+    }
   }
 
   void _disposeRecognizers() {
@@ -421,14 +438,49 @@ class _InteractiveMessageTextState extends State<_InteractiveMessageText> {
       ],
     );
 
-    if (widget.selectable && PlatformInfo.isDesktop) {
-      final selectable = SelectableText.rich(span);
+    // SelectableText drops its selection when the span changes, without
+    // calling onSelectionChanged.
+    if (PlatformInfo.isDesktopBrowser && span != _lastSpan) {
+      _lastSpan = span;
+      _hasSelection = false;
+    }
+
+    if (widget.selectable && PlatformInfo.usesDesktopInput) {
+      // In a desktop browser the right-click opens the message sheet, and the
+      // text's own Copy toolbar would cover it; with text selected, it keeps
+      // the browser menu, to copy it.
+      final selectable = PlatformInfo.isDesktopBrowser
+          ? SelectableText.rich(
+              span,
+              contextMenuBuilder: null,
+              focusNode: _focusNode ??= FocusNode(skipTraversal: true)
+                ..addListener(_handleFocusChanged),
+              onSelectionChanged: (selection, cause) {
+                // A right-click selects the word under it; that alone does
+                // not count.
+                if (_rightPress &&
+                    cause == SelectionChangedCause.tap &&
+                    !selection.isCollapsed) {
+                  return;
+                }
+                _hasSelection = !selection.isCollapsed;
+              },
+            )
+          : SelectableText.rich(span);
       if (widget.onSecondaryTap == null) return selectable;
       return Listener(
         onPointerDown: (event) {
-          if (event.buttons & kSecondaryMouseButton != 0) {
-            widget.onSecondaryTap!();
+          _rightPress = event.buttons & kSecondaryMouseButton != 0;
+          if (_rightPress && _hasSelection) {
+            RightClickMenuArea.keepBrowserMenu();
           }
+          _menuPointer = _rightPress && !_hasSelection ? event.pointer : null;
+        },
+        // Opened on release: the text takes focus when the button goes up,
+        // so a sheet opened on press would lose it and Escape would not
+        // close it.
+        onPointerUp: (event) {
+          if (event.pointer == _menuPointer) widget.onSecondaryTap?.call();
         },
         behavior: HitTestBehavior.translucent,
         child: selectable,

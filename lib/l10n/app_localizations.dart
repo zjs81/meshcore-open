@@ -5188,7 +5188,7 @@ abstract class AppLocalizations {
   /// No description provided for @chat_hopsForced.
   ///
   /// In en, this message translates to:
-  /// **'{count} hops (forced)'**
+  /// **'{count} {count, plural, =1{hop} other{hops}} (forced)'**
   String chat_hopsForced(int count);
 
   /// No description provided for @chat_floodAuto.
@@ -6267,7 +6267,7 @@ abstract class AppLocalizations {
   /// No description provided for @login_savePasswordSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Password will be stored securely on this device'**
+  /// **'Password will be saved on this device'**
   String get login_savePasswordSubtitle;
 
   /// No description provided for @login_repeaterDescription.
@@ -9703,6 +9703,12 @@ abstract class AppLocalizations {
   /// **'Clipboard is empty.'**
   String get contacts_clipboardEmpty;
 
+  /// Snackbar on Add Contact when Add Contact from Clipboard cannot read the clipboard. Mostly web: the browser refused the read (permission denied or not given). Also shown in the rare case Windows cannot open the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the clipboard. Allow clipboard access in the browser and try again.'**
+  String get contacts_clipboardReadFailed;
+
   /// No description provided for @contacts_invalidAdvertFormat.
   ///
   /// In en, this message translates to:
@@ -10090,12 +10096,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No contacts to export.'**
   String get settings_gpxExportNoContacts;
-
-  /// No description provided for @settings_gpxExportNotAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Not supported on your device/OS'**
-  String get settings_gpxExportNotAvailable;
 
   /// No description provided for @settings_gpxExportError.
   ///
@@ -11776,6 +11776,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Camera not supported on this device.'**
   String get qr_cameraUnsupported;
+
+  /// No description provided for @qr_cameraUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera not available'**
+  String get qr_cameraUnavailableTitle;
+
+  /// No description provided for @qr_cameraUnavailableDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'The app can\'t use the camera on Windows and Linux. Scan a QR code from a picture instead.'**
+  String get qr_cameraUnavailableDesktop;
 
   /// No description provided for @qr_cameraStartFailed.
   ///
@@ -14871,6 +14883,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t join #{tag}'**
   String chat_joinHashtagFailed(String tag);
+
+  /// No description provided for @repeater_deviceInfoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware and operator info'**
+  String get repeater_deviceInfoSubtitle;
+
+  /// No description provided for @repeaterInfo_operatorInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator Info'**
+  String get repeaterInfo_operatorInfo;
+
+  /// No description provided for @repeaterInfo_firmwareCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware version copied'**
+  String get repeaterInfo_firmwareCopied;
+
+  /// No description provided for @repeaterInfo_operatorInfoCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator info copied'**
+  String get repeaterInfo_operatorInfoCopied;
+
+  /// No description provided for @repeaterInfo_ownerInfoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply from the repeater'**
+  String get repeaterInfo_ownerInfoFailed;
+
+  /// No description provided for @repeaterInfo_needsFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'This repeater\'s firmware doesn\'t share its version or operator info. It needs v1.12 or newer.'**
+  String get repeaterInfo_needsFirmware;
+
+  /// No description provided for @repeaterInfo_adminDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Details'**
+  String get repeaterInfo_adminDetails;
+
+  /// No description provided for @repeaterInfo_adminDetailsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked only when you tap one'**
+  String get repeaterInfo_adminDetailsDescription;
+
+  /// No description provided for @repeaterInfo_tapToLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to load'**
+  String get repeaterInfo_tapToLoad;
+
+  /// No description provided for @repeaterInfo_lastReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Reset'**
+  String get repeaterInfo_lastReset;
+
+  /// No description provided for @repeaterInfo_shutdownReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Shutdown: {reason}'**
+  String repeaterInfo_shutdownReason(String reason);
+
+  /// No description provided for @repeaterInfo_notOnFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on this firmware'**
+  String get repeaterInfo_notOnFirmware;
+
+  /// No description provided for @repeaterInfo_notOnBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on this board'**
+  String get repeaterInfo_notOnBoard;
+
+  /// The repeater's power supply: USB, solar, external power and charger
+  ///
+  /// In en, this message translates to:
+  /// **'Power'**
+  String get repeaterInfo_power;
+
+  /// No description provided for @repeaterInfo_powerUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'USB: {state}'**
+  String repeaterInfo_powerUsb(String state);
+
+  /// No description provided for @repeaterInfo_powerSolar.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar: {state}'**
+  String repeaterInfo_powerSolar(String state);
+
+  /// External power supply
+  ///
+  /// In en, this message translates to:
+  /// **'External: {state}'**
+  String repeaterInfo_powerExternal(String state);
+
+  /// Whether the battery is charging
+  ///
+  /// In en, this message translates to:
+  /// **'Charging: {state}'**
+  String repeaterInfo_powerCharger(String state);
+
+  /// No description provided for @repeaterInfo_noReply.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: no reply'**
+  String repeaterInfo_noReply(String item);
+
+  /// No description provided for @common_yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get common_yes;
+
+  /// No description provided for @common_no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get common_no;
+
+  /// Value of the Operator Info cell when the node's owner never set any
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get repeaterInfo_operatorInfoNotSet;
 }
 
 class _AppLocalizationsDelegate

@@ -1,4 +1,4 @@
-import 'dart:ui' show Locale;
+import 'package:flutter/widgets.dart';
 
 /// Parses a stored language setting such as `de` or `pt_PT` (also `pt-PT`).
 ///
@@ -18,3 +18,10 @@ String localeTag(Locale locale) {
   if (country == null || country.isEmpty) return locale.languageCode;
   return '${locale.languageCode}_$country';
 }
+
+/// Picks the app language from the system's preferred languages.
+///
+/// Flutter's own fallback is the first supported locale (bg), so English is
+/// put first for system languages the app does not support.
+Locale resolveAppLocale(List<Locale>? preferred, Iterable<Locale> supported) =>
+    basicLocaleListResolution(preferred, [const Locale('en'), ...supported]);

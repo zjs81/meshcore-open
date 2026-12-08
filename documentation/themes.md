@@ -77,6 +77,7 @@ Tap **Create theme** (or **Edit** / **Customize a copy**) to open the editor. A 
 ## Sharing Themes
 
 - **Copy theme code** copies a single theme as text. Share it any way you like; the recipient uses **Paste theme code** (Themes screen ⋮ menu) to add it.
+  On web, if the browser refuses clipboard access, the Import theme dialog opens empty; paste the code into it by hand.
 - **Export to file** (one theme) and **Export my themes** (all of yours, ⋮ menu) write a `.jsonl` file, one theme per line. On Android and iOS it opens the share sheet, on desktop a save dialog, and on web the file downloads.
 - **Import from file** (⋮ menu) accepts `.jsonl`, `.json`, or `.txt`. Invalid lines are skipped, and themes identical to one you already have aren't added twice.
 

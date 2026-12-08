@@ -45,6 +45,24 @@ class PlatformInfo {
   @visibleForTesting
   static bool? debugIsDesktopOverride;
 
+  /// Whether the app runs in a browser on macOS, Windows or Linux with a
+  /// mouse or trackpad as the main pointer. Android tablets showing the
+  /// desktop site report Linux but have a coarse pointer, so they do not.
+  static bool get isDesktopBrowser =>
+      isWeb &&
+      (defaultTargetPlatform == TargetPlatform.macOS ||
+          defaultTargetPlatform == TargetPlatform.windows ||
+          defaultTargetPlatform == TargetPlatform.linux) &&
+      (debugFinePointerOverride ?? BrowserDetection.hasFinePointer);
+
+  /// Lets VM tests pick whether the browser's main pointer is fine.
+  @visibleForTesting
+  static bool? debugFinePointerOverride;
+
+  /// Desktop apps and desktop browsers: right-click menus and selectable
+  /// message text.
+  static bool get usesDesktopInput => isDesktop || isDesktopBrowser;
+
   /// Whether the current platform supports a native USB serial backend.
   static bool get supportsNativeUsbSerial =>
       isAndroid || isWindows || isLinux || isMacOS;

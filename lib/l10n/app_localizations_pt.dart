@@ -3007,7 +3007,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count saltos (forçado)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'saltos',
+      one: 'salto',
+    );
+    return '$count $_temp0 (forçado)';
   }
 
   @override
@@ -3626,7 +3632,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'A senha será armazenada com segurança neste dispositivo.';
+      'A senha será salva neste dispositivo';
 
   @override
   String get login_repeaterDescription =>
@@ -5716,6 +5722,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get contacts_clipboardEmpty => 'Área de Transferência Está Vazia.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Não foi possível ler a Área de Transferência. Permita o acesso à Área de Transferência no navegador e tente novamente.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Dados de Contato Inválidos';
 
   @override
@@ -5971,10 +5981,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settings_gpxExportNoContacts => 'Nenhum contato para exportar.';
-
-  @override
-  String get settings_gpxExportNotAvailable =>
-      'Não suportado no seu dispositivo/SO';
 
   @override
   String get settings_gpxExportError => 'Ocorreu um erro ao exportar.';
@@ -7045,6 +7051,13 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get qr_cameraUnsupported =>
       'Câmera não compatível com este dispositivo.';
+
+  @override
+  String get qr_cameraUnavailableTitle => 'Câmera indisponível';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'O app não pode usar a câmera no Windows e no Linux. Escaneie um código QR de uma imagem.';
 
   @override
   String qr_cameraStartFailed(String details) {
@@ -8997,6 +9010,88 @@ class AppLocalizationsPt extends AppLocalizations {
   String chat_joinHashtagFailed(String tag) {
     return 'Não foi possível entrar em #$tag';
   }
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Firmware e informações sobre o operador';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Informações sobre o operador';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Versão do firmware copiada';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied =>
+      'Informações sobre o operador copiadas';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Sem resposta do repetidor';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'O firmware deste repetidor não compartilha a versão nem as informações sobre o operador. É necessária a v1.12 ou mais recente.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Detalhes de administrador';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Solicitados só quando você toca em um';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Toque para solicitar';
+
+  @override
+  String get repeaterInfo_lastReset => 'Último reinício';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Desligamento: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Indisponível neste firmware';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Indisponível nesta placa';
+
+  @override
+  String get repeaterInfo_power => 'Alimentação';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Painel solar: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Externo: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'Carregando: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: sem resposta';
+  }
+
+  @override
+  String get common_yes => 'Sim';
+
+  @override
+  String get common_no => 'Não';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Não definidas';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -11959,7 +12054,13 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count hops (forçado)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hops',
+      one: 'hop',
+    );
+    return '$count $_temp0 (forçado)';
   }
 
   @override
@@ -12577,7 +12678,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get login_savePasswordSubtitle =>
-      'A palavra-passe será guardada de forma segura neste dispositivo';
+      'A palavra-passe será guardada neste dispositivo';
 
   @override
   String get login_repeaterDescription =>
@@ -14603,6 +14704,10 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get contacts_clipboardEmpty => 'A área de transferência está vazia.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'Não foi possível ler a área de transferência. Permita o acesso à área de transferência no browser e tente novamente.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Dados de contacto inválidos';
 
   @override
@@ -14860,10 +14965,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get settings_gpxExportNoContacts => 'Sem contactos para exportar.';
-
-  @override
-  String get settings_gpxExportNotAvailable =>
-      'Não suportado no seu dispositivo/SO';
 
   @override
   String get settings_gpxExportError => 'Ocorreu um erro ao exportar.';
@@ -15933,6 +16034,13 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get qr_cameraUnsupported => 'Câmara não suportada neste dispositivo.';
+
+  @override
+  String get qr_cameraUnavailableTitle => 'Câmara indisponível';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'A app não pode usar a câmara no Windows e no Linux. Em alternativa, leia um código QR a partir de uma imagem.';
 
   @override
   String qr_cameraStartFailed(String details) {
@@ -17690,4 +17798,84 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String chat_joinHashtagFailed(String tag) {
     return 'Não foi possível aderir a #$tag';
   }
+
+  @override
+  String get repeater_deviceInfoSubtitle => 'Firmware e info do operador';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Info do operador';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Versão do firmware copiada';
+
+  @override
+  String get repeaterInfo_operatorInfoCopied => 'Info do operador copiada';
+
+  @override
+  String get repeaterInfo_ownerInfoFailed => 'Sem resposta do repetidor';
+
+  @override
+  String get repeaterInfo_needsFirmware =>
+      'O firmware deste repetidor não partilha a versão nem a info do operador. Precisa da v1.12 ou posterior.';
+
+  @override
+  String get repeaterInfo_adminDetails => 'Detalhes de admin';
+
+  @override
+  String get repeaterInfo_adminDetailsDescription =>
+      'Só são pedidos quando toca num deles';
+
+  @override
+  String get repeaterInfo_tapToLoad => 'Toque para pedir';
+
+  @override
+  String get repeaterInfo_lastReset => 'Último reset';
+
+  @override
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Encerramento: $reason';
+  }
+
+  @override
+  String get repeaterInfo_notOnFirmware => 'Indisponível neste firmware';
+
+  @override
+  String get repeaterInfo_notOnBoard => 'Indisponível nesta placa';
+
+  @override
+  String get repeaterInfo_power => 'Alimentação';
+
+  @override
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
+  }
+
+  @override
+  String repeaterInfo_powerSolar(String state) {
+    return 'Painel solar: $state';
+  }
+
+  @override
+  String repeaterInfo_powerExternal(String state) {
+    return 'Externo: $state';
+  }
+
+  @override
+  String repeaterInfo_powerCharger(String state) {
+    return 'A carregar: $state';
+  }
+
+  @override
+  String repeaterInfo_noReply(String item) {
+    return '$item: sem resposta';
+  }
+
+  @override
+  String get common_yes => 'Sim';
+
+  @override
+  String get common_no => 'Não';
+
+  @override
+  String get repeaterInfo_operatorInfoNotSet => 'Não definida';
 }
