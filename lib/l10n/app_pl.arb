@@ -4366,5 +4366,10 @@
   "deviceInfo_reportPinNotFixed": "Niestały (losowy lub domyślny)",
   "deviceInfo_locationSet": "Ustawiona",
   "deviceInfo_locationNotSet": "Nieustawiona",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} dzień} few{{days} dni} many{{days} dni} other{{days} dnia}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} dzień} few{{days} dni} many{{days} dni} other{{days} dnia}}",
+  "chat_joinHashtagTitle": "Dołączyć do #{tag}?",
+  "chat_joinHashtagPublicBody": "To dodaje publiczny kanał hashtag. Każdy może do niego dołączyć.",
+  "chat_joinHashtagCommunityBody": "To dodaje kanał hashtag społeczności {community}. Tylko członkowie tej społeczności mogą dołączyć.",
+  "chat_joinHashtagAction": "Dołącz",
+  "chat_joinHashtagFailed": "Nie udało się dołączyć do #{tag}"
 }

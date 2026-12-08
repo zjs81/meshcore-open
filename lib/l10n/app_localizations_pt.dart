@@ -8975,6 +8975,28 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Para conversar diretamente com alguém, vocês precisam ter um ao outro nos contatos.';
+
+  @override
+  String chat_joinHashtagTitle(String tag) {
+    return 'Entrar em #$tag?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'Isto adiciona um canal de hashtag público. Qualquer pessoa pode entrar.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'Isto adiciona um canal de hashtag da comunidade $community. Só os membros dessa comunidade podem entrar.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Entrar';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Não foi possível entrar em #$tag';
+  }
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -17646,4 +17668,26 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get shareContact_info =>
       'Para conversar diretamente com alguém, ambos têm de ter o contacto um do outro.';
+
+  @override
+  String chat_joinHashtagTitle(String tag) {
+    return 'Aderir a #$tag?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'Isto adiciona um canal de hashtag público. Qualquer pessoa pode aderir.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'Isto adiciona um canal de hashtag da comunidade $community. Só os membros dessa comunidade podem aderir.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Aderir';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Não foi possível aderir a #$tag';
+  }
 }

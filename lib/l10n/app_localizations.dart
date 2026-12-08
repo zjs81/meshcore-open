@@ -14841,6 +14841,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To chat directly with someone, they must have you in their contacts and you must have them in yours.'**
   String get shareContact_info;
+
+  /// Confirmation title when joining a hashtag mentioned in a message. tag does not include #.
+  ///
+  /// In en, this message translates to:
+  /// **'Join #{tag}?'**
+  String chat_joinHashtagTitle(String tag);
+
+  /// Confirmation body when the hashtag will be a public channel
+  ///
+  /// In en, this message translates to:
+  /// **'This adds a public hashtag channel. Anyone can join it.'**
+  String get chat_joinHashtagPublicBody;
+
+  /// Confirmation body when the hashtag will be a community channel
+  ///
+  /// In en, this message translates to:
+  /// **'This adds a community hashtag channel for {community}. Only members of that community can join.'**
+  String chat_joinHashtagCommunityBody(String community);
+
+  /// Confirms joining the hashtag channel
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get chat_joinHashtagAction;
+
+  /// Snackbar when adding the hashtag channel fails. tag does not include #.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t join #{tag}'**
+  String chat_joinHashtagFailed(String tag);
 }
 
 class _AppLocalizationsDelegate

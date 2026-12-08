@@ -16,6 +16,7 @@ import '../models/community.dart';
 import '../storage/community_store.dart';
 import '../utils/platform_info.dart';
 import '../helpers/chat_jump.dart';
+import '../helpers/hashtag_channel_join.dart';
 import '../helpers/chat_scroll_controller.dart';
 import '../connector/meshcore_protocol.dart';
 import '../helpers/cyr2lat.dart';
@@ -86,6 +87,51 @@ import '../utils/share_origin.dart';
 import '../services/chat_background_service.dart';
 import '../widgets/chat_background.dart';
 import '../widgets/holiday_animations.dart';
+
+/// Opens [joined.channel]. A channel this tap just added announces that on
+/// the screen it opens, so the snackbar is not left on the chat underneath.
+Future<void> openJoinedHashtagChannel(
+  BuildContext context,
+  HashtagJoin joined,
+) {
+  final notice = joined.created
+      ? context.l10n.channels_channelAdded(joined.channel.name)
+      : null;
+  return Navigator.of(context).push<void>(
+    MaterialPageRoute<void>(
+      builder: (_) =>
+          _JoinedHashtagChannel(channel: joined.channel, notice: notice),
+    ),
+  );
+}
+
+class _JoinedHashtagChannel extends StatefulWidget {
+  final Channel channel;
+  final String? notice;
+
+  const _JoinedHashtagChannel({required this.channel, required this.notice});
+
+  @override
+  State<_JoinedHashtagChannel> createState() => _JoinedHashtagChannelState();
+}
+
+class _JoinedHashtagChannelState extends State<_JoinedHashtagChannel> {
+  @override
+  void initState() {
+    super.initState();
+    final notice = widget.notice;
+    if (notice == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      showDismissibleSnackBar(context, content: Text(notice));
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ChannelChatScreen(channel: widget.channel);
+  }
+}
 
 class ChannelChatScreen extends StatefulWidget {
   final Channel channel;
@@ -250,6 +296,26 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
         _communitiesLoaded = true;
       });
     }
+  }
+
+  /// A hashtag in this channel joins that community's hashtag when the
+  /// channel belongs to one, and a public hashtag otherwise.
+  Future<void> _onHashtagTap(String tag) async {
+    if (!_communitiesLoaded) await _loadCommunities();
+    if (!mounted) return;
+    final community = _communityIndex.getCommunityForChannel(widget.channel);
+    final joined = await joinHashtagFromMessage(
+      context,
+      tag: tag,
+      community: community,
+    );
+    if (!mounted || joined == null) return;
+    final channel = joined.channel;
+    if (channel.index == widget.channel.index &&
+        channel.pskHex == widget.channel.pskHex) {
+      return;
+    }
+    await openJoinedHashtagChannel(context, joined);
   }
 
   ChannelMessage? _findOldestUnreadChannelAnchor(
@@ -1237,6 +1303,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
               onSecondaryTap: PlatformInfo.isDesktop
                   ? () => _showMessageActions(message)
                   : null,
+              onHashtagTap: _onHashtagTap,
             ),
           ),
         ],
@@ -1390,6 +1457,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                                         onSecondaryTap: PlatformInfo.isDesktop
                                             ? () => _showMessageActions(message)
                                             : null,
+                                        onHashtagTap: _onHashtagTap,
                                       ),
                                     ),
                                   ],

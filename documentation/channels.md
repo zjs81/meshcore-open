@@ -104,7 +104,8 @@ Messages also show a region label when known, independently of message tracing. 
 
 ### Message Types in Chat
 
-- **Plain text** with linkified URLs and interactive decimal GPS coordinates (tap to open the **Location** map, long-press for **Copy location** / **Open in maps**; see [Inline GPS Coordinates](chat-and-messaging.md#inline-gps-coordinates))
+- **Plain text** with linkified URLs, tappable hashtags, and interactive decimal GPS coordinates (tap a coordinate to open the **Location** map, long-press for **Copy location** / **Open in maps**; see [Inline GPS Coordinates](chat-and-messaging.md#inline-gps-coordinates))
+- **Hashtags**: a `#name` in a message is styled as a link. Tap it to open that channel when it is already on the radio, or confirm **Join #name?** and the app adds it with the same key as **Join a Hashtag Channel**. In a community channel the new channel is a community hashtag for that community. In any other channel, and in a direct message, it is a public hashtag. A bare `#`, a `#` glued to a word, trailing punctuation, and a `#` inside a URL are not links. The radio must be connected; a full channel list uses the same "all slots are in use" message as Add Channel.
 - **GIFs** (`g:{gifId}`) rendered inline via Giphy CDN
 - **Location pins** (`m:{lat},{lon}|{label}|`) shown as tappable location cards
 - **Mesh images** sent as GRP_DATA chunks and reconstructed locally ([setup and limitations](image-messages.md))

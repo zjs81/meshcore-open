@@ -8981,4 +8981,26 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Abyste si s někým mohli psát přímo, musí vás mít ve svých kontaktech a vy jeho ve svých.';
+
+  @override
+  String chat_joinHashtagTitle(String tag) {
+    return 'Připojit se k #$tag?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'Tím se přidá veřejný hashtagový kanál. Připojit se může kdokoli.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'Tím se přidá hashtagový kanál komunity $community. Připojit se mohou jen členové této komunity.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Připojit';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Nelze se připojit k #$tag';
+  }
 }

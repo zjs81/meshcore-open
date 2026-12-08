@@ -61,11 +61,13 @@ The composer is a rounded bubble at the bottom of the chat with one round button
 
 | Type | Wire Format | Display |
 |---|---|---|
-| Plain text | Raw UTF-8 string | Inline text with URL and decimal coordinate detection |
+| Plain text | Raw UTF-8 string | Inline text with URL, hashtag, and decimal coordinate detection |
 | URL image preview | Image URL in text (per-contact opt-in; requires internet) | Downloaded inline preview |
 | GIF | `g:<giphy-id>` | Inline GIF image from Giphy CDN |
 | Location pin | `m:<lat>,<lon>\|<label>\|...` | Location icon + label; tap to open map |
 | Reaction | `r:<hash>:<emoji-index>` | Applied to target message as emoji pill |
+
+A `#name` in a direct message is a link to a public hashtag channel. Tapping it opens the channel when it is already on the radio, or asks you to join it. Channel messages do the same, and a message in a community channel joins that community's hashtag instead. See [Channels](channels.md#message-display).
 
 ## Inline GPS Coordinates
 

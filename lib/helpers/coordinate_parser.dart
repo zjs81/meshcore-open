@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
 
+import '../helpers/hashtag_parser.dart';
 import '../utils/platform_info.dart';
 
 /// A parsed WGS84 decimal coordinate pair (`latitude, longitude`) found in text.
@@ -234,10 +235,11 @@ class CoordinateParser {
   static const List<Linkifier> linkifiers = [
     UrlLinkifier(),
     EmailLinkifier(),
+    HashtagLinkifier(),
     CoordinateLinkifier(),
   ];
 
-  /// Splits [text] into URL, email, coordinate, and plain-text elements.
+  /// Splits [text] into URL, email, hashtag, coordinate, and plain-text elements.
   static List<LinkifyElement> linkifyWithCoordinates(String text) {
     if (text.isEmpty) return const [];
     var elements = <LinkifyElement>[TextElement(text)];

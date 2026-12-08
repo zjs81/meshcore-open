@@ -4075,5 +4075,10 @@
   "deviceInfo_reportPinNotFixed": "Не фіксований (випадковий або за замовчуванням)",
   "deviceInfo_locationSet": "Задана",
   "deviceInfo_locationNotSet": "Не задана",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} день} few{{days} дні} many{{days} днів} other{{days} дня}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} день} few{{days} дні} many{{days} днів} other{{days} дня}}",
+  "chat_joinHashtagTitle": "Приєднатися до #{tag}?",
+  "chat_joinHashtagPublicBody": "Буде додано публічний хештег-канал. Приєднатися може будь-хто.",
+  "chat_joinHashtagCommunityBody": "Буде додано хештег-канал спільноти {community}. Приєднатися можуть лише її учасники.",
+  "chat_joinHashtagAction": "Приєднатися",
+  "chat_joinHashtagFailed": "Не вдалося приєднатися до #{tag}"
 }

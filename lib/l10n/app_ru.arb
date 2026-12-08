@@ -3399,5 +3399,10 @@
   "deviceInfo_reportPinNotFixed": "Не задан (случайный или по умолчанию)",
   "deviceInfo_locationSet": "Задана",
   "deviceInfo_locationNotSet": "Не задана",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}",
+  "chat_joinHashtagTitle": "Присоединиться к #{tag}?",
+  "chat_joinHashtagPublicBody": "Будет добавлен публичный хэштег-канал. Присоединиться может кто угодно.",
+  "chat_joinHashtagCommunityBody": "Будет добавлен хэштег-канал сообщества {community}. Присоединиться могут только его участники.",
+  "chat_joinHashtagAction": "Войти",
+  "chat_joinHashtagFailed": "Не удалось присоединиться к #{tag}"
 }

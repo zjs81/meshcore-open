@@ -5278,5 +5278,15 @@
   "shareContact_scanHint": "Scan to add this contact",
   "shareContact_copyKey": "Copy Key",
   "shareContact_shareFailed": "Couldn't share the contact",
-  "shareContact_info": "To chat directly with someone, they must have you in their contacts and you must have them in yours."
+  "shareContact_info": "To chat directly with someone, they must have you in their contacts and you must have them in yours.",
+  "chat_joinHashtagTitle": "Join #{tag}?",
+  "@chat_joinHashtagTitle": {"description": "Confirmation title when joining a hashtag mentioned in a message. tag does not include #.", "placeholders": {"tag": {"type": "String"}}},
+  "chat_joinHashtagPublicBody": "This adds a public hashtag channel. Anyone can join it.",
+  "@chat_joinHashtagPublicBody": {"description": "Confirmation body when the hashtag will be a public channel"},
+  "chat_joinHashtagCommunityBody": "This adds a community hashtag channel for {community}. Only members of that community can join.",
+  "@chat_joinHashtagCommunityBody": {"description": "Confirmation body when the hashtag will be a community channel", "placeholders": {"community": {"type": "String"}}},
+  "chat_joinHashtagAction": "Join",
+  "@chat_joinHashtagAction": {"description": "Confirms joining the hashtag channel"},
+  "chat_joinHashtagFailed": "Couldn't join #{tag}",
+  "@chat_joinHashtagFailed": {"description": "Snackbar when adding the hashtag channel fails. tag does not include #.", "placeholders": {"tag": {"type": "String"}}}
 }

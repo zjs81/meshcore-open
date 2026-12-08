@@ -8949,4 +8949,26 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Om rechtstreeks met iemand te chatten, moeten jullie elkaar allebei in je contacten hebben.';
+
+  @override
+  String chat_joinHashtagTitle(String tag) {
+    return 'Deelnemen aan #$tag?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'Dit voegt een openbaar hashtagkanaal toe. Iedereen kan deelnemen.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'Dit voegt een community-hashtagkanaal toe voor $community. Alleen leden van die community kunnen deelnemen.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Deelnemen';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Deelnemen aan #$tag is mislukt';
+  }
 }

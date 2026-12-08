@@ -8988,4 +8988,26 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get shareContact_info =>
       'За да си пишете директно с някого, той трябва да ви има в контактите си, а вие трябва да го имате във вашите.';
+
+  @override
+  String chat_joinHashtagTitle(String tag) {
+    return 'Присъединяване към #$tag?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'Това добавя публичен хаштаг канал. Всеки може да се присъедини.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'Това добавя хаштаг канал на общността $community. Само членовете на тази общност могат да се присъединят.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Присъедини се';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Неуспешно присъединяване към #$tag';
+  }
 }

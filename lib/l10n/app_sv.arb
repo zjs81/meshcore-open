@@ -4152,5 +4152,10 @@
   "deviceInfo_reportPinNotFixed": "Inte fast (slumpmässig eller standard)",
   "deviceInfo_locationSet": "Angiven",
   "deviceInfo_locationNotSet": "Inte angiven",
-  "deviceInfo_forDaysOnly": "{days, plural, =1{1 dag} other{{days} dagar}}"
+  "deviceInfo_forDaysOnly": "{days, plural, =1{1 dag} other{{days} dagar}}",
+  "chat_joinHashtagTitle": "Gå med i #{tag}?",
+  "chat_joinHashtagPublicBody": "Det här lägger till en offentlig hashtagkanal. Vem som helst kan gå med.",
+  "chat_joinHashtagCommunityBody": "Det här lägger till en gemenskapshashtagkanal för {community}. Bara medlemmar i den gemenskapen kan gå med.",
+  "chat_joinHashtagAction": "Gå med",
+  "chat_joinHashtagFailed": "Det gick inte att gå med i #{tag}"
 }

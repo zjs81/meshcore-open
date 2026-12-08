@@ -14,6 +14,7 @@ import '../utils/radio_guard.dart';
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
 import '../helpers/chat_jump.dart';
+import '../helpers/hashtag_channel_join.dart';
 import '../helpers/cyr2lat.dart';
 import '../helpers/message_url_image_helper.dart';
 import '../helpers/path_helper.dart';
@@ -44,6 +45,7 @@ import '../widgets/message_bubble_frame.dart';
 import '../widgets/reaction_chips.dart';
 import '../widgets/chat_day_separator.dart';
 import 'bookmarks_screen.dart';
+import 'channel_chat_screen.dart';
 import 'channel_message_path_screen.dart';
 import 'chat_compression_screen.dart';
 import 'contacts_screen.dart' show confirmRemoveContact;
@@ -131,6 +133,13 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     if (!identical(_activeOwner, this)) return;
     _activeOwner = null;
     _connector?.setActiveContact(null);
+  }
+
+  /// A hashtag in a direct message joins a public hashtag channel.
+  Future<void> _onHashtagTap(String tag) async {
+    final joined = await joinHashtagFromMessage(context, tag: tag);
+    if (!mounted || joined == null) return;
+    await openJoinedHashtagChannel(context, joined);
   }
 
   @override
@@ -853,6 +862,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                 onLongPress: () => _showMessageActions(message, contact),
                 onRetryReaction: (msg, emoji) =>
                     _sendReaction(msg, contact, emoji),
+                onHashtagTap: _onHashtagTap,
               );
               final isUnreadAnchor =
                   _unreadDividerMessageId != null &&
@@ -1842,6 +1852,7 @@ class _MessageBubble extends StatelessWidget {
   final String senderName;
   final VoidCallback? onLongPress;
   final void Function(Message message, String emoji)? onRetryReaction;
+  final ValueChanged<String>? onHashtagTap;
   final double textScale;
   final String sourceId;
   final bool isBookmarked;
@@ -1855,6 +1866,7 @@ class _MessageBubble extends StatelessWidget {
     required this.isBookmarked,
     this.onLongPress,
     this.onRetryReaction,
+    this.onHashtagTap,
   });
 
   @override
@@ -1914,6 +1926,7 @@ class _MessageBubble extends StatelessWidget {
               ),
               backgroundColor: colors.background,
               onSecondaryTap: PlatformInfo.isDesktop ? onLongPress : null,
+              onHashtagTap: onHashtagTap,
             ),
           ),
         ],
@@ -2051,6 +2064,7 @@ class _MessageBubble extends StatelessWidget {
                                           onSecondaryTap: PlatformInfo.isDesktop
                                               ? onLongPress
                                               : null,
+                                          onHashtagTap: onHashtagTap,
                                         ),
                                       ),
                                     ],

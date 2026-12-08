@@ -9005,4 +9005,26 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Um direkt mit jemandem zu chatten, muss die Person Sie in ihren Kontakten haben und Sie die Person in Ihren.';
+
+  @override
+  String chat_joinHashtagTitle(String tag) {
+    return '#$tag beitreten?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'Das fügt einen öffentlichen Hashtag-Kanal hinzu. Jeder kann beitreten.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'Das fügt einen Community-Hashtag-Kanal für $community hinzu. Nur Mitglieder dieser Community können beitreten.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Beitreten';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Beitritt zu #$tag fehlgeschlagen';
+  }
 }

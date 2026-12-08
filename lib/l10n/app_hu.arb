@@ -4196,5 +4196,10 @@
   "deviceInfo_reportPinNotFixed": "Nem rögzített (véletlenszerű vagy alapértelmezett)",
   "deviceInfo_locationSet": "Beállítva",
   "deviceInfo_locationNotSet": "Nincs beállítva",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} nap} other{{days} nap}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} nap} other{{days} nap}}",
+  "chat_joinHashtagTitle": "Csatlakozol a #{tag} csatornához?",
+  "chat_joinHashtagPublicBody": "Ez egy nyilvános hashtagcsatornát ad hozzá. Bárki csatlakozhat.",
+  "chat_joinHashtagCommunityBody": "Ez egy közösségi hashtagcsatornát ad hozzá ehhez: {community}. Csak a közösség tagjai csatlakozhatnak.",
+  "chat_joinHashtagAction": "Csatlakozás",
+  "chat_joinHashtagFailed": "Nem sikerült csatlakozni ehhez: #{tag}"
 }

@@ -8971,4 +8971,26 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get shareContact_info =>
       'A közvetlen csevegéshez mindkét félnek szerepelnie kell a másik kapcsolatai között.';
+
+  @override
+  String chat_joinHashtagTitle(String tag) {
+    return 'Csatlakozol a #$tag csatornához?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'Ez egy nyilvános hashtagcsatornát ad hozzá. Bárki csatlakozhat.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'Ez egy közösségi hashtagcsatornát ad hozzá ehhez: $community. Csak a közösség tagjai csatlakozhatnak.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Csatlakozás';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Nem sikerült csatlakozni ehhez: #$tag';
+  }
 }

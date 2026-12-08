@@ -3996,5 +3996,10 @@
   "deviceInfo_reportPinNotFixed": "Niet vast (willekeurig of standaard)",
   "deviceInfo_locationSet": "Ingesteld",
   "deviceInfo_locationNotSet": "Niet ingesteld",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} dag} other{{days} dagen}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} dag} other{{days} dagen}}",
+  "chat_joinHashtagTitle": "Deelnemen aan #{tag}?",
+  "chat_joinHashtagPublicBody": "Dit voegt een openbaar hashtagkanaal toe. Iedereen kan deelnemen.",
+  "chat_joinHashtagCommunityBody": "Dit voegt een community-hashtagkanaal toe voor {community}. Alleen leden van die community kunnen deelnemen.",
+  "chat_joinHashtagAction": "Deelnemen",
+  "chat_joinHashtagFailed": "Deelnemen aan #{tag} is mislukt"
 }

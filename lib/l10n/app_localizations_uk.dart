@@ -9046,4 +9046,26 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Щоб спілкуватися з кимось напряму, ви обоє маєте бути в контактах одне одного.';
+
+  @override
+  String chat_joinHashtagTitle(String tag) {
+    return 'Приєднатися до #$tag?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'Буде додано публічний хештег-канал. Приєднатися може будь-хто.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'Буде додано хештег-канал спільноти $community. Приєднатися можуть лише її учасники.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Приєднатися';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Не вдалося приєднатися до #$tag';
+  }
 }

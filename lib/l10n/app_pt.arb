@@ -4157,5 +4157,10 @@
   "deviceInfo_reportPinNotFixed": "Não fixo (aleatório ou padrão)",
   "deviceInfo_locationSet": "Definida",
   "deviceInfo_locationNotSet": "Não definida",
-  "deviceInfo_forDaysOnly": "{days, plural, =1{1 dia} other{{days} dias}}"
+  "deviceInfo_forDaysOnly": "{days, plural, =1{1 dia} other{{days} dias}}",
+  "chat_joinHashtagTitle": "Entrar em #{tag}?",
+  "chat_joinHashtagPublicBody": "Isto adiciona um canal de hashtag público. Qualquer pessoa pode entrar.",
+  "chat_joinHashtagCommunityBody": "Isto adiciona um canal de hashtag da comunidade {community}. Só os membros dessa comunidade podem entrar.",
+  "chat_joinHashtagAction": "Entrar",
+  "chat_joinHashtagFailed": "Não foi possível entrar em #{tag}"
 }

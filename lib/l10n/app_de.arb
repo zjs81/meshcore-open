@@ -4230,5 +4230,10 @@
   "deviceInfo_reportPinNotFixed": "Nicht festgelegt (zufällig oder Standard)",
   "deviceInfo_locationSet": "Festgelegt",
   "deviceInfo_locationNotSet": "Nicht festgelegt",
-  "deviceInfo_forDaysOnly": "{days, plural, one{{days} Tag} other{{days} Tage}}"
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} Tag} other{{days} Tage}}",
+  "chat_joinHashtagTitle": "#{tag} beitreten?",
+  "chat_joinHashtagPublicBody": "Das fügt einen öffentlichen Hashtag-Kanal hinzu. Jeder kann beitreten.",
+  "chat_joinHashtagCommunityBody": "Das fügt einen Community-Hashtag-Kanal für {community} hinzu. Nur Mitglieder dieser Community können beitreten.",
+  "chat_joinHashtagAction": "Beitreten",
+  "chat_joinHashtagFailed": "Beitritt zu #{tag} fehlgeschlagen"
 }

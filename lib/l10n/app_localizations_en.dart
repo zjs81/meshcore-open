@@ -8871,4 +8871,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shareContact_info =>
       'To chat directly with someone, they must have you in their contacts and you must have them in yours.';
+
+  @override
+  String chat_joinHashtagTitle(String tag) {
+    return 'Join #$tag?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody =>
+      'This adds a public hashtag channel. Anyone can join it.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'This adds a community hashtag channel for $community. Only members of that community can join.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => 'Join';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return 'Couldn\'t join #$tag';
+  }
 }

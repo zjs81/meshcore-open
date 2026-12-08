@@ -8615,4 +8615,25 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get shareContact_info =>
       '누군가와 직접 채팅하려면 상대방의 연락처에 내가 있고 내 연락처에도 상대방이 있어야 합니다.';
+
+  @override
+  String chat_joinHashtagTitle(String tag) {
+    return '#$tag에 참여할까요?';
+  }
+
+  @override
+  String get chat_joinHashtagPublicBody => '공개 해시태그 채널을 추가합니다. 누구나 참여할 수 있습니다.';
+
+  @override
+  String chat_joinHashtagCommunityBody(String community) {
+    return '$community의 커뮤니티 해시태그 채널을 추가합니다. 그 커뮤니티 구성원만 참여할 수 있습니다.';
+  }
+
+  @override
+  String get chat_joinHashtagAction => '참여';
+
+  @override
+  String chat_joinHashtagFailed(String tag) {
+    return '#$tag에 참여하지 못했습니다';
+  }
 }
