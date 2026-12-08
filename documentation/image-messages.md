@@ -53,3 +53,90 @@ Tap a reconstructed image to inspect it. Long-press or right-click its chat bubb
 ## Implementation reference
 
 [image_chunk_transport.dart](../lib/services/image_chunk_transport.dart) defines the wire layout, capacities, metadata, and recovery algorithm. The current transport uses command 62, response 27, and data type `0xAE1C`. See the [protocol reference](ble-protocol.md#regions-and-image-data) and [fixture regeneration guide](../tools/aeic/README.md).
+
+## MCOimg (v3 raster and v4 vector/text)
+
+MCOimg is a second, independent image format for icons, pixel art, diagrams,
+annotations and simple illustrations. It is **not** an AI reconstruction: MCOimg
+v3 is a lossless indexed raster and MCOimg v4 is an editable vector/mixed
+document. It needs no model download, no ONNX runtime and no network, so it is
+available in the web app too. AEIC (above) remains the choice for photographs;
+the app never silently switches between AEIC and MCOimg.
+
+### Wire format
+
+- **Binary channels:** one `GRP_DATA` packet (`0x06`) through companion command
+  `62` / response `27`, app data type `0x0120`, MCOimg content subtype `0x01`,
+  format version nibble `0x03` (v3) or `0x04` (v4). The app payload is
+  `senderNameLen(uleb128) | senderName(utf8) | subtypeVersion(1) | body`.
+- **Text fallback and direct messages:** a standalone whole-message token,
+  `im3:` + Base91(`0x13 | v3Body`) or `im4:` + Base91(`v4Body`). Text images
+  travel as ordinary channel or direct messages with the usual delivery, ACK and
+  routing behaviour.
+
+A message is only treated as an image when the **entire** message is a valid
+token. Captions, links, extra words, surrounding whitespace or invalid Base91
+leave the message as ordinary text. The encoded text is opaque: it is never
+re-compressed (SMAZ), transliterated (Cyr2Lat), translated or linkified, and the
+same rule applies to every retry of one logical send.
+
+### Single-packet budgeting
+
+MCOimg sends **exactly one application packet per image**: no fragmentation, no
+parity packet and no separate marker message. (A single application packet is
+not a single physical transmission — existing DM retries and repeater
+forwarding still apply, and no image-specific retries are added.)
+
+- The binary channel budget is the maximum channel app payload (spec: **165
+  bytes**) minus the ULEB128 sender-name length, the UTF-8 sender-name bytes and
+  the one subtype byte. The live budget uses the smaller of that spec value and
+  the radio's verified effective limit.
+- Text budgets come from the shared protocol helpers for channel text and direct
+  messages. Base91 length depends on the encoded bits, so fit is always judged on
+  the final string length, never an expansion ratio.
+- The editor and send preview show the exact on-transport bytes, a one-packet
+  count and an estimated **local one-packet airtime** (unknown when the radio
+  settings are not known). Oversize images cannot be sent; the preview says
+  "Does not fit" rather than implying a multi-packet send.
+
+### Creating and sending
+
+1. In a chat, tap **+** and choose **Draw image (MCOimg)**.
+2. Draw on the canvas (pencil, eraser, fill, eyedropper, dot, line, rectangle,
+   ellipse, text) or **Import a picture**. Import offers size, palette and
+   dithering controls with a decode-accurate preview and exact byte cost.
+3. Choose **Preview & send**. The app automatically picks the smallest valid
+   equivalent encoding for the transport: binary channel data when the radio
+   supports it (firmware code 11+), otherwise `im3:`/`im4:` text — and in direct
+   messages always text. For pure raster drawings it compares v3 and v4 and
+   prefers v3 on a tie; drawings that contain vector figures or text are sent as
+   v4 so they stay editable.
+4. The preview lists the format, transport, bytes used, packet count and
+   estimated airtime. Send emits exactly one channel datagram or one text
+   message.
+
+### Receiving and viewing
+
+Binary MCOimg images are decoded from the `0x0120` envelope and shown as typed
+channel messages; text images are recognised from their stored `im3:`/`im4:`
+token. Both render as a scaled thumbnail with a transparency checkerboard, offer
+full-screen viewing, and let you copy the payload. Raster images sample
+nearest-neighbour; vector documents are drawn with the specified geometry and
+clipping.
+
+The envelope sender name is a claimed display name, not a public-key
+authenticated identity, and is not matched to a contact by name. Received
+binary data is untrusted: the decoder applies size and work limits and a
+malformed or unsupported stream shows a placeholder instead of crashing. V4 is
+experimental; its reference implementations may change incompatibly, and text
+figures and antialiasing can look different across compatible clients.
+
+### Provenance and limitations
+
+The v3/v4 codecs and the MCOtxt runtime are vendored from an MIT-licensed
+upstream fork at a pinned revision; see
+[third_party/mcoimg/NOTICE.md](../third_party/mcoimg/NOTICE.md). MCOtxt language
+tables for EN, RU, UK, BE, DE, FR and IT are bundled and work offline. The
+effective `GRP_DATA` capacity on real firmware, the MCOtxt table hashes, and
+cross-client appearance must be verified on hardware; this document does not
+claim untested interoperability.
