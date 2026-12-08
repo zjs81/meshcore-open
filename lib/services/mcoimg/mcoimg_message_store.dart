@@ -379,8 +379,10 @@ class McoimgMessageStore extends ChangeNotifier {
 
   McoimgStoredMessage? _insert(McoimgStoredMessage message) {
     final key = _keyFor(message.channelId);
-    if (_hasRecent(key, message.contentHash)) {
-      // A repeater echo, or the local echo of our own just-sent packet.
+    // Only an incoming copy can be an echo (a repeater's, or of our own
+    // just-sent packet). Every local send is recorded, so its status is
+    // always tracked even if its bytes match a recent send.
+    if (!message.isOutgoing && _hasRecent(key, message.contentHash)) {
       return null;
     }
     // Start reading the saved history now; the save below waits for it, so
@@ -396,6 +398,14 @@ class McoimgMessageStore extends ChangeNotifier {
     unawaited(_persist(key));
     return message;
   }
+
+  /// Whether an image with exactly these `subtypeVersion | body` bytes was
+  /// recorded on [channelId] within the echo window. A receiver would drop
+  /// such a repeat as an echo, so the sender picks another nonce.
+  bool hasRecentImage({
+    required String channelId,
+    required Uint8List payload,
+  }) => _hasRecent(_keyFor(channelId), McoimgStoredMessage._hashOf(payload));
 
   bool _hasRecent(String key, String hash) {
     final now = DateTime.now();

@@ -97,6 +97,61 @@ void main() {
   tearDown(HistoryStore.reset);
 
   group('binary send', () {
+    test(
+      'a repeat send never reuses a recent nonce and gets its own row',
+      () async {
+        final connector = _CapturingConnector();
+        addTearDown(connector.dispose);
+        final store = McoimgMessageStore();
+        connector.store = store;
+        // Every draw would give nonce 10 first; the second send must move on.
+        final service = McoimgSendService(
+          connector: connector,
+          store: store,
+          random: _FixedThenRandom([9, 9, 9, 50]),
+        );
+        final body = McoimgCodecService.withNonce(_coffeeBody, 5);
+        for (var i = 0; i < 2; i++) {
+          await service.sendBinaryChannelBody(
+            version: McoimgVersion.v3,
+            body: body,
+            channel: _testChannel,
+          );
+        }
+        final nonces = [
+          for (final wire in connector.sent)
+            decodeMcoimgEnvelope(wire)!.body[0],
+        ];
+        expect(nonces, [10, 51]);
+        final rows = store.entriesForChannel(_testChannel.storageId);
+        expect(rows, hasLength(2));
+        expect(rows.every((r) => r.status == McoimgMessageStatus.sent), isTrue);
+      },
+    );
+
+    test('identical outgoing bytes still get their own row', () {
+      final store = McoimgMessageStore();
+      final payload = Uint8List.fromList([0x13, 7, 1, 2, 3]);
+      for (var i = 0; i < 2; i++) {
+        expect(
+          store.addOutgoing(
+            channelId: 'chan-1',
+            channelIndex: 0,
+            senderName: 'Zach',
+            payload: payload,
+            version: McoimgVersion.v3,
+          ),
+          isNotNull,
+        );
+      }
+      expect(store.entriesForChannel('chan-1'), hasLength(2));
+      // A repeater echo of those bytes is still dropped.
+      expect(
+        store.hasRecentImage(channelId: 'chan-1', payload: payload),
+        isTrue,
+      );
+    });
+
     test('puts the sender name on the wire so receivers can decode it', () {
       final connector = _CapturingConnector();
       addTearDown(connector.dispose);
@@ -441,4 +496,25 @@ class _InMemoryHistoryStore extends HistoryStore {
     List<String> entries, {
     int maxEntries = 1000,
   }) async => 0;
+}
+
+/// Returns [values] in order, then repeats the last one.
+class _FixedThenRandom implements math.Random {
+  _FixedThenRandom(this.values);
+
+  final List<int> values;
+  int _index = 0;
+
+  @override
+  int nextInt(int max) {
+    final value = values[math.min(_index, values.length - 1)];
+    _index++;
+    return value % max;
+  }
+
+  @override
+  bool nextBool() => false;
+
+  @override
+  double nextDouble() => 0;
 }

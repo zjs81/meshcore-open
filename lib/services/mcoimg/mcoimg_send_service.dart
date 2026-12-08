@@ -161,9 +161,7 @@ class McoimgSendService {
     // The nonce does not change the length, so one fresh nonce is enough. It
     // always differs from the body's current one, so a resend never has the
     // same bytes (and chat row) as the image it replaces.
-    var nonce = _random.nextInt(255);
-    if (nonce >= body[0]) nonce++;
-    final fresh = McoimgCodecService.withNonce(body, nonce);
+    final fresh = _freshBody(version, body, channel.storageId);
     final Uint8List wire;
     try {
       wire = encodeMcoimgAppPayload(
@@ -217,6 +215,35 @@ class McoimgSendService {
     if (!sent) {
       throw const McoimgSendRefusedException(McoimgSendRefusal.notSent);
     }
+  }
+
+  /// [body] with a new nonce that differs from its current one and from
+  /// every nonce this image was sent with on the channel within the echo
+  /// window, so receivers don't drop a deliberate resend as a repeater echo.
+  /// After a bounded number of draws it settles for any nonce other than the
+  /// current one; the local row is recorded either way.
+  Uint8List _freshBody(
+    McoimgVersion version,
+    Uint8List body,
+    String? channelId,
+  ) {
+    Uint8List draw() {
+      var nonce = _random.nextInt(255);
+      if (nonce >= body[0]) nonce++;
+      return McoimgCodecService.withNonce(body, nonce);
+    }
+
+    var fresh = draw();
+    final recorded = store;
+    if (recorded == null || channelId == null) return fresh;
+    for (var attempt = 0; attempt < 32; attempt++) {
+      final stored = Uint8List.fromList([version.subtypeVersion, ...fresh]);
+      if (!recorded.hasRecentImage(channelId: channelId, payload: stored)) {
+        break;
+      }
+      fresh = draw();
+    }
+    return fresh;
   }
 
   /// Sends a text image token on a channel (binary fallback).
