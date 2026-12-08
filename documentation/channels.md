@@ -65,7 +65,7 @@ Name limits count the `#` and any community prefix, so the name stored on the ra
 |---|---|
 | Mark as read | Clears the channel's unread count and notification; a snackbar offers **Undo**, which brings the count back. Disabled while the channel has no unread messages |
 | Edit | Change name, PSK (with a dice icon to generate a random PSK), or "Enable URL images" toggle (previews image links; requires internet). Compression is chosen inside the channel chat (see below) |
-| Mute / Unmute | Toggle push notification suppression for this channel |
+| Notification settings | Choose all messages, mentions only or muted for this channel. Hidden on web in a browser that cannot show notifications; see [Notifications on web](notifications.md#web) |
 | Delete | Remove the channel from the device and delete its messages, settings, region and images (confirmation required) |
 
 Channel history and settings belong to the channel's key, not its slot on the radio. A slot reused for another channel (here or in another app) starts empty, editing a channel's PSK starts a fresh history, and adding a channel again with its old PSK brings its history back.
@@ -80,7 +80,7 @@ Tap a channel card to open the channel chat screen.
 - Channel name
 - Subtitle: channel type and effective region when set, with `(default)` when inherited
 - Tap the title or landscape icon to select a region; see [Regions](regions.md)
-- Overflow menu (⋮) → **Notifications**: choose all messages, mentions only or muted for this channel. The row shows the current mode
+- Overflow menu (⋮) → **Notifications**: choose all messages, mentions only or muted for this channel. The row shows the current mode. Hidden on web in a browser that cannot show notifications; see [Notifications on web](notifications.md#web)
 - Overflow menu (⋮) → **Edit channel** and **Delete channel**: the same sheet and confirmation as a long-press in the channel list
 - Overflow menu (⋮) → **Bookmarks**: opens the **Bookmarks** screen scoped to this channel, with a split pill at the top to switch between **All** and `#channel` (plus in-screen search, copy, and single or bulk removal with confirmation).
 - Overflow menu (⋮) → **Chat background**: a color or picture, with a fade slider, behind this channel only. See [Chat backgrounds](themes.md#chat-backgrounds). Holiday greetings in new messages play a short animation, as in [direct chat](chat-and-messaging.md#message-list)
