@@ -13,10 +13,10 @@ on:
   pull_request:
 
 env:
-  # ONNX Runtime for the Linux jobs. Its Linux downloads from
-  # github.com/microsoft/onnxruntime currently 404, so tagged Linux AppImages
-  # ship without image messages until this is set back to "on".
-  MESHCORE_LINUX_ONNX: "off"
+  # ONNX Runtime for the Linux jobs ("on" or "off", see scripts/onnx.sh).
+  # Set to "off" if the github.com/microsoft/onnxruntime Linux downloads
+  # fail; AppImages then ship without image messages.
+  MESHCORE_LINUX_ONNX: "on"
 
 jobs:
   android:
