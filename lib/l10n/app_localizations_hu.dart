@@ -1764,11 +1764,12 @@ class AppLocalizationsHu extends AppLocalizations {
       'A csomópontok közötti kapcsolatvonalak megjelenítése az online térképről';
 
   @override
-  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+  String get appSettings_useOnlineMapForPaths =>
+      'Online térkép használata az útvonalakhoz';
 
   @override
   String get appSettings_useOnlineMapForPathsSubtitle =>
-      'Use repeater locations from the online map when reconstructing message paths';
+      'Az üzenetek útvonalának összeállításakor az online térképen szereplő ismétlők helyét használja';
 
   @override
   String get appSettings_timeFilter => 'Időszűrő';
@@ -2517,18 +2518,18 @@ class AppLocalizationsHu extends AppLocalizations {
   String get bookmarks_remove => 'Könyvjelző eltávolítása';
 
   @override
-  String get bookmarks_removeConfirmTitle => 'Remove Bookmark';
+  String get bookmarks_removeConfirmTitle => 'Könyvjelző eltávolítása';
 
   @override
   String get bookmarks_removeConfirmMessage =>
-      'Remove this message from your bookmarks?';
+      'Eltávolítja ezt az üzenetet a könyvjelzők közül?';
 
   @override
-  String get bookmarks_removeSelectedConfirmTitle => 'Remove Bookmarks';
+  String get bookmarks_removeSelectedConfirmTitle => 'Könyvjelzők eltávolítása';
 
   @override
   String bookmarks_removeSelectedConfirmMessage(int count) {
-    return 'Remove $count messages from your bookmarks?';
+    return 'Eltávolít $count üzenetet a könyvjelzők közül?';
   }
 
   @override
@@ -2673,15 +2674,15 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chat_resend => 'Újraküldés';
 
   @override
-  String get chat_resendSelectedTitle => 'Resend messages?';
+  String get chat_resendSelectedTitle => 'Újraküldi az üzeneteket?';
 
   @override
   String chat_resendSelectedConfirm(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Resend $count selected outgoing messages to this contact?',
-      one: 'Resend 1 selected outgoing message to this contact?',
+      other: 'Újraküldi a kijelölt $count kimenő üzenetet ennek a névjegynek?',
+      one: 'Újraküldi a kijelölt 1 kimenő üzenetet ennek a névjegynek?',
     );
     return '$_temp0';
   }
@@ -5126,53 +5127,53 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get neighbors_tabList => 'List';
+  String get neighbors_tabList => 'Lista';
 
   @override
-  String get neighbors_tabMap => 'Map';
+  String get neighbors_tabMap => 'Térkép';
 
   @override
-  String get neighbors_discoverTooltip => 'Send discovery request';
+  String get neighbors_discoverTooltip => 'Felderítési kérés küldése';
 
   @override
   String get neighbors_discoverySent =>
-      'Discovery request sent to the repeater.';
+      'A felderítési kérés elküldve az ismétlőnek.';
 
   @override
   String neighbors_discoveryFailed(String error) {
-    return 'Discovery failed: $error';
+    return 'A felderítés sikertelen: $error';
   }
 
   @override
-  String get neighbors_eraseTooltip => 'Erase all neighbors';
+  String get neighbors_eraseTooltip => 'Összes szomszéd törlése';
 
   @override
   String get neighbors_eraseConfirm =>
-      'This removes every neighbor from the repeater. They will reappear as adverts are heard.';
+      'Ez minden szomszédot eltávolít az ismétlőről. Újra megjelennek, amint hallhatóvá válnak a hirdetéseik.';
 
   @override
-  String get neighbors_erased => 'All neighbors erased.';
+  String get neighbors_erased => 'Minden szomszéd törölve.';
 
   @override
   String neighbors_eraseFailed(String error) {
-    return 'Failed to erase neighbors: $error';
+    return 'A szomszédok törlése sikertelen: $error';
   }
 
   @override
   String neighbors_fetchedOfTotal(int fetched, int total) {
-    return '$fetched of $total fetched';
+    return '$fetched / $total letöltve';
   }
 
   @override
-  String get neighbors_retryRemaining => 'Retry remaining';
+  String get neighbors_retryRemaining => 'A maradék újrapróbálása';
 
   @override
   String get neighbors_mapNoNeighborLocations =>
-      'No neighbors have a location to map.';
+      'Egyik szomszédnak sincs a térképen megjeleníthető helye.';
 
   @override
   String neighbors_mapHiddenWithoutLocation(int count) {
-    return '$count neighbors without location hidden.';
+    return '$count hely nélküli szomszéd rejtve.';
   }
 
   @override
@@ -5193,7 +5194,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get channelPath_loadingOnlineMap =>
-      'Loading repeater locations from the online map...';
+      'Ismétlők helyének betöltése az online térképről...';
 
   @override
   String get channelPath_messageDetails => 'Üzenet részletei';
@@ -7482,7 +7483,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String neighbors_durationDays(int days, int hours) {
-    return '${days}d ${hours}h';
+    return '$days n $hours ó';
   }
 
   @override
@@ -8515,180 +8516,180 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get messageUrlImageLoadFailed => 'Unable to load image';
+  String get messageUrlImageLoadFailed => 'A kép nem tölthető be';
 
   @override
-  String get repeater_accessRegionsTitle => 'Access and regions';
+  String get repeater_accessRegionsTitle => 'Hozzáférés és régiók';
 
   @override
-  String get repeater_aclAdd => 'Add companion';
+  String get repeater_aclAdd => 'Társ hozzáadása';
 
   @override
-  String get repeater_aclAddAction => 'Add companion';
+  String get repeater_aclAddAction => 'Társ hozzáadása';
 
   @override
-  String get repeater_aclEmpty => 'No companions in the ACL';
+  String get repeater_aclEmpty => 'Nincs társ az ACL-ben';
 
   @override
   String get repeater_aclInvalidPubkey =>
-      'Enter the full public key (64 hex characters)';
+      'Adja meg a teljes nyilvános kulcsot (64 hexadecimális karakter)';
 
   @override
   String repeater_aclLoadFailed(String error) {
-    return 'Could not load the ACL: $error';
+    return 'Az ACL nem tölthető be: $error';
   }
 
   @override
   String get repeater_aclLoadHint =>
-      'Tap refresh to load the ACL from the repeater';
+      'Koppintson a frissítésre az ACL ismétlőről való betöltéséhez';
 
   @override
-  String get repeater_aclManualAdd => 'Add';
+  String get repeater_aclManualAdd => 'Hozzáadás';
 
   @override
-  String get repeater_aclManualEntry => 'Public key';
+  String get repeater_aclManualEntry => 'Nyilvános kulcs';
 
   @override
   String get repeater_aclManualEntryHelper =>
-      'Full public key in hex (64 characters)';
+      'Teljes nyilvános kulcs hexadecimálisan (64 karakter)';
 
   @override
-  String get repeater_aclNoCompanionsFound => 'No companions found';
+  String get repeater_aclNoCompanionsFound => 'Nem található társ';
 
   @override
-  String get repeater_aclRefresh => 'Refresh ACL';
+  String get repeater_aclRefresh => 'ACL frissítése';
 
   @override
   String repeater_aclRemoveAction(String name) {
-    return 'Remove $name';
+    return '$name eltávolítása';
   }
 
   @override
   String repeater_aclRemoveConfirmMessage(String name) {
-    return 'Remove $name from the ACL?';
+    return 'Eltávolítja $name nevű társat az ACL-ből?';
   }
 
   @override
-  String get repeater_aclRemoveConfirmTitle => 'Remove from ACL';
+  String get repeater_aclRemoveConfirmTitle => 'Eltávolítás az ACL-ből';
 
   @override
-  String get repeater_aclRemoveTooltip => 'Remove from ACL';
+  String get repeater_aclRemoveTooltip => 'Eltávolítás az ACL-ből';
 
   @override
-  String get repeater_aclRole => 'Role';
+  String get repeater_aclRole => 'Szerepkör';
 
   @override
-  String get repeater_aclRoleAdmin => 'Admin';
+  String get repeater_aclRoleAdmin => 'Rendszergazda';
 
   @override
-  String get repeater_aclRoleGuest => 'Guest';
+  String get repeater_aclRoleGuest => 'Vendég';
 
   @override
-  String get repeater_aclRoleReadOnly => 'Read-only';
+  String get repeater_aclRoleReadOnly => 'Csak olvasható';
 
   @override
-  String get repeater_aclRoleReadWrite => 'Read-write';
+  String get repeater_aclRoleReadWrite => 'Olvasás és írás';
 
   @override
-  String get repeater_aclScreenTitle => 'Access control list';
+  String get repeater_aclScreenTitle => 'Hozzáférés-vezérlési lista';
 
   @override
-  String get repeater_aclSearch => 'Search companions';
+  String get repeater_aclSearch => 'Társak keresése';
 
   @override
   String get repeater_aclTileSubtitle =>
-      'Companions allowed to log in to this repeater';
+      'Társak, akik bejelentkezhetnek erre az ismétlőre';
 
   @override
-  String get repeater_aclTitle => 'Access control';
+  String get repeater_aclTitle => 'Hozzáférés-vezérlés';
 
   @override
-  String get repeater_aclUnknownNode => 'Unknown node';
+  String get repeater_aclUnknownNode => 'Ismeretlen csomópont';
 
   @override
-  String get repeater_cliCommandCopied => 'Command copied';
+  String get repeater_cliCommandCopied => 'Parancs másolva';
 
   @override
-  String get repeater_cliResendCommand => 'Resend command';
+  String get repeater_cliResendCommand => 'Parancs újraküldése';
 
   @override
-  String get repeater_regionsAdd => 'Add region';
+  String get repeater_regionsAdd => 'Régió hozzáadása';
 
   @override
-  String get repeater_regionsAddAction => 'Add region';
+  String get repeater_regionsAddAction => 'Régió hozzáadása';
 
   @override
-  String get repeater_regionsDefault => 'Default region';
+  String get repeater_regionsDefault => 'Alapértelmezett régió';
 
   @override
   String get repeater_regionsDefaultHelper =>
-      'Scope used for this repeater\'s own traffic';
+      'Az ismétlő saját forgalmához használt hatókör';
 
   @override
-  String get repeater_regionsDefaultNone => 'None';
+  String get repeater_regionsDefaultNone => 'Nincs';
 
   @override
-  String get repeater_regionsEmpty => 'No regions defined';
+  String get repeater_regionsEmpty => 'Nincs megadva régió';
 
   @override
-  String get repeater_regionsFloodAllowed => 'Flood allowed';
+  String get repeater_regionsFloodAllowed => 'Flood engedélyezve';
 
   @override
-  String get repeater_regionsFloodAllowTooltip => 'Allow flooding';
+  String get repeater_regionsFloodAllowTooltip => 'Flood engedélyezése';
 
   @override
-  String get repeater_regionsFloodDenied => 'Flood denied';
+  String get repeater_regionsFloodDenied => 'Flood tiltva';
 
   @override
-  String get repeater_regionsFloodDenyTooltip => 'Deny flooding';
+  String get repeater_regionsFloodDenyTooltip => 'Flood tiltása';
 
   @override
-  String get repeater_regionsHome => 'Home region';
+  String get repeater_regionsHome => 'Saját régió';
 
   @override
   String get repeater_regionsHomeHelper =>
-      'Where this repeater sits in the region tree';
+      'Hol helyezkedik el az ismétlő a régiófában';
 
   @override
   String repeater_regionsLoadFailed(String error) {
-    return 'Could not load regions: $error';
+    return 'A régiók nem tölthetők be: $error';
   }
 
   @override
   String get repeater_regionsLoadHint =>
-      'Tap refresh to load regions from the repeater';
+      'Koppintson a frissítésre a régiók ismétlőről való betöltéséhez';
 
   @override
-  String get repeater_regionsRefresh => 'Refresh regions';
+  String get repeater_regionsRefresh => 'Régiók frissítése';
 
   @override
   String repeater_regionsRemoveAction(String name) {
-    return 'Remove $name';
+    return '$name eltávolítása';
   }
 
   @override
   String repeater_regionsRemoveConfirmMessage(String name) {
-    return 'Remove $name from the repeater?';
+    return 'Eltávolítja $name régiót az ismétlőről?';
   }
 
   @override
-  String get repeater_regionsRemoveConfirmTitle => 'Remove region';
+  String get repeater_regionsRemoveConfirmTitle => 'Régió eltávolítása';
 
   @override
-  String get repeater_regionsRemoveTooltip => 'Remove region';
+  String get repeater_regionsRemoveTooltip => 'Régió eltávolítása';
 
   @override
-  String get repeater_regionsScreenTitle => 'Repeater regions';
+  String get repeater_regionsScreenTitle => 'Ismétlő régiói';
 
   @override
   String get repeater_regionsTileSubtitle =>
-      'Flood regions and home region for this repeater';
+      'Az ismétlő flood régiói és saját régiója';
 
   @override
-  String get repeater_regionsTitle => 'Regions';
+  String get repeater_regionsTitle => 'Régiók';
 
   @override
-  String get repeater_regionsWildcard => 'Unscoped (*)';
+  String get repeater_regionsWildcard => 'Hatókör nélkül (*)';
 
   @override
   String get repeater_startOta => 'OTA indítása';
@@ -9061,14 +9062,682 @@ class AppLocalizationsHu extends AppLocalizations {
   String get repeaterInfo_operatorInfoNotSet => 'Nincs beállítva';
 
   @override
-  String get mcoimg_drawAction => 'Draw image (MCOimg)';
+  String get mcoimg_drawAction => 'Kép rajzolása (MCOimg)';
 
   @override
-  String get mcoimg_received => 'Image received';
+  String get mcoimg_received => 'Kép érkezett';
 
   @override
-  String get mcoimg_cannotSend => 'MCOimg does not fit in one packet';
+  String get mcoimg_cannotSend => 'Az MCOimg nem fér el egyetlen csomagban';
 
   @override
-  String get mcoimg_saved => 'Image saved';
+  String get mcoimg_saved => 'Kép mentve';
+
+  @override
+  String get mcoimg_startTitle => 'Rajz küldése';
+
+  @override
+  String get mcoimg_drawNew => 'Új MCOimg rajzolása';
+
+  @override
+  String get mcoimg_drawShapes => 'Rajzolás alakzatokkal és szöveggel';
+
+  @override
+  String get mcoimg_importPicture => 'Kép importálása';
+
+  @override
+  String get mcoimg_couldNotReadImage => 'Ezt a képet nem sikerült beolvasni';
+
+  @override
+  String mcoimg_versionSizeChoice(String version, int bytes) {
+    return '$version ($bytes B)';
+  }
+
+  @override
+  String get mcoimg_importTitle => 'Kép importálása';
+
+  @override
+  String get mcoimg_size => 'Méret';
+
+  @override
+  String get mcoimg_palette => 'Paletta';
+
+  @override
+  String get mcoimg_paletteMonochrome => 'Egyszínű';
+
+  @override
+  String mcoimg_paletteMaster(int colors) {
+    return 'Master $colors';
+  }
+
+  @override
+  String get mcoimg_dither => 'Raszterezés';
+
+  @override
+  String mcoimg_dimensions(int width, int height) {
+    return '$width × $height';
+  }
+
+  @override
+  String mcoimg_usingProfileToFit(String profile, int width, int height) {
+    return '$profile használata, $width × $height, hogy elférjen egy csomagban';
+  }
+
+  @override
+  String mcoimg_encodingSummary(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget bájt · 1 csomag';
+  }
+
+  @override
+  String mcoimg_encodingSummaryDoesNotFit(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget bájt · 1 csomag · NEM FÉR EL';
+  }
+
+  @override
+  String get mcoimg_useInEditor => 'Használat a szerkesztőben';
+
+  @override
+  String get mcoimg_transportChannelData => 'Csatorna adat';
+
+  @override
+  String get mcoimg_transportChannelText => 'Csatorna szöveg';
+
+  @override
+  String get mcoimg_transportDirectMessage => 'Közvetlen üzenet';
+
+  @override
+  String get mcoimg_sendTitle => 'MCOimg küldése';
+
+  @override
+  String mcoimg_formatLabel(String version) {
+    return 'MCOimg $version';
+  }
+
+  @override
+  String mcoimg_bytesUsed(int bytes, int budget) {
+    return '$bytes / $budget bájt';
+  }
+
+  @override
+  String get mcoimg_airtime => 'Adásidő';
+
+  @override
+  String get mcoimg_airtimeUnknown => 'ismeretlen';
+
+  @override
+  String get mcoimg_conversionWarning =>
+      'Ez a kódolás átalakítja a rajzot; a színek vagy a szerkeszthetőség megváltozhat.';
+
+  @override
+  String get mcoimg_doesNotFit => 'Nem fér el';
+
+  @override
+  String get mcoimg_saveAsPng => 'Mentés PNG-ként';
+
+  @override
+  String get mcoimg_copyPayload => 'Adatok másolása';
+
+  @override
+  String get mcoimg_payloadCopied => 'A kép adatai átmásolva';
+
+  @override
+  String get mcoimg_unsupportedFormat => 'Nem támogatott képformátum';
+
+  @override
+  String get mcoimg_decodeFailed => 'Ezt a képet nem sikerült megjeleníteni';
+
+  @override
+  String get mcoimg_editorTitle => 'MCOimg rajzolása';
+
+  @override
+  String get mcoimg_textTitle => 'Szöveg';
+
+  @override
+  String get mcoimg_textHint => 'Rajzolandó szöveg';
+
+  @override
+  String get mcoimg_canvasSize => 'Vászon mérete';
+
+  @override
+  String get mcoimg_previewAndSend => 'Előnézet és küldés';
+
+  @override
+  String get mcoimg_toolPencil => 'Ceruza';
+
+  @override
+  String get mcoimg_toolEraser => 'Radír';
+
+  @override
+  String get mcoimg_toolFill => 'Kitöltés';
+
+  @override
+  String get mcoimg_toolPickColor => 'Szín felvétele';
+
+  @override
+  String get mcoimg_toolDot => 'Pont';
+
+  @override
+  String get mcoimg_toolLine => 'Vonal';
+
+  @override
+  String get mcoimg_toolRectangle => 'Téglalap';
+
+  @override
+  String get mcoimg_toolEllipse => 'Ellipszis';
+
+  @override
+  String get mcoimg_redo => 'Mégis';
+
+  @override
+  String mcoimg_bytesOver(int bytes) {
+    return '$bytes bájttal túl nagy';
+  }
+
+  @override
+  String get mcoimg_airtimeOnePacket =>
+      'Becsült adásidő (1 csomag, ez a rádió)';
+
+  @override
+  String get mcoimg_encoding => 'Kódolás…';
+
+  @override
+  String get mcoimg_compressingFurther =>
+      'Kisebb kódolást keres. Már most elküldheti.';
+
+  @override
+  String get mcoimg_senderNameUnknown =>
+      'A küldés akkor érhető el, ha a rádió neve ismert.';
+
+  @override
+  String get mcoimg_radioDisconnected =>
+      'A kép küldéséhez csatlakoztasson egy rádiót.';
+
+  @override
+  String get mcoimg_previewFailed =>
+      'Ez a kódolás visszafejtve nem egyezett, ezért nem küldhető el.';
+
+  @override
+  String get mcoimg_encodeFailed =>
+      'Ezt a rajzot nem lehet kódolni. Próbáljon kevesebb színt vagy kevesebb szöveget.';
+
+  @override
+  String get mcoimg_flattenToV3 =>
+      'Lapítás v3-ba (nem szerkeszthető, a szöveg képponttá válik)';
+
+  @override
+  String get mcoimg_flattenWarning =>
+      'A vonalak, alakzatok és a szöveg képponttá válnak. A fogadók nem tudják szerkeszteni őket.';
+
+  @override
+  String get mcoimg_keepEditing => 'Szerkesztés folytatása';
+
+  @override
+  String get mcoimg_sendFailed => 'A kép nem lett elküldve. A rajz megmaradt.';
+
+  @override
+  String get mcoimg_sendUnconfirmed =>
+      'A rádió nem erősítette meg a képet, ezért lehet, hogy nem ment el. A rajz megmaradt.';
+
+  @override
+  String get mcoimg_sendNoLongerFits =>
+      'A kép már nem fér el egyetlen csomagban. A rajz megmaradt.';
+
+  @override
+  String get mcoimg_sendConnectionChanged =>
+      'A kapcsolat megváltozott. Ellenőrizze az előnézetet, és küldje el újra.';
+
+  @override
+  String get mcoimg_imagePreview => 'Kép';
+
+  @override
+  String mcoimg_snr(String snr) {
+    return 'SNR $snr dB';
+  }
+
+  @override
+  String get mcoimg_unsupportedTokenText => 'Eredeti szöveg';
+
+  @override
+  String get mcoimg_sendFailedRow => 'Nem elküldve';
+
+  @override
+  String get mcoimg_sendUnconfirmedRow => 'Nincs megerősítve';
+
+  @override
+  String get mcoimg_toolSelect => 'Kijelölés és mozgatás';
+
+  @override
+  String get mcoimg_toolPan => 'Nézet mozgatása';
+
+  @override
+  String get mcoimg_toolPath => 'Töröttvonal';
+
+  @override
+  String get mcoimg_toolWave => 'Görbe';
+
+  @override
+  String get mcoimg_strokeColor => 'Vonal színe';
+
+  @override
+  String get mcoimg_fillColor => 'Kitöltés színe';
+
+  @override
+  String get mcoimg_noFill => 'Nincs kitöltés';
+
+  @override
+  String mcoimg_strokeWidthValue(int width) {
+    return 'Vonalvastagság $width';
+  }
+
+  @override
+  String get mcoimg_thinner => 'Vékonyabb vonal';
+
+  @override
+  String get mcoimg_thicker => 'Vastagabb vonal';
+
+  @override
+  String get mcoimg_closedShape => 'Zárt alakzat';
+
+  @override
+  String get mcoimg_finishPath => 'Töröttvonal befejezése';
+
+  @override
+  String get mcoimg_layers => 'Rétegek';
+
+  @override
+  String get mcoimg_pixelLayer => 'Képpontréteg';
+
+  @override
+  String mcoimg_layerText(String text) {
+    return 'Szöveg: $text';
+  }
+
+  @override
+  String get mcoimg_layerGroup => 'Csoport';
+
+  @override
+  String get mcoimg_bringForward => 'Előrehozás';
+
+  @override
+  String get mcoimg_sendBackward => 'Hátraküldés';
+
+  @override
+  String get mcoimg_showLayer => 'Réteg megjelenítése';
+
+  @override
+  String get mcoimg_hideLayer => 'Réteg elrejtése';
+
+  @override
+  String get mcoimg_hiddenNotSent =>
+      'Az elrejtett rétegek itt maradnak, de nem lesznek elküldve.';
+
+  @override
+  String get mcoimg_applyStyle => 'Jelenlegi színek és vastagság használata';
+
+  @override
+  String get mcoimg_editText => 'Szöveg szerkesztése';
+
+  @override
+  String get mcoimg_deeperCurve => 'Mélyebb görbe';
+
+  @override
+  String get mcoimg_shallowerCurve => 'Laposabb görbe';
+
+  @override
+  String get mcoimg_flipCurve => 'Görbe megfordítása';
+
+  @override
+  String get mcoimg_zoomIn => 'Nagyítás';
+
+  @override
+  String get mcoimg_zoomOut => 'Kicsinyítés';
+
+  @override
+  String get mcoimg_fitToView => 'Illesztés a nézethez';
+
+  @override
+  String get mcoimg_pixelGrid => 'Képpontrács';
+
+  @override
+  String get mcoimg_customSize => 'Egyéni méret';
+
+  @override
+  String get mcoimg_width => 'Szélesség';
+
+  @override
+  String get mcoimg_height => 'Magasság';
+
+  @override
+  String get mcoimg_sizeRange => '1 és 256 között';
+
+  @override
+  String get mcoimg_apply => 'Alkalmaz';
+
+  @override
+  String get mcoimg_pixelPresets => 'Képpontos rajz';
+
+  @override
+  String get mcoimg_vectorPresets => 'Alakzatok és szöveg';
+
+  @override
+  String mcoimg_paletteGrayscale(int colors) {
+    return 'Szürkeárnyalatok $colors';
+  }
+
+  @override
+  String mcoimg_paletteDynamic(int colors) {
+    return 'Széles tartomány $colors';
+  }
+
+  @override
+  String get mcoimg_paletteCurrent => 'Jelenlegi paletta';
+
+  @override
+  String get mcoimg_paletteRemapNote =>
+      'A már megrajzolt színek az új paletta legközelebbi színére változnak.';
+
+  @override
+  String get mcoimg_customColor => 'Egyéni szín';
+
+  @override
+  String get mcoimg_customColorRequested => 'Kért';
+
+  @override
+  String get mcoimg_customColorNearest => 'Legközelebbi a palettán';
+
+  @override
+  String get mcoimg_red => 'Piros';
+
+  @override
+  String get mcoimg_green => 'Zöld';
+
+  @override
+  String get mcoimg_blue => 'Kék';
+
+  @override
+  String get mcoimg_useColor => 'Szín használata';
+
+  @override
+  String mcoimg_colorSwatch(String hex) {
+    return 'Szín: $hex';
+  }
+
+  @override
+  String get mcoimg_transparent => 'Átlátszó';
+
+  @override
+  String get mcoimg_clearTitle => 'Törli a vásznat?';
+
+  @override
+  String get mcoimg_clearMessage => 'Minden, amit rajzolt, törlődik.';
+
+  @override
+  String get mcoimg_discardTitle => 'Elveti ezt a rajzot?';
+
+  @override
+  String get mcoimg_discardMessage => 'A rajzon végzett módosítások elvesznek.';
+
+  @override
+  String get mcoimg_discard => 'Elvetés';
+
+  @override
+  String get mcoimg_tooManyColors =>
+      'Ez a rajz már 64 színt használ. Válasszon egy már használt színt.';
+
+  @override
+  String get mcoimg_noTransparentColor =>
+      'A paletta minden színe szerepel a képen, így nem maradt szabad szín az átlátszóság jelölésére.';
+
+  @override
+  String get mcoimg_transparencyDropped =>
+      'Ennek a palettának nincs szabad színe az átlátszóságra, ezért az átlátszó részek most fehérek.';
+
+  @override
+  String get mcoimg_textUnsupported =>
+      'Ez a szöveg olyan karaktereket tartalmaz, amelyek nem küldhetők el.';
+
+  @override
+  String mcoimg_fontSize(int size) {
+    return 'Szövegméret $size';
+  }
+
+  @override
+  String get mcoimg_textBoxFullWidth => 'A keret a jobb szélig ér';
+
+  @override
+  String mcoimg_textBoxWidth(int width) {
+    return 'Keret szélessége $width';
+  }
+
+  @override
+  String get mcoimg_alignLeft => 'Balra';
+
+  @override
+  String get mcoimg_alignCenter => 'Középre';
+
+  @override
+  String get mcoimg_alignRight => 'Jobbra';
+
+  @override
+  String get mcoimg_sizePending => 'Méret mérése…';
+
+  @override
+  String mcoimg_sizeFits(String version, int bytes, int budget) {
+    return 'MCOimg $version · $bytes / $budget bájt · elfér';
+  }
+
+  @override
+  String mcoimg_sizeOver(String version, int bytes, int budget, int over) {
+    return 'MCOimg $version · $bytes / $budget bájt · $over bájttal több';
+  }
+
+  @override
+  String mcoimg_canvasLabel(int width, int height) {
+    return 'Rajzvászon, $width × $height';
+  }
+
+  @override
+  String get mcoimg_moreOptions => 'További lehetőségek';
+
+  @override
+  String get mcoimg_textSheetTitle => 'Szöveg';
+
+  @override
+  String get mcoimg_importTooLarge => 'Ez a kép túl nagy az importáláshoz';
+
+  @override
+  String get mcoimg_importCrop => 'Vágás';
+
+  @override
+  String get mcoimg_cropAspectOriginal => 'Eredeti';
+
+  @override
+  String get mcoimg_cropAspectSquare => 'Négyzet';
+
+  @override
+  String get mcoimg_cropAspectFree => 'Szabad';
+
+  @override
+  String get mcoimg_cropReset => 'Vágás visszaállítása';
+
+  @override
+  String get mcoimg_cropAreaLabel =>
+      'Vágási terület. Húzza az áthelyezéshez, vagy húzzon egy sarkot az átméretezéshez.';
+
+  @override
+  String get mcoimg_importPreview => 'Előnézet';
+
+  @override
+  String get mcoimg_importOriginal => 'Eredeti';
+
+  @override
+  String get mcoimg_importResult => 'Ahogy elküldjük';
+
+  @override
+  String get mcoimg_importQuality => 'Méret és színek';
+
+  @override
+  String get mcoimg_scaling => 'Méretezés';
+
+  @override
+  String get mcoimg_scalingPixelArt => 'Pixelgrafika';
+
+  @override
+  String get mcoimg_scalingPhoto => 'Fénykép';
+
+  @override
+  String get mcoimg_scalingHelp =>
+      'A pixelgrafika megtartja az éles széleket és a pontos színeket. A fénykép összemossa a szomszédos képpontokat a simább árnyalatokért.';
+
+  @override
+  String mcoimg_paletteColors(int count) {
+    return '$count szín';
+  }
+
+  @override
+  String mcoimg_paletteGrays(int count) {
+    return '$count szürkeárnyalat';
+  }
+
+  @override
+  String mcoimg_paletteExtended(int count) {
+    return '$count szín, bővített készlet';
+  }
+
+  @override
+  String get mcoimg_paletteExact =>
+      'Ez a paletta a kép minden színét tartalmazza.';
+
+  @override
+  String get mcoimg_transparency => 'Átlátszóság';
+
+  @override
+  String get mcoimg_transparencyHelp =>
+      'Az MCOimg képpontjai vagy teljesen átlátszók, vagy tömörek. A részben átlátszó képpontok átlátszóvá válnak, vagy összemosódnak egy háttérszínnel.';
+
+  @override
+  String get mcoimg_transparencyKeep => 'Átlátszó marad';
+
+  @override
+  String get mcoimg_transparencyFill => 'Háttér kitöltése';
+
+  @override
+  String mcoimg_transparencyThreshold(int percent) {
+    return 'Átlátszó $percent% átlátszatlanság alatt';
+  }
+
+  @override
+  String get mcoimg_backgroundColor => 'Háttérszín';
+
+  @override
+  String get mcoimg_colorWhite => 'Fehér';
+
+  @override
+  String get mcoimg_colorLightGray => 'Világosszürke';
+
+  @override
+  String get mcoimg_colorDarkGray => 'Sötétszürke';
+
+  @override
+  String get mcoimg_colorBlack => 'Fekete';
+
+  @override
+  String get mcoimg_colorRed => 'Piros';
+
+  @override
+  String get mcoimg_colorGreen => 'Zöld';
+
+  @override
+  String get mcoimg_colorBlue => 'Kék';
+
+  @override
+  String get mcoimg_colorYellow => 'Sárga';
+
+  @override
+  String get mcoimg_bytesLabel => 'Bájtok';
+
+  @override
+  String get mcoimg_format => 'Formátum';
+
+  @override
+  String mcoimg_formatValue(String version, String transport) {
+    return 'MCOimg $version · $transport';
+  }
+
+  @override
+  String get mcoimg_updatingPreview => 'Előnézet frissítése…';
+
+  @override
+  String get mcoimg_tryHarder => 'Alaposabb keresés';
+
+  @override
+  String get mcoimg_tryHarderHelp =>
+      'Tovább keres kisebb kódolást. Ez eltarthat egy ideig.';
+
+  @override
+  String get mcoimg_tryingHarder => 'Alaposabb keresés folyamatban…';
+
+  @override
+  String get mcoimg_tooBigTitle => 'Túl nagy a küldéshez';
+
+  @override
+  String mcoimg_tooBigBody(int over) {
+    return '$over bájttal meghaladja az egy csomagra jutó korlátot. Megnyithatja a szerkesztőben és egyszerűsítheti, vagy választhat kisebb méretet vagy palettát.';
+  }
+
+  @override
+  String get mcoimg_sendAsPhoto => 'Küldés inkább fényképként';
+
+  @override
+  String get mcoimg_optimizeToFit => 'Optimalizálás az elférésért';
+
+  @override
+  String get mcoimg_optimizeToFitHelp =>
+      'A rajz nem fér el egyetlen csomagban. Válasszon olyan változatot, amely elfér. Semmi sem változik, amíg nem választ.';
+
+  @override
+  String get mcoimg_optimizeToFitCurrent => 'Most';
+
+  @override
+  String get mcoimg_fitExactPalette => 'Ugyanazok a színek, kisebb paletta';
+
+  @override
+  String mcoimg_fitPalette(String palette) {
+    return 'Kevesebb szín: $palette';
+  }
+
+  @override
+  String mcoimg_fitSize(int width, int height) {
+    return 'Kisebb: $width × $height';
+  }
+
+  @override
+  String mcoimg_fitSizeAndPalette(int width, int height, String palette) {
+    return '$width × $height, $palette';
+  }
+
+  @override
+  String get mcoimg_fitNone =>
+      'Nincs olyan kisebb változat, amely elférne. Egyszerűsítse a rajzot, vagy használjon kevesebb színt.';
+
+  @override
+  String get mcoimg_fitSearching => 'Elférő változatok keresése…';
+
+  @override
+  String get mcoimg_useThisVersion => 'Ennek a változatnak a használata';
+
+  @override
+  String mcoimg_sizeBody(String version, int bytes) {
+    return 'MCOimg $version · $bytes bájt';
+  }
 }

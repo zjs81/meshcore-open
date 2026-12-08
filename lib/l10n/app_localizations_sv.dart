@@ -1747,11 +1747,11 @@ class AppLocalizationsSv extends AppLocalizations {
       'Visa anslutningslinjer mellan noder från onlinekartan';
 
   @override
-  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+  String get appSettings_useOnlineMapForPaths => 'Använd onlinekarta för vägar';
 
   @override
   String get appSettings_useOnlineMapForPathsSubtitle =>
-      'Use repeater locations from the online map when reconstructing message paths';
+      'Använd repeaterplatser från onlinekartan när meddelandevägar rekonstrueras';
 
   @override
   String get appSettings_timeFilter => 'Tidsfilter';
@@ -2495,18 +2495,18 @@ class AppLocalizationsSv extends AppLocalizations {
   String get bookmarks_remove => 'Ta bort bokmärke';
 
   @override
-  String get bookmarks_removeConfirmTitle => 'Remove Bookmark';
+  String get bookmarks_removeConfirmTitle => 'Ta bort bokmärke';
 
   @override
   String get bookmarks_removeConfirmMessage =>
-      'Remove this message from your bookmarks?';
+      'Ta bort det här meddelandet från dina bokmärken?';
 
   @override
-  String get bookmarks_removeSelectedConfirmTitle => 'Remove Bookmarks';
+  String get bookmarks_removeSelectedConfirmTitle => 'Ta bort bokmärken';
 
   @override
   String bookmarks_removeSelectedConfirmMessage(int count) {
-    return 'Remove $count messages from your bookmarks?';
+    return 'Ta bort $count meddelanden från dina bokmärken?';
   }
 
   @override
@@ -2651,15 +2651,16 @@ class AppLocalizationsSv extends AppLocalizations {
   String get chat_resend => 'Skicka igen';
 
   @override
-  String get chat_resendSelectedTitle => 'Resend messages?';
+  String get chat_resendSelectedTitle => 'Skicka meddelanden igen?';
 
   @override
   String chat_resendSelectedConfirm(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Resend $count selected outgoing messages to this contact?',
-      one: 'Resend 1 selected outgoing message to this contact?',
+      other:
+          'Skicka $count markerade utgående meddelanden igen till den här kontakten?',
+      one: 'Skicka 1 markerat utgående meddelande igen till den här kontakten?',
     );
     return '$_temp0';
   }
@@ -5087,53 +5088,53 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get neighbors_tabList => 'List';
+  String get neighbors_tabList => 'Lista';
 
   @override
-  String get neighbors_tabMap => 'Map';
+  String get neighbors_tabMap => 'Karta';
 
   @override
-  String get neighbors_discoverTooltip => 'Send discovery request';
+  String get neighbors_discoverTooltip => 'Skicka upptäcktsförfrågan';
 
   @override
   String get neighbors_discoverySent =>
-      'Discovery request sent to the repeater.';
+      'Upptäcktsförfrågan skickad till repeatern.';
 
   @override
   String neighbors_discoveryFailed(String error) {
-    return 'Discovery failed: $error';
+    return 'Upptäckten misslyckades: $error';
   }
 
   @override
-  String get neighbors_eraseTooltip => 'Erase all neighbors';
+  String get neighbors_eraseTooltip => 'Radera alla grannar';
 
   @override
   String get neighbors_eraseConfirm =>
-      'This removes every neighbor from the repeater. They will reappear as adverts are heard.';
+      'Detta tar bort alla grannar från repeatern. De dyker upp igen när adverts tas emot.';
 
   @override
-  String get neighbors_erased => 'All neighbors erased.';
+  String get neighbors_erased => 'Alla grannar raderade.';
 
   @override
   String neighbors_eraseFailed(String error) {
-    return 'Failed to erase neighbors: $error';
+    return 'Det gick inte att radera grannar: $error';
   }
 
   @override
   String neighbors_fetchedOfTotal(int fetched, int total) {
-    return '$fetched of $total fetched';
+    return '$fetched av $total hämtade';
   }
 
   @override
-  String get neighbors_retryRemaining => 'Retry remaining';
+  String get neighbors_retryRemaining => 'Försök igen med resten';
 
   @override
   String get neighbors_mapNoNeighborLocations =>
-      'No neighbors have a location to map.';
+      'Ingen granne har en plats att visa på kartan.';
 
   @override
   String neighbors_mapHiddenWithoutLocation(int count) {
-    return '$count neighbors without location hidden.';
+    return '$count grannar utan plats är dolda.';
   }
 
   @override
@@ -5154,7 +5155,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get channelPath_loadingOnlineMap =>
-      'Loading repeater locations from the online map...';
+      'Laddar repeaterplatser från onlinekartan...';
 
   @override
   String get channelPath_messageDetails => 'Meddelandets detaljer';
@@ -7429,7 +7430,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String neighbors_durationDays(int days, int hours) {
-    return '${days}d ${hours}h';
+    return '$days d $hours h';
   }
 
   @override
@@ -8463,180 +8464,180 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get messageUrlImageLoadFailed => 'Unable to load image';
+  String get messageUrlImageLoadFailed => 'Det går inte att ladda bilden';
 
   @override
-  String get repeater_accessRegionsTitle => 'Access and regions';
+  String get repeater_accessRegionsTitle => 'Åtkomst och regioner';
 
   @override
-  String get repeater_aclAdd => 'Add companion';
+  String get repeater_aclAdd => 'Lägg till companion';
 
   @override
-  String get repeater_aclAddAction => 'Add companion';
+  String get repeater_aclAddAction => 'Lägg till companion';
 
   @override
-  String get repeater_aclEmpty => 'No companions in the ACL';
+  String get repeater_aclEmpty => 'Inga companions i ACL';
 
   @override
   String get repeater_aclInvalidPubkey =>
-      'Enter the full public key (64 hex characters)';
+      'Ange hela den publika nyckeln (64 hex-tecken)';
 
   @override
   String repeater_aclLoadFailed(String error) {
-    return 'Could not load the ACL: $error';
+    return 'Det gick inte att ladda ACL: $error';
   }
 
   @override
   String get repeater_aclLoadHint =>
-      'Tap refresh to load the ACL from the repeater';
+      'Tryck på uppdatera för att ladda ACL från repeatern';
 
   @override
-  String get repeater_aclManualAdd => 'Add';
+  String get repeater_aclManualAdd => 'Lägg till';
 
   @override
-  String get repeater_aclManualEntry => 'Public key';
+  String get repeater_aclManualEntry => 'Publik nyckel';
 
   @override
   String get repeater_aclManualEntryHelper =>
-      'Full public key in hex (64 characters)';
+      'Hela den publika nyckeln i hex (64 tecken)';
 
   @override
-  String get repeater_aclNoCompanionsFound => 'No companions found';
+  String get repeater_aclNoCompanionsFound => 'Inga companions hittades';
 
   @override
-  String get repeater_aclRefresh => 'Refresh ACL';
+  String get repeater_aclRefresh => 'Uppdatera ACL';
 
   @override
   String repeater_aclRemoveAction(String name) {
-    return 'Remove $name';
+    return 'Ta bort $name';
   }
 
   @override
   String repeater_aclRemoveConfirmMessage(String name) {
-    return 'Remove $name from the ACL?';
+    return 'Ta bort $name från ACL?';
   }
 
   @override
-  String get repeater_aclRemoveConfirmTitle => 'Remove from ACL';
+  String get repeater_aclRemoveConfirmTitle => 'Ta bort från ACL';
 
   @override
-  String get repeater_aclRemoveTooltip => 'Remove from ACL';
+  String get repeater_aclRemoveTooltip => 'Ta bort från ACL';
 
   @override
-  String get repeater_aclRole => 'Role';
+  String get repeater_aclRole => 'Roll';
 
   @override
-  String get repeater_aclRoleAdmin => 'Admin';
+  String get repeater_aclRoleAdmin => 'Administratör';
 
   @override
-  String get repeater_aclRoleGuest => 'Guest';
+  String get repeater_aclRoleGuest => 'Gäst';
 
   @override
-  String get repeater_aclRoleReadOnly => 'Read-only';
+  String get repeater_aclRoleReadOnly => 'Endast läsning';
 
   @override
-  String get repeater_aclRoleReadWrite => 'Read-write';
+  String get repeater_aclRoleReadWrite => 'Läsa och skriva';
 
   @override
-  String get repeater_aclScreenTitle => 'Access control list';
+  String get repeater_aclScreenTitle => 'Åtkomstkontrollista';
 
   @override
-  String get repeater_aclSearch => 'Search companions';
+  String get repeater_aclSearch => 'Sök companions';
 
   @override
   String get repeater_aclTileSubtitle =>
-      'Companions allowed to log in to this repeater';
+      'Companions som får logga in på den här repeatern';
 
   @override
-  String get repeater_aclTitle => 'Access control';
+  String get repeater_aclTitle => 'Åtkomstkontroll';
 
   @override
-  String get repeater_aclUnknownNode => 'Unknown node';
+  String get repeater_aclUnknownNode => 'Okänd nod';
 
   @override
-  String get repeater_cliCommandCopied => 'Command copied';
+  String get repeater_cliCommandCopied => 'Kommandot kopierat';
 
   @override
-  String get repeater_cliResendCommand => 'Resend command';
+  String get repeater_cliResendCommand => 'Skicka kommandot igen';
 
   @override
-  String get repeater_regionsAdd => 'Add region';
+  String get repeater_regionsAdd => 'Lägg till region';
 
   @override
-  String get repeater_regionsAddAction => 'Add region';
+  String get repeater_regionsAddAction => 'Lägg till region';
 
   @override
-  String get repeater_regionsDefault => 'Default region';
+  String get repeater_regionsDefault => 'Standardregion';
 
   @override
   String get repeater_regionsDefaultHelper =>
-      'Scope used for this repeater\'s own traffic';
+      'Område som används för den här repeaterns egen trafik';
 
   @override
-  String get repeater_regionsDefaultNone => 'None';
+  String get repeater_regionsDefaultNone => 'Ingen';
 
   @override
-  String get repeater_regionsEmpty => 'No regions defined';
+  String get repeater_regionsEmpty => 'Inga regioner definierade';
 
   @override
-  String get repeater_regionsFloodAllowed => 'Flood allowed';
+  String get repeater_regionsFloodAllowed => 'Flood tillåten';
 
   @override
-  String get repeater_regionsFloodAllowTooltip => 'Allow flooding';
+  String get repeater_regionsFloodAllowTooltip => 'Tillåt flooding';
 
   @override
-  String get repeater_regionsFloodDenied => 'Flood denied';
+  String get repeater_regionsFloodDenied => 'Flood nekad';
 
   @override
-  String get repeater_regionsFloodDenyTooltip => 'Deny flooding';
+  String get repeater_regionsFloodDenyTooltip => 'Neka flooding';
 
   @override
-  String get repeater_regionsHome => 'Home region';
+  String get repeater_regionsHome => 'Hemregion';
 
   @override
   String get repeater_regionsHomeHelper =>
-      'Where this repeater sits in the region tree';
+      'Var den här repeatern finns i regionträdet';
 
   @override
   String repeater_regionsLoadFailed(String error) {
-    return 'Could not load regions: $error';
+    return 'Det gick inte att ladda regioner: $error';
   }
 
   @override
   String get repeater_regionsLoadHint =>
-      'Tap refresh to load regions from the repeater';
+      'Tryck på uppdatera för att ladda regioner från repeatern';
 
   @override
-  String get repeater_regionsRefresh => 'Refresh regions';
+  String get repeater_regionsRefresh => 'Uppdatera regioner';
 
   @override
   String repeater_regionsRemoveAction(String name) {
-    return 'Remove $name';
+    return 'Ta bort $name';
   }
 
   @override
   String repeater_regionsRemoveConfirmMessage(String name) {
-    return 'Remove $name from the repeater?';
+    return 'Ta bort $name från repeatern?';
   }
 
   @override
-  String get repeater_regionsRemoveConfirmTitle => 'Remove region';
+  String get repeater_regionsRemoveConfirmTitle => 'Ta bort region';
 
   @override
-  String get repeater_regionsRemoveTooltip => 'Remove region';
+  String get repeater_regionsRemoveTooltip => 'Ta bort region';
 
   @override
-  String get repeater_regionsScreenTitle => 'Repeater regions';
+  String get repeater_regionsScreenTitle => 'Repeaterregioner';
 
   @override
   String get repeater_regionsTileSubtitle =>
-      'Flood regions and home region for this repeater';
+      'Flood-regioner och hemregion för den här repeatern';
 
   @override
-  String get repeater_regionsTitle => 'Regions';
+  String get repeater_regionsTitle => 'Regioner';
 
   @override
-  String get repeater_regionsWildcard => 'Unscoped (*)';
+  String get repeater_regionsWildcard => 'Utan område (*)';
 
   @override
   String get repeater_startOta => 'Starta OTA';
@@ -9009,14 +9010,685 @@ class AppLocalizationsSv extends AppLocalizations {
   String get repeaterInfo_operatorInfoNotSet => 'Inte angiven';
 
   @override
-  String get mcoimg_drawAction => 'Draw image (MCOimg)';
+  String get mcoimg_drawAction => 'Rita bild (MCOimg)';
 
   @override
-  String get mcoimg_received => 'Image received';
+  String get mcoimg_received => 'Bild mottagen';
 
   @override
-  String get mcoimg_cannotSend => 'MCOimg does not fit in one packet';
+  String get mcoimg_cannotSend => 'MCOimg ryms inte i ett paket';
 
   @override
-  String get mcoimg_saved => 'Image saved';
+  String get mcoimg_saved => 'Bild sparad';
+
+  @override
+  String get mcoimg_startTitle => 'Skicka en teckning';
+
+  @override
+  String get mcoimg_drawNew => 'Rita en ny MCOimg';
+
+  @override
+  String get mcoimg_drawShapes => 'Rita med former och text';
+
+  @override
+  String get mcoimg_importPicture => 'Importera en bild';
+
+  @override
+  String get mcoimg_couldNotReadImage => 'Den bilden gick inte att läsa';
+
+  @override
+  String mcoimg_versionSizeChoice(String version, int bytes) {
+    return '$version ($bytes B)';
+  }
+
+  @override
+  String get mcoimg_importTitle => 'Importera bild';
+
+  @override
+  String get mcoimg_size => 'Storlek';
+
+  @override
+  String get mcoimg_palette => 'Palett';
+
+  @override
+  String get mcoimg_paletteMonochrome => 'Enfärgad';
+
+  @override
+  String mcoimg_paletteMaster(int colors) {
+    return 'Master $colors';
+  }
+
+  @override
+  String get mcoimg_dither => 'Dithering';
+
+  @override
+  String mcoimg_dimensions(int width, int height) {
+    return '$width × $height';
+  }
+
+  @override
+  String mcoimg_usingProfileToFit(String profile, int width, int height) {
+    return 'Använder $profile, $width × $height för att rymmas i ett paket';
+  }
+
+  @override
+  String mcoimg_encodingSummary(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget byte · 1 paket';
+  }
+
+  @override
+  String mcoimg_encodingSummaryDoesNotFit(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget byte · 1 paket · RYMS INTE';
+  }
+
+  @override
+  String get mcoimg_useInEditor => 'Använd i redigeraren';
+
+  @override
+  String get mcoimg_transportChannelData => 'Kanaldata';
+
+  @override
+  String get mcoimg_transportChannelText => 'Kanaltext';
+
+  @override
+  String get mcoimg_transportDirectMessage => 'Direktmeddelande';
+
+  @override
+  String get mcoimg_sendTitle => 'Skicka MCOimg';
+
+  @override
+  String mcoimg_formatLabel(String version) {
+    return 'MCOimg $version';
+  }
+
+  @override
+  String mcoimg_bytesUsed(int bytes, int budget) {
+    return '$bytes / $budget byte';
+  }
+
+  @override
+  String get mcoimg_airtime => 'Sändningstid';
+
+  @override
+  String get mcoimg_airtimeUnknown => 'okänd';
+
+  @override
+  String get mcoimg_conversionWarning =>
+      'Den här kodningen omvandlar teckningen; färger eller redigerbarhet kan ändras.';
+
+  @override
+  String get mcoimg_doesNotFit => 'Ryms inte';
+
+  @override
+  String get mcoimg_saveAsPng => 'Spara som PNG';
+
+  @override
+  String get mcoimg_copyPayload => 'Kopiera nyttolast';
+
+  @override
+  String get mcoimg_payloadCopied => 'Bildens nyttolast kopierad';
+
+  @override
+  String get mcoimg_unsupportedFormat => 'Bildformatet stöds inte';
+
+  @override
+  String get mcoimg_decodeFailed => 'Det går inte att visa den här bilden';
+
+  @override
+  String get mcoimg_editorTitle => 'Rita MCOimg';
+
+  @override
+  String get mcoimg_textTitle => 'Text';
+
+  @override
+  String get mcoimg_textHint => 'Text att rita';
+
+  @override
+  String get mcoimg_canvasSize => 'Ritytans storlek';
+
+  @override
+  String get mcoimg_previewAndSend => 'Förhandsvisa och skicka';
+
+  @override
+  String get mcoimg_toolPencil => 'Penna';
+
+  @override
+  String get mcoimg_toolEraser => 'Suddgummi';
+
+  @override
+  String get mcoimg_toolFill => 'Fyll';
+
+  @override
+  String get mcoimg_toolPickColor => 'Välj färg';
+
+  @override
+  String get mcoimg_toolDot => 'Punkt';
+
+  @override
+  String get mcoimg_toolLine => 'Linje';
+
+  @override
+  String get mcoimg_toolRectangle => 'Rektangel';
+
+  @override
+  String get mcoimg_toolEllipse => 'Ellips';
+
+  @override
+  String get mcoimg_redo => 'Gör om';
+
+  @override
+  String mcoimg_bytesOver(int bytes) {
+    return '$bytes byte för mycket';
+  }
+
+  @override
+  String get mcoimg_airtimeOnePacket =>
+      'Uppskattad sändningstid (1 paket, den här radion)';
+
+  @override
+  String get mcoimg_encoding => 'Kodar…';
+
+  @override
+  String get mcoimg_compressingFurther =>
+      'Söker efter en mindre kodning. Du kan skicka nu.';
+
+  @override
+  String get mcoimg_senderNameUnknown =>
+      'Du kan skicka när radions namn är känt.';
+
+  @override
+  String get mcoimg_radioDisconnected =>
+      'Anslut en radio för att skicka den här bilden.';
+
+  @override
+  String get mcoimg_previewFailed =>
+      'Den här kodningen avkodades inte korrekt och kan inte skickas.';
+
+  @override
+  String get mcoimg_encodeFailed =>
+      'Den här teckningen kan inte kodas. Försök med färre färger eller mindre text.';
+
+  @override
+  String get mcoimg_flattenToV3 =>
+      'Platta ut till v3 (inte redigerbar, text blir pixlar)';
+
+  @override
+  String get mcoimg_flattenWarning =>
+      'Linjer, former och text blir pixlar. Mottagare kan inte redigera dem.';
+
+  @override
+  String get mcoimg_keepEditing => 'Fortsätt redigera';
+
+  @override
+  String get mcoimg_sendFailed =>
+      'Bilden skickades inte. Din teckning är kvar.';
+
+  @override
+  String get mcoimg_sendUnconfirmed =>
+      'Radion bekräftade inte bilden, så den kan ha skickats eller inte. Din teckning är kvar.';
+
+  @override
+  String get mcoimg_sendNoLongerFits =>
+      'Bilden ryms inte längre i ett paket. Din teckning är kvar.';
+
+  @override
+  String get mcoimg_sendConnectionChanged =>
+      'Anslutningen ändrades. Kontrollera förhandsvisningen och skicka igen.';
+
+  @override
+  String get mcoimg_imagePreview => 'Bild';
+
+  @override
+  String mcoimg_snr(String snr) {
+    return 'SNR $snr dB';
+  }
+
+  @override
+  String get mcoimg_unsupportedTokenText => 'Originaltext';
+
+  @override
+  String get mcoimg_sendFailedRow => 'Ej skickad';
+
+  @override
+  String get mcoimg_sendUnconfirmedRow => 'Ej bekräftad';
+
+  @override
+  String get mcoimg_toolSelect => 'Markera och flytta';
+
+  @override
+  String get mcoimg_toolPan => 'Flytta vyn';
+
+  @override
+  String get mcoimg_toolPath => 'Bana';
+
+  @override
+  String get mcoimg_toolWave => 'Kurva';
+
+  @override
+  String get mcoimg_strokeColor => 'Linjefärg';
+
+  @override
+  String get mcoimg_fillColor => 'Fyllnadsfärg';
+
+  @override
+  String get mcoimg_noFill => 'Ingen fyllning';
+
+  @override
+  String mcoimg_strokeWidthValue(int width) {
+    return 'Linjebredd $width';
+  }
+
+  @override
+  String get mcoimg_thinner => 'Tunnare linje';
+
+  @override
+  String get mcoimg_thicker => 'Tjockare linje';
+
+  @override
+  String get mcoimg_closedShape => 'Sluten form';
+
+  @override
+  String get mcoimg_finishPath => 'Avsluta banan';
+
+  @override
+  String get mcoimg_layers => 'Lager';
+
+  @override
+  String get mcoimg_pixelLayer => 'Pixellager';
+
+  @override
+  String mcoimg_layerText(String text) {
+    return 'Text: $text';
+  }
+
+  @override
+  String get mcoimg_layerGroup => 'Grupp';
+
+  @override
+  String get mcoimg_bringForward => 'Flytta framåt';
+
+  @override
+  String get mcoimg_sendBackward => 'Flytta bakåt';
+
+  @override
+  String get mcoimg_showLayer => 'Visa lager';
+
+  @override
+  String get mcoimg_hideLayer => 'Dölj lager';
+
+  @override
+  String get mcoimg_hiddenNotSent =>
+      'Dolda lager finns kvar här men skickas inte.';
+
+  @override
+  String get mcoimg_applyStyle => 'Använd aktuella färger och bredd';
+
+  @override
+  String get mcoimg_editText => 'Redigera text';
+
+  @override
+  String get mcoimg_deeperCurve => 'Kraftigare kurva';
+
+  @override
+  String get mcoimg_shallowerCurve => 'Svagare kurva';
+
+  @override
+  String get mcoimg_flipCurve => 'Vänd kurvan';
+
+  @override
+  String get mcoimg_zoomIn => 'Zooma in';
+
+  @override
+  String get mcoimg_zoomOut => 'Zooma ut';
+
+  @override
+  String get mcoimg_fitToView => 'Anpassa till vyn';
+
+  @override
+  String get mcoimg_pixelGrid => 'Pixelrutnät';
+
+  @override
+  String get mcoimg_customSize => 'Egen storlek';
+
+  @override
+  String get mcoimg_width => 'Bredd';
+
+  @override
+  String get mcoimg_height => 'Höjd';
+
+  @override
+  String get mcoimg_sizeRange => '1 till 256';
+
+  @override
+  String get mcoimg_apply => 'Verkställ';
+
+  @override
+  String get mcoimg_pixelPresets => 'Pixelteckning';
+
+  @override
+  String get mcoimg_vectorPresets => 'Former och text';
+
+  @override
+  String mcoimg_paletteGrayscale(int colors) {
+    return 'Gråskala $colors';
+  }
+
+  @override
+  String mcoimg_paletteDynamic(int colors) {
+    return 'Brett urval $colors';
+  }
+
+  @override
+  String get mcoimg_paletteCurrent => 'Aktuell palett';
+
+  @override
+  String get mcoimg_paletteRemapNote =>
+      'Färger som redan ritats ändras till närmaste färg i den nya paletten.';
+
+  @override
+  String get mcoimg_customColor => 'Egen färg';
+
+  @override
+  String get mcoimg_customColorRequested => 'Önskad';
+
+  @override
+  String get mcoimg_customColorNearest => 'Närmaste i paletten';
+
+  @override
+  String get mcoimg_red => 'Röd';
+
+  @override
+  String get mcoimg_green => 'Grön';
+
+  @override
+  String get mcoimg_blue => 'Blå';
+
+  @override
+  String get mcoimg_useColor => 'Använd färg';
+
+  @override
+  String mcoimg_colorSwatch(String hex) {
+    return 'Färg $hex';
+  }
+
+  @override
+  String get mcoimg_transparent => 'Genomskinlig';
+
+  @override
+  String get mcoimg_clearTitle => 'Rensa ritytan?';
+
+  @override
+  String get mcoimg_clearMessage => 'Allt du ritat tas bort.';
+
+  @override
+  String get mcoimg_discardTitle => 'Kassera den här teckningen?';
+
+  @override
+  String get mcoimg_discardMessage =>
+      'Dina ändringar i teckningen går förlorade.';
+
+  @override
+  String get mcoimg_discard => 'Kassera';
+
+  @override
+  String get mcoimg_tooManyColors =>
+      'Den här teckningen använder redan 64 färger. Välj en färg som redan används.';
+
+  @override
+  String get mcoimg_noTransparentColor =>
+      'Alla färger i den här paletten finns i bilden, så ingen är kvar att markera som genomskinlig.';
+
+  @override
+  String get mcoimg_transparencyDropped =>
+      'Den här paletten har ingen ledig färg för genomskinlighet, så genomskinliga delar är nu vita.';
+
+  @override
+  String get mcoimg_textUnsupported =>
+      'Texten innehåller tecken som inte kan skickas.';
+
+  @override
+  String mcoimg_fontSize(int size) {
+    return 'Textstorlek $size';
+  }
+
+  @override
+  String get mcoimg_textBoxFullWidth => 'Rutan når högerkanten';
+
+  @override
+  String mcoimg_textBoxWidth(int width) {
+    return 'Rutans bredd $width';
+  }
+
+  @override
+  String get mcoimg_alignLeft => 'Vänster';
+
+  @override
+  String get mcoimg_alignCenter => 'Centrerad';
+
+  @override
+  String get mcoimg_alignRight => 'Höger';
+
+  @override
+  String get mcoimg_sizePending => 'Mäter storlek…';
+
+  @override
+  String mcoimg_sizeFits(String version, int bytes, int budget) {
+    return 'MCOimg $version · $bytes / $budget byte · ryms';
+  }
+
+  @override
+  String mcoimg_sizeOver(String version, int bytes, int budget, int over) {
+    return 'MCOimg $version · $bytes / $budget byte · $over för mycket';
+  }
+
+  @override
+  String mcoimg_canvasLabel(int width, int height) {
+    return 'Ritytan, $width × $height';
+  }
+
+  @override
+  String get mcoimg_moreOptions => 'Fler alternativ';
+
+  @override
+  String get mcoimg_textSheetTitle => 'Text';
+
+  @override
+  String get mcoimg_importTooLarge =>
+      'Den bilden är för stor för att importeras';
+
+  @override
+  String get mcoimg_importCrop => 'Beskär';
+
+  @override
+  String get mcoimg_cropAspectOriginal => 'Original';
+
+  @override
+  String get mcoimg_cropAspectSquare => 'Kvadrat';
+
+  @override
+  String get mcoimg_cropAspectFree => 'Fri';
+
+  @override
+  String get mcoimg_cropReset => 'Återställ beskärning';
+
+  @override
+  String get mcoimg_cropAreaLabel =>
+      'Beskärningsområde. Dra för att flytta det, eller dra i ett hörn för att ändra storleken.';
+
+  @override
+  String get mcoimg_importPreview => 'Förhandsvisning';
+
+  @override
+  String get mcoimg_importOriginal => 'Original';
+
+  @override
+  String get mcoimg_importResult => 'Som skickad';
+
+  @override
+  String get mcoimg_importQuality => 'Storlek och färger';
+
+  @override
+  String get mcoimg_scaling => 'Skalning';
+
+  @override
+  String get mcoimg_scalingPixelArt => 'Pixelkonst';
+
+  @override
+  String get mcoimg_scalingPhoto => 'Foto';
+
+  @override
+  String get mcoimg_scalingHelp =>
+      'Pixelkonst behåller hårda kanter och exakta färger. Foto blandar närliggande pixlar för mjukare toner.';
+
+  @override
+  String mcoimg_paletteColors(int count) {
+    return '$count färger';
+  }
+
+  @override
+  String mcoimg_paletteGrays(int count) {
+    return '$count gråtoner';
+  }
+
+  @override
+  String mcoimg_paletteExtended(int count) {
+    return '$count färger, utökad uppsättning';
+  }
+
+  @override
+  String get mcoimg_paletteExact =>
+      'Den här paletten har alla färger i bilden.';
+
+  @override
+  String get mcoimg_transparency => 'Genomskinlighet';
+
+  @override
+  String get mcoimg_transparencyHelp =>
+      'MCOimg-pixlar är antingen helt genomskinliga eller solida. Delvis genomskinliga pixlar blir genomskinliga eller blandas med en bakgrundsfärg.';
+
+  @override
+  String get mcoimg_transparencyKeep => 'Behåll genomskinlighet';
+
+  @override
+  String get mcoimg_transparencyFill => 'Fyll bakgrund';
+
+  @override
+  String mcoimg_transparencyThreshold(int percent) {
+    return 'Genomskinlig under $percent % opacitet';
+  }
+
+  @override
+  String get mcoimg_backgroundColor => 'Bakgrundsfärg';
+
+  @override
+  String get mcoimg_colorWhite => 'Vit';
+
+  @override
+  String get mcoimg_colorLightGray => 'Ljusgrå';
+
+  @override
+  String get mcoimg_colorDarkGray => 'Mörkgrå';
+
+  @override
+  String get mcoimg_colorBlack => 'Svart';
+
+  @override
+  String get mcoimg_colorRed => 'Röd';
+
+  @override
+  String get mcoimg_colorGreen => 'Grön';
+
+  @override
+  String get mcoimg_colorBlue => 'Blå';
+
+  @override
+  String get mcoimg_colorYellow => 'Gul';
+
+  @override
+  String get mcoimg_bytesLabel => 'Byte';
+
+  @override
+  String get mcoimg_format => 'Format';
+
+  @override
+  String mcoimg_formatValue(String version, String transport) {
+    return 'MCOimg $version · $transport';
+  }
+
+  @override
+  String get mcoimg_updatingPreview => 'Uppdaterar förhandsvisning…';
+
+  @override
+  String get mcoimg_tryHarder => 'Sök grundligare';
+
+  @override
+  String get mcoimg_tryHarderHelp =>
+      'Söker längre efter en mindre kodning. Det kan ta en stund.';
+
+  @override
+  String get mcoimg_tryingHarder => 'Söker grundligare…';
+
+  @override
+  String get mcoimg_tooBigTitle => 'För stor för att skickas som den är';
+
+  @override
+  String mcoimg_tooBigBody(int over) {
+    return 'Den är $over byte över gränsen för ett paket. Du kan ändå öppna den i redigeraren och förenkla den, eller välja en mindre storlek eller palett.';
+  }
+
+  @override
+  String get mcoimg_sendAsPhoto => 'Skicka som foto i stället';
+
+  @override
+  String get mcoimg_optimizeToFit => 'Optimera för ett paket';
+
+  @override
+  String get mcoimg_optimizeToFitHelp =>
+      'Teckningen ryms inte i ett paket. Välj en version som gör det. Inget ändras förrän du väljer en.';
+
+  @override
+  String get mcoimg_optimizeToFitCurrent => 'Nu';
+
+  @override
+  String get mcoimg_fitExactPalette => 'Samma färger, mindre palett';
+
+  @override
+  String mcoimg_fitPalette(String palette) {
+    return 'Färre färger: $palette';
+  }
+
+  @override
+  String mcoimg_fitSize(int width, int height) {
+    return 'Mindre: $width × $height';
+  }
+
+  @override
+  String mcoimg_fitSizeAndPalette(int width, int height, String palette) {
+    return '$width × $height, $palette';
+  }
+
+  @override
+  String get mcoimg_fitNone =>
+      'Ingen mindre version ryms. Förenkla teckningen eller använd färre färger.';
+
+  @override
+  String get mcoimg_fitSearching => 'Söker efter versioner som ryms…';
+
+  @override
+  String get mcoimg_useThisVersion => 'Använd den här versionen';
+
+  @override
+  String mcoimg_sizeBody(String version, int bytes) {
+    return 'MCOimg $version · $bytes byte';
+  }
 }

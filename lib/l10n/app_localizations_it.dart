@@ -1772,11 +1772,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Mostra le linee di collegamento tra i nodi della mappa online';
 
   @override
-  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+  String get appSettings_useOnlineMapForPaths =>
+      'Usa la mappa online per i percorsi';
 
   @override
   String get appSettings_useOnlineMapForPathsSubtitle =>
-      'Use repeater locations from the online map when reconstructing message paths';
+      'Usa la posizione dei ripetitori dalla mappa online per ricostruire i percorsi dei messaggi';
 
   @override
   String get appSettings_timeFilter => 'Filtro Temporale';
@@ -2523,18 +2524,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookmarks_remove => 'Rimuovi segnalibro';
 
   @override
-  String get bookmarks_removeConfirmTitle => 'Remove Bookmark';
+  String get bookmarks_removeConfirmTitle => 'Rimuovi segnalibro';
 
   @override
   String get bookmarks_removeConfirmMessage =>
-      'Remove this message from your bookmarks?';
+      'Rimuovere questo messaggio dai segnalibri?';
 
   @override
-  String get bookmarks_removeSelectedConfirmTitle => 'Remove Bookmarks';
+  String get bookmarks_removeSelectedConfirmTitle => 'Rimuovi segnalibri';
 
   @override
   String bookmarks_removeSelectedConfirmMessage(int count) {
-    return 'Remove $count messages from your bookmarks?';
+    return 'Rimuovere $count messaggi dai segnalibri?';
   }
 
   @override
@@ -2681,15 +2682,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get chat_resend => 'Reinvia';
 
   @override
-  String get chat_resendSelectedTitle => 'Resend messages?';
+  String get chat_resendSelectedTitle => 'Reinviare i messaggi?';
 
   @override
   String chat_resendSelectedConfirm(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Resend $count selected outgoing messages to this contact?',
-      one: 'Resend 1 selected outgoing message to this contact?',
+      other:
+          'Reinviare a questo contatto i $count messaggi in uscita selezionati?',
+      one: 'Reinviare a questo contatto il messaggio in uscita selezionato?',
     );
     return '$_temp0';
   }
@@ -5136,53 +5138,53 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get neighbors_tabList => 'List';
+  String get neighbors_tabList => 'Elenco';
 
   @override
-  String get neighbors_tabMap => 'Map';
+  String get neighbors_tabMap => 'Mappa';
 
   @override
-  String get neighbors_discoverTooltip => 'Send discovery request';
+  String get neighbors_discoverTooltip => 'Invia richiesta di scoperta';
 
   @override
   String get neighbors_discoverySent =>
-      'Discovery request sent to the repeater.';
+      'Richiesta di scoperta inviata al ripetitore.';
 
   @override
   String neighbors_discoveryFailed(String error) {
-    return 'Discovery failed: $error';
+    return 'Scoperta non riuscita: $error';
   }
 
   @override
-  String get neighbors_eraseTooltip => 'Erase all neighbors';
+  String get neighbors_eraseTooltip => 'Cancella tutti i vicini';
 
   @override
   String get neighbors_eraseConfirm =>
-      'This removes every neighbor from the repeater. They will reappear as adverts are heard.';
+      'Questo rimuove ogni vicino dal ripetitore. Riappariranno quando verranno ricevuti gli annunci.';
 
   @override
-  String get neighbors_erased => 'All neighbors erased.';
+  String get neighbors_erased => 'Tutti i vicini sono stati cancellati.';
 
   @override
   String neighbors_eraseFailed(String error) {
-    return 'Failed to erase neighbors: $error';
+    return 'Impossibile cancellare i vicini: $error';
   }
 
   @override
   String neighbors_fetchedOfTotal(int fetched, int total) {
-    return '$fetched of $total fetched';
+    return '$fetched di $total recuperati';
   }
 
   @override
-  String get neighbors_retryRemaining => 'Retry remaining';
+  String get neighbors_retryRemaining => 'Riprova i rimanenti';
 
   @override
   String get neighbors_mapNoNeighborLocations =>
-      'No neighbors have a location to map.';
+      'Nessun vicino ha una posizione da mostrare sulla mappa.';
 
   @override
   String neighbors_mapHiddenWithoutLocation(int count) {
-    return '$count neighbors without location hidden.';
+    return '$count vicini senza posizione nascosti.';
   }
 
   @override
@@ -5203,7 +5205,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get channelPath_loadingOnlineMap =>
-      'Loading repeater locations from the online map...';
+      'Caricamento della posizione dei ripetitori dalla mappa online...';
 
   @override
   String get channelPath_messageDetails => 'Dettagli messaggio';
@@ -7503,7 +7505,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String neighbors_durationDays(int days, int hours) {
-    return '${days}d ${hours}h';
+    return '$days g $hours h';
   }
 
   @override
@@ -8543,180 +8545,180 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get messageUrlImageLoadFailed => 'Unable to load image';
+  String get messageUrlImageLoadFailed => 'Impossibile caricare l\'immagine';
 
   @override
-  String get repeater_accessRegionsTitle => 'Access and regions';
+  String get repeater_accessRegionsTitle => 'Accesso e regioni';
 
   @override
-  String get repeater_aclAdd => 'Add companion';
+  String get repeater_aclAdd => 'Aggiungi companion';
 
   @override
-  String get repeater_aclAddAction => 'Add companion';
+  String get repeater_aclAddAction => 'Aggiungi companion';
 
   @override
-  String get repeater_aclEmpty => 'No companions in the ACL';
+  String get repeater_aclEmpty => 'Nessun companion nell\'ACL';
 
   @override
   String get repeater_aclInvalidPubkey =>
-      'Enter the full public key (64 hex characters)';
+      'Inserisci la chiave pubblica completa (64 caratteri esadecimali)';
 
   @override
   String repeater_aclLoadFailed(String error) {
-    return 'Could not load the ACL: $error';
+    return 'Impossibile caricare l\'ACL: $error';
   }
 
   @override
   String get repeater_aclLoadHint =>
-      'Tap refresh to load the ACL from the repeater';
+      'Tocca aggiorna per caricare l\'ACL dal ripetitore';
 
   @override
-  String get repeater_aclManualAdd => 'Add';
+  String get repeater_aclManualAdd => 'Aggiungi';
 
   @override
-  String get repeater_aclManualEntry => 'Public key';
+  String get repeater_aclManualEntry => 'Chiave pubblica';
 
   @override
   String get repeater_aclManualEntryHelper =>
-      'Full public key in hex (64 characters)';
+      'Chiave pubblica completa in esadecimale (64 caratteri)';
 
   @override
-  String get repeater_aclNoCompanionsFound => 'No companions found';
+  String get repeater_aclNoCompanionsFound => 'Nessun companion trovato';
 
   @override
-  String get repeater_aclRefresh => 'Refresh ACL';
+  String get repeater_aclRefresh => 'Aggiorna ACL';
 
   @override
   String repeater_aclRemoveAction(String name) {
-    return 'Remove $name';
+    return 'Rimuovi $name';
   }
 
   @override
   String repeater_aclRemoveConfirmMessage(String name) {
-    return 'Remove $name from the ACL?';
+    return 'Rimuovere $name dall\'ACL?';
   }
 
   @override
-  String get repeater_aclRemoveConfirmTitle => 'Remove from ACL';
+  String get repeater_aclRemoveConfirmTitle => 'Rimuovi dall\'ACL';
 
   @override
-  String get repeater_aclRemoveTooltip => 'Remove from ACL';
+  String get repeater_aclRemoveTooltip => 'Rimuovi dall\'ACL';
 
   @override
-  String get repeater_aclRole => 'Role';
+  String get repeater_aclRole => 'Ruolo';
 
   @override
-  String get repeater_aclRoleAdmin => 'Admin';
+  String get repeater_aclRoleAdmin => 'Amministratore';
 
   @override
-  String get repeater_aclRoleGuest => 'Guest';
+  String get repeater_aclRoleGuest => 'Ospite';
 
   @override
-  String get repeater_aclRoleReadOnly => 'Read-only';
+  String get repeater_aclRoleReadOnly => 'Sola lettura';
 
   @override
-  String get repeater_aclRoleReadWrite => 'Read-write';
+  String get repeater_aclRoleReadWrite => 'Lettura e scrittura';
 
   @override
-  String get repeater_aclScreenTitle => 'Access control list';
+  String get repeater_aclScreenTitle => 'Elenco di controllo accessi';
 
   @override
-  String get repeater_aclSearch => 'Search companions';
+  String get repeater_aclSearch => 'Cerca companion';
 
   @override
   String get repeater_aclTileSubtitle =>
-      'Companions allowed to log in to this repeater';
+      'Companion autorizzati ad accedere a questo ripetitore';
 
   @override
-  String get repeater_aclTitle => 'Access control';
+  String get repeater_aclTitle => 'Controllo accessi';
 
   @override
-  String get repeater_aclUnknownNode => 'Unknown node';
+  String get repeater_aclUnknownNode => 'Nodo sconosciuto';
 
   @override
-  String get repeater_cliCommandCopied => 'Command copied';
+  String get repeater_cliCommandCopied => 'Comando copiato';
 
   @override
-  String get repeater_cliResendCommand => 'Resend command';
+  String get repeater_cliResendCommand => 'Reinvia comando';
 
   @override
-  String get repeater_regionsAdd => 'Add region';
+  String get repeater_regionsAdd => 'Aggiungi regione';
 
   @override
-  String get repeater_regionsAddAction => 'Add region';
+  String get repeater_regionsAddAction => 'Aggiungi regione';
 
   @override
-  String get repeater_regionsDefault => 'Default region';
+  String get repeater_regionsDefault => 'Regione predefinita';
 
   @override
   String get repeater_regionsDefaultHelper =>
-      'Scope used for this repeater\'s own traffic';
+      'Ambito usato per il traffico proprio di questo ripetitore';
 
   @override
-  String get repeater_regionsDefaultNone => 'None';
+  String get repeater_regionsDefaultNone => 'Nessuna';
 
   @override
-  String get repeater_regionsEmpty => 'No regions defined';
+  String get repeater_regionsEmpty => 'Nessuna regione definita';
 
   @override
-  String get repeater_regionsFloodAllowed => 'Flood allowed';
+  String get repeater_regionsFloodAllowed => 'Flood consentito';
 
   @override
-  String get repeater_regionsFloodAllowTooltip => 'Allow flooding';
+  String get repeater_regionsFloodAllowTooltip => 'Consenti flood';
 
   @override
-  String get repeater_regionsFloodDenied => 'Flood denied';
+  String get repeater_regionsFloodDenied => 'Flood negato';
 
   @override
-  String get repeater_regionsFloodDenyTooltip => 'Deny flooding';
+  String get repeater_regionsFloodDenyTooltip => 'Nega flood';
 
   @override
-  String get repeater_regionsHome => 'Home region';
+  String get repeater_regionsHome => 'Regione di origine';
 
   @override
   String get repeater_regionsHomeHelper =>
-      'Where this repeater sits in the region tree';
+      'Dove si trova questo ripetitore nell\'albero delle regioni';
 
   @override
   String repeater_regionsLoadFailed(String error) {
-    return 'Could not load regions: $error';
+    return 'Impossibile caricare le regioni: $error';
   }
 
   @override
   String get repeater_regionsLoadHint =>
-      'Tap refresh to load regions from the repeater';
+      'Tocca aggiorna per caricare le regioni dal ripetitore';
 
   @override
-  String get repeater_regionsRefresh => 'Refresh regions';
+  String get repeater_regionsRefresh => 'Aggiorna regioni';
 
   @override
   String repeater_regionsRemoveAction(String name) {
-    return 'Remove $name';
+    return 'Rimuovi $name';
   }
 
   @override
   String repeater_regionsRemoveConfirmMessage(String name) {
-    return 'Remove $name from the repeater?';
+    return 'Rimuovere $name dal ripetitore?';
   }
 
   @override
-  String get repeater_regionsRemoveConfirmTitle => 'Remove region';
+  String get repeater_regionsRemoveConfirmTitle => 'Rimuovi regione';
 
   @override
-  String get repeater_regionsRemoveTooltip => 'Remove region';
+  String get repeater_regionsRemoveTooltip => 'Rimuovi regione';
 
   @override
-  String get repeater_regionsScreenTitle => 'Repeater regions';
+  String get repeater_regionsScreenTitle => 'Regioni del ripetitore';
 
   @override
   String get repeater_regionsTileSubtitle =>
-      'Flood regions and home region for this repeater';
+      'Regioni flood e regione di origine di questo ripetitore';
 
   @override
-  String get repeater_regionsTitle => 'Regions';
+  String get repeater_regionsTitle => 'Regioni';
 
   @override
-  String get repeater_regionsWildcard => 'Unscoped (*)';
+  String get repeater_regionsWildcard => 'Senza ambito (*)';
 
   @override
   String get repeater_startOta => 'Avvia OTA';
@@ -9093,14 +9095,687 @@ class AppLocalizationsIt extends AppLocalizations {
   String get repeaterInfo_operatorInfoNotSet => 'Non impostate';
 
   @override
-  String get mcoimg_drawAction => 'Draw image (MCOimg)';
+  String get mcoimg_drawAction => 'Disegna immagine (MCOimg)';
 
   @override
-  String get mcoimg_received => 'Image received';
+  String get mcoimg_received => 'Immagine ricevuta';
 
   @override
-  String get mcoimg_cannotSend => 'MCOimg does not fit in one packet';
+  String get mcoimg_cannotSend =>
+      'L\'immagine MCOimg non sta in un solo pacchetto';
 
   @override
-  String get mcoimg_saved => 'Image saved';
+  String get mcoimg_saved => 'Immagine salvata';
+
+  @override
+  String get mcoimg_startTitle => 'Invia un disegno';
+
+  @override
+  String get mcoimg_drawNew => 'Disegna un nuovo MCOimg';
+
+  @override
+  String get mcoimg_drawShapes => 'Disegna con forme e testo';
+
+  @override
+  String get mcoimg_importPicture => 'Importa una foto';
+
+  @override
+  String get mcoimg_couldNotReadImage => 'Impossibile leggere quell\'immagine';
+
+  @override
+  String mcoimg_versionSizeChoice(String version, int bytes) {
+    return '$version ($bytes B)';
+  }
+
+  @override
+  String get mcoimg_importTitle => 'Importa immagine';
+
+  @override
+  String get mcoimg_size => 'Dimensione';
+
+  @override
+  String get mcoimg_palette => 'Tavolozza';
+
+  @override
+  String get mcoimg_paletteMonochrome => 'Monocromatica';
+
+  @override
+  String mcoimg_paletteMaster(int colors) {
+    return 'Master $colors';
+  }
+
+  @override
+  String get mcoimg_dither => 'Dithering';
+
+  @override
+  String mcoimg_dimensions(int width, int height) {
+    return '$width × $height';
+  }
+
+  @override
+  String mcoimg_usingProfileToFit(String profile, int width, int height) {
+    return 'Uso di $profile, $width × $height, per stare in un pacchetto';
+  }
+
+  @override
+  String mcoimg_encodingSummary(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget byte · 1 pacchetto';
+  }
+
+  @override
+  String mcoimg_encodingSummaryDoesNotFit(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget byte · 1 pacchetto · NON CI STA';
+  }
+
+  @override
+  String get mcoimg_useInEditor => 'Usa nell\'editor';
+
+  @override
+  String get mcoimg_transportChannelData => 'Dati del canale';
+
+  @override
+  String get mcoimg_transportChannelText => 'Testo del canale';
+
+  @override
+  String get mcoimg_transportDirectMessage => 'Messaggio diretto';
+
+  @override
+  String get mcoimg_sendTitle => 'Invia MCOimg';
+
+  @override
+  String mcoimg_formatLabel(String version) {
+    return 'MCOimg $version';
+  }
+
+  @override
+  String mcoimg_bytesUsed(int bytes, int budget) {
+    return '$bytes / $budget byte';
+  }
+
+  @override
+  String get mcoimg_airtime => 'Tempo in onda';
+
+  @override
+  String get mcoimg_airtimeUnknown => 'sconosciuto';
+
+  @override
+  String get mcoimg_conversionWarning =>
+      'Questa codifica converte il disegno; colori o modificabilità potrebbero cambiare.';
+
+  @override
+  String get mcoimg_doesNotFit => 'Non ci sta';
+
+  @override
+  String get mcoimg_saveAsPng => 'Salva come PNG';
+
+  @override
+  String get mcoimg_copyPayload => 'Copia payload';
+
+  @override
+  String get mcoimg_payloadCopied => 'Payload dell\'immagine copiato';
+
+  @override
+  String get mcoimg_unsupportedFormat => 'Formato immagine non supportato';
+
+  @override
+  String get mcoimg_decodeFailed => 'Impossibile mostrare questa immagine';
+
+  @override
+  String get mcoimg_editorTitle => 'Disegna MCOimg';
+
+  @override
+  String get mcoimg_textTitle => 'Testo';
+
+  @override
+  String get mcoimg_textHint => 'Testo da disegnare';
+
+  @override
+  String get mcoimg_canvasSize => 'Dimensione della tela';
+
+  @override
+  String get mcoimg_previewAndSend => 'Anteprima e invio';
+
+  @override
+  String get mcoimg_toolPencil => 'Matita';
+
+  @override
+  String get mcoimg_toolEraser => 'Gomma';
+
+  @override
+  String get mcoimg_toolFill => 'Riempimento';
+
+  @override
+  String get mcoimg_toolPickColor => 'Scegli colore';
+
+  @override
+  String get mcoimg_toolDot => 'Punto';
+
+  @override
+  String get mcoimg_toolLine => 'Linea';
+
+  @override
+  String get mcoimg_toolRectangle => 'Rettangolo';
+
+  @override
+  String get mcoimg_toolEllipse => 'Ellisse';
+
+  @override
+  String get mcoimg_redo => 'Ripeti';
+
+  @override
+  String mcoimg_bytesOver(int bytes) {
+    return '$bytes byte in eccesso';
+  }
+
+  @override
+  String get mcoimg_airtimeOnePacket =>
+      'Tempo in onda stimato (1 pacchetto, questa radio)';
+
+  @override
+  String get mcoimg_encoding => 'Codifica in corso…';
+
+  @override
+  String get mcoimg_compressingFurther =>
+      'Ricerca di una codifica più piccola. Puoi inviare subito.';
+
+  @override
+  String get mcoimg_senderNameUnknown =>
+      'L\'invio sarà disponibile quando il nome della radio sarà noto.';
+
+  @override
+  String get mcoimg_radioDisconnected =>
+      'Collega una radio per inviare questa immagine.';
+
+  @override
+  String get mcoimg_previewFailed =>
+      'Questa codifica non si è decodificata correttamente, quindi non può essere inviata.';
+
+  @override
+  String get mcoimg_encodeFailed =>
+      'Questo disegno non può essere codificato. Prova con meno colori o meno testo.';
+
+  @override
+  String get mcoimg_flattenToV3 =>
+      'Appiattisci in v3 (non modificabile, il testo diventa pixel)';
+
+  @override
+  String get mcoimg_flattenWarning =>
+      'Linee, forme e testo diventano pixel. I destinatari non potranno modificarli.';
+
+  @override
+  String get mcoimg_keepEditing => 'Continua a modificare';
+
+  @override
+  String get mcoimg_sendFailed =>
+      'L\'immagine non è stata inviata. Il tuo disegno è conservato.';
+
+  @override
+  String get mcoimg_sendUnconfirmed =>
+      'La radio non ha confermato l\'immagine, quindi potrebbe non essere stata inviata. Il tuo disegno è conservato.';
+
+  @override
+  String get mcoimg_sendNoLongerFits =>
+      'L\'immagine non sta più in un pacchetto. Il tuo disegno è conservato.';
+
+  @override
+  String get mcoimg_sendConnectionChanged =>
+      'La connessione è cambiata. Controlla l\'anteprima e invia di nuovo.';
+
+  @override
+  String get mcoimg_imagePreview => 'Immagine';
+
+  @override
+  String mcoimg_snr(String snr) {
+    return 'SNR $snr dB';
+  }
+
+  @override
+  String get mcoimg_unsupportedTokenText => 'Testo originale';
+
+  @override
+  String get mcoimg_sendFailedRow => 'Non inviata';
+
+  @override
+  String get mcoimg_sendUnconfirmedRow => 'Non confermata';
+
+  @override
+  String get mcoimg_toolSelect => 'Seleziona e sposta';
+
+  @override
+  String get mcoimg_toolPan => 'Sposta vista';
+
+  @override
+  String get mcoimg_toolPath => 'Tracciato';
+
+  @override
+  String get mcoimg_toolWave => 'Curva';
+
+  @override
+  String get mcoimg_strokeColor => 'Colore della linea';
+
+  @override
+  String get mcoimg_fillColor => 'Colore di riempimento';
+
+  @override
+  String get mcoimg_noFill => 'Nessun riempimento';
+
+  @override
+  String mcoimg_strokeWidthValue(int width) {
+    return 'Spessore linea $width';
+  }
+
+  @override
+  String get mcoimg_thinner => 'Linea più sottile';
+
+  @override
+  String get mcoimg_thicker => 'Linea più spessa';
+
+  @override
+  String get mcoimg_closedShape => 'Forma chiusa';
+
+  @override
+  String get mcoimg_finishPath => 'Termina tracciato';
+
+  @override
+  String get mcoimg_layers => 'Livelli';
+
+  @override
+  String get mcoimg_pixelLayer => 'Livello pixel';
+
+  @override
+  String mcoimg_layerText(String text) {
+    return 'Testo: $text';
+  }
+
+  @override
+  String get mcoimg_layerGroup => 'Gruppo';
+
+  @override
+  String get mcoimg_bringForward => 'Porta avanti';
+
+  @override
+  String get mcoimg_sendBackward => 'Porta indietro';
+
+  @override
+  String get mcoimg_showLayer => 'Mostra livello';
+
+  @override
+  String get mcoimg_hideLayer => 'Nascondi livello';
+
+  @override
+  String get mcoimg_hiddenNotSent =>
+      'I livelli nascosti restano qui ma non vengono inviati.';
+
+  @override
+  String get mcoimg_applyStyle => 'Usa colori e spessore attuali';
+
+  @override
+  String get mcoimg_editText => 'Modifica testo';
+
+  @override
+  String get mcoimg_deeperCurve => 'Curva più marcata';
+
+  @override
+  String get mcoimg_shallowerCurve => 'Curva più dolce';
+
+  @override
+  String get mcoimg_flipCurve => 'Inverti curva';
+
+  @override
+  String get mcoimg_zoomIn => 'Ingrandisci';
+
+  @override
+  String get mcoimg_zoomOut => 'Riduci';
+
+  @override
+  String get mcoimg_fitToView => 'Adatta alla vista';
+
+  @override
+  String get mcoimg_pixelGrid => 'Griglia di pixel';
+
+  @override
+  String get mcoimg_customSize => 'Dimensione personalizzata';
+
+  @override
+  String get mcoimg_width => 'Larghezza';
+
+  @override
+  String get mcoimg_height => 'Altezza';
+
+  @override
+  String get mcoimg_sizeRange => 'Da 1 a 256';
+
+  @override
+  String get mcoimg_apply => 'Applica';
+
+  @override
+  String get mcoimg_pixelPresets => 'Disegno a pixel';
+
+  @override
+  String get mcoimg_vectorPresets => 'Forme e testo';
+
+  @override
+  String mcoimg_paletteGrayscale(int colors) {
+    return 'Scala di grigi $colors';
+  }
+
+  @override
+  String mcoimg_paletteDynamic(int colors) {
+    return 'Gamma ampia $colors';
+  }
+
+  @override
+  String get mcoimg_paletteCurrent => 'Tavolozza attuale';
+
+  @override
+  String get mcoimg_paletteRemapNote =>
+      'I colori già disegnati passano al colore più vicino della nuova tavolozza.';
+
+  @override
+  String get mcoimg_customColor => 'Colore personalizzato';
+
+  @override
+  String get mcoimg_customColorRequested => 'Richiesto';
+
+  @override
+  String get mcoimg_customColorNearest => 'Più vicino nella tavolozza';
+
+  @override
+  String get mcoimg_red => 'Rosso';
+
+  @override
+  String get mcoimg_green => 'Verde';
+
+  @override
+  String get mcoimg_blue => 'Blu';
+
+  @override
+  String get mcoimg_useColor => 'Usa colore';
+
+  @override
+  String mcoimg_colorSwatch(String hex) {
+    return 'Colore $hex';
+  }
+
+  @override
+  String get mcoimg_transparent => 'Trasparente';
+
+  @override
+  String get mcoimg_clearTitle => 'Cancellare la tela?';
+
+  @override
+  String get mcoimg_clearMessage =>
+      'Tutto ciò che hai disegnato verrà rimosso.';
+
+  @override
+  String get mcoimg_discardTitle => 'Scartare questo disegno?';
+
+  @override
+  String get mcoimg_discardMessage =>
+      'Le modifiche a questo disegno andranno perse.';
+
+  @override
+  String get mcoimg_discard => 'Scarta';
+
+  @override
+  String get mcoimg_tooManyColors =>
+      'Questo disegno usa già 64 colori. Scegli un colore che usa già.';
+
+  @override
+  String get mcoimg_noTransparentColor =>
+      'Tutti i colori di questa tavolozza sono nell\'immagine, quindi non ne resta uno libero per la trasparenza.';
+
+  @override
+  String get mcoimg_transparencyDropped =>
+      'Questa tavolozza non ha un colore libero per la trasparenza, quindi le parti trasparenti ora sono bianche.';
+
+  @override
+  String get mcoimg_textUnsupported =>
+      'Questo testo contiene caratteri che non possono essere inviati.';
+
+  @override
+  String mcoimg_fontSize(int size) {
+    return 'Dimensione testo $size';
+  }
+
+  @override
+  String get mcoimg_textBoxFullWidth => 'Il riquadro arriva al bordo destro';
+
+  @override
+  String mcoimg_textBoxWidth(int width) {
+    return 'Larghezza riquadro $width';
+  }
+
+  @override
+  String get mcoimg_alignLeft => 'Sinistra';
+
+  @override
+  String get mcoimg_alignCenter => 'Centro';
+
+  @override
+  String get mcoimg_alignRight => 'Destra';
+
+  @override
+  String get mcoimg_sizePending => 'Misurazione della dimensione…';
+
+  @override
+  String mcoimg_sizeFits(String version, int bytes, int budget) {
+    return 'MCOimg $version · $bytes / $budget byte · ci sta';
+  }
+
+  @override
+  String mcoimg_sizeOver(String version, int bytes, int budget, int over) {
+    return 'MCOimg $version · $bytes / $budget byte · $over in eccesso';
+  }
+
+  @override
+  String mcoimg_canvasLabel(int width, int height) {
+    return 'Tela di disegno, $width × $height';
+  }
+
+  @override
+  String get mcoimg_moreOptions => 'Altre opzioni';
+
+  @override
+  String get mcoimg_textSheetTitle => 'Testo';
+
+  @override
+  String get mcoimg_importTooLarge =>
+      'Quella foto è troppo grande per essere importata';
+
+  @override
+  String get mcoimg_importCrop => 'Ritaglia';
+
+  @override
+  String get mcoimg_cropAspectOriginal => 'Originale';
+
+  @override
+  String get mcoimg_cropAspectSquare => 'Quadrato';
+
+  @override
+  String get mcoimg_cropAspectFree => 'Libero';
+
+  @override
+  String get mcoimg_cropReset => 'Reimposta ritaglio';
+
+  @override
+  String get mcoimg_cropAreaLabel =>
+      'Area di ritaglio. Trascinala per spostarla, o trascina un angolo per ridimensionarla.';
+
+  @override
+  String get mcoimg_importPreview => 'Anteprima';
+
+  @override
+  String get mcoimg_importOriginal => 'Originale';
+
+  @override
+  String get mcoimg_importResult => 'Come inviata';
+
+  @override
+  String get mcoimg_importQuality => 'Dimensione e colori';
+
+  @override
+  String get mcoimg_scaling => 'Ridimensionamento';
+
+  @override
+  String get mcoimg_scalingPixelArt => 'Pixel art';
+
+  @override
+  String get mcoimg_scalingPhoto => 'Foto';
+
+  @override
+  String get mcoimg_scalingHelp =>
+      'Pixel art mantiene i bordi netti e i colori esatti. Foto fonde i pixel vicini per sfumature più morbide.';
+
+  @override
+  String mcoimg_paletteColors(int count) {
+    return '$count colori';
+  }
+
+  @override
+  String mcoimg_paletteGrays(int count) {
+    return '$count toni di grigio';
+  }
+
+  @override
+  String mcoimg_paletteExtended(int count) {
+    return '$count colori, set esteso';
+  }
+
+  @override
+  String get mcoimg_paletteExact =>
+      'Questa tavolozza contiene tutti i colori dell\'immagine.';
+
+  @override
+  String get mcoimg_transparency => 'Trasparenza';
+
+  @override
+  String get mcoimg_transparencyHelp =>
+      'I pixel MCOimg sono o completamente trasparenti o pieni. I pixel parzialmente trasparenti diventano trasparenti o vengono fusi con un colore di sfondo.';
+
+  @override
+  String get mcoimg_transparencyKeep => 'Mantieni trasparente';
+
+  @override
+  String get mcoimg_transparencyFill => 'Riempi lo sfondo';
+
+  @override
+  String mcoimg_transparencyThreshold(int percent) {
+    return 'Trasparente sotto il $percent% di opacità';
+  }
+
+  @override
+  String get mcoimg_backgroundColor => 'Colore di sfondo';
+
+  @override
+  String get mcoimg_colorWhite => 'Bianco';
+
+  @override
+  String get mcoimg_colorLightGray => 'Grigio chiaro';
+
+  @override
+  String get mcoimg_colorDarkGray => 'Grigio scuro';
+
+  @override
+  String get mcoimg_colorBlack => 'Nero';
+
+  @override
+  String get mcoimg_colorRed => 'Rosso';
+
+  @override
+  String get mcoimg_colorGreen => 'Verde';
+
+  @override
+  String get mcoimg_colorBlue => 'Blu';
+
+  @override
+  String get mcoimg_colorYellow => 'Giallo';
+
+  @override
+  String get mcoimg_bytesLabel => 'Byte';
+
+  @override
+  String get mcoimg_format => 'Formato';
+
+  @override
+  String mcoimg_formatValue(String version, String transport) {
+    return 'MCOimg $version · $transport';
+  }
+
+  @override
+  String get mcoimg_updatingPreview => 'Aggiornamento anteprima…';
+
+  @override
+  String get mcoimg_tryHarder => 'Cerca ancora';
+
+  @override
+  String get mcoimg_tryHarderHelp =>
+      'Cerca più a lungo una codifica più piccola. Può richiedere un po\' di tempo.';
+
+  @override
+  String get mcoimg_tryingHarder => 'Ricerca in corso…';
+
+  @override
+  String get mcoimg_tooBigTitle => 'Troppo grande per essere inviata così';
+
+  @override
+  String mcoimg_tooBigBody(int over) {
+    return 'Supera di $over byte il limite di un pacchetto. Puoi comunque aprirla nell\'editor per semplificarla, o scegliere una dimensione o una tavolozza più piccola.';
+  }
+
+  @override
+  String get mcoimg_sendAsPhoto => 'Invia invece come foto';
+
+  @override
+  String get mcoimg_optimizeToFit => 'Ottimizza per farla stare';
+
+  @override
+  String get mcoimg_optimizeToFitHelp =>
+      'Il disegno non sta in un pacchetto. Scegli una versione che ci stia. Non cambia nulla finché non ne scegli una.';
+
+  @override
+  String get mcoimg_optimizeToFitCurrent => 'Attuale';
+
+  @override
+  String get mcoimg_fitExactPalette => 'Stessi colori, tavolozza più piccola';
+
+  @override
+  String mcoimg_fitPalette(String palette) {
+    return 'Meno colori: $palette';
+  }
+
+  @override
+  String mcoimg_fitSize(int width, int height) {
+    return 'Più piccola: $width × $height';
+  }
+
+  @override
+  String mcoimg_fitSizeAndPalette(int width, int height, String palette) {
+    return '$width × $height, $palette';
+  }
+
+  @override
+  String get mcoimg_fitNone =>
+      'Nessuna versione più piccola ci sta. Semplifica il disegno o usa meno colori.';
+
+  @override
+  String get mcoimg_fitSearching => 'Ricerca di versioni che ci stanno…';
+
+  @override
+  String get mcoimg_useThisVersion => 'Usa questa versione';
+
+  @override
+  String mcoimg_sizeBody(String version, int bytes) {
+    return 'MCOimg $version · $bytes byte';
+  }
 }

@@ -8976,4 +8976,673 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcoimg_saved => 'Image saved';
+
+  @override
+  String get mcoimg_startTitle => 'Send a drawing';
+
+  @override
+  String get mcoimg_drawNew => 'Draw a new MCOimg';
+
+  @override
+  String get mcoimg_drawShapes => 'Draw with shapes and text';
+
+  @override
+  String get mcoimg_importPicture => 'Import a picture';
+
+  @override
+  String get mcoimg_couldNotReadImage => 'Could not read that image';
+
+  @override
+  String mcoimg_versionSizeChoice(String version, int bytes) {
+    return '$version (${bytes}B)';
+  }
+
+  @override
+  String get mcoimg_importTitle => 'Import image';
+
+  @override
+  String get mcoimg_size => 'Size';
+
+  @override
+  String get mcoimg_palette => 'Palette';
+
+  @override
+  String get mcoimg_paletteMonochrome => 'Monochrome';
+
+  @override
+  String mcoimg_paletteMaster(int colors) {
+    return 'Master $colors';
+  }
+
+  @override
+  String get mcoimg_dither => 'Dither';
+
+  @override
+  String mcoimg_dimensions(int width, int height) {
+    return '$width × $height';
+  }
+
+  @override
+  String mcoimg_usingProfileToFit(String profile, int width, int height) {
+    return 'Using $profile, $width × $height to fit one packet';
+  }
+
+  @override
+  String mcoimg_encodingSummary(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget bytes · 1 packet';
+  }
+
+  @override
+  String mcoimg_encodingSummaryDoesNotFit(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget bytes · 1 packet · DOES NOT FIT';
+  }
+
+  @override
+  String get mcoimg_useInEditor => 'Use in editor';
+
+  @override
+  String get mcoimg_transportChannelData => 'Channel data';
+
+  @override
+  String get mcoimg_transportChannelText => 'Channel text';
+
+  @override
+  String get mcoimg_transportDirectMessage => 'Direct message';
+
+  @override
+  String get mcoimg_sendTitle => 'Send MCOimg';
+
+  @override
+  String mcoimg_formatLabel(String version) {
+    return 'MCOimg $version';
+  }
+
+  @override
+  String mcoimg_bytesUsed(int bytes, int budget) {
+    return '$bytes / $budget bytes';
+  }
+
+  @override
+  String get mcoimg_airtime => 'Airtime';
+
+  @override
+  String get mcoimg_airtimeUnknown => 'unknown';
+
+  @override
+  String get mcoimg_conversionWarning =>
+      'This encoding converts the drawing; colors or editability may change.';
+
+  @override
+  String get mcoimg_doesNotFit => 'Does not fit';
+
+  @override
+  String get mcoimg_saveAsPng => 'Save as PNG';
+
+  @override
+  String get mcoimg_copyPayload => 'Copy payload';
+
+  @override
+  String get mcoimg_payloadCopied => 'Image payload copied';
+
+  @override
+  String get mcoimg_unsupportedFormat => 'Unsupported image format';
+
+  @override
+  String get mcoimg_decodeFailed => 'Couldn\'t show this image';
+
+  @override
+  String get mcoimg_editorTitle => 'Draw MCOimg';
+
+  @override
+  String get mcoimg_textTitle => 'Text';
+
+  @override
+  String get mcoimg_textHint => 'Text to draw';
+
+  @override
+  String get mcoimg_canvasSize => 'Canvas size';
+
+  @override
+  String get mcoimg_previewAndSend => 'Preview & send';
+
+  @override
+  String get mcoimg_toolPencil => 'Pencil';
+
+  @override
+  String get mcoimg_toolEraser => 'Eraser';
+
+  @override
+  String get mcoimg_toolFill => 'Fill';
+
+  @override
+  String get mcoimg_toolPickColor => 'Pick color';
+
+  @override
+  String get mcoimg_toolDot => 'Dot';
+
+  @override
+  String get mcoimg_toolLine => 'Line';
+
+  @override
+  String get mcoimg_toolRectangle => 'Rectangle';
+
+  @override
+  String get mcoimg_toolEllipse => 'Ellipse';
+
+  @override
+  String get mcoimg_redo => 'Redo';
+
+  @override
+  String mcoimg_bytesOver(int bytes) {
+    return '$bytes bytes over';
+  }
+
+  @override
+  String get mcoimg_airtimeOnePacket =>
+      'Estimated airtime (1 packet, this radio)';
+
+  @override
+  String get mcoimg_encoding => 'Encoding…';
+
+  @override
+  String get mcoimg_compressingFurther =>
+      'Looking for a smaller encoding. You can send now.';
+
+  @override
+  String get mcoimg_senderNameUnknown =>
+      'Send is available once the radio\'s name is known.';
+
+  @override
+  String get mcoimg_radioDisconnected => 'Connect a radio to send this image.';
+
+  @override
+  String get mcoimg_previewFailed =>
+      'This encoding didn\'t decode back correctly, so it can\'t be sent.';
+
+  @override
+  String get mcoimg_encodeFailed =>
+      'This drawing can\'t be encoded. Try fewer colors or less text.';
+
+  @override
+  String get mcoimg_flattenToV3 =>
+      'Flatten to v3 (not editable, text becomes pixels)';
+
+  @override
+  String get mcoimg_flattenWarning =>
+      'Lines, shapes and text become pixels. Receivers can\'t edit them.';
+
+  @override
+  String get mcoimg_keepEditing => 'Keep editing';
+
+  @override
+  String get mcoimg_sendFailed =>
+      'The image wasn\'t sent. Your drawing is kept.';
+
+  @override
+  String get mcoimg_sendUnconfirmed =>
+      'The radio didn\'t confirm the image, so it may not have been sent. Your drawing is kept.';
+
+  @override
+  String get mcoimg_sendNoLongerFits =>
+      'The image no longer fits one packet. Your drawing is kept.';
+
+  @override
+  String get mcoimg_sendConnectionChanged =>
+      'The connection changed. Check the preview and send again.';
+
+  @override
+  String get mcoimg_imagePreview => 'Image';
+
+  @override
+  String mcoimg_snr(String snr) {
+    return 'SNR $snr dB';
+  }
+
+  @override
+  String get mcoimg_unsupportedTokenText => 'Original text';
+
+  @override
+  String get mcoimg_sendFailedRow => 'Not sent';
+
+  @override
+  String get mcoimg_sendUnconfirmedRow => 'Not confirmed';
+
+  @override
+  String get mcoimg_toolSelect => 'Select and move';
+
+  @override
+  String get mcoimg_toolPan => 'Move view';
+
+  @override
+  String get mcoimg_toolPath => 'Path';
+
+  @override
+  String get mcoimg_toolWave => 'Curve';
+
+  @override
+  String get mcoimg_strokeColor => 'Line color';
+
+  @override
+  String get mcoimg_fillColor => 'Fill color';
+
+  @override
+  String get mcoimg_noFill => 'No fill';
+
+  @override
+  String mcoimg_strokeWidthValue(int width) {
+    return 'Line width $width';
+  }
+
+  @override
+  String get mcoimg_thinner => 'Thinner line';
+
+  @override
+  String get mcoimg_thicker => 'Thicker line';
+
+  @override
+  String get mcoimg_closedShape => 'Closed shape';
+
+  @override
+  String get mcoimg_finishPath => 'Finish path';
+
+  @override
+  String get mcoimg_layers => 'Layers';
+
+  @override
+  String get mcoimg_pixelLayer => 'Pixel layer';
+
+  @override
+  String mcoimg_layerText(String text) {
+    return 'Text: $text';
+  }
+
+  @override
+  String get mcoimg_layerGroup => 'Group';
+
+  @override
+  String get mcoimg_bringForward => 'Bring forward';
+
+  @override
+  String get mcoimg_sendBackward => 'Send backward';
+
+  @override
+  String get mcoimg_showLayer => 'Show layer';
+
+  @override
+  String get mcoimg_hideLayer => 'Hide layer';
+
+  @override
+  String get mcoimg_hiddenNotSent =>
+      'Hidden layers stay here but are not sent.';
+
+  @override
+  String get mcoimg_applyStyle => 'Use current colors and width';
+
+  @override
+  String get mcoimg_editText => 'Edit text';
+
+  @override
+  String get mcoimg_deeperCurve => 'Deeper curve';
+
+  @override
+  String get mcoimg_shallowerCurve => 'Shallower curve';
+
+  @override
+  String get mcoimg_flipCurve => 'Flip curve';
+
+  @override
+  String get mcoimg_zoomIn => 'Zoom in';
+
+  @override
+  String get mcoimg_zoomOut => 'Zoom out';
+
+  @override
+  String get mcoimg_fitToView => 'Fit to view';
+
+  @override
+  String get mcoimg_pixelGrid => 'Pixel grid';
+
+  @override
+  String get mcoimg_customSize => 'Custom size';
+
+  @override
+  String get mcoimg_width => 'Width';
+
+  @override
+  String get mcoimg_height => 'Height';
+
+  @override
+  String get mcoimg_sizeRange => '1 to 256';
+
+  @override
+  String get mcoimg_apply => 'Apply';
+
+  @override
+  String get mcoimg_pixelPresets => 'Pixel drawing';
+
+  @override
+  String get mcoimg_vectorPresets => 'Shapes and text';
+
+  @override
+  String mcoimg_paletteGrayscale(int colors) {
+    return 'Grayscale $colors';
+  }
+
+  @override
+  String mcoimg_paletteDynamic(int colors) {
+    return 'Wide range $colors';
+  }
+
+  @override
+  String get mcoimg_paletteCurrent => 'Current palette';
+
+  @override
+  String get mcoimg_paletteRemapNote =>
+      'Colors already drawn change to the nearest color in the new palette.';
+
+  @override
+  String get mcoimg_customColor => 'Custom color';
+
+  @override
+  String get mcoimg_customColorRequested => 'Requested';
+
+  @override
+  String get mcoimg_customColorNearest => 'Nearest in palette';
+
+  @override
+  String get mcoimg_red => 'Red';
+
+  @override
+  String get mcoimg_green => 'Green';
+
+  @override
+  String get mcoimg_blue => 'Blue';
+
+  @override
+  String get mcoimg_useColor => 'Use color';
+
+  @override
+  String mcoimg_colorSwatch(String hex) {
+    return 'Color $hex';
+  }
+
+  @override
+  String get mcoimg_transparent => 'Transparent';
+
+  @override
+  String get mcoimg_clearTitle => 'Clear the canvas?';
+
+  @override
+  String get mcoimg_clearMessage => 'Everything you drew will be removed.';
+
+  @override
+  String get mcoimg_discardTitle => 'Discard this drawing?';
+
+  @override
+  String get mcoimg_discardMessage =>
+      'Your changes to this drawing will be lost.';
+
+  @override
+  String get mcoimg_discard => 'Discard';
+
+  @override
+  String get mcoimg_tooManyColors =>
+      'This drawing already uses 64 colors. Pick a color it already uses.';
+
+  @override
+  String get mcoimg_noTransparentColor =>
+      'Every color of this palette is in the picture, so none is left to mark as transparent.';
+
+  @override
+  String get mcoimg_transparencyDropped =>
+      'This palette has no color to spare for transparency, so see-through parts are now white.';
+
+  @override
+  String get mcoimg_textUnsupported =>
+      'This text has characters that can\'t be sent.';
+
+  @override
+  String mcoimg_fontSize(int size) {
+    return 'Text size $size';
+  }
+
+  @override
+  String get mcoimg_textBoxFullWidth => 'Box reaches the right edge';
+
+  @override
+  String mcoimg_textBoxWidth(int width) {
+    return 'Box width $width';
+  }
+
+  @override
+  String get mcoimg_alignLeft => 'Left';
+
+  @override
+  String get mcoimg_alignCenter => 'Center';
+
+  @override
+  String get mcoimg_alignRight => 'Right';
+
+  @override
+  String get mcoimg_sizePending => 'Measuring size…';
+
+  @override
+  String mcoimg_sizeFits(String version, int bytes, int budget) {
+    return 'MCOimg $version · $bytes / $budget bytes · fits';
+  }
+
+  @override
+  String mcoimg_sizeOver(String version, int bytes, int budget, int over) {
+    return 'MCOimg $version · $bytes / $budget bytes · $over over';
+  }
+
+  @override
+  String mcoimg_canvasLabel(int width, int height) {
+    return 'Drawing canvas, $width × $height';
+  }
+
+  @override
+  String get mcoimg_moreOptions => 'More options';
+
+  @override
+  String get mcoimg_textSheetTitle => 'Text';
+
+  @override
+  String get mcoimg_importTooLarge => 'That picture is too large to import';
+
+  @override
+  String get mcoimg_importCrop => 'Crop';
+
+  @override
+  String get mcoimg_cropAspectOriginal => 'Original';
+
+  @override
+  String get mcoimg_cropAspectSquare => 'Square';
+
+  @override
+  String get mcoimg_cropAspectFree => 'Free';
+
+  @override
+  String get mcoimg_cropReset => 'Reset crop';
+
+  @override
+  String get mcoimg_cropAreaLabel =>
+      'Crop area. Drag to move it, or drag a corner to resize it.';
+
+  @override
+  String get mcoimg_importPreview => 'Preview';
+
+  @override
+  String get mcoimg_importOriginal => 'Original';
+
+  @override
+  String get mcoimg_importResult => 'As sent';
+
+  @override
+  String get mcoimg_importQuality => 'Size and colors';
+
+  @override
+  String get mcoimg_scaling => 'Scaling';
+
+  @override
+  String get mcoimg_scalingPixelArt => 'Pixel art';
+
+  @override
+  String get mcoimg_scalingPhoto => 'Photo';
+
+  @override
+  String get mcoimg_scalingHelp =>
+      'Pixel art keeps hard edges and exact colors. Photo blends neighboring pixels for smoother shading.';
+
+  @override
+  String mcoimg_paletteColors(int count) {
+    return '$count colors';
+  }
+
+  @override
+  String mcoimg_paletteGrays(int count) {
+    return '$count shades of gray';
+  }
+
+  @override
+  String mcoimg_paletteExtended(int count) {
+    return '$count colors, extended set';
+  }
+
+  @override
+  String get mcoimg_paletteExact =>
+      'This palette has every color in the picture.';
+
+  @override
+  String get mcoimg_transparency => 'Transparency';
+
+  @override
+  String get mcoimg_transparencyHelp =>
+      'MCOimg pixels are either fully see-through or solid. Partly see-through pixels become transparent or are blended onto a background color.';
+
+  @override
+  String get mcoimg_transparencyKeep => 'Keep transparent';
+
+  @override
+  String get mcoimg_transparencyFill => 'Fill background';
+
+  @override
+  String mcoimg_transparencyThreshold(int percent) {
+    return 'Transparent below $percent% opacity';
+  }
+
+  @override
+  String get mcoimg_backgroundColor => 'Background color';
+
+  @override
+  String get mcoimg_colorWhite => 'White';
+
+  @override
+  String get mcoimg_colorLightGray => 'Light gray';
+
+  @override
+  String get mcoimg_colorDarkGray => 'Dark gray';
+
+  @override
+  String get mcoimg_colorBlack => 'Black';
+
+  @override
+  String get mcoimg_colorRed => 'Red';
+
+  @override
+  String get mcoimg_colorGreen => 'Green';
+
+  @override
+  String get mcoimg_colorBlue => 'Blue';
+
+  @override
+  String get mcoimg_colorYellow => 'Yellow';
+
+  @override
+  String get mcoimg_bytesLabel => 'Bytes';
+
+  @override
+  String get mcoimg_format => 'Format';
+
+  @override
+  String mcoimg_formatValue(String version, String transport) {
+    return 'MCOimg $version · $transport';
+  }
+
+  @override
+  String get mcoimg_updatingPreview => 'Updating preview…';
+
+  @override
+  String get mcoimg_tryHarder => 'Try harder';
+
+  @override
+  String get mcoimg_tryHarderHelp =>
+      'Searches longer for a smaller encoding. This can take a while.';
+
+  @override
+  String get mcoimg_tryingHarder => 'Trying harder…';
+
+  @override
+  String get mcoimg_tooBigTitle => 'Too big to send as is';
+
+  @override
+  String mcoimg_tooBigBody(int over) {
+    return 'It is $over bytes over the one-packet limit. You can still open it in the editor and simplify it, or pick a smaller size or palette.';
+  }
+
+  @override
+  String get mcoimg_sendAsPhoto => 'Send as a photo instead';
+
+  @override
+  String get mcoimg_optimizeToFit => 'Optimize to fit';
+
+  @override
+  String get mcoimg_optimizeToFitHelp =>
+      'The drawing does not fit in one packet. Pick a version that does. Nothing changes until you choose one.';
+
+  @override
+  String get mcoimg_optimizeToFitCurrent => 'Now';
+
+  @override
+  String get mcoimg_fitExactPalette => 'Same colors, smaller palette';
+
+  @override
+  String mcoimg_fitPalette(String palette) {
+    return 'Fewer colors: $palette';
+  }
+
+  @override
+  String mcoimg_fitSize(int width, int height) {
+    return 'Smaller: $width × $height';
+  }
+
+  @override
+  String mcoimg_fitSizeAndPalette(int width, int height, String palette) {
+    return '$width × $height, $palette';
+  }
+
+  @override
+  String get mcoimg_fitNone =>
+      'No smaller version fits. Simplify the drawing or use fewer colors.';
+
+  @override
+  String get mcoimg_fitSearching => 'Looking for versions that fit…';
+
+  @override
+  String get mcoimg_useThisVersion => 'Use this version';
+
+  @override
+  String mcoimg_sizeBody(String version, int bytes) {
+    return 'MCOimg $version · $bytes bytes';
+  }
 }

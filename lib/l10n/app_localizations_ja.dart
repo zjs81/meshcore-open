@@ -1676,11 +1676,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appSettings_showOnlineLinksSubtitle => 'オンライン地図にあるノード間の接続線を表示する';
 
   @override
-  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+  String get appSettings_useOnlineMapForPaths => '経路にオンラインマップを使う';
 
   @override
   String get appSettings_useOnlineMapForPathsSubtitle =>
-      'Use repeater locations from the online map when reconstructing message paths';
+      'メッセージの経路を復元するとき、オンラインマップのリピータ位置を使います';
 
   @override
   String get appSettings_timeFilter => '時間フィルター';
@@ -2401,18 +2401,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bookmarks_remove => 'ブックマークを削除';
 
   @override
-  String get bookmarks_removeConfirmTitle => 'Remove Bookmark';
+  String get bookmarks_removeConfirmTitle => 'ブックマークを削除';
 
   @override
-  String get bookmarks_removeConfirmMessage =>
-      'Remove this message from your bookmarks?';
+  String get bookmarks_removeConfirmMessage => 'このメッセージをブックマークから削除しますか？';
 
   @override
-  String get bookmarks_removeSelectedConfirmTitle => 'Remove Bookmarks';
+  String get bookmarks_removeSelectedConfirmTitle => 'ブックマークを削除';
 
   @override
   String bookmarks_removeSelectedConfirmMessage(int count) {
-    return 'Remove $count messages from your bookmarks?';
+    return '$count 件のメッセージをブックマークから削除しますか？';
   }
 
   @override
@@ -2553,15 +2552,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chat_resend => '再送信';
 
   @override
-  String get chat_resendSelectedTitle => 'Resend messages?';
+  String get chat_resendSelectedTitle => 'メッセージを再送しますか？';
 
   @override
   String chat_resendSelectedConfirm(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Resend $count selected outgoing messages to this contact?',
-      one: 'Resend 1 selected outgoing message to this contact?',
+      other: '選択した送信済みメッセージ $count 件をこの連絡先に再送しますか？',
+      one: '選択した送信済みメッセージ 1 件をこの連絡先に再送しますか？',
     );
     return '$_temp0';
   }
@@ -4884,53 +4883,51 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get neighbors_tabList => 'List';
+  String get neighbors_tabList => 'リスト';
 
   @override
-  String get neighbors_tabMap => 'Map';
+  String get neighbors_tabMap => '地図';
 
   @override
-  String get neighbors_discoverTooltip => 'Send discovery request';
+  String get neighbors_discoverTooltip => '探索リクエストを送信';
 
   @override
-  String get neighbors_discoverySent =>
-      'Discovery request sent to the repeater.';
+  String get neighbors_discoverySent => 'リピータに探索リクエストを送信しました。';
 
   @override
   String neighbors_discoveryFailed(String error) {
-    return 'Discovery failed: $error';
+    return '探索に失敗しました: $error';
   }
 
   @override
-  String get neighbors_eraseTooltip => 'Erase all neighbors';
+  String get neighbors_eraseTooltip => 'すべての近隣を消去';
 
   @override
   String get neighbors_eraseConfirm =>
-      'This removes every neighbor from the repeater. They will reappear as adverts are heard.';
+      'リピータからすべての近隣を削除します。アドバートを受信すると再び表示されます。';
 
   @override
-  String get neighbors_erased => 'All neighbors erased.';
+  String get neighbors_erased => 'すべての近隣を消去しました。';
 
   @override
   String neighbors_eraseFailed(String error) {
-    return 'Failed to erase neighbors: $error';
+    return '近隣の消去に失敗しました: $error';
   }
 
   @override
   String neighbors_fetchedOfTotal(int fetched, int total) {
-    return '$fetched of $total fetched';
+    return '$total 件中 $fetched 件を取得';
   }
 
   @override
-  String get neighbors_retryRemaining => 'Retry remaining';
+  String get neighbors_retryRemaining => '残りを再試行';
 
   @override
-  String get neighbors_mapNoNeighborLocations =>
-      'No neighbors have a location to map.';
+  String get neighbors_mapNoNeighborLocations => '地図に表示できる位置情報を持つ近隣がありません。';
 
   @override
   String neighbors_mapHiddenWithoutLocation(int count) {
-    return '$count neighbors without location hidden.';
+    return '位置情報のない近隣 $count 件を非表示にしています。';
   }
 
   @override
@@ -4949,8 +4946,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get channelPath_noHopDetails => 'このパッケージに関する詳細な情報は提供されていません。';
 
   @override
-  String get channelPath_loadingOnlineMap =>
-      'Loading repeater locations from the online map...';
+  String get channelPath_loadingOnlineMap => 'オンラインマップからリピータの位置を読み込み中...';
 
   @override
   String get channelPath_messageDetails => 'メッセージの詳細';
@@ -7156,7 +7152,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String neighbors_durationDays(int days, int hours) {
-    return '${days}d ${hours}h';
+    return '$days日 $hours時間';
   }
 
   @override
@@ -8155,180 +8151,172 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get messageUrlImageLoadFailed => 'Unable to load image';
+  String get messageUrlImageLoadFailed => '画像を読み込めません';
 
   @override
-  String get repeater_accessRegionsTitle => 'Access and regions';
+  String get repeater_accessRegionsTitle => 'アクセスと地域';
 
   @override
-  String get repeater_aclAdd => 'Add companion';
+  String get repeater_aclAdd => 'コンパニオンを追加';
 
   @override
-  String get repeater_aclAddAction => 'Add companion';
+  String get repeater_aclAddAction => 'コンパニオンを追加';
 
   @override
-  String get repeater_aclEmpty => 'No companions in the ACL';
+  String get repeater_aclEmpty => 'ACL にコンパニオンがありません';
 
   @override
-  String get repeater_aclInvalidPubkey =>
-      'Enter the full public key (64 hex characters)';
+  String get repeater_aclInvalidPubkey => '公開鍵を完全に入力してください（16進数64文字）';
 
   @override
   String repeater_aclLoadFailed(String error) {
-    return 'Could not load the ACL: $error';
+    return 'ACL を読み込めませんでした: $error';
   }
 
   @override
-  String get repeater_aclLoadHint =>
-      'Tap refresh to load the ACL from the repeater';
+  String get repeater_aclLoadHint => '更新をタップして、リピータから ACL を読み込みます';
 
   @override
-  String get repeater_aclManualAdd => 'Add';
+  String get repeater_aclManualAdd => '追加';
 
   @override
-  String get repeater_aclManualEntry => 'Public key';
+  String get repeater_aclManualEntry => '公開鍵';
 
   @override
-  String get repeater_aclManualEntryHelper =>
-      'Full public key in hex (64 characters)';
+  String get repeater_aclManualEntryHelper => '16進数の完全な公開鍵（64文字）';
 
   @override
-  String get repeater_aclNoCompanionsFound => 'No companions found';
+  String get repeater_aclNoCompanionsFound => 'コンパニオンが見つかりません';
 
   @override
-  String get repeater_aclRefresh => 'Refresh ACL';
+  String get repeater_aclRefresh => 'ACL を更新';
 
   @override
   String repeater_aclRemoveAction(String name) {
-    return 'Remove $name';
+    return '$name を削除';
   }
 
   @override
   String repeater_aclRemoveConfirmMessage(String name) {
-    return 'Remove $name from the ACL?';
+    return '$name を ACL から削除しますか？';
   }
 
   @override
-  String get repeater_aclRemoveConfirmTitle => 'Remove from ACL';
+  String get repeater_aclRemoveConfirmTitle => 'ACL から削除';
 
   @override
-  String get repeater_aclRemoveTooltip => 'Remove from ACL';
+  String get repeater_aclRemoveTooltip => 'ACL から削除';
 
   @override
-  String get repeater_aclRole => 'Role';
+  String get repeater_aclRole => '役割';
 
   @override
-  String get repeater_aclRoleAdmin => 'Admin';
+  String get repeater_aclRoleAdmin => '管理者';
 
   @override
-  String get repeater_aclRoleGuest => 'Guest';
+  String get repeater_aclRoleGuest => 'ゲスト';
 
   @override
-  String get repeater_aclRoleReadOnly => 'Read-only';
+  String get repeater_aclRoleReadOnly => '読み取り専用';
 
   @override
-  String get repeater_aclRoleReadWrite => 'Read-write';
+  String get repeater_aclRoleReadWrite => '読み書き';
 
   @override
-  String get repeater_aclScreenTitle => 'Access control list';
+  String get repeater_aclScreenTitle => 'アクセス制御リスト';
 
   @override
-  String get repeater_aclSearch => 'Search companions';
+  String get repeater_aclSearch => 'コンパニオンを検索';
 
   @override
-  String get repeater_aclTileSubtitle =>
-      'Companions allowed to log in to this repeater';
+  String get repeater_aclTileSubtitle => 'このリピータにログインできるコンパニオン';
 
   @override
-  String get repeater_aclTitle => 'Access control';
+  String get repeater_aclTitle => 'アクセス制御';
 
   @override
-  String get repeater_aclUnknownNode => 'Unknown node';
+  String get repeater_aclUnknownNode => '不明なノード';
 
   @override
-  String get repeater_cliCommandCopied => 'Command copied';
+  String get repeater_cliCommandCopied => 'コマンドをコピーしました';
 
   @override
-  String get repeater_cliResendCommand => 'Resend command';
+  String get repeater_cliResendCommand => 'コマンドを再送';
 
   @override
-  String get repeater_regionsAdd => 'Add region';
+  String get repeater_regionsAdd => '地域を追加';
 
   @override
-  String get repeater_regionsAddAction => 'Add region';
+  String get repeater_regionsAddAction => '地域を追加';
 
   @override
-  String get repeater_regionsDefault => 'Default region';
+  String get repeater_regionsDefault => '既定の地域';
 
   @override
-  String get repeater_regionsDefaultHelper =>
-      'Scope used for this repeater\'s own traffic';
+  String get repeater_regionsDefaultHelper => 'このリピータ自身の通信に使う範囲';
 
   @override
-  String get repeater_regionsDefaultNone => 'None';
+  String get repeater_regionsDefaultNone => 'なし';
 
   @override
-  String get repeater_regionsEmpty => 'No regions defined';
+  String get repeater_regionsEmpty => '地域が定義されていません';
 
   @override
-  String get repeater_regionsFloodAllowed => 'Flood allowed';
+  String get repeater_regionsFloodAllowed => 'フラッディング許可';
 
   @override
-  String get repeater_regionsFloodAllowTooltip => 'Allow flooding';
+  String get repeater_regionsFloodAllowTooltip => 'フラッディングを許可';
 
   @override
-  String get repeater_regionsFloodDenied => 'Flood denied';
+  String get repeater_regionsFloodDenied => 'フラッディング拒否';
 
   @override
-  String get repeater_regionsFloodDenyTooltip => 'Deny flooding';
+  String get repeater_regionsFloodDenyTooltip => 'フラッディングを拒否';
 
   @override
-  String get repeater_regionsHome => 'Home region';
+  String get repeater_regionsHome => 'ホーム地域';
 
   @override
-  String get repeater_regionsHomeHelper =>
-      'Where this repeater sits in the region tree';
+  String get repeater_regionsHomeHelper => '地域ツリー内でこのリピータが属する位置';
 
   @override
   String repeater_regionsLoadFailed(String error) {
-    return 'Could not load regions: $error';
+    return '地域を読み込めませんでした: $error';
   }
 
   @override
-  String get repeater_regionsLoadHint =>
-      'Tap refresh to load regions from the repeater';
+  String get repeater_regionsLoadHint => '更新をタップして、リピータから地域を読み込みます';
 
   @override
-  String get repeater_regionsRefresh => 'Refresh regions';
+  String get repeater_regionsRefresh => '地域を更新';
 
   @override
   String repeater_regionsRemoveAction(String name) {
-    return 'Remove $name';
+    return '$name を削除';
   }
 
   @override
   String repeater_regionsRemoveConfirmMessage(String name) {
-    return 'Remove $name from the repeater?';
+    return '$name をリピータから削除しますか？';
   }
 
   @override
-  String get repeater_regionsRemoveConfirmTitle => 'Remove region';
+  String get repeater_regionsRemoveConfirmTitle => '地域を削除';
 
   @override
-  String get repeater_regionsRemoveTooltip => 'Remove region';
+  String get repeater_regionsRemoveTooltip => '地域を削除';
 
   @override
-  String get repeater_regionsScreenTitle => 'Repeater regions';
+  String get repeater_regionsScreenTitle => 'リピータの地域';
 
   @override
-  String get repeater_regionsTileSubtitle =>
-      'Flood regions and home region for this repeater';
+  String get repeater_regionsTileSubtitle => 'このリピータのフラッド地域とホーム地域';
 
   @override
-  String get repeater_regionsTitle => 'Regions';
+  String get repeater_regionsTitle => '地域';
 
   @override
-  String get repeater_regionsWildcard => 'Unscoped (*)';
+  String get repeater_regionsWildcard => '範囲なし (*)';
 
   @override
   String get repeater_startOta => 'OTA開始';
@@ -8694,14 +8682,664 @@ class AppLocalizationsJa extends AppLocalizations {
   String get repeaterInfo_operatorInfoNotSet => '未設定';
 
   @override
-  String get mcoimg_drawAction => 'Draw image (MCOimg)';
+  String get mcoimg_drawAction => '画像を描く (MCOimg)';
 
   @override
-  String get mcoimg_received => 'Image received';
+  String get mcoimg_received => '画像を受信しました';
 
   @override
-  String get mcoimg_cannotSend => 'MCOimg does not fit in one packet';
+  String get mcoimg_cannotSend => 'MCOimg が1パケットに収まりません';
 
   @override
-  String get mcoimg_saved => 'Image saved';
+  String get mcoimg_saved => '画像を保存しました';
+
+  @override
+  String get mcoimg_startTitle => '絵を送る';
+
+  @override
+  String get mcoimg_drawNew => '新しい MCOimg を描く';
+
+  @override
+  String get mcoimg_drawShapes => '図形と文字で描く';
+
+  @override
+  String get mcoimg_importPicture => '写真を取り込む';
+
+  @override
+  String get mcoimg_couldNotReadImage => 'その画像を読み込めませんでした';
+
+  @override
+  String mcoimg_versionSizeChoice(String version, int bytes) {
+    return '$version (${bytes}B)';
+  }
+
+  @override
+  String get mcoimg_importTitle => '画像を取り込む';
+
+  @override
+  String get mcoimg_size => 'サイズ';
+
+  @override
+  String get mcoimg_palette => 'パレット';
+
+  @override
+  String get mcoimg_paletteMonochrome => 'モノクロ';
+
+  @override
+  String mcoimg_paletteMaster(int colors) {
+    return 'Master $colors';
+  }
+
+  @override
+  String get mcoimg_dither => 'ディザ';
+
+  @override
+  String mcoimg_dimensions(int width, int height) {
+    return '$width × $height';
+  }
+
+  @override
+  String mcoimg_usingProfileToFit(String profile, int width, int height) {
+    return '1パケットに収めるため $profile、$width × $height を使用';
+  }
+
+  @override
+  String mcoimg_encodingSummary(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget バイト · 1パケット';
+  }
+
+  @override
+  String mcoimg_encodingSummaryDoesNotFit(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget バイト · 1パケット · 収まりません';
+  }
+
+  @override
+  String get mcoimg_useInEditor => 'エディタで使う';
+
+  @override
+  String get mcoimg_transportChannelData => 'チャンネルデータ';
+
+  @override
+  String get mcoimg_transportChannelText => 'チャンネルテキスト';
+
+  @override
+  String get mcoimg_transportDirectMessage => 'ダイレクトメッセージ';
+
+  @override
+  String get mcoimg_sendTitle => 'MCOimg を送信';
+
+  @override
+  String mcoimg_formatLabel(String version) {
+    return 'MCOimg $version';
+  }
+
+  @override
+  String mcoimg_bytesUsed(int bytes, int budget) {
+    return '$bytes / $budget バイト';
+  }
+
+  @override
+  String get mcoimg_airtime => '放送時間';
+
+  @override
+  String get mcoimg_airtimeUnknown => '不明';
+
+  @override
+  String get mcoimg_conversionWarning => 'この形式では絵が変換されます。色や編集の可否が変わることがあります。';
+
+  @override
+  String get mcoimg_doesNotFit => '収まりません';
+
+  @override
+  String get mcoimg_saveAsPng => 'PNG で保存';
+
+  @override
+  String get mcoimg_copyPayload => 'ペイロードをコピー';
+
+  @override
+  String get mcoimg_payloadCopied => '画像ペイロードをコピーしました';
+
+  @override
+  String get mcoimg_unsupportedFormat => '未対応の画像形式';
+
+  @override
+  String get mcoimg_decodeFailed => 'この画像を表示できません';
+
+  @override
+  String get mcoimg_editorTitle => 'MCOimg を描く';
+
+  @override
+  String get mcoimg_textTitle => '文字';
+
+  @override
+  String get mcoimg_textHint => '描く文字';
+
+  @override
+  String get mcoimg_canvasSize => 'キャンバスサイズ';
+
+  @override
+  String get mcoimg_previewAndSend => 'プレビューと送信';
+
+  @override
+  String get mcoimg_toolPencil => '鉛筆';
+
+  @override
+  String get mcoimg_toolEraser => '消しゴム';
+
+  @override
+  String get mcoimg_toolFill => '塗りつぶし';
+
+  @override
+  String get mcoimg_toolPickColor => '色を選ぶ';
+
+  @override
+  String get mcoimg_toolDot => '点';
+
+  @override
+  String get mcoimg_toolLine => '線';
+
+  @override
+  String get mcoimg_toolRectangle => '四角形';
+
+  @override
+  String get mcoimg_toolEllipse => '楕円';
+
+  @override
+  String get mcoimg_redo => 'やり直し';
+
+  @override
+  String mcoimg_bytesOver(int bytes) {
+    return '$bytes バイト超過';
+  }
+
+  @override
+  String get mcoimg_airtimeOnePacket => '推定放送時間（1パケット、この無線機）';
+
+  @override
+  String get mcoimg_encoding => 'エンコード中…';
+
+  @override
+  String get mcoimg_compressingFurther => 'より小さいエンコードを探しています。今すぐ送信することもできます。';
+
+  @override
+  String get mcoimg_senderNameUnknown => '無線機の名前が分かると送信できます。';
+
+  @override
+  String get mcoimg_radioDisconnected => 'この画像を送るには無線機に接続してください。';
+
+  @override
+  String get mcoimg_previewFailed => 'このエンコードは正しく復元できなかったため、送信できません。';
+
+  @override
+  String get mcoimg_encodeFailed => 'この絵をエンコードできません。色数や文字を減らしてください。';
+
+  @override
+  String get mcoimg_flattenToV3 => 'v3 に平坦化（編集不可、文字はピクセルになります）';
+
+  @override
+  String get mcoimg_flattenWarning => '線、図形、文字はピクセルになり、受信側では編集できません。';
+
+  @override
+  String get mcoimg_keepEditing => '編集を続ける';
+
+  @override
+  String get mcoimg_sendFailed => '画像は送信されませんでした。絵はそのまま残っています。';
+
+  @override
+  String get mcoimg_sendUnconfirmed =>
+      '無線機から確認がなかったため、送信されていない可能性があります。絵はそのまま残っています。';
+
+  @override
+  String get mcoimg_sendNoLongerFits => '画像が1パケットに収まらなくなりました。絵はそのまま残っています。';
+
+  @override
+  String get mcoimg_sendConnectionChanged =>
+      '接続が変わりました。プレビューを確認して、もう一度送信してください。';
+
+  @override
+  String get mcoimg_imagePreview => '画像';
+
+  @override
+  String mcoimg_snr(String snr) {
+    return 'SNR $snr dB';
+  }
+
+  @override
+  String get mcoimg_unsupportedTokenText => '元のテキスト';
+
+  @override
+  String get mcoimg_sendFailedRow => '未送信';
+
+  @override
+  String get mcoimg_sendUnconfirmedRow => '未確認';
+
+  @override
+  String get mcoimg_toolSelect => '選択して移動';
+
+  @override
+  String get mcoimg_toolPan => '表示を移動';
+
+  @override
+  String get mcoimg_toolPath => 'パス';
+
+  @override
+  String get mcoimg_toolWave => '曲線';
+
+  @override
+  String get mcoimg_strokeColor => '線の色';
+
+  @override
+  String get mcoimg_fillColor => '塗りの色';
+
+  @override
+  String get mcoimg_noFill => '塗りなし';
+
+  @override
+  String mcoimg_strokeWidthValue(int width) {
+    return '線の太さ $width';
+  }
+
+  @override
+  String get mcoimg_thinner => '線を細く';
+
+  @override
+  String get mcoimg_thicker => '線を太く';
+
+  @override
+  String get mcoimg_closedShape => '閉じた図形';
+
+  @override
+  String get mcoimg_finishPath => 'パスを完了';
+
+  @override
+  String get mcoimg_layers => 'レイヤー';
+
+  @override
+  String get mcoimg_pixelLayer => 'ピクセルレイヤー';
+
+  @override
+  String mcoimg_layerText(String text) {
+    return '文字: $text';
+  }
+
+  @override
+  String get mcoimg_layerGroup => 'グループ';
+
+  @override
+  String get mcoimg_bringForward => '前面へ';
+
+  @override
+  String get mcoimg_sendBackward => '背面へ';
+
+  @override
+  String get mcoimg_showLayer => 'レイヤーを表示';
+
+  @override
+  String get mcoimg_hideLayer => 'レイヤーを非表示';
+
+  @override
+  String get mcoimg_hiddenNotSent => '非表示のレイヤーはここに残りますが、送信されません。';
+
+  @override
+  String get mcoimg_applyStyle => '現在の色と太さを使う';
+
+  @override
+  String get mcoimg_editText => '文字を編集';
+
+  @override
+  String get mcoimg_deeperCurve => 'カーブを深く';
+
+  @override
+  String get mcoimg_shallowerCurve => 'カーブを浅く';
+
+  @override
+  String get mcoimg_flipCurve => 'カーブを反転';
+
+  @override
+  String get mcoimg_zoomIn => '拡大';
+
+  @override
+  String get mcoimg_zoomOut => '縮小';
+
+  @override
+  String get mcoimg_fitToView => '全体を表示';
+
+  @override
+  String get mcoimg_pixelGrid => 'ピクセルグリッド';
+
+  @override
+  String get mcoimg_customSize => 'カスタムサイズ';
+
+  @override
+  String get mcoimg_width => '幅';
+
+  @override
+  String get mcoimg_height => '高さ';
+
+  @override
+  String get mcoimg_sizeRange => '1〜256';
+
+  @override
+  String get mcoimg_apply => '適用';
+
+  @override
+  String get mcoimg_pixelPresets => 'ピクセル描画';
+
+  @override
+  String get mcoimg_vectorPresets => '図形と文字';
+
+  @override
+  String mcoimg_paletteGrayscale(int colors) {
+    return 'グレースケール $colors';
+  }
+
+  @override
+  String mcoimg_paletteDynamic(int colors) {
+    return '広範囲 $colors';
+  }
+
+  @override
+  String get mcoimg_paletteCurrent => '現在のパレット';
+
+  @override
+  String get mcoimg_paletteRemapNote => '描いた色は、新しいパレットの最も近い色に変わります。';
+
+  @override
+  String get mcoimg_customColor => 'カスタムカラー';
+
+  @override
+  String get mcoimg_customColorRequested => '指定した色';
+
+  @override
+  String get mcoimg_customColorNearest => 'パレット内の最も近い色';
+
+  @override
+  String get mcoimg_red => '赤';
+
+  @override
+  String get mcoimg_green => '緑';
+
+  @override
+  String get mcoimg_blue => '青';
+
+  @override
+  String get mcoimg_useColor => 'この色を使う';
+
+  @override
+  String mcoimg_colorSwatch(String hex) {
+    return '色 $hex';
+  }
+
+  @override
+  String get mcoimg_transparent => '透明';
+
+  @override
+  String get mcoimg_clearTitle => 'キャンバスを消去しますか？';
+
+  @override
+  String get mcoimg_clearMessage => '描いた内容がすべて消えます。';
+
+  @override
+  String get mcoimg_discardTitle => 'この絵を破棄しますか？';
+
+  @override
+  String get mcoimg_discardMessage => 'この絵への変更は失われます。';
+
+  @override
+  String get mcoimg_discard => '破棄';
+
+  @override
+  String get mcoimg_tooManyColors => 'この絵はすでに64色を使っています。すでに使っている色を選んでください。';
+
+  @override
+  String get mcoimg_noTransparentColor =>
+      'このパレットのすべての色が画像に使われているため、透明用に空いている色がありません。';
+
+  @override
+  String get mcoimg_transparencyDropped =>
+      'このパレットには透明用の空き色がないため、透けていた部分は白になりました。';
+
+  @override
+  String get mcoimg_textUnsupported => 'このテキストには送信できない文字が含まれています。';
+
+  @override
+  String mcoimg_fontSize(int size) {
+    return '文字サイズ $size';
+  }
+
+  @override
+  String get mcoimg_textBoxFullWidth => 'ボックスを右端まで広げる';
+
+  @override
+  String mcoimg_textBoxWidth(int width) {
+    return 'ボックス幅 $width';
+  }
+
+  @override
+  String get mcoimg_alignLeft => '左';
+
+  @override
+  String get mcoimg_alignCenter => '中央';
+
+  @override
+  String get mcoimg_alignRight => '右';
+
+  @override
+  String get mcoimg_sizePending => 'サイズを測定中…';
+
+  @override
+  String mcoimg_sizeFits(String version, int bytes, int budget) {
+    return 'MCOimg $version · $bytes / $budget バイト · 収まります';
+  }
+
+  @override
+  String mcoimg_sizeOver(String version, int bytes, int budget, int over) {
+    return 'MCOimg $version · $bytes / $budget バイト · $over 超過';
+  }
+
+  @override
+  String mcoimg_canvasLabel(int width, int height) {
+    return '描画キャンバス、$width × $height';
+  }
+
+  @override
+  String get mcoimg_moreOptions => 'その他のオプション';
+
+  @override
+  String get mcoimg_textSheetTitle => '文字';
+
+  @override
+  String get mcoimg_importTooLarge => 'その画像は大きすぎて取り込めません';
+
+  @override
+  String get mcoimg_importCrop => '切り抜き';
+
+  @override
+  String get mcoimg_cropAspectOriginal => '元の比率';
+
+  @override
+  String get mcoimg_cropAspectSquare => '正方形';
+
+  @override
+  String get mcoimg_cropAspectFree => '自由';
+
+  @override
+  String get mcoimg_cropReset => '切り抜きをリセット';
+
+  @override
+  String get mcoimg_cropAreaLabel => '切り抜き範囲。ドラッグで移動、角をドラッグでサイズ変更できます。';
+
+  @override
+  String get mcoimg_importPreview => 'プレビュー';
+
+  @override
+  String get mcoimg_importOriginal => '元の画像';
+
+  @override
+  String get mcoimg_importResult => '送信時の見え方';
+
+  @override
+  String get mcoimg_importQuality => 'サイズと色';
+
+  @override
+  String get mcoimg_scaling => '拡大縮小';
+
+  @override
+  String get mcoimg_scalingPixelArt => 'ドット絵';
+
+  @override
+  String get mcoimg_scalingPhoto => '写真';
+
+  @override
+  String get mcoimg_scalingHelp =>
+      'ドット絵ははっきりした輪郭と正確な色を保ちます。写真は隣り合うピクセルを混ぜて、なめらかな濃淡にします。';
+
+  @override
+  String mcoimg_paletteColors(int count) {
+    return '$count 色';
+  }
+
+  @override
+  String mcoimg_paletteGrays(int count) {
+    return '$count 階調のグレー';
+  }
+
+  @override
+  String mcoimg_paletteExtended(int count) {
+    return '$count 色（拡張セット）';
+  }
+
+  @override
+  String get mcoimg_paletteExact => 'このパレットには画像のすべての色が含まれています。';
+
+  @override
+  String get mcoimg_transparency => '透明度';
+
+  @override
+  String get mcoimg_transparencyHelp =>
+      'MCOimg のピクセルは、完全に透明か不透明のどちらかです。半透明のピクセルは、透明になるか、背景色と混ぜられます。';
+
+  @override
+  String get mcoimg_transparencyKeep => '透明のままにする';
+
+  @override
+  String get mcoimg_transparencyFill => '背景を塗る';
+
+  @override
+  String mcoimg_transparencyThreshold(int percent) {
+    return '不透明度 $percent% 未満を透明にする';
+  }
+
+  @override
+  String get mcoimg_backgroundColor => '背景色';
+
+  @override
+  String get mcoimg_colorWhite => '白';
+
+  @override
+  String get mcoimg_colorLightGray => 'ライトグレー';
+
+  @override
+  String get mcoimg_colorDarkGray => 'ダークグレー';
+
+  @override
+  String get mcoimg_colorBlack => '黒';
+
+  @override
+  String get mcoimg_colorRed => '赤';
+
+  @override
+  String get mcoimg_colorGreen => '緑';
+
+  @override
+  String get mcoimg_colorBlue => '青';
+
+  @override
+  String get mcoimg_colorYellow => '黄';
+
+  @override
+  String get mcoimg_bytesLabel => 'バイト';
+
+  @override
+  String get mcoimg_format => '形式';
+
+  @override
+  String mcoimg_formatValue(String version, String transport) {
+    return 'MCOimg $version · $transport';
+  }
+
+  @override
+  String get mcoimg_updatingPreview => 'プレビューを更新中…';
+
+  @override
+  String get mcoimg_tryHarder => 'もっと探す';
+
+  @override
+  String get mcoimg_tryHarderHelp => 'より小さいエンコードを時間をかけて探します。しばらくかかることがあります。';
+
+  @override
+  String get mcoimg_tryingHarder => '探索中…';
+
+  @override
+  String get mcoimg_tooBigTitle => 'そのままでは大きすぎて送れません';
+
+  @override
+  String mcoimg_tooBigBody(int over) {
+    return '1パケットの上限を $over バイト超えています。エディタで開いて簡単にするか、より小さいサイズやパレットを選んでください。';
+  }
+
+  @override
+  String get mcoimg_sendAsPhoto => '代わりに写真として送る';
+
+  @override
+  String get mcoimg_optimizeToFit => '収まるように最適化';
+
+  @override
+  String get mcoimg_optimizeToFitHelp =>
+      'この絵は1パケットに収まりません。収まる版を選んでください。選ぶまでは何も変わりません。';
+
+  @override
+  String get mcoimg_optimizeToFitCurrent => '現在';
+
+  @override
+  String get mcoimg_fitExactPalette => '同じ色で、小さいパレット';
+
+  @override
+  String mcoimg_fitPalette(String palette) {
+    return '色数を減らす: $palette';
+  }
+
+  @override
+  String mcoimg_fitSize(int width, int height) {
+    return '小さくする: $width × $height';
+  }
+
+  @override
+  String mcoimg_fitSizeAndPalette(int width, int height, String palette) {
+    return '$width × $height、$palette';
+  }
+
+  @override
+  String get mcoimg_fitNone => '収まる小さい版がありません。絵を簡単にするか、色数を減らしてください。';
+
+  @override
+  String get mcoimg_fitSearching => '収まる版を探しています…';
+
+  @override
+  String get mcoimg_useThisVersion => 'この版を使う';
+
+  @override
+  String mcoimg_sizeBody(String version, int bytes) {
+    return 'MCOimg $version · $bytes バイト';
+  }
 }
