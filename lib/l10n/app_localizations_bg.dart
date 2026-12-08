@@ -1776,11 +1776,12 @@ class AppLocalizationsBg extends AppLocalizations {
       'Показва линии между възлите от онлайн картата';
 
   @override
-  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+  String get appSettings_useOnlineMapForPaths =>
+      'Използвай онлайн картата за пътища';
 
   @override
   String get appSettings_useOnlineMapForPathsSubtitle =>
-      'Use repeater locations from the online map when reconstructing message paths';
+      'Използвай местоположенията на повторителите от онлайн картата при възстановяване на пътищата на съобщенията';
 
   @override
   String get appSettings_timeFilter => 'Филтриране по време';
@@ -2526,18 +2527,18 @@ class AppLocalizationsBg extends AppLocalizations {
   String get bookmarks_remove => 'Премахни от отметките';
 
   @override
-  String get bookmarks_removeConfirmTitle => 'Remove Bookmark';
+  String get bookmarks_removeConfirmTitle => 'Премахване на отметка';
 
   @override
   String get bookmarks_removeConfirmMessage =>
-      'Remove this message from your bookmarks?';
+      'Да се премахне ли това съобщение от отметките?';
 
   @override
-  String get bookmarks_removeSelectedConfirmTitle => 'Remove Bookmarks';
+  String get bookmarks_removeSelectedConfirmTitle => 'Премахване на отметки';
 
   @override
   String bookmarks_removeSelectedConfirmMessage(int count) {
-    return 'Remove $count messages from your bookmarks?';
+    return 'Да се премахнат ли $count съобщения от отметките?';
   }
 
   @override
@@ -2683,15 +2684,18 @@ class AppLocalizationsBg extends AppLocalizations {
   String get chat_resend => 'Изпрати отново';
 
   @override
-  String get chat_resendSelectedTitle => 'Resend messages?';
+  String get chat_resendSelectedTitle =>
+      'Да се изпратят ли съобщенията отново?';
 
   @override
   String chat_resendSelectedConfirm(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Resend $count selected outgoing messages to this contact?',
-      one: 'Resend 1 selected outgoing message to this contact?',
+      other:
+          'Да се изпратят ли отново $count избрани изходящи съобщения до този контакт?',
+      one:
+          'Да се изпрати ли отново 1 избрано изходящо съобщение до този контакт?',
     );
     return '$_temp0';
   }
@@ -5139,53 +5143,53 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get neighbors_tabList => 'List';
+  String get neighbors_tabList => 'Списък';
 
   @override
-  String get neighbors_tabMap => 'Map';
+  String get neighbors_tabMap => 'Карта';
 
   @override
-  String get neighbors_discoverTooltip => 'Send discovery request';
+  String get neighbors_discoverTooltip => 'Изпрати заявка за откриване';
 
   @override
   String get neighbors_discoverySent =>
-      'Discovery request sent to the repeater.';
+      'Заявката за откриване е изпратена до повторителя.';
 
   @override
   String neighbors_discoveryFailed(String error) {
-    return 'Discovery failed: $error';
+    return 'Откриването не успя: $error';
   }
 
   @override
-  String get neighbors_eraseTooltip => 'Erase all neighbors';
+  String get neighbors_eraseTooltip => 'Изтрий всички съседи';
 
   @override
   String get neighbors_eraseConfirm =>
-      'This removes every neighbor from the repeater. They will reappear as adverts are heard.';
+      'Това премахва всички съседи от повторителя. Те ще се появят отново, когато се чуят техните обяви.';
 
   @override
-  String get neighbors_erased => 'All neighbors erased.';
+  String get neighbors_erased => 'Всички съседи са изтрити.';
 
   @override
   String neighbors_eraseFailed(String error) {
-    return 'Failed to erase neighbors: $error';
+    return 'Изтриването на съседите не успя: $error';
   }
 
   @override
   String neighbors_fetchedOfTotal(int fetched, int total) {
-    return '$fetched of $total fetched';
+    return 'Получени $fetched от $total';
   }
 
   @override
-  String get neighbors_retryRemaining => 'Retry remaining';
+  String get neighbors_retryRemaining => 'Опитай отново за останалите';
 
   @override
   String get neighbors_mapNoNeighborLocations =>
-      'No neighbors have a location to map.';
+      'Няма съседи с местоположение за показване на картата.';
 
   @override
   String neighbors_mapHiddenWithoutLocation(int count) {
-    return '$count neighbors without location hidden.';
+    return 'Скрити са $count съседи без местоположение.';
   }
 
   @override
@@ -5206,7 +5210,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get channelPath_loadingOnlineMap =>
-      'Loading repeater locations from the online map...';
+      'Зареждане на местоположенията на повторителите от онлайн картата...';
 
   @override
   String get channelPath_messageDetails => 'Подробности на съобщението';
@@ -7504,7 +7508,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String neighbors_durationDays(int days, int hours) {
-    return '${days}d ${hours}h';
+    return '$daysд $hoursч';
   }
 
   @override
@@ -8542,180 +8546,181 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get messageUrlImageLoadFailed => 'Unable to load image';
+  String get messageUrlImageLoadFailed => 'Изображението не може да се зареди';
 
   @override
-  String get repeater_accessRegionsTitle => 'Access and regions';
+  String get repeater_accessRegionsTitle => 'Достъп и региони';
 
   @override
-  String get repeater_aclAdd => 'Add companion';
+  String get repeater_aclAdd => 'Добави придружаващо устройство';
 
   @override
-  String get repeater_aclAddAction => 'Add companion';
+  String get repeater_aclAddAction => 'Добави придружаващо устройство';
 
   @override
-  String get repeater_aclEmpty => 'No companions in the ACL';
+  String get repeater_aclEmpty => 'Няма придружаващи устройства в ACL';
 
   @override
   String get repeater_aclInvalidPubkey =>
-      'Enter the full public key (64 hex characters)';
+      'Въведете пълния публичен ключ (64 hex символа)';
 
   @override
   String repeater_aclLoadFailed(String error) {
-    return 'Could not load the ACL: $error';
+    return 'ACL не можа да се зареди: $error';
   }
 
   @override
   String get repeater_aclLoadHint =>
-      'Tap refresh to load the ACL from the repeater';
+      'Натиснете «Обнови», за да заредите ACL от повторителя';
 
   @override
-  String get repeater_aclManualAdd => 'Add';
+  String get repeater_aclManualAdd => 'Добави';
 
   @override
-  String get repeater_aclManualEntry => 'Public key';
+  String get repeater_aclManualEntry => 'Публичен ключ';
 
   @override
   String get repeater_aclManualEntryHelper =>
-      'Full public key in hex (64 characters)';
+      'Пълен публичен ключ в hex (64 символа)';
 
   @override
-  String get repeater_aclNoCompanionsFound => 'No companions found';
+  String get repeater_aclNoCompanionsFound =>
+      'Не са намерени придружаващи устройства';
 
   @override
-  String get repeater_aclRefresh => 'Refresh ACL';
+  String get repeater_aclRefresh => 'Обнови ACL';
 
   @override
   String repeater_aclRemoveAction(String name) {
-    return 'Remove $name';
+    return 'Премахни $name';
   }
 
   @override
   String repeater_aclRemoveConfirmMessage(String name) {
-    return 'Remove $name from the ACL?';
+    return 'Да се премахне ли $name от ACL?';
   }
 
   @override
-  String get repeater_aclRemoveConfirmTitle => 'Remove from ACL';
+  String get repeater_aclRemoveConfirmTitle => 'Премахване от ACL';
 
   @override
-  String get repeater_aclRemoveTooltip => 'Remove from ACL';
+  String get repeater_aclRemoveTooltip => 'Премахни от ACL';
 
   @override
-  String get repeater_aclRole => 'Role';
+  String get repeater_aclRole => 'Роля';
 
   @override
-  String get repeater_aclRoleAdmin => 'Admin';
+  String get repeater_aclRoleAdmin => 'Администратор';
 
   @override
-  String get repeater_aclRoleGuest => 'Guest';
+  String get repeater_aclRoleGuest => 'Гост';
 
   @override
-  String get repeater_aclRoleReadOnly => 'Read-only';
+  String get repeater_aclRoleReadOnly => 'Само за четене';
 
   @override
-  String get repeater_aclRoleReadWrite => 'Read-write';
+  String get repeater_aclRoleReadWrite => 'Четене и запис';
 
   @override
-  String get repeater_aclScreenTitle => 'Access control list';
+  String get repeater_aclScreenTitle => 'Списък за контрол на достъпа';
 
   @override
-  String get repeater_aclSearch => 'Search companions';
+  String get repeater_aclSearch => 'Търсене на придружаващи устройства';
 
   @override
   String get repeater_aclTileSubtitle =>
-      'Companions allowed to log in to this repeater';
+      'Придружаващи устройства, на които е разрешено да влизат в този повторител';
 
   @override
-  String get repeater_aclTitle => 'Access control';
+  String get repeater_aclTitle => 'Контрол на достъпа';
 
   @override
-  String get repeater_aclUnknownNode => 'Unknown node';
+  String get repeater_aclUnknownNode => 'Непознат възел';
 
   @override
-  String get repeater_cliCommandCopied => 'Command copied';
+  String get repeater_cliCommandCopied => 'Командата е копирана';
 
   @override
-  String get repeater_cliResendCommand => 'Resend command';
+  String get repeater_cliResendCommand => 'Изпрати командата отново';
 
   @override
-  String get repeater_regionsAdd => 'Add region';
+  String get repeater_regionsAdd => 'Добави регион';
 
   @override
-  String get repeater_regionsAddAction => 'Add region';
+  String get repeater_regionsAddAction => 'Добави регион';
 
   @override
-  String get repeater_regionsDefault => 'Default region';
+  String get repeater_regionsDefault => 'Регион по подразбиране';
 
   @override
   String get repeater_regionsDefaultHelper =>
-      'Scope used for this repeater\'s own traffic';
+      'Обхватът, използван за собствения трафик на този повторител';
 
   @override
-  String get repeater_regionsDefaultNone => 'None';
+  String get repeater_regionsDefaultNone => 'Няма';
 
   @override
-  String get repeater_regionsEmpty => 'No regions defined';
+  String get repeater_regionsEmpty => 'Няма зададени региони';
 
   @override
-  String get repeater_regionsFloodAllowed => 'Flood allowed';
+  String get repeater_regionsFloodAllowed => 'Flood е разрешен';
 
   @override
-  String get repeater_regionsFloodAllowTooltip => 'Allow flooding';
+  String get repeater_regionsFloodAllowTooltip => 'Разреши Flood';
 
   @override
-  String get repeater_regionsFloodDenied => 'Flood denied';
+  String get repeater_regionsFloodDenied => 'Flood е забранен';
 
   @override
-  String get repeater_regionsFloodDenyTooltip => 'Deny flooding';
+  String get repeater_regionsFloodDenyTooltip => 'Забрани Flood';
 
   @override
-  String get repeater_regionsHome => 'Home region';
+  String get repeater_regionsHome => 'Домашен регион';
 
   @override
   String get repeater_regionsHomeHelper =>
-      'Where this repeater sits in the region tree';
+      'Къде се намира този повторител в дървото на регионите';
 
   @override
   String repeater_regionsLoadFailed(String error) {
-    return 'Could not load regions: $error';
+    return 'Регионите не можаха да се заредят: $error';
   }
 
   @override
   String get repeater_regionsLoadHint =>
-      'Tap refresh to load regions from the repeater';
+      'Натиснете «Обнови», за да заредите регионите от повторителя';
 
   @override
-  String get repeater_regionsRefresh => 'Refresh regions';
+  String get repeater_regionsRefresh => 'Обнови регионите';
 
   @override
   String repeater_regionsRemoveAction(String name) {
-    return 'Remove $name';
+    return 'Премахни $name';
   }
 
   @override
   String repeater_regionsRemoveConfirmMessage(String name) {
-    return 'Remove $name from the repeater?';
+    return 'Да се премахне ли $name от повторителя?';
   }
 
   @override
-  String get repeater_regionsRemoveConfirmTitle => 'Remove region';
+  String get repeater_regionsRemoveConfirmTitle => 'Премахване на регион';
 
   @override
-  String get repeater_regionsRemoveTooltip => 'Remove region';
+  String get repeater_regionsRemoveTooltip => 'Премахни региона';
 
   @override
-  String get repeater_regionsScreenTitle => 'Repeater regions';
+  String get repeater_regionsScreenTitle => 'Региони на повторителя';
 
   @override
   String get repeater_regionsTileSubtitle =>
-      'Flood regions and home region for this repeater';
+      'Flood региони и домашен регион на този повторител';
 
   @override
-  String get repeater_regionsTitle => 'Regions';
+  String get repeater_regionsTitle => 'Региони';
 
   @override
-  String get repeater_regionsWildcard => 'Unscoped (*)';
+  String get repeater_regionsWildcard => 'Без регион (*)';
 
   @override
   String get repeater_startOta => 'Стартирай OTA';
@@ -9116,4 +9121,688 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get repeaterInfo_operatorInfoNotSet => 'Не е зададена';
+
+  @override
+  String get mcoimg_drawAction => 'Нарисувай изображение (MCOimg)';
+
+  @override
+  String get mcoimg_received => 'Получено изображение';
+
+  @override
+  String get mcoimg_cannotSend => 'MCOimg не се побира в един пакет';
+
+  @override
+  String get mcoimg_saved => 'Изображението е запазено';
+
+  @override
+  String get mcoimg_startTitle => 'Изпрати рисунка';
+
+  @override
+  String get mcoimg_drawNew => 'Нарисувай нов MCOimg';
+
+  @override
+  String get mcoimg_drawShapes => 'Рисувай с фигури и текст';
+
+  @override
+  String get mcoimg_importPicture => 'Внеси картинка';
+
+  @override
+  String get mcoimg_couldNotReadImage =>
+      'Това изображение не можа да се прочете';
+
+  @override
+  String mcoimg_versionSizeChoice(String version, int bytes) {
+    return '$version ($bytes Б)';
+  }
+
+  @override
+  String get mcoimg_importTitle => 'Внасяне на изображение';
+
+  @override
+  String get mcoimg_size => 'Размер';
+
+  @override
+  String get mcoimg_palette => 'Палитра';
+
+  @override
+  String get mcoimg_paletteMonochrome => 'Монохромна';
+
+  @override
+  String mcoimg_paletteMaster(int colors) {
+    return 'Master $colors';
+  }
+
+  @override
+  String get mcoimg_dither => 'Дитъринг';
+
+  @override
+  String mcoimg_dimensions(int width, int height) {
+    return '$width × $height';
+  }
+
+  @override
+  String mcoimg_usingProfileToFit(String profile, int width, int height) {
+    return 'За да се побере в един пакет: $profile, $width × $height';
+  }
+
+  @override
+  String mcoimg_encodingSummary(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget байта · 1 пакет';
+  }
+
+  @override
+  String mcoimg_encodingSummaryDoesNotFit(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget байта · 1 пакет · НЕ СЕ ПОБИРА';
+  }
+
+  @override
+  String get mcoimg_useInEditor => 'Отвори в редактора';
+
+  @override
+  String get mcoimg_transportChannelData => 'Данни на канала';
+
+  @override
+  String get mcoimg_transportChannelText => 'Текст на канала';
+
+  @override
+  String get mcoimg_transportDirectMessage => 'Лично съобщение';
+
+  @override
+  String get mcoimg_sendTitle => 'Изпрати MCOimg';
+
+  @override
+  String mcoimg_formatLabel(String version) {
+    return 'MCOimg $version';
+  }
+
+  @override
+  String mcoimg_bytesUsed(int bytes, int budget) {
+    return '$bytes / $budget байта';
+  }
+
+  @override
+  String get mcoimg_airtime => 'Време в ефир';
+
+  @override
+  String get mcoimg_airtimeUnknown => 'неизвестно';
+
+  @override
+  String get mcoimg_conversionWarning =>
+      'Това кодиране преобразува рисунката: цветовете или възможността за редактиране може да се променят.';
+
+  @override
+  String get mcoimg_doesNotFit => 'Не се побира';
+
+  @override
+  String get mcoimg_saveAsPng => 'Запази като PNG';
+
+  @override
+  String get mcoimg_copyPayload => 'Копирай данните';
+
+  @override
+  String get mcoimg_payloadCopied => 'Данните на изображението са копирани';
+
+  @override
+  String get mcoimg_unsupportedFormat => 'Неподдържан формат на изображение';
+
+  @override
+  String get mcoimg_decodeFailed => 'Това изображение не може да се покаже';
+
+  @override
+  String get mcoimg_editorTitle => 'Рисуване на MCOimg';
+
+  @override
+  String get mcoimg_textTitle => 'Текст';
+
+  @override
+  String get mcoimg_textHint => 'Текст за рисуване';
+
+  @override
+  String get mcoimg_canvasSize => 'Размер на платното';
+
+  @override
+  String get mcoimg_previewAndSend => 'Преглед и изпращане';
+
+  @override
+  String get mcoimg_toolPencil => 'Молив';
+
+  @override
+  String get mcoimg_toolEraser => 'Гума';
+
+  @override
+  String get mcoimg_toolFill => 'Запълване';
+
+  @override
+  String get mcoimg_toolPickColor => 'Избор на цвят';
+
+  @override
+  String get mcoimg_toolDot => 'Точка';
+
+  @override
+  String get mcoimg_toolLine => 'Линия';
+
+  @override
+  String get mcoimg_toolRectangle => 'Правоъгълник';
+
+  @override
+  String get mcoimg_toolEllipse => 'Елипса';
+
+  @override
+  String get mcoimg_redo => 'Повтори';
+
+  @override
+  String mcoimg_bytesOver(int bytes) {
+    return '$bytes байта над лимита';
+  }
+
+  @override
+  String get mcoimg_airtimeOnePacket =>
+      'Приблизително време в ефир (1 пакет, това радио)';
+
+  @override
+  String get mcoimg_encoding => 'Кодиране…';
+
+  @override
+  String get mcoimg_compressingFurther =>
+      'Търси се по-малко кодиране. Можете да изпратите вече.';
+
+  @override
+  String get mcoimg_senderNameUnknown =>
+      'Изпращането е възможно, щом името на радиото стане известно.';
+
+  @override
+  String get mcoimg_radioDisconnected =>
+      'Свържете радио, за да изпратите това изображение.';
+
+  @override
+  String get mcoimg_previewFailed =>
+      'Това кодиране не се декодира обратно правилно, затова не може да бъде изпратено.';
+
+  @override
+  String get mcoimg_encodeFailed =>
+      'Тази рисунка не може да бъде кодирана. Опитайте с по-малко цветове или по-малко текст.';
+
+  @override
+  String get mcoimg_flattenToV3 =>
+      'Сплескай до v3 (не се редактира, текстът става пиксели)';
+
+  @override
+  String get mcoimg_flattenWarning =>
+      'Линиите, фигурите и текстът стават пиксели. Получателите не могат да ги редактират.';
+
+  @override
+  String get mcoimg_keepEditing => 'Продължи редактирането';
+
+  @override
+  String get mcoimg_sendFailed =>
+      'Изображението не е изпратено. Рисунката ви е запазена.';
+
+  @override
+  String get mcoimg_sendUnconfirmed =>
+      'Радиото не потвърди изображението, така че може да не е изпратено. Рисунката ви е запазена.';
+
+  @override
+  String get mcoimg_sendNoLongerFits =>
+      'Изображението вече не се побира в един пакет. Рисунката ви е запазена.';
+
+  @override
+  String get mcoimg_sendConnectionChanged =>
+      'Връзката се промени. Проверете прегледа и изпратете отново.';
+
+  @override
+  String get mcoimg_imagePreview => 'Изображение';
+
+  @override
+  String mcoimg_snr(String snr) {
+    return 'SNR $snr dB';
+  }
+
+  @override
+  String get mcoimg_unsupportedTokenText => 'Оригинален текст';
+
+  @override
+  String get mcoimg_sendFailedRow => 'Не е изпратено';
+
+  @override
+  String get mcoimg_sendUnconfirmedRow => 'Не е потвърдено';
+
+  @override
+  String get mcoimg_toolSelect => 'Избор и преместване';
+
+  @override
+  String get mcoimg_toolPan => 'Премести изгледа';
+
+  @override
+  String get mcoimg_toolPath => 'Начупена линия';
+
+  @override
+  String get mcoimg_toolWave => 'Крива';
+
+  @override
+  String get mcoimg_strokeColor => 'Цвят на линията';
+
+  @override
+  String get mcoimg_fillColor => 'Цвят на запълването';
+
+  @override
+  String get mcoimg_noFill => 'Без запълване';
+
+  @override
+  String mcoimg_strokeWidthValue(int width) {
+    return 'Дебелина на линията $width';
+  }
+
+  @override
+  String get mcoimg_thinner => 'По-тънка линия';
+
+  @override
+  String get mcoimg_thicker => 'По-дебела линия';
+
+  @override
+  String get mcoimg_closedShape => 'Затворена фигура';
+
+  @override
+  String get mcoimg_finishPath => 'Завърши линията';
+
+  @override
+  String get mcoimg_layers => 'Слоеве';
+
+  @override
+  String get mcoimg_pixelLayer => 'Пикселен слой';
+
+  @override
+  String mcoimg_layerText(String text) {
+    return 'Текст: $text';
+  }
+
+  @override
+  String get mcoimg_layerGroup => 'Група';
+
+  @override
+  String get mcoimg_bringForward => 'Премести напред';
+
+  @override
+  String get mcoimg_sendBackward => 'Премести назад';
+
+  @override
+  String get mcoimg_showLayer => 'Покажи слоя';
+
+  @override
+  String get mcoimg_hideLayer => 'Скрий слоя';
+
+  @override
+  String get mcoimg_hiddenNotSent =>
+      'Скритите слоеве остават тук, но не се изпращат.';
+
+  @override
+  String get mcoimg_applyStyle => 'Използвай текущите цветове и дебелина';
+
+  @override
+  String get mcoimg_editText => 'Редактирай текста';
+
+  @override
+  String get mcoimg_deeperCurve => 'По-голяма извивка';
+
+  @override
+  String get mcoimg_shallowerCurve => 'По-малка извивка';
+
+  @override
+  String get mcoimg_flipCurve => 'Обърни извивката';
+
+  @override
+  String get mcoimg_zoomIn => 'Увеличи';
+
+  @override
+  String get mcoimg_zoomOut => 'Намали';
+
+  @override
+  String get mcoimg_fitToView => 'Покажи цялото';
+
+  @override
+  String get mcoimg_pixelGrid => 'Пикселна мрежа';
+
+  @override
+  String get mcoimg_customSize => 'Собствен размер';
+
+  @override
+  String get mcoimg_width => 'Ширина';
+
+  @override
+  String get mcoimg_height => 'Височина';
+
+  @override
+  String get mcoimg_sizeRange => 'от 1 до 256';
+
+  @override
+  String get mcoimg_apply => 'Приложи';
+
+  @override
+  String get mcoimg_pixelPresets => 'Рисунка с пиксели';
+
+  @override
+  String get mcoimg_vectorPresets => 'Фигури и текст';
+
+  @override
+  String mcoimg_paletteGrayscale(int colors) {
+    return 'Нюанси на сивото, $colors';
+  }
+
+  @override
+  String mcoimg_paletteDynamic(int colors) {
+    return 'Широк избор, $colors';
+  }
+
+  @override
+  String get mcoimg_paletteCurrent => 'Текуща палитра';
+
+  @override
+  String get mcoimg_paletteRemapNote =>
+      'Вече нарисуваните цветове се заменят с най-близкия цвят от новата палитра.';
+
+  @override
+  String get mcoimg_customColor => 'Собствен цвят';
+
+  @override
+  String get mcoimg_customColorRequested => 'Избран';
+
+  @override
+  String get mcoimg_customColorNearest => 'Най-близък в палитрата';
+
+  @override
+  String get mcoimg_red => 'Червен';
+
+  @override
+  String get mcoimg_green => 'Зелен';
+
+  @override
+  String get mcoimg_blue => 'Син';
+
+  @override
+  String get mcoimg_useColor => 'Използвай цвета';
+
+  @override
+  String mcoimg_colorSwatch(String hex) {
+    return 'Цвят $hex';
+  }
+
+  @override
+  String get mcoimg_transparent => 'Прозрачен';
+
+  @override
+  String get mcoimg_clearTitle => 'Да се изчисти ли платното?';
+
+  @override
+  String get mcoimg_clearMessage => 'Всичко нарисувано ще бъде премахнато.';
+
+  @override
+  String get mcoimg_discardTitle => 'Да се отхвърли ли тази рисунка?';
+
+  @override
+  String get mcoimg_discardMessage =>
+      'Промените в тази рисунка ще бъдат загубени.';
+
+  @override
+  String get mcoimg_discard => 'Отхвърли';
+
+  @override
+  String get mcoimg_tooManyColors =>
+      'Тази рисунка вече използва 64 цвята. Изберете цвят, който вече се използва.';
+
+  @override
+  String get mcoimg_noTransparentColor =>
+      'Всички цветове на тази палитра са в картинката, така че не е останал цвят за означаване на прозрачност.';
+
+  @override
+  String get mcoimg_transparencyDropped =>
+      'В тази палитра няма свободен цвят за прозрачност, затова прозрачните части вече са бели.';
+
+  @override
+  String get mcoimg_textUnsupported =>
+      'Този текст съдържа символи, които не могат да бъдат изпратени.';
+
+  @override
+  String mcoimg_fontSize(int size) {
+    return 'Размер на текста $size';
+  }
+
+  @override
+  String get mcoimg_textBoxFullWidth => 'Рамката стига до десния ръб';
+
+  @override
+  String mcoimg_textBoxWidth(int width) {
+    return 'Ширина на рамката $width';
+  }
+
+  @override
+  String get mcoimg_alignLeft => 'Вляво';
+
+  @override
+  String get mcoimg_alignCenter => 'В средата';
+
+  @override
+  String get mcoimg_alignRight => 'Вдясно';
+
+  @override
+  String get mcoimg_sizePending => 'Измерване на размера…';
+
+  @override
+  String mcoimg_sizeFits(String version, int bytes, int budget) {
+    return 'MCOimg $version · $bytes / $budget байта · побира се';
+  }
+
+  @override
+  String mcoimg_sizeOver(String version, int bytes, int budget, int over) {
+    return 'MCOimg $version · $bytes / $budget байта · $over над лимита';
+  }
+
+  @override
+  String mcoimg_canvasLabel(int width, int height) {
+    return 'Платно за рисуване, $width × $height';
+  }
+
+  @override
+  String get mcoimg_moreOptions => 'Още';
+
+  @override
+  String get mcoimg_textSheetTitle => 'Текст';
+
+  @override
+  String get mcoimg_importTooLarge =>
+      'Тази картинка е твърде голяма за внасяне';
+
+  @override
+  String get mcoimg_importCrop => 'Изрязване';
+
+  @override
+  String get mcoimg_cropAspectOriginal => 'Оригинал';
+
+  @override
+  String get mcoimg_cropAspectSquare => 'Квадрат';
+
+  @override
+  String get mcoimg_cropAspectFree => 'Свободно';
+
+  @override
+  String get mcoimg_cropReset => 'Нулирай изрязването';
+
+  @override
+  String get mcoimg_cropAreaLabel =>
+      'Област за изрязване. Плъзнете я, за да я преместите, или плъзнете ъгъл, за да промените размера.';
+
+  @override
+  String get mcoimg_importPreview => 'Преглед';
+
+  @override
+  String get mcoimg_importOriginal => 'Оригинал';
+
+  @override
+  String get mcoimg_importResult => 'Както ще бъде изпратено';
+
+  @override
+  String get mcoimg_importQuality => 'Размер и цветове';
+
+  @override
+  String get mcoimg_scaling => 'Мащабиране';
+
+  @override
+  String get mcoimg_scalingPixelArt => 'Пиксел арт';
+
+  @override
+  String get mcoimg_scalingPhoto => 'Снимка';
+
+  @override
+  String get mcoimg_scalingHelp =>
+      'Пиксел артът запазва острите ръбове и точните цветове. Снимката смесва съседните пиксели за по-плавни преходи.';
+
+  @override
+  String mcoimg_paletteColors(int count) {
+    return '$count цвята';
+  }
+
+  @override
+  String mcoimg_paletteGrays(int count) {
+    return '$count нюанса на сивото';
+  }
+
+  @override
+  String mcoimg_paletteExtended(int count) {
+    return '$count цвята, разширен набор';
+  }
+
+  @override
+  String get mcoimg_paletteExact =>
+      'Тази палитра съдържа всички цветове на картинката.';
+
+  @override
+  String get mcoimg_transparency => 'Прозрачност';
+
+  @override
+  String get mcoimg_transparencyHelp =>
+      'Пикселите на MCOimg са или напълно прозрачни, или плътни. Частично прозрачните пиксели стават прозрачни или се смесват с цвят на фона.';
+
+  @override
+  String get mcoimg_transparencyKeep => 'Запази прозрачността';
+
+  @override
+  String get mcoimg_transparencyFill => 'Запълни фона';
+
+  @override
+  String mcoimg_transparencyThreshold(int percent) {
+    return 'Прозрачно под $percent% непрозрачност';
+  }
+
+  @override
+  String get mcoimg_backgroundColor => 'Цвят на фона';
+
+  @override
+  String get mcoimg_colorWhite => 'Бял';
+
+  @override
+  String get mcoimg_colorLightGray => 'Светлосив';
+
+  @override
+  String get mcoimg_colorDarkGray => 'Тъмносив';
+
+  @override
+  String get mcoimg_colorBlack => 'Черен';
+
+  @override
+  String get mcoimg_colorRed => 'Червен';
+
+  @override
+  String get mcoimg_colorGreen => 'Зелен';
+
+  @override
+  String get mcoimg_colorBlue => 'Син';
+
+  @override
+  String get mcoimg_colorYellow => 'Жълт';
+
+  @override
+  String get mcoimg_bytesLabel => 'Байтове';
+
+  @override
+  String get mcoimg_format => 'Формат';
+
+  @override
+  String mcoimg_formatValue(String version, String transport) {
+    return 'MCOimg $version · $transport';
+  }
+
+  @override
+  String get mcoimg_updatingPreview => 'Обновяване на прегледа…';
+
+  @override
+  String get mcoimg_tryHarder => 'Опитай по-усилено';
+
+  @override
+  String get mcoimg_tryHarderHelp =>
+      'Търси по-дълго по-малко кодиране. Това може да отнеме време.';
+
+  @override
+  String get mcoimg_tryingHarder => 'Опитваме по-усилено…';
+
+  @override
+  String get mcoimg_tooBigTitle => 'Твърде голямо за изпращане';
+
+  @override
+  String mcoimg_tooBigBody(int over) {
+    return 'Надвишава лимита на един пакет с $over байта. Все още можете да го отворите в редактора и да го опростите или да изберете по-малък размер или палитра.';
+  }
+
+  @override
+  String get mcoimg_sendAsPhoto => 'Изпрати като снимка';
+
+  @override
+  String get mcoimg_optimizeToFit => 'Оптимизирай да се побере';
+
+  @override
+  String get mcoimg_optimizeToFitHelp =>
+      'Рисунката не се побира в един пакет. Изберете версия, която се побира. Нищо не се променя, докато не изберете.';
+
+  @override
+  String get mcoimg_optimizeToFitCurrent => 'Сега';
+
+  @override
+  String get mcoimg_fitExactPalette => 'Същите цветове, по-малка палитра';
+
+  @override
+  String mcoimg_fitPalette(String palette) {
+    return 'По-малко цветове: $palette';
+  }
+
+  @override
+  String mcoimg_fitSize(int width, int height) {
+    return 'По-малко: $width × $height';
+  }
+
+  @override
+  String mcoimg_fitSizeAndPalette(int width, int height, String palette) {
+    return '$width × $height, $palette';
+  }
+
+  @override
+  String get mcoimg_fitNone =>
+      'Няма по-малка версия, която да се побира. Опростете рисунката или използвайте по-малко цветове.';
+
+  @override
+  String get mcoimg_fitSearching => 'Търсене на версии, които се побират…';
+
+  @override
+  String get mcoimg_useThisVersion => 'Използвай тази версия';
+
+  @override
+  String mcoimg_sizeBody(String version, int bytes) {
+    return 'MCOimg $version · $bytes байта';
+  }
 }

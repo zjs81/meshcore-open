@@ -1678,11 +1678,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appSettings_showOnlineLinksSubtitle => '온라인 지도에 있는 노드 간 연결선을 표시';
 
   @override
-  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+  String get appSettings_useOnlineMapForPaths => '경로에 온라인 지도 사용';
 
   @override
   String get appSettings_useOnlineMapForPathsSubtitle =>
-      'Use repeater locations from the online map when reconstructing message paths';
+      '메시지 경로를 복원할 때 온라인 지도의 리피터 위치를 사용합니다';
 
   @override
   String get appSettings_timeFilter => '시간 필터';
@@ -2403,18 +2403,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bookmarks_remove => '북마크 삭제';
 
   @override
-  String get bookmarks_removeConfirmTitle => 'Remove Bookmark';
+  String get bookmarks_removeConfirmTitle => '북마크 제거';
 
   @override
-  String get bookmarks_removeConfirmMessage =>
-      'Remove this message from your bookmarks?';
+  String get bookmarks_removeConfirmMessage => '이 메시지를 북마크에서 제거할까요?';
 
   @override
-  String get bookmarks_removeSelectedConfirmTitle => 'Remove Bookmarks';
+  String get bookmarks_removeSelectedConfirmTitle => '북마크 제거';
 
   @override
   String bookmarks_removeSelectedConfirmMessage(int count) {
-    return 'Remove $count messages from your bookmarks?';
+    return '메시지 $count개를 북마크에서 제거할까요?';
   }
 
   @override
@@ -2553,15 +2552,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chat_resend => '다시 보내기';
 
   @override
-  String get chat_resendSelectedTitle => 'Resend messages?';
+  String get chat_resendSelectedTitle => '메시지를 다시 보낼까요?';
 
   @override
   String chat_resendSelectedConfirm(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Resend $count selected outgoing messages to this contact?',
-      one: 'Resend 1 selected outgoing message to this contact?',
+      other: '선택한 보낸 메시지 $count개를 이 연락처에 다시 보낼까요?',
+      one: '선택한 보낸 메시지 1개를 이 연락처에 다시 보낼까요?',
     );
     return '$_temp0';
   }
@@ -4892,53 +4891,51 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get neighbors_tabList => 'List';
+  String get neighbors_tabList => '목록';
 
   @override
-  String get neighbors_tabMap => 'Map';
+  String get neighbors_tabMap => '지도';
 
   @override
-  String get neighbors_discoverTooltip => 'Send discovery request';
+  String get neighbors_discoverTooltip => '탐색 요청 보내기';
 
   @override
-  String get neighbors_discoverySent =>
-      'Discovery request sent to the repeater.';
+  String get neighbors_discoverySent => '리피터에 탐색 요청을 보냈습니다.';
 
   @override
   String neighbors_discoveryFailed(String error) {
-    return 'Discovery failed: $error';
+    return '탐색 실패: $error';
   }
 
   @override
-  String get neighbors_eraseTooltip => 'Erase all neighbors';
+  String get neighbors_eraseTooltip => '모든 이웃 지우기';
 
   @override
   String get neighbors_eraseConfirm =>
-      'This removes every neighbor from the repeater. They will reappear as adverts are heard.';
+      '리피터에서 모든 이웃을 제거합니다. 광고(advert)를 수신하면 다시 나타납니다.';
 
   @override
-  String get neighbors_erased => 'All neighbors erased.';
+  String get neighbors_erased => '모든 이웃을 지웠습니다.';
 
   @override
   String neighbors_eraseFailed(String error) {
-    return 'Failed to erase neighbors: $error';
+    return '이웃 지우기 실패: $error';
   }
 
   @override
   String neighbors_fetchedOfTotal(int fetched, int total) {
-    return '$fetched of $total fetched';
+    return '$total개 중 $fetched개 가져옴';
   }
 
   @override
-  String get neighbors_retryRemaining => 'Retry remaining';
+  String get neighbors_retryRemaining => '나머지 다시 시도';
 
   @override
-  String get neighbors_mapNoNeighborLocations =>
-      'No neighbors have a location to map.';
+  String get neighbors_mapNoNeighborLocations => '지도에 표시할 위치가 있는 이웃이 없습니다.';
 
   @override
   String neighbors_mapHiddenWithoutLocation(int count) {
-    return '$count neighbors without location hidden.';
+    return '위치 정보가 없는 이웃 $count개를 숨겼습니다.';
   }
 
   @override
@@ -4957,8 +4954,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get channelPath_noHopDetails => '이 패키지에 대한 자세한 정보는 제공되지 않습니다.';
 
   @override
-  String get channelPath_loadingOnlineMap =>
-      'Loading repeater locations from the online map...';
+  String get channelPath_loadingOnlineMap => '온라인 지도에서 리피터 위치를 불러오는 중...';
 
   @override
   String get channelPath_messageDetails => '메시지 세부 정보';
@@ -7173,7 +7169,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String neighbors_durationDays(int days, int hours) {
-    return '${days}d ${hours}h';
+    return '$days일 $hours시간';
   }
 
   @override
@@ -8171,180 +8167,172 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get messageUrlImageLoadFailed => 'Unable to load image';
+  String get messageUrlImageLoadFailed => '이미지를 불러올 수 없습니다';
 
   @override
-  String get repeater_accessRegionsTitle => 'Access and regions';
+  String get repeater_accessRegionsTitle => '액세스 및 지역';
 
   @override
-  String get repeater_aclAdd => 'Add companion';
+  String get repeater_aclAdd => '컴패니언 추가';
 
   @override
-  String get repeater_aclAddAction => 'Add companion';
+  String get repeater_aclAddAction => '컴패니언 추가';
 
   @override
-  String get repeater_aclEmpty => 'No companions in the ACL';
+  String get repeater_aclEmpty => 'ACL에 컴패니언이 없습니다';
 
   @override
-  String get repeater_aclInvalidPubkey =>
-      'Enter the full public key (64 hex characters)';
+  String get repeater_aclInvalidPubkey => '공개 키를 전체 입력하세요(16진수 64자)';
 
   @override
   String repeater_aclLoadFailed(String error) {
-    return 'Could not load the ACL: $error';
+    return 'ACL을 불러오지 못했습니다: $error';
   }
 
   @override
-  String get repeater_aclLoadHint =>
-      'Tap refresh to load the ACL from the repeater';
+  String get repeater_aclLoadHint => '새로고침을 눌러 리피터에서 ACL을 불러오세요';
 
   @override
-  String get repeater_aclManualAdd => 'Add';
+  String get repeater_aclManualAdd => '추가';
 
   @override
-  String get repeater_aclManualEntry => 'Public key';
+  String get repeater_aclManualEntry => '공개 키';
 
   @override
-  String get repeater_aclManualEntryHelper =>
-      'Full public key in hex (64 characters)';
+  String get repeater_aclManualEntryHelper => '16진수 전체 공개 키(64자)';
 
   @override
-  String get repeater_aclNoCompanionsFound => 'No companions found';
+  String get repeater_aclNoCompanionsFound => '컴패니언을 찾을 수 없습니다';
 
   @override
-  String get repeater_aclRefresh => 'Refresh ACL';
+  String get repeater_aclRefresh => 'ACL 새로고침';
 
   @override
   String repeater_aclRemoveAction(String name) {
-    return 'Remove $name';
+    return '$name 제거';
   }
 
   @override
   String repeater_aclRemoveConfirmMessage(String name) {
-    return 'Remove $name from the ACL?';
+    return '$name을(를) ACL에서 제거할까요?';
   }
 
   @override
-  String get repeater_aclRemoveConfirmTitle => 'Remove from ACL';
+  String get repeater_aclRemoveConfirmTitle => 'ACL에서 제거';
 
   @override
-  String get repeater_aclRemoveTooltip => 'Remove from ACL';
+  String get repeater_aclRemoveTooltip => 'ACL에서 제거';
 
   @override
-  String get repeater_aclRole => 'Role';
+  String get repeater_aclRole => '역할';
 
   @override
-  String get repeater_aclRoleAdmin => 'Admin';
+  String get repeater_aclRoleAdmin => '관리자';
 
   @override
-  String get repeater_aclRoleGuest => 'Guest';
+  String get repeater_aclRoleGuest => '게스트';
 
   @override
-  String get repeater_aclRoleReadOnly => 'Read-only';
+  String get repeater_aclRoleReadOnly => '읽기 전용';
 
   @override
-  String get repeater_aclRoleReadWrite => 'Read-write';
+  String get repeater_aclRoleReadWrite => '읽기/쓰기';
 
   @override
-  String get repeater_aclScreenTitle => 'Access control list';
+  String get repeater_aclScreenTitle => '액세스 제어 목록';
 
   @override
-  String get repeater_aclSearch => 'Search companions';
+  String get repeater_aclSearch => '컴패니언 검색';
 
   @override
-  String get repeater_aclTileSubtitle =>
-      'Companions allowed to log in to this repeater';
+  String get repeater_aclTileSubtitle => '이 리피터에 로그인할 수 있는 컴패니언';
 
   @override
-  String get repeater_aclTitle => 'Access control';
+  String get repeater_aclTitle => '액세스 제어';
 
   @override
-  String get repeater_aclUnknownNode => 'Unknown node';
+  String get repeater_aclUnknownNode => '알 수 없는 노드';
 
   @override
-  String get repeater_cliCommandCopied => 'Command copied';
+  String get repeater_cliCommandCopied => '명령을 복사했습니다';
 
   @override
-  String get repeater_cliResendCommand => 'Resend command';
+  String get repeater_cliResendCommand => '명령 다시 보내기';
 
   @override
-  String get repeater_regionsAdd => 'Add region';
+  String get repeater_regionsAdd => '지역 추가';
 
   @override
-  String get repeater_regionsAddAction => 'Add region';
+  String get repeater_regionsAddAction => '지역 추가';
 
   @override
-  String get repeater_regionsDefault => 'Default region';
+  String get repeater_regionsDefault => '기본 지역';
 
   @override
-  String get repeater_regionsDefaultHelper =>
-      'Scope used for this repeater\'s own traffic';
+  String get repeater_regionsDefaultHelper => '이 리피터 자체 트래픽에 사용하는 범위';
 
   @override
-  String get repeater_regionsDefaultNone => 'None';
+  String get repeater_regionsDefaultNone => '없음';
 
   @override
-  String get repeater_regionsEmpty => 'No regions defined';
+  String get repeater_regionsEmpty => '정의된 지역이 없습니다';
 
   @override
-  String get repeater_regionsFloodAllowed => 'Flood allowed';
+  String get repeater_regionsFloodAllowed => '플러드 허용';
 
   @override
-  String get repeater_regionsFloodAllowTooltip => 'Allow flooding';
+  String get repeater_regionsFloodAllowTooltip => '플러딩 허용';
 
   @override
-  String get repeater_regionsFloodDenied => 'Flood denied';
+  String get repeater_regionsFloodDenied => '플러드 거부';
 
   @override
-  String get repeater_regionsFloodDenyTooltip => 'Deny flooding';
+  String get repeater_regionsFloodDenyTooltip => '플러딩 거부';
 
   @override
-  String get repeater_regionsHome => 'Home region';
+  String get repeater_regionsHome => '홈 지역';
 
   @override
-  String get repeater_regionsHomeHelper =>
-      'Where this repeater sits in the region tree';
+  String get repeater_regionsHomeHelper => '지역 트리에서 이 리피터가 속한 위치';
 
   @override
   String repeater_regionsLoadFailed(String error) {
-    return 'Could not load regions: $error';
+    return '지역을 불러오지 못했습니다: $error';
   }
 
   @override
-  String get repeater_regionsLoadHint =>
-      'Tap refresh to load regions from the repeater';
+  String get repeater_regionsLoadHint => '새로고침을 눌러 리피터에서 지역을 불러오세요';
 
   @override
-  String get repeater_regionsRefresh => 'Refresh regions';
+  String get repeater_regionsRefresh => '지역 새로고침';
 
   @override
   String repeater_regionsRemoveAction(String name) {
-    return 'Remove $name';
+    return '$name 제거';
   }
 
   @override
   String repeater_regionsRemoveConfirmMessage(String name) {
-    return 'Remove $name from the repeater?';
+    return '$name을(를) 리피터에서 제거할까요?';
   }
 
   @override
-  String get repeater_regionsRemoveConfirmTitle => 'Remove region';
+  String get repeater_regionsRemoveConfirmTitle => '지역 제거';
 
   @override
-  String get repeater_regionsRemoveTooltip => 'Remove region';
+  String get repeater_regionsRemoveTooltip => '지역 제거';
 
   @override
-  String get repeater_regionsScreenTitle => 'Repeater regions';
+  String get repeater_regionsScreenTitle => '리피터 지역';
 
   @override
-  String get repeater_regionsTileSubtitle =>
-      'Flood regions and home region for this repeater';
+  String get repeater_regionsTileSubtitle => '이 리피터의 플러드 지역과 홈 지역';
 
   @override
-  String get repeater_regionsTitle => 'Regions';
+  String get repeater_regionsTitle => '지역';
 
   @override
-  String get repeater_regionsWildcard => 'Unscoped (*)';
+  String get repeater_regionsWildcard => '범위 없음 (*)';
 
   @override
   String get repeater_startOta => 'OTA 시작';
@@ -8735,4 +8723,669 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get repeaterInfo_operatorInfoNotSet => '설정 안 됨';
+
+  @override
+  String get mcoimg_drawAction => '이미지 그리기 (MCOimg)';
+
+  @override
+  String get mcoimg_received => '이미지를 받았습니다';
+
+  @override
+  String get mcoimg_cannotSend => 'MCOimg가 패킷 1개에 들어가지 않습니다';
+
+  @override
+  String get mcoimg_saved => '이미지를 저장했습니다';
+
+  @override
+  String get mcoimg_startTitle => '그림 보내기';
+
+  @override
+  String get mcoimg_drawNew => '새 MCOimg 그리기';
+
+  @override
+  String get mcoimg_drawShapes => '도형과 글자로 그리기';
+
+  @override
+  String get mcoimg_importPicture => '사진 가져오기';
+
+  @override
+  String get mcoimg_couldNotReadImage => '그 이미지를 읽을 수 없습니다';
+
+  @override
+  String mcoimg_versionSizeChoice(String version, int bytes) {
+    return '$version (${bytes}B)';
+  }
+
+  @override
+  String get mcoimg_importTitle => '이미지 가져오기';
+
+  @override
+  String get mcoimg_size => '크기';
+
+  @override
+  String get mcoimg_palette => '팔레트';
+
+  @override
+  String get mcoimg_paletteMonochrome => '흑백';
+
+  @override
+  String mcoimg_paletteMaster(int colors) {
+    return 'Master $colors';
+  }
+
+  @override
+  String get mcoimg_dither => '디더링';
+
+  @override
+  String mcoimg_dimensions(int width, int height) {
+    return '$width × $height';
+  }
+
+  @override
+  String mcoimg_usingProfileToFit(String profile, int width, int height) {
+    return '패킷 1개에 맞추려고 $profile, $width × $height 사용';
+  }
+
+  @override
+  String mcoimg_encodingSummary(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget바이트 · 패킷 1개';
+  }
+
+  @override
+  String mcoimg_encodingSummaryDoesNotFit(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget바이트 · 패킷 1개 · 들어가지 않음';
+  }
+
+  @override
+  String get mcoimg_useInEditor => '편집기에서 사용';
+
+  @override
+  String get mcoimg_transportChannelData => '채널 데이터';
+
+  @override
+  String get mcoimg_transportChannelText => '채널 텍스트';
+
+  @override
+  String get mcoimg_transportDirectMessage => '다이렉트 메시지';
+
+  @override
+  String get mcoimg_sendTitle => 'MCOimg 보내기';
+
+  @override
+  String mcoimg_formatLabel(String version) {
+    return 'MCOimg $version';
+  }
+
+  @override
+  String mcoimg_bytesUsed(int bytes, int budget) {
+    return '$bytes / $budget바이트';
+  }
+
+  @override
+  String get mcoimg_airtime => '방송 시간';
+
+  @override
+  String get mcoimg_airtimeUnknown => '알 수 없음';
+
+  @override
+  String get mcoimg_conversionWarning =>
+      '이 인코딩은 그림을 변환합니다. 색상이나 편집 가능 여부가 달라질 수 있습니다.';
+
+  @override
+  String get mcoimg_doesNotFit => '들어가지 않음';
+
+  @override
+  String get mcoimg_saveAsPng => 'PNG로 저장';
+
+  @override
+  String get mcoimg_copyPayload => '페이로드 복사';
+
+  @override
+  String get mcoimg_payloadCopied => '이미지 페이로드를 복사했습니다';
+
+  @override
+  String get mcoimg_unsupportedFormat => '지원하지 않는 이미지 형식';
+
+  @override
+  String get mcoimg_decodeFailed => '이 이미지를 표시할 수 없습니다';
+
+  @override
+  String get mcoimg_editorTitle => 'MCOimg 그리기';
+
+  @override
+  String get mcoimg_textTitle => '텍스트';
+
+  @override
+  String get mcoimg_textHint => '그릴 텍스트';
+
+  @override
+  String get mcoimg_canvasSize => '캔버스 크기';
+
+  @override
+  String get mcoimg_previewAndSend => '미리보기 및 보내기';
+
+  @override
+  String get mcoimg_toolPencil => '연필';
+
+  @override
+  String get mcoimg_toolEraser => '지우개';
+
+  @override
+  String get mcoimg_toolFill => '채우기';
+
+  @override
+  String get mcoimg_toolPickColor => '색상 선택';
+
+  @override
+  String get mcoimg_toolDot => '점';
+
+  @override
+  String get mcoimg_toolLine => '선';
+
+  @override
+  String get mcoimg_toolRectangle => '사각형';
+
+  @override
+  String get mcoimg_toolEllipse => '타원';
+
+  @override
+  String get mcoimg_redo => '다시 실행';
+
+  @override
+  String mcoimg_bytesOver(int bytes) {
+    return '$bytes바이트 초과';
+  }
+
+  @override
+  String get mcoimg_airtimeOnePacket => '예상 방송 시간(패킷 1개, 이 무전기)';
+
+  @override
+  String get mcoimg_encoding => '인코딩 중…';
+
+  @override
+  String get mcoimg_compressingFurther => '더 작은 인코딩을 찾는 중입니다. 지금 보낼 수도 있습니다.';
+
+  @override
+  String get mcoimg_senderNameUnknown => '무전기 이름을 알게 되면 보낼 수 있습니다.';
+
+  @override
+  String get mcoimg_radioDisconnected => '이 이미지를 보내려면 무전기를 연결하세요.';
+
+  @override
+  String get mcoimg_previewFailed => '이 인코딩은 올바르게 복원되지 않아 보낼 수 없습니다.';
+
+  @override
+  String get mcoimg_encodeFailed => '이 그림을 인코딩할 수 없습니다. 색상이나 글자를 줄여 보세요.';
+
+  @override
+  String get mcoimg_flattenToV3 => 'v3로 평면화(편집 불가, 글자가 픽셀이 됨)';
+
+  @override
+  String get mcoimg_flattenWarning => '선, 도형, 글자가 픽셀이 되며 받는 쪽에서 편집할 수 없습니다.';
+
+  @override
+  String get mcoimg_keepEditing => '계속 편집';
+
+  @override
+  String get mcoimg_sendFailed => '이미지가 전송되지 않았습니다. 그림은 그대로 남아 있습니다.';
+
+  @override
+  String get mcoimg_sendUnconfirmed =>
+      '무전기가 확인하지 않아 전송되지 않았을 수 있습니다. 그림은 그대로 남아 있습니다.';
+
+  @override
+  String get mcoimg_sendNoLongerFits =>
+      '이미지가 더 이상 패킷 1개에 들어가지 않습니다. 그림은 그대로 남아 있습니다.';
+
+  @override
+  String get mcoimg_sendConnectionChanged => '연결이 바뀌었습니다. 미리보기를 확인하고 다시 보내세요.';
+
+  @override
+  String get mcoimg_imagePreview => '이미지';
+
+  @override
+  String mcoimg_snr(String snr) {
+    return 'SNR $snr dB';
+  }
+
+  @override
+  String get mcoimg_unsupportedTokenText => '원본 텍스트';
+
+  @override
+  String get mcoimg_sendFailedRow => '전송 안 됨';
+
+  @override
+  String get mcoimg_sendUnconfirmedRow => '확인 안 됨';
+
+  @override
+  String get mcoimg_toolSelect => '선택 및 이동';
+
+  @override
+  String get mcoimg_toolPan => '보기 이동';
+
+  @override
+  String get mcoimg_toolPath => '경로';
+
+  @override
+  String get mcoimg_toolWave => '곡선';
+
+  @override
+  String get mcoimg_strokeColor => '선 색상';
+
+  @override
+  String get mcoimg_fillColor => '채우기 색상';
+
+  @override
+  String get mcoimg_noFill => '채우기 없음';
+
+  @override
+  String mcoimg_strokeWidthValue(int width) {
+    return '선 두께 $width';
+  }
+
+  @override
+  String get mcoimg_thinner => '선을 가늘게';
+
+  @override
+  String get mcoimg_thicker => '선을 굵게';
+
+  @override
+  String get mcoimg_closedShape => '닫힌 도형';
+
+  @override
+  String get mcoimg_finishPath => '경로 완료';
+
+  @override
+  String get mcoimg_layers => '레이어';
+
+  @override
+  String get mcoimg_pixelLayer => '픽셀 레이어';
+
+  @override
+  String mcoimg_layerText(String text) {
+    return '텍스트: $text';
+  }
+
+  @override
+  String get mcoimg_layerGroup => '그룹';
+
+  @override
+  String get mcoimg_bringForward => '앞으로 가져오기';
+
+  @override
+  String get mcoimg_sendBackward => '뒤로 보내기';
+
+  @override
+  String get mcoimg_showLayer => '레이어 표시';
+
+  @override
+  String get mcoimg_hideLayer => '레이어 숨기기';
+
+  @override
+  String get mcoimg_hiddenNotSent => '숨긴 레이어는 여기에 남아 있지만 전송되지 않습니다.';
+
+  @override
+  String get mcoimg_applyStyle => '현재 색상과 두께 적용';
+
+  @override
+  String get mcoimg_editText => '텍스트 편집';
+
+  @override
+  String get mcoimg_deeperCurve => '곡선을 더 휘게';
+
+  @override
+  String get mcoimg_shallowerCurve => '곡선을 덜 휘게';
+
+  @override
+  String get mcoimg_flipCurve => '곡선 뒤집기';
+
+  @override
+  String get mcoimg_zoomIn => '확대';
+
+  @override
+  String get mcoimg_zoomOut => '축소';
+
+  @override
+  String get mcoimg_fitToView => '화면에 맞추기';
+
+  @override
+  String get mcoimg_pixelGrid => '픽셀 격자';
+
+  @override
+  String get mcoimg_customSize => '사용자 지정 크기';
+
+  @override
+  String get mcoimg_width => '너비';
+
+  @override
+  String get mcoimg_height => '높이';
+
+  @override
+  String get mcoimg_sizeRange => '1~256';
+
+  @override
+  String get mcoimg_apply => '적용';
+
+  @override
+  String get mcoimg_pixelPresets => '픽셀 그림';
+
+  @override
+  String get mcoimg_vectorPresets => '도형과 글자';
+
+  @override
+  String mcoimg_paletteGrayscale(int colors) {
+    return '그레이스케일 $colors';
+  }
+
+  @override
+  String mcoimg_paletteDynamic(int colors) {
+    return '넓은 범위 $colors';
+  }
+
+  @override
+  String get mcoimg_paletteCurrent => '현재 팔레트';
+
+  @override
+  String get mcoimg_paletteRemapNote => '이미 그린 색상은 새 팔레트에서 가장 가까운 색으로 바뀝니다.';
+
+  @override
+  String get mcoimg_customColor => '사용자 지정 색상';
+
+  @override
+  String get mcoimg_customColorRequested => '지정한 색상';
+
+  @override
+  String get mcoimg_customColorNearest => '팔레트에서 가장 가까운 색';
+
+  @override
+  String get mcoimg_red => '빨강';
+
+  @override
+  String get mcoimg_green => '초록';
+
+  @override
+  String get mcoimg_blue => '파랑';
+
+  @override
+  String get mcoimg_useColor => '이 색상 사용';
+
+  @override
+  String mcoimg_colorSwatch(String hex) {
+    return '색상 $hex';
+  }
+
+  @override
+  String get mcoimg_transparent => '투명';
+
+  @override
+  String get mcoimg_clearTitle => '캔버스를 지울까요?';
+
+  @override
+  String get mcoimg_clearMessage => '그린 내용이 모두 삭제됩니다.';
+
+  @override
+  String get mcoimg_discardTitle => '이 그림을 버릴까요?';
+
+  @override
+  String get mcoimg_discardMessage => '이 그림에 대한 변경 내용이 사라집니다.';
+
+  @override
+  String get mcoimg_discard => '버리기';
+
+  @override
+  String get mcoimg_tooManyColors =>
+      '이 그림은 이미 64가지 색상을 사용합니다. 이미 사용 중인 색상을 선택하세요.';
+
+  @override
+  String get mcoimg_noTransparentColor =>
+      '이 팔레트의 모든 색상이 그림에 사용되어 투명으로 쓸 색상이 남아 있지 않습니다.';
+
+  @override
+  String get mcoimg_transparencyDropped =>
+      '이 팔레트에는 투명용으로 남는 색상이 없어 투명했던 부분이 흰색으로 바뀌었습니다.';
+
+  @override
+  String get mcoimg_textUnsupported => '이 텍스트에는 보낼 수 없는 문자가 있습니다.';
+
+  @override
+  String mcoimg_fontSize(int size) {
+    return '글자 크기 $size';
+  }
+
+  @override
+  String get mcoimg_textBoxFullWidth => '상자를 오른쪽 끝까지';
+
+  @override
+  String mcoimg_textBoxWidth(int width) {
+    return '상자 너비 $width';
+  }
+
+  @override
+  String get mcoimg_alignLeft => '왼쪽';
+
+  @override
+  String get mcoimg_alignCenter => '가운데';
+
+  @override
+  String get mcoimg_alignRight => '오른쪽';
+
+  @override
+  String get mcoimg_sizePending => '크기 측정 중…';
+
+  @override
+  String mcoimg_sizeFits(String version, int bytes, int budget) {
+    return 'MCOimg $version · $bytes / $budget바이트 · 들어감';
+  }
+
+  @override
+  String mcoimg_sizeOver(String version, int bytes, int budget, int over) {
+    return 'MCOimg $version · $bytes / $budget바이트 · $over 초과';
+  }
+
+  @override
+  String mcoimg_canvasLabel(int width, int height) {
+    return '그리기 캔버스, $width × $height';
+  }
+
+  @override
+  String get mcoimg_moreOptions => '더 보기';
+
+  @override
+  String get mcoimg_textSheetTitle => '텍스트';
+
+  @override
+  String get mcoimg_importTooLarge => '그 사진은 너무 커서 가져올 수 없습니다';
+
+  @override
+  String get mcoimg_importCrop => '자르기';
+
+  @override
+  String get mcoimg_cropAspectOriginal => '원본';
+
+  @override
+  String get mcoimg_cropAspectSquare => '정사각형';
+
+  @override
+  String get mcoimg_cropAspectFree => '자유';
+
+  @override
+  String get mcoimg_cropReset => '자르기 초기화';
+
+  @override
+  String get mcoimg_cropAreaLabel =>
+      '자르기 영역. 드래그하여 이동하거나 모서리를 드래그하여 크기를 조절하세요.';
+
+  @override
+  String get mcoimg_importPreview => '미리보기';
+
+  @override
+  String get mcoimg_importOriginal => '원본';
+
+  @override
+  String get mcoimg_importResult => '전송 결과';
+
+  @override
+  String get mcoimg_importQuality => '크기와 색상';
+
+  @override
+  String get mcoimg_scaling => '크기 조정 방식';
+
+  @override
+  String get mcoimg_scalingPixelArt => '픽셀 아트';
+
+  @override
+  String get mcoimg_scalingPhoto => '사진';
+
+  @override
+  String get mcoimg_scalingHelp =>
+      '픽셀 아트는 선명한 가장자리와 정확한 색상을 유지합니다. 사진은 이웃한 픽셀을 섞어 더 부드러운 음영을 만듭니다.';
+
+  @override
+  String mcoimg_paletteColors(int count) {
+    return '$count색';
+  }
+
+  @override
+  String mcoimg_paletteGrays(int count) {
+    return '회색 $count단계';
+  }
+
+  @override
+  String mcoimg_paletteExtended(int count) {
+    return '$count색(확장 세트)';
+  }
+
+  @override
+  String get mcoimg_paletteExact => '이 팔레트에는 사진의 모든 색상이 들어 있습니다.';
+
+  @override
+  String get mcoimg_transparency => '투명도';
+
+  @override
+  String get mcoimg_transparencyHelp =>
+      'MCOimg 픽셀은 완전히 투명하거나 불투명합니다. 반투명 픽셀은 투명해지거나 배경색과 섞입니다.';
+
+  @override
+  String get mcoimg_transparencyKeep => '투명 유지';
+
+  @override
+  String get mcoimg_transparencyFill => '배경 채우기';
+
+  @override
+  String mcoimg_transparencyThreshold(int percent) {
+    return '불투명도 $percent% 미만은 투명';
+  }
+
+  @override
+  String get mcoimg_backgroundColor => '배경색';
+
+  @override
+  String get mcoimg_colorWhite => '흰색';
+
+  @override
+  String get mcoimg_colorLightGray => '밝은 회색';
+
+  @override
+  String get mcoimg_colorDarkGray => '어두운 회색';
+
+  @override
+  String get mcoimg_colorBlack => '검정';
+
+  @override
+  String get mcoimg_colorRed => '빨강';
+
+  @override
+  String get mcoimg_colorGreen => '초록';
+
+  @override
+  String get mcoimg_colorBlue => '파랑';
+
+  @override
+  String get mcoimg_colorYellow => '노랑';
+
+  @override
+  String get mcoimg_bytesLabel => '바이트';
+
+  @override
+  String get mcoimg_format => '형식';
+
+  @override
+  String mcoimg_formatValue(String version, String transport) {
+    return 'MCOimg $version · $transport';
+  }
+
+  @override
+  String get mcoimg_updatingPreview => '미리보기 업데이트 중…';
+
+  @override
+  String get mcoimg_tryHarder => '더 시도하기';
+
+  @override
+  String get mcoimg_tryHarderHelp => '더 작은 인코딩을 더 오래 찾습니다. 시간이 걸릴 수 있습니다.';
+
+  @override
+  String get mcoimg_tryingHarder => '더 시도하는 중…';
+
+  @override
+  String get mcoimg_tooBigTitle => '그대로는 너무 커서 보낼 수 없습니다';
+
+  @override
+  String mcoimg_tooBigBody(int over) {
+    return '패킷 1개 한도를 $over바이트 초과했습니다. 편집기에서 열어 단순하게 만들거나 더 작은 크기나 팔레트를 선택하세요.';
+  }
+
+  @override
+  String get mcoimg_sendAsPhoto => '대신 사진으로 보내기';
+
+  @override
+  String get mcoimg_optimizeToFit => '맞게 최적화';
+
+  @override
+  String get mcoimg_optimizeToFitHelp =>
+      '이 그림은 패킷 1개에 들어가지 않습니다. 들어가는 버전을 선택하세요. 선택하기 전에는 아무것도 바뀌지 않습니다.';
+
+  @override
+  String get mcoimg_optimizeToFitCurrent => '현재';
+
+  @override
+  String get mcoimg_fitExactPalette => '같은 색상, 더 작은 팔레트';
+
+  @override
+  String mcoimg_fitPalette(String palette) {
+    return '색상 줄이기: $palette';
+  }
+
+  @override
+  String mcoimg_fitSize(int width, int height) {
+    return '더 작게: $width × $height';
+  }
+
+  @override
+  String mcoimg_fitSizeAndPalette(int width, int height, String palette) {
+    return '$width × $height, $palette';
+  }
+
+  @override
+  String get mcoimg_fitNone => '들어가는 더 작은 버전이 없습니다. 그림을 단순하게 하거나 색상을 줄이세요.';
+
+  @override
+  String get mcoimg_fitSearching => '들어가는 버전을 찾는 중…';
+
+  @override
+  String get mcoimg_useThisVersion => '이 버전 사용';
+
+  @override
+  String mcoimg_sizeBody(String version, int bytes) {
+    return 'MCOimg $version · $bytes바이트';
+  }
 }

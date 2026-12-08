@@ -1764,11 +1764,11 @@ class AppLocalizationsSk extends AppLocalizations {
       'Zobrazí spojovacie čiary medzi uzlami z online mapy';
 
   @override
-  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+  String get appSettings_useOnlineMapForPaths => 'Použiť online mapu pre trasy';
 
   @override
   String get appSettings_useOnlineMapForPathsSubtitle =>
-      'Use repeater locations from the online map when reconstructing message paths';
+      'Pri rekonštrukcii trás správ použiť polohy opakovačov z online mapy';
 
   @override
   String get appSettings_timeFilter => 'Časový filter';
@@ -2514,18 +2514,18 @@ class AppLocalizationsSk extends AppLocalizations {
   String get bookmarks_remove => 'Odstrániť záložku';
 
   @override
-  String get bookmarks_removeConfirmTitle => 'Remove Bookmark';
+  String get bookmarks_removeConfirmTitle => 'Odstrániť záložku';
 
   @override
   String get bookmarks_removeConfirmMessage =>
-      'Remove this message from your bookmarks?';
+      'Odstrániť túto správu zo záložiek?';
 
   @override
-  String get bookmarks_removeSelectedConfirmTitle => 'Remove Bookmarks';
+  String get bookmarks_removeSelectedConfirmTitle => 'Odstrániť záložky';
 
   @override
   String bookmarks_removeSelectedConfirmMessage(int count) {
-    return 'Remove $count messages from your bookmarks?';
+    return 'Odstrániť $count správ zo záložiek?';
   }
 
   @override
@@ -2678,15 +2678,19 @@ class AppLocalizationsSk extends AppLocalizations {
   String get chat_resend => 'Odoslať znova';
 
   @override
-  String get chat_resendSelectedTitle => 'Resend messages?';
+  String get chat_resendSelectedTitle => 'Odoslať správy znova?';
 
   @override
   String chat_resendSelectedConfirm(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Resend $count selected outgoing messages to this contact?',
-      one: 'Resend 1 selected outgoing message to this contact?',
+      other:
+          'Odoslať znova $count vybraných odchádzajúcich správ tomuto kontaktu?',
+      many:
+          'Odoslať znova $count vybranej odchádzajúcej správy tomuto kontaktu?',
+      few: 'Odoslať znova $count vybrané odchádzajúce správy tomuto kontaktu?',
+      one: 'Odoslať znova 1 vybranú odchádzajúcu správu tomuto kontaktu?',
     );
     return '$_temp0';
   }
@@ -5133,53 +5137,53 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get neighbors_tabList => 'List';
+  String get neighbors_tabList => 'Zoznam';
 
   @override
-  String get neighbors_tabMap => 'Map';
+  String get neighbors_tabMap => 'Mapa';
 
   @override
-  String get neighbors_discoverTooltip => 'Send discovery request';
+  String get neighbors_discoverTooltip => 'Odoslať žiadosť o vyhľadanie';
 
   @override
   String get neighbors_discoverySent =>
-      'Discovery request sent to the repeater.';
+      'Žiadosť o vyhľadanie bola odoslaná opakovaču.';
 
   @override
   String neighbors_discoveryFailed(String error) {
-    return 'Discovery failed: $error';
+    return 'Vyhľadávanie zlyhalo: $error';
   }
 
   @override
-  String get neighbors_eraseTooltip => 'Erase all neighbors';
+  String get neighbors_eraseTooltip => 'Vymazať všetkých susedov';
 
   @override
   String get neighbors_eraseConfirm =>
-      'This removes every neighbor from the repeater. They will reappear as adverts are heard.';
+      'Týmto sa z opakovača odstránia všetci susedia. Znova sa objavia, keď sa zachytia ich oznamy.';
 
   @override
-  String get neighbors_erased => 'All neighbors erased.';
+  String get neighbors_erased => 'Všetci susedia boli vymazaní.';
 
   @override
   String neighbors_eraseFailed(String error) {
-    return 'Failed to erase neighbors: $error';
+    return 'Nepodarilo sa vymazať susedov: $error';
   }
 
   @override
   String neighbors_fetchedOfTotal(int fetched, int total) {
-    return '$fetched of $total fetched';
+    return 'Načítané $fetched z $total';
   }
 
   @override
-  String get neighbors_retryRemaining => 'Retry remaining';
+  String get neighbors_retryRemaining => 'Skúsiť znova zvyšok';
 
   @override
   String get neighbors_mapNoNeighborLocations =>
-      'No neighbors have a location to map.';
+      'Žiadny sused nemá polohu, ktorú by bolo možné zobraziť na mape.';
 
   @override
   String neighbors_mapHiddenWithoutLocation(int count) {
-    return '$count neighbors without location hidden.';
+    return 'Susedia bez polohy ($count) sú skrytí.';
   }
 
   @override
@@ -5200,7 +5204,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get channelPath_loadingOnlineMap =>
-      'Loading repeater locations from the online map...';
+      'Načítavajú sa polohy opakovačov z online mapy...';
 
   @override
   String get channelPath_messageDetails => 'Podrobnosti o zprávach';
@@ -7495,7 +7499,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String neighbors_durationDays(int days, int hours) {
-    return '${days}d ${hours}h';
+    return '$days d $hours h';
   }
 
   @override
@@ -8536,180 +8540,180 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get messageUrlImageLoadFailed => 'Unable to load image';
+  String get messageUrlImageLoadFailed => 'Obrázok sa nepodarilo načítať';
 
   @override
-  String get repeater_accessRegionsTitle => 'Access and regions';
+  String get repeater_accessRegionsTitle => 'Prístup a regióny';
 
   @override
-  String get repeater_aclAdd => 'Add companion';
+  String get repeater_aclAdd => 'Pridať spoločníka';
 
   @override
-  String get repeater_aclAddAction => 'Add companion';
+  String get repeater_aclAddAction => 'Pridať spoločníka';
 
   @override
-  String get repeater_aclEmpty => 'No companions in the ACL';
+  String get repeater_aclEmpty => 'V zozname ACL nie sú žiadni spoloční';
 
   @override
   String get repeater_aclInvalidPubkey =>
-      'Enter the full public key (64 hex characters)';
+      'Zadajte celý verejný kľúč (64 hexadecimálnych znakov)';
 
   @override
   String repeater_aclLoadFailed(String error) {
-    return 'Could not load the ACL: $error';
+    return 'Zoznam ACL sa nepodarilo načítať: $error';
   }
 
   @override
   String get repeater_aclLoadHint =>
-      'Tap refresh to load the ACL from the repeater';
+      'Ťuknutím na obnoviť načítate zoznam ACL z opakovača';
 
   @override
-  String get repeater_aclManualAdd => 'Add';
+  String get repeater_aclManualAdd => 'Pridať';
 
   @override
-  String get repeater_aclManualEntry => 'Public key';
+  String get repeater_aclManualEntry => 'Verejný kľúč';
 
   @override
   String get repeater_aclManualEntryHelper =>
-      'Full public key in hex (64 characters)';
+      'Celý verejný kľúč v hexadecimálnom tvare (64 znakov)';
 
   @override
-  String get repeater_aclNoCompanionsFound => 'No companions found';
+  String get repeater_aclNoCompanionsFound => 'Nenašli sa žiadni spoloční';
 
   @override
-  String get repeater_aclRefresh => 'Refresh ACL';
+  String get repeater_aclRefresh => 'Obnoviť ACL';
 
   @override
   String repeater_aclRemoveAction(String name) {
-    return 'Remove $name';
+    return 'Odstrániť $name';
   }
 
   @override
   String repeater_aclRemoveConfirmMessage(String name) {
-    return 'Remove $name from the ACL?';
+    return 'Odstrániť $name zo zoznamu ACL?';
   }
 
   @override
-  String get repeater_aclRemoveConfirmTitle => 'Remove from ACL';
+  String get repeater_aclRemoveConfirmTitle => 'Odstrániť zo zoznamu ACL';
 
   @override
-  String get repeater_aclRemoveTooltip => 'Remove from ACL';
+  String get repeater_aclRemoveTooltip => 'Odstrániť zo zoznamu ACL';
 
   @override
-  String get repeater_aclRole => 'Role';
+  String get repeater_aclRole => 'Rola';
 
   @override
-  String get repeater_aclRoleAdmin => 'Admin';
+  String get repeater_aclRoleAdmin => 'Správca';
 
   @override
-  String get repeater_aclRoleGuest => 'Guest';
+  String get repeater_aclRoleGuest => 'Hosť';
 
   @override
-  String get repeater_aclRoleReadOnly => 'Read-only';
+  String get repeater_aclRoleReadOnly => 'Iba na čítanie';
 
   @override
-  String get repeater_aclRoleReadWrite => 'Read-write';
+  String get repeater_aclRoleReadWrite => 'Čítanie a zápis';
 
   @override
-  String get repeater_aclScreenTitle => 'Access control list';
+  String get repeater_aclScreenTitle => 'Zoznam riadenia prístupu';
 
   @override
-  String get repeater_aclSearch => 'Search companions';
+  String get repeater_aclSearch => 'Hľadať spoločníkov';
 
   @override
   String get repeater_aclTileSubtitle =>
-      'Companions allowed to log in to this repeater';
+      'Spoloční, ktorí sa môžu prihlásiť k tomuto opakovaču';
 
   @override
-  String get repeater_aclTitle => 'Access control';
+  String get repeater_aclTitle => 'Riadenie prístupu';
 
   @override
-  String get repeater_aclUnknownNode => 'Unknown node';
+  String get repeater_aclUnknownNode => 'Neznámy uzol';
 
   @override
-  String get repeater_cliCommandCopied => 'Command copied';
+  String get repeater_cliCommandCopied => 'Príkaz bol skopírovaný';
 
   @override
-  String get repeater_cliResendCommand => 'Resend command';
+  String get repeater_cliResendCommand => 'Odoslať príkaz znova';
 
   @override
-  String get repeater_regionsAdd => 'Add region';
+  String get repeater_regionsAdd => 'Pridať región';
 
   @override
-  String get repeater_regionsAddAction => 'Add region';
+  String get repeater_regionsAddAction => 'Pridať región';
 
   @override
-  String get repeater_regionsDefault => 'Default region';
+  String get repeater_regionsDefault => 'Predvolený región';
 
   @override
   String get repeater_regionsDefaultHelper =>
-      'Scope used for this repeater\'s own traffic';
+      'Rozsah používaný pre vlastnú prevádzku tohto opakovača';
 
   @override
-  String get repeater_regionsDefaultNone => 'None';
+  String get repeater_regionsDefaultNone => 'Žiadny';
 
   @override
-  String get repeater_regionsEmpty => 'No regions defined';
+  String get repeater_regionsEmpty => 'Nie sú definované žiadne regióny';
 
   @override
-  String get repeater_regionsFloodAllowed => 'Flood allowed';
+  String get repeater_regionsFloodAllowed => 'Flood povolený';
 
   @override
-  String get repeater_regionsFloodAllowTooltip => 'Allow flooding';
+  String get repeater_regionsFloodAllowTooltip => 'Povoliť flood';
 
   @override
-  String get repeater_regionsFloodDenied => 'Flood denied';
+  String get repeater_regionsFloodDenied => 'Flood zakázaný';
 
   @override
-  String get repeater_regionsFloodDenyTooltip => 'Deny flooding';
+  String get repeater_regionsFloodDenyTooltip => 'Zakázať flood';
 
   @override
-  String get repeater_regionsHome => 'Home region';
+  String get repeater_regionsHome => 'Domovský región';
 
   @override
   String get repeater_regionsHomeHelper =>
-      'Where this repeater sits in the region tree';
+      'Miesto tohto opakovača v strome regiónov';
 
   @override
   String repeater_regionsLoadFailed(String error) {
-    return 'Could not load regions: $error';
+    return 'Regióny sa nepodarilo načítať: $error';
   }
 
   @override
   String get repeater_regionsLoadHint =>
-      'Tap refresh to load regions from the repeater';
+      'Ťuknutím na obnoviť načítate regióny z opakovača';
 
   @override
-  String get repeater_regionsRefresh => 'Refresh regions';
+  String get repeater_regionsRefresh => 'Obnoviť regióny';
 
   @override
   String repeater_regionsRemoveAction(String name) {
-    return 'Remove $name';
+    return 'Odstrániť $name';
   }
 
   @override
   String repeater_regionsRemoveConfirmMessage(String name) {
-    return 'Remove $name from the repeater?';
+    return 'Odstrániť $name z opakovača?';
   }
 
   @override
-  String get repeater_regionsRemoveConfirmTitle => 'Remove region';
+  String get repeater_regionsRemoveConfirmTitle => 'Odstrániť región';
 
   @override
-  String get repeater_regionsRemoveTooltip => 'Remove region';
+  String get repeater_regionsRemoveTooltip => 'Odstrániť región';
 
   @override
-  String get repeater_regionsScreenTitle => 'Repeater regions';
+  String get repeater_regionsScreenTitle => 'Regióny opakovača';
 
   @override
   String get repeater_regionsTileSubtitle =>
-      'Flood regions and home region for this repeater';
+      'Flood regióny a domovský región tohto opakovača';
 
   @override
-  String get repeater_regionsTitle => 'Regions';
+  String get repeater_regionsTitle => 'Regióny';
 
   @override
-  String get repeater_regionsWildcard => 'Unscoped (*)';
+  String get repeater_regionsWildcard => 'Bez rozsahu (*)';
 
   @override
   String get repeater_startOta => 'Spustiť OTA';
@@ -9120,4 +9124,684 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get repeaterInfo_operatorInfoNotSet => 'Nenastavené';
+
+  @override
+  String get mcoimg_drawAction => 'Nakresliť obrázok (MCOimg)';
+
+  @override
+  String get mcoimg_received => 'Obrázok prijatý';
+
+  @override
+  String get mcoimg_cannotSend => 'MCOimg sa nezmestí do jedného paketu';
+
+  @override
+  String get mcoimg_saved => 'Obrázok bol uložený';
+
+  @override
+  String get mcoimg_startTitle => 'Odoslať kresbu';
+
+  @override
+  String get mcoimg_drawNew => 'Nakresliť nový MCOimg';
+
+  @override
+  String get mcoimg_drawShapes => 'Kresliť tvarmi a textom';
+
+  @override
+  String get mcoimg_importPicture => 'Importovať obrázok';
+
+  @override
+  String get mcoimg_couldNotReadImage => 'Tento obrázok sa nepodarilo prečítať';
+
+  @override
+  String mcoimg_versionSizeChoice(String version, int bytes) {
+    return '$version ($bytes B)';
+  }
+
+  @override
+  String get mcoimg_importTitle => 'Importovať obrázok';
+
+  @override
+  String get mcoimg_size => 'Veľkosť';
+
+  @override
+  String get mcoimg_palette => 'Paleta';
+
+  @override
+  String get mcoimg_paletteMonochrome => 'Monochromatická';
+
+  @override
+  String mcoimg_paletteMaster(int colors) {
+    return 'Master $colors';
+  }
+
+  @override
+  String get mcoimg_dither => 'Rozptyľovanie';
+
+  @override
+  String mcoimg_dimensions(int width, int height) {
+    return '$width × $height';
+  }
+
+  @override
+  String mcoimg_usingProfileToFit(String profile, int width, int height) {
+    return 'Použitý profil $profile, $width × $height, aby sa zmestil do jedného paketu';
+  }
+
+  @override
+  String mcoimg_encodingSummary(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget bajtov · 1 paket';
+  }
+
+  @override
+  String mcoimg_encodingSummaryDoesNotFit(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget bajtov · 1 paket · NEZMESTÍ SA';
+  }
+
+  @override
+  String get mcoimg_useInEditor => 'Použiť v editore';
+
+  @override
+  String get mcoimg_transportChannelData => 'Dáta kanála';
+
+  @override
+  String get mcoimg_transportChannelText => 'Text kanála';
+
+  @override
+  String get mcoimg_transportDirectMessage => 'Priama správa';
+
+  @override
+  String get mcoimg_sendTitle => 'Odoslať MCOimg';
+
+  @override
+  String mcoimg_formatLabel(String version) {
+    return 'MCOimg $version';
+  }
+
+  @override
+  String mcoimg_bytesUsed(int bytes, int budget) {
+    return '$bytes / $budget bajtov';
+  }
+
+  @override
+  String get mcoimg_airtime => 'Čas vysielania';
+
+  @override
+  String get mcoimg_airtimeUnknown => 'neznámy';
+
+  @override
+  String get mcoimg_conversionWarning =>
+      'Toto kódovanie kresbu premení; farby alebo možnosť úprav sa môžu zmeniť.';
+
+  @override
+  String get mcoimg_doesNotFit => 'Nezmestí sa';
+
+  @override
+  String get mcoimg_saveAsPng => 'Uložiť ako PNG';
+
+  @override
+  String get mcoimg_copyPayload => 'Kopírovať dáta';
+
+  @override
+  String get mcoimg_payloadCopied => 'Dáta obrázka boli skopírované';
+
+  @override
+  String get mcoimg_unsupportedFormat => 'Nepodporovaný formát obrázka';
+
+  @override
+  String get mcoimg_decodeFailed => 'Tento obrázok sa nepodarilo zobraziť';
+
+  @override
+  String get mcoimg_editorTitle => 'Nakresliť MCOimg';
+
+  @override
+  String get mcoimg_textTitle => 'Text';
+
+  @override
+  String get mcoimg_textHint => 'Text na nakreslenie';
+
+  @override
+  String get mcoimg_canvasSize => 'Veľkosť plátna';
+
+  @override
+  String get mcoimg_previewAndSend => 'Náhľad a odoslanie';
+
+  @override
+  String get mcoimg_toolPencil => 'Ceruzka';
+
+  @override
+  String get mcoimg_toolEraser => 'Guma';
+
+  @override
+  String get mcoimg_toolFill => 'Vyplniť';
+
+  @override
+  String get mcoimg_toolPickColor => 'Vybrať farbu';
+
+  @override
+  String get mcoimg_toolDot => 'Bod';
+
+  @override
+  String get mcoimg_toolLine => 'Čiara';
+
+  @override
+  String get mcoimg_toolRectangle => 'Obdĺžnik';
+
+  @override
+  String get mcoimg_toolEllipse => 'Elipsa';
+
+  @override
+  String get mcoimg_redo => 'Znova';
+
+  @override
+  String mcoimg_bytesOver(int bytes) {
+    return 'O $bytes bajtov viac';
+  }
+
+  @override
+  String get mcoimg_airtimeOnePacket =>
+      'Odhadovaný čas vysielania (1 paket, toto rádio)';
+
+  @override
+  String get mcoimg_encoding => 'Kóduje sa…';
+
+  @override
+  String get mcoimg_compressingFurther =>
+      'Hľadá sa menšie kódovanie. Môžete odoslať hneď.';
+
+  @override
+  String get mcoimg_senderNameUnknown =>
+      'Odoslať môžete, keď bude známy názov rádia.';
+
+  @override
+  String get mcoimg_radioDisconnected => 'Na odoslanie obrázka pripojte rádio.';
+
+  @override
+  String get mcoimg_previewFailed =>
+      'Toto kódovanie sa po dekódovaní nezhoduje, preto sa nedá odoslať.';
+
+  @override
+  String get mcoimg_encodeFailed =>
+      'Túto kresbu sa nepodarilo zakódovať. Skúste menej farieb alebo menej textu.';
+
+  @override
+  String get mcoimg_flattenToV3 =>
+      'Zlúčiť do v3 (nedá sa upravovať, text sa zmení na pixely)';
+
+  @override
+  String get mcoimg_flattenWarning =>
+      'Čiary, tvary a text sa zmenia na pixely. Príjemcovia ich nemôžu upravovať.';
+
+  @override
+  String get mcoimg_keepEditing => 'Pokračovať v úpravách';
+
+  @override
+  String get mcoimg_sendFailed =>
+      'Obrázok sa neodoslal. Vaša kresba zostala zachovaná.';
+
+  @override
+  String get mcoimg_sendUnconfirmed =>
+      'Rádio obrázok nepotvrdilo, preto sa možno neodoslal. Vaša kresba zostala zachovaná.';
+
+  @override
+  String get mcoimg_sendNoLongerFits =>
+      'Obrázok sa už nezmestí do jedného paketu. Vaša kresba zostala zachovaná.';
+
+  @override
+  String get mcoimg_sendConnectionChanged =>
+      'Pripojenie sa zmenilo. Skontrolujte náhľad a odošlite znova.';
+
+  @override
+  String get mcoimg_imagePreview => 'Obrázok';
+
+  @override
+  String mcoimg_snr(String snr) {
+    return 'SNR $snr dB';
+  }
+
+  @override
+  String get mcoimg_unsupportedTokenText => 'Pôvodný text';
+
+  @override
+  String get mcoimg_sendFailedRow => 'Neodoslané';
+
+  @override
+  String get mcoimg_sendUnconfirmedRow => 'Nepotvrdené';
+
+  @override
+  String get mcoimg_toolSelect => 'Vybrať a presúvať';
+
+  @override
+  String get mcoimg_toolPan => 'Posunúť zobrazenie';
+
+  @override
+  String get mcoimg_toolPath => 'Lomená čiara';
+
+  @override
+  String get mcoimg_toolWave => 'Krivka';
+
+  @override
+  String get mcoimg_strokeColor => 'Farba čiary';
+
+  @override
+  String get mcoimg_fillColor => 'Farba výplne';
+
+  @override
+  String get mcoimg_noFill => 'Bez výplne';
+
+  @override
+  String mcoimg_strokeWidthValue(int width) {
+    return 'Šírka čiary $width';
+  }
+
+  @override
+  String get mcoimg_thinner => 'Tenšia čiara';
+
+  @override
+  String get mcoimg_thicker => 'Hrubšia čiara';
+
+  @override
+  String get mcoimg_closedShape => 'Uzavretý tvar';
+
+  @override
+  String get mcoimg_finishPath => 'Dokončiť lomenú čiaru';
+
+  @override
+  String get mcoimg_layers => 'Vrstvy';
+
+  @override
+  String get mcoimg_pixelLayer => 'Pixelová vrstva';
+
+  @override
+  String mcoimg_layerText(String text) {
+    return 'Text: $text';
+  }
+
+  @override
+  String get mcoimg_layerGroup => 'Skupina';
+
+  @override
+  String get mcoimg_bringForward => 'Posunúť vpred';
+
+  @override
+  String get mcoimg_sendBackward => 'Posunúť vzad';
+
+  @override
+  String get mcoimg_showLayer => 'Zobraziť vrstvu';
+
+  @override
+  String get mcoimg_hideLayer => 'Skryť vrstvu';
+
+  @override
+  String get mcoimg_hiddenNotSent =>
+      'Skryté vrstvy tu zostanú, ale neodošlú sa.';
+
+  @override
+  String get mcoimg_applyStyle => 'Použiť aktuálne farby a šírku';
+
+  @override
+  String get mcoimg_editText => 'Upraviť text';
+
+  @override
+  String get mcoimg_deeperCurve => 'Hlbšia krivka';
+
+  @override
+  String get mcoimg_shallowerCurve => 'Plytšia krivka';
+
+  @override
+  String get mcoimg_flipCurve => 'Prevrátiť krivku';
+
+  @override
+  String get mcoimg_zoomIn => 'Priblížiť';
+
+  @override
+  String get mcoimg_zoomOut => 'Oddialiť';
+
+  @override
+  String get mcoimg_fitToView => 'Prispôsobiť zobrazeniu';
+
+  @override
+  String get mcoimg_pixelGrid => 'Pixelová mriežka';
+
+  @override
+  String get mcoimg_customSize => 'Vlastná veľkosť';
+
+  @override
+  String get mcoimg_width => 'Šírka';
+
+  @override
+  String get mcoimg_height => 'Výška';
+
+  @override
+  String get mcoimg_sizeRange => '1 až 256';
+
+  @override
+  String get mcoimg_apply => 'Použiť';
+
+  @override
+  String get mcoimg_pixelPresets => 'Pixelová kresba';
+
+  @override
+  String get mcoimg_vectorPresets => 'Tvary a text';
+
+  @override
+  String mcoimg_paletteGrayscale(int colors) {
+    return 'Odtiene sivej $colors';
+  }
+
+  @override
+  String mcoimg_paletteDynamic(int colors) {
+    return 'Široký rozsah $colors';
+  }
+
+  @override
+  String get mcoimg_paletteCurrent => 'Aktuálna paleta';
+
+  @override
+  String get mcoimg_paletteRemapNote =>
+      'Už nakreslené farby sa zmenia na najbližšiu farbu v novej palete.';
+
+  @override
+  String get mcoimg_customColor => 'Vlastná farba';
+
+  @override
+  String get mcoimg_customColorRequested => 'Požadovaná';
+
+  @override
+  String get mcoimg_customColorNearest => 'Najbližšia v palete';
+
+  @override
+  String get mcoimg_red => 'Červená';
+
+  @override
+  String get mcoimg_green => 'Zelená';
+
+  @override
+  String get mcoimg_blue => 'Modrá';
+
+  @override
+  String get mcoimg_useColor => 'Použiť farbu';
+
+  @override
+  String mcoimg_colorSwatch(String hex) {
+    return 'Farba $hex';
+  }
+
+  @override
+  String get mcoimg_transparent => 'Priehľadná';
+
+  @override
+  String get mcoimg_clearTitle => 'Vymazať plátno?';
+
+  @override
+  String get mcoimg_clearMessage => 'Všetko, čo ste nakreslili, sa odstráni.';
+
+  @override
+  String get mcoimg_discardTitle => 'Zahodiť túto kresbu?';
+
+  @override
+  String get mcoimg_discardMessage => 'Vaše zmeny v tejto kresbe sa stratia.';
+
+  @override
+  String get mcoimg_discard => 'Zahodiť';
+
+  @override
+  String get mcoimg_tooManyColors =>
+      'Táto kresba už používa 64 farieb. Vyberte farbu, ktorá sa v nej už nachádza.';
+
+  @override
+  String get mcoimg_noTransparentColor =>
+      'Všetky farby tejto palety sú v obrázku, preto nezostala žiadna na označenie priehľadnosti.';
+
+  @override
+  String get mcoimg_transparencyDropped =>
+      'Táto paleta nemá voľnú farbu pre priehľadnosť, preto sú priehľadné miesta teraz biele.';
+
+  @override
+  String get mcoimg_textUnsupported =>
+      'Tento text obsahuje znaky, ktoré sa nedajú odoslať.';
+
+  @override
+  String mcoimg_fontSize(int size) {
+    return 'Veľkosť textu $size';
+  }
+
+  @override
+  String get mcoimg_textBoxFullWidth => 'Rámček siaha po pravý okraj';
+
+  @override
+  String mcoimg_textBoxWidth(int width) {
+    return 'Šírka rámčeka $width';
+  }
+
+  @override
+  String get mcoimg_alignLeft => 'Vľavo';
+
+  @override
+  String get mcoimg_alignCenter => 'Na stred';
+
+  @override
+  String get mcoimg_alignRight => 'Vpravo';
+
+  @override
+  String get mcoimg_sizePending => 'Meria sa veľkosť…';
+
+  @override
+  String mcoimg_sizeFits(String version, int bytes, int budget) {
+    return 'MCOimg $version · $bytes / $budget bajtov · zmestí sa';
+  }
+
+  @override
+  String mcoimg_sizeOver(String version, int bytes, int budget, int over) {
+    return 'MCOimg $version · $bytes / $budget bajtov · o $over viac';
+  }
+
+  @override
+  String mcoimg_canvasLabel(int width, int height) {
+    return 'Plátno na kreslenie, $width × $height';
+  }
+
+  @override
+  String get mcoimg_moreOptions => 'Ďalšie možnosti';
+
+  @override
+  String get mcoimg_textSheetTitle => 'Text';
+
+  @override
+  String get mcoimg_importTooLarge => 'Tento obrázok je príliš veľký na import';
+
+  @override
+  String get mcoimg_importCrop => 'Orezať';
+
+  @override
+  String get mcoimg_cropAspectOriginal => 'Pôvodný';
+
+  @override
+  String get mcoimg_cropAspectSquare => 'Štvorec';
+
+  @override
+  String get mcoimg_cropAspectFree => 'Voľný';
+
+  @override
+  String get mcoimg_cropReset => 'Obnoviť orez';
+
+  @override
+  String get mcoimg_cropAreaLabel =>
+      'Oblasť orezu. Presuňte ju alebo potiahnutím rohu zmeňte veľkosť.';
+
+  @override
+  String get mcoimg_importPreview => 'Náhľad';
+
+  @override
+  String get mcoimg_importOriginal => 'Pôvodný';
+
+  @override
+  String get mcoimg_importResult => 'Ako sa odošle';
+
+  @override
+  String get mcoimg_importQuality => 'Veľkosť a farby';
+
+  @override
+  String get mcoimg_scaling => 'Škálovanie';
+
+  @override
+  String get mcoimg_scalingPixelArt => 'Pixel art';
+
+  @override
+  String get mcoimg_scalingPhoto => 'Fotografia';
+
+  @override
+  String get mcoimg_scalingHelp =>
+      'Pixel art zachová ostré hrany a presné farby. Fotografia zmieša susedné pixely pre plynulejšie tieňovanie.';
+
+  @override
+  String mcoimg_paletteColors(int count) {
+    return '$count farieb';
+  }
+
+  @override
+  String mcoimg_paletteGrays(int count) {
+    return '$count odtieňov sivej';
+  }
+
+  @override
+  String mcoimg_paletteExtended(int count) {
+    return '$count farieb, rozšírená sada';
+  }
+
+  @override
+  String get mcoimg_paletteExact =>
+      'Táto paleta obsahuje všetky farby z obrázka.';
+
+  @override
+  String get mcoimg_transparency => 'Priehľadnosť';
+
+  @override
+  String get mcoimg_transparencyHelp =>
+      'Pixely MCOimg sú buď úplne priehľadné, alebo plné. Čiastočne priehľadné pixely sa stanú priehľadnými alebo sa zmiešajú s farbou pozadia.';
+
+  @override
+  String get mcoimg_transparencyKeep => 'Ponechať priehľadné';
+
+  @override
+  String get mcoimg_transparencyFill => 'Vyplniť pozadie';
+
+  @override
+  String mcoimg_transparencyThreshold(int percent) {
+    return 'Priehľadné pod $percent % nepriehľadnosti';
+  }
+
+  @override
+  String get mcoimg_backgroundColor => 'Farba pozadia';
+
+  @override
+  String get mcoimg_colorWhite => 'Biela';
+
+  @override
+  String get mcoimg_colorLightGray => 'Svetlosivá';
+
+  @override
+  String get mcoimg_colorDarkGray => 'Tmavosivá';
+
+  @override
+  String get mcoimg_colorBlack => 'Čierna';
+
+  @override
+  String get mcoimg_colorRed => 'Červená';
+
+  @override
+  String get mcoimg_colorGreen => 'Zelená';
+
+  @override
+  String get mcoimg_colorBlue => 'Modrá';
+
+  @override
+  String get mcoimg_colorYellow => 'Žltá';
+
+  @override
+  String get mcoimg_bytesLabel => 'Bajty';
+
+  @override
+  String get mcoimg_format => 'Formát';
+
+  @override
+  String mcoimg_formatValue(String version, String transport) {
+    return 'MCOimg $version · $transport';
+  }
+
+  @override
+  String get mcoimg_updatingPreview => 'Aktualizuje sa náhľad…';
+
+  @override
+  String get mcoimg_tryHarder => 'Skúsiť dôkladnejšie';
+
+  @override
+  String get mcoimg_tryHarderHelp =>
+      'Hľadá dlhšie menšie kódovanie. Môže to chvíľu trvať.';
+
+  @override
+  String get mcoimg_tryingHarder => 'Skúša sa dôkladnejšie…';
+
+  @override
+  String get mcoimg_tooBigTitle => 'Príliš veľký na odoslanie';
+
+  @override
+  String mcoimg_tooBigBody(int over) {
+    return 'Presahuje limit jedného paketu o $over bajtov. Môžete ho stále otvoriť v editore a zjednodušiť, alebo vybrať menšiu veľkosť či paletu.';
+  }
+
+  @override
+  String get mcoimg_sendAsPhoto => 'Odoslať radšej ako fotografiu';
+
+  @override
+  String get mcoimg_optimizeToFit => 'Optimalizovať na zmestenie';
+
+  @override
+  String get mcoimg_optimizeToFitHelp =>
+      'Kresba sa nezmestí do jedného paketu. Vyberte verziu, ktorá sa zmestí. Nič sa nezmení, kým jednu nevyberiete.';
+
+  @override
+  String get mcoimg_optimizeToFitCurrent => 'Teraz';
+
+  @override
+  String get mcoimg_fitExactPalette => 'Rovnaké farby, menšia paleta';
+
+  @override
+  String mcoimg_fitPalette(String palette) {
+    return 'Menej farieb: $palette';
+  }
+
+  @override
+  String mcoimg_fitSize(int width, int height) {
+    return 'Menší: $width × $height';
+  }
+
+  @override
+  String mcoimg_fitSizeAndPalette(int width, int height, String palette) {
+    return '$width × $height, $palette';
+  }
+
+  @override
+  String get mcoimg_fitNone =>
+      'Žiadna menšia verzia sa nezmestí. Zjednodušte kresbu alebo použite menej farieb.';
+
+  @override
+  String get mcoimg_fitSearching => 'Hľadajú sa verzie, ktoré sa zmestia…';
+
+  @override
+  String get mcoimg_useThisVersion => 'Použiť túto verziu';
+
+  @override
+  String mcoimg_sizeBody(String version, int bytes) {
+    return 'MCOimg $version · $bytes bajtov';
+  }
 }

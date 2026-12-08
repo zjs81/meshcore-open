@@ -1767,11 +1767,12 @@ class AppLocalizationsSl extends AppLocalizations {
       'Prikaži povezovalne črte med napravami iz spletnega zemljevida';
 
   @override
-  String get appSettings_useOnlineMapForPaths => 'Use Online Map for Paths';
+  String get appSettings_useOnlineMapForPaths =>
+      'Uporabi spletni zemljevid za poti';
 
   @override
   String get appSettings_useOnlineMapForPathsSubtitle =>
-      'Use repeater locations from the online map when reconstructing message paths';
+      'Pri rekonstrukciji poti sporočil uporabi lokacije ponovitelnikov s spletnega zemljevida';
 
   @override
   String get appSettings_timeFilter => 'Filter po času';
@@ -2518,18 +2519,18 @@ class AppLocalizationsSl extends AppLocalizations {
   String get bookmarks_remove => 'Odstrani zaznamek';
 
   @override
-  String get bookmarks_removeConfirmTitle => 'Remove Bookmark';
+  String get bookmarks_removeConfirmTitle => 'Odstrani zaznamek';
 
   @override
   String get bookmarks_removeConfirmMessage =>
-      'Remove this message from your bookmarks?';
+      'Odstranim to sporočilo iz zaznamkov?';
 
   @override
-  String get bookmarks_removeSelectedConfirmTitle => 'Remove Bookmarks';
+  String get bookmarks_removeSelectedConfirmTitle => 'Odstrani zaznamke';
 
   @override
   String bookmarks_removeSelectedConfirmMessage(int count) {
-    return 'Remove $count messages from your bookmarks?';
+    return 'Odstranim sporočila iz zaznamkov ($count)?';
   }
 
   @override
@@ -2682,15 +2683,17 @@ class AppLocalizationsSl extends AppLocalizations {
   String get chat_resend => 'Pošlji znova';
 
   @override
-  String get chat_resendSelectedTitle => 'Resend messages?';
+  String get chat_resendSelectedTitle => 'Ponovno pošljem sporočila?';
 
   @override
   String chat_resendSelectedConfirm(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Resend $count selected outgoing messages to this contact?',
-      one: 'Resend 1 selected outgoing message to this contact?',
+      other: 'Ponovno pošljem $count izbranih odhodnih sporočil temu stiku?',
+      few: 'Ponovno pošljem $count izbrana odhodna sporočila temu stiku?',
+      two: 'Ponovno pošljem $count izbrani odhodni sporočili temu stiku?',
+      one: 'Ponovno pošljem $count izbrano odhodno sporočilo temu stiku?',
     );
     return '$_temp0';
   }
@@ -5125,53 +5128,53 @@ class AppLocalizationsSl extends AppLocalizations {
   }
 
   @override
-  String get neighbors_tabList => 'List';
+  String get neighbors_tabList => 'Seznam';
 
   @override
-  String get neighbors_tabMap => 'Map';
+  String get neighbors_tabMap => 'Zemljevid';
 
   @override
-  String get neighbors_discoverTooltip => 'Send discovery request';
+  String get neighbors_discoverTooltip => 'Pošlji zahtevo za odkrivanje';
 
   @override
   String get neighbors_discoverySent =>
-      'Discovery request sent to the repeater.';
+      'Zahteva za odkrivanje je poslana ponovitelju.';
 
   @override
   String neighbors_discoveryFailed(String error) {
-    return 'Discovery failed: $error';
+    return 'Odkrivanje ni uspelo: $error';
   }
 
   @override
-  String get neighbors_eraseTooltip => 'Erase all neighbors';
+  String get neighbors_eraseTooltip => 'Izbriši vse sosede';
 
   @override
   String get neighbors_eraseConfirm =>
-      'This removes every neighbor from the repeater. They will reappear as adverts are heard.';
+      'S tem odstranite vse sosede iz ponovitelja. Znova se bodo pojavili, ko bodo zaznana njihova oglašanja.';
 
   @override
-  String get neighbors_erased => 'All neighbors erased.';
+  String get neighbors_erased => 'Vsi sosedje so izbrisani.';
 
   @override
   String neighbors_eraseFailed(String error) {
-    return 'Failed to erase neighbors: $error';
+    return 'Sosedov ni bilo mogoče izbrisati: $error';
   }
 
   @override
   String neighbors_fetchedOfTotal(int fetched, int total) {
-    return '$fetched of $total fetched';
+    return 'Prenesenih $fetched od $total';
   }
 
   @override
-  String get neighbors_retryRemaining => 'Retry remaining';
+  String get neighbors_retryRemaining => 'Ponovi preostale';
 
   @override
   String get neighbors_mapNoNeighborLocations =>
-      'No neighbors have a location to map.';
+      'Noben sosed nima lokacije za prikaz na zemljevidu.';
 
   @override
   String neighbors_mapHiddenWithoutLocation(int count) {
-    return '$count neighbors without location hidden.';
+    return 'Sosedje brez lokacije ($count) so skriti.';
   }
 
   @override
@@ -5192,7 +5195,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get channelPath_loadingOnlineMap =>
-      'Loading repeater locations from the online map...';
+      'Nalaganje lokacij ponovitelnikov s spletnega zemljevida ...';
 
   @override
   String get channelPath_messageDetails => 'Podrobnosti sporočila';
@@ -7492,7 +7495,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String neighbors_durationDays(int days, int hours) {
-    return '${days}d ${hours}h';
+    return '$days d $hours h';
   }
 
   @override
@@ -8540,180 +8543,180 @@ class AppLocalizationsSl extends AppLocalizations {
   }
 
   @override
-  String get messageUrlImageLoadFailed => 'Unable to load image';
+  String get messageUrlImageLoadFailed => 'Slike ni mogoče naložiti';
 
   @override
-  String get repeater_accessRegionsTitle => 'Access and regions';
+  String get repeater_accessRegionsTitle => 'Dostop in regije';
 
   @override
-  String get repeater_aclAdd => 'Add companion';
+  String get repeater_aclAdd => 'Dodaj spremljevalca';
 
   @override
-  String get repeater_aclAddAction => 'Add companion';
+  String get repeater_aclAddAction => 'Dodaj spremljevalca';
 
   @override
-  String get repeater_aclEmpty => 'No companions in the ACL';
+  String get repeater_aclEmpty => 'Na seznamu ACL ni spremljevalcev';
 
   @override
   String get repeater_aclInvalidPubkey =>
-      'Enter the full public key (64 hex characters)';
+      'Vnesite celoten javni ključ (64 šestnajstiških znakov)';
 
   @override
   String repeater_aclLoadFailed(String error) {
-    return 'Could not load the ACL: $error';
+    return 'Seznama ACL ni bilo mogoče naložiti: $error';
   }
 
   @override
   String get repeater_aclLoadHint =>
-      'Tap refresh to load the ACL from the repeater';
+      'Tapnite osveži, da naložite seznam ACL iz ponovitelja';
 
   @override
-  String get repeater_aclManualAdd => 'Add';
+  String get repeater_aclManualAdd => 'Dodaj';
 
   @override
-  String get repeater_aclManualEntry => 'Public key';
+  String get repeater_aclManualEntry => 'Javni ključ';
 
   @override
   String get repeater_aclManualEntryHelper =>
-      'Full public key in hex (64 characters)';
+      'Celoten javni ključ v šestnajstiški obliki (64 znakov)';
 
   @override
-  String get repeater_aclNoCompanionsFound => 'No companions found';
+  String get repeater_aclNoCompanionsFound => 'Spremljevalcev ni bilo najdenih';
 
   @override
-  String get repeater_aclRefresh => 'Refresh ACL';
+  String get repeater_aclRefresh => 'Osveži ACL';
 
   @override
   String repeater_aclRemoveAction(String name) {
-    return 'Remove $name';
+    return 'Odstrani $name';
   }
 
   @override
   String repeater_aclRemoveConfirmMessage(String name) {
-    return 'Remove $name from the ACL?';
+    return 'Odstranim $name s seznama ACL?';
   }
 
   @override
-  String get repeater_aclRemoveConfirmTitle => 'Remove from ACL';
+  String get repeater_aclRemoveConfirmTitle => 'Odstrani s seznama ACL';
 
   @override
-  String get repeater_aclRemoveTooltip => 'Remove from ACL';
+  String get repeater_aclRemoveTooltip => 'Odstrani s seznama ACL';
 
   @override
-  String get repeater_aclRole => 'Role';
+  String get repeater_aclRole => 'Vloga';
 
   @override
-  String get repeater_aclRoleAdmin => 'Admin';
+  String get repeater_aclRoleAdmin => 'Skrbnik';
 
   @override
-  String get repeater_aclRoleGuest => 'Guest';
+  String get repeater_aclRoleGuest => 'Gost';
 
   @override
-  String get repeater_aclRoleReadOnly => 'Read-only';
+  String get repeater_aclRoleReadOnly => 'Samo branje';
 
   @override
-  String get repeater_aclRoleReadWrite => 'Read-write';
+  String get repeater_aclRoleReadWrite => 'Branje in pisanje';
 
   @override
-  String get repeater_aclScreenTitle => 'Access control list';
+  String get repeater_aclScreenTitle => 'Seznam nadzora dostopa';
 
   @override
-  String get repeater_aclSearch => 'Search companions';
+  String get repeater_aclSearch => 'Išči spremljevalce';
 
   @override
   String get repeater_aclTileSubtitle =>
-      'Companions allowed to log in to this repeater';
+      'Spremljevalci, ki se lahko prijavijo v ta ponovitelj';
 
   @override
-  String get repeater_aclTitle => 'Access control';
+  String get repeater_aclTitle => 'Nadzor dostopa';
 
   @override
-  String get repeater_aclUnknownNode => 'Unknown node';
+  String get repeater_aclUnknownNode => 'Neznano vozlišče';
 
   @override
-  String get repeater_cliCommandCopied => 'Command copied';
+  String get repeater_cliCommandCopied => 'Ukaz je kopiran';
 
   @override
-  String get repeater_cliResendCommand => 'Resend command';
+  String get repeater_cliResendCommand => 'Ponovno pošlji ukaz';
 
   @override
-  String get repeater_regionsAdd => 'Add region';
+  String get repeater_regionsAdd => 'Dodaj regijo';
 
   @override
-  String get repeater_regionsAddAction => 'Add region';
+  String get repeater_regionsAddAction => 'Dodaj regijo';
 
   @override
-  String get repeater_regionsDefault => 'Default region';
+  String get repeater_regionsDefault => 'Privzeta regija';
 
   @override
   String get repeater_regionsDefaultHelper =>
-      'Scope used for this repeater\'s own traffic';
+      'Obseg za lasten promet tega ponovitelja';
 
   @override
-  String get repeater_regionsDefaultNone => 'None';
+  String get repeater_regionsDefaultNone => 'Brez';
 
   @override
-  String get repeater_regionsEmpty => 'No regions defined';
+  String get repeater_regionsEmpty => 'Ni določenih regij';
 
   @override
-  String get repeater_regionsFloodAllowed => 'Flood allowed';
+  String get repeater_regionsFloodAllowed => 'Flood dovoljen';
 
   @override
-  String get repeater_regionsFloodAllowTooltip => 'Allow flooding';
+  String get repeater_regionsFloodAllowTooltip => 'Dovoli flood';
 
   @override
-  String get repeater_regionsFloodDenied => 'Flood denied';
+  String get repeater_regionsFloodDenied => 'Flood zavrnjen';
 
   @override
-  String get repeater_regionsFloodDenyTooltip => 'Deny flooding';
+  String get repeater_regionsFloodDenyTooltip => 'Zavrni flood';
 
   @override
-  String get repeater_regionsHome => 'Home region';
+  String get repeater_regionsHome => 'Domača regija';
 
   @override
   String get repeater_regionsHomeHelper =>
-      'Where this repeater sits in the region tree';
+      'Kje je ta ponovitelj v drevesu regij';
 
   @override
   String repeater_regionsLoadFailed(String error) {
-    return 'Could not load regions: $error';
+    return 'Regij ni bilo mogoče naložiti: $error';
   }
 
   @override
   String get repeater_regionsLoadHint =>
-      'Tap refresh to load regions from the repeater';
+      'Tapnite osveži, da naložite regije iz ponovitelja';
 
   @override
-  String get repeater_regionsRefresh => 'Refresh regions';
+  String get repeater_regionsRefresh => 'Osveži regije';
 
   @override
   String repeater_regionsRemoveAction(String name) {
-    return 'Remove $name';
+    return 'Odstrani $name';
   }
 
   @override
   String repeater_regionsRemoveConfirmMessage(String name) {
-    return 'Remove $name from the repeater?';
+    return 'Odstranim $name iz ponovitelja?';
   }
 
   @override
-  String get repeater_regionsRemoveConfirmTitle => 'Remove region';
+  String get repeater_regionsRemoveConfirmTitle => 'Odstrani regijo';
 
   @override
-  String get repeater_regionsRemoveTooltip => 'Remove region';
+  String get repeater_regionsRemoveTooltip => 'Odstrani regijo';
 
   @override
-  String get repeater_regionsScreenTitle => 'Repeater regions';
+  String get repeater_regionsScreenTitle => 'Regije ponovitelja';
 
   @override
   String get repeater_regionsTileSubtitle =>
-      'Flood regions and home region for this repeater';
+      'Flood regije in domača regija tega ponovitelja';
 
   @override
-  String get repeater_regionsTitle => 'Regions';
+  String get repeater_regionsTitle => 'Regije';
 
   @override
-  String get repeater_regionsWildcard => 'Unscoped (*)';
+  String get repeater_regionsWildcard => 'Brez obsega (*)';
 
   @override
   String get repeater_startOta => 'Zaženi OTA';
@@ -9124,4 +9127,685 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get repeaterInfo_operatorInfoNotSet => 'Niso nastavljene';
+
+  @override
+  String get mcoimg_drawAction => 'Nariši sliko (MCOimg)';
+
+  @override
+  String get mcoimg_received => 'Slika prejeta';
+
+  @override
+  String get mcoimg_cannotSend => 'MCOimg ne gre v en paket';
+
+  @override
+  String get mcoimg_saved => 'Slika shranjena';
+
+  @override
+  String get mcoimg_startTitle => 'Pošlji risbo';
+
+  @override
+  String get mcoimg_drawNew => 'Nariši nov MCOimg';
+
+  @override
+  String get mcoimg_drawShapes => 'Riši z liki in besedilom';
+
+  @override
+  String get mcoimg_importPicture => 'Uvozi sliko';
+
+  @override
+  String get mcoimg_couldNotReadImage => 'Te slike ni bilo mogoče prebrati';
+
+  @override
+  String mcoimg_versionSizeChoice(String version, int bytes) {
+    return '$version ($bytes B)';
+  }
+
+  @override
+  String get mcoimg_importTitle => 'Uvozi sliko';
+
+  @override
+  String get mcoimg_size => 'Velikost';
+
+  @override
+  String get mcoimg_palette => 'Paleta';
+
+  @override
+  String get mcoimg_paletteMonochrome => 'Enobarvna';
+
+  @override
+  String mcoimg_paletteMaster(int colors) {
+    return 'Master $colors';
+  }
+
+  @override
+  String get mcoimg_dither => 'Razpršitev';
+
+  @override
+  String mcoimg_dimensions(int width, int height) {
+    return '$width × $height';
+  }
+
+  @override
+  String mcoimg_usingProfileToFit(String profile, int width, int height) {
+    return 'Uporabljen profil $profile, $width × $height, da gre v en paket';
+  }
+
+  @override
+  String mcoimg_encodingSummary(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget bajtov · 1 paket';
+  }
+
+  @override
+  String mcoimg_encodingSummaryDoesNotFit(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget bajtov · 1 paket · NE GRE';
+  }
+
+  @override
+  String get mcoimg_useInEditor => 'Uporabi v urejevalniku';
+
+  @override
+  String get mcoimg_transportChannelData => 'Podatki kanala';
+
+  @override
+  String get mcoimg_transportChannelText => 'Besedilo kanala';
+
+  @override
+  String get mcoimg_transportDirectMessage => 'Neposredno sporočilo';
+
+  @override
+  String get mcoimg_sendTitle => 'Pošlji MCOimg';
+
+  @override
+  String mcoimg_formatLabel(String version) {
+    return 'MCOimg $version';
+  }
+
+  @override
+  String mcoimg_bytesUsed(int bytes, int budget) {
+    return '$bytes / $budget bajtov';
+  }
+
+  @override
+  String get mcoimg_airtime => 'Čas oddajanja';
+
+  @override
+  String get mcoimg_airtimeUnknown => 'neznano';
+
+  @override
+  String get mcoimg_conversionWarning =>
+      'To kodiranje risbo pretvori; barve ali možnost urejanja se lahko spremenijo.';
+
+  @override
+  String get mcoimg_doesNotFit => 'Ne gre';
+
+  @override
+  String get mcoimg_saveAsPng => 'Shrani kot PNG';
+
+  @override
+  String get mcoimg_copyPayload => 'Kopiraj podatke';
+
+  @override
+  String get mcoimg_payloadCopied => 'Podatki slike kopirani';
+
+  @override
+  String get mcoimg_unsupportedFormat => 'Nepodprta oblika slike';
+
+  @override
+  String get mcoimg_decodeFailed => 'Te slike ni bilo mogoče prikazati';
+
+  @override
+  String get mcoimg_editorTitle => 'Nariši MCOimg';
+
+  @override
+  String get mcoimg_textTitle => 'Besedilo';
+
+  @override
+  String get mcoimg_textHint => 'Besedilo za risanje';
+
+  @override
+  String get mcoimg_canvasSize => 'Velikost platna';
+
+  @override
+  String get mcoimg_previewAndSend => 'Predogled in pošiljanje';
+
+  @override
+  String get mcoimg_toolPencil => 'Svinčnik';
+
+  @override
+  String get mcoimg_toolEraser => 'Radirka';
+
+  @override
+  String get mcoimg_toolFill => 'Zapolni';
+
+  @override
+  String get mcoimg_toolPickColor => 'Izberi barvo';
+
+  @override
+  String get mcoimg_toolDot => 'Pika';
+
+  @override
+  String get mcoimg_toolLine => 'Črta';
+
+  @override
+  String get mcoimg_toolRectangle => 'Pravokotnik';
+
+  @override
+  String get mcoimg_toolEllipse => 'Elipsa';
+
+  @override
+  String get mcoimg_redo => 'Znova';
+
+  @override
+  String mcoimg_bytesOver(int bytes) {
+    return 'Za $bytes bajtov preveliko';
+  }
+
+  @override
+  String get mcoimg_airtimeOnePacket =>
+      'Ocenjen čas oddajanja (1 paket, to radio)';
+
+  @override
+  String get mcoimg_encoding => 'Kodiranje ...';
+
+  @override
+  String get mcoimg_compressingFurther =>
+      'Iščem manjše kodiranje. Pošljete lahko že zdaj.';
+
+  @override
+  String get mcoimg_senderNameUnknown =>
+      'Pošiljanje je mogoče, ko je ime radia znano.';
+
+  @override
+  String get mcoimg_radioDisconnected =>
+      'Za pošiljanje te slike povežite radio.';
+
+  @override
+  String get mcoimg_previewFailed =>
+      'To kodiranje se po dekodiranju ni ujemalo, zato ga ni mogoče poslati.';
+
+  @override
+  String get mcoimg_encodeFailed =>
+      'Te risbe ni mogoče kodirati. Poskusite z manj barvami ali manj besedila.';
+
+  @override
+  String get mcoimg_flattenToV3 =>
+      'Sploščenje v v3 (ni urejljivo, besedilo postane slikovne pike)';
+
+  @override
+  String get mcoimg_flattenWarning =>
+      'Črte, liki in besedilo postanejo slikovne pike. Prejemniki jih ne morejo urejati.';
+
+  @override
+  String get mcoimg_keepEditing => 'Nadaljuj z urejanjem';
+
+  @override
+  String get mcoimg_sendFailed =>
+      'Slika ni bila poslana. Vaša risba je ohranjena.';
+
+  @override
+  String get mcoimg_sendUnconfirmed =>
+      'Radio slike ni potrdil, zato morda ni bila poslana. Vaša risba je ohranjena.';
+
+  @override
+  String get mcoimg_sendNoLongerFits =>
+      'Slika ne gre več v en paket. Vaša risba je ohranjena.';
+
+  @override
+  String get mcoimg_sendConnectionChanged =>
+      'Povezava se je spremenila. Preverite predogled in pošljite znova.';
+
+  @override
+  String get mcoimg_imagePreview => 'Slika';
+
+  @override
+  String mcoimg_snr(String snr) {
+    return 'SNR $snr dB';
+  }
+
+  @override
+  String get mcoimg_unsupportedTokenText => 'Izvirno besedilo';
+
+  @override
+  String get mcoimg_sendFailedRow => 'Ni poslano';
+
+  @override
+  String get mcoimg_sendUnconfirmedRow => 'Ni potrjeno';
+
+  @override
+  String get mcoimg_toolSelect => 'Izberi in premakni';
+
+  @override
+  String get mcoimg_toolPan => 'Premakni pogled';
+
+  @override
+  String get mcoimg_toolPath => 'Lomljena črta';
+
+  @override
+  String get mcoimg_toolWave => 'Krivulja';
+
+  @override
+  String get mcoimg_strokeColor => 'Barva črte';
+
+  @override
+  String get mcoimg_fillColor => 'Barva zapolnitve';
+
+  @override
+  String get mcoimg_noFill => 'Brez zapolnitve';
+
+  @override
+  String mcoimg_strokeWidthValue(int width) {
+    return 'Debelina črte $width';
+  }
+
+  @override
+  String get mcoimg_thinner => 'Tanjša črta';
+
+  @override
+  String get mcoimg_thicker => 'Debelejša črta';
+
+  @override
+  String get mcoimg_closedShape => 'Sklenjen lik';
+
+  @override
+  String get mcoimg_finishPath => 'Končaj lomljeno črto';
+
+  @override
+  String get mcoimg_layers => 'Plasti';
+
+  @override
+  String get mcoimg_pixelLayer => 'Plast slikovnih pik';
+
+  @override
+  String mcoimg_layerText(String text) {
+    return 'Besedilo: $text';
+  }
+
+  @override
+  String get mcoimg_layerGroup => 'Skupina';
+
+  @override
+  String get mcoimg_bringForward => 'Premakni naprej';
+
+  @override
+  String get mcoimg_sendBackward => 'Premakni nazaj';
+
+  @override
+  String get mcoimg_showLayer => 'Pokaži plast';
+
+  @override
+  String get mcoimg_hideLayer => 'Skrij plast';
+
+  @override
+  String get mcoimg_hiddenNotSent =>
+      'Skrite plasti ostanejo tukaj, vendar se ne pošljejo.';
+
+  @override
+  String get mcoimg_applyStyle => 'Uporabi trenutne barve in debelino';
+
+  @override
+  String get mcoimg_editText => 'Uredi besedilo';
+
+  @override
+  String get mcoimg_deeperCurve => 'Globlja krivulja';
+
+  @override
+  String get mcoimg_shallowerCurve => 'Plitvejša krivulja';
+
+  @override
+  String get mcoimg_flipCurve => 'Obrni krivuljo';
+
+  @override
+  String get mcoimg_zoomIn => 'Povečaj';
+
+  @override
+  String get mcoimg_zoomOut => 'Pomanjšaj';
+
+  @override
+  String get mcoimg_fitToView => 'Prilagodi pogledu';
+
+  @override
+  String get mcoimg_pixelGrid => 'Mreža slikovnih pik';
+
+  @override
+  String get mcoimg_customSize => 'Velikost po meri';
+
+  @override
+  String get mcoimg_width => 'Širina';
+
+  @override
+  String get mcoimg_height => 'Višina';
+
+  @override
+  String get mcoimg_sizeRange => 'od 1 do 256';
+
+  @override
+  String get mcoimg_apply => 'Uporabi';
+
+  @override
+  String get mcoimg_pixelPresets => 'Risanje s slikovnimi pikami';
+
+  @override
+  String get mcoimg_vectorPresets => 'Liki in besedilo';
+
+  @override
+  String mcoimg_paletteGrayscale(int colors) {
+    return 'Sivine $colors';
+  }
+
+  @override
+  String mcoimg_paletteDynamic(int colors) {
+    return 'Širok razpon $colors';
+  }
+
+  @override
+  String get mcoimg_paletteCurrent => 'Trenutna paleta';
+
+  @override
+  String get mcoimg_paletteRemapNote =>
+      'Že narisane barve se spremenijo v najbližjo barvo nove palete.';
+
+  @override
+  String get mcoimg_customColor => 'Barva po meri';
+
+  @override
+  String get mcoimg_customColorRequested => 'Zahtevana';
+
+  @override
+  String get mcoimg_customColorNearest => 'Najbližja v paleti';
+
+  @override
+  String get mcoimg_red => 'Rdeča';
+
+  @override
+  String get mcoimg_green => 'Zelena';
+
+  @override
+  String get mcoimg_blue => 'Modra';
+
+  @override
+  String get mcoimg_useColor => 'Uporabi barvo';
+
+  @override
+  String mcoimg_colorSwatch(String hex) {
+    return 'Barva $hex';
+  }
+
+  @override
+  String get mcoimg_transparent => 'Prosojna';
+
+  @override
+  String get mcoimg_clearTitle => 'Počistim platno?';
+
+  @override
+  String get mcoimg_clearMessage => 'Vse, kar ste narisali, bo odstranjeno.';
+
+  @override
+  String get mcoimg_discardTitle => 'Zavržem to risbo?';
+
+  @override
+  String get mcoimg_discardMessage =>
+      'Vaše spremembe te risbe bodo izgubljene.';
+
+  @override
+  String get mcoimg_discard => 'Zavrzi';
+
+  @override
+  String get mcoimg_tooManyColors =>
+      'Ta risba že uporablja 64 barv. Izberite barvo, ki jo že uporablja.';
+
+  @override
+  String get mcoimg_noTransparentColor =>
+      'Vse barve te palete so v sliki, zato ni nobene proste za prosojnost.';
+
+  @override
+  String get mcoimg_transparencyDropped =>
+      'Ta paleta nima proste barve za prosojnost, zato so prosojni deli zdaj beli.';
+
+  @override
+  String get mcoimg_textUnsupported =>
+      'To besedilo vsebuje znake, ki jih ni mogoče poslati.';
+
+  @override
+  String mcoimg_fontSize(int size) {
+    return 'Velikost besedila $size';
+  }
+
+  @override
+  String get mcoimg_textBoxFullWidth => 'Okvir sega do desnega roba';
+
+  @override
+  String mcoimg_textBoxWidth(int width) {
+    return 'Širina okvirja $width';
+  }
+
+  @override
+  String get mcoimg_alignLeft => 'Levo';
+
+  @override
+  String get mcoimg_alignCenter => 'Sredina';
+
+  @override
+  String get mcoimg_alignRight => 'Desno';
+
+  @override
+  String get mcoimg_sizePending => 'Merjenje velikosti ...';
+
+  @override
+  String mcoimg_sizeFits(String version, int bytes, int budget) {
+    return 'MCOimg $version · $bytes / $budget bajtov · gre';
+  }
+
+  @override
+  String mcoimg_sizeOver(String version, int bytes, int budget, int over) {
+    return 'MCOimg $version · $bytes / $budget bajtov · $over preveč';
+  }
+
+  @override
+  String mcoimg_canvasLabel(int width, int height) {
+    return 'Platno za risanje, $width × $height';
+  }
+
+  @override
+  String get mcoimg_moreOptions => 'Več možnosti';
+
+  @override
+  String get mcoimg_textSheetTitle => 'Besedilo';
+
+  @override
+  String get mcoimg_importTooLarge => 'Ta slika je prevelika za uvoz';
+
+  @override
+  String get mcoimg_importCrop => 'Obreži';
+
+  @override
+  String get mcoimg_cropAspectOriginal => 'Izvirnik';
+
+  @override
+  String get mcoimg_cropAspectSquare => 'Kvadrat';
+
+  @override
+  String get mcoimg_cropAspectFree => 'Prosto';
+
+  @override
+  String get mcoimg_cropReset => 'Ponastavi obrez';
+
+  @override
+  String get mcoimg_cropAreaLabel =>
+      'Območje obreza. Povlecite ga za premik ali povlecite kot za spremembo velikosti.';
+
+  @override
+  String get mcoimg_importPreview => 'Predogled';
+
+  @override
+  String get mcoimg_importOriginal => 'Izvirnik';
+
+  @override
+  String get mcoimg_importResult => 'Kot poslano';
+
+  @override
+  String get mcoimg_importQuality => 'Velikost in barve';
+
+  @override
+  String get mcoimg_scaling => 'Prilagajanje velikosti';
+
+  @override
+  String get mcoimg_scalingPixelArt => 'Pixel art';
+
+  @override
+  String get mcoimg_scalingPhoto => 'Fotografija';
+
+  @override
+  String get mcoimg_scalingHelp =>
+      'Pixel art ohrani ostre robove in natančne barve. Fotografija zmeša sosednje slikovne pike za mehkejše prehode.';
+
+  @override
+  String mcoimg_paletteColors(int count) {
+    return '$count barv';
+  }
+
+  @override
+  String mcoimg_paletteGrays(int count) {
+    return '$count odtenkov sive';
+  }
+
+  @override
+  String mcoimg_paletteExtended(int count) {
+    return '$count barv, razširjen nabor';
+  }
+
+  @override
+  String get mcoimg_paletteExact => 'Ta paleta vsebuje vse barve v sliki.';
+
+  @override
+  String get mcoimg_transparency => 'Prosojnost';
+
+  @override
+  String get mcoimg_transparencyHelp =>
+      'Slikovne pike MCOimg so popolnoma prosojne ali polne. Delno prosojne pike postanejo prosojne ali pa se zmešajo z barvo ozadja.';
+
+  @override
+  String get mcoimg_transparencyKeep => 'Ohrani prosojno';
+
+  @override
+  String get mcoimg_transparencyFill => 'Zapolni ozadje';
+
+  @override
+  String mcoimg_transparencyThreshold(int percent) {
+    return 'Prosojno pod $percent % neprosojnosti';
+  }
+
+  @override
+  String get mcoimg_backgroundColor => 'Barva ozadja';
+
+  @override
+  String get mcoimg_colorWhite => 'Bela';
+
+  @override
+  String get mcoimg_colorLightGray => 'Svetlosiva';
+
+  @override
+  String get mcoimg_colorDarkGray => 'Temnosiva';
+
+  @override
+  String get mcoimg_colorBlack => 'Črna';
+
+  @override
+  String get mcoimg_colorRed => 'Rdeča';
+
+  @override
+  String get mcoimg_colorGreen => 'Zelena';
+
+  @override
+  String get mcoimg_colorBlue => 'Modra';
+
+  @override
+  String get mcoimg_colorYellow => 'Rumena';
+
+  @override
+  String get mcoimg_bytesLabel => 'Bajti';
+
+  @override
+  String get mcoimg_format => 'Oblika';
+
+  @override
+  String mcoimg_formatValue(String version, String transport) {
+    return 'MCOimg $version · $transport';
+  }
+
+  @override
+  String get mcoimg_updatingPreview => 'Posodabljanje predogleda ...';
+
+  @override
+  String get mcoimg_tryHarder => 'Poskusi bolj temeljito';
+
+  @override
+  String get mcoimg_tryHarderHelp =>
+      'Dlje išče manjše kodiranje. To lahko traja nekaj časa.';
+
+  @override
+  String get mcoimg_tryingHarder => 'Temeljitejše iskanje ...';
+
+  @override
+  String get mcoimg_tooBigTitle => 'Prevelika za pošiljanje';
+
+  @override
+  String mcoimg_tooBigBody(int over) {
+    return 'Presega omejitev enega paketa za $over bajtov. Še vedno jo lahko odprete v urejevalniku in poenostavite ali izberete manjšo velikost ali paleto.';
+  }
+
+  @override
+  String get mcoimg_sendAsPhoto => 'Raje pošlji kot fotografijo';
+
+  @override
+  String get mcoimg_optimizeToFit => 'Optimiraj, da gre';
+
+  @override
+  String get mcoimg_optimizeToFitHelp =>
+      'Risba ne gre v en paket. Izberite različico, ki gre. Nič se ne spremeni, dokler je ne izberete.';
+
+  @override
+  String get mcoimg_optimizeToFitCurrent => 'Zdaj';
+
+  @override
+  String get mcoimg_fitExactPalette => 'Enake barve, manjša paleta';
+
+  @override
+  String mcoimg_fitPalette(String palette) {
+    return 'Manj barv: $palette';
+  }
+
+  @override
+  String mcoimg_fitSize(int width, int height) {
+    return 'Manjša: $width × $height';
+  }
+
+  @override
+  String mcoimg_fitSizeAndPalette(int width, int height, String palette) {
+    return '$width × $height, $palette';
+  }
+
+  @override
+  String get mcoimg_fitNone =>
+      'Nobena manjša različica ne gre. Poenostavite risbo ali uporabite manj barv.';
+
+  @override
+  String get mcoimg_fitSearching => 'Iskanje različic, ki gredo ...';
+
+  @override
+  String get mcoimg_useThisVersion => 'Uporabi to različico';
+
+  @override
+  String mcoimg_sizeBody(String version, int bytes) {
+    return 'MCOimg $version · $bytes bajtov';
+  }
 }

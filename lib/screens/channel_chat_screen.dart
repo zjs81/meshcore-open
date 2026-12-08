@@ -91,6 +91,10 @@ import 'region_management_screen.dart';
 import '../storage/region_store.dart';
 import '../utils/share_origin.dart';
 import '../services/chat_background_service.dart';
+import '../services/mcoimg/mcoimg_message_store.dart';
+import '../services/mcoimg/mcoimg_transport.dart';
+import '../widgets/mcoimg/mcoimg_editor_flow.dart';
+import '../widgets/mcoimg/mcoimg_message_bubble.dart';
 import '../widgets/chat_background.dart';
 import '../widgets/holiday_animations.dart';
 
@@ -220,6 +224,10 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
   _TranscriptLayout? _transcriptLayout;
   ReceivedImageStore? _watchedImageStore;
   int _imageStoreVersion = 0;
+  int _mcoimgStoreVersion = 0;
+
+  /// Failed image rows whose Retry is in progress.
+  final Set<String> _mcoimgRetrying = {};
   ModalRoute<dynamic>? _route;
 
   /// The channel chat currently registered as the visible conversation. A
@@ -260,51 +268,82 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final connector = context.read<MeshCoreConnector>();
-      final settings = context.read<AppSettingsService>().settings;
-      final unread = widget.initialUnreadCount;
-      final messages = connector.getChannelMessages(widget.channel);
       _loadCommunities();
-      ChannelMessage? anchor;
-      if (unread > 0) {
-        anchor = _findOldestUnreadChannelAnchor(messages, unread);
-      }
-      setState(() {
-        if (anchor != null) _unreadDividerMessageId = anchor.messageId;
-      });
       _connector = connector;
       if (_route?.isCurrent ?? true) _registerActive();
-      if (anchor != null && settings.jumpToOldestUnread) {
-        _channelSkipNextBottomSnap = true;
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (!mounted) return;
-          // Estimate from visible list entries: filtered messages collapse
-          // into ghost rows (or vanish in hide mode), so raw message counts
-          // would undershoot.
-          var unreadEntries = unread;
-          var totalEntries = messages.length;
-          final layout = _transcriptLayout;
-          if (layout != null && layout.length > 0) {
-            final entryIndex = layout.ids.indexOf(
-              layout.entryIdFor(anchor!.messageId),
-            );
-            if (entryIndex >= 0) {
-              // Entries are newest first, so the anchor has entryIndex
-              // newer entries below it.
-              unreadEntries = entryIndex + 1;
-              totalEntries = layout.length;
-            }
-          }
-          _scrollController.jumpToEstimatedOffset(
-            unreadCount: unreadEntries,
-            totalMessages: totalEntries,
-            onJumped: () {
-              if (!mounted) return;
-              _scrollToMessage(anchor!.messageId, quiet: true);
-            },
-          );
-        });
-      }
+      unawaited(_showUnreadAnchor(connector));
     });
+  }
+
+  /// Places the unread divider above the oldest unread item (text message or
+  /// binary image) and, if enabled, jumps to it.
+  Future<void> _showUnreadAnchor(MeshCoreConnector connector) async {
+    final unread = widget.initialUnreadCount;
+    if (unread <= 0) {
+      setState(() {});
+      return;
+    }
+    McoimgMessageStore? mcoimgStore;
+    try {
+      mcoimgStore = context.read<McoimgMessageStore>();
+    } on ProviderNotFoundException {
+      mcoimgStore = null;
+    }
+    final channelId = widget.channel.storageId;
+    if (mcoimgStore != null && channelId != null) {
+      // Images count toward the unread badge, so the saved ones must be
+      // known before the anchor is placed.
+      await mcoimgStore.ensureChannelLoaded(channelId);
+      if (!mounted) return;
+    }
+    final settings = context.read<AppSettingsService>().settings;
+    final messages = connector.getChannelMessages(widget.channel);
+    final anchor = oldestUnreadChannelAnchorId(
+      messages: messages,
+      images:
+          mcoimgStore?.entriesForChannel(channelId) ??
+          const <McoimgStoredMessage>[],
+      unreadCount: unread,
+      countsAsUnread: _countsAsUnread,
+      imageCountsAsUnread: (image) =>
+          !image.isOutgoing &&
+          !connector.isMcoimgImageHidden(
+            widget.channel.index,
+            image.senderName,
+          ),
+    );
+    setState(() {
+      if (anchor != null) _unreadDividerMessageId = anchor;
+    });
+    if (anchor != null && settings.jumpToOldestUnread) {
+      _channelSkipNextBottomSnap = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        // Estimate from visible list entries: filtered messages collapse
+        // into ghost rows (or vanish in hide mode), so raw message counts
+        // would undershoot.
+        var unreadEntries = unread;
+        var totalEntries = messages.length;
+        final layout = _transcriptLayout;
+        if (layout != null && layout.length > 0) {
+          final entryIndex = layout.ids.indexOf(layout.entryIdFor(anchor));
+          if (entryIndex >= 0) {
+            // Entries are newest first, so the anchor has entryIndex
+            // newer entries below it.
+            unreadEntries = entryIndex + 1;
+            totalEntries = layout.length;
+          }
+        }
+        _scrollController.jumpToEstimatedOffset(
+          unreadCount: unreadEntries,
+          totalMessages: totalEntries,
+          onJumped: () {
+            if (!mounted) return;
+            _scrollToMessage(anchor, quiet: true);
+          },
+        );
+      });
+    }
   }
 
   /// Loads the community list; also re-run whenever a covering route pops
@@ -339,22 +378,6 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       return;
     }
     await openJoinedHashtagChannel(context, joined);
-  }
-
-  ChannelMessage? _findOldestUnreadChannelAnchor(
-    List<ChannelMessage> messages,
-    int unreadCount,
-  ) {
-    if (unreadCount <= 0 || messages.isEmpty) return null;
-    var n = 0;
-    ChannelMessage? oldest;
-    for (final m in messages.reversed) {
-      if (!_countsAsUnread(m)) continue;
-      n++;
-      oldest = m;
-      if (n >= unreadCount) break;
-    }
-    return oldest;
   }
 
   void _clearDividerAtBottom() {
@@ -1172,6 +1195,11 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                                                   layout.filterActive &&
                                                   message.isFiltered,
                                             );
+                                          } else if (row.mcoimg != null) {
+                                            bubble = _buildMcoimgBubble(
+                                              row.mcoimg!,
+                                              textScale,
+                                            );
                                           } else {
                                             bubble = _buildImageBubble(
                                               row.image!,
@@ -1260,6 +1288,27 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       if (m.messageId == message.messageId) found = true;
       if (found && _countsAsUnread(m)) count++;
     }
+    // Binary images that arrived after it are unread again too.
+    if (found) {
+      McoimgMessageStore? mcoimgStore;
+      try {
+        mcoimgStore = context.read<McoimgMessageStore>();
+      } on ProviderNotFoundException {
+        mcoimgStore = null;
+      }
+      for (final image
+          in mcoimgStore?.entriesForChannel(widget.channel.storageId) ??
+              const <McoimgStoredMessage>[]) {
+        if (!image.isOutgoing &&
+            !image.timestamp.isBefore(message.receivedAt) &&
+            !connector.isMcoimgImageHidden(
+              widget.channel.index,
+              image.senderName,
+            )) {
+          count++;
+        }
+      }
+    }
     connector.setChannelUnreadCount(widget.channel.index, count);
   }
 
@@ -1280,6 +1329,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     final gifId = GifHelper.parseGif(message.text);
     final poi = parseMarkerText(message.text);
     final contactShare = parseContactShare(message.text);
+    final mcoimgToken = tryParseMcoimgTextToken(message.text);
     final translatedDisplayText =
         message.translatedText != null &&
             message.translatedText!.trim().isNotEmpty
@@ -1444,6 +1494,15 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                                   ),
                                 ),
                               ],
+                            )
+                          else if (mcoimgToken != null)
+                            McoimgMessageBubble(
+                              textToken: message.text,
+                              isOutgoing: isOutgoing,
+                              maxSize: 200,
+                              title: isOutgoing ? null : message.senderName,
+                              textScale: textScale,
+                              metaColor: metaColor,
                             )
                           else if (urlImagesEnabled)
                             MessageUrlImageFutureBuilder(
@@ -2448,6 +2507,37 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
         filter?.settings.displayMode ?? FilterDisplayMode.placeholder;
     final filterActive =
         filter?.isChannelFiltered(_messageFilterChannelId) ?? true;
+    McoimgMessageStore? mcoimgStore;
+    try {
+      mcoimgStore = context.watch<McoimgMessageStore>();
+    } on ProviderNotFoundException {
+      mcoimgStore = null;
+    }
+    final channelId = widget.channel.storageId;
+    if (mcoimgStore != null && channelId != null) {
+      unawaited(mcoimgStore.ensureChannelLoaded(channelId));
+    }
+    // Only sender rules apply to images; while the filter is active for this
+    // channel, images from a blocked sender are left out of the transcript.
+    final mcoimgEntries = mcoimgStore == null
+        ? const <McoimgStoredMessage>[]
+        : [
+            for (final entry in mcoimgStore.entriesForChannel(channelId))
+              if (!(filterActive &&
+                  !entry.isOutgoing &&
+                  filter?.senderRuleVerdict(
+                        channelId: _messageFilterChannelId,
+                        sender: entry.senderName,
+                      ) !=
+                      null))
+                entry,
+          ];
+    // Any add, removal or status change, and which images a sender rule
+    // hides (rules can change without any text message changing).
+    _mcoimgStoreVersion = Object.hash(
+      mcoimgStore?.revision ?? 0,
+      Object.hashAll(mcoimgEntries.map((entry) => entry.rowId)),
+    );
     // Spam / Not spam replace a message in place (same list, length and
     // ends), so the memo also keys on which messages are filtered.
     final filterVersion = Object.hash(
@@ -2466,6 +2556,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
         cached.matches(
           messages,
           _imageStoreVersion,
+          _mcoimgStoreVersion,
           widget.channel.index,
           filterVersion,
         )) {
@@ -2477,7 +2568,9 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     final layout = _TranscriptLayout.build(
       messages: messages,
       images: images,
+      mcoimg: mcoimgEntries,
       imageVersion: _imageStoreVersion,
+      mcoimgVersion: _mcoimgStoreVersion,
       channelIndex: widget.channel.index,
       filterVersion: filterVersion,
       displayMode: displayMode,
@@ -2542,9 +2635,135 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     return Object.hash(count, hash);
   }
 
-  /// Bubble for one AEIC image, following the GIF-message precedent: minimal
-  /// chrome, the renderer owns every state (receiving / decoding / failed) and
-  /// the mandatory AI-reconstruction label.
+  /// Bubble for one binary MCOimg channel image: sender, picture, and the
+  /// route/time/status row text messages show.
+  Widget _buildMcoimgBubble(McoimgStoredMessage message, double textScale) {
+    final scheme = Theme.of(context).colorScheme;
+    final isOutgoing = message.isOutgoing;
+    final bubbleTheme = MeshBubbleTheme.of(context);
+    final textColor = isOutgoing ? bubbleTheme.meInk : scheme.onSurface;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Row(
+        mainAxisAlignment: isOutgoing
+            ? MainAxisAlignment.end
+            : MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          if (!isOutgoing) ...[
+            _buildAvatar(message.senderName, textScale),
+            const SizedBox(width: 6),
+          ],
+          Flexible(
+            child: Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: isOutgoing ? bubbleTheme.me : scheme.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(MeshRadii.lg),
+                border: Border.all(
+                  color: isOutgoing
+                      ? bubbleTheme.meBorder
+                      : scheme.outlineVariant,
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (!isOutgoing)
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        left: 4,
+                        top: 2,
+                        bottom: 4,
+                      ),
+                      child: Text(
+                        message.senderName,
+                        style: TextStyle(
+                          fontSize: 13 * textScale,
+                          fontWeight: FontWeight.w700,
+                          color: textColor,
+                        ),
+                      ),
+                    ),
+                  McoimgMessageBubble(
+                    binaryPayload: message.payload,
+                    isOutgoing: isOutgoing,
+                    maxSize: 200,
+                    title: isOutgoing ? null : message.senderName,
+                    timestamp: message.timestamp,
+                    status: message.status,
+                    hopCount: message.hopCount,
+                    snrRaw: message.snrRaw,
+                    textScale: textScale,
+                    metaColor: textColor.withValues(alpha: 0.65),
+                    onRetry:
+                        (message.status == McoimgMessageStatus.failed ||
+                                message.status ==
+                                    McoimgMessageStatus.unconfirmed) &&
+                            !_mcoimgRetrying.contains(message.rowId)
+                        ? () => _retryMcoimg(message)
+                        : null,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// A failed image send: resend the same image with a fresh nonce if it
+  /// still fits; the resend has its own row, so the failed one goes.
+  Future<void> _retryMcoimg(McoimgStoredMessage message) async {
+    // One resend at a time per row: a second tap while the radio is still
+    // answering would put a second copy on air.
+    if (!_mcoimgRetrying.add(message.rowId)) return;
+    setState(() {});
+    try {
+      if (!ensureRadioConnected(context)) return;
+      final store = context.read<McoimgMessageStore>();
+      final resent = await resendMcoimgChannelImage(
+        context: context,
+        connector: context.read<MeshCoreConnector>(),
+        store: store,
+        channel: widget.channel,
+        payload: message.payload,
+      );
+      if (resent) store.remove(message.rowId);
+    } finally {
+      _mcoimgRetrying.remove(message.rowId);
+      if (mounted) setState(() {});
+    }
+  }
+
+  Future<void> _openMcoimgEditor() async {
+    final connector = context.read<MeshCoreConnector>();
+    if (!ensureRadioConnected(context)) return;
+    final store = context.read<McoimgMessageStore>();
+    final codec = _imageCodec;
+    await startMcoimgChannelFlow(
+      context: context,
+      connector: connector,
+      store: store,
+      channel: widget.channel,
+      // An imported picture can go as a photo when the photo codec is ready.
+      sendAsPhoto:
+          codec != null && codec.availability == ImageCodecAvailability.ready
+          ? (bytes) async {
+              final result = await showImageSendPreviewSheet(
+                context: context,
+                imageBytes: bytes,
+                originalFileBytes: bytes.length,
+                codec: codec,
+              );
+              if (result == null || !mounted) return;
+              await _sendImage(connector, result, sourceBytes: bytes);
+            }
+          : null,
+    );
+  }
+
   Widget _buildImageBubble(ReceivedImageEntry entry, double textScale) {
     final scheme = Theme.of(context).colorScheme;
     final isOutgoing = entry.isOutgoing;
@@ -3070,6 +3289,11 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
               icon: Icons.image_outlined,
               label: context.l10n.chat_sendImageLora,
             ),
+          ChatComposerAction(
+            id: 'mcoimg',
+            icon: Icons.draw_outlined,
+            label: context.l10n.mcoimg_drawAction,
+          ),
           if (hasShareableLocation(
             connector.selfLatitude,
             connector.selfLongitude,
@@ -3100,6 +3324,8 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
             _sendImageViaIpfs();
           case 'meshcore-image':
             _showImageSendPreview();
+          case 'mcoimg':
+            _openMcoimgEditor();
           case 'send-my-location':
             _shareMyLocation(context.read<MeshCoreConnector>());
           case 'share-contact':
@@ -4323,6 +4549,7 @@ class _SwipeReplyBubbleState extends State<_SwipeReplyBubble> {
 class _ChannelChatRow {
   final ChannelMessage? message;
   final ReceivedImageEntry? image;
+  final McoimgStoredMessage? mcoimg;
 
   /// A run of consecutive messages hidden by the message filter, newest
   /// first, shown as one ghost row.
@@ -4334,6 +4561,7 @@ class _ChannelChatRow {
   const _ChannelChatRow({
     this.message,
     this.image,
+    this.mcoimg,
     this.ghost,
     this.ghostExpanded = false,
   });
@@ -4342,16 +4570,61 @@ class _ChannelChatRow {
   /// clock running ahead cannot pin a row to the bottom (#584). A ghost run
   /// never spans two days, so its newest member stands for it.
   DateTime get receivedAt =>
-      message?.receivedAt ?? ghost?.first.receivedAt ?? image!.firstSeen;
+      message?.receivedAt ??
+      ghost?.first.receivedAt ??
+      image?.firstSeen ??
+      mcoimg!.timestamp;
 
-  /// Stable identity for the scroll-to-message [GlobalKey] map. The `aeic:`
-  /// and `ghost:` prefixes keep these from ever colliding with a message id.
+  /// Stable identity for the scroll-to-message [GlobalKey] map. The `aeic:`,
+  /// `mcoimg:` and `ghost:` prefixes keep these from ever colliding with a
+  /// message id.
   String get id {
     final run = ghost;
     // Same id open or closed, so the run keeps its State and can animate.
     if (run != null) return 'ghost:${run.first.messageId}';
-    return message?.messageId ?? 'aeic:${image!.streamId}';
+    if (message != null) return message!.messageId;
+    if (image != null) return 'aeic:${image!.streamId}';
+    return 'mcoimg:${mcoimg!.rowId}';
   }
+}
+
+/// Id of the oldest of the [unreadCount] newest unread items, for the unread
+/// divider: a message id, or `mcoimg:<rowId>` for a binary image (the id its
+/// transcript row uses). Text messages and binary images both count toward a
+/// channel's unread count, so both are walked, in the transcript's arrival
+/// order.
+@visibleForTesting
+String? oldestUnreadChannelAnchorId({
+  required List<ChannelMessage> messages,
+  required List<McoimgStoredMessage> images,
+  required int unreadCount,
+  required bool Function(ChannelMessage message) countsAsUnread,
+  required bool Function(McoimgStoredMessage image) imageCountsAsUnread,
+}) {
+  if (unreadCount <= 0) return null;
+  // Codes as in _TranscriptLayout: `>= 0` a message, `-(j + 1)` an image.
+  final order = <int>[
+    for (var i = 0; i < messages.length; i++) i,
+    for (var j = 0; j < images.length; j++) -(j + 1),
+  ];
+  DateTime timeOf(int code) =>
+      code >= 0 ? messages[code].receivedAt : images[-code - 1].timestamp;
+  mergeSort<int>(order, compare: (a, b) => timeOf(a).compareTo(timeOf(b)));
+  var n = 0;
+  String? oldest;
+  for (final code in order.reversed) {
+    if (code >= 0) {
+      final message = messages[code];
+      if (!countsAsUnread(message)) continue;
+      oldest = message.messageId;
+    } else {
+      final image = images[-code - 1];
+      if (!imageCountsAsUnread(image)) continue;
+      oldest = 'mcoimg:${image.rowId}';
+    }
+    if (++n >= unreadCount) break;
+  }
+  return oldest;
 }
 
 /// Memoised ordering of a channel transcript, newest first.
@@ -4369,12 +4642,16 @@ class _TranscriptLayout {
   final String? _firstId;
   final String? _lastId;
   final int _imageVersion;
+  final int _mcoimgVersion;
   final int _channelIndex;
   final int _filterVersion;
 
-  /// Newest first. `>= 0` is a message index; `< 0` is image `-(i + 1)`.
+  /// Newest first. `>= 0` is a message index; a negative code is
+  /// `-(i + 1)` into the image list, or `-(images.length + j + 1)` into the
+  /// MCOimg binary list.
   final List<int> _order;
   final List<ReceivedImageEntry> _images;
+  final List<McoimgStoredMessage> _mcoimg;
 
   /// Visible entries, newest first; their rows index into [_order].
   final List<TranscriptEntry> _entries;
@@ -4402,10 +4679,12 @@ class _TranscriptLayout {
     this._firstId,
     this._lastId,
     this._imageVersion,
+    this._mcoimgVersion,
     this._channelIndex,
     this._filterVersion,
     this._order,
     this._images,
+    this._mcoimg,
     this._entries,
     this.filterActive,
     this.ids,
@@ -4416,39 +4695,62 @@ class _TranscriptLayout {
   factory _TranscriptLayout.build({
     required List<ChannelMessage> messages,
     required List<ReceivedImageEntry> images,
+    required List<McoimgStoredMessage> mcoimg,
     required int imageVersion,
+    required int mcoimgVersion,
     required int channelIndex,
     required int filterVersion,
     required FilterDisplayMode displayMode,
     required bool filterActive,
     required Set<String> revealedIds,
   }) {
-    DateTime timeOf(int code) =>
-        code >= 0 ? messages[code].receivedAt : images[-code - 1].firstSeen;
-    // Images are not ChannelMessages: they arrive as GRP_DATA chunks and are
-    // owned by ReceivedImageStore, so the two sources are merged here in
-    // arrival (receivedAt) order and the list indexes rows, not messages.
+    DateTime timeOf(int code) {
+      if (code >= 0) return messages[code].receivedAt;
+      final index = -code - 1;
+      return index < images.length
+          ? images[index].firstSeen
+          : mcoimg[index - images.length].timestamp;
+    }
+
+    // Images and MCOimg binary rows are not ChannelMessages — AEIC arrives as
+    // GRP_DATA chunks owned by ReceivedImageStore and MCOimg rows by
+    // McoimgMessageStore — so all three sources are merged here in arrival
+    // order and the list indexes rows, not messages.
     final order = <int>[
       for (var i = 0; i < messages.length; i++) i,
       for (var i = 0; i < images.length; i++) -(i + 1),
+      for (var j = 0; j < mcoimg.length; j++) -(images.length + j + 1),
     ];
     // Stable ascending sort, then reversed so newest appear at the bottom of
     // the reversed ListView.
     mergeSort<int>(order, compare: (a, b) => timeOf(a).compareTo(timeOf(b)));
     final reversed = order.reversed.toList(growable: false);
+    TranscriptRowInfo rowInfoFor(int code) {
+      if (code >= 0) {
+        return TranscriptRowInfo(
+          id: messages[code].messageId,
+          receivedAt: messages[code].receivedAt,
+          isFiltered: messages[code].isFiltered,
+        );
+      }
+      final index = -code - 1;
+      if (index < images.length) {
+        return TranscriptRowInfo(
+          id: 'aeic:${images[index].streamId}',
+          receivedAt: images[index].firstSeen,
+          isImage: true,
+        );
+      }
+      final message = mcoimg[index - images.length];
+      return TranscriptRowInfo(
+        id: 'mcoimg:${message.rowId}',
+        receivedAt: message.timestamp,
+        isImage: true,
+      );
+    }
+
     final rowInfos = <TranscriptRowInfo>[
-      for (final code in reversed)
-        code >= 0
-            ? TranscriptRowInfo(
-                id: messages[code].messageId,
-                receivedAt: messages[code].receivedAt,
-                isFiltered: messages[code].isFiltered,
-              )
-            : TranscriptRowInfo(
-                id: 'aeic:${images[-code - 1].streamId}',
-                receivedAt: images[-code - 1].firstSeen,
-                isImage: true,
-              ),
+      for (final code in reversed) rowInfoFor(code),
     ];
     final entries = groupFilteredRows(
       rowInfos,
@@ -4479,10 +4781,12 @@ class _TranscriptLayout {
       messages.isEmpty ? null : messages.first.messageId,
       messages.isEmpty ? null : messages.last.messageId,
       imageVersion,
+      mcoimgVersion,
       channelIndex,
       filterVersion,
       reversed,
       images,
+      mcoimg,
       entries,
       filterActive,
       ids,
@@ -4496,12 +4800,14 @@ class _TranscriptLayout {
   bool matches(
     List<ChannelMessage> messages,
     int imageVersion,
+    int mcoimgVersion,
     int channel,
     int filterVersion,
   ) {
     return identical(messages, _source) &&
         messages.length == _sourceLength &&
         imageVersion == _imageVersion &&
+        mcoimgVersion == _mcoimgVersion &&
         channel == _channelIndex &&
         filterVersion == _filterVersion &&
         (messages.isEmpty ? null : messages.first.messageId) == _firstId &&
@@ -4539,9 +4845,12 @@ class _TranscriptLayout {
       );
     }
     final code = _order[entry.row];
-    return code >= 0
-        ? _ChannelChatRow(message: messages[code])
-        : _ChannelChatRow(image: _images[-code - 1]);
+    if (code >= 0) return _ChannelChatRow(message: messages[code]);
+    final codeIndex = -code - 1;
+    if (codeIndex < _images.length) {
+      return _ChannelChatRow(image: _images[codeIndex]);
+    }
+    return _ChannelChatRow(mcoimg: _mcoimg[codeIndex - _images.length]);
   }
 }
 

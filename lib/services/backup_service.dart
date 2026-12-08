@@ -34,6 +34,7 @@ const List<String> _channelPreferencePrefixes = [
   'channels',
   'channel_slot_ids_',
   'channel_messages_',
+  'mcoimg_messages_',
   'channel_order_',
   'channel_smaz_',
   'channel_cyr2lat_',
@@ -1122,7 +1123,8 @@ class BackupService {
       return true;
     }
     if (items.contains(BackupItem.channelHistory) &&
-        key.startsWith('channel_messages_$devicePrefix')) {
+        (key.startsWith('channel_messages_$devicePrefix') ||
+            key.startsWith('mcoimg_messages_$devicePrefix'))) {
       return true;
     }
     return false;

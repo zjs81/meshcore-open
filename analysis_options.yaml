@@ -16,6 +16,12 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    # Vendored MCOimg v3/v4 codecs and the MCOtxt model tree are copied from
+    # the MIT-licensed upstream reference at a pinned revision. They are kept
+    # byte-faithful, so they are excluded from this project's lint rules.
+    # See third_party/mcoimg/NOTICE.md for provenance.
+    - lib/helpers/mcoimg/**
+    - lib/MCOtxt/**
 include: package:flutter_lints/flutter.yaml
 
 linter:

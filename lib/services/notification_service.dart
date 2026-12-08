@@ -16,6 +16,7 @@ import '../helpers/reaction_helper.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/locale_tag.dart';
 import '../models/app_settings.dart';
+import 'mcoimg/mcoimg_transport.dart';
 import '../storage/prefs_manager.dart';
 import '../utils/platform_info.dart';
 import '../utils/web_app_badge.dart';
@@ -492,10 +493,15 @@ class NotificationService {
     await requestPermissions();
   }
 
+  /// Message text the connector passes for a binary channel image, which has
+  /// no text of its own; shown as "Image received".
+  static const String binaryImageText = '\u0001mcoimg-binary';
+
   /// Summarizes structured payloads (reactions, images, GIFs, shared
   /// locations) with the same parsers the chat bubbles use; other text is
   /// returned unchanged.
   static String formatNotificationText(String text, AppLocalizations l10n) {
+    if (text == binaryImageText) return l10n.mcoimg_received;
     final trimmed = text.trim();
     final reaction = ReactionHelper.parseReaction(trimmed);
     if (reaction != null) {
@@ -503,6 +509,9 @@ class NotificationService {
     }
     if (ReceivedImageRef.parse(trimmed) != null) {
       return l10n.notification_sentImage;
+    }
+    if (isMcoimgTextToken(trimmed)) {
+      return l10n.mcoimg_received;
     }
     if (GifHelper.parseGif(trimmed) != null) {
       return l10n.notification_sentGif;

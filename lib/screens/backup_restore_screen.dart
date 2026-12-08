@@ -13,6 +13,7 @@ import '../models/translation_support.dart';
 import '../services/app_settings_service.dart';
 import '../services/backup_service.dart';
 import '../services/image_codec_service.dart';
+import '../services/mcoimg/mcoimg_message_store.dart';
 import '../services/translation_service.dart';
 import '../services/ui_view_state_service.dart';
 import '../services/message_filter/message_filter_service.dart';
@@ -284,6 +285,12 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
     final messageFilterService = context.read<MessageFilterService>();
     final translationService = context.read<TranslationService>();
     final imageCodecService = context.read<ImageCodecService>();
+    McoimgMessageStore? mcoimgStore;
+    try {
+      mcoimgStore = context.read<McoimgMessageStore>();
+    } on ProviderNotFoundException {
+      mcoimgStore = null;
+    }
     // One confirmation; the private key gets the identity warning instead.
     final replacesIdentity = _selectedItems.contains(BackupItem.privateKey);
     final confirmed = await showConfirmClearDialog(
@@ -299,13 +306,19 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
     if (!confirmed || !mounted) return;
     setState(() => _busy = _waitingForRadio = true);
     try {
-      await _backupService.restoreBackup(
-        contents: _importContents!,
-        password: _passwordController.text,
-        items: Set<BackupItem>.of(_selectedItems),
-        connector: connector,
-        appSettingsService: appSettingsService,
-      );
+      try {
+        await _backupService.restoreBackup(
+          contents: _importContents!,
+          password: _passwordController.text,
+          items: Set<BackupItem>.of(_selectedItems),
+          connector: connector,
+          appSettingsService: appSettingsService,
+        );
+      } finally {
+        // Restored image histories replace what the store holds in memory,
+        // which would otherwise be saved back over them.
+        mcoimgStore?.reload();
+      }
       await WidgetsBinding.instance.endOfFrame;
       if (mounted) setState(() => _waitingForRadio = false);
       if (_selectedItems.any(

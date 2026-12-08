@@ -72,6 +72,9 @@ import '../widgets/share_contact_sheet.dart';
 import '../widgets/shared_contact_card.dart';
 import 'telemetry_screen.dart';
 import '../services/chat_background_service.dart';
+import '../services/mcoimg/mcoimg_transport.dart';
+import '../widgets/mcoimg/mcoimg_editor_flow.dart';
+import '../widgets/mcoimg/mcoimg_message_bubble.dart';
 import '../widgets/chat_background.dart';
 import '../widgets/holiday_animations.dart';
 
@@ -970,6 +973,11 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
               label: context.l10n.chat_sendImageIpfs,
             ),
           ChatComposerAction(
+            id: 'mcoimg',
+            icon: Icons.draw_outlined,
+            label: context.l10n.mcoimg_drawAction,
+          ),
+          ChatComposerAction(
             id: 'send-my-location',
             icon: Icons.my_location,
             label: context.l10n.chat_shareMyLocation,
@@ -988,6 +996,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
             showChatGifPicker(context, _textController);
           case 'ipfs-image':
             _sendImageViaIpfs();
+          case 'mcoimg':
+            _openMcoimgEditor();
           case 'send-my-location':
             _shareMyLocation(context.read<MeshCoreConnector>());
           case 'share-contact':
@@ -1011,6 +1021,16 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       maxBytes: maxContactMessageBytes(),
       encodeOutbound: (text) =>
           connector.prepareContactOutboundText(contact, text),
+    );
+  }
+
+  Future<void> _openMcoimgEditor() async {
+    final connector = context.read<MeshCoreConnector>();
+    if (!ensureRadioConnected(context)) return;
+    await startMcoimgDirectFlow(
+      context: context,
+      connector: connector,
+      contact: _resolveContact(connector),
     );
   }
 
@@ -1913,6 +1933,7 @@ class _MessageBubble extends StatelessWidget {
     final gifId = GifHelper.parseGif(message.text);
     final poi = parseMarkerText(message.text);
     final contactShare = parseContactShare(message.text);
+    final mcoimgToken = tryParseMcoimgTextToken(message.text);
     final isFailed = message.status == MessageStatus.failed;
     final urlImagesEnabled = context.select<MeshCoreConnector, bool>(
       (connector) => connector.isContactUrlImagesEnabled(sourceId),
@@ -2057,6 +2078,15 @@ class _MessageBubble extends StatelessWidget {
                                     ),
                                   ),
                                 ],
+                              )
+                            else if (mcoimgToken != null)
+                              McoimgMessageBubble(
+                                textToken: message.text,
+                                isOutgoing: isOutgoing,
+                                maxSize: 200,
+                                title: isOutgoing ? null : senderName,
+                                textScale: textScale,
+                                metaColor: metaColor,
                               )
                             else if (urlImagesEnabled)
                               MessageUrlImageFutureBuilder(
