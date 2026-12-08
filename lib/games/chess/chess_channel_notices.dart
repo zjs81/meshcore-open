@@ -42,8 +42,9 @@ List<ChessChannelNotice> chessChannelNotices(Iterable<ChessGame> games) {
   final out = <ChessChannelNotice>[];
   for (final game in games) {
     if (!chessGameShowsNotice(game)) continue;
-    final startedMs = game.startedAtMs ?? game.createdAtMs;
-    final liveMs = math.max(game.lastActivityMs, startedMs);
+    final rawStartedMs = game.startedAtMs ?? game.createdAtMs;
+    final liveMs = game.lastActivityMs;
+    final startedMs = math.min(rawStartedMs, liveMs);
     out.add(
       ChessChannelNotice(
         id: 'chess-start:${game.key}',
@@ -130,42 +131,78 @@ List<ChannelTimelineSlot> mergeChannelTimeline({
   required List<ChannelTimelineRow> rows,
   required List<ChessChannelNotice> notices,
 }) {
-  final slots = <_Slot>[
-    for (var i = 0; i < rows.length; i++)
-      _Slot(
+  if (notices.isEmpty) {
+    return [
+      for (var i = 0; i < rows.length; i++)
         ChannelTimelineSlot(
           layoutIndex: i,
           notice: null,
           at: rows[i].at,
           id: rows[i].id,
         ),
-        0,
-      ),
-    for (final notice in notices)
-      _Slot(
+    ];
+  }
+  final sortedNotices = List<ChessChannelNotice>.of(notices);
+  mergeSort<ChessChannelNotice>(
+    sortedNotices,
+    compare: (a, b) {
+      final byTime = b.at.compareTo(a.at);
+      if (byTime != 0) return byTime;
+      final aRank = a.kind == ChessChannelNoticeKind.live ? 1 : 0;
+      final bRank = b.kind == ChessChannelNoticeKind.live ? 1 : 0;
+      return bRank.compareTo(aRank);
+    },
+  );
+  final slots = <ChannelTimelineSlot>[];
+  var rowIndex = 0;
+  var noticeIndex = 0;
+  while (rowIndex < rows.length && noticeIndex < sortedNotices.length) {
+    final row = rows[rowIndex];
+    final notice = sortedNotices[noticeIndex];
+    if (notice.at.compareTo(row.at) >= 0) {
+      slots.add(
         ChannelTimelineSlot(
           layoutIndex: null,
           notice: notice,
           at: notice.at,
           id: notice.id,
         ),
-        notice.kind == ChessChannelNoticeKind.live ? 2 : 1,
+      );
+      noticeIndex++;
+    } else {
+      slots.add(
+        ChannelTimelineSlot(
+          layoutIndex: rowIndex,
+          notice: null,
+          at: row.at,
+          id: row.id,
+        ),
+      );
+      rowIndex++;
+    }
+  }
+  while (noticeIndex < sortedNotices.length) {
+    final notice = sortedNotices[noticeIndex++];
+    slots.add(
+      ChannelTimelineSlot(
+        layoutIndex: null,
+        notice: notice,
+        at: notice.at,
+        id: notice.id,
       ),
-  ];
-  mergeSort<_Slot>(
-    slots,
-    compare: (a, b) {
-      final byTime = b.slot.at.compareTo(a.slot.at);
-      if (byTime != 0) return byTime;
-      return b.rank.compareTo(a.rank);
-    },
-  );
-  return [for (final slot in slots) slot.slot];
-}
-
-class _Slot {
-  final ChannelTimelineSlot slot;
-  final int rank;
-
-  const _Slot(this.slot, this.rank);
+    );
+  }
+  while (rowIndex < rows.length) {
+    final row = rows[rowIndex];
+    slots.add(
+      ChannelTimelineSlot(
+        layoutIndex: rowIndex,
+        notice: null,
+        at: row.at,
+        id: row.id,
+      ),
+    );
+    rowIndex++;
+  }
+  return slots;
 }

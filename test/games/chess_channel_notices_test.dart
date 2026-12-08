@@ -23,8 +23,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 final _l10n = lookupAppLocalizations(const Locale('en'));
 const _channel = 'abcdef0123456789';
 
-ChessPlayer _player(String name) =>
-    ChessPlayer(name: name, commitment: Uint8List(16));
+ChessPlayer _player(String name, {int? seed}) =>
+    ChessPlayer(name: name, commitment: Uint8List(16)..[0] = seed ?? 0);
 
 ChessGame _game({
   ChessGameStatus status = ChessGameStatus.active,
@@ -100,6 +100,71 @@ void main() {
       _l10n.chessNoticeSentence(game, ChessChannelNoticeKind.live),
       'Alice played Nf3',
     );
+  });
+
+  test(
+    'chessNoticeNames trims inviter whitespace and uses commitments when distinct',
+    () {
+      final padded = ChessGame(
+        channelId: _channel,
+        gameId: 8,
+        status: ChessGameStatus.active,
+        deadline: ChessDeadline.hour1,
+        inviter: ChessPlayer.inviter(
+          name: '  Alice ',
+          commitment: Uint8List(16),
+        ),
+        white: _player(' Alice '),
+        black: _player(' Bob '),
+        createdAtMs: 500,
+        startedAtMs: 1_000,
+        lastActivityMs: 1_000,
+      );
+      expect(_l10n.chessNoticeNames(padded), ('Alice', 'Bob'));
+
+      final inviterBlack = ChessGame(
+        channelId: _channel,
+        gameId: 9,
+        status: ChessGameStatus.active,
+        deadline: ChessDeadline.hour1,
+        inviter: ChessPlayer.inviter(
+          name: ' Alice ',
+          commitment: Uint8List(16)..[0] = 2,
+        ),
+        white: _player(' Bob ', seed: 1),
+        black: _player('Alice', seed: 2),
+        createdAtMs: 500,
+        startedAtMs: 1_000,
+        lastActivityMs: 1_000,
+      );
+      expect(_l10n.chessNoticeNames(inviterBlack), ('Alice', 'Bob'));
+
+      final sameName = ChessGame(
+        channelId: _channel,
+        gameId: 10,
+        status: ChessGameStatus.active,
+        deadline: ChessDeadline.hour1,
+        inviter: ChessPlayer.inviter(
+          name: 'Alice',
+          commitment: Uint8List(16)..[0] = 1,
+        ),
+        white: _player('Alice', seed: 1),
+        black: _player('Alice', seed: 2),
+        createdAtMs: 500,
+        startedAtMs: 1_000,
+        lastActivityMs: 1_000,
+      );
+      expect(_l10n.chessNoticeNames(sameName), ('Alice', 'Alice'));
+    },
+  );
+
+  test('chessChannelNotices clamps a future remote startedAtMs', () {
+    final game = _game(startedAtMs: 9_000, lastActivityMs: 5_000);
+    final notices = chessChannelNotices([game]);
+    expect(notices.map((notice) => notice.at.millisecondsSinceEpoch), [
+      5_000,
+      5_000,
+    ]);
   });
 
   test('your move is only the player who is to move', () {
@@ -192,6 +257,81 @@ void main() {
     ]);
   });
 
+  test('mergeChannelTimeline fast-paths empty notices', () {
+    final slots = mergeChannelTimeline(
+      rows: [
+        ChannelTimelineRow(
+          at: DateTime.fromMillisecondsSinceEpoch(3_000),
+          id: 'm-1',
+        ),
+        ChannelTimelineRow(
+          at: DateTime.fromMillisecondsSinceEpoch(2_000),
+          id: 'm-2',
+        ),
+      ],
+      notices: const [],
+    );
+    expect(slots.map((slot) => slot.id), ['m-1', 'm-2']);
+    expect(slots.map((slot) => slot.layoutIndex), [0, 1]);
+    expect(slots.every((slot) => slot.notice == null), isTrue);
+  });
+
+  test(
+    'mergeChannelTimeline orders live before started before equal-time messages',
+    () {
+      final game1 = ChessGame(
+        channelId: _channel,
+        gameId: 1,
+        status: ChessGameStatus.active,
+        deadline: ChessDeadline.hour1,
+        inviter: ChessPlayer.inviter(name: 'Alice', commitment: Uint8List(16)),
+        white: _player('Alice'),
+        black: _player('Bob'),
+        createdAtMs: 500,
+        startedAtMs: 2_000,
+        lastActivityMs: 2_000,
+      );
+      final game2 = ChessGame(
+        channelId: _channel,
+        gameId: 2,
+        status: ChessGameStatus.active,
+        deadline: ChessDeadline.hour1,
+        inviter: ChessPlayer.inviter(name: 'Cara', commitment: Uint8List(16)),
+        white: _player('Cara'),
+        black: _player('Dan'),
+        createdAtMs: 500,
+        startedAtMs: 1_000,
+        lastActivityMs: 2_000,
+      );
+      final slots = mergeChannelTimeline(
+        rows: [
+          ChannelTimelineRow(
+            at: DateTime.fromMillisecondsSinceEpoch(2_000),
+            id: 'm-first',
+          ),
+          ChannelTimelineRow(
+            at: DateTime.fromMillisecondsSinceEpoch(2_000),
+            id: 'm-second',
+          ),
+          ChannelTimelineRow(
+            at: DateTime.fromMillisecondsSinceEpoch(1_000),
+            id: 'm-old',
+          ),
+        ],
+        notices: chessChannelNotices([game1, game2]),
+      );
+      expect(slots.map((slot) => slot.id), [
+        'chess-live:${game1.key}',
+        'chess-live:${game2.key}',
+        'chess-start:${game1.key}',
+        'm-first',
+        'm-second',
+        'chess-start:${game2.key}',
+        'm-old',
+      ]);
+    },
+  );
+
   test('game notice settings round-trip and track the default', () async {
     final saved = AppSettings(
       showChannelGameNotices: false,
@@ -222,6 +362,29 @@ void main() {
     await service.setChannelGameNotices('chan', false);
     expect(service.settings.channelGameNoticeOverrides, isEmpty);
   });
+
+  test(
+    'setShowChannelGameNotices prunes overrides matching the new default',
+    () async {
+      final service = AppSettingsService();
+      await service.loadSettings();
+
+      // Default is true: set one channel false, then flip default to false.
+      await service.setChannelGameNotices('chan-a', false);
+      expect(service.settings.channelGameNoticeOverrides, {'chan-a': false});
+
+      await service.setShowChannelGameNotices(false);
+      expect(service.settings.channelGameNoticeOverrides, isEmpty);
+
+      // Default is false: set one channel true, another stays at default;
+      // keep 'chan-b' overriding to true, then add another false after flipping back.
+      await service.setChannelGameNotices('chan-b', true);
+      expect(service.settings.channelGameNoticeOverrides, {'chan-b': true});
+
+      await service.setShowChannelGameNotices(true);
+      expect(service.settings.channelGameNoticeOverrides, isEmpty);
+    },
+  );
 
   test('review mode seed is a watched game at e4', () {
     final review = ReviewChess();

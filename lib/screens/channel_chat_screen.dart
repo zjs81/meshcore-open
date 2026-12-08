@@ -225,6 +225,9 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
 
   String? _unreadDividerMessageId;
   _TranscriptLayout? _transcriptLayout;
+  List<ChannelTimelineSlot>? _cachedSlots;
+  _TranscriptLayout? _cachedSlotsLayout;
+  int? _cachedSlotsNoticesSig;
   ReceivedImageStore? _watchedImageStore;
   int _imageStoreVersion = 0;
   int _mcoimgStoreVersion = 0;
@@ -1334,13 +1337,28 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     }
   }
 
+  static int _noticesSignature(List<ChessChannelNotice> notices) {
+    var sig = notices.length;
+    for (final notice in notices) {
+      sig = Object.hash(sig, notice.id, notice.at.millisecondsSinceEpoch);
+    }
+    return sig;
+  }
+
   List<ChannelTimelineSlot> _channelSlots(
     BuildContext context,
     _TranscriptLayout layout,
     List<ChannelMessage> messages, {
     bool listen = true,
   }) {
-    return mergeChannelTimeline(
+    final notices = _channelChessNotices(context, listen: listen);
+    final sig = _noticesSignature(notices);
+    if (identical(layout, _cachedSlotsLayout) &&
+        sig == _cachedSlotsNoticesSig &&
+        _cachedSlots != null) {
+      return _cachedSlots!;
+    }
+    final slots = mergeChannelTimeline(
       rows: [
         for (var i = 0; i < layout.length; i++)
           ChannelTimelineRow(
@@ -1348,8 +1366,12 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
             id: layout.ids[i],
           ),
       ],
-      notices: _channelChessNotices(context, listen: listen),
+      notices: notices,
     );
+    _cachedSlots = slots;
+    _cachedSlotsLayout = layout;
+    _cachedSlotsNoticesSig = sig;
+    return slots;
   }
 
   /// Chess cards for this channel, or none when the providers this screen's
@@ -1373,10 +1395,11 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     }
     var visible = true;
     try {
-      final settings = listen
-          ? context.watch<AppSettingsService>()
-          : context.read<AppSettingsService>();
-      visible = settings.gameNoticesVisible(storageId);
+      visible = listen
+          ? context.select<AppSettingsService, bool>(
+              (s) => s.gameNoticesVisible(storageId),
+            )
+          : context.read<AppSettingsService>().gameNoticesVisible(storageId);
     } on ProviderNotFoundException {
       visible = true;
     }

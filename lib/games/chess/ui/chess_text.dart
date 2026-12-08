@@ -1,4 +1,5 @@
 import '../../../l10n/app_localizations.dart';
+import '../../hash_chain.dart';
 import '../chess_channel_notices.dart';
 import '../chess_game.dart';
 import '../chess_packets.dart';
@@ -47,9 +48,29 @@ extension ChessText on AppLocalizations {
     final unknown = chess_unknownPlayer;
     final white = game.nameOf(ChessSide.white);
     final black = game.nameOf(ChessSide.black);
-    final inviter = game.inviter?.name.trim();
-    if (inviter != null && inviter.isNotEmpty) {
-      return (inviter, _noticeOpponent(inviter, white, black) ?? unknown);
+    final inviter = game.inviter;
+    final inviterName = inviter?.name.trim();
+    if (inviter != null && inviterName != null && inviterName.isNotEmpty) {
+      final whiteMatches =
+          game.white != null &&
+          bytesEqual(game.white!.commitment, inviter.commitment);
+      final blackMatches =
+          game.black != null &&
+          bytesEqual(game.black!.commitment, inviter.commitment);
+      if (whiteMatches != blackMatches) {
+        final opponentName = (whiteMatches ? game.black : game.white)?.name
+            .trim();
+        return (
+          inviterName,
+          opponentName != null && opponentName.isNotEmpty
+              ? opponentName
+              : unknown,
+        );
+      }
+      return (
+        inviterName,
+        _noticeOpponent(inviterName, white, black) ?? unknown,
+      );
     }
     return (white ?? unknown, black ?? unknown);
   }
@@ -123,10 +144,17 @@ extension ChessText on AppLocalizations {
 
   String? _noticeOpponent(String inviter, String? white, String? black) {
     bool same(String? name) =>
-        name != null && name.toLowerCase() == inviter.toLowerCase();
-    if (white != null && !same(white)) return white;
-    if (black != null && !same(black)) return black;
-    return same(white) ? black : white;
+        name != null && name.trim().toLowerCase() == inviter.toLowerCase();
+    final trimmedWhite = white?.trim();
+    final trimmedBlack = black?.trim();
+    if (trimmedWhite != null && trimmedWhite.isNotEmpty && !same(white)) {
+      return trimmedWhite;
+    }
+    if (trimmedBlack != null && trimmedBlack.isNotEmpty && !same(black)) {
+      return trimmedBlack;
+    }
+    final fallback = same(white) ? trimmedBlack : trimmedWhite;
+    return fallback != null && fallback.isNotEmpty ? fallback : null;
   }
 
   /// Compact remaining time: "43 min", "5 h 10 min", "2 d 3 h".

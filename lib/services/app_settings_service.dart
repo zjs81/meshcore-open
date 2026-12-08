@@ -544,7 +544,14 @@ class AppSettingsService extends ChangeNotifier {
       _settings.showGameNoticesFor(storageId);
 
   Future<void> setShowChannelGameNotices(bool value) async {
-    await updateSettings(_settings.copyWith(showChannelGameNotices: value));
+    final updated = Map<String, bool>.from(_settings.channelGameNoticeOverrides)
+      ..removeWhere((_, override) => override == value);
+    await updateSettings(
+      _settings.copyWith(
+        showChannelGameNotices: value,
+        channelGameNoticeOverrides: updated,
+      ),
+    );
   }
 
   /// Sets this channel's chess cards. A value equal to the app default is
