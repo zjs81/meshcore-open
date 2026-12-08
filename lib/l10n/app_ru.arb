@@ -3702,5 +3702,18 @@
   "mcoimg_fitNone": "Меньшей версии, которая поместится, нет. Упростите рисунок или используйте меньше цветов.",
   "mcoimg_fitSearching": "Поиск подходящих версий…",
   "mcoimg_useThisVersion": "Использовать эту версию",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} байт"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} байт",
+  "chess_noticeStarted": "{name} начал партию в шахматы с {opponent}",
+  "chess_noticePlayed": "{name} сыграл {move}",
+  "chess_noticeResigned": "{name} сдался",
+  "chess_noticeWatch": "Смотреть",
+  "appSettings_gameNotices": "Уведомления об играх в каналах",
+  "appSettings_gameNoticesSubtitle": "Показывает шахматные партии в чате канала. Для одного канала их можно скрыть в его меню. Скрытие не останавливает игру.",
+  "channels_gameNotices": "Уведомления об играх",
+  "channels_gameNoticesShown": "Показаны в этом канале",
+  "channels_gameNoticesHidden": "Скрыты в этом канале",
+  "channels_gameNoticesDefault": "Как в настройках приложения",
+  "chess_moveConfirmTitle": "Сделать этот ход?",
+  "chess_moveConfirmBody": "Вы уверены, что хотите сыграть {move}?",
+  "chess_moveConfirmPlay": "Сделать ход"
 }

@@ -168,10 +168,47 @@ void main() {
     await tester.pump();
     await tester.tap(find.bySemanticsLabel('e4'));
     await tester.pumpAndSettle();
+    expect(find.text(_l10n.chess_moveConfirmBody('e2–e4')), findsOneWidget);
+    final sentBeforeConfirm = link.sent.length;
+
+    await tester.tap(find.text(_l10n.chess_moveConfirmPlay));
+    await tester.pumpAndSettle();
+    expect(link.sent.length, sentBeforeConfirm + 1);
 
     final move = ChessPacket.decode(link.sent.last);
     expect(move, isA<ChessMovePacket>());
     expect(myGame.sanMoves, ['e4']);
     expect(find.text(_l10n.chess_statusWaiting('Bob')), findsOne);
+  });
+
+  testWidgets('cancelling a move sends nothing', (tester) async {
+    tester.view.physicalSize = const Size(400, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      app(ChessGameScreen(channelId: channelId, gameId: myGame.gameId)),
+    );
+    await tester.pump();
+    final sentBefore = link.sent.length;
+    await tester.tap(
+      find.bySemanticsLabel(
+        _l10n.chess_squareWhitePiece('e2', _l10n.chess_piecePawn),
+      ),
+    );
+    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('e4'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(_l10n.common_cancel));
+    await tester.pumpAndSettle();
+
+    expect(link.sent, hasLength(sentBefore));
+    expect(myGame.ply, 0);
+    expect(myGame.fen, ChessGame.startFen);
+    expect(
+      find.bySemanticsLabel(
+        _l10n.chess_squareWhitePiece('e2', _l10n.chess_piecePawn),
+      ),
+      findsOneWidget,
+    );
   });
 }

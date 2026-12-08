@@ -9798,4 +9798,52 @@ class AppLocalizationsEs extends AppLocalizations {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes bytes';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name empezó una partida de ajedrez con $opponent';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name jugó $move';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name abandonó';
+  }
+
+  @override
+  String get chess_noticeWatch => 'Ver';
+
+  @override
+  String get appSettings_gameNotices => 'Avisos de partidas en los canales';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      'Muestra las partidas de ajedrez en el chat del canal. Puedes ocultarlas en un canal desde su menú. Ocultarlas no detiene la partida.';
+
+  @override
+  String get channels_gameNotices => 'Avisos de partidas';
+
+  @override
+  String get channels_gameNoticesShown => 'Visibles en este canal';
+
+  @override
+  String get channels_gameNoticesHidden => 'Ocultos en este canal';
+
+  @override
+  String get channels_gameNoticesDefault => 'Según el ajuste de la aplicación';
+
+  @override
+  String get chess_moveConfirmTitle => '¿Jugar esta jugada?';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return '¿Seguro que quieres jugar $move?';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => 'Jugar';
 }

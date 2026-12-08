@@ -9375,4 +9375,52 @@ class AppLocalizationsJa extends AppLocalizations {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes バイト';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$nameが$opponentとチェスを始めました';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$nameが$moveを指しました';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$nameが投了しました';
+  }
+
+  @override
+  String get chess_noticeWatch => '観戦';
+
+  @override
+  String get appSettings_gameNotices => 'チャンネルの対局表示';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      'チャンネルのチャットにチェスの対局を表示します。チャンネルのメニューから個別に隠せます。隠しても対局は続きます。';
+
+  @override
+  String get channels_gameNotices => '対局の表示';
+
+  @override
+  String get channels_gameNoticesShown => 'このチャンネルでは表示';
+
+  @override
+  String get channels_gameNoticesHidden => 'このチャンネルでは非表示';
+
+  @override
+  String get channels_gameNoticesDefault => 'アプリの初期設定に従う';
+
+  @override
+  String get chess_moveConfirmTitle => 'この手を指しますか？';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return '$move を指してよろしいですか？';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => '指す';
 }

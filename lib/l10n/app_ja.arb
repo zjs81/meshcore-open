@@ -4770,5 +4770,18 @@
   "mcoimg_fitNone": "収まる小さい版がありません。絵を簡単にするか、色数を減らしてください。",
   "mcoimg_fitSearching": "収まる版を探しています…",
   "mcoimg_useThisVersion": "この版を使う",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} バイト"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} バイト",
+  "chess_noticeStarted": "{name}が{opponent}とチェスを始めました",
+  "chess_noticePlayed": "{name}が{move}を指しました",
+  "chess_noticeResigned": "{name}が投了しました",
+  "chess_noticeWatch": "観戦",
+  "appSettings_gameNotices": "チャンネルの対局表示",
+  "appSettings_gameNoticesSubtitle": "チャンネルのチャットにチェスの対局を表示します。チャンネルのメニューから個別に隠せます。隠しても対局は続きます。",
+  "channels_gameNotices": "対局の表示",
+  "channels_gameNoticesShown": "このチャンネルでは表示",
+  "channels_gameNoticesHidden": "このチャンネルでは非表示",
+  "channels_gameNoticesDefault": "アプリの初期設定に従う",
+  "chess_moveConfirmTitle": "この手を指しますか？",
+  "chess_moveConfirmBody": "{move} を指してよろしいですか？",
+  "chess_moveConfirmPlay": "指す"
 }

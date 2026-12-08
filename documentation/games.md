@@ -5,7 +5,7 @@ Play chess with someone on a channel, or watch other people's games. Moves go ov
 ## Requirements
 
 - Companion firmware v1.15 or newer, on every radio that plays or watches. Older firmware can't send or receive channel data, and the games sheet says so.
-- Everyone involved must be on the same channel (same key). Other MeshCore apps don't show the games, and the moves never appear as chat messages.
+- Everyone involved must be on the same channel (same key). Other MeshCore apps don't show the games. This app shows a local notice in the channel chat when a game starts and when it changes; those notices are not sent as chat messages.
 
 ## Start a game
 
@@ -18,7 +18,7 @@ Choose the **time per move** (no limit, 15 minutes, 1 hour (default), 6 hours, 1
 
 ## Play
 
-The board turns so that your pieces are at the bottom. Tap one of your pieces, then one of the marked squares. A promotion asks which piece you want.
+The board turns so that your pieces are at the bottom. Tap one of your pieces, then one of the marked squares. The app asks "Are you sure you want to play this move?" and names the squares (and the new piece, if it is a promotion) before anything is sent. Cancel leaves the board as it was. A promotion asks which piece you want first, then asks you to confirm.
 
 - **Offer draw** / **Accept draw**. Making a move instead declines an offer.
 - **Resign** asks first.
@@ -30,6 +30,17 @@ If the radio doesn't confirm a move, the move stays on your board, since it may 
 Checkmate, stalemate, not enough pieces to mate, the 50-move rule and repetition end the game on their own.
 
 You get a notification when you're challenged, when it's your move, and when a game ends, unless the channel is muted or the game is open on screen. Notifications open the channel.
+
+## In the channel chat
+
+A game that has started adds two local rows to that channel. They are drawn on this phone from the game data; nothing extra is sent, and they are not saved with the channel's messages.
+
+- When the game starts: "Alice started a chess game with Bob". This row stays where the game began.
+- The latest change: "Alice played e4", a draw offer, or how the game ended ("Bob resigned", "Alice won · Checkmate"). There is one of these per game. A new move updates it and moves it down to the latest activity, instead of adding a row for every move. The move is the standard notation when this phone heard the move (`e4`, `Nf3`, `O-O`), and the squares otherwise (`e2–e4`).
+
+The latest-change card has **Your move** when it is your turn, and **Watch** for everyone else, including you just after you have moved. Both open the board. The start row opens the board too. Neither row adds to the channel's unread count or the app badge. The notifications above are unchanged.
+
+**Game notices** is on by default. Turn it off for every channel under **Settings → Messaging → Game notices in channels**, or for one channel from the channel's **⋮** menu or from the channel's actions on the channels list. A channel can also keep notices when the app default is off. Hiding the notices leaves the game running: moves still arrive, and **Chess games** and the board still work.
 
 ## Watch
 

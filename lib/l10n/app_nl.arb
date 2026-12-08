@@ -4299,5 +4299,18 @@
   "mcoimg_fitNone": "Geen kleinere versie past. Vereenvoudig de tekening of gebruik minder kleuren.",
   "mcoimg_fitSearching": "Passende versies zoeken…",
   "mcoimg_useThisVersion": "Deze versie gebruiken",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} bytes"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} bytes",
+  "chess_noticeStarted": "{name} begon een schaakpartij met {opponent}",
+  "chess_noticePlayed": "{name} speelde {move}",
+  "chess_noticeResigned": "{name} gaf op",
+  "chess_noticeWatch": "Kijken",
+  "appSettings_gameNotices": "Spelmeldingen in kanalen",
+  "appSettings_gameNoticesSubtitle": "Toont schaakpartijen in de kanaalchat. Je kunt ze voor één kanaal verbergen via het menu. Verbergen stopt het spel niet.",
+  "channels_gameNotices": "Spelmeldingen",
+  "channels_gameNoticesShown": "Zichtbaar in dit kanaal",
+  "channels_gameNoticesHidden": "Verborgen in dit kanaal",
+  "channels_gameNoticesDefault": "Volgens de app-instelling",
+  "chess_moveConfirmTitle": "Deze zet spelen?",
+  "chess_moveConfirmBody": "Weet je zeker dat je {move} wilt spelen?",
+  "chess_moveConfirmPlay": "Zet spelen"
 }

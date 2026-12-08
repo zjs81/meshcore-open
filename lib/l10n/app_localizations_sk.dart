@@ -9804,4 +9804,52 @@ class AppLocalizationsSk extends AppLocalizations {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes bajtov';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name začal šachovú partiu s $opponent';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name zahral $move';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name sa vzdal';
+  }
+
+  @override
+  String get chess_noticeWatch => 'Sledovať';
+
+  @override
+  String get appSettings_gameNotices => 'Herné oznámenia v kanáloch';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      'Zobrazuje šachové partie v chate kanála. Pri jednom kanáli ich môžete skryť v jeho ponuke. Skrytie partiu nezastaví.';
+
+  @override
+  String get channels_gameNotices => 'Herné oznámenia';
+
+  @override
+  String get channels_gameNoticesShown => 'Zobrazené v tomto kanáli';
+
+  @override
+  String get channels_gameNoticesHidden => 'Skryté v tomto kanáli';
+
+  @override
+  String get channels_gameNoticesDefault => 'Podľa nastavenia aplikácie';
+
+  @override
+  String get chess_moveConfirmTitle => 'Zahrať tento ťah?';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return 'Naozaj chcete zahrať $move?';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => 'Zahrať ťah';
 }

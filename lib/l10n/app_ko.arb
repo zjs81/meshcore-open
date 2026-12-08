@@ -4770,5 +4770,18 @@
   "mcoimg_fitNone": "들어가는 더 작은 버전이 없습니다. 그림을 단순하게 하거나 색상을 줄이세요.",
   "mcoimg_fitSearching": "들어가는 버전을 찾는 중…",
   "mcoimg_useThisVersion": "이 버전 사용",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes}바이트"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes}바이트",
+  "chess_noticeStarted": "{name}님이 {opponent}님과 체스 게임을 시작했습니다",
+  "chess_noticePlayed": "{name}님이 {move}를 뒀습니다",
+  "chess_noticeResigned": "{name}님이 기권했습니다",
+  "chess_noticeWatch": "관전",
+  "appSettings_gameNotices": "채널의 게임 알림",
+  "appSettings_gameNoticesSubtitle": "채널 대화에 체스 게임을 표시합니다. 채널 메뉴에서 한 채널만 숨길 수 있습니다. 숨겨도 게임은 계속됩니다.",
+  "channels_gameNotices": "게임 알림",
+  "channels_gameNoticesShown": "이 채널에 표시",
+  "channels_gameNoticesHidden": "이 채널에서 숨김",
+  "channels_gameNoticesDefault": "앱 기본값 사용",
+  "chess_moveConfirmTitle": "이 수를 둘까요?",
+  "chess_moveConfirmBody": "{move}를 두시겠습니까?",
+  "chess_moveConfirmPlay": "두기"
 }

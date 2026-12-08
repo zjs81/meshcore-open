@@ -4499,5 +4499,18 @@
   "mcoimg_fitNone": "Nincs olyan kisebb változat, amely elférne. Egyszerűsítse a rajzot, vagy használjon kevesebb színt.",
   "mcoimg_fitSearching": "Elférő változatok keresése…",
   "mcoimg_useThisVersion": "Ennek a változatnak a használata",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} bájt"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} bájt",
+  "chess_noticeStarted": "{name} sakkjátszmát kezdett {opponent} ellen",
+  "chess_noticePlayed": "{name} ezt lépte: {move}",
+  "chess_noticeResigned": "{name} feladta",
+  "chess_noticeWatch": "Megtekintés",
+  "appSettings_gameNotices": "Játszmaértesítések a csatornákon",
+  "appSettings_gameNoticesSubtitle": "Megjeleníti a sakkjátszmákat a csatorna csevegésében. Egy csatornán a menüjéből elrejtheted. Az elrejtés nem állítja le a játszmát.",
+  "channels_gameNotices": "Játszmaértesítések",
+  "channels_gameNoticesShown": "Látszik ezen a csatornán",
+  "channels_gameNoticesHidden": "Rejtve ezen a csatornán",
+  "channels_gameNoticesDefault": "Az alkalmazás alapértelmezése",
+  "chess_moveConfirmTitle": "Meglépi ezt a lépést?",
+  "chess_moveConfirmBody": "Biztosan ezt szeretnéd lépni: {move}?",
+  "chess_moveConfirmPlay": "Lépés"
 }

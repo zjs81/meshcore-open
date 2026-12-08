@@ -9201,4 +9201,52 @@ class AppLocalizationsZh extends AppLocalizations {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes 字节';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name 与 $opponent 开始了一盘国际象棋';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name 走了 $move';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name 认输了';
+  }
+
+  @override
+  String get chess_noticeWatch => '观战';
+
+  @override
+  String get appSettings_gameNotices => '频道中的对局提示';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      '在频道聊天中显示国际象棋对局。可以在某个频道的菜单里单独隐藏。隐藏不会中断对局。';
+
+  @override
+  String get channels_gameNotices => '对局提示';
+
+  @override
+  String get channels_gameNoticesShown => '在此频道显示';
+
+  @override
+  String get channels_gameNoticesHidden => '在此频道隐藏';
+
+  @override
+  String get channels_gameNoticesDefault => '使用应用默认设置';
+
+  @override
+  String get chess_moveConfirmTitle => '走这一步？';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return '确定要走 $move 吗？';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => '走棋';
 }

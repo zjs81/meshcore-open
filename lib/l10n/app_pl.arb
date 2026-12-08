@@ -4669,5 +4669,18 @@
   "mcoimg_fitNone": "Żadna mniejsza wersja się nie mieści. Uprość rysunek lub użyj mniej kolorów.",
   "mcoimg_fitSearching": "Szukanie wersji, które się zmieszczą…",
   "mcoimg_useThisVersion": "Użyj tej wersji",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} B"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} B",
+  "chess_noticeStarted": "{name} rozpoczął partię szachów z {opponent}",
+  "chess_noticePlayed": "{name} zagrał {move}",
+  "chess_noticeResigned": "{name} poddał się",
+  "chess_noticeWatch": "Oglądaj",
+  "appSettings_gameNotices": "Powiadomienia o grach na kanałach",
+  "appSettings_gameNoticesSubtitle": "Pokazuje partie szachów na czacie kanału. Możesz je ukryć dla jednego kanału w jego menu. Ukrycie nie przerywa gry.",
+  "channels_gameNotices": "Powiadomienia o grach",
+  "channels_gameNoticesShown": "Widoczne na tym kanale",
+  "channels_gameNoticesHidden": "Ukryte na tym kanale",
+  "channels_gameNoticesDefault": "Zgodnie z ustawieniem aplikacji",
+  "chess_moveConfirmTitle": "Zagrać ten ruch?",
+  "chess_moveConfirmBody": "Na pewno chcesz zagrać {move}?",
+  "chess_moveConfirmPlay": "Zagraj"
 }

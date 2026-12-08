@@ -4594,5 +4594,18 @@
   "mcoimg_fitNone": "Ninguna versión más pequeña cabe. Simplifique el dibujo o use menos colores.",
   "mcoimg_fitSearching": "Buscando versiones que quepan…",
   "mcoimg_useThisVersion": "Usar esta versión",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} bytes"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} bytes",
+  "chess_noticeStarted": "{name} empezó una partida de ajedrez con {opponent}",
+  "chess_noticePlayed": "{name} jugó {move}",
+  "chess_noticeResigned": "{name} abandonó",
+  "chess_noticeWatch": "Ver",
+  "appSettings_gameNotices": "Avisos de partidas en los canales",
+  "appSettings_gameNoticesSubtitle": "Muestra las partidas de ajedrez en el chat del canal. Puedes ocultarlas en un canal desde su menú. Ocultarlas no detiene la partida.",
+  "channels_gameNotices": "Avisos de partidas",
+  "channels_gameNoticesShown": "Visibles en este canal",
+  "channels_gameNoticesHidden": "Ocultos en este canal",
+  "channels_gameNoticesDefault": "Según el ajuste de la aplicación",
+  "chess_moveConfirmTitle": "¿Jugar esta jugada?",
+  "chess_moveConfirmBody": "¿Seguro que quieres jugar {move}?",
+  "chess_moveConfirmPlay": "Jugar"
 }

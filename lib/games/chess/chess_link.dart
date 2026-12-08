@@ -12,6 +12,7 @@ import '../../services/notification_reply.dart';
 import '../../services/notification_service.dart';
 import '../../storage/prefs_manager.dart';
 import '../game_packet.dart';
+import 'review_chess.dart';
 
 /// A game payload heard on a channel.
 class ChessIncoming {
@@ -57,10 +58,13 @@ class ConnectorChessLink extends ChangeNotifier implements ChessLink {
   final StreamController<ChessIncoming> _incoming =
       StreamController<ChessIncoming>.broadcast();
   final List<ParsedChannelData> _awaitingMap = [];
+  final ReviewChess _reviewChess = ReviewChess();
+  final List<Timer> _reviewTimers = [];
   StreamSubscription<Uint8List>? _frames;
   String _lastScope = '';
   String _lastName = '';
   bool _lastCanSend = false;
+  String? _reviewSeedScope;
 
   ConnectorChessLink(this.connector, {this.settings}) {
     _frames = connector.receivedFrames.listen(_onFrame);
@@ -105,6 +109,47 @@ class ConnectorChessLink extends ChangeNotifier implements ChessLink {
       _lastCanSend = can;
       notifyListeners();
     }
+    _maybeSeedReviewGame();
+  }
+
+  /// Drops a sample game into the public channel of a review session, on the
+  /// chess stream rather than as a radio frame, so it cannot disturb the
+  /// queued-message sync. A real session never calls this.
+  void _maybeSeedReviewGame() {
+    if (!connector.isReviewMode || !connector.channelMapConfirmed) {
+      if (!connector.isReviewMode) {
+        _reviewSeedScope = null;
+        _reviewChess.reset();
+        _cancelReviewTimers();
+      }
+      return;
+    }
+    final scope = storageScope;
+    if (scope.isEmpty || scope == _reviewSeedScope) return;
+    final channelId = connector.channelIdForSlot(0);
+    if (channelId == null) return;
+    _reviewSeedScope = scope;
+    _reviewChess.reset();
+    for (final payload in _reviewChess.seedPayloads()) {
+      _incoming.add(ChessIncoming(channelId, payload));
+    }
+  }
+
+  void _scheduleReview(Duration delay, void Function() action) {
+    late final Timer timer;
+    timer = Timer(delay, () {
+      _reviewTimers.remove(timer);
+      if (_incoming.isClosed) return;
+      action();
+    });
+    _reviewTimers.add(timer);
+  }
+
+  void _cancelReviewTimers() {
+    for (final timer in _reviewTimers) {
+      timer.cancel();
+    }
+    _reviewTimers.clear();
   }
 
   @override
@@ -118,11 +163,23 @@ class ConnectorChessLink extends ChangeNotifier implements ChessLink {
         .firstOrNull;
     if (slot == null) return false;
     try {
-      return await connector.sendChannelData(
+      final ok = await connector.sendChannelData(
         channelIndex: slot,
         dataType: meshcoreOpenDataType,
         payload: payload,
       );
+      if (ok && connector.isReviewMode) {
+        _reviewChess.onLocalPacket(
+          payload,
+          selfName: selfName,
+          schedule: (delay, reply) {
+            _scheduleReview(delay, () {
+              _incoming.add(ChessIncoming(channelId, reply));
+            });
+          },
+        );
+      }
+      return ok;
     } catch (_) {
       return false;
     }
@@ -177,6 +234,7 @@ class ConnectorChessLink extends ChangeNotifier implements ChessLink {
   @override
   void dispose() {
     _frames?.cancel();
+    _cancelReviewTimers();
     connector.removeListener(_onConnectorChanged);
     _incoming.close();
     super.dispose();

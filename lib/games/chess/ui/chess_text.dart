@@ -1,4 +1,5 @@
 import '../../../l10n/app_localizations.dart';
+import '../chess_channel_notices.dart';
 import '../chess_game.dart';
 import '../chess_packets.dart';
 
@@ -40,6 +41,68 @@ extension ChessText on AppLocalizations {
     game.nameOf(ChessSide.black) ?? chess_unknownPlayer,
   );
 
+  /// Who started [game], and who they started it with. The inviter is the
+  /// starter when we know them; otherwise white, who moves first.
+  (String, String) chessNoticeNames(ChessGame game) {
+    final unknown = chess_unknownPlayer;
+    final white = game.nameOf(ChessSide.white);
+    final black = game.nameOf(ChessSide.black);
+    final inviter = game.inviter?.name.trim();
+    if (inviter != null && inviter.isNotEmpty) {
+      return (inviter, _noticeOpponent(inviter, white, black) ?? unknown);
+    }
+    return (white ?? unknown, black ?? unknown);
+  }
+
+  /// SAN when we heard the move (`e4`, `Nf3`, `O-O`), otherwise the squares
+  /// (`e2–e4`). Null before the first move and when a position was adopted
+  /// without a move.
+  String? chessMoveNotation(ChessGame game) {
+    if (game.ply <= 0) return null;
+    if (game.sanMoves.length >= game.ply) {
+      final san = game.sanMoves[game.ply - 1];
+      if (san != null && san.isNotEmpty) return san;
+    }
+    final uci = game.lastMoveUci;
+    if (uci != null && uci.length >= 4) {
+      final promo = uci.length > 4 ? '=${uci.substring(4).toUpperCase()}' : '';
+      return '${uci.substring(0, 2)}\u2013${uci.substring(2, 4)}$promo';
+    }
+    return null;
+  }
+
+  /// The sentence on a channel chess card.
+  String chessNoticeSentence(ChessGame game, ChessChannelNoticeKind kind) {
+    if (kind == ChessChannelNoticeKind.started) {
+      final names = chessNoticeNames(game);
+      return chess_noticeStarted(names.$1, names.$2);
+    }
+    if (game.status == ChessGameStatus.finished) {
+      if (game.endReason == ChessEndReason.resignation) {
+        final side = game.winner?.other;
+        final name = side == null
+            ? chess_unknownPlayer
+            : (game.nameOf(side) ?? chess_unknownPlayer);
+        return chess_noticeResigned(name);
+      }
+      return chessResult(game);
+    }
+    if (game.drawOfferedBy != null) {
+      return chess_statusDrawOffered(
+        game.nameOf(game.drawOfferedBy!) ?? chess_unknownPlayer,
+      );
+    }
+    final move = chessMoveNotation(game);
+    if (move != null) {
+      final mover =
+          game.nameOf(ChessSide.moverOfPly(game.ply)) ?? chess_unknownPlayer;
+      return chess_noticePlayed(mover, move);
+    }
+    return chess_statusToMove(
+      game.nameOf(game.sideToMove) ?? chess_unknownPlayer,
+    );
+  }
+
   /// Result line of a finished game: "Bob won · Checkmate" or "Draw · …".
   String chessResult(ChessGame game) {
     final reason = game.endReason;
@@ -56,6 +119,14 @@ extension ChessText on AppLocalizations {
         ? chess_resultDraw
         : chess_resultWon(game.nameOf(winner) ?? chess_unknownPlayer);
     return reasonText.isEmpty ? head : chess_resultWithReason(head, reasonText);
+  }
+
+  String? _noticeOpponent(String inviter, String? white, String? black) {
+    bool same(String? name) =>
+        name != null && name.toLowerCase() == inviter.toLowerCase();
+    if (white != null && !same(white)) return white;
+    if (black != null && !same(black)) return black;
+    return same(white) ? black : white;
   }
 
   /// Compact remaining time: "43 min", "5 h 10 min", "2 d 3 h".

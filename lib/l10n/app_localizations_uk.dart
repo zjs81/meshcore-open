@@ -9865,4 +9865,52 @@ class AppLocalizationsUk extends AppLocalizations {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes байтів';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name почав партію в шахи з $opponent';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name зіграв $move';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name здався';
+  }
+
+  @override
+  String get chess_noticeWatch => 'Дивитися';
+
+  @override
+  String get appSettings_gameNotices => 'Сповіщення про ігри в каналах';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      'Показує шахові партії в чаті каналу. Для одного каналу їх можна сховати в його меню. Приховування не зупиняє гру.';
+
+  @override
+  String get channels_gameNotices => 'Сповіщення про ігри';
+
+  @override
+  String get channels_gameNoticesShown => 'Показані в цьому каналі';
+
+  @override
+  String get channels_gameNoticesHidden => 'Сховані в цьому каналі';
+
+  @override
+  String get channels_gameNoticesDefault => 'Як у налаштуваннях застосунку';
+
+  @override
+  String get chess_moveConfirmTitle => 'Зіграти цей хід?';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return 'Ви впевнені, що хочете зіграти $move?';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => 'Зіграти хід';
 }

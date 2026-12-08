@@ -4455,5 +4455,18 @@
   "mcoimg_fitNone": "Ingen mindre version ryms. Förenkla teckningen eller använd färre färger.",
   "mcoimg_fitSearching": "Söker efter versioner som ryms…",
   "mcoimg_useThisVersion": "Använd den här versionen",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} byte"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} byte",
+  "chess_noticeStarted": "{name} startade ett schackparti med {opponent}",
+  "chess_noticePlayed": "{name} spelade {move}",
+  "chess_noticeResigned": "{name} gav upp",
+  "chess_noticeWatch": "Titta",
+  "appSettings_gameNotices": "Spelaviseringar i kanaler",
+  "appSettings_gameNoticesSubtitle": "Visar schackpartier i kanalschatten. Du kan dölja dem för en kanal i dess meny. Att dölja dem stoppar inte partiet.",
+  "channels_gameNotices": "Spelaviseringar",
+  "channels_gameNoticesShown": "Visas i den här kanalen",
+  "channels_gameNoticesHidden": "Dolda i den här kanalen",
+  "channels_gameNoticesDefault": "Enligt appens inställning",
+  "chess_moveConfirmTitle": "Spela detta drag?",
+  "chess_moveConfirmBody": "Är du säker på att du vill spela {move}?",
+  "chess_moveConfirmPlay": "Spela draget"
 }

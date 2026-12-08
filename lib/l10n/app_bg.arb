@@ -4398,5 +4398,18 @@
   "mcoimg_fitNone": "Няма по-малка версия, която да се побира. Опростете рисунката или използвайте по-малко цветове.",
   "mcoimg_fitSearching": "Търсене на версии, които се побират…",
   "mcoimg_useThisVersion": "Използвай тази версия",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} байта"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} байта",
+  "chess_noticeStarted": "{name} започна партия шах с {opponent}",
+  "chess_noticePlayed": "{name} изигра {move}",
+  "chess_noticeResigned": "{name} се предаде",
+  "chess_noticeWatch": "Гледай",
+  "appSettings_gameNotices": "Известия за игри в каналите",
+  "appSettings_gameNoticesSubtitle": "Показва партиите шах в чата на канала. За един канал можете да ги скриете от менюто му. Скриването не спира играта.",
+  "channels_gameNotices": "Известия за игри",
+  "channels_gameNoticesShown": "Показани в този канал",
+  "channels_gameNoticesHidden": "Скрити в този канал",
+  "channels_gameNoticesDefault": "По настройката на приложението",
+  "chess_moveConfirmTitle": "Да изиграете ли този ход?",
+  "chess_moveConfirmBody": "Сигурни ли сте, че искате да изиграете {move}?",
+  "chess_moveConfirmPlay": "Изиграй хода"
 }

@@ -4532,5 +4532,18 @@
   "mcoimg_fitNone": "Aucune version plus petite ne convient. Simplifiez le dessin ou utilisez moins de couleurs.",
   "mcoimg_fitSearching": "Recherche de versions qui conviennent…",
   "mcoimg_useThisVersion": "Utiliser cette version",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} octets"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} octets",
+  "chess_noticeStarted": "{name} a commencé une partie d'échecs avec {opponent}",
+  "chess_noticePlayed": "{name} a joué {move}",
+  "chess_noticeResigned": "{name} a abandonné",
+  "chess_noticeWatch": "Regarder",
+  "appSettings_gameNotices": "Annonces de parties dans les canaux",
+  "appSettings_gameNoticesSubtitle": "Affiche les parties d'échecs dans le canal. Vous pouvez les masquer pour un canal dans son menu. Les masquer n'arrête pas la partie.",
+  "channels_gameNotices": "Annonces de parties",
+  "channels_gameNoticesShown": "Affichées dans ce canal",
+  "channels_gameNoticesHidden": "Masquées dans ce canal",
+  "channels_gameNoticesDefault": "Réglage de l'application",
+  "chess_moveConfirmTitle": "Jouer ce coup ?",
+  "chess_moveConfirmBody": "Voulez-vous vraiment jouer {move} ?",
+  "chess_moveConfirmPlay": "Jouer le coup"
 }

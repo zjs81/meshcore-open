@@ -9388,4 +9388,52 @@ class AppLocalizationsKo extends AppLocalizations {
   String mcoimg_sizeBody(String version, int bytes) {
     return 'MCOimg $version · $bytes바이트';
   }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name님이 $opponent님과 체스 게임을 시작했습니다';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name님이 $move를 뒀습니다';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name님이 기권했습니다';
+  }
+
+  @override
+  String get chess_noticeWatch => '관전';
+
+  @override
+  String get appSettings_gameNotices => '채널의 게임 알림';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      '채널 대화에 체스 게임을 표시합니다. 채널 메뉴에서 한 채널만 숨길 수 있습니다. 숨겨도 게임은 계속됩니다.';
+
+  @override
+  String get channels_gameNotices => '게임 알림';
+
+  @override
+  String get channels_gameNoticesShown => '이 채널에 표시';
+
+  @override
+  String get channels_gameNoticesHidden => '이 채널에서 숨김';
+
+  @override
+  String get channels_gameNoticesDefault => '앱 기본값 사용';
+
+  @override
+  String get chess_moveConfirmTitle => '이 수를 둘까요?';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return '$move를 두시겠습니까?';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => '두기';
 }

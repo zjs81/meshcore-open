@@ -4460,5 +4460,18 @@
   "mcoimg_fitNone": "Nenhuma versão menor cabe. Simplifique o desenho ou use menos cores.",
   "mcoimg_fitSearching": "Procurando versões que caibam…",
   "mcoimg_useThisVersion": "Usar esta versão",
-  "mcoimg_sizeBody": "MCOimg {version} · {bytes} bytes"
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} bytes",
+  "chess_noticeStarted": "{name} começou uma partida de xadrez com {opponent}",
+  "chess_noticePlayed": "{name} jogou {move}",
+  "chess_noticeResigned": "{name} abandonou",
+  "chess_noticeWatch": "Assistir",
+  "appSettings_gameNotices": "Avisos de jogos nos canais",
+  "appSettings_gameNoticesSubtitle": "Mostra as partidas de xadrez no bate-papo do canal. Você pode ocultá-las em um canal pelo menu dele. Ocultar não interrompe o jogo.",
+  "channels_gameNotices": "Avisos de jogos",
+  "channels_gameNoticesShown": "Visíveis neste canal",
+  "channels_gameNoticesHidden": "Ocultos neste canal",
+  "channels_gameNoticesDefault": "Conforme o ajuste do aplicativo",
+  "chess_moveConfirmTitle": "Jogar este lance?",
+  "chess_moveConfirmBody": "Tem certeza de que quer jogar {move}?",
+  "chess_moveConfirmPlay": "Jogar"
 }

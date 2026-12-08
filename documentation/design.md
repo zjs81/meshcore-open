@@ -230,8 +230,12 @@ A dialog that offers several missing models (backup restore) uses the same rows 
 - Legal targets: a dark dot on an empty square and a dark ring around a capturable piece, so they differ in shape and not only colour.
 - Rank and file labels sit in the corners of the edge squares, in the opposite square colour, at 12–14px.
 - The board fills the width (up to 560) and the page scrolls, so it fits a 320dp phone at 2.0× text.
+- Choosing a legal square asks first, with an `AlertDialog`: title "Play this move?", body naming the squares (`e2–e4`, or `e7–e8 (Queen)` after the promotion sheet). Cancel does not call `onMove`. Confirm is a `FilledButton`.
+- Pieces are a layer above the squares (`AnimatedPositioned`, 250ms, `Curves.easeInOut`). A move slides the piece from its square to the next; a capture fades the taken piece over the same time; castling slides the rook; en passant fades the passed pawn; a promotion arrives as the new piece. The first placement, and a position that is not one move on from the one on screen, snap into place. `MediaQuery.disableAnimations` snaps too. The piece layer ignores pointers and semantics, so taps and screen-reader labels stay on the squares.
 
 The channel's games list is a `showMeshSheet` with a `DraggableScrollableSheet`, the same layout as the Add channel sheet. Starting a game closes it and opens a second sheet, so sheets are never stacked.
+
+A chess event in the channel chat is not a message bubble. The start row is a centred pill (`surfaceContainerHigh`, `outlineVariant`, radius 20) with a small knight. The live card is `surfaceContainerLow` with an `outlineVariant` border, or a 2px `primary` border when it is your move, a knight in a circle, the sentence in `meshTileTitleStyle`, the players as the subtitle, and a `FilledButton` (**Your move**) or `FilledButton.tonal` (**Watch**) under the text so a 320dp phone does not overflow. Tapping the row or the button opens the board.
 
 ### Drawing canvas (MCOimg editor)
 

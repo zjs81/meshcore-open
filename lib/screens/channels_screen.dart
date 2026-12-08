@@ -721,6 +721,31 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                     }
                   },
                 ),
+              if (channel.storageId != null)
+                Consumer<AppSettingsService>(
+                  builder: (context, settings, _) {
+                    final id = channel.storageId!;
+                    final visible = settings.gameNoticesVisible(id);
+                    final overridden = settings
+                        .settings
+                        .channelGameNoticeOverrides
+                        .containsKey(id);
+                    final l10n = context.l10n;
+                    final subtitle = overridden
+                        ? (visible
+                              ? l10n.channels_gameNoticesShown
+                              : l10n.channels_gameNoticesHidden)
+                        : l10n.channels_gameNoticesDefault;
+                    return SwitchListTile(
+                      secondary: const Icon(Icons.extension_outlined),
+                      title: Text(l10n.channels_gameNotices),
+                      subtitle: Text(subtitle),
+                      value: visible,
+                      onChanged: (value) =>
+                          settings.setChannelGameNotices(id, value),
+                    );
+                  },
+                ),
               ListTile(
                 enabled: !readOnly,
                 leading: Icon(
