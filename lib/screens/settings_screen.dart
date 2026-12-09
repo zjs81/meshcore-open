@@ -14,6 +14,7 @@ import 'about_screen.dart';
 import 'app_settings_screen.dart';
 import 'contact_settings_screen.dart';
 import 'device_info_screen.dart';
+import 'companion_cli_screen.dart';
 import 'location_settings_screen.dart';
 import 'node_name_screen.dart';
 import 'privacy_settings_screen.dart';
@@ -102,6 +103,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   c.isConnected,
                   c.selfName,
                   c.supportsCompanionRadioStats,
+                  c.supportsCompanionCli,
                   c.firmwareVerCode,
                   c.pathHashByteWidth,
                 ),
@@ -277,6 +279,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
               : l10n.radioStats_settingsSubtitle,
           onTap: connector.isConnected && connector.supportsCompanionRadioStats
               ? () => pushCompanionRadioStatsScreen(context)
+              : null,
+        ),
+        const Divider(height: 1, indent: 16),
+        MeshNavTile(
+          icon: Icons.terminal,
+          title: l10n.companionCli_title,
+          subtitle: !connected
+              ? offline
+              : !connector.supportsCompanionCli
+              ? l10n.companionCli_requiresFirmware
+              : l10n.settings_companionCliSubtitle,
+          onTap: connector.isConnected && connector.supportsCompanionCli
+              ? () => _push(context, const CompanionCliScreen())
               : null,
         ),
         const Divider(height: 1, indent: 16),

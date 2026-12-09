@@ -5749,5 +5749,9 @@
   "chess_moveConfirmBody": "Are you sure you want to play {move}?",
   "@chess_moveConfirmBody": {"description": "Asks the player to confirm the chosen chess move", "placeholders": {"move": {"type": "String"}}},
   "chess_moveConfirmPlay": "Play move",
-  "@chess_moveConfirmPlay": {"description": "Confirms and sends the chosen chess move"}
+  "@chess_moveConfirmPlay": {"description": "Confirms and sends the chosen chess move"},
+  "companionCli_title": "Companion CLI",
+  "companionCli_noReply": "No reply received.",
+  "companionCli_requiresFirmware": "Requires firmware v1.18+ (ver code 14+)",
+  "settings_companionCliSubtitle": "Run commands on this companion radio"
 }

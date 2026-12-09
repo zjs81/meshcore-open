@@ -870,6 +870,10 @@ class MeshCoreConnector extends ChangeNotifier {
   /// CMD_GET/SET_DEFAULT_FLOOD_SCOPE exist from ver code 11 (v1.15.0).
   bool get supportsDefaultFloodScope => (_firmwareVerCode ?? 0) >= 11;
 
+  /// CMD_RUN_CLI_COMMAND / RESP_CODE_CLI_REPLY exist from ver code 14 (v1.18+).
+  bool get supportsCompanionCli => (_firmwareVerCode ?? 0) >= 14;
+  Future<void> _companionCliChain = Future<void>.value();
+
   /// CMD_SET_FLOOD_SCOPE `[54,1]` (send unscoped, overriding the radio's
   /// default scope) exists from ver code 12.
   bool get supportsExplicitUnscopedFlood => (_firmwareVerCode ?? 0) >= 12;
@@ -6982,6 +6986,45 @@ class MeshCoreConnector extends ChangeNotifier {
     await sendFrame(buildRebootFrame());
   }
 
+  /// Run a command on the connected companion radio's local CLI.
+  /// Commands are serialized so concurrent calls cannot steal each other's reply.
+  Future<String> runCompanionCliCommand(
+    String command, {
+    bool expectReply = true,
+  }) {
+    if (!isConnected) throw const RadioNotConnectedException();
+    if (!supportsCompanionCli) {
+      throw UnsupportedError('Companion CLI requires firmware version code 14');
+    }
+    final run = _companionCliChain.then((_) async {
+      final frame = buildRunCliCommandFrame(command);
+      if (!expectReply) {
+        await sendFrame(frame);
+        return '';
+      }
+      final completer = Completer<String>();
+      final subscription = receivedFrames.listen((incoming) {
+        if (incoming.isEmpty ||
+            incoming[0] != respCodeCliReply ||
+            completer.isCompleted) {
+          return;
+        }
+        final payload = incoming.length > 1 ? incoming.sublist(1) : <int>[];
+        final end = payload.indexOf(0);
+        final bytes = end >= 0 ? payload.sublist(0, end) : payload;
+        completer.complete(utf8.decode(bytes, allowMalformed: true));
+      });
+      try {
+        await sendFrame(frame);
+        return await completer.future.timeout(const Duration(seconds: 5));
+      } finally {
+        await subscription.cancel();
+      }
+    });
+    _companionCliChain = run.then((_) {}, onError: (_) {});
+    return run;
+  }
+
   Future<void> setTelemetryModeBase(
     int base,
     int location,
@@ -7576,6 +7619,9 @@ class MeshCoreConnector extends ChangeNotifier {
         _defaultFloodScopeName = scope?.name;
         _defaultFloodScopeKey = scope?.key;
         notifyListeners();
+        break;
+      case respCodeCliReply:
+        // Local companion CLI consumers receive this through receivedFrames.
         break;
       case respCodeEndOfContacts:
         debugPrint('Got END_OF_CONTACTS');
