@@ -1736,6 +1736,33 @@ class AppLocalizationsSl extends AppLocalizations {
   String get appSettings_batteryLipoHv => 'LiPo HV (3,0–4,35 V)';
 
   @override
+  String get appSettings_batteryLipoCurve => 'LiPo (krivulja praznjenja)';
+
+  @override
+  String get appSettings_batteryFullReference =>
+      'Referenca polne napolnjenosti';
+
+  @override
+  String get appSettings_batteryFullReferenceUnset =>
+      'Ni nastavljeno, odčitki se uporabijo, kot so sporočeni';
+
+  @override
+  String appSettings_batteryFullReferenceValue(int millivolts) {
+    return '$millivolts mV pomeni 100 %';
+  }
+
+  @override
+  String get appSettings_batteryFullReferenceSet => 'Uporabi trenutni odčitek';
+
+  @override
+  String get appSettings_batteryFullReferenceClearTitle =>
+      'Počisti referenco polne napolnjenosti';
+
+  @override
+  String get appSettings_batteryFullReferenceClearConfirm =>
+      'Počistim referenco? Novo je mogoče zajeti le takoj po polnem polnjenju.';
+
+  @override
   String get appSettings_mapDisplay => 'Prikaz zemljevida';
 
   @override

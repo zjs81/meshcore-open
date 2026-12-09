@@ -3037,6 +3037,18 @@
   "repeater_pathHashModeOption2": "2 - 3 Bytes",
   "repeater_pathHashModeOption3": "3 - 4 Bytes",
   "appSettings_batteryLipoHv": "LiPo HV (3,0–4,35 V)",
+  "appSettings_batteryLipoCurve": "LiPo (Entladekurve)",
+  "appSettings_batteryFullReference": "Referenz für volle Ladung",
+  "appSettings_batteryFullReferenceUnset": "Nicht festgelegt, Messwerte werden unverändert verwendet",
+  "appSettings_batteryFullReferenceValue": "{millivolts} mV entsprechen 100 %",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "Aktuellen Messwert verwenden",
+  "appSettings_batteryFullReferenceClearTitle": "Referenz für volle Ladung löschen",
+  "appSettings_batteryFullReferenceClearConfirm": "Referenz löschen? Eine neue lässt sich nur direkt nach einer vollen Ladung erfassen.",
   "chat_sendImageLora": "Bild über MeshCore senden",
   "chat_sendImageIpfs": "Bild oder Datei über IPFS senden",
   "chat_ipfsUploadFailed": "IPFS-Upload fehlgeschlagen: {error}",

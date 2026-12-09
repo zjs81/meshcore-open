@@ -15,6 +15,7 @@ import '../services/notification_service.dart';
 import '../utils/platform_info.dart';
 import '../widgets/adaptive_app_bar_title.dart';
 import '../widgets/image_codec_models_section.dart';
+import '../widgets/confirm_clear_dialog.dart';
 import '../widgets/cyr2lat_profile_dialog.dart';
 import '../widgets/language_picker_sheet.dart';
 import '../widgets/mesh_nav_tile.dart';
@@ -686,9 +687,14 @@ class AppSettingsScreen extends StatelessWidget {
     AppSettingsService settingsService,
   ) {
     // Only the three connector fields this card shows trigger a rebuild.
-    final (deviceId, connected, deviceName) = context
-        .select<MeshCoreConnector, (String?, bool, String)>(
-          (c) => (c.batteryDeviceKey, c.isConnected, c.deviceDisplayName),
+    final (deviceId, connected, deviceName, batteryMv) = context
+        .select<MeshCoreConnector, (String?, bool, String, int?)>(
+          (c) => (
+            c.batteryDeviceKey,
+            c.isConnected,
+            c.deviceDisplayName,
+            c.batteryMillivolts,
+          ),
         );
     final isConnected = connected && deviceId != null;
     final selection = isConnected
@@ -774,9 +780,87 @@ class AppSettingsScreen extends StatelessWidget {
               value: 'lipo_hv',
               child: Text(context.l10n.appSettings_batteryLipoHv),
             ),
+            DropdownMenuItem(
+              value: 'lipo_curve',
+              child: Text(context.l10n.appSettings_batteryLipoCurve),
+            ),
           ],
         ),
+        if (isConnected)
+          _buildBatteryFullReference(
+            context,
+            settingsService,
+            deviceId,
+            batteryMv,
+          ),
       ],
+    );
+  }
+
+  Widget _buildBatteryFullReference(
+    BuildContext context,
+    AppSettingsService settingsService,
+    String deviceId,
+    int? batteryMv,
+  ) {
+    final fullMv = settingsService.batteryFullMvForDevice(deviceId);
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.l10n.appSettings_batteryFullReference,
+            style: textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            fullMv == null
+                ? context.l10n.appSettings_batteryFullReferenceUnset
+                : context.l10n.appSettings_batteryFullReferenceValue(fullMv),
+            style: textTheme.bodyMedium?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          Wrap(
+            spacing: 8,
+            children: [
+              TextButton(
+                onPressed: batteryMv == null
+                    ? null
+                    : () => settingsService.setBatteryFullMvForDevice(
+                        deviceId,
+                        batteryMv,
+                      ),
+                child: Text(context.l10n.appSettings_batteryFullReferenceSet),
+              ),
+              if (fullMv != null)
+                TextButton(
+                  onPressed: () async {
+                    final confirmed = await showConfirmClearDialog(
+                      context,
+                      title: context
+                          .l10n
+                          .appSettings_batteryFullReferenceClearTitle,
+                      message: context
+                          .l10n
+                          .appSettings_batteryFullReferenceClearConfirm,
+                    );
+                    if (confirmed) {
+                      await settingsService.setBatteryFullMvForDevice(
+                        deviceId,
+                        null,
+                      );
+                    }
+                  },
+                  child: Text(context.l10n.common_clear),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 

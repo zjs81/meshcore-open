@@ -165,7 +165,8 @@ If both direct and flood attempts are 0, the message is still sent once on the c
 - **Reset repeater and room settings to defaults**: Restores the controls in this section. Choices saved on individual repeaters are left alone
 
 ### Battery
-- **Battery Chemistry**: NMC / LiFePO4 / LiPo (per device, used to calibrate percentage from voltage)
+- **Battery Chemistry**: NMC / LiFePO4 / LiPo / LiPo HV / LiPo (discharge curve) (per device, used to calibrate percentage from voltage). The first four map voltage to percentage on a straight line; LiPo (discharge curve) follows a typical single-cell LiPo discharge table, so mid-range readings are not overstated
+- **Full Charge Reference** (per device, shown while connected): Use current reading stores the voltage the radio reports as 100%. Take it right after a full charge with the charger unplugged; many boards read a full cell a few percent low. Readings are then scaled so that value counts as full, for any chemistry. Clear asks for confirmation, since a new reference needs another full charge. While charging, readings above the reference show 100%
 
 ### Map Display
 - **Show Repeaters**: Toggle repeater markers on map

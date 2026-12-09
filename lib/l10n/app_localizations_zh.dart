@@ -1622,6 +1622,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appSettings_batteryLipoHv => '锂多压电源（3.0-4.35伏）';
 
   @override
+  String get appSettings_batteryLipoCurve => '锂聚合物电池（放电曲线）';
+
+  @override
+  String get appSettings_batteryFullReference => '满电参考值';
+
+  @override
+  String get appSettings_batteryFullReferenceUnset => '未设置，读数按原样使用';
+
+  @override
+  String appSettings_batteryFullReferenceValue(int millivolts) {
+    return '$millivolts mV 视为 100%';
+  }
+
+  @override
+  String get appSettings_batteryFullReferenceSet => '使用当前读数';
+
+  @override
+  String get appSettings_batteryFullReferenceClearTitle => '清除满电参考值';
+
+  @override
+  String get appSettings_batteryFullReferenceClearConfirm =>
+      '清除参考值？只有在充满电后才能重新设置。';
+
+  @override
   String get appSettings_mapDisplay => '地图显示';
 
   @override

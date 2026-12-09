@@ -2934,6 +2934,18 @@
   "repeater_pathHashModeOption2": "3 bájt",
   "repeater_pathHashModeOption3": "4 bájt",
   "appSettings_batteryLipoHv": "LiPo HV (3,0-4,35 V)",
+  "appSettings_batteryLipoCurve": "LiPo (kisütési görbe)",
+  "appSettings_batteryFullReference": "Teljes töltés referenciaértéke",
+  "appSettings_batteryFullReferenceUnset": "Nincs beállítva, a mért értékek változatlanul kerülnek felhasználásra",
+  "appSettings_batteryFullReferenceValue": "{millivolts} mV számít 100%-nak",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "Jelenlegi érték használata",
+  "appSettings_batteryFullReferenceClearTitle": "Teljes töltés referenciaértékének törlése",
+  "appSettings_batteryFullReferenceClearConfirm": "Törli a referenciaértéket? Újat csak közvetlenül teljes feltöltés után lehet felvenni.",
   "channels_regionSetTo": "Régió: {region}",
   "channels_regionNotSet": "Tájékoztetés: nem",
   "channels_regionSelect_Title": "Válassz egy regionot",

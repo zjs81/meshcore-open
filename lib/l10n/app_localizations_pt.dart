@@ -1738,6 +1738,32 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appSettings_batteryLipoHv => 'LiPo HV (3,0-4,35V)';
 
   @override
+  String get appSettings_batteryLipoCurve => 'LiPo (curva de descarga)';
+
+  @override
+  String get appSettings_batteryFullReference => 'Referência de carga completa';
+
+  @override
+  String get appSettings_batteryFullReferenceUnset =>
+      'Não definido, as leituras são usadas como recebidas';
+
+  @override
+  String appSettings_batteryFullReferenceValue(int millivolts) {
+    return '$millivolts mV equivale a 100%';
+  }
+
+  @override
+  String get appSettings_batteryFullReferenceSet => 'Usar leitura atual';
+
+  @override
+  String get appSettings_batteryFullReferenceClearTitle =>
+      'Limpar referência de carga completa';
+
+  @override
+  String get appSettings_batteryFullReferenceClearConfirm =>
+      'Limpar a referência? Uma nova só pode ser definida logo após uma carga completa.';
+
+  @override
   String get appSettings_mapDisplay => 'Exibição do Mapa';
 
   @override
@@ -11566,6 +11592,32 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get appSettings_batteryLipoHv => 'LiPo HV (3.0-4.35V)';
+
+  @override
+  String get appSettings_batteryLipoCurve => 'LiPo (curva de descarga)';
+
+  @override
+  String get appSettings_batteryFullReference => 'Referência de carga completa';
+
+  @override
+  String get appSettings_batteryFullReferenceUnset =>
+      'Não definida, as leituras são usadas tal como são recebidas';
+
+  @override
+  String appSettings_batteryFullReferenceValue(int millivolts) {
+    return '$millivolts mV equivale a 100%';
+  }
+
+  @override
+  String get appSettings_batteryFullReferenceSet => 'Usar a leitura atual';
+
+  @override
+  String get appSettings_batteryFullReferenceClearTitle =>
+      'Limpar a referência de carga completa';
+
+  @override
+  String get appSettings_batteryFullReferenceClearConfirm =>
+      'Limpar a referência? Só é possível definir uma nova logo após uma carga completa.';
 
   @override
   String get appSettings_mapDisplay => 'Apresentação do mapa';

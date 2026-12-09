@@ -1740,6 +1740,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appSettings_batteryLipoHv => 'Tension élevée LiPo (3,0-4,35 V)';
 
   @override
+  String get appSettings_batteryLipoCurve => 'LiPo (courbe de décharge)';
+
+  @override
+  String get appSettings_batteryFullReference => 'Référence de charge complète';
+
+  @override
+  String get appSettings_batteryFullReferenceUnset =>
+      'Non définie, les mesures sont utilisées telles quelles';
+
+  @override
+  String appSettings_batteryFullReferenceValue(int millivolts) {
+    return '$millivolts mV correspondent à 100 %';
+  }
+
+  @override
+  String get appSettings_batteryFullReferenceSet =>
+      'Utiliser la mesure actuelle';
+
+  @override
+  String get appSettings_batteryFullReferenceClearTitle =>
+      'Effacer la référence de charge complète';
+
+  @override
+  String get appSettings_batteryFullReferenceClearConfirm =>
+      'Effacer la référence ? Une nouvelle ne peut être prise que juste après une charge complète.';
+
+  @override
   String get appSettings_mapDisplay => 'Affichage de la carte';
 
   @override

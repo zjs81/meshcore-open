@@ -2944,6 +2944,18 @@
   "repeater_pathHashModeOption2": "3 바이트",
   "repeater_pathHashModeOption3": "4 바이트",
   "appSettings_batteryLipoHv": "리포 HV (3.0-4.35V)",
+  "appSettings_batteryLipoCurve": "리튬 폴리머 (방전 곡선)",
+  "appSettings_batteryFullReference": "완충 기준값",
+  "appSettings_batteryFullReferenceUnset": "설정되지 않아 측정값을 그대로 사용합니다",
+  "appSettings_batteryFullReferenceValue": "{millivolts} mV를 100%로 간주합니다",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "현재 측정값 사용",
+  "appSettings_batteryFullReferenceClearTitle": "완충 기준값 지우기",
+  "appSettings_batteryFullReferenceClearConfirm": "기준값을 지우시겠습니까? 새 기준값은 완충 직후에만 설정할 수 있습니다.",
   "channels_regionSetTo": "지역: {region}",
   "channels_regionNotSet": "지역: 없음",
   "channels_regionSelect_Title": "지역을 선택하세요",

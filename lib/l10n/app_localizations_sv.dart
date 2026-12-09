@@ -1716,6 +1716,32 @@ class AppLocalizationsSv extends AppLocalizations {
   String get appSettings_batteryLipoHv => 'LiPo HV (3,0-4,35 V)';
 
   @override
+  String get appSettings_batteryLipoCurve => 'LiPo (urladdningskurva)';
+
+  @override
+  String get appSettings_batteryFullReference => 'Referens för full laddning';
+
+  @override
+  String get appSettings_batteryFullReferenceUnset =>
+      'Inte inställd, avläsningar används som de rapporteras';
+
+  @override
+  String appSettings_batteryFullReferenceValue(int millivolts) {
+    return '$millivolts mV räknas som 100 %';
+  }
+
+  @override
+  String get appSettings_batteryFullReferenceSet => 'Använd aktuell avläsning';
+
+  @override
+  String get appSettings_batteryFullReferenceClearTitle =>
+      'Rensa referens för full laddning';
+
+  @override
+  String get appSettings_batteryFullReferenceClearConfirm =>
+      'Rensa referensen? En ny kan bara tas direkt efter en full laddning.';
+
+  @override
   String get appSettings_mapDisplay => 'Kartvisning';
 
   @override

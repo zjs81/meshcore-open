@@ -2963,6 +2963,18 @@
   "appSettings_channelMinHopsCount": "Vereiste hops: {count}",
   "appSettings_channelMinHopsRetries": "Maximaal {count, plural, =1{1 keer} other{{count} keer}} opnieuw verzenden",
   "appSettings_batteryLipoHv": "LiPo HV (3,0-4,35 V)",
+  "appSettings_batteryLipoCurve": "LiPo (ontlaadcurve)",
+  "appSettings_batteryFullReference": "Referentie volle lading",
+  "appSettings_batteryFullReferenceUnset": "Niet ingesteld, metingen worden ongewijzigd gebruikt",
+  "appSettings_batteryFullReferenceValue": "{millivolts} mV geldt als 100%",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "Huidige meting gebruiken",
+  "appSettings_batteryFullReferenceClearTitle": "Referentie volle lading wissen",
+  "appSettings_batteryFullReferenceClearConfirm": "Referentie wissen? Een nieuwe kan alleen direct na een volledige lading worden vastgelegd.",
   "channels_regionSetTo": "Regio: {region}",
   "channels_regionNotSet": "Regio: geen",
   "channels_regionSelect_Title": "Kies een regio",

@@ -1738,6 +1738,34 @@ class AppLocalizationsUk extends AppLocalizations {
   String get appSettings_batteryLipoHv => 'LiPo HV (3.0-4.35В)';
 
   @override
+  String get appSettings_batteryLipoCurve => 'LiPo (крива розряду)';
+
+  @override
+  String get appSettings_batteryFullReference =>
+      'Опорне значення повного заряду';
+
+  @override
+  String get appSettings_batteryFullReferenceUnset =>
+      'Не задано, показники використовуються як є';
+
+  @override
+  String appSettings_batteryFullReferenceValue(int millivolts) {
+    return '$millivolts мВ вважаються 100%';
+  }
+
+  @override
+  String get appSettings_batteryFullReferenceSet =>
+      'Використати поточне показання';
+
+  @override
+  String get appSettings_batteryFullReferenceClearTitle =>
+      'Скинути опорне значення повного заряду';
+
+  @override
+  String get appSettings_batteryFullReferenceClearConfirm =>
+      'Скинути опорне значення? Нове можна задати лише одразу після повного заряджання.';
+
+  @override
   String get appSettings_mapDisplay => 'Відображення карти';
 
   @override

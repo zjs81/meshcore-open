@@ -2896,6 +2896,18 @@
   "repeater_pathHashModeOption2": "2 - 3 байта",
   "repeater_pathHashModeOption3": "3 - 4 байта",
   "appSettings_batteryLipoHv": "LiPo ВЗГ (3,0-4,35 В)",
+  "appSettings_batteryLipoCurve": "LiPo (крива на разреждане)",
+  "appSettings_batteryFullReference": "Референция за пълен заряд",
+  "appSettings_batteryFullReferenceUnset": "Не е зададена, показанията се използват както са отчетени",
+  "appSettings_batteryFullReferenceValue": "{millivolts} mV се приемат за 100%",
+  "@appSettings_batteryFullReferenceValue": {
+    "placeholders": {
+      "millivolts": {"type": "int"}
+    }
+  },
+  "appSettings_batteryFullReferenceSet": "Използвай текущото показание",
+  "appSettings_batteryFullReferenceClearTitle": "Изчистване на референцията за пълен заряд",
+  "appSettings_batteryFullReferenceClearConfirm": "Да се изчисти ли референцията? Нова може да се вземе само веднага след пълно зареждане.",
   "channels_regionSetTo": "Регион: {region}",
   "channels_regionNotSet": "Регион: ние",
   "channels_regionSelect_Title": "Выберете регион",
