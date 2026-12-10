@@ -228,15 +228,17 @@ class _UsbScreenState extends State<UsbScreen> with WidgetsBindingObserver {
         final showRawName =
             rawName != displayName && !rawName.startsWith('web:');
 
-        return ListEntrance(
-          index: index,
-          child: DeviceTile(
-            name: displayName,
-            id: showRawName ? rawName : null,
-            icon: Icons.usb,
-            color: Theme.of(context).colorScheme.primary,
-            isConnecting: isConnecting && _connectingPort == port,
-            onTap: isConnecting ? null : () => _connectPort(port),
+        return Builder(
+          builder: (context) => ListEntrance(
+            index: index,
+            child: DeviceTile(
+              name: displayName,
+              id: showRawName ? rawName : null,
+              icon: Icons.usb,
+              color: Theme.of(context).colorScheme.primary,
+              isConnecting: isConnecting && _connectingPort == port,
+              onTap: isConnecting ? null : () => _connectPort(port),
+            ),
           ),
         );
       },

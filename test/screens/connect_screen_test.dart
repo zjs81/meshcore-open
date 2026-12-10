@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,9 +21,13 @@ class _FakeMeshCoreConnector extends MeshCoreConnector {
   LastRadio? fakeLastRadio;
   Object? listUsbPortsError;
   int stopScanCalls = 0;
+  List<ScanResult> fakeScanResults = [];
 
   @override
   MeshCoreConnectionState get state => fakeState;
+
+  @override
+  List<ScanResult> get scanResults => fakeScanResults;
 
   @override
   LastRadio? get lastRadio => fakeLastRadio;
@@ -296,6 +301,43 @@ void main() {
     await _pumpFrames(tester);
 
     expect(find.byType(TabBar), findsOneWidget);
+    await _unmount(tester);
+  });
+
+  testWidgets('an unnamed Bluetooth radio follows a system language change', (
+    tester,
+  ) async {
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    final connector = _FakeMeshCoreConnector()
+      ..fakeScanResults = [
+        ScanResult(
+          device: BluetoothDevice.fromId('AA:BB:CC:DD:EE:01'),
+          advertisementData: AdvertisementData(
+            advName: '',
+            txPowerLevel: null,
+            appearance: null,
+            connectable: true,
+            manufacturerData: const {},
+            serviceData: const {},
+            serviceUuids: const [],
+          ),
+          rssi: -70,
+          timeStamp: DateTime(2026),
+        ),
+      ];
+    await tester.pumpWidget(
+      _buildTestApp(connector, home: const ScannerScreen()),
+    );
+    await _pumpFrames(tester);
+
+    tester.platformDispatcher.localesTestValue = [const Locale('de')];
+    await _pumpFrames(tester);
+    expect(
+      find.text(
+        lookupAppLocalizations(const Locale('de')).common_unknownDevice,
+      ),
+      findsOneWidget,
+    );
     await _unmount(tester);
   });
 
