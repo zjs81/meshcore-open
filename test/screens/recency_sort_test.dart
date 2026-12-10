@@ -200,6 +200,7 @@ Future<void> _pumpScreen(
       ],
       child: MaterialApp(
         theme: MeshTheme.light(),
+        darkTheme: MeshTheme.dark(),
         locale: const Locale('en'),
         localizationsDelegates: const [
           AppLocalizations.delegate,
@@ -361,6 +362,33 @@ void main() {
       'Bravo',
       'Charlie',
     ]);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Sorted channel rows follow a system light/dark switch', (
+    tester,
+  ) async {
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    await _seed(
+      channelMessages: {
+        'Alpha': (slot) => [
+          _channelMessage(slot, 'hello', sentAt: _base, receivedAt: _base),
+        ],
+      },
+    );
+    await pumpChannels(tester);
+
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    await tester.pumpAndSettle();
+    final scheme = MeshTheme.dark().colorScheme;
+    expect(
+      tester.widget<Text>(find.text('Alpha')).style?.color,
+      scheme.onSurface,
+    );
+    expect(
+      tester.widget<Text>(find.text('hello')).style?.color,
+      scheme.onSurfaceVariant,
+    );
     await tester.pumpWidget(const SizedBox());
   });
 

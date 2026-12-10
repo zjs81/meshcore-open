@@ -117,7 +117,10 @@ class _RegionManagementScreenState extends State<RegionManagementScreen> {
                     ],
                   );
                 }
-                return _buildRegionTile(context, _regions[index - 1]);
+                final region = _regions[index - 1];
+                return Builder(
+                  builder: (context) => _buildRegionTile(context, region),
+                );
               },
             ),
     );
