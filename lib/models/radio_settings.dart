@@ -536,7 +536,7 @@ class RadioSettings {
       RadioSettings(
         frequencyMHz: 910.100,
         bandwidth: LoRaBandwidth.bw500,
-        spreadingFactor: LoRaSpreadingFactor.sf7,
+        spreadingFactor: LoRaSpreadingFactor.sf10,
         codingRate: LoRaCodingRate.cr4_5,
         txPowerDbm: 22,
       ),
