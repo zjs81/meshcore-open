@@ -123,12 +123,13 @@ Overflow menu → "Discovered Contacts". Shows nodes heard passively that haven'
 
 ### Scan for Nearby Nodes
 
-On the Discovered Contacts screen, tap the radar icon (**Scan for nearby nodes**) to ask nodes within direct radio range to identify themselves, instead of waiting for their next advert. The button appears only while connected to firmware with version code 8 or newer.
+On the Discovered Contacts screen, tap the radar icon (**Scan for nearby nodes**; on Repeaters Heard and Packets Heard it is in the menu at the top) to ask nodes within direct radio range to identify themselves, instead of waiting for their next advert. The radar icon appears only while connected to firmware with version code 8 or newer (v1.10); in those menus the item is disabled otherwise.
 
 - Repeaters and sensors answer. Room servers and companions usually don't.
 - Results appear live for about 12 seconds, sorted by signal. Each shows the node type, signal strength, how well the node heard you ("they heard us at … dB"), and either **Already in contacts** or an add button.
 - A node you haven't heard an advert from yet is added with a placeholder name; its real name appears after its next advert.
 - Repeaters limit how often they reply. If nothing answers, wait a minute and tap **Scan again**.
+- Repeaters that answer are also listed on Repeaters Heard, and answers help it name repeaters that share an ID.
 
 ### Export and Import Discovered Contacts
 

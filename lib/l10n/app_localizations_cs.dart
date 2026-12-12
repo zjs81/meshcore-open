@@ -6020,14 +6020,7 @@ class AppLocalizationsCs extends AppLocalizations {
       'Export mapových dat GPX z meshcore-open';
 
   @override
-  String get snrIndicator_nearByRepeaters => 'Opakovače v okolí';
-
-  @override
   String get snrIndicator_lastSeen => 'Naposledy zaznamenán';
-
-  @override
-  String get snrIndicator_nearByRepeatersDescription =>
-      'Opakovače, které vaše rádio slyšelo přímo, nejnověji slyšené první.';
 
   @override
   String get snrIndicator_unknownRepeater => 'Neznámý opakovač';
@@ -6264,6 +6257,130 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get radioStats_settingsTile => 'Statistiky rádia';
+
+  @override
+  String get radioStats_noRepeaters => 'Žádné za posledních 30 minut';
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString paketů',
+      many: '$countString paketu',
+      few: '$countString pakety',
+      one: '1 paket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => 'Slyšené opakovače';
+
+  @override
+  String get repeatersHeard_info =>
+      'Opakovače, které rádio slyšelo za posledních 30 minut (adverty, flood pakety a odpovědi na skenování)';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Opakovače ($countString)';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return 'Řadit: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString z $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$countString z $totalString paketů',
+      many: '$countString z $totalString paketu',
+      few: '$countString z $totalString paketů',
+      one: '$countString z 1 paketu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first nebo $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first nebo $count dalších',
+      many: '$first nebo $count dalších',
+      few: '$first nebo $count další',
+      one: '$first nebo $count další',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => 'Který z nich?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return 'Tyto kontakty sdílejí ID $id, takže aplikace nepozná, který z nich rádio slyšelo';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => 'Identifikovat opakovače';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      'Vyzve opakovače v dosahu, aby se identifikovaly, takže se zobrazí i tiché a sdílená ID lze pojmenovat';
+
+  @override
+  String get repeatersHeard_identifySend => 'Odeslat požadavek';
+
+  @override
+  String get repeatersHeard_identifySent =>
+      'Požadavek odeslán. Odpovědi mohou přijít až za několik sekund.';
+
+  @override
+  String get repeatersHeard_sortPackets => 'Pakety';
+
+  @override
+  String get repeatersHeard_sortLastHeard => 'Naposledy slyšen';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
 
   @override
   String get radioStats_settingsSubtitle => 'Úroveň šumu, RSSI, SNR a airtime';
@@ -9872,4 +9989,559 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get chess_moveConfirmPlay => 'Zahrát tah';
+
+  @override
+  String get companionCli_title => 'Companion CLI';
+
+  @override
+  String get companionCli_noReply => 'No reply received.';
+
+  @override
+  String get companionCli_requiresFirmware =>
+      'Requires firmware v1.18+ (ver code 14+)';
+
+  @override
+  String get settings_companionCliSubtitle =>
+      'Run commands on this companion radio';
+
+  @override
+  String get packetsHeard_title => 'Slyšené pakety';
+
+  @override
+  String packetsHeard_description(int count) {
+    return 'Nejnovější nahoře. Aplikace uchovává posledních $count';
+  }
+
+  @override
+  String get packetsHeard_empty => 'Zde se zobrazí pakety, které rádio uslyší';
+
+  @override
+  String get packetsHeard_noMatches => 'Filtru neodpovídají žádné pakety';
+
+  @override
+  String packetsHeard_newPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nových',
+      many: '$count nového',
+      few: '$count nové',
+      one: '1 nový',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_showNewPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zobrazit $count nových paketů',
+      many: 'Zobrazit $count nového paketu',
+      few: 'Zobrazit $count nové pakety',
+      one: 'Zobrazit 1 nový paket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_packets => 'Pakety';
+
+  @override
+  String packetsHeard_listTitle(int count) {
+    return 'Pakety ($count)';
+  }
+
+  @override
+  String packetsHeard_listTitleFiltered(int shown, int total) {
+    return 'Pakety ($shown z $total)';
+  }
+
+  @override
+  String packetsHeard_inMinutes(int minutes) {
+    return 'za $minutes min';
+  }
+
+  @override
+  String packetsHeard_inDuration(String duration) {
+    return 'za $duration';
+  }
+
+  @override
+  String get packetsHeard_duplicates => 'Duplicity';
+
+  @override
+  String packetsHeard_duplicateShare(int percent, int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$percent % z $totalString';
+  }
+
+  @override
+  String get packetsHeard_duplicatesHint =>
+      'Zobrazit jen pakety slyšené víckrát';
+
+  @override
+  String get packetsHeard_averageHops => 'Prům. skoky';
+
+  @override
+  String packetsHeard_maxHops(int count) {
+    return 'max. $count';
+  }
+
+  @override
+  String get packetsHeard_perMinute => 'Za minutu';
+
+  @override
+  String get packetsHeard_average => 'prům.';
+
+  @override
+  String get packetsHeard_types => 'Typy';
+
+  @override
+  String get packetsHeard_tapToFilter => 'Klepnutím filtrujte';
+
+  @override
+  String packetsHeard_typeCode(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'grp': 'GRP',
+      'dat': 'DAT',
+      'adv': 'ADV',
+      'dm': 'DM',
+      'ack': 'ACK',
+      'multi': 'MULTI',
+      'pth': 'PTH',
+      'req': 'REQ',
+      'rsp': 'RSP',
+      'anon': 'ANON',
+      'trc': 'TRC',
+      'ctl': 'CTL',
+      'raw': 'RAW',
+      'bad': 'BAD',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_typeCodeOther(int number) {
+    return 'T$number';
+  }
+
+  @override
+  String get packetsHeard_clearFilter => 'Zrušit filtr';
+
+  @override
+  String get packetsHeard_typeAdvert => 'Advert';
+
+  @override
+  String get packetsHeard_typeChannelMessage => 'Zpráva v kanálu';
+
+  @override
+  String get packetsHeard_typeChannelData => 'Data kanálu';
+
+  @override
+  String get packetsHeard_typeDirectMessage => 'Přímá zpráva';
+
+  @override
+  String get packetsHeard_typeAck => 'ACK';
+
+  @override
+  String get packetsHeard_typePath => 'Cesta';
+
+  @override
+  String get packetsHeard_typeTrace => 'Trasování';
+
+  @override
+  String get packetsHeard_typeRequest => 'Požadavek';
+
+  @override
+  String get packetsHeard_typeResponse => 'Odpověď';
+
+  @override
+  String get packetsHeard_typeAnonRequest => 'Anonymní požadavek';
+
+  @override
+  String get packetsHeard_typeControl => 'Řízení';
+
+  @override
+  String get packetsHeard_typeMultipart => 'Vícedílný';
+
+  @override
+  String get packetsHeard_typeRaw => 'Surová data';
+
+  @override
+  String packetsHeard_typeOther(int number) {
+    return 'Typ $number';
+  }
+
+  @override
+  String get packetsHeard_typeUnreadable => 'Nečitelný';
+
+  @override
+  String packetsHeard_db(String value) {
+    return '${value}dB';
+  }
+
+  @override
+  String packetsHeard_dbm(int value) {
+    return '${value}dBm';
+  }
+
+  @override
+  String packetsHeard_byteCount(int count) {
+    return '${count}B';
+  }
+
+  @override
+  String packetsHeard_ms(int ms) {
+    return '${ms}ms';
+  }
+
+  @override
+  String packetsHeard_seconds(String seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String packetsHeard_snrLabel(String value) {
+    return 'SNR $value dB';
+  }
+
+  @override
+  String packetsHeard_rssiLabel(int value) {
+    return 'RSSI $value dBm';
+  }
+
+  @override
+  String packetsHeard_copyMark(int number, int total) {
+    return '$number/$total';
+  }
+
+  @override
+  String packetsHeard_heardOf(int number, int total) {
+    return 'Slyšeno $number z $total';
+  }
+
+  @override
+  String packetsHeard_duplicateNumber(int number) {
+    return 'Duplicita $number';
+  }
+
+  @override
+  String packetsHeard_copyNumber(int number) {
+    return '#$number';
+  }
+
+  @override
+  String packetsHeard_after(String time) {
+    return '+$time';
+  }
+
+  @override
+  String get packetsHeard_via => 'přes';
+
+  @override
+  String packetsHeard_moreHops(int count) {
+    return 'ještě $count';
+  }
+
+  @override
+  String get packetsHeard_markYours => 'Váš';
+
+  @override
+  String get packetsHeard_markYourScan => 'Váš sken';
+
+  @override
+  String get packetsHeard_markNew => 'Nový';
+
+  @override
+  String get packetsHeard_markBadSignature => 'Chybný podpis';
+
+  @override
+  String get packetsHeard_otherChannel => 'Jiný kanál';
+
+  @override
+  String packetsHeard_channelHash(String hash) {
+    return 'Kanál $hash';
+  }
+
+  @override
+  String get packetsHeard_encrypted => 'šifrováno';
+
+  @override
+  String packetsHeard_picturePart(String sender, int part, int total) {
+    return 'Obrázek od $sender · část $part z $total';
+  }
+
+  @override
+  String packetsHeard_pictureRepairPart(String sender) {
+    return 'Obrázek od $sender · opravná část';
+  }
+
+  @override
+  String get packetsHeard_picture => 'Obrázek';
+
+  @override
+  String packetsHeard_dataType(String type) {
+    return 'Typ dat $type';
+  }
+
+  @override
+  String get packetsHeard_confirmsYours => 'Potvrzuje vaši zprávu';
+
+  @override
+  String packetsHeard_moreParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dalších částí',
+      many: 'další části',
+      few: 'další části',
+      one: 'další část',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String packetsHeard_traceProgress(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'skoků',
+      many: 'skoku',
+      few: 'skoků',
+      one: 'skoku',
+    );
+    return '$done z $total $_temp0';
+  }
+
+  @override
+  String get packetsHeard_traceDone => 'hotovo';
+
+  @override
+  String get packetsHeard_discoverRequest => 'Požadavek na objevení';
+
+  @override
+  String get packetsHeard_discoverAnswer => 'Odpověď na objevení';
+
+  @override
+  String packetsHeard_tag(String tag) {
+    return 'tag $tag';
+  }
+
+  @override
+  String packetsHeard_heardYouAt(String snr) {
+    return 'slyšel vás s $snr';
+  }
+
+  @override
+  String get packetsHeard_time => 'Čas';
+
+  @override
+  String get packetsHeard_path => 'Cesta';
+
+  @override
+  String get packetsHeard_pathZeroHop => 'Slyšeno přímo od odesílatele';
+
+  @override
+  String get packetsHeard_route => 'Trasa';
+
+  @override
+  String packetsHeard_hopsToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'skoků',
+      many: 'skoku',
+      few: 'skoky',
+      one: 'skok',
+    );
+    return 'ještě $count $_temp0';
+  }
+
+  @override
+  String packetsHeard_regionNamed(String name) {
+    return 'region $name';
+  }
+
+  @override
+  String get packetsHeard_regionUnknown => 'Neznámý region';
+
+  @override
+  String get packetsHeard_regionNowhere => 'Nepředává se dál';
+
+  @override
+  String get packetsHeard_allRegions => 'všechny regiony';
+
+  @override
+  String get packetsHeard_signal => 'Signál';
+
+  @override
+  String packetsHeard_signalValue(String snr, int rssi) {
+    return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String get packetsHeard_firstHeard => 'Poprvé slyšeno';
+
+  @override
+  String get packetsHeard_sentAt => 'Odesláno';
+
+  @override
+  String get packetsHeard_compression => 'Komprese';
+
+  @override
+  String get packetsHeard_smaz => 'SMAZ';
+
+  @override
+  String get packetsHeard_hash => 'Hash';
+
+  @override
+  String get packetsHeard_key => 'Klíč';
+
+  @override
+  String get packetsHeard_name => 'Název';
+
+  @override
+  String get packetsHeard_location => 'Poloha';
+
+  @override
+  String get packetsHeard_locationNotShared => 'Nesdílena';
+
+  @override
+  String get packetsHeard_signedAt => 'Podepsáno';
+
+  @override
+  String get packetsHeard_snrPerHop => 'SNR na skok';
+
+  @override
+  String get packetsHeard_bytes => 'Bajty';
+
+  @override
+  String packetsHeard_sizeBytes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'bajtů',
+      many: 'bajtu',
+      few: 'bajty',
+      one: 'bajt',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String packetsHeard_airtimeMs(int ms) {
+    return 'asi $ms ms v éteru';
+  }
+
+  @override
+  String packetsHeard_airtimeSeconds(String seconds) {
+    return 'asi $seconds s v éteru';
+  }
+
+  @override
+  String packetsHeard_field(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'header': 'Hlavička',
+      'transportCodes': 'Transportní kódy',
+      'pathLength': 'Délka cesty',
+      'path': 'Cesta',
+      'snrs': 'SNR',
+      'destination': 'Cíl',
+      'source': 'Zdroj',
+      'senderKey': 'Klíč odesílatele',
+      'mac': 'MAC',
+      'encrypted': 'Šifrováno',
+      'channelHash': 'Hash kanálu',
+      'publicKey': 'Veřejný klíč',
+      'timestamp': 'Časové razítko',
+      'signature': 'Podpis',
+      'flags': 'Příznaky',
+      'location': 'Poloha',
+      'features': 'Funkce',
+      'name': 'Název',
+      'ackCode': 'Kód ACK',
+      'multipart': 'Části',
+      'tag': 'Tag',
+      'authCode': 'Ověřovací kód',
+      'traceFlags': 'Příznaky',
+      'traceRoute': 'Trasa',
+      'controlType': 'Podtyp',
+      'typeFilter': 'Filtr typů',
+      'since': 'Od',
+      'snr': 'SNR',
+      'key': 'Klíč',
+      'other': 'Data',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_routeType(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {
+      'transportFlood': 'Transportní flood',
+      'flood': 'Flood',
+      'direct': 'Přímá',
+      'other': 'Transportní přímá',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_headerValue(String route, String type, int version) {
+    return '$route · $type · v$version';
+  }
+
+  @override
+  String packetsHeard_pathLengthValue(int count, int width) {
+    String _temp0 = intl.Intl.pluralLogic(
+      width,
+      locale: localeName,
+      other: 'bajtů',
+      many: 'bajtu',
+      few: 'bajty',
+      one: 'bajt',
+    );
+    return '$count x $width $_temp0';
+  }
+
+  @override
+  String packetsHeard_idBytes(int width) {
+    return '${width}bajtová ID';
+  }
+
+  @override
+  String get packetsHeard_decrypted => 'dešifrováno';
+
+  @override
+  String get packetsHeard_signatureValid => 'Odpovídá klíči';
+
+  @override
+  String get packetsHeard_sinceAny => 'Kdykoli';
+
+  @override
+  String get packetsHeard_copyAll => 'Kopírovat vše';
+
+  @override
+  String packetsHeard_copyValue(String name) {
+    return 'Kopírovat: $name';
+  }
+
+  @override
+  String packetsHeard_valueCopied(String name) {
+    return 'Zkopírováno: $name';
+  }
+
+  @override
+  String get packetsHeard_bytesCopied => 'Bajty paketu zkopírovány';
+
+  @override
+  String get packetsHeard_openContact => 'Otevřít kontakt';
+
+  @override
+  String get packetsHeard_viewPath => 'Zobrazit cestu';
 }

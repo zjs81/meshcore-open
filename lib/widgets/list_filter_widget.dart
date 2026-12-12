@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
+import '../theme/mesh_theme.dart';
 import '../utils/contact_search.dart';
 
 class SortFilterMenuOption<T> {
@@ -27,20 +28,26 @@ class SortFilterMenu<T> extends StatelessWidget {
   final String tooltip;
   final Widget icon;
 
+  /// Shown in place of [icon], such as a "Sort: Packets" label.
+  final Widget? child;
+
   const SortFilterMenu({
     super.key,
     required this.sections,
     required this.onSelected,
     required this.tooltip,
     this.icon = const Icon(Icons.filter_list_outlined),
+    this.child,
   });
 
   @override
   Widget build(BuildContext context) {
-    return PopupMenuButton<T>(
-      icon: icon,
+    final menu = PopupMenuButton<T>(
+      icon: child == null ? icon : null,
       tooltip: tooltip,
       onSelected: onSelected,
+      borderRadius: BorderRadius.circular(MeshRadii.pill),
+      child: child,
       itemBuilder: (context) {
         final theme = Theme.of(context);
         final labelStyle = theme.textTheme.labelSmall?.copyWith(
@@ -84,6 +91,10 @@ class SortFilterMenu<T> extends StatelessWidget {
         return entries;
       },
     );
+    // Its own node, so a label beside it isn't read as part of the button.
+    return child == null
+        ? menu
+        : Semantics(container: true, button: true, child: menu);
   }
 }
 

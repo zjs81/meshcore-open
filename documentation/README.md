@@ -25,7 +25,7 @@ MeshCore Open is an open-source Flutter client for MeshCore LoRa mesh networking
 12. [BLE Protocol & Data Layer](ble-protocol.md) - Technical reference for the communication protocol and data architecture
 13. [Regions](regions.md) - App and radio default regions, unscoped sends, message labels, and reply regions
 14. [Image Messages](image-messages.md) - Model setup, mesh image sending, recovery, and reconstruction
-15. [Companion Radio Statistics](radio-statistics.md) - Noise, signal metrics, and airtime
+15. [Companion Radio Statistics](radio-statistics.md) - Noise, signal metrics, airtime, and the packets and repeaters heard
 16. [Troubleshooting](troubleshooting.md) - BLE, USB, browser, and firmware issues
 17. [Review Mode](review-mode.md) - Simulated radio and reviewer instructions for Google Play and App Store review
 18. [Network Map](network-map.md) - Online repeater map, adding and managing repeaters from it, opt-in uploads, and hiding a repeater
