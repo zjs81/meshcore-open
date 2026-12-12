@@ -673,7 +673,10 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
         StatTile(
           icon: Icons.noise_aware,
           label: l10n.deviceInfo_noiseFloor,
-          value: l10n.deviceInfo_dbm(stats.noiseFloorDbm),
+          value: switch (stats.measuredNoiseFloorDbm) {
+            final noise? => l10n.deviceInfo_dbm(noise),
+            null => l10n.common_notAvailable,
+          },
           onTap: () => pushCompanionRadioStatsScreen(context),
           hint: l10n.radioStats_settingsTile,
         ),
@@ -1097,10 +1100,9 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
         l10n.deviceInfo_receive,
         compactDuration(l10n, Duration(seconds: stats.rxAirSecs)),
       );
-      line(
-        l10n.deviceInfo_noiseFloor,
-        l10n.deviceInfo_dbm(stats.noiseFloorDbm),
-      );
+      if (stats.measuredNoiseFloorDbm case final noise?) {
+        line(l10n.deviceInfo_noiseFloor, l10n.deviceInfo_dbm(noise));
+      }
       line(l10n.deviceInfo_lastRssi, l10n.deviceInfo_dbm(stats.lastRssiDbm));
       line(
         l10n.deviceInfo_lastSnr,

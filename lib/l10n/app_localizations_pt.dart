@@ -6222,44 +6222,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get radioStats_sectionAirtime => 'Tempo de transmissão';
 
   @override
-  String get radioStats_notConnected =>
-      'Conecte-se a um dispositivo para visualizar estatísticas de rádio.';
+  String get radioStats_sectionRepeaters => 'Repetidores vistos';
 
   @override
   String get radioStats_firmwareTooOld =>
-      'As estatísticas de rádio exigem o firmware v8 ou uma versão mais recente.';
+      'As estatísticas de rádio exigem o firmware v1.11 ou uma versão mais recente.';
 
   @override
   String get radioStats_waiting => 'Aguardando dados…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return 'Nível de ruído: $noiseDbm dBm';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return 'Último RSSI: $rssiDbm dBm';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return 'Último SNR: $snr dB';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'Tempo de transmissão da TX (total): $seconds s';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'Tempo de uso do RX (total): $seconds s';
-  }
-
-  @override
-  String get radioStats_chartCaption =>
-      'Nível de ruído (dBm) em amostras recentes.';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -6273,7 +6243,102 @@ class AppLocalizationsPt extends AppLocalizations {
   String get radioStats_settingsTile => 'Estatísticas de rádio';
 
   @override
+  String get radioStats_settingsSummary =>
+      'Sinal, pacotes, repetidores e tempo de transmissão';
+
+  @override
+  String get radioStats_noReply =>
+      'O rádio ainda não respondeu. As estatísticas de rádio exigem o firmware companion v1.11 ou mais recente';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'Nível de ruído e pacotes que seu rádio ouviu, $span';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'Nível de ruído e RSSI dos pacotes, $span';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'Nível de ruído de $min a $max dBm';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'RSSI dos pacotes de $min a $max dBm';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'Nível de ruído';
+
+  @override
+  String get radioStats_legendPackets => 'RSSI dos pacotes';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '${minutes}min';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get radioStats_axisNow => 'agora';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => 'pacotes por minuto';
+
+  @override
+  String get radioStats_axisSecondsPerMinute => 'segundos no ar por minuto';
+
+  @override
+  String get radioStats_sectionPackets => 'Pacotes recentes';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'Pacotes que seu rádio ouviu, $span';
+  }
+
+  @override
+  String get radioStats_lastPacket => 'Último pacote';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return 'há ${seconds}s';
+  }
+
+  @override
+  String get radioStats_heard => 'Ouvidos';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes min';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return 'Pacotes ouvidos por minuto, $span';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return 'Máximo em um minuto: $count';
+  }
+
+  @override
   String get radioStats_noRepeaters => 'Nenhum nos últimos 30 minutos';
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return 'Nenhum nos últimos $minutes min';
+  }
 
   @override
   String radioStats_packetCount(int count) {
@@ -6292,6 +6357,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get repeatersHeard_title => 'Repetidores ouvidos';
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'Repetidores que seu rádio ouviu, $span';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString mais';
+  }
 
   @override
   String get repeatersHeard_info =>
@@ -6390,8 +6469,53 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get radioStats_settingsSubtitle =>
-      'Nível de ruído, RSSI, SNR e tempo de transmissão';
+  String get radioStats_timeOnAir => 'Tempo no ar';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return 'média em $minutes min';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => 'média, desde o início';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'Tempo que seu rádio passou enviando e recebendo, $span';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart =>
+      'Tempo de transmissão desde o início';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return 'Totais desde que seu rádio iniciou, há $duration';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return 'últimos $minutes min';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return 'últimos $seconds s';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'Os dados são mais detalhados com esta janela aberta (lidos a cada 1s em vez de 30s em segundo plano)';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return 'Segundos no ar por minuto, $span';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return 'Transmissão $tx s, recepção $rx s';
+  }
 
   @override
   String get translation_title => 'Tradução';
@@ -10355,6 +10479,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String packetsHeard_signalValue(String snr, int rssi) {
     return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'nível de ruído ${dbm}dBm';
   }
 
   @override
@@ -16723,44 +16852,14 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get radioStats_sectionAirtime => 'Airtime';
 
   @override
-  String get radioStats_notConnected =>
-      'Ligue a um dispositivo para ver as estatísticas do rádio.';
+  String get radioStats_sectionRepeaters => 'Repetidores vistos';
 
   @override
   String get radioStats_firmwareTooOld =>
-      'As estatísticas do rádio requerem firmware companion v8 ou superior.';
+      'As estatísticas do rádio requerem firmware companion v1.11 ou superior.';
 
   @override
   String get radioStats_waiting => 'A aguardar dados…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return 'Ruído de fundo: $noiseDbm dBm';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return 'Último RSSI: $rssiDbm dBm';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return 'Último SNR: $snr dB';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'Airtime TX (total): $seconds s';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'Airtime RX (total): $seconds s';
-  }
-
-  @override
-  String get radioStats_chartCaption =>
-      'Ruído de fundo (dBm) nas amostras recentes.';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -16774,7 +16873,102 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get radioStats_settingsTile => 'Estatísticas do rádio';
 
   @override
+  String get radioStats_settingsSummary =>
+      'Sinal, pacotes, repetidores e airtime';
+
+  @override
+  String get radioStats_noReply =>
+      'O rádio ainda não respondeu. As estatísticas do rádio requerem firmware companion v1.11 ou superior';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'Ruído de fundo e pacotes que o seu rádio ouviu, $span';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'Ruído de fundo e RSSI dos pacotes, $span';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'Ruído de fundo de $min a $max dBm';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'RSSI dos pacotes de $min a $max dBm';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'Ruído de fundo';
+
+  @override
+  String get radioStats_legendPackets => 'RSSI dos pacotes';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '${minutes}min';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get radioStats_axisNow => 'agora';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => 'pacotes por minuto';
+
+  @override
+  String get radioStats_axisSecondsPerMinute => 'segundos no ar por minuto';
+
+  @override
+  String get radioStats_sectionPackets => 'Pacotes recentes';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'Pacotes que o seu rádio ouviu, $span';
+  }
+
+  @override
+  String get radioStats_lastPacket => 'Último pacote';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return 'há ${seconds}s';
+  }
+
+  @override
+  String get radioStats_heard => 'Ouvidos';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes min';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return 'Pacotes ouvidos por minuto, $span';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return 'Máximo num minuto: $count';
+  }
+
+  @override
   String get radioStats_noRepeaters => 'Nenhum nos últimos 30 minutos';
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return 'Nenhum nos últimos $minutes min';
+  }
 
   @override
   String radioStats_packetCount(int count) {
@@ -16793,6 +16987,20 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get repeatersHeard_title => 'Repetidores ouvidos';
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'Repetidores que o seu rádio ouviu, $span';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString mais';
+  }
 
   @override
   String get repeatersHeard_info =>
@@ -16891,8 +17099,52 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   }
 
   @override
-  String get radioStats_settingsSubtitle =>
-      'Ruído de fundo, RSSI, SNR e airtime';
+  String get radioStats_timeOnAir => 'Tempo no ar';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return 'média em $minutes min';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => 'média, desde o arranque';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'Tempo que o seu rádio passou a enviar e a receber, $span';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => 'Airtime desde o arranque';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return 'Totais desde que o seu rádio arrancou, há $duration';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return 'últimos $minutes min';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return 'últimos $seconds s';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'Os dados são mais detalhados com esta janela aberta (lidos a cada 1s em vez de 30s em segundo plano)';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return 'Segundos no ar por minuto, $span';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return 'Transmissão $tx s, receção $rx s';
+  }
 
   @override
   String get translation_title => 'Tradução';
@@ -20836,6 +21088,11 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String packetsHeard_signalValue(String snr, int rssi) {
     return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'ruído de fundo ${dbm}dBm';
   }
 
   @override

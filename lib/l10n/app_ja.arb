@@ -2299,50 +2299,8 @@
   "appSettings_languageKo": "韓国語",
   "radioStats_tooltip": "ラジオおよびメッシュに関する統計",
   "radioStats_screenTitle": "ラジオの統計",
-  "radioStats_notConnected": "ラジオの統計情報を表示するために、デバイスに接続してください。",
-  "radioStats_firmwareTooOld": "ラジオの統計機能を使用するには、v8またはそれ以降のファームウェアが必要です。",
+  "radioStats_firmwareTooOld": "ラジオの統計機能を使用するには、v1.11またはそれ以降のファームウェアが必要です。",
   "radioStats_waiting": "データ待ち…",
-  "radioStats_noiseFloor": "ノイズレベル: {noiseDbm} dBm",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastRssi": "最後のRSSI: {rssiDbm} dBm",
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastSnr": "最終SNR: {snr} dB",
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "radioStats_txAir": "TX 放送時間（合計）：{seconds} 秒",
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_rxAir": "RX 放送時間（合計）：{seconds} 秒",
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_chartCaption": "最近のサンプルのノイズレベル（dBm）。",
   "radioStats_stripNoise": "ノイズレベル: {noiseDbm} dBm",
   "@radioStats_stripNoise": {
     "placeholders": {
@@ -2353,7 +2311,6 @@
   },
   "radioStats_stripWaiting": "ラジオの統計情報を取得中…",
   "radioStats_settingsTile": "ラジオの統計",
-  "radioStats_settingsSubtitle": "ノイズレベル、RSSI、SNR、および通信時間",
   "settings_privacy": "プライバシー設定",
   "settings_privacySubtitle": "共有する情報の内容を管理する",
   "settings_denyAll": "すべてを否定",
@@ -3220,9 +3177,35 @@
   "notification_replyAppNotRunning": "MeshCore Open が起動していません。起動してから、もう一度返信を送信してください。",
   "radioStats_sectionSignal": "信号",
   "radioStats_sectionAirtime": "放送時間",
+  "radioStats_sectionRepeaters": "検出されたリピータ",
+  "radioStats_settingsSummary": "信号、パケット、リピータ、放送時間",
+  "radioStats_noReply": "ラジオからまだ応答がありません。ラジオの統計にはコンパニオンファームウェア v1.11 以降が必要です",
+  "radioStats_signalDescription": "ノイズレベルとラジオが受信したパケット（{span}）",
+  "radioStats_signalChart": "ノイズレベルとパケット RSSI（{span}）",
+  "radioStats_noiseRange": "ノイズレベル {min}～{max} dBm",
+  "radioStats_rssiRange": "パケット RSSI {min}～{max} dBm",
+  "radioStats_legendNoise": "ノイズレベル",
+  "radioStats_legendPackets": "パケット RSSI",
+  "radioStats_axisMinutes": "{minutes}分",
+  "radioStats_axisSeconds": "{seconds}秒",
+  "radioStats_axisNow": "現在",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "1分あたりのパケット数",
+  "radioStats_axisSecondsPerMinute": "1分あたりの放送時間（秒）",
+  "radioStats_sectionPackets": "最近のパケット",
+  "radioStats_packetsDescription": "ラジオが受信したパケット（{span}）",
+  "radioStats_lastPacket": "最終パケット",
+  "radioStats_secondsAgo": "{seconds}秒前",
+  "radioStats_heard": "受信",
+  "radioStats_perMinutes": "/ {minutes}分",
+  "radioStats_packetsChart": "1分ごとの受信パケット数（{span}）",
+  "radioStats_mostInMinute": "1分間の最大: {count}",
   "radioStats_noRepeaters": "直近30分間はなし",
+  "radioStats_noRepeatersIn": "直近{minutes}分間はなし",
   "radioStats_packetCount": "{count, plural, other{{count}パケット}}",
   "repeatersHeard_title": "受信したリピータ",
+  "radioStats_repeatersDescription": "ラジオが受信したリピータ（{span}）",
+  "radioStats_moreRepeaters": "+{count}件",
   "repeatersHeard_info": "直近30分間にラジオが受信したリピータ（アドバート、フラッドパケット、スキャン応答）",
   "repeatersHeard_listTitle": "リピータ（{count}）",
   "repeatersHeard_sortButton": "並び替え: {order}",
@@ -3239,6 +3222,17 @@
   "repeatersHeard_sortPackets": "パケット",
   "repeatersHeard_sortLastHeard": "最終受信",
   "repeatersHeard_shareBelow": "<{percent}",
+  "radioStats_timeOnAir": "放送時間",
+  "radioStats_averageOver": "{minutes}分間の平均",
+  "radioStats_averageSinceStart": "起動以降の平均",
+  "radioStats_airtimeDescription": "ラジオが送受信に費やした時間（{span}）",
+  "radioStats_sectionSinceStart": "起動以降の放送時間",
+  "radioStats_sinceStartDescription": "{duration}前のラジオ起動以降の合計",
+  "radioStats_lastMinutes": "直近{minutes}分",
+  "radioStats_lastSeconds": "直近{seconds}秒",
+  "radioStats_accuracyNote": "この画面を開いている間はデータが最も詳細になります（バックグラウンドの30秒ごとではなく1秒ごとに読み取り）",
+  "radioStats_airtimeChart": "1分ごとの放送秒数（{span}）",
+  "radioStats_airtimeTotals": "送信 {tx}秒、受信 {rx}秒",
   "imageSend_lossyNote": "約 {bytes} バイトに圧縮されます。受信側のモデルが復元するため、細部は異なります。",
   "@imageSend_lossyNote": {
     "placeholders": {
@@ -4895,6 +4889,7 @@
   "packetsHeard_allRegions": "全地域",
   "packetsHeard_signal": "信号",
   "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_noiseFloor": "ノイズレベル {dbm}dBm",
   "packetsHeard_firstHeard": "初回受信",
   "packetsHeard_sentAt": "送信時刻",
   "packetsHeard_compression": "圧縮",

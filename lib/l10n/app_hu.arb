@@ -2290,50 +2290,8 @@
   "appSettings_languageKo": "koreai",
   "radioStats_tooltip": "Rádió és mesh statisztika",
   "radioStats_screenTitle": "Rádió statisztika",
-  "radioStats_notConnected": "Csatlakozzon egy eszközhöz a rádióstatisztikák megtekintéséhez.",
-  "radioStats_firmwareTooOld": "A rádióstatisztikákhoz v8-as vagy újabb firmware szükséges.",
+  "radioStats_firmwareTooOld": "A rádióstatisztikákhoz v1.11-es vagy újabb firmware szükséges.",
   "radioStats_waiting": "Várakozás az adatokra…",
-  "radioStats_noiseFloor": "Zajszint: {noiseDbm} dBm",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastRssi": "Utolsó RSSI: {rssiDbm} dBm",
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastSnr": "Utolsó SNR: {snr} dB",
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "radioStats_txAir": "TX műsoridő (összesen): {seconds} s",
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_rxAir": "RX műsoridő (összesen): {seconds} s",
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_chartCaption": "Zajszint (dBm) a legutóbbi mintákhoz képest.",
   "radioStats_stripNoise": "Zajszint: {noiseDbm} dBm",
   "@radioStats_stripNoise": {
     "placeholders": {
@@ -2344,9 +2302,34 @@
   },
   "radioStats_stripWaiting": "Rádióstatisztikák lekérése…",
   "radioStats_settingsTile": "Rádió statisztika",
+  "radioStats_settingsSummary": "Jel, csomagok, átjátszók és adásidő",
+  "radioStats_noReply": "Még nincs válasz a rádiótól. A Rádió statisztikához v1.11-es vagy újabb companion firmware szükséges",
+  "radioStats_signalDescription": "Zajszint és a rádió által hallott csomagok, {span}",
+  "radioStats_signalChart": "Zajszint és csomag-RSSI, {span}",
+  "radioStats_noiseRange": "Zajszint {min} és {max} dBm között",
+  "radioStats_rssiRange": "Csomag-RSSI {min} és {max} dBm között",
+  "radioStats_legendNoise": "Zajszint",
+  "radioStats_legendPackets": "Csomag-RSSI",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "most",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "csomag percenként",
+  "radioStats_axisSecondsPerMinute": "adásban töltött másodperc percenként",
+  "radioStats_sectionPackets": "Legutóbbi csomagok",
+  "radioStats_packetsDescription": "A rádió által hallott csomagok, {span}",
+  "radioStats_lastPacket": "Utolsó csomag",
+  "radioStats_secondsAgo": "{seconds} mp-e",
+  "radioStats_heard": "Hallott",
+  "radioStats_perMinutes": "/ {minutes}\u00a0perc",
+  "radioStats_packetsChart": "Percenként hallott csomagok, {span}",
+  "radioStats_mostInMinute": "Legtöbb egy perc alatt: {count}",
   "radioStats_noRepeaters": "Egy sem az elmúlt 30 percben",
+  "radioStats_noRepeatersIn": "Egy sem az elmúlt {minutes}\u00a0percben",
   "radioStats_packetCount": "{count, plural, =1{1 csomag} other{{count} csomag}}",
   "repeatersHeard_title": "Hallott átjátszók",
+  "radioStats_repeatersDescription": "A rádió által hallott átjátszók, {span}",
+  "radioStats_moreRepeaters": "+{count} további",
   "repeatersHeard_info": "A rádió által az elmúlt 30 percben hallott átjátszók (hirdetések, flood csomagok és keresési válaszok)",
   "repeatersHeard_listTitle": "Átjátszók ({count})",
   "repeatersHeard_sortButton": "Rendezés: {order}",
@@ -2363,7 +2346,17 @@
   "repeatersHeard_sortPackets": "Csomagok",
   "repeatersHeard_sortLastHeard": "Utoljára hallva",
   "repeatersHeard_shareBelow": "<{percent}",
-  "radioStats_settingsSubtitle": "Zajszint, RSSI, SNR és műsoridő",
+  "radioStats_timeOnAir": "Adásidő",
+  "radioStats_averageOver": "{minutes}\u00a0perces átlag",
+  "radioStats_averageSinceStart": "átlag, indulás óta",
+  "radioStats_airtimeDescription": "A rádió adással és vétellel töltött ideje, {span}",
+  "radioStats_sectionSinceStart": "Adásidő indulás óta",
+  "radioStats_sinceStartDescription": "Összesítés a rádió indulása óta ({duration} ezelőtt)",
+  "radioStats_lastMinutes": "utolsó {minutes}\u00a0perc",
+  "radioStats_lastSeconds": "utolsó {seconds}\u00a0mp",
+  "radioStats_accuracyNote": "Az adatok akkor a legrészletesebbek, ha ez az ablak nyitva van (1 mp-enként olvas, háttérben 30 mp-enként)",
+  "radioStats_airtimeChart": "Percenként adásban töltött másodpercek, {span}",
+  "radioStats_airtimeTotals": "Adás {tx} s, vétel {rx} s",
   "settings_denyAll": "Mindent tagadni",
   "settings_privacySettingsDescription": "Válassza ki, hogy eszköze milyen információkat ossza meg másokkal.",
   "settings_privacySubtitle": "Szabályozza, hogy milyen információkat osztanak meg",
@@ -3259,6 +3252,7 @@
   "snrIndicator_unknownRepeaterHint": "Ez az átjátszó még nincs a névjegyeid között. A neve, helye és beállításai akkor jelennek meg, amikor a rádiód megkapja a hirdetését.",
   "radioStats_sectionSignal": "Jel",
   "radioStats_sectionAirtime": "Műsoridő",
+  "radioStats_sectionRepeaters": "Látott átjátszók",
   "imageSend_lossyNote": "Tömörítve körülbelül {bytes} bájtra. A címzett modellje rekonstruálja, így a részletek eltérnek.",
   "@imageSend_lossyNote": {
     "placeholders": {
@@ -4624,6 +4618,7 @@
   "packetsHeard_allRegions": "minden régió",
   "packetsHeard_signal": "Jel",
   "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_noiseFloor": "zajszint {dbm}dBm",
   "packetsHeard_firstHeard": "Először hallva",
   "packetsHeard_sentAt": "Küldés ideje",
   "packetsHeard_compression": "Tömörítés",

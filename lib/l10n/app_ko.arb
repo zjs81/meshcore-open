@@ -2204,50 +2204,8 @@
   "appSettings_languageKo": "한국어",
   "radioStats_tooltip": "라디오 및 메시 통계",
   "radioStats_screenTitle": "라디오 통계",
-  "radioStats_notConnected": "라디오 통계를 확인하기 위해 장치에 연결합니다.",
-  "radioStats_firmwareTooOld": "무선 통계 기능을 사용하려면 v8 또는 그 이상의 호환 펌웨어가 필요합니다.",
+  "radioStats_firmwareTooOld": "무선 통계 기능을 사용하려면 v1.11 또는 그 이상의 호환 펌웨어가 필요합니다.",
   "radioStats_waiting": "데이터를 기다리는 중…",
-  "radioStats_noiseFloor": "잡음 수준: {noiseDbm} dBm",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastRssi": "마지막 RSSI: {rssiDbm} dBm",
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastSnr": "마지막 SNR: {snr} dB",
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "radioStats_txAir": "TX 방송 시간 (총): {seconds} 초",
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_rxAir": "RX 사용 시간 (총): {seconds} 초",
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_chartCaption": "최근 샘플의 잡음 수준 (dBm)",
   "radioStats_stripNoise": "잡음 수준: {noiseDbm} dBm",
   "@radioStats_stripNoise": {
     "placeholders": {
@@ -2258,7 +2216,6 @@
   },
   "radioStats_stripWaiting": "라디오 통계 가져오기…",
   "radioStats_settingsTile": "라디오 통계",
-  "radioStats_settingsSubtitle": "잡음 수준, RSSI, 신호 대 잡음비, 통신 시간",
   "settings_privacy": "개인 정보 설정",
   "settings_privacySubtitle": "어떤 정보를 공유할지 통제하세요",
   "settings_privacySettingsDescription": "어떤 정보를 기기가 다른 사람들과 공유할지 선택하세요.",
@@ -3220,9 +3177,35 @@
   "notification_replyAppNotRunning": "MeshCore Open이 실행 중이 아닙니다. 앱을 연 뒤 답장을 다시 보내세요.",
   "radioStats_sectionSignal": "신호",
   "radioStats_sectionAirtime": "방송 시간",
+  "radioStats_sectionRepeaters": "감지된 리피터",
+  "radioStats_settingsSummary": "신호, 패킷, 리피터, 방송 시간",
+  "radioStats_noReply": "아직 라디오 응답이 없습니다. 라디오 통계에는 컴패니언 펌웨어 v1.11 이상이 필요합니다",
+  "radioStats_signalDescription": "잡음 수준 및 라디오가 수신한 패킷 ({span})",
+  "radioStats_signalChart": "잡음 수준 및 패킷 RSSI ({span})",
+  "radioStats_noiseRange": "잡음 수준 {min}~{max} dBm",
+  "radioStats_rssiRange": "패킷 RSSI {min}~{max} dBm",
+  "radioStats_legendNoise": "잡음 수준",
+  "radioStats_legendPackets": "패킷 RSSI",
+  "radioStats_axisMinutes": "{minutes}분",
+  "radioStats_axisSeconds": "{seconds}초",
+  "radioStats_axisNow": "현재",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "분당 패킷 수",
+  "radioStats_axisSecondsPerMinute": "분당 방송 시간(초)",
+  "radioStats_sectionPackets": "최근 패킷",
+  "radioStats_packetsDescription": "라디오가 수신한 패킷 ({span})",
+  "radioStats_lastPacket": "마지막 패킷",
+  "radioStats_secondsAgo": "{seconds}초 전",
+  "radioStats_heard": "수신",
+  "radioStats_perMinutes": "/ {minutes}분",
+  "radioStats_packetsChart": "분당 수신 패킷 수 ({span})",
+  "radioStats_mostInMinute": "1분 최대: {count}",
   "radioStats_noRepeaters": "최근 30분 동안 없음",
+  "radioStats_noRepeatersIn": "최근 {minutes}분 동안 없음",
   "radioStats_packetCount": "{count, plural, other{패킷 {count}개}}",
   "repeatersHeard_title": "수신한 리피터",
+  "radioStats_repeatersDescription": "라디오가 수신한 리피터 ({span})",
+  "radioStats_moreRepeaters": "+{count}개",
   "repeatersHeard_info": "최근 30분 동안 라디오가 수신한 리피터 (어드버트, 플러딩 패킷, 스캔 응답)",
   "repeatersHeard_listTitle": "리피터 ({count})",
   "repeatersHeard_sortButton": "정렬: {order}",
@@ -3239,6 +3222,17 @@
   "repeatersHeard_sortPackets": "패킷",
   "repeatersHeard_sortLastHeard": "마지막 수신",
   "repeatersHeard_shareBelow": "<{percent}",
+  "radioStats_timeOnAir": "방송 시간",
+  "radioStats_averageOver": "{minutes}분 평균",
+  "radioStats_averageSinceStart": "시작 이후 평균",
+  "radioStats_airtimeDescription": "라디오가 송수신에 사용한 시간 ({span})",
+  "radioStats_sectionSinceStart": "시작 이후 방송 시간",
+  "radioStats_sinceStartDescription": "{duration} 전 라디오 시작 이후 합계",
+  "radioStats_lastMinutes": "최근 {minutes}분",
+  "radioStats_lastSeconds": "최근 {seconds}초",
+  "radioStats_accuracyNote": "이 화면이 열려 있을 때 데이터가 가장 자세합니다 (백그라운드의 30초 대신 1초마다 읽음)",
+  "radioStats_airtimeChart": "분당 방송 시간(초), {span}",
+  "radioStats_airtimeTotals": "송신 {tx}초, 수신 {rx}초",
   "imageSend_lossyNote": "약 {bytes}바이트로 압축됩니다. 수신 측 모델이 복원하므로 세부 내용이 달라집니다.",
   "@imageSend_lossyNote": {
     "placeholders": {
@@ -4895,6 +4889,7 @@
   "packetsHeard_allRegions": "모든 지역",
   "packetsHeard_signal": "신호",
   "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_noiseFloor": "잡음 수준 {dbm}dBm",
   "packetsHeard_firstHeard": "첫 수신",
   "packetsHeard_sentAt": "보낸 시간",
   "packetsHeard_compression": "압축",

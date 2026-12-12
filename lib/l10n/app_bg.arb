@@ -2267,41 +2267,6 @@
   "settings_telemetryModeUpdated": "Режим на телеметрията е обновен",
   "map_showOverlaps": "Покриване на ключа на повтаряча",
   "map_runTraceWithReturnPath": "Върни се по същия път.",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "@radioStats_stripNoise": {
     "placeholders": {
       "noiseDbm": {
@@ -2319,19 +2284,11 @@
   "appSettings_languageKo": "Корейски",
   "radioStats_tooltip": "Статистика за радио и мрежа",
   "radioStats_screenTitle": "Статистически данни за радиопредаванията",
-  "radioStats_notConnected": "Свържете се с устройство, за да видите статистически данни за радиопредаване.",
-  "radioStats_firmwareTooOld": "Статистиката на радиостанцията изисква съвместимо софтуерно решение версия 8 или по-нова.",
+  "radioStats_firmwareTooOld": "Статистиката на радиостанцията изисква съвместимо софтуерно решение версия 1.11 или по-нова.",
   "radioStats_waiting": "Изчакване на данни…",
-  "radioStats_noiseFloor": "Ниво на шума: {noiseDbm} dBm",
-  "radioStats_lastRssi": "Последен RSSI: {rssiDbm} dBm",
-  "radioStats_lastSnr": "Последна стойност на SNR: {snr} dB",
-  "radioStats_txAir": "Време на въздух (общо): {seconds} секунди",
-  "radioStats_rxAir": "Общо време на използване на RX (в секунди): {seconds} с",
-  "radioStats_chartCaption": "Ниво на шума (dBm) за последните измервания.",
   "radioStats_stripNoise": "Ниво на шума: {noiseDbm} dBm",
   "radioStats_stripWaiting": "Извличане на данни за радиото…",
   "radioStats_settingsTile": "Статистически данни за радиостанции",
-  "radioStats_settingsSubtitle": "Ниво на шума, RSSI, SNR и време на пренос",
   "@translation_downloadFailed": {
     "placeholders": {
       "error": {
@@ -3201,9 +3158,35 @@
   "snrIndicator_unknownRepeaterHint": "Този повторител още не е във вашите контакти. Името, местоположението и опциите му се появяват, когато радиото ви получи неговия advert.",
   "radioStats_sectionSignal": "Сигнал",
   "radioStats_sectionAirtime": "Време на излъчване",
+  "radioStats_sectionRepeaters": "Видени повторители",
+  "radioStats_settingsSummary": "Сигнал, пакети, повторители и ефирно време",
+  "radioStats_noReply": "Още няма отговор от радиото. Статистиката изисква companion фърмуер v1.11 или по-нов",
+  "radioStats_signalDescription": "Ниво на шума и пакетите, чути от радиото ви, {span}",
+  "radioStats_signalChart": "Ниво на шума и RSSI на пакетите, {span}",
+  "radioStats_noiseRange": "Ниво на шума от {min} до {max} dBm",
+  "radioStats_rssiRange": "RSSI на пакетите от {min} до {max} dBm",
+  "radioStats_legendNoise": "Ниво на шума",
+  "radioStats_legendPackets": "RSSI на пакетите",
+  "radioStats_axisMinutes": "{minutes}мин",
+  "radioStats_axisSeconds": "{seconds}с",
+  "radioStats_axisNow": "сега",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "пакети в минута",
+  "radioStats_axisSecondsPerMinute": "секунди в ефир в минута",
+  "radioStats_sectionPackets": "Последни пакети",
+  "radioStats_packetsDescription": "Пакети, чути от радиото ви, {span}",
+  "radioStats_lastPacket": "Последен пакет",
+  "radioStats_secondsAgo": "преди {seconds}с",
+  "radioStats_heard": "Чути",
+  "radioStats_perMinutes": "/ {minutes} мин",
+  "radioStats_packetsChart": "Чути пакети всяка минута, {span}",
+  "radioStats_mostInMinute": "Най-много за минута: {count}",
   "radioStats_noRepeaters": "Няма през последните 30 минути",
+  "radioStats_noRepeatersIn": "Няма през последните {minutes} мин",
   "radioStats_packetCount": "{count, plural, =1{1 пакет} other{{count} пакета}}",
   "repeatersHeard_title": "Чути повторители",
+  "radioStats_repeatersDescription": "Повторители, чути от радиото ви, {span}",
+  "radioStats_moreRepeaters": "+{count} още",
   "repeatersHeard_info": "Повторители, чути от радиото ви през последните 30 минути (обяви, Flood пакети и отговори на сканиране)",
   "repeatersHeard_listTitle": "Повторители ({count})",
   "repeatersHeard_sortButton": "Сортиране: {order}",
@@ -3220,6 +3203,17 @@
   "repeatersHeard_sortPackets": "Пакети",
   "repeatersHeard_sortLastHeard": "Последно чут",
   "repeatersHeard_shareBelow": "<{percent}",
+  "radioStats_timeOnAir": "Време в ефир",
+  "radioStats_averageOver": "средно за {minutes} мин",
+  "radioStats_averageSinceStart": "средно, от старта",
+  "radioStats_airtimeDescription": "Време, в което радиото ви предава и приема, {span}",
+  "radioStats_sectionSinceStart": "Ефирно време от старта",
+  "radioStats_sinceStartDescription": "Общо от старта на радиото ви преди {duration}",
+  "radioStats_lastMinutes": "последните {minutes} мин",
+  "radioStats_lastSeconds": "последните {seconds} с",
+  "radioStats_accuracyNote": "Данните са най-подробни, докато този прозорец е отворен (четене на всяка 1с вместо на 30с във фонов режим)",
+  "radioStats_airtimeChart": "Секунди в ефир всяка минута, {span}",
+  "radioStats_airtimeTotals": "Предаване {tx} с, приемане {rx} с",
   "imageSend_lossyNote": "Компресирано до около {bytes} байта. Моделът на получателя възстановява изображението, затова детайлите ще се различават.",
   "@imageSend_lossyNote": {
     "placeholders": {
@@ -4523,6 +4517,7 @@
   "packetsHeard_allRegions": "всички региони",
   "packetsHeard_signal": "Сигнал",
   "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_noiseFloor": "ниво на шума {dbm}dBm",
   "packetsHeard_firstHeard": "Първо чут",
   "packetsHeard_sentAt": "Изпратено в",
   "packetsHeard_compression": "Компресия",

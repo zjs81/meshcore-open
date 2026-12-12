@@ -3486,53 +3486,12 @@
   "appSettings_languageJa": "Japanese",
   "appSettings_languageKo": "Korean",
   "radioStats_tooltip": "Radio & mesh stats",
-  "radioStats_screenTitle": "Radio stats",
+  "radioStats_screenTitle": "Radio Stats",
   "radioStats_sectionSignal": "Signal",
   "radioStats_sectionAirtime": "Airtime",
-  "radioStats_notConnected": "Connect to a device to view radio statistics.",
-  "radioStats_firmwareTooOld": "Radio statistics require companion firmware v8 or newer.",
-  "radioStats_waiting": "Waiting for data…",
-  "radioStats_noiseFloor": "Noise floor: {noiseDbm} dBm",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastRssi": "Last RSSI: {rssiDbm} dBm",
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastSnr": "Last SNR: {snr} dB",
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "radioStats_txAir": "TX airtime (total): {seconds} s",
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_rxAir": "RX airtime (total): {seconds} s",
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_chartCaption": "Noise floor (dBm) over recent samples.",
+  "radioStats_sectionRepeaters": "Repeaters Seen",
+  "radioStats_firmwareTooOld": "Radio Stats needs companion firmware v1.11 or newer",
+  "radioStats_waiting": "Waiting for data",
   "radioStats_stripNoise": "Noise floor: {noiseDbm} dBm",
   "@radioStats_stripNoise": {
     "placeholders": {
@@ -3543,11 +3502,51 @@
   },
   "radioStats_stripWaiting": "Fetching radio stats…",
   "radioStats_settingsTile": "Radio Stats",
+  "radioStats_settingsSummary": "Signal, packets, repeaters, and airtime",
+  "@radioStats_settingsSummary": {"description": "Subtitle of the Radio Stats row in Settings"},
+  "radioStats_noReply": "No reply from the radio yet. Radio Stats needs companion firmware v1.11 or newer",
+  "radioStats_signalDescription": "Noise floor and the packets your radio heard, {span}",
+  "@radioStats_signalDescription": {"placeholders": {"span": {"type": "String"}}},
+  "radioStats_signalChart": "Noise floor and packet RSSI, {span}",
+  "@radioStats_signalChart": {"placeholders": {"span": {"type": "String"}}},
+  "radioStats_noiseRange": "Noise floor {min} to {max} dBm",
+  "@radioStats_noiseRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "radioStats_rssiRange": "Packet RSSI {min} to {max} dBm",
+  "@radioStats_rssiRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "radioStats_legendNoise": "Noise floor",
+  "radioStats_legendPackets": "Packet RSSI",
+  "radioStats_axisMinutes": "{minutes}min",
+  "@radioStats_axisMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "radioStats_axisSeconds": "{seconds}s",
+  "@radioStats_axisSeconds": {"placeholders": {"seconds": {"type": "int"}}},
+  "radioStats_axisNow": "now",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "packets per minute",
+  "radioStats_axisSecondsPerMinute": "seconds on air per minute",
+  "radioStats_sectionPackets": "Recent Packets",
+  "radioStats_packetsDescription": "Packets your radio heard, {span}",
+  "@radioStats_packetsDescription": {"placeholders": {"span": {"type": "String"}}},
+  "radioStats_lastPacket": "Last Packet",
+  "radioStats_secondsAgo": "{seconds}s ago",
+  "@radioStats_secondsAgo": {"placeholders": {"seconds": {"type": "int"}}},
+  "radioStats_heard": "Heard",
+  "radioStats_perMinutes": "/ {minutes}\u00a0min",
+  "@radioStats_perMinutes": {"description": "Keep the non-breaking space between the number and the unit", "placeholders": {"minutes": {"type": "int"}}},
+  "radioStats_packetsChart": "Packets heard each minute, {span}",
+  "@radioStats_packetsChart": {"placeholders": {"span": {"type": "String"}}},
+  "radioStats_mostInMinute": "Most in one minute: {count}",
+  "@radioStats_mostInMinute": {"placeholders": {"count": {"type": "int"}}},
   "radioStats_noRepeaters": "None in the last 30 minutes",
   "@radioStats_noRepeaters": {"description": "Empty repeater list on Repeaters Heard"},
+  "radioStats_noRepeatersIn": "None in the last {minutes}\u00a0min",
+  "@radioStats_noRepeatersIn": {"description": "Empty Repeaters Seen list on Radio Stats, for the same minutes as the section's description ('last 10 min'). Keep the non-breaking space between the number and the unit", "placeholders": {"minutes": {"type": "int"}}},
   "radioStats_packetCount": "{count, plural, =1{1 packet} other{{count} packets}}",
   "@radioStats_packetCount": {"placeholders": {"count": {"type": "int", "format": "decimalPattern"}}},
   "repeatersHeard_title": "Repeaters Heard",
+  "radioStats_repeatersDescription": "Repeaters your radio heard, {span}",
+  "@radioStats_repeatersDescription": {"placeholders": {"span": {"type": "String"}}},
+  "radioStats_moreRepeaters": "+{count} more",
+  "@radioStats_moreRepeaters": {"placeholders": {"count": {"type": "int", "format": "decimalPattern"}}},
   "repeatersHeard_info": "Repeaters your radio heard in the last 30 minutes (adverts, flood packets and scan answers)",
   "@repeatersHeard_info": {"description": "Info box on Repeaters Heard and in the signal icon popup; scan answers are replies to Scan for nearby nodes or Send Request"},
   "repeatersHeard_listTitle": "Repeaters ({count})",
@@ -3578,7 +3577,24 @@
   "repeatersHeard_sortLastHeard": "Last Heard",
   "repeatersHeard_shareBelow": "<{percent}",
   "@repeatersHeard_shareBelow": {"description": "A repeater's share of the packets when it is above 0 but under {percent}; {percent} is 0.1% formatted for the language", "placeholders": {"percent": {"type": "String"}}},
-  "radioStats_settingsSubtitle": "Noise floor, RSSI, SNR, and airtime",
+  "radioStats_timeOnAir": "Time on Air",
+  "radioStats_averageOver": "average over {minutes}\u00a0min",
+  "@radioStats_averageOver": {"description": "Unit under the Time on Air percentage: how many minutes the average is over, the same minutes as the Heard tile. Keep the non-breaking space between the number and the unit", "placeholders": {"minutes": {"type": "int"}}},
+  "radioStats_averageSinceStart": "average, since start",
+  "radioStats_airtimeDescription": "Time your radio spent sending and receiving, {span}",
+  "@radioStats_airtimeDescription": {"placeholders": {"span": {"type": "String"}}},
+  "radioStats_sectionSinceStart": "Airtime Since Start",
+  "radioStats_sinceStartDescription": "Totals since your radio started {duration} ago",
+  "@radioStats_sinceStartDescription": {"placeholders": {"duration": {"type": "String"}}},
+  "radioStats_lastMinutes": "last {minutes}\u00a0min",
+  "@radioStats_lastMinutes": {"description": "Keep the non-breaking space between the number and the unit", "placeholders": {"minutes": {"type": "int"}}},
+  "radioStats_lastSeconds": "last {seconds}\u00a0s",
+  "@radioStats_lastSeconds": {"description": "Keep the non-breaking space between the number and the unit", "placeholders": {"seconds": {"type": "int"}}},
+  "radioStats_accuracyNote": "Data is most detailed when this window is open (read every 1s instead of 30s in the background)",
+  "radioStats_airtimeChart": "Seconds on air each minute, {span}",
+  "@radioStats_airtimeChart": {"placeholders": {"span": {"type": "String"}}},
+  "radioStats_airtimeTotals": "Transmit {tx} s, receive {rx} s",
+  "@radioStats_airtimeTotals": {"placeholders": {"tx": {"type": "int"}, "rx": {"type": "int"}}},
   "translation_title": "Translation",
   "imageMessages_enableTitle": "Enable image messages",
   "imageMessages_enableSubtitle": "Send images over the mesh. Requires a one-time image model download.",
@@ -5963,6 +5979,8 @@
   "@packetsHeard_signal": {"description": "Detail label: SNR, RSSI and noise floor"},
   "packetsHeard_signalValue": "SNR {snr}dB \u00b7 RSSI {rssi}dBm",
   "@packetsHeard_signalValue": {"description": "SNR and RSSI of a packet, units without a space", "placeholders": {"snr": {"type": "String"}, "rssi": {"type": "int"}}},
+  "packetsHeard_noiseFloor": "noise floor {dbm}dBm",
+  "@packetsHeard_noiseFloor": {"description": "The noise floor when the packet was heard", "placeholders": {"dbm": {"type": "int"}}},
   "packetsHeard_firstHeard": "First Heard",
   "@packetsHeard_firstHeard": {"description": "Detail label of a later copy: when and through which repeater the first copy was heard"},
   "packetsHeard_sentAt": "Sent At",

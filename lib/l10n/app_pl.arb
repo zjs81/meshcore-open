@@ -2305,41 +2305,6 @@
   "settings_telemetryModeUpdated": "Tryb telemetryczny zaktualizowany",
   "map_showOverlaps": "Nakładające się klucze przekaźników",
   "map_runTraceWithReturnPath": "Wróć tą samą ścieżką",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "@radioStats_stripNoise": {
     "placeholders": {
       "noiseDbm": {
@@ -2357,21 +2322,39 @@
   "appSettings_languageKo": "Koreański",
   "radioStats_tooltip": "Statystyki dotyczące radia i siatki",
   "radioStats_screenTitle": "Statystyki radiowe",
-  "radioStats_notConnected": "Połącz się z urządzeniem, aby wyświetlić statystyki radiowe.",
-  "radioStats_firmwareTooOld": "Statystyki radiowe wymagają towarzyszącej oprogramowania w wersji 8 lub nowszej.",
+  "radioStats_firmwareTooOld": "Statystyki radiowe wymagają towarzyszącej oprogramowania w wersji 1.11 lub nowszej.",
   "radioStats_waiting": "Czekam na dane…",
-  "radioStats_noiseFloor": "Poziom szumów: {noiseDbm} dBm",
-  "radioStats_lastRssi": "Ostatni poziom RSSI: {rssiDbm} dBm",
-  "radioStats_lastSnr": "Ostatni poziom SNR: {snr} dB",
-  "radioStats_txAir": "Czas emisji w stacji TX (całkowity): {seconds} s",
-  "radioStats_rxAir": "Czas wykorzystania kanału RX (całkowity): {seconds} s",
-  "radioStats_chartCaption": "Poziom szumów (dBm) w ostatnich próbkach.",
   "radioStats_stripNoise": "Poziom szumów: {noiseDbm} dBm",
   "radioStats_stripWaiting": "Pobieranie danych dotyczących radia…",
   "radioStats_settingsTile": "Statystyki radiowe",
+  "radioStats_settingsSummary": "Sygnał, pakiety, przekaźniki i czas w eterze",
+  "radioStats_noReply": "Radio jeszcze nie odpowiedziało. Statystyki radiowe wymagają oprogramowania companion v1.11 lub nowszego",
+  "radioStats_signalDescription": "Poziom szumów i pakiety usłyszane przez radio, {span}",
+  "radioStats_signalChart": "Poziom szumów i RSSI pakietów, {span}",
+  "radioStats_noiseRange": "Poziom szumów od {min} do {max} dBm",
+  "radioStats_rssiRange": "RSSI pakietów od {min} do {max} dBm",
+  "radioStats_legendNoise": "Poziom szumów",
+  "radioStats_legendPackets": "RSSI pakietów",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "teraz",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "pakiety na minutę",
+  "radioStats_axisSecondsPerMinute": "sekundy w eterze na minutę",
+  "radioStats_sectionPackets": "Ostatnie pakiety",
+  "radioStats_packetsDescription": "Pakiety usłyszane przez radio, {span}",
+  "radioStats_lastPacket": "Ostatni pakiet",
+  "radioStats_secondsAgo": "{seconds}s temu",
+  "radioStats_heard": "Usłyszane",
+  "radioStats_perMinutes": "/ {minutes}\u00a0min",
+  "radioStats_packetsChart": "Pakiety usłyszane w każdej minucie, {span}",
+  "radioStats_mostInMinute": "Najwięcej w minucie: {count}",
   "radioStats_noRepeaters": "Brak w ciągu ostatnich 30 minut",
+  "radioStats_noRepeatersIn": "Brak w ciągu ostatnich {minutes}\u00a0min",
   "radioStats_packetCount": "{count, plural, =1{1 pakiet} few{{count} pakiety} many{{count} pakietów} other{{count} pakietu}}",
   "repeatersHeard_title": "Usłyszane przekaźniki",
+  "radioStats_repeatersDescription": "Przekaźniki usłyszane przez radio, {span}",
+  "radioStats_moreRepeaters": "+{count} więcej",
   "repeatersHeard_info": "Przekaźniki usłyszane przez radio w ciągu ostatnich 30 minut (ogłoszenia, pakiety flood i odpowiedzi na skanowanie)",
   "repeatersHeard_listTitle": "Przekaźniki ({count})",
   "repeatersHeard_sortButton": "Sortuj: {order}",
@@ -2388,7 +2371,17 @@
   "repeatersHeard_sortPackets": "Pakiety",
   "repeatersHeard_sortLastHeard": "Ostatnio usłyszane",
   "repeatersHeard_shareBelow": "<{percent}",
-  "radioStats_settingsSubtitle": "Szum tła, RSSI, SNR oraz czas dostępny",
+  "radioStats_timeOnAir": "Czas w eterze",
+  "radioStats_averageOver": "średnio z {minutes}\u00a0min",
+  "radioStats_averageSinceStart": "średnio, od startu",
+  "radioStats_airtimeDescription": "Czas nadawania i odbioru radia, {span}",
+  "radioStats_sectionSinceStart": "Czas w eterze od startu",
+  "radioStats_sinceStartDescription": "Sumy od uruchomienia radia {duration} temu",
+  "radioStats_lastMinutes": "ostatnie {minutes}\u00a0min",
+  "radioStats_lastSeconds": "ostatnie {seconds}\u00a0s",
+  "radioStats_accuracyNote": "Dane są najdokładniejsze, gdy to okno jest otwarte (odczyt co 1 s zamiast co 30 s w tle)",
+  "radioStats_airtimeChart": "Sekundy w eterze w każdej minucie, {span}",
+  "radioStats_airtimeTotals": "Nadawanie {tx} s, odbiór {rx} s",
   "@translation_downloadFailed": {
     "placeholders": {
       "error": {
@@ -3253,6 +3246,7 @@
   "snrIndicator_unknownRepeaterHint": "Tego przekaźnika nie ma jeszcze w Twoich kontaktach. Jego nazwa, lokalizacja i opcje pojawią się, gdy radio odbierze jego rozgłoszenie.",
   "radioStats_sectionSignal": "Sygnał",
   "radioStats_sectionAirtime": "Czas w eterze",
+  "radioStats_sectionRepeaters": "Widziane przekaźniki",
   "imageSend_lossyNote": "Skompresowano do około {bytes} bajtów. Model odbiorcy odtworzy obraz, więc szczegóły będą się różnić.",
   "@imageSend_lossyNote": {
     "placeholders": {
@@ -4794,6 +4788,7 @@
   "packetsHeard_allRegions": "wszystkie regiony",
   "packetsHeard_signal": "Sygnał",
   "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_noiseFloor": "poziom szumów {dbm}dBm",
   "packetsHeard_firstHeard": "Pierwszy odbiór",
   "packetsHeard_sentAt": "Wysłano",
   "packetsHeard_compression": "Kompresja",

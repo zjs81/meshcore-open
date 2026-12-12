@@ -2270,41 +2270,6 @@
   "settings_telemetryModeUpdated": "Режим телеметрії оновлено",
   "map_showOverlaps": "Перекриття ключів ретрансляторів",
   "map_runTraceWithReturnPath": "Повернутись назад тим же шляхом",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "@radioStats_stripNoise": {
     "placeholders": {
       "noiseDbm": {
@@ -2322,19 +2287,11 @@
   "appSettings_languageKo": "Корейська",
   "radioStats_tooltip": "Статистика радіо та мережі",
   "radioStats_screenTitle": "Статистика радіо",
-  "radioStats_notConnected": "Підключіться до пристрою, щоб переглядати статистику радіо.",
-  "radioStats_firmwareTooOld": "Статистика радіо вимагає прошивки пристрою-компаньйона версії 8 або новішої.",
+  "radioStats_firmwareTooOld": "Статистика радіо вимагає прошивки пристрою-компаньйона версії 1.11 або новішої.",
   "radioStats_waiting": "Очікування даних…",
-  "radioStats_noiseFloor": "Рівень шуму: {noiseDbm} дБм",
-  "radioStats_lastRssi": "Останній показник RSSI: {rssiDbm} дБм",
-  "radioStats_lastSnr": "Останній показник SNR: {snr} дБ",
-  "radioStats_txAir": "Час в ефірі TX (загальний): {seconds} секунд",
-  "radioStats_rxAir": "Час в ефірі RX (загальний): {seconds} секунд",
-  "radioStats_chartCaption": "Рівень шуму (дБм) на основі останніх вимірювань.",
   "radioStats_stripNoise": "Рівень шуму: {noiseDbm} дБм",
   "radioStats_stripWaiting": "Отримано статистику радіо…",
   "radioStats_settingsTile": "Статистика радіо",
-  "radioStats_settingsSubtitle": "Рівень шуму, RSSI, SNR та час в ефірі",
   "@translation_downloadFailed": {
     "placeholders": {
       "error": {
@@ -3181,9 +3138,35 @@
   "snrIndicator_unknownRepeaterHint": "Цього ретранслятора ще немає у ваших контактах. Його назва, розташування й параметри з'являться, коли ваше радіо отримає його advert.",
   "radioStats_sectionSignal": "Сигнал",
   "radioStats_sectionAirtime": "Час в ефірі",
+  "radioStats_sectionRepeaters": "Помічені ретранслятори",
+  "radioStats_settingsSummary": "Сигнал, пакети, ретранслятори та ефірний час",
+  "radioStats_noReply": "Радіо ще не відповіло. Статистика радіо потребує прошивки компаньйона v1.11 або новішої",
+  "radioStats_signalDescription": "Рівень шуму та пакети, які почуло ваше радіо, {span}",
+  "radioStats_signalChart": "Рівень шуму та RSSI пакетів, {span}",
+  "radioStats_noiseRange": "Рівень шуму від {min} до {max} дБм",
+  "radioStats_rssiRange": "RSSI пакетів від {min} до {max} дБм",
+  "radioStats_legendNoise": "Рівень шуму",
+  "radioStats_legendPackets": "RSSI пакетів",
+  "radioStats_axisMinutes": "{minutes}хв",
+  "radioStats_axisSeconds": "{seconds}с",
+  "radioStats_axisNow": "зараз",
+  "radioStats_axisDbm": "дБм",
+  "radioStats_axisPacketsPerMinute": "пакетів за хвилину",
+  "radioStats_axisSecondsPerMinute": "секунд в ефірі за хвилину",
+  "radioStats_sectionPackets": "Останні пакети",
+  "radioStats_packetsDescription": "Пакети, які почуло ваше радіо, {span}",
+  "radioStats_lastPacket": "Останній пакет",
+  "radioStats_secondsAgo": "{seconds}с тому",
+  "radioStats_heard": "Почуто",
+  "radioStats_perMinutes": "/ {minutes} хв",
+  "radioStats_packetsChart": "Почуті пакети щохвилини, {span}",
+  "radioStats_mostInMinute": "Найбільше за хвилину: {count}",
   "radioStats_noRepeaters": "Жодного за останні 30 хвилин",
+  "radioStats_noRepeatersIn": "Жодного за останні {minutes} хв",
   "radioStats_packetCount": "{count, plural, one{{count} пакет} few{{count} пакети} many{{count} пакетів} other{{count} пакета}}",
   "repeatersHeard_title": "Почуті ретранслятори",
+  "radioStats_repeatersDescription": "Ретранслятори, які почуло ваше радіо, {span}",
+  "radioStats_moreRepeaters": "+{count} ще",
   "repeatersHeard_info": "Ретранслятори, які ваше радіо почуло за останні 30 хвилин (оголошення, Flood-пакети та відповіді на сканування)",
   "repeatersHeard_listTitle": "Ретранслятори ({count})",
   "repeatersHeard_sortButton": "Сортування: {order}",
@@ -3200,6 +3183,17 @@
   "repeatersHeard_sortPackets": "Пакети",
   "repeatersHeard_sortLastHeard": "Востаннє почуто",
   "repeatersHeard_shareBelow": "<{percent}",
+  "radioStats_timeOnAir": "Ефірний час",
+  "radioStats_averageOver": "у середньому за {minutes} хв",
+  "radioStats_averageSinceStart": "у середньому, від запуску",
+  "radioStats_airtimeDescription": "Час, який ваше радіо передавало й приймало, {span}",
+  "radioStats_sectionSinceStart": "Ефірний час від запуску",
+  "radioStats_sinceStartDescription": "Загалом від запуску радіо {duration} тому",
+  "radioStats_lastMinutes": "останні {minutes} хв",
+  "radioStats_lastSeconds": "останні {seconds} с",
+  "radioStats_accuracyNote": "Дані найдетальніші, поки це вікно відкрите (читання кожну 1с замість 30с у фоні)",
+  "radioStats_airtimeChart": "Секунди в ефірі щохвилини, {span}",
+  "radioStats_airtimeTotals": "Передача {tx} с, прийом {rx} с",
   "imageSend_lossyNote": "Стиснуто приблизно до {bytes} байтів. Модель на одержувачі відтворить зображення, тому деталі відрізнятимуться.",
   "@imageSend_lossyNote": {
     "placeholders": {
@@ -4503,6 +4497,7 @@
   "packetsHeard_allRegions": "усі регіони",
   "packetsHeard_signal": "Сигнал",
   "packetsHeard_signalValue": "SNR {snr}дБ · RSSI {rssi}дБм",
+  "packetsHeard_noiseFloor": "рівень шуму {dbm}дБм",
   "packetsHeard_firstHeard": "Уперше почуто",
   "packetsHeard_sentAt": "Надіслано о",
   "packetsHeard_compression": "Стиснення",

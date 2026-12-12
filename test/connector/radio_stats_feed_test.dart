@@ -100,7 +100,8 @@ Future<Uint8List> _signedAdvert(
 String _hex(List<int> bytes) =>
     bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
 
-/// Remembers the tag of its last nearby node scan.
+/// Remembers the tag of its last nearby node scan and counts radio stats
+/// requests.
 class _ScanTagRadio extends ReviewRadio {
   _ScanTagRadio()
     : super(
@@ -110,12 +111,18 @@ class _ScanTagRadio extends ReviewRadio {
       );
 
   int? scanTag;
+  int statsAsks = 0;
 
   @override
   void handle(Uint8List frame) {
     super.handle(frame);
     if (frame.isNotEmpty && frame[0] == cmdSendControlData) {
       scanTag = ByteData.sublistView(frame, 3, 7).getUint32(0, Endian.little);
+    }
+    if (frame.length >= 2 &&
+        frame[0] == cmdGetStats &&
+        frame[1] == statsTypeRadio) {
+      statsAsks++;
     }
   }
 }
@@ -148,6 +155,24 @@ void main() {
   tearDownAll(() async {
     await connector.disconnect();
     connector.dispose();
+  });
+
+  test('radio stats are asked for from connect, with no screen open', () {
+    expect(connector.pollingRadioStatsForTest, isTrue);
+  });
+
+  test('heard packets are kept with their RSSI', () {
+    connector.handleFrameForTest(
+      _logRx(snrX4: 34, rssi: -97, header: 0x15, path: [0x5E, 0xA3]),
+    );
+    connector.handleFrameForTest(
+      _logRx(snrX4: -10, rssi: -111, header: 0x15, path: []),
+    );
+    expect(
+      connector.radioStatsHistory.recentRssi.reversed.take(2).map((r) => r.dbm),
+      [-111, -97],
+    );
+    expect(connector.radioStatsHistory.lastPacketAt, isNotNull);
   });
 
   test('a flood packet\'s last hop is heard with its SNR', () {
@@ -335,6 +360,38 @@ void main() {
     },
   );
 
+  test('a radio restart on the same link asks for the uptime again', () async {
+    Uint8List u32(int v) =>
+        Uint8List(4)..buffer.asByteData().setUint32(0, v, Endian.little);
+    Uint8List radioStats(int tx, int rx) => Uint8List.fromList([
+      respCodeStats,
+      statsTypeRadio,
+      0x90, 0xFF, // noise -112
+      0xB2, // rssi -78
+      28, // snr x4
+      ...u32(tx),
+      ...u32(rx),
+    ]);
+    connector.handleFrameForTest(
+      Uint8List.fromList([
+        respCodeStats,
+        statsTypeCore,
+        0x8C, 0x0F, // 3980 mV
+        ...u32(10 * 86400),
+      ]),
+    );
+    expect(DateTime.now().difference(connector.radioStartedAt!).inDays, 10);
+    connector.handleFrameForTest(radioStats(100000, 200000));
+    expect(connector.radioStartedAt, isNotNull);
+
+    // Totals back near 0: the old start time is dropped and asked again
+    // (the review radio answers with its own uptime, 3 days).
+    connector.handleFrameForTest(radioStats(5, 5));
+    expect(connector.radioStartedAt, isNull);
+    await _waitFor(() => connector.radioStartedAt != null);
+    expect(DateTime.now().difference(connector.radioStartedAt!).inDays, 3);
+  });
+
   test('readChannelPacket reads text on own channels only', () {
     final psk = Channel.parsePskHex(ReviewScript.channels[0].pskHex);
     final own = connector.readChannelPacket(
@@ -385,12 +442,29 @@ void main() {
     expect(other, isNull);
   });
 
-  // Near the end, as another radio answers on the shared link.
-  test('another radio clears the repeaters heard', () async {
+  test('a new link with the same radio keeps the stats history', () async {
     connector.handleFrameForTest(
       _logRx(snrX4: 20, rssi: -97, header: 0x15, path: [0x5E]),
     );
+    final heard = connector.radioStatsHistory.lastPacketAt;
+    expect(heard, isNotNull);
+    await connector.disconnect();
+    await connector.connectReview();
+    await _waitFor(() => connector.channelMapConfirmed);
+    expect(connector.radioStatsHistory.lastPacketAt, heard);
+    expect(connector.radioStatsHistory.window().nonNulls, isNotEmpty);
+  });
+
+  // Near the end, as another radio answers on the shared link.
+  test('another radio clears the repeaters heard and the stats', () async {
+    connector.handleFrameForTest(
+      _logRx(snrX4: 20, rssi: -97, header: 0x15, path: [0x5E]),
+    );
+    await _waitFor(
+      () => connector.radioStatsHistory.window().nonNulls.isNotEmpty,
+    );
     expect(connector.heardRepeaters.repeaters(), isNotEmpty);
+    expect(connector.radioStatsHistory.window().nonNulls, isNotEmpty);
     unawaited(connector.refreshDeviceInfo());
     connector.handleFrameForTest(
       ReviewFrames.selfInfo(
@@ -408,6 +482,15 @@ void main() {
     );
     expect(connector.heardRepeaters.repeaters(), isEmpty);
     expect(connector.directRepeaters, isEmpty);
+    expect(connector.radioStatsHistory.window().nonNulls, isEmpty);
+    expect(connector.radioStatsHistory.recentRssi, isEmpty);
+    expect(connector.radioStatsHistory.lastPacketAt, isNull);
+  });
+
+  // Last, as it ends the link the other tests share.
+  test('disconnecting stops the poll', () async {
+    await connector.disconnect();
+    expect(connector.pollingRadioStatsForTest, isFalse);
   });
 
   test('a heard repeater matches a path start by any width of its ID', () {
@@ -442,4 +525,44 @@ void main() {
     expect(at(5.01, 29).ranking, greaterThan(at(5, 0).ranking));
     expect(at(5, 1).ranking, greaterThan(at(5, 20).ranking));
   });
+
+  testWidgets('the poll asks at the rate set, also one set offline', (
+    tester,
+  ) async {
+    // Offline here, after the test above. As Radio Stats does when it
+    // opens while offline.
+    connector.setPollingInterval(1);
+    // Connected in fake time, so its poll runs on it.
+    var connected = false;
+    unawaited(connector.connectReview().then((_) => connected = true));
+    for (var i = 0; i < 100 && !connected; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    Future<int> asksOver(int seconds) async {
+      final from = radio.statsAsks;
+      await tester.pump(Duration(seconds: seconds));
+      return radio.statsAsks - from;
+    }
+
+    expect(await asksOver(5), 5);
+    connector.setPollingInterval(30);
+    expect(await asksOver(29), 0);
+    expect(await asksOver(1), 1);
+    await tester.runAsync(connector.disconnect);
+    // Lets the delayed saves the new link started run.
+    await tester.pump(const Duration(seconds: 6));
+  });
+
+  test('a new rate only changes a running poll, never starts one', () {
+    final other = _ConnectedWithoutPoll();
+    other.setPollingInterval(1);
+    expect(other.pollingRadioStatsForTest, isFalse);
+    other.dispose();
+  });
+}
+
+/// Connected as far as screens can tell, but no connect path ran.
+class _ConnectedWithoutPoll extends MeshCoreConnector {
+  @override
+  bool get isConnected => true;
 }

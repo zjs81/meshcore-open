@@ -6229,44 +6229,14 @@ class AppLocalizationsBg extends AppLocalizations {
   String get radioStats_sectionAirtime => 'Време на излъчване';
 
   @override
-  String get radioStats_notConnected =>
-      'Свържете се с устройство, за да видите статистически данни за радиопредаване.';
+  String get radioStats_sectionRepeaters => 'Видени повторители';
 
   @override
   String get radioStats_firmwareTooOld =>
-      'Статистиката на радиостанцията изисква съвместимо софтуерно решение версия 8 или по-нова.';
+      'Статистиката на радиостанцията изисква съвместимо софтуерно решение версия 1.11 или по-нова.';
 
   @override
   String get radioStats_waiting => 'Изчакване на данни…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return 'Ниво на шума: $noiseDbm dBm';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return 'Последен RSSI: $rssiDbm dBm';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return 'Последна стойност на SNR: $snr dB';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'Време на въздух (общо): $seconds секунди';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'Общо време на използване на RX (в секунди): $seconds с';
-  }
-
-  @override
-  String get radioStats_chartCaption =>
-      'Ниво на шума (dBm) за последните измервания.';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -6280,7 +6250,102 @@ class AppLocalizationsBg extends AppLocalizations {
   String get radioStats_settingsTile => 'Статистически данни за радиостанции';
 
   @override
+  String get radioStats_settingsSummary =>
+      'Сигнал, пакети, повторители и ефирно време';
+
+  @override
+  String get radioStats_noReply =>
+      'Още няма отговор от радиото. Статистиката изисква companion фърмуер v1.11 или по-нов';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'Ниво на шума и пакетите, чути от радиото ви, $span';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'Ниво на шума и RSSI на пакетите, $span';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'Ниво на шума от $min до $max dBm';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'RSSI на пакетите от $min до $max dBm';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'Ниво на шума';
+
+  @override
+  String get radioStats_legendPackets => 'RSSI на пакетите';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '$minutesмин';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '$secondsс';
+  }
+
+  @override
+  String get radioStats_axisNow => 'сега';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => 'пакети в минута';
+
+  @override
+  String get radioStats_axisSecondsPerMinute => 'секунди в ефир в минута';
+
+  @override
+  String get radioStats_sectionPackets => 'Последни пакети';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'Пакети, чути от радиото ви, $span';
+  }
+
+  @override
+  String get radioStats_lastPacket => 'Последен пакет';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return 'преди $secondsс';
+  }
+
+  @override
+  String get radioStats_heard => 'Чути';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes мин';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return 'Чути пакети всяка минута, $span';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return 'Най-много за минута: $count';
+  }
+
+  @override
   String get radioStats_noRepeaters => 'Няма през последните 30 минути';
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return 'Няма през последните $minutes мин';
+  }
 
   @override
   String radioStats_packetCount(int count) {
@@ -6299,6 +6364,20 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get repeatersHeard_title => 'Чути повторители';
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'Повторители, чути от радиото ви, $span';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString още';
+  }
 
   @override
   String get repeatersHeard_info =>
@@ -6397,8 +6476,52 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get radioStats_settingsSubtitle =>
-      'Ниво на шума, RSSI, SNR и време на пренос';
+  String get radioStats_timeOnAir => 'Време в ефир';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return 'средно за $minutes мин';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => 'средно, от старта';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'Време, в което радиото ви предава и приема, $span';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => 'Ефирно време от старта';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return 'Общо от старта на радиото ви преди $duration';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return 'последните $minutes мин';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return 'последните $seconds с';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'Данните са най-подробни, докато този прозорец е отворен (четене на всяка 1с вместо на 30с във фонов режим)';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return 'Секунди в ефир всяка минута, $span';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return 'Предаване $tx с, приемане $rx с';
+  }
 
   @override
   String get translation_title => 'Превод';
@@ -10375,6 +10498,11 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String packetsHeard_signalValue(String snr, int rssi) {
     return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'ниво на шума ${dbm}dBm';
   }
 
   @override

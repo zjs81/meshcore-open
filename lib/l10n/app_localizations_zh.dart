@@ -5786,41 +5786,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get radioStats_sectionAirtime => '空中时间';
 
   @override
-  String get radioStats_notConnected => '连接到设备以查看收音机统计信息。';
+  String get radioStats_sectionRepeaters => '收到的中继器';
 
   @override
-  String get radioStats_firmwareTooOld => '使用无线电统计功能需要配合使用 v8 或更高版本的固件。';
+  String get radioStats_firmwareTooOld => '使用无线电统计功能需要配合使用 v1.11 或更高版本的固件。';
 
   @override
   String get radioStats_waiting => '正在等待数据…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return '噪声水平：$noiseDbm dBm';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return '上次 RSSI 值：$rssiDbm dBm';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return '上次 SNR：$snr dB';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'TX 频道播出时间（总时长）：$seconds 秒';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'RX 使用时长（总时长）：$seconds 秒';
-  }
-
-  @override
-  String get radioStats_chartCaption => '近期的噪声水平（dBm）。';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -5834,7 +5806,100 @@ class AppLocalizationsZh extends AppLocalizations {
   String get radioStats_settingsTile => '广播统计数据';
 
   @override
+  String get radioStats_settingsSummary => '信号、数据包、中继器和空中时间';
+
+  @override
+  String get radioStats_noReply => '尚未收到无线电的回复。无线电统计需要 v1.11 或更高版本的伴侣固件';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return '$span的底噪和无线电听到的数据包';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return '$span的底噪和数据包 RSSI';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return '底噪 $min 至 $max dBm';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return '数据包 RSSI $min 至 $max dBm';
+  }
+
+  @override
+  String get radioStats_legendNoise => '底噪';
+
+  @override
+  String get radioStats_legendPackets => '数据包 RSSI';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '$minutes分';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '$seconds秒';
+  }
+
+  @override
+  String get radioStats_axisNow => '现在';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => '每分钟数据包数';
+
+  @override
+  String get radioStats_axisSecondsPerMinute => '每分钟空中时间（秒）';
+
+  @override
+  String get radioStats_sectionPackets => '最近的数据包';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return '$span无线电听到的数据包';
+  }
+
+  @override
+  String get radioStats_lastPacket => '上个数据包';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return '$seconds秒前';
+  }
+
+  @override
+  String get radioStats_heard => '听到';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes 分钟';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return '$span每分钟听到的数据包';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return '单分钟最多：$count';
+  }
+
+  @override
   String get radioStats_noRepeaters => '最近 30 分钟内没有';
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return '最近 $minutes 分钟内没有';
+  }
 
   @override
   String radioStats_packetCount(int count) {
@@ -5852,6 +5917,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get repeatersHeard_title => '听到的中继器';
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return '$span无线电听到的中继器';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '还有 $countString 个';
+  }
 
   @override
   String get repeatersHeard_info => '最近 30 分钟内无线电听到的中继器（广播、泛洪数据包和扫描应答）';
@@ -5947,7 +6026,51 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get radioStats_settingsSubtitle => '噪声水平、RSSI、信噪比和空中时间';
+  String get radioStats_timeOnAir => '空中时间';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return '$minutes 分钟平均值';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => '启动以来平均值';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return '$span无线电发送和接收所用的时间';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => '启动以来的空中时间';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return '无线电 $duration前启动以来的总计';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return '最近 $minutes 分钟';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return '最近 $seconds 秒';
+  }
+
+  @override
+  String get radioStats_accuracyNote => '此页面打开时数据最详细（每 1 秒读取一次，后台为每 30 秒）';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return '$span每分钟的空中时间（秒）';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return '发送 $tx 秒，接收 $rx 秒';
+  }
 
   @override
   String get translation_title => '翻译';
@@ -9756,6 +9879,11 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String packetsHeard_signalValue(String snr, int rssi) {
     return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return '底噪 ${dbm}dBm';
   }
 
   @override

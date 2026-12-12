@@ -6221,44 +6221,14 @@ class AppLocalizationsHu extends AppLocalizations {
   String get radioStats_sectionAirtime => 'Műsoridő';
 
   @override
-  String get radioStats_notConnected =>
-      'Csatlakozzon egy eszközhöz a rádióstatisztikák megtekintéséhez.';
+  String get radioStats_sectionRepeaters => 'Látott átjátszók';
 
   @override
   String get radioStats_firmwareTooOld =>
-      'A rádióstatisztikákhoz v8-as vagy újabb firmware szükséges.';
+      'A rádióstatisztikákhoz v1.11-es vagy újabb firmware szükséges.';
 
   @override
   String get radioStats_waiting => 'Várakozás az adatokra…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return 'Zajszint: $noiseDbm dBm';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return 'Utolsó RSSI: $rssiDbm dBm';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return 'Utolsó SNR: $snr dB';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'TX műsoridő (összesen): $seconds s';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'RX műsoridő (összesen): $seconds s';
-  }
-
-  @override
-  String get radioStats_chartCaption =>
-      'Zajszint (dBm) a legutóbbi mintákhoz képest.';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -6272,7 +6242,103 @@ class AppLocalizationsHu extends AppLocalizations {
   String get radioStats_settingsTile => 'Rádió statisztika';
 
   @override
+  String get radioStats_settingsSummary =>
+      'Jel, csomagok, átjátszók és adásidő';
+
+  @override
+  String get radioStats_noReply =>
+      'Még nincs válasz a rádiótól. A Rádió statisztikához v1.11-es vagy újabb companion firmware szükséges';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'Zajszint és a rádió által hallott csomagok, $span';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'Zajszint és csomag-RSSI, $span';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'Zajszint $min és $max dBm között';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'Csomag-RSSI $min és $max dBm között';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'Zajszint';
+
+  @override
+  String get radioStats_legendPackets => 'Csomag-RSSI';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '${minutes}min';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get radioStats_axisNow => 'most';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => 'csomag percenként';
+
+  @override
+  String get radioStats_axisSecondsPerMinute =>
+      'adásban töltött másodperc percenként';
+
+  @override
+  String get radioStats_sectionPackets => 'Legutóbbi csomagok';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'A rádió által hallott csomagok, $span';
+  }
+
+  @override
+  String get radioStats_lastPacket => 'Utolsó csomag';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return '$seconds mp-e';
+  }
+
+  @override
+  String get radioStats_heard => 'Hallott';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes perc';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return 'Percenként hallott csomagok, $span';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return 'Legtöbb egy perc alatt: $count';
+  }
+
+  @override
   String get radioStats_noRepeaters => 'Egy sem az elmúlt 30 percben';
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return 'Egy sem az elmúlt $minutes percben';
+  }
 
   @override
   String radioStats_packetCount(int count) {
@@ -6291,6 +6357,20 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get repeatersHeard_title => 'Hallott átjátszók';
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'A rádió által hallott átjátszók, $span';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString további';
+  }
 
   @override
   String get repeatersHeard_info =>
@@ -6389,7 +6469,52 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get radioStats_settingsSubtitle => 'Zajszint, RSSI, SNR és műsoridő';
+  String get radioStats_timeOnAir => 'Adásidő';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return '$minutes perces átlag';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => 'átlag, indulás óta';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'A rádió adással és vétellel töltött ideje, $span';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => 'Adásidő indulás óta';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return 'Összesítés a rádió indulása óta ($duration ezelőtt)';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return 'utolsó $minutes perc';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return 'utolsó $seconds mp';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'Az adatok akkor a legrészletesebbek, ha ez az ablak nyitva van (1 mp-enként olvas, háttérben 30 mp-enként)';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return 'Percenként adásban töltött másodpercek, $span';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return 'Adás $tx s, vétel $rx s';
+  }
 
   @override
   String get translation_title => 'Fordítás';
@@ -10345,6 +10470,11 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String packetsHeard_signalValue(String snr, int rssi) {
     return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'zajszint ${dbm}dBm';
   }
 
   @override

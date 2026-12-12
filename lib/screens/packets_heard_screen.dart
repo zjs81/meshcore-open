@@ -17,6 +17,7 @@ import '../l10n/l10n.dart';
 import '../models/channel.dart';
 import '../models/channel_message.dart';
 import '../models/heard_packet.dart';
+import '../models/radio_stats_history.dart';
 import '../services/ble_debug_log_service.dart';
 import '../services/image_chunk_transport.dart';
 import '../services/mcoimg/mcoimg_transport.dart';
@@ -1859,12 +1860,21 @@ class _Details extends StatelessWidget {
       );
     }
 
+    final slot = RadioStatsHistory.slotIndex(p.time);
+    final noise = connector.radioStatsHistory
+        .window()
+        .where((s) => s?.index == slot)
+        .firstOrNull
+        ?.noiseFloorDbm;
     kv(
       l10n.packetsHeard_signal,
-      l10n.packetsHeard_signalValue(
-        p.entry.snr.toStringAsFixed(1),
-        p.entry.rssi,
-      ),
+      [
+        l10n.packetsHeard_signalValue(
+          p.entry.snr.toStringAsFixed(1),
+          p.entry.rssi,
+        ),
+        if (noise != null) l10n.packetsHeard_noiseFloor(noise),
+      ].join(' · '),
     );
 
     final lead = info.lead;
