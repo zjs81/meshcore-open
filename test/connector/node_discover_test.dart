@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
+import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/review_mode/review_radio.dart';
 import 'package:meshcore_open/services/message_retry_service.dart';
 import 'package:meshcore_open/services/path_history_service.dart';
@@ -150,6 +151,30 @@ void main() {
   });
 
   group('connector', () {
+    test('an answer helps name a node, not route to it', () async {
+      final (connector, radio) = await _connect(14);
+      await _waitFor(
+        () => connector.allContacts.any((c) => c.name == 'Trailhead Room'),
+      );
+      Contact named(String name) =>
+          connector.allContacts.singleWhere((c) => c.name == name);
+      final hilltop = named('Hilltop Repeater');
+      final room = named('Trailhead Room');
+      expect(connector.wasHeardDirectly(hilltop), isFalse);
+      expect(connector.wasHeardDirectly(room), isFalse);
+      radio.onDiscoverRequest = (tag) {
+        radio.emitForTest(
+          _discoverResp(type: advTypeRepeater, tag: tag, key: room.publicKey),
+        );
+      };
+      await connector
+          .discoverNearbyNodes(timeout: const Duration(milliseconds: 600))
+          .toList();
+      expect(connector.wasHeardDirectly(hilltop), isTrue);
+      expect(connector.wasHeardDirectly(room), isTrue);
+      expect(connector.routeContextFor(hilltop).contactHeardDirectly, isFalse);
+    });
+
     test(
       'collects tagged responses, ignoring other tags and duplicates',
       () async {
@@ -192,6 +217,68 @@ void main() {
         expect(unknown.name, 'F0F1F2F3');
       },
     );
+
+    test(
+      'a repeater that answers is listed as heard, a sensor is not',
+      () async {
+        final (connector, radio) = await _connect(14);
+        final repeater = List<int>.generate(32, (i) => 0xA0 ^ i);
+        final sensor = List<int>.generate(32, (i) => 0xB0 ^ i);
+        radio.onDiscoverRequest = (tag) {
+          for (final (type, key) in [
+            (advTypeRepeater, repeater),
+            (advTypeRepeater, repeater),
+            (advTypeSensor, sensor),
+          ]) {
+            radio.emitForTest(_discoverResp(type: type, tag: tag, key: key));
+          }
+        };
+        // Upper case, as adverts and path hashes are recorded.
+        final repeaterHex = pubKeyToHex(
+          Uint8List.fromList(repeater),
+        ).toUpperCase();
+        // Pages that list it hear of a new one.
+        var notifiedWithIt = false;
+        void listener() => notifiedWithIt |= connector.heardRepeaters
+            .repeaters()
+            .any((r) => r.keyHex == repeaterHex);
+        connector.addListener(listener);
+        await connector
+            .discoverNearbyNodes(timeout: const Duration(milliseconds: 600))
+            .toList();
+        connector.removeListener(listener);
+        expect(notifiedWithIt, isTrue);
+        final heard = {
+          for (final r in connector.heardRepeaters.repeaters()) r.keyHex: r,
+        };
+        expect(heard[repeaterHex]?.packets, 1);
+        expect(heard[repeaterHex]?.lastSnr, 5.0);
+        expect(
+          heard.containsKey(
+            pubKeyToHex(Uint8List.fromList(sensor)).toUpperCase(),
+          ),
+          isFalse,
+        );
+      },
+    );
+
+    test('remembers the tags of its own scans and traces', () async {
+      final (connector, radio) = await _connect(14);
+      int? sent;
+      radio.onDiscoverRequest = (tag) => sent = tag;
+      await connector
+          .discoverNearbyNodes(timeout: const Duration(milliseconds: 200))
+          .toList();
+      expect(connector.isOwnScanTag(sent!), isTrue);
+      expect(connector.isOwnScanTag(sent! ^ 1), isFalse);
+      expect(connector.isOwnTraceTag(sent!), isFalse);
+
+      await connector.sendFrame(
+        buildTraceReq(0x12345678, 0, 0, payload: Uint8List.fromList([0xA3])),
+      );
+      expect(connector.isOwnTraceTag(0x12345678), isTrue);
+      expect(connector.isOwnScanTag(0x12345678), isFalse);
+    });
 
     test('older firmware gets no scan request', () async {
       final (connector, radio) = await _connect(7);

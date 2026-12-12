@@ -5842,14 +5842,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_gpxExportShareSubject => 'meshcore-open GPX 지도 데이터 내보내기';
 
   @override
-  String get snrIndicator_nearByRepeaters => '주변의 중계기';
-
-  @override
   String get snrIndicator_lastSeen => '마지막으로 목격';
-
-  @override
-  String get snrIndicator_nearByRepeatersDescription =>
-      '이 라디오가 직접 들은 리피터입니다. 가장 최근에 들은 순으로 표시됩니다.';
 
   @override
   String get snrIndicator_unknownRepeater => '알 수 없는 리피터';
@@ -6076,6 +6069,121 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get radioStats_settingsTile => '라디오 통계';
+
+  @override
+  String get radioStats_noRepeaters => '최근 30분 동안 없음';
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '패킷 $countString개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => '수신한 리피터';
+
+  @override
+  String get repeatersHeard_info =>
+      '최근 30분 동안 라디오가 수신한 리피터 (어드버트, 플러딩 패킷, 스캔 응답)';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '리피터 ($countString)';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return '정렬: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString / $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '패킷 $totalString개 중 $countString개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first 또는 $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first 외 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => '어느 것인가요?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return '이 연락처들은 같은 ID($id)를 공유하므로 라디오가 어느 것을 수신했는지 앱에서 알 수 없습니다';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => '리피터 식별';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      '범위 안의 리피터에게 자신을 알리도록 요청합니다. 조용한 리피터도 목록에 표시되고 공유 ID의 이름을 확인할 수 있습니다';
+
+  @override
+  String get repeatersHeard_identifySend => '요청 보내기';
+
+  @override
+  String get repeatersHeard_identifySent =>
+      '요청을 보냈습니다. 응답이 도착하기까지 몇 초 걸릴 수 있습니다.';
+
+  @override
+  String get repeatersHeard_sortPackets => '패킷';
+
+  @override
+  String get repeatersHeard_sortLastHeard => '마지막 수신';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
 
   @override
   String get radioStats_settingsSubtitle => '잡음 수준, RSSI, 신호 대 잡음비, 통신 시간';
@@ -9602,4 +9710,523 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get packetsHeard_title => '수신한 패킷';
+
+  @override
+  String packetsHeard_description(int count) {
+    return '최신순. 앱은 최근 $count개를 보관합니다';
+  }
+
+  @override
+  String get packetsHeard_empty => '라디오가 수신한 패킷이 여기에 표시됩니다';
+
+  @override
+  String get packetsHeard_noMatches => '필터와 일치하는 패킷이 없습니다';
+
+  @override
+  String packetsHeard_newPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '새 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_showNewPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '새 패킷 $count개 표시',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_packets => '패킷';
+
+  @override
+  String packetsHeard_listTitle(int count) {
+    return '패킷 ($count)';
+  }
+
+  @override
+  String packetsHeard_listTitleFiltered(int shown, int total) {
+    return '패킷 ($shown/$total)';
+  }
+
+  @override
+  String packetsHeard_inMinutes(int minutes) {
+    return '$minutes분 동안';
+  }
+
+  @override
+  String packetsHeard_inDuration(String duration) {
+    return '$duration 동안';
+  }
+
+  @override
+  String get packetsHeard_duplicates => '중복';
+
+  @override
+  String packetsHeard_duplicateShare(int percent, int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$totalString개 중 $percent%';
+  }
+
+  @override
+  String get packetsHeard_duplicatesHint => '두 번 이상 수신한 패킷만 표시';
+
+  @override
+  String get packetsHeard_averageHops => '평균 홉';
+
+  @override
+  String packetsHeard_maxHops(int count) {
+    return '최대 $count';
+  }
+
+  @override
+  String get packetsHeard_perMinute => '분당';
+
+  @override
+  String get packetsHeard_average => '평균';
+
+  @override
+  String get packetsHeard_types => '유형';
+
+  @override
+  String get packetsHeard_tapToFilter => '탭하여 필터';
+
+  @override
+  String packetsHeard_typeCode(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'grp': 'GRP',
+      'dat': 'DAT',
+      'adv': 'ADV',
+      'dm': 'DM',
+      'ack': 'ACK',
+      'multi': 'MULTI',
+      'pth': 'PTH',
+      'req': 'REQ',
+      'rsp': 'RSP',
+      'anon': 'ANON',
+      'trc': 'TRC',
+      'ctl': 'CTL',
+      'raw': 'RAW',
+      'bad': 'BAD',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_typeCodeOther(int number) {
+    return 'T$number';
+  }
+
+  @override
+  String get packetsHeard_clearFilter => '필터 지우기';
+
+  @override
+  String get packetsHeard_typeAdvert => '어드버트';
+
+  @override
+  String get packetsHeard_typeChannelMessage => '채널 메시지';
+
+  @override
+  String get packetsHeard_typeChannelData => '채널 데이터';
+
+  @override
+  String get packetsHeard_typeDirectMessage => '직접 메시지';
+
+  @override
+  String get packetsHeard_typeAck => 'ACK';
+
+  @override
+  String get packetsHeard_typePath => '경로';
+
+  @override
+  String get packetsHeard_typeTrace => '추적';
+
+  @override
+  String get packetsHeard_typeRequest => '요청';
+
+  @override
+  String get packetsHeard_typeResponse => '응답';
+
+  @override
+  String get packetsHeard_typeAnonRequest => '익명 요청';
+
+  @override
+  String get packetsHeard_typeControl => '제어';
+
+  @override
+  String get packetsHeard_typeMultipart => '멀티파트';
+
+  @override
+  String get packetsHeard_typeRaw => '원시';
+
+  @override
+  String packetsHeard_typeOther(int number) {
+    return '유형 $number';
+  }
+
+  @override
+  String get packetsHeard_typeUnreadable => '읽을 수 없음';
+
+  @override
+  String packetsHeard_db(String value) {
+    return '${value}dB';
+  }
+
+  @override
+  String packetsHeard_dbm(int value) {
+    return '${value}dBm';
+  }
+
+  @override
+  String packetsHeard_byteCount(int count) {
+    return '${count}B';
+  }
+
+  @override
+  String packetsHeard_ms(int ms) {
+    return '${ms}ms';
+  }
+
+  @override
+  String packetsHeard_seconds(String seconds) {
+    return '$seconds초';
+  }
+
+  @override
+  String packetsHeard_snrLabel(String value) {
+    return 'SNR $value dB';
+  }
+
+  @override
+  String packetsHeard_rssiLabel(int value) {
+    return 'RSSI $value dBm';
+  }
+
+  @override
+  String packetsHeard_copyMark(int number, int total) {
+    return '$number/$total';
+  }
+
+  @override
+  String packetsHeard_heardOf(int number, int total) {
+    return '$total회 중 $number번째 수신';
+  }
+
+  @override
+  String packetsHeard_duplicateNumber(int number) {
+    return '중복 $number';
+  }
+
+  @override
+  String packetsHeard_copyNumber(int number) {
+    return '#$number';
+  }
+
+  @override
+  String packetsHeard_after(String time) {
+    return '+$time';
+  }
+
+  @override
+  String get packetsHeard_via => '경유';
+
+  @override
+  String packetsHeard_moreHops(int count) {
+    return '$count개 더';
+  }
+
+  @override
+  String get packetsHeard_markYours => '내 패킷';
+
+  @override
+  String get packetsHeard_markYourScan => '내 스캔';
+
+  @override
+  String get packetsHeard_markNew => '신규';
+
+  @override
+  String get packetsHeard_markBadSignature => '잘못된 서명';
+
+  @override
+  String get packetsHeard_otherChannel => '다른 채널';
+
+  @override
+  String packetsHeard_channelHash(String hash) {
+    return '채널 $hash';
+  }
+
+  @override
+  String get packetsHeard_encrypted => '암호화됨';
+
+  @override
+  String packetsHeard_picturePart(String sender, int part, int total) {
+    return '$sender의 이미지 · 부분 $part/$total';
+  }
+
+  @override
+  String packetsHeard_pictureRepairPart(String sender) {
+    return '$sender의 이미지 · 복구 부분';
+  }
+
+  @override
+  String get packetsHeard_picture => '이미지';
+
+  @override
+  String packetsHeard_dataType(String type) {
+    return '데이터 유형 $type';
+  }
+
+  @override
+  String get packetsHeard_confirmsYours => '내 메시지 확인';
+
+  @override
+  String packetsHeard_moreParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '부분 $count개 더',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_traceProgress(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done/$total홉',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_traceDone => '완료';
+
+  @override
+  String get packetsHeard_discoverRequest => '탐색 요청';
+
+  @override
+  String get packetsHeard_discoverAnswer => '탐색 응답';
+
+  @override
+  String packetsHeard_tag(String tag) {
+    return '태그 $tag';
+  }
+
+  @override
+  String packetsHeard_heardYouAt(String snr) {
+    return '나를 수신: $snr';
+  }
+
+  @override
+  String get packetsHeard_time => '시간';
+
+  @override
+  String get packetsHeard_path => '경로';
+
+  @override
+  String get packetsHeard_pathZeroHop => '발신자에게서 직접 수신';
+
+  @override
+  String get packetsHeard_route => '라우팅';
+
+  @override
+  String packetsHeard_hopsToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count홉 남음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_regionNamed(String name) {
+    return '지역 $name';
+  }
+
+  @override
+  String get packetsHeard_regionUnknown => '알 수 없는 지역';
+
+  @override
+  String get packetsHeard_regionNowhere => '전달 안 됨';
+
+  @override
+  String get packetsHeard_allRegions => '모든 지역';
+
+  @override
+  String get packetsHeard_signal => '신호';
+
+  @override
+  String packetsHeard_signalValue(String snr, int rssi) {
+    return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String get packetsHeard_firstHeard => '첫 수신';
+
+  @override
+  String get packetsHeard_sentAt => '보낸 시간';
+
+  @override
+  String get packetsHeard_compression => '압축';
+
+  @override
+  String get packetsHeard_smaz => 'SMAZ';
+
+  @override
+  String get packetsHeard_hash => '해시';
+
+  @override
+  String get packetsHeard_key => '키';
+
+  @override
+  String get packetsHeard_name => '이름';
+
+  @override
+  String get packetsHeard_location => '위치';
+
+  @override
+  String get packetsHeard_locationNotShared => '공유 안 함';
+
+  @override
+  String get packetsHeard_signedAt => '서명 시간';
+
+  @override
+  String get packetsHeard_snrPerHop => '홉별 SNR';
+
+  @override
+  String get packetsHeard_bytes => '바이트';
+
+  @override
+  String packetsHeard_sizeBytes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count바이트',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_airtimeMs(int ms) {
+    return '방송 시간 약 $ms ms';
+  }
+
+  @override
+  String packetsHeard_airtimeSeconds(String seconds) {
+    return '방송 시간 약 $seconds초';
+  }
+
+  @override
+  String packetsHeard_field(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'header': '헤더',
+      'transportCodes': '트랜스포트 코드',
+      'pathLength': '경로 길이',
+      'path': '경로',
+      'snrs': 'SNR',
+      'destination': '대상',
+      'source': '발신',
+      'senderKey': '발신자 키',
+      'mac': 'MAC',
+      'encrypted': '암호화됨',
+      'channelHash': '채널 해시',
+      'publicKey': '공개 키',
+      'timestamp': '타임스탬프',
+      'signature': '서명',
+      'flags': '플래그',
+      'location': '위치',
+      'features': '기능',
+      'name': '이름',
+      'ackCode': 'ACK 코드',
+      'multipart': '부분',
+      'tag': '태그',
+      'authCode': '인증 코드',
+      'traceFlags': '플래그',
+      'traceRoute': '경로',
+      'controlType': '하위 유형',
+      'typeFilter': '유형 필터',
+      'since': '이후',
+      'snr': 'SNR',
+      'key': '키',
+      'other': '데이터',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_routeType(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {
+      'transportFlood': '트랜스포트 플러딩',
+      'flood': '플러딩',
+      'direct': '직접',
+      'other': '트랜스포트 직접',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_headerValue(String route, String type, int version) {
+    return '$route · $type · v$version';
+  }
+
+  @override
+  String packetsHeard_pathLengthValue(int count, int width) {
+    String _temp0 = intl.Intl.pluralLogic(
+      width,
+      locale: localeName,
+      other: '$count x $width바이트',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_idBytes(int width) {
+    return '$width바이트 ID';
+  }
+
+  @override
+  String get packetsHeard_decrypted => '복호화됨';
+
+  @override
+  String get packetsHeard_signatureValid => '키와 일치';
+
+  @override
+  String get packetsHeard_sinceAny => '전체 기간';
+
+  @override
+  String get packetsHeard_copyAll => '모두 복사';
+
+  @override
+  String packetsHeard_copyValue(String name) {
+    return '$name 복사';
+  }
+
+  @override
+  String packetsHeard_valueCopied(String name) {
+    return '$name 복사됨';
+  }
+
+  @override
+  String get packetsHeard_bytesCopied => '패킷 바이트를 복사했습니다';
+
+  @override
+  String get packetsHeard_openContact => '연락처 열기';
+
+  @override
+  String get packetsHeard_viewPath => '경로 보기';
 }

@@ -1,81 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
-import 'package:latlong2/latlong.dart';
 
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
 import '../helpers/path_helper.dart';
 import '../l10n/l10n.dart';
-import '../models/contact.dart';
+import '../screens/repeaters_heard_screen.dart';
 import '../theme/mesh_theme.dart';
 import 'mesh_ui.dart';
 import 'node_info_sheet.dart';
 import 'signal_ui.dart';
 import '../theme/theme_icons.dart';
-
-Contact? _getRepeaterPrefixMatchNearLocation(
-  List<Contact> contacts,
-  List<int> pubkeyPrefix, {
-  String? contactKeyHex,
-  LatLng? searchPoint,
-  bool preferFavorites = false,
-}) {
-  if (contactKeyHex != null) {
-    for (final c in contacts) {
-      if (c.publicKeyHex == contactKeyHex) {
-        return c;
-      }
-    }
-  }
-
-  final candidates = contacts
-      .where(
-        (c) =>
-            c.publicKey.length >= pubkeyPrefix.length &&
-            listEquals(
-              c.publicKey.sublist(0, pubkeyPrefix.length),
-              pubkeyPrefix,
-            ) &&
-            (c.type == advTypeRepeater || c.type == advTypeRoom),
-      )
-      .toList();
-
-  if (candidates.isEmpty) return null;
-
-  candidates.sort((a, b) {
-    if (preferFavorites) {
-      final favA = a.isFavorite ? 1 : 0;
-      final favB = b.isFavorite ? 1 : 0;
-      final favCompare = favB.compareTo(favA);
-      if (favCompare != 0) return favCompare;
-    }
-
-    final seenCompare = b.lastSeen.compareTo(a.lastSeen);
-    if (seenCompare != 0) return seenCompare;
-
-    return a.publicKeyHex.compareTo(b.publicKeyHex);
-  });
-
-  if (searchPoint == null) {
-    return candidates.first;
-  }
-
-  final distance = Distance();
-  Contact best = candidates.first;
-  var bestDistance = double.infinity;
-
-  for (final c in candidates) {
-    if (c.hasLocation && c.latitude != null && c.longitude != null) {
-      final d = distance(searchPoint, LatLng(c.latitude!, c.longitude!));
-      if (d < bestDistance) {
-        bestDistance = d;
-        best = c;
-      }
-    }
-  }
-
-  return best;
-}
 
 class SNRUi {
   final IconData icon;
@@ -138,17 +72,16 @@ class SNRIndicator extends StatefulWidget {
 }
 
 class _SNRIndicatorState extends State<SNRIndicator> {
-  bool _isValidSelfLocation(double lat, double lon) {
-    const double epsilon = 1e-6;
-    return (lat.abs() > epsilon || lon.abs() > epsilon) &&
-        lat >= -90.0 &&
-        lat <= 90.0 &&
-        lon >= -180.0 &&
-        lon <= 180.0;
-  }
-
   @override
   Widget build(BuildContext context) {
+    // Redrawn as packets arrive, between the connector's notices.
+    return ListenableBuilder(
+      listenable: widget.connector.heardRepeaters,
+      builder: (context, _) => _buildIndicator(context),
+    );
+  }
+
+  Widget _buildIndicator(BuildContext context) {
     final directRepeaters = widget.connector.directRepeaters;
     final directBestRepeaters = List.of(directRepeaters)
       ..sort((a, b) => (b.ranking).compareTo(a.ranking));
@@ -165,7 +98,7 @@ class _SNRIndicatorState extends State<SNRIndicator> {
       constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
       child: InkWell(
         onTap: directRepeater != null
-            ? () => _showFullPathDialog(context, directBestRepeaters)
+            ? () => _showFullPathDialog(context)
             : null,
         borderRadius: BorderRadius.circular(8),
         child: Padding(
@@ -216,16 +149,16 @@ class _SNRIndicatorState extends State<SNRIndicator> {
     return "${days}d";
   }
 
-  void _showFullPathDialog(
-    BuildContext context,
-    List<DirectRepeater> directBestRepeaters,
-  ) {
+  void _showFullPathDialog(BuildContext context) {
     final l10n = context.l10n;
+    final directBestRepeaters = List.of(widget.connector.directRepeaters)
+      ..sort((a, b) => b.ranking.compareTo(a.ranking));
+    final allContacts = widget.connector.allContacts;
 
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(l10n.snrIndicator_nearByRepeaters),
+        title: Text(l10n.repeatersHeard_title),
         content: SizedBox(
           width: double.maxFinite,
           child: Column(
@@ -233,7 +166,7 @@ class _SNRIndicatorState extends State<SNRIndicator> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                l10n.snrIndicator_nearByRepeatersDescription,
+                l10n.repeatersHeard_info,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
@@ -248,27 +181,14 @@ class _SNRIndicatorState extends State<SNRIndicator> {
                     separatorBuilder: (_, _) => const Divider(height: 1),
                     itemBuilder: (context, index) {
                       final repeater = directBestRepeaters[index];
-                      final allContacts = widget.connector.allContacts;
-
-                      final selfLat = widget.connector.selfLatitude;
-                      final selfLon = widget.connector.selfLongitude;
-
-                      LatLng? selfPoint;
-                      if (selfLat != null &&
-                          selfLon != null &&
-                          _isValidSelfLocation(selfLat, selfLon)) {
-                        selfPoint = LatLng(selfLat, selfLon);
-                      }
-
-                      final contact = _getRepeaterPrefixMatchNearLocation(
+                      final contacts = heardRepeaterContacts(
+                        widget.connector,
                         allContacts,
-                        repeater.pubkeyPrefix,
-                        contactKeyHex: repeater.contactKeyHex,
-                        searchPoint: selfPoint,
-                        preferFavorites: true,
+                        repeater.pubkeyPrefixHex,
+                        repeater.contactKeyHex,
+                        shared: repeater.shared,
                       );
-
-                      final name = contact?.name;
+                      final name = heardRepeaterName(l10n, contacts);
                       final prefixLabel = PathHelper.formatHopHex(
                         repeater.pubkeyPrefix,
                       );
@@ -282,13 +202,25 @@ class _SNRIndicatorState extends State<SNRIndicator> {
                         button: true,
                         hint: l10n.map_details,
                         child: InkWell(
-                          onTap: () => contact != null
-                              ? showNodeInfoSheet(context, contact)
-                              : _showUnknownRepeaterSheet(
-                                  context,
-                                  repeater,
-                                  prefixLabel,
-                                ),
+                          onTap: () async {
+                            if (contacts.isEmpty) {
+                              return _showUnknownRepeaterSheet(
+                                context,
+                                repeater,
+                                prefixLabel,
+                              );
+                            }
+                            final contact = contacts.length == 1
+                                ? contacts.single
+                                : await showHeardRepeaterChooser(
+                                    context,
+                                    prefixLabel,
+                                    contacts,
+                                  );
+                            if (contact != null && context.mounted) {
+                              showNodeInfoSheet(context, contact);
+                            }
+                          },
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(minHeight: 56),
                             child: Padding(
@@ -299,7 +231,9 @@ class _SNRIndicatorState extends State<SNRIndicator> {
                               child: Row(
                                 children: [
                                   AvatarCircle(
-                                    name: name ?? prefixLabel,
+                                    name: contacts.length == 1
+                                        ? contacts.single.name
+                                        : prefixLabel,
                                     size: 36,
                                     color: colorScheme.onSurfaceVariant,
                                   ),
@@ -326,12 +260,14 @@ class _SNRIndicatorState extends State<SNRIndicator> {
                                               color: snrColor,
                                             ),
                                             const SizedBox(width: 6),
-                                            Text(
-                                              '${repeater.snr.toStringAsFixed(1)} dB • ${_formatLastUpdated(repeater.lastUpdated)}',
-                                              style: MeshTheme.mono(
-                                                fontSize: 12,
-                                                color: colorScheme
-                                                    .onSurfaceVariant,
+                                            Flexible(
+                                              child: Text(
+                                                '${repeater.snr.toStringAsFixed(1)} dB • ${_formatLastUpdated(repeater.lastUpdated)}',
+                                                style: MeshTheme.mono(
+                                                  fontSize: 12,
+                                                  color: colorScheme
+                                                      .onSurfaceVariant,
+                                                ),
                                               ),
                                             ),
                                           ],
@@ -404,7 +340,7 @@ class _SNRIndicatorState extends State<SNRIndicator> {
                       ),
                       NodeInfoRow(
                         label: l10n.repeater_lastSnr,
-                        value: '${repeater.snr.toStringAsFixed(1)} dB',
+                        value: '${repeater.lastSnr.toStringAsFixed(1)} dB',
                       ),
                       NodeInfoRow(
                         label: l10n.map_lastSeen,

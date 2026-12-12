@@ -6179,14 +6179,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Eksport danych mapy GPX meshcore-open';
 
   @override
-  String get snrIndicator_nearByRepeaters => 'Pobliskie przekaźniki';
-
-  @override
   String get snrIndicator_lastSeen => 'Ostatnio widziany';
-
-  @override
-  String get snrIndicator_nearByRepeatersDescription =>
-      'Przekaźniki usłyszane bezpośrednio przez Twoje radio, najpierw te ostatnio usłyszane.';
 
   @override
   String get snrIndicator_unknownRepeater => 'Nieznany przekaźnik';
@@ -6425,6 +6418,129 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get radioStats_settingsTile => 'Statystyki radiowe';
+
+  @override
+  String get radioStats_noRepeaters => 'Brak w ciągu ostatnich 30 minut';
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString pakietu',
+      many: '$countString pakietów',
+      few: '$countString pakiety',
+      one: '1 pakiet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => 'Usłyszane przekaźniki';
+
+  @override
+  String get repeatersHeard_info =>
+      'Przekaźniki usłyszane przez radio w ciągu ostatnich 30 minut (ogłoszenia, pakiety flood i odpowiedzi na skanowanie)';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Przekaźniki ($countString)';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return 'Sortuj: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString z $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$countString z $totalString pakietów',
+      many: '$countString z $totalString pakietów',
+      few: '$countString z $totalString pakietów',
+      one: '$countString z 1 pakietu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first lub $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first lub $count innych',
+      many: '$first lub $count innych',
+      few: '$first lub $count inne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => 'Który?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return 'Te kontakty mają wspólne ID $id, więc aplikacja nie wie, który z nich usłyszało radio';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => 'Identyfikacja przekaźników';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      'Prosi przekaźniki w zasięgu o zgłoszenie się, aby pokazać też te ciche i nazwać te ze wspólnym ID';
+
+  @override
+  String get repeatersHeard_identifySend => 'Wyślij żądanie';
+
+  @override
+  String get repeatersHeard_identifySent =>
+      'Żądanie wysłane. Odpowiedzi mogą dotrzeć po kilku sekundach.';
+
+  @override
+  String get repeatersHeard_sortPackets => 'Pakiety';
+
+  @override
+  String get repeatersHeard_sortLastHeard => 'Ostatnio usłyszane';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
 
   @override
   String get radioStats_settingsSubtitle =>
@@ -10088,4 +10204,546 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get packetsHeard_title => 'Usłyszane pakiety';
+
+  @override
+  String packetsHeard_description(int count) {
+    return 'Najnowsze na górze. Aplikacja przechowuje ostatnie $count';
+  }
+
+  @override
+  String get packetsHeard_empty =>
+      'Tu pojawią się pakiety usłyszane przez radio';
+
+  @override
+  String get packetsHeard_noMatches => 'Żaden pakiet nie pasuje do filtra';
+
+  @override
+  String packetsHeard_newPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nowego',
+      many: '$count nowych',
+      few: '$count nowe',
+      one: '1 nowy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_showNewPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pokaż $count nowego pakietu',
+      many: 'Pokaż $count nowych pakietów',
+      few: 'Pokaż $count nowe pakiety',
+      one: 'Pokaż 1 nowy pakiet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_packets => 'Pakiety';
+
+  @override
+  String packetsHeard_listTitle(int count) {
+    return 'Pakiety ($count)';
+  }
+
+  @override
+  String packetsHeard_listTitleFiltered(int shown, int total) {
+    return 'Pakiety ($shown z $total)';
+  }
+
+  @override
+  String packetsHeard_inMinutes(int minutes) {
+    return 'w $minutes min';
+  }
+
+  @override
+  String packetsHeard_inDuration(String duration) {
+    return 'w $duration';
+  }
+
+  @override
+  String get packetsHeard_duplicates => 'Powtórzenia';
+
+  @override
+  String packetsHeard_duplicateShare(int percent, int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$percent% z $totalString';
+  }
+
+  @override
+  String get packetsHeard_duplicatesHint =>
+      'Pokaż tylko pakiety usłyszane więcej niż raz';
+
+  @override
+  String get packetsHeard_averageHops => 'Śr. skoków';
+
+  @override
+  String packetsHeard_maxHops(int count) {
+    return 'maks. $count';
+  }
+
+  @override
+  String get packetsHeard_perMinute => 'Na minutę';
+
+  @override
+  String get packetsHeard_average => 'śr.';
+
+  @override
+  String get packetsHeard_types => 'Typy';
+
+  @override
+  String get packetsHeard_tapToFilter => 'Dotknij, aby filtrować';
+
+  @override
+  String packetsHeard_typeCode(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'grp': 'GRP',
+      'dat': 'DAT',
+      'adv': 'ADV',
+      'dm': 'DM',
+      'ack': 'ACK',
+      'multi': 'MULTI',
+      'pth': 'PTH',
+      'req': 'REQ',
+      'rsp': 'RSP',
+      'anon': 'ANON',
+      'trc': 'TRC',
+      'ctl': 'CTL',
+      'raw': 'RAW',
+      'bad': 'BAD',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_typeCodeOther(int number) {
+    return 'T$number';
+  }
+
+  @override
+  String get packetsHeard_clearFilter => 'Wyczyść filtr';
+
+  @override
+  String get packetsHeard_typeAdvert => 'Ogłoszenie';
+
+  @override
+  String get packetsHeard_typeChannelMessage => 'Wiadomość kanału';
+
+  @override
+  String get packetsHeard_typeChannelData => 'Dane kanału';
+
+  @override
+  String get packetsHeard_typeDirectMessage => 'Wiadomość prywatna';
+
+  @override
+  String get packetsHeard_typeAck => 'ACK';
+
+  @override
+  String get packetsHeard_typePath => 'Ścieżka';
+
+  @override
+  String get packetsHeard_typeTrace => 'Śledzenie';
+
+  @override
+  String get packetsHeard_typeRequest => 'Żądanie';
+
+  @override
+  String get packetsHeard_typeResponse => 'Odpowiedź';
+
+  @override
+  String get packetsHeard_typeAnonRequest => 'Żądanie anonimowe';
+
+  @override
+  String get packetsHeard_typeControl => 'Sterowanie';
+
+  @override
+  String get packetsHeard_typeMultipart => 'Wieloczęściowy';
+
+  @override
+  String get packetsHeard_typeRaw => 'Surowe';
+
+  @override
+  String packetsHeard_typeOther(int number) {
+    return 'Typ $number';
+  }
+
+  @override
+  String get packetsHeard_typeUnreadable => 'Nieczytelny';
+
+  @override
+  String packetsHeard_db(String value) {
+    return '${value}dB';
+  }
+
+  @override
+  String packetsHeard_dbm(int value) {
+    return '${value}dBm';
+  }
+
+  @override
+  String packetsHeard_byteCount(int count) {
+    return '${count}B';
+  }
+
+  @override
+  String packetsHeard_ms(int ms) {
+    return '${ms}ms';
+  }
+
+  @override
+  String packetsHeard_seconds(String seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String packetsHeard_snrLabel(String value) {
+    return 'SNR $value dB';
+  }
+
+  @override
+  String packetsHeard_rssiLabel(int value) {
+    return 'RSSI $value dBm';
+  }
+
+  @override
+  String packetsHeard_copyMark(int number, int total) {
+    return '$number/$total';
+  }
+
+  @override
+  String packetsHeard_heardOf(int number, int total) {
+    return 'Usłyszano $number z $total';
+  }
+
+  @override
+  String packetsHeard_duplicateNumber(int number) {
+    return 'Powtórzenie $number';
+  }
+
+  @override
+  String packetsHeard_copyNumber(int number) {
+    return '#$number';
+  }
+
+  @override
+  String packetsHeard_after(String time) {
+    return '+$time';
+  }
+
+  @override
+  String get packetsHeard_via => 'przez';
+
+  @override
+  String packetsHeard_moreHops(int count) {
+    return 'jeszcze $count';
+  }
+
+  @override
+  String get packetsHeard_markYours => 'Twój';
+
+  @override
+  String get packetsHeard_markYourScan => 'Twój skan';
+
+  @override
+  String get packetsHeard_markNew => 'Nowy';
+
+  @override
+  String get packetsHeard_markBadSignature => 'Zły podpis';
+
+  @override
+  String get packetsHeard_otherChannel => 'Inny kanał';
+
+  @override
+  String packetsHeard_channelHash(String hash) {
+    return 'Kanał $hash';
+  }
+
+  @override
+  String get packetsHeard_encrypted => 'zaszyfrowany';
+
+  @override
+  String packetsHeard_picturePart(String sender, int part, int total) {
+    return 'Zdjęcie od $sender · część $part z $total';
+  }
+
+  @override
+  String packetsHeard_pictureRepairPart(String sender) {
+    return 'Zdjęcie od $sender · część naprawcza';
+  }
+
+  @override
+  String get packetsHeard_picture => 'Zdjęcie';
+
+  @override
+  String packetsHeard_dataType(String type) {
+    return 'Typ danych $type';
+  }
+
+  @override
+  String get packetsHeard_confirmsYours => 'Potwierdza Twoją wiadomość';
+
+  @override
+  String packetsHeard_moreParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'części',
+      many: 'części',
+      few: 'części',
+      one: 'część',
+    );
+    return 'jeszcze $count $_temp0';
+  }
+
+  @override
+  String packetsHeard_traceProgress(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'skoku',
+      many: 'skoków',
+      few: 'skoków',
+      one: 'skoku',
+    );
+    return '$done z $total $_temp0';
+  }
+
+  @override
+  String get packetsHeard_traceDone => 'ukończono';
+
+  @override
+  String get packetsHeard_discoverRequest => 'Żądanie wykrycia';
+
+  @override
+  String get packetsHeard_discoverAnswer => 'Odpowiedź na wykrycie';
+
+  @override
+  String packetsHeard_tag(String tag) {
+    return 'tag $tag';
+  }
+
+  @override
+  String packetsHeard_heardYouAt(String snr) {
+    return 'usłyszał nas z $snr';
+  }
+
+  @override
+  String get packetsHeard_time => 'Czas';
+
+  @override
+  String get packetsHeard_path => 'Ścieżka';
+
+  @override
+  String get packetsHeard_pathZeroHop => 'Usłyszany bezpośrednio od nadawcy';
+
+  @override
+  String get packetsHeard_route => 'Trasa';
+
+  @override
+  String packetsHeard_hopsToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'skoku',
+      many: 'skoków',
+      few: 'skoki',
+      one: 'skok',
+    );
+    return 'jeszcze $count $_temp0';
+  }
+
+  @override
+  String packetsHeard_regionNamed(String name) {
+    return 'region $name';
+  }
+
+  @override
+  String get packetsHeard_regionUnknown => 'Nieznany region';
+
+  @override
+  String get packetsHeard_regionNowhere => 'Nieprzekazywany';
+
+  @override
+  String get packetsHeard_allRegions => 'wszystkie regiony';
+
+  @override
+  String get packetsHeard_signal => 'Sygnał';
+
+  @override
+  String packetsHeard_signalValue(String snr, int rssi) {
+    return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String get packetsHeard_firstHeard => 'Pierwszy odbiór';
+
+  @override
+  String get packetsHeard_sentAt => 'Wysłano';
+
+  @override
+  String get packetsHeard_compression => 'Kompresja';
+
+  @override
+  String get packetsHeard_smaz => 'SMAZ';
+
+  @override
+  String get packetsHeard_hash => 'Hash';
+
+  @override
+  String get packetsHeard_key => 'Klucz';
+
+  @override
+  String get packetsHeard_name => 'Nazwa';
+
+  @override
+  String get packetsHeard_location => 'Lokalizacja';
+
+  @override
+  String get packetsHeard_locationNotShared => 'Nieudostępniona';
+
+  @override
+  String get packetsHeard_signedAt => 'Podpisano';
+
+  @override
+  String get packetsHeard_snrPerHop => 'SNR na skok';
+
+  @override
+  String get packetsHeard_bytes => 'Bajty';
+
+  @override
+  String packetsHeard_sizeBytes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'bajta',
+      many: 'bajtów',
+      few: 'bajty',
+      one: 'bajt',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String packetsHeard_airtimeMs(int ms) {
+    return 'około $ms ms w eterze';
+  }
+
+  @override
+  String packetsHeard_airtimeSeconds(String seconds) {
+    return 'około $seconds s w eterze';
+  }
+
+  @override
+  String packetsHeard_field(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'header': 'Nagłówek',
+      'transportCodes': 'Kody transportowe',
+      'pathLength': 'Długość ścieżki',
+      'path': 'Ścieżka',
+      'snrs': 'SNR',
+      'destination': 'Cel',
+      'source': 'Źródło',
+      'senderKey': 'Klucz nadawcy',
+      'mac': 'MAC',
+      'encrypted': 'Zaszyfrowane',
+      'channelHash': 'Hash kanału',
+      'publicKey': 'Klucz publiczny',
+      'timestamp': 'Znacznik czasu',
+      'signature': 'Podpis',
+      'flags': 'Flagi',
+      'location': 'Lokalizacja',
+      'features': 'Funkcje',
+      'name': 'Nazwa',
+      'ackCode': 'Kod ACK',
+      'multipart': 'Części',
+      'tag': 'Tag',
+      'authCode': 'Kod autoryzacji',
+      'traceFlags': 'Flagi',
+      'traceRoute': 'Trasa',
+      'controlType': 'Podtyp',
+      'typeFilter': 'Filtr typów',
+      'since': 'Od',
+      'snr': 'SNR',
+      'key': 'Klucz',
+      'other': 'Dane',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_routeType(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {
+      'transportFlood': 'Transport Flood',
+      'flood': 'Flood',
+      'direct': 'Bezpośrednio',
+      'other': 'Transport bezpośrednio',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_headerValue(String route, String type, int version) {
+    return '$route · $type · v$version';
+  }
+
+  @override
+  String packetsHeard_pathLengthValue(int count, int width) {
+    String _temp0 = intl.Intl.pluralLogic(
+      width,
+      locale: localeName,
+      other: 'bajta',
+      many: 'bajtów',
+      few: 'bajty',
+      one: 'bajt',
+    );
+    return '$count x $width $_temp0';
+  }
+
+  @override
+  String packetsHeard_idBytes(int width) {
+    return 'ID $width-bajtowe';
+  }
+
+  @override
+  String get packetsHeard_decrypted => 'odszyfrowany';
+
+  @override
+  String get packetsHeard_signatureValid => 'Zgodny z kluczem';
+
+  @override
+  String get packetsHeard_sinceAny => 'Kiedykolwiek';
+
+  @override
+  String get packetsHeard_copyAll => 'Kopiuj wszystko';
+
+  @override
+  String packetsHeard_copyValue(String name) {
+    return 'Kopiuj: $name';
+  }
+
+  @override
+  String packetsHeard_valueCopied(String name) {
+    return 'Skopiowano: $name';
+  }
+
+  @override
+  String get packetsHeard_bytesCopied => 'Skopiowano bajty pakietu';
+
+  @override
+  String get packetsHeard_openContact => 'Otwórz kontakt';
+
+  @override
+  String get packetsHeard_viewPath => 'Pokaż ścieżkę';
 }

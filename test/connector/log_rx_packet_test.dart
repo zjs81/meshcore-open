@@ -10,6 +10,7 @@ import 'package:meshcore_open/connector/raw_packet.dart';
 import 'package:meshcore_open/models/channel.dart';
 import 'package:meshcore_open/models/channel_message.dart';
 import 'package:meshcore_open/models/contact.dart';
+import 'package:meshcore_open/review_mode/review_frames.dart';
 import 'package:meshcore_open/review_mode/review_radio.dart';
 import 'package:meshcore_open/review_mode/review_script.dart';
 import 'package:meshcore_open/services/app_debug_log_service.dart';
@@ -65,6 +66,27 @@ Uint8List _groupTextPayload(Uint8List psk, String text) {
   final channelHash = crypto.sha256.convert(psk).bytes[0];
   return Uint8List.fromList([channelHash, mac[0], mac[1], ...encrypted]);
 }
+
+/// A connector that knows its radio, as Repeaters Heard only counts
+/// packets then.
+MeshCoreConnector _withRadio() => MeshCoreConnector()
+  ..handleFrameForTest(
+    ReviewFrames.selfInfo(
+      publicKey: Uint8List.fromList(List.filled(32, 0x42)),
+      name: 'Self',
+      latitudeE6: 0,
+      longitudeE6: 0,
+      frequencyHz: 869525000,
+      bandwidthHz: 250000,
+      spreadingFactor: 11,
+      codingRate: 5,
+      txPowerDbm: 20,
+      maxTxPowerDbm: 22,
+    ),
+  );
+
+String _hex(List<int> bytes) =>
+    bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
 
 late MeshCoreConnector _connector;
 final _log = AppDebugLogService();
@@ -128,7 +150,7 @@ void main() {
         final width = (pathLen >> 6) + 1;
         final hops = path.length ~/ width;
         final scoped = route == 0 || route == 3;
-        final connector = MeshCoreConnector();
+        final connector = _withRadio();
         final advert = await _signedAdvert(seedByte, 'R');
         // The advert and the channel message share the route and path.
         List<int> packet(int type, List<int> transport, List<int> payload) => [
@@ -156,15 +178,26 @@ void main() {
           connector.routeContextFor(contact).contactHeardDirectly,
           path.isEmpty,
         );
-        final repeater = connector.directRepeaters.single;
-        expect(repeater.snr, -5.5);
-        expect(repeater.pathHashWidth, width);
+        final heard = path.isEmpty
+            ? advert.sublist(0, width)
+            : path.sublist(path.length - width);
         expect(
-          repeater.pubkeyPrefix,
-          path.isEmpty
-              ? advert.sublist(0, width)
-              : path.sublist(path.length - width),
+          connector.routeContextFor(null).firstHopHeard(heard, width),
+          isTrue,
         );
+        // Repeaters Heard: the advert's own key with no path, else the last
+        // hop of a flood packet (a direct one doesn't name it).
+        if (path.isEmpty || route <= 1) {
+          final repeater = connector.directRepeaters.single;
+          expect(repeater.snr, -5.5);
+          if (path.isEmpty) {
+            expect(repeater.contactKeyHex, _hex(advert.sublist(0, 32)));
+          } else {
+            expect(repeater.pubkeyPrefix, heard);
+          }
+        } else {
+          expect(connector.directRepeaters, isEmpty);
+        }
 
         final text = 'valid $seedByte';
         final payload = _groupTextPayload(_psk, 'Ranger Pat: $text');
@@ -200,11 +233,14 @@ void main() {
   ]) {
     final seedByte = badSeed++;
     test('$name changes nothing', () async {
-      final connector = MeshCoreConnector();
+      final connector = _withRadio();
       final advert = await _signedAdvert(seedByte, 'Bad');
       final text = 'dropped $seedByte';
       final message = _groupTextPayload(_psk, 'Ranger Pat: $text');
       final warnings = <List<String>>[];
+      final heardIds = [
+        for (final r in _connector.heardRepeaters.repeaters()) r.idHex,
+      ];
       for (final (target, type, payload) in [
         (connector, payloadTypeADVERT, advert),
         (_connector, _groupText, message),
@@ -244,6 +280,12 @@ void main() {
       );
       expect(connector.routeContextFor(bad).contactHeardDirectly, isFalse);
       expect(_find(text), isNull);
+      // No repeater is taken from its path.
+      expect(connector.heardRepeaters.repeaters().single.keyHex, isNotNull);
+      expect(
+        _connector.heardRepeaters.repeaters().map((r) => r.idHex),
+        heardIds,
+      );
       // Parsed once per push, so one warning each.
       for (final pushWarnings in warnings) {
         expect(pushWarnings, [startsWith('Error parsing raw packet')]);
