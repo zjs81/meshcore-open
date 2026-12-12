@@ -2174,41 +2174,6 @@
   "settings_telemetryModeUpdated": "Način telemetrije posodobljen",
   "map_showOverlaps": "Prekrivanje ključa ponovnega predvajanja",
   "map_runTraceWithReturnPath": "Vrni se nazaj po isti poti.",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "@radioStats_stripNoise": {
     "placeholders": {
       "noiseDbm": {
@@ -2225,22 +2190,40 @@
   "appSettings_languageJa": "Japonski",
   "appSettings_languageKo": "Korejski",
   "radioStats_tooltip": "Statistike za radio in mrežo",
-  "radioStats_notConnected": "Povežite se z napravo, da si ogledate statistiko o radiju.",
   "radioStats_screenTitle": "Radijske statistike",
-  "radioStats_firmwareTooOld": "Statistika za radio zahteva združljivo programsko opremo v8 ali kasnejše.",
+  "radioStats_firmwareTooOld": "Statistika za radio zahteva združljivo programsko opremo v1.11 ali kasnejše.",
   "radioStats_waiting": "Čakam na podatke…",
-  "radioStats_noiseFloor": "Število šuma: {noiseDbm} dBm",
-  "radioStats_lastRssi": "Najkasnejše vrednost RSSI: {rssiDbm} dBm",
-  "radioStats_lastSnr": "Najkasnejše vrednost SNR: {snr} dB",
-  "radioStats_txAir": "Čas na TX (skupno): {seconds} s",
-  "radioStats_rxAir": "Čas, namenjen RX-ju (skupno): {seconds} s",
-  "radioStats_chartCaption": "Ravnovredna raven šuma (dBm) za nedavne vzorce.",
   "radioStats_stripNoise": "Število šuma: {noiseDbm} dBm",
   "radioStats_stripWaiting": "Prejemanje statistike o radiju…",
   "radioStats_settingsTile": "Radijske statistike",
+  "radioStats_settingsSummary": "Signal, paketi, ponovitelji in čas v etru",
+  "radioStats_noReply": "Radio še ni odgovoril. Radijske statistike potrebujejo companion vdelano programsko opremo v1.11 ali novejšo",
+  "radioStats_signalDescription": "Raven šuma in paketi, ki jih je slišal vaš radio, {span}",
+  "radioStats_signalChart": "Raven šuma in RSSI paketov, {span}",
+  "radioStats_noiseRange": "Raven šuma od {min} do {max} dBm",
+  "radioStats_rssiRange": "RSSI paketov od {min} do {max} dBm",
+  "radioStats_legendNoise": "Raven šuma",
+  "radioStats_legendPackets": "RSSI paketov",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "zdaj",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "paketi na minuto",
+  "radioStats_axisSecondsPerMinute": "sekunde v etru na minuto",
+  "radioStats_sectionPackets": "Nedavni paketi",
+  "radioStats_packetsDescription": "Paketi, ki jih je slišal vaš radio, {span}",
+  "radioStats_lastPacket": "Zadnji paket",
+  "radioStats_secondsAgo": "pred {seconds}s",
+  "radioStats_heard": "Slišano",
+  "radioStats_perMinutes": "/ {minutes} min",
+  "radioStats_packetsChart": "Slišani paketi na minuto, {span}",
+  "radioStats_mostInMinute": "Največ v eni minuti: {count}",
   "radioStats_noRepeaters": "Nobenega v zadnjih 30 minutah",
+  "radioStats_noRepeatersIn": "Nobenega v zadnjih {minutes} min",
   "radioStats_packetCount": "{count, plural, one{{count} paket} two{{count} paketa} few{{count} paketi} other{{count} paketov}}",
   "repeatersHeard_title": "Slišani ponovitelji",
+  "radioStats_repeatersDescription": "Ponovitelji, ki jih je slišal vaš radio, {span}",
+  "radioStats_moreRepeaters": "+{count} več",
   "repeatersHeard_info": "Ponovitelji, ki jih je vaš radio slišal v zadnjih 30 minutah (oglasi, flood paketi in odgovori na iskanje)",
   "repeatersHeard_listTitle": "Ponovitelji ({count})",
   "repeatersHeard_sortButton": "Razvrsti: {order}",
@@ -2257,7 +2240,17 @@
   "repeatersHeard_sortPackets": "Paketi",
   "repeatersHeard_sortLastHeard": "Zadnjič slišan",
   "repeatersHeard_shareBelow": "<{percent}",
-  "radioStats_settingsSubtitle": "Število šumov, RSSI, SNR in čas, ki ga je napolnila oprema",
+  "radioStats_timeOnAir": "Čas v etru",
+  "radioStats_averageOver": "povprečje za {minutes} min",
+  "radioStats_averageSinceStart": "povprečje od zagona",
+  "radioStats_airtimeDescription": "Čas, ko je vaš radio oddajal in sprejemal, {span}",
+  "radioStats_sectionSinceStart": "Čas v etru od zagona",
+  "radioStats_sinceStartDescription": "Skupaj od zagona radia pred {duration}",
+  "radioStats_lastMinutes": "zadnjih {minutes} min",
+  "radioStats_lastSeconds": "zadnjih {seconds} s",
+  "radioStats_accuracyNote": "Podatki so najbolj podrobni, ko je to okno odprto (branje vsako 1 s namesto 30 s v ozadju)",
+  "radioStats_airtimeChart": "Sekunde v etru na minuto, {span}",
+  "radioStats_airtimeTotals": "Oddajanje {tx} s, sprejem {rx} s",
   "@translation_downloadFailed": {
     "placeholders": {
       "error": {
@@ -3106,6 +3099,7 @@
   "notification_replyAppNotRunning": "MeshCore Open ne teče. Odprite ga in ponovno pošite odgovor.",
   "radioStats_sectionSignal": "Signal",
   "radioStats_sectionAirtime": "Čas v etru",
+  "radioStats_sectionRepeaters": "Zaznani ponovitelji",
   "imageSend_lossyNote": "Stisnjeno na približno {bytes} bajtov. Model prejemnika sliko rekonstruira, zato bodo podrobnosti različne.",
   "@imageSend_lossyNote": {
     "placeholders": {
@@ -4762,6 +4756,7 @@
   "packetsHeard_allRegions": "vse regije",
   "packetsHeard_signal": "Signal",
   "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_noiseFloor": "raven šuma {dbm}dBm",
   "packetsHeard_firstHeard": "Prvič slišano",
   "packetsHeard_sentAt": "Poslano ob",
   "packetsHeard_compression": "Stiskanje",

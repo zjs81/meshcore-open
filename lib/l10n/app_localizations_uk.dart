@@ -6352,44 +6352,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get radioStats_sectionAirtime => 'Час в ефірі';
 
   @override
-  String get radioStats_notConnected =>
-      'Підключіться до пристрою, щоб переглядати статистику радіо.';
+  String get radioStats_sectionRepeaters => 'Помічені ретранслятори';
 
   @override
   String get radioStats_firmwareTooOld =>
-      'Статистика радіо вимагає прошивки пристрою-компаньйона версії 8 або новішої.';
+      'Статистика радіо вимагає прошивки пристрою-компаньйона версії 1.11 або новішої.';
 
   @override
   String get radioStats_waiting => 'Очікування даних…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return 'Рівень шуму: $noiseDbm дБм';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return 'Останній показник RSSI: $rssiDbm дБм';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return 'Останній показник SNR: $snr дБ';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'Час в ефірі TX (загальний): $seconds секунд';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'Час в ефірі RX (загальний): $seconds секунд';
-  }
-
-  @override
-  String get radioStats_chartCaption =>
-      'Рівень шуму (дБм) на основі останніх вимірювань.';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -6403,7 +6373,102 @@ class AppLocalizationsUk extends AppLocalizations {
   String get radioStats_settingsTile => 'Статистика радіо';
 
   @override
+  String get radioStats_settingsSummary =>
+      'Сигнал, пакети, ретранслятори та ефірний час';
+
+  @override
+  String get radioStats_noReply =>
+      'Радіо ще не відповіло. Статистика радіо потребує прошивки компаньйона v1.11 або новішої';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'Рівень шуму та пакети, які почуло ваше радіо, $span';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'Рівень шуму та RSSI пакетів, $span';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'Рівень шуму від $min до $max дБм';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'RSSI пакетів від $min до $max дБм';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'Рівень шуму';
+
+  @override
+  String get radioStats_legendPackets => 'RSSI пакетів';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '$minutesхв';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '$secondsс';
+  }
+
+  @override
+  String get radioStats_axisNow => 'зараз';
+
+  @override
+  String get radioStats_axisDbm => 'дБм';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => 'пакетів за хвилину';
+
+  @override
+  String get radioStats_axisSecondsPerMinute => 'секунд в ефірі за хвилину';
+
+  @override
+  String get radioStats_sectionPackets => 'Останні пакети';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'Пакети, які почуло ваше радіо, $span';
+  }
+
+  @override
+  String get radioStats_lastPacket => 'Останній пакет';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return '$secondsс тому';
+  }
+
+  @override
+  String get radioStats_heard => 'Почуто';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes хв';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return 'Почуті пакети щохвилини, $span';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return 'Найбільше за хвилину: $count';
+  }
+
+  @override
   String get radioStats_noRepeaters => 'Жодного за останні 30 хвилин';
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return 'Жодного за останні $minutes хв';
+  }
 
   @override
   String radioStats_packetCount(int count) {
@@ -6424,6 +6489,20 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get repeatersHeard_title => 'Почуті ретранслятори';
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'Ретранслятори, які почуло ваше радіо, $span';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString ще';
+  }
 
   @override
   String get repeatersHeard_info =>
@@ -6524,8 +6603,52 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get radioStats_settingsSubtitle =>
-      'Рівень шуму, RSSI, SNR та час в ефірі';
+  String get radioStats_timeOnAir => 'Ефірний час';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return 'у середньому за $minutes хв';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => 'у середньому, від запуску';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'Час, який ваше радіо передавало й приймало, $span';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => 'Ефірний час від запуску';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return 'Загалом від запуску радіо $duration тому';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return 'останні $minutes хв';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return 'останні $seconds с';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'Дані найдетальніші, поки це вікно відкрите (читання кожну 1с замість 30с у фоні)';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return 'Секунди в ефірі щохвилини, $span';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return 'Передача $tx с, прийом $rx с';
+  }
 
   @override
   String get translation_title => 'Переклад';
@@ -10576,6 +10699,11 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String packetsHeard_signalValue(String snr, int rssi) {
     return 'SNR $snrдБ · RSSI $rssiдБм';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'рівень шуму $dbmдБм';
   }
 
   @override

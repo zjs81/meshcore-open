@@ -36,6 +36,7 @@ import 'package:meshcore_open/screens/channel_chat_screen.dart';
 import 'package:meshcore_open/screens/channel_message_path_screen.dart';
 import 'package:meshcore_open/screens/channels_screen.dart';
 import 'package:meshcore_open/screens/chat_screen.dart';
+import 'package:meshcore_open/models/companion_radio_stats.dart';
 import 'package:meshcore_open/screens/companion_radio_stats_screen.dart';
 import 'package:meshcore_open/screens/packets_heard_screen.dart';
 import 'package:meshcore_open/screens/repeaters_heard_screen.dart';
@@ -181,6 +182,26 @@ Future<_Env> _connect(WidgetTester tester) async {
   });
   _seedChessGames(chess, connector.channels.first.storageId!);
   return env;
+}
+
+/// Ten minutes of radio stats and heard packets, for the charts.
+void _seedRadioStats(MeshCoreConnector c) {
+  final now = DateTime.now();
+  for (var i = 19; i >= 0; i--) {
+    final at = now.subtract(Duration(seconds: 30 * i));
+    c.radioStatsHistory.recordStats(
+      CompanionRadioStats(
+        noiseFloorDbm: -112,
+        lastRssiDbm: -90,
+        lastSnrDb: 6.5,
+        txAirSecs: 20 - i,
+        rxAirSecs: 3 * (20 - i),
+        receivedAt: at,
+      ),
+      now: at,
+    );
+    c.radioStatsHistory.recordPacket(rssi: -100 + i, now: at);
+  }
 }
 
 /// Twelve repeaters heard just now, one of them a named contact, so the app
@@ -351,6 +372,9 @@ _interactions = {
   'DeviceInfo scrolled': (t, _) async {
     await t.drag(find.byType(ListView), const Offset(0, -3000));
   },
+  'CompanionRadioStats scrolled': (t, _) async {
+    await t.drag(find.byType(ListView), const Offset(0, -3000));
+  },
   // Opens every packet in place.
   'PacketsHeard expanded': (t, _) async {
     for (var i = 0; i < 5; i++) {
@@ -480,6 +504,10 @@ final Map<String, _ScreenBuilder> _screens = {
   'RegionManagement': (_) => const RegionManagementScreen(),
   'MapCache': (_) => const MapCacheScreen(),
   'CompanionRadioStats': (_) => const CompanionRadioStatsScreen(),
+  'CompanionRadioStats scrolled': (c) {
+    _seedRadioStats(c);
+    return const CompanionRadioStatsScreen();
+  },
   'RepeatersHeard': (_) => const RepeatersHeardScreen(),
   'RepeatersHeard chooser': (_) => const RepeatersHeardScreen(),
   'PacketsHeard': (_) => ChangeNotifierProvider<BleDebugLogService>.value(
@@ -596,6 +624,7 @@ void main() {
             'ChessGame',
             'Settings',
             'DeviceInfo',
+            'CompanionRadioStats',
             'PacketsHeard',
             'NodeName',
             'RadioSettings',
@@ -677,6 +706,11 @@ void main() {
             }
           }
           await tester.pumpWidget(const SizedBox());
+          // Radio Stats sets the stats poll back to 30 s as it closes;
+          // restart it on the real clock, as the poll runs while connected.
+          await tester.runAsync(
+            () async => shared.connector.setPollingInterval(30),
+          );
           // Let one-shot timers (scan and request timeouts) run out.
           await tester.pump(const Duration(minutes: 1));
 

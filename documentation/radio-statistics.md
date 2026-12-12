@@ -4,21 +4,37 @@ These statistics describe the radio connected to the app. They are separate from
 
 ## Open the screen
 
-Use Settings → Radio stats, or a radio-stats shortcut where shown. The companion must report firmware version code **8+**. On unsupported firmware the Settings tile is disabled and its subtitle shows the firmware requirement; an unsupported or disconnected radio shows an explanatory state instead of statistics.
+Use Settings → Radio Stats, the activity dot in the app bar of the main tabs and chats, or Device Info (Noise Floor tile, Radio Stats row). Stats need companion firmware v1.11 or newer. v1.10 reports the same version code (8) but has no stats; on it the page says so after a few seconds. On older firmware the Settings row is disabled and its subtitle shows the requirement.
 
-## Read the measurements
+## Sections
 
-| Measurement | Meaning |
+A note at the top says the data is most detailed while the page is on screen: the app reads it every second then, and every 30 s while another page or the background hides it, or once it is closed.
+
+| Section | Shows |
 |---|---|
-| Noise floor (dBm) | Radio’s reported background noise level |
-| Last RSSI (dBm) | Strength of the last received signal |
-| Last SNR (dB) | Signal-to-noise ratio of the last reception |
-| TX / RX airtime | Reported accumulated transmit/receive airtime |
-| Recent noise chart | Up to 120 received samples while viewing the screen |
+| Signal | Last SNR and Last RSSI (the last packet heard), Noise Floor, and a chart of up to 3 minutes: every noise floor reading as a line and a dot for each packet heard at its RSSI |
+| Recent Packets | Time since the last packet, packets heard in the time shown, packets per minute, and a row to Packets Heard |
+| Repeaters Seen | The 5 repeaters your radio heard most in the time shown (up to 30 minutes), each with its count and a bar against the first, then how many more there are (with none, it says so for the same time). The list and the row under it open [Repeaters Heard](#repeaters-heard) |
+| Airtime | Transmit and receive time over the time shown, Time on Air (the share of that time the radio was sending or receiving, averaged), and seconds on air per minute. Unknown, and the chart waits, until two stats replies give airtime; heard packets alone don't (v1.10 pushes packets but has no stats) |
+| Airtime Since Start | The radio's own transmit and receive totals, how long it has been on, and Time on Air averaged over that time (unknown when the totals are more than the uptime) |
 
-The screen requests one-second polling while open. Closing it restores the 30-second interval, or stops stats polling entirely if nothing else is holding it. The chart is a recent view, not a persistent measurement log. Use last-reception metrics together with route and delivery observations rather than interpreting one sample as a complete coverage survey.
+A noise floor of 0 means the radio has not measured it yet; it shows as unknown and is left out of the chart. Last SNR and Last RSSI show as unknown until the radio hears a packet: until then it reports an RSSI of 0, or a positive one on SX127x radios (about 99), so any RSSI of 0 or more reads as unknown. A packet with such an RSSI still counts, with no dot on the Signal chart.
 
 The thermometer action opens telemetry for your own companion radio. For remote measurements, see [repeater management](repeater-management.md#repeater-status) and [path tracing](map-and-location.md#path-trace-map).
+
+## Where the numbers come from
+
+Nothing is sent over LoRa. While the page is on screen, it asks the radio for stats every second; otherwise the app asks every 30 s for as long as a radio is connected, from any screen, so the history keeps filling while you use the rest of the app. The page also asks once per connection for the radio's uptime (unless Device Info already asked, and again if the totals drop because the radio restarted without the link dropping).
+
+The app keeps those replies and the packets the radio pushes (`PUSH_CODE_LOG_RX_DATA`, with SNR and RSSI) for 30 minutes in 30 s slots, so the charts are full when the page opens, and every noise floor reading and packet RSSI of the last 3 minutes for the Signal chart. Packet counts and airtime lose nothing at 30 s, as the radio pushes each packet it receives up to 173 bytes and reports airtime as running totals; only the noise floor is a sample, which is why the Signal chart is short and most detailed while the page is on screen. The history lasts until the app closes. While the radio is disconnected the page shows only the disconnected banner; the history stays and shows again on the next connection to the same radio, and is cleared when another radio connects.
+
+Each chart names its values above the left axis (dBm, packets per minute, seconds on air per minute) and its times back to now (30min, 15min, now). While the app has less history, the Signal chart spans 30 s, 1 or 2 minutes (3min / 90s / now when full) and the other charts 6, 10 or 20 minutes, so the first readings aren't squeezed into the right edge. Each section's description names the chart's span; the Heard tile and Time on Air name the same minutes, those that have data ("/ 7 min" and "average over 7 min" on a 10 minute chart). On the Signal chart, a pause of more than 45 s between noise floor readings breaks the line. The bar charts draw nothing for a minute with no data, the same as for a minute with 0.
+
+- The radio reports airtime in whole seconds, so quiet minutes show 0, 1 or 2 s. Receive airtime counts only packets the radio could parse.
+- Time on Air over the time shown waits for 5 minutes of replies: the radio reports whole seconds, so a shorter average would be far off.
+- Packets over 173 bytes count in receive airtime but aren't pushed, so they're missing from packet counts, the Signal chart and Repeaters Seen.
+- Packets the radio drops after pushing them (a payload version above 1, a reserved path mode or a path over 64 bytes) count in packet counts and the Signal chart, but name no repeater for Repeaters Seen.
+- Time on Air is this radio's own airtime, not how busy the channel is: packets it couldn't decode and radios out of its range aren't counted.
 
 ## Repeaters Heard
 
@@ -63,7 +79,7 @@ Marks come before the content. **Yours** is on your own packets heard back after
 
 Copies of a packet (same packet hash) stay together: the first copy heard is the full card with a copy mark ("1/3"), and each later copy is a small one-line card on top of it ("#2 · +1s via 7C", read by screen readers as "Duplicate 2"), with its signal on the right, newest on top, linked to it by a line. Packets heard in the meantime stay above the group. When the first copy is no longer kept, the oldest one left leads the group with its real number ("2/3").
 
-Tap a card to open it in place. A later copy first shows what it carries. Then come the time, the full path (every ID in order, ending with You for a flood packet, with a copy button), the route and region, and the signal (SNR and RSSI). A later copy shows when and through which repeater the first copy was heard, while that copy is kept. A channel message shows the time on the sender's clock and, when it was sent SMAZ compressed, Compression. The node's name shows where it is certain: an advert's own, or for a scan answer or an anonymous request, the contact or discovered node with that key. An advert shows its full key, location and signing time; a scan answer or an anonymous request shows its key, and a trace the SNR at each hop. Last comes the packet hash, computed as firmware does, so it matches the radio's. A copy button names what it copies ("Copy Path").
+Tap a card to open it in place. A later copy first shows what it carries. Then come the time, the full path (every ID in order, ending with You for a flood packet, with a copy button), the route and region, and the signal (SNR, RSSI and the radio's last noise floor reading before it, when one came in the minute before). A later copy shows when and through which repeater the first copy was heard, while that copy is kept. A channel message shows the time on the sender's clock and, when it was sent SMAZ compressed, Compression. The node's name shows where it is certain: an advert's own, or for a scan answer or an anonymous request, the contact or discovered node with that key. An advert shows its full key, location and signing time; a scan answer or an anonymous request shows its key, and a trace the SNR at each hop. Last comes the packet hash, computed as firmware does, so it matches the radio's. A copy button names what it copies ("Copy Path").
 
 **Bytes** shows the size and, when the radio's LoRa settings are known, the estimated airtime. It opens every byte, coloured by field, then a table of the fields, each with what it means (such as "48 bytes · decrypted · SMAZ compressed" for a compressed message) and a copy button, then Copy All. Open Chat opens the channel of a decrypted message, Open Contact the contact of an advert, and View Path draws a flood path on the map by ID; it sends nothing over the radio.
 

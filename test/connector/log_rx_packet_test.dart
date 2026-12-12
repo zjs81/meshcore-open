@@ -67,8 +67,8 @@ Uint8List _groupTextPayload(Uint8List psk, String text) {
   return Uint8List.fromList([channelHash, mac[0], mac[1], ...encrypted]);
 }
 
-/// A connector that knows its radio, as Repeaters Heard only counts
-/// packets then.
+/// A connector that knows its radio, as Radio Stats and Repeaters Heard
+/// only count packets then.
 MeshCoreConnector _withRadio() => MeshCoreConnector()
   ..handleFrameForTest(
     ReviewFrames.selfInfo(
@@ -87,6 +87,9 @@ MeshCoreConnector _withRadio() => MeshCoreConnector()
 
 String _hex(List<int> bytes) =>
     bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+
+int _packetsCounted(MeshCoreConnector c) =>
+    c.radioStatsHistory.window().nonNulls.fold(0, (n, s) => n + s.packets);
 
 late MeshCoreConnector _connector;
 final _log = AppDebugLogService();
@@ -238,6 +241,7 @@ void main() {
       final text = 'dropped $seedByte';
       final message = _groupTextPayload(_psk, 'Ranger Pat: $text');
       final warnings = <List<String>>[];
+      final counted = _packetsCounted(_connector);
       final heardIds = [
         for (final r in _connector.heardRepeaters.repeaters()) r.idHex,
       ];
@@ -280,7 +284,11 @@ void main() {
       );
       expect(connector.routeContextFor(bad).contactHeardDirectly, isFalse);
       expect(_find(text), isNull);
-      // No repeater is taken from its path.
+      // Still heard by the radio, so Radio Stats counts it, but no repeater
+      // is taken from its path.
+      expect(_packetsCounted(connector), 2);
+      expect(_packetsCounted(_connector), counted + 1);
+      expect(_connector.radioStatsHistory.recentRssi.last.dbm, -96);
       expect(connector.heardRepeaters.repeaters().single.keyHex, isNotNull);
       expect(
         _connector.heardRepeaters.repeaters().map((r) => r.idHex),

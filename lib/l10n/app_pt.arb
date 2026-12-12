@@ -2182,41 +2182,6 @@
   "settings_multiAck": "ACKs múltiplos",
   "map_showOverlaps": "Sobreposições da Chave Repeater",
   "map_runTraceWithReturnPath": "Retornar ao mesmo caminho.",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "@radioStats_stripNoise": {
     "placeholders": {
       "noiseDbm": {
@@ -2234,21 +2199,40 @@
   "appSettings_languageKo": "Coreano",
   "radioStats_tooltip": "Estatísticas de rádio e malha",
   "radioStats_screenTitle": "Estatísticas de rádio",
-  "radioStats_notConnected": "Conecte-se a um dispositivo para visualizar estatísticas de rádio.",
-  "radioStats_firmwareTooOld": "As estatísticas de rádio exigem o firmware v8 ou uma versão mais recente.",
+  "radioStats_firmwareTooOld": "As estatísticas de rádio exigem o firmware v1.11 ou uma versão mais recente.",
   "radioStats_waiting": "Aguardando dados…",
-  "radioStats_noiseFloor": "Nível de ruído: {noiseDbm} dBm",
-  "radioStats_lastRssi": "Último RSSI: {rssiDbm} dBm",
-  "radioStats_lastSnr": "Último SNR: {snr} dB",
-  "radioStats_txAir": "Tempo de transmissão da TX (total): {seconds} s",
-  "radioStats_rxAir": "Tempo de uso do RX (total): {seconds} s",
-  "radioStats_chartCaption": "Nível de ruído (dBm) em amostras recentes.",
   "radioStats_stripNoise": "Nível de ruído: {noiseDbm} dBm",
   "radioStats_stripWaiting": "Obtendo estatísticas de rádio…",
   "radioStats_settingsTile": "Estatísticas de rádio",
+  "radioStats_sectionRepeaters": "Repetidores vistos",
+  "radioStats_settingsSummary": "Sinal, pacotes, repetidores e tempo de transmissão",
+  "radioStats_noReply": "O rádio ainda não respondeu. As estatísticas de rádio exigem o firmware companion v1.11 ou mais recente",
+  "radioStats_signalDescription": "Nível de ruído e pacotes que seu rádio ouviu, {span}",
+  "radioStats_signalChart": "Nível de ruído e RSSI dos pacotes, {span}",
+  "radioStats_noiseRange": "Nível de ruído de {min} a {max} dBm",
+  "radioStats_rssiRange": "RSSI dos pacotes de {min} a {max} dBm",
+  "radioStats_legendNoise": "Nível de ruído",
+  "radioStats_legendPackets": "RSSI dos pacotes",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "agora",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "pacotes por minuto",
+  "radioStats_axisSecondsPerMinute": "segundos no ar por minuto",
+  "radioStats_sectionPackets": "Pacotes recentes",
+  "radioStats_packetsDescription": "Pacotes que seu rádio ouviu, {span}",
+  "radioStats_lastPacket": "Último pacote",
+  "radioStats_secondsAgo": "há {seconds}s",
+  "radioStats_heard": "Ouvidos",
+  "radioStats_perMinutes": "/ {minutes} min",
+  "radioStats_packetsChart": "Pacotes ouvidos por minuto, {span}",
+  "radioStats_mostInMinute": "Máximo em um minuto: {count}",
   "radioStats_noRepeaters": "Nenhum nos últimos 30 minutos",
+  "radioStats_noRepeatersIn": "Nenhum nos últimos {minutes} min",
   "radioStats_packetCount": "{count, plural, =1{1 pacote} other{{count} pacotes}}",
   "repeatersHeard_title": "Repetidores ouvidos",
+  "radioStats_repeatersDescription": "Repetidores que seu rádio ouviu, {span}",
+  "radioStats_moreRepeaters": "+{count} mais",
   "repeatersHeard_info": "Repetidores que seu rádio ouviu nos últimos 30 minutos (anúncios, pacotes Flood e respostas a buscas)",
   "repeatersHeard_listTitle": "Repetidores ({count})",
   "repeatersHeard_sortButton": "Ordenar: {order}",
@@ -2265,6 +2249,17 @@
   "repeatersHeard_sortPackets": "Pacotes",
   "repeatersHeard_sortLastHeard": "Mais recente",
   "repeatersHeard_shareBelow": "<{percent}",
+  "radioStats_timeOnAir": "Tempo no ar",
+  "radioStats_averageOver": "média em {minutes} min",
+  "radioStats_averageSinceStart": "média, desde o início",
+  "radioStats_airtimeDescription": "Tempo que seu rádio passou enviando e recebendo, {span}",
+  "radioStats_sectionSinceStart": "Tempo de transmissão desde o início",
+  "radioStats_sinceStartDescription": "Totais desde que seu rádio iniciou, há {duration}",
+  "radioStats_lastMinutes": "últimos {minutes} min",
+  "radioStats_lastSeconds": "últimos {seconds} s",
+  "radioStats_accuracyNote": "Os dados são mais detalhados com esta janela aberta (lidos a cada 1s em vez de 30s em segundo plano)",
+  "radioStats_airtimeChart": "Segundos no ar por minuto, {span}",
+  "radioStats_airtimeTotals": "Transmissão {tx} s, recepção {rx} s",
   "packetsHeard_title": "Pacotes ouvidos",
   "packetsHeard_description": "Mais recentes primeiro. O app guarda os últimos {count}",
   "packetsHeard_empty": "Os pacotes que seu rádio ouvir aparecem aqui",
@@ -2347,6 +2342,7 @@
   "packetsHeard_allRegions": "todas as regiões",
   "packetsHeard_signal": "Sinal",
   "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_noiseFloor": "nível de ruído {dbm}dBm",
   "packetsHeard_firstHeard": "Primeira recepção",
   "packetsHeard_sentAt": "Hora de envio",
   "packetsHeard_compression": "Compressão",
@@ -2376,7 +2372,6 @@
   "packetsHeard_bytesCopied": "Bytes do pacote copiados",
   "packetsHeard_openContact": "Abrir contato",
   "packetsHeard_viewPath": "Ver caminho",
-  "radioStats_settingsSubtitle": "Nível de ruído, RSSI, SNR e tempo de transmissão",
   "@translation_downloadFailed": {
     "placeholders": {
       "error": {

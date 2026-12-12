@@ -2273,41 +2273,6 @@
   "settings_multiAck": "Viaceré ACK",
   "map_showOverlaps": "Prekrývanie opakovača kľúča",
   "map_runTraceWithReturnPath": "Vráťte sa späť po tej istej ceste.",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "@radioStats_stripNoise": {
     "placeholders": {
       "noiseDbm": {
@@ -2325,21 +2290,39 @@
   "appSettings_languageKo": "Kórejský",
   "radioStats_tooltip": "Statistiky rádiových a sieťových kanálov",
   "radioStats_screenTitle": "Štatistiky rádiových vysielaní",
-  "radioStats_notConnected": "Pripojte sa k zariadeniu, aby ste mohli sledovať štatistiky rádiového vysielania.",
-  "radioStats_firmwareTooOld": "Statistické údaje z rádia vyžadujú sprievodný softvér verzie v8 alebo novšej.",
+  "radioStats_firmwareTooOld": "Statistické údaje z rádia vyžadujú sprievodný softvér verzie v1.11 alebo novšej.",
   "radioStats_waiting": "Čakám na údaje…",
-  "radioStats_noiseFloor": "Úroveň hluku: {noiseDbm} dBm",
-  "radioStats_lastRssi": "Posledný údaj RSSI: {rssiDbm} dBm",
-  "radioStats_lastSnr": "Posledná hodnota SNR: {snr} dB",
-  "radioStats_txAir": "Čas vysielania na TX (celkový): {seconds} s",
-  "radioStats_rxAir": "Čas RX (celkový): {seconds} s",
-  "radioStats_chartCaption": "Úroveň šumu (dBm) pre posledné vzorky.",
   "radioStats_stripNoise": "Úroveň hluku: {noiseDbm} dBm",
   "radioStats_stripWaiting": "Získavanie údajov o rádiu…",
   "radioStats_settingsTile": "Štatistiky rádiových vysielaní",
+  "radioStats_settingsSummary": "Signál, pakety, opakovače a čas vysielania",
+  "radioStats_noReply": "Rádio zatiaľ neodpovedá. Štatistiky rádia vyžadujú firmvér companion v1.11 alebo novší",
+  "radioStats_signalDescription": "Úroveň šumu a pakety, ktoré rádio počulo, {span}",
+  "radioStats_signalChart": "Úroveň šumu a RSSI paketov, {span}",
+  "radioStats_noiseRange": "Úroveň šumu {min} až {max} dBm",
+  "radioStats_rssiRange": "RSSI paketov {min} až {max} dBm",
+  "radioStats_legendNoise": "Úroveň šumu",
+  "radioStats_legendPackets": "RSSI paketov",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "teraz",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "pakety za minútu",
+  "radioStats_axisSecondsPerMinute": "sekundy v éteri za minútu",
+  "radioStats_sectionPackets": "Posledné pakety",
+  "radioStats_packetsDescription": "Pakety, ktoré rádio počulo, {span}",
+  "radioStats_lastPacket": "Posledný paket",
+  "radioStats_secondsAgo": "pred {seconds} s",
+  "radioStats_heard": "Počuté",
+  "radioStats_perMinutes": "/ {minutes} min",
+  "radioStats_packetsChart": "Pakety počuté každú minútu, {span}",
+  "radioStats_mostInMinute": "Najviac za minútu: {count}",
   "radioStats_noRepeaters": "Žiadne za posledných 30 minút",
+  "radioStats_noRepeatersIn": "Žiadne za posledných {minutes} min",
   "radioStats_packetCount": "{count, plural, =1{1 paket} few{{count} pakety} many{{count} paketu} other{{count} paketov}}",
   "repeatersHeard_title": "Počuté opakovače",
+  "radioStats_repeatersDescription": "Opakovače, ktoré rádio počulo, {span}",
+  "radioStats_moreRepeaters": "+{count} ďalšie",
   "repeatersHeard_info": "Opakovače, ktoré rádio počulo za posledných 30 minút (inzeráty, flood pakety a odpovede na skenovanie)",
   "repeatersHeard_listTitle": "Opakovače ({count})",
   "repeatersHeard_sortButton": "Triediť: {order}",
@@ -2356,7 +2339,17 @@
   "repeatersHeard_sortPackets": "Pakety",
   "repeatersHeard_sortLastHeard": "Naposledy počutý",
   "repeatersHeard_shareBelow": "<{percent}",
-  "radioStats_settingsSubtitle": "Úroveň hluku, RSSI, SNR a časové rozloženie",
+  "radioStats_timeOnAir": "Čas v éteri",
+  "radioStats_averageOver": "priemer za {minutes} min",
+  "radioStats_averageSinceStart": "priemer od spustenia",
+  "radioStats_airtimeDescription": "Čas, ktorý rádio strávilo vysielaním a príjmom, {span}",
+  "radioStats_sectionSinceStart": "Čas vysielania od spustenia",
+  "radioStats_sinceStartDescription": "Súčty od spustenia rádia pred {duration}",
+  "radioStats_lastMinutes": "posledných {minutes} min",
+  "radioStats_lastSeconds": "posledných {seconds} s",
+  "radioStats_accuracyNote": "Údaje sú najpodrobnejšie, keď je toto okno otvorené (čítanie každú 1 s namiesto 30 s na pozadí)",
+  "radioStats_airtimeChart": "Sekundy v éteri za minútu, {span}",
+  "radioStats_airtimeTotals": "Vysielanie {tx} s, príjem {rx} s",
   "@translation_downloadFailed": {
     "placeholders": {
       "error": {
@@ -3233,6 +3226,7 @@
   "snrIndicator_unknownRepeaterHint": "Tento opakovač zatiaľ nie je vo vašich kontaktoch. Jeho názov, poloha a možnosti sa zobrazia, keď rádio prijme jeho inzerát.",
   "radioStats_sectionSignal": "Signál",
   "radioStats_sectionAirtime": "Čas vysielania",
+  "radioStats_sectionRepeaters": "Videné opakovače",
   "imageSend_lossyNote": "Komprimované približne na {bytes} bajtov. Model príjemcu obraz zrekonštruuje, takže detaily sa budú líšiť.",
   "@imageSend_lossyNote": {
     "placeholders": {
@@ -4585,6 +4579,7 @@
   "packetsHeard_allRegions": "všetky regióny",
   "packetsHeard_signal": "Signál",
   "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_noiseFloor": "úroveň šumu {dbm}dBm",
   "packetsHeard_firstHeard": "Prvýkrát počuté",
   "packetsHeard_sentAt": "Odoslané",
   "packetsHeard_compression": "Kompresia",

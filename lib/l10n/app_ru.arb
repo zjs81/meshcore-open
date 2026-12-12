@@ -1453,41 +1453,6 @@
   "settings_telemetryModeUpdated": "Режим телеметрии обновлен",
   "map_showOverlaps": "Перекрытия ключа повтора",
   "map_runTraceWithReturnPath": "Вернуться обратно по тому же пути",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "@radioStats_stripNoise": {
     "placeholders": {
       "noiseDbm": {
@@ -1505,19 +1470,11 @@
   "appSettings_languageKo": "Корейский",
   "radioStats_tooltip": "Статистика радио и беспроводной сети",
   "radioStats_screenTitle": "Статистика радиовещания",
-  "radioStats_notConnected": "Подключитесь к устройству, чтобы просмотреть статистику радио.",
-  "radioStats_firmwareTooOld": "Для работы радиостатистики требуется установленная версия прошивки v8 или более новая.",
+  "radioStats_firmwareTooOld": "Для работы радиостатистики требуется установленная версия прошивки v1.11 или более новая.",
   "radioStats_waiting": "Ожидаем данных…",
-  "radioStats_noiseFloor": "Уровень шума: {noiseDbm} дБм",
-  "radioStats_lastRssi": "Последнее значение RSSI: {rssiDbm} дБм",
-  "radioStats_lastSnr": "Последнее значение SNR: {snr} дБ",
-  "radioStats_txAir": "Время эфира на телеканале TX (общее): {seconds} секунд",
-  "radioStats_rxAir": "Общее время использования RX (в секундах): {seconds} с",
-  "radioStats_chartCaption": "Уровень шума (дБм) на основе последних измерений.",
   "radioStats_stripNoise": "Уровень шума: {noiseDbm} дБм",
   "radioStats_stripWaiting": "Получение данных о радио…",
   "radioStats_settingsTile": "Статистика радиовещания",
-  "radioStats_settingsSubtitle": "Уровень шума, RSSI, SNR и время передачи",
   "@translation_downloadFailed": {
     "placeholders": {
       "error": {
@@ -2505,9 +2462,35 @@
   "snrIndicator_unknownRepeaterHint": "Этого репитера ещё нет в ваших контактах. Его имя, местоположение и параметры появятся, когда радио получит его анонс.",
   "radioStats_sectionSignal": "Сигнал",
   "radioStats_sectionAirtime": "Время в эфире",
+  "radioStats_sectionRepeaters": "Замеченные ретрансляторы",
+  "radioStats_settingsSummary": "Сигнал, пакеты, ретрансляторы и время в эфире",
+  "radioStats_noReply": "Радио пока не ответило. Для статистики радио нужна прошивка компаньона v1.11 или новее",
+  "radioStats_signalDescription": "Уровень шума и пакеты, услышанные радио, {span}",
+  "radioStats_signalChart": "Уровень шума и RSSI пакетов, {span}",
+  "radioStats_noiseRange": "Уровень шума от {min} до {max} дБм",
+  "radioStats_rssiRange": "RSSI пакетов от {min} до {max} дБм",
+  "radioStats_legendNoise": "Уровень шума",
+  "radioStats_legendPackets": "RSSI пакетов",
+  "radioStats_axisMinutes": "{minutes}мин",
+  "radioStats_axisSeconds": "{seconds}с",
+  "radioStats_axisNow": "сейчас",
+  "radioStats_axisDbm": "дБм",
+  "radioStats_axisPacketsPerMinute": "пакетов в минуту",
+  "radioStats_axisSecondsPerMinute": "секунд в эфире за минуту",
+  "radioStats_sectionPackets": "Последние пакеты",
+  "radioStats_packetsDescription": "Пакеты, услышанные радио, {span}",
+  "radioStats_lastPacket": "Последний пакет",
+  "radioStats_secondsAgo": "{seconds} с назад",
+  "radioStats_heard": "Услышано",
+  "radioStats_perMinutes": "/ {minutes} мин",
+  "radioStats_packetsChart": "Пакеты, услышанные за каждую минуту, {span}",
+  "radioStats_mostInMinute": "Максимум за минуту: {count}",
   "radioStats_noRepeaters": "Нет за последние 30 минут",
+  "radioStats_noRepeatersIn": "Нет за последние {minutes} мин",
   "radioStats_packetCount": "{count, plural, one{{count} пакет} few{{count} пакета} many{{count} пакетов} other{{count} пакета}}",
   "repeatersHeard_title": "Услышанные ретрансляторы",
+  "radioStats_repeatersDescription": "Ретрансляторы, услышанные радио, {span}",
+  "radioStats_moreRepeaters": "ещё {count}",
   "repeatersHeard_info": "Ретрансляторы, услышанные радио за последние 30 минут (анонсы, Flood-пакеты и ответы на сканирование)",
   "repeatersHeard_listTitle": "Ретрансляторы ({count})",
   "repeatersHeard_sortButton": "Сортировка: {order}",
@@ -2524,6 +2507,17 @@
   "repeatersHeard_sortPackets": "Пакеты",
   "repeatersHeard_sortLastHeard": "Последний приём",
   "repeatersHeard_shareBelow": "<{percent}",
+  "radioStats_timeOnAir": "Время в эфире",
+  "radioStats_averageOver": "среднее за {minutes} мин",
+  "radioStats_averageSinceStart": "среднее с запуска",
+  "radioStats_airtimeDescription": "Время, которое радио тратило на передачу и приём, {span}",
+  "radioStats_sectionSinceStart": "Время в эфире с запуска",
+  "radioStats_sinceStartDescription": "Итоги с запуска радио {duration} назад",
+  "radioStats_lastMinutes": "за последние {minutes} мин",
+  "radioStats_lastSeconds": "за последние {seconds} с",
+  "radioStats_accuracyNote": "Данные подробнее всего, пока это окно открыто (опрос каждую 1 с, в фоне каждые 30 с)",
+  "radioStats_airtimeChart": "Секунды в эфире за каждую минуту, {span}",
+  "radioStats_airtimeTotals": "Передача {tx} с, приём {rx} с",
   "packetsHeard_title": "Услышанные пакеты",
   "packetsHeard_description": "Сначала новые. Приложение хранит последние {count}",
   "packetsHeard_empty": "Здесь появятся пакеты, которые слышит ваше радио",
@@ -2606,6 +2600,7 @@
   "packetsHeard_allRegions": "все регионы",
   "packetsHeard_signal": "Сигнал",
   "packetsHeard_signalValue": "SNR {snr}дБ · RSSI {rssi}дБм",
+  "packetsHeard_noiseFloor": "уровень шума {dbm}дБм",
   "packetsHeard_firstHeard": "Впервые услышан",
   "packetsHeard_sentAt": "Отправлено",
   "packetsHeard_compression": "Сжатие",

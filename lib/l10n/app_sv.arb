@@ -2176,41 +2176,6 @@
   "settings_multiAck": "Flera bekräftelser",
   "map_showOverlaps": "Repeater-nyckelöverlappningar",
   "map_runTraceWithReturnPath": "Återvänd längs samma rutt.",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "@radioStats_stripNoise": {
     "placeholders": {
       "noiseDbm": {
@@ -2228,19 +2193,11 @@
   "appSettings_languageKo": "Koreanska",
   "radioStats_tooltip": "Radio- och mesh-statistik",
   "radioStats_screenTitle": "Radiostatistik",
-  "radioStats_notConnected": "Anslut till en enhet för att visa radiostatistik.",
-  "radioStats_firmwareTooOld": "Radiostatistik kräver Companion-firmware v8 eller senare.",
+  "radioStats_firmwareTooOld": "Radiostatistik kräver Companion-firmware v1.11 eller senare.",
   "radioStats_waiting": "Väntar på data…",
-  "radioStats_noiseFloor": "Bakgrundsnivå: {noiseDbm} dBm",
-  "radioStats_lastRssi": "Senaste RSSI-värde: {rssiDbm} dBm",
-  "radioStats_lastSnr": "Senaste SNR: {snr} dB",
-  "radioStats_txAir": "TX-tid (total): {seconds} sekunder",
-  "radioStats_rxAir": "RX-tid (total): {seconds} s",
-  "radioStats_chartCaption": "Brusgolv (dBm) för de senaste mätningarna.",
   "radioStats_stripNoise": "Bakgrundsnivå: {noiseDbm} dBm",
   "radioStats_stripWaiting": "Hämtar radiostatistik…",
   "radioStats_settingsTile": "Radiostatistik",
-  "radioStats_settingsSubtitle": "Brusgolv, RSSI, SNR och sändningstid",
   "@translation_downloadFailed": {
     "placeholders": {
       "error": {
@@ -3081,9 +3038,35 @@
   "notification_replyAppNotRunning": "MeshCore Open är inte igång. Öppna appen och skicka ditt svar igen.",
   "radioStats_sectionSignal": "Signal",
   "radioStats_sectionAirtime": "Sändningstid",
+  "radioStats_sectionRepeaters": "Sedda repeatrar",
+  "radioStats_settingsSummary": "Signal, paket, repeatrar och sändningstid",
+  "radioStats_noReply": "Inget svar från radion ännu. Radiostatistik kräver Companion-firmware v1.11 eller senare",
+  "radioStats_signalDescription": "Brusgolv och paket som din radio hört, {span}",
+  "radioStats_signalChart": "Brusgolv och paket-RSSI, {span}",
+  "radioStats_noiseRange": "Brusgolv {min} till {max} dBm",
+  "radioStats_rssiRange": "Paket-RSSI {min} till {max} dBm",
+  "radioStats_legendNoise": "Brusgolv",
+  "radioStats_legendPackets": "Paket-RSSI",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "nu",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "paket per minut",
+  "radioStats_axisSecondsPerMinute": "sekunder i etern per minut",
+  "radioStats_sectionPackets": "Senaste paketen",
+  "radioStats_packetsDescription": "Paket som din radio hört, {span}",
+  "radioStats_lastPacket": "Senaste paketet",
+  "radioStats_secondsAgo": "{seconds}s sedan",
+  "radioStats_heard": "Hörda",
+  "radioStats_perMinutes": "/ {minutes} min",
+  "radioStats_packetsChart": "Hörda paket per minut, {span}",
+  "radioStats_mostInMinute": "Flest på en minut: {count}",
   "radioStats_noRepeaters": "Inga de senaste 30 minuterna",
+  "radioStats_noRepeatersIn": "Inga de senaste {minutes} min",
   "radioStats_packetCount": "{count, plural, =1{1 paket} other{{count} paket}}",
   "repeatersHeard_title": "Hörda repeatrar",
+  "radioStats_repeatersDescription": "Repeatrar som din radio hört, {span}",
+  "radioStats_moreRepeaters": "+{count} till",
   "repeatersHeard_info": "Repeatrar som din radio hört de senaste 30 minuterna (annonser, flood-paket och skanningssvar)",
   "repeatersHeard_listTitle": "Repeatrar ({count})",
   "repeatersHeard_sortButton": "Sortera: {order}",
@@ -3100,6 +3083,17 @@
   "repeatersHeard_sortPackets": "Paket",
   "repeatersHeard_sortLastHeard": "Senast hörd",
   "repeatersHeard_shareBelow": "<{percent}",
+  "radioStats_timeOnAir": "Tid i etern",
+  "radioStats_averageOver": "snitt över {minutes} min",
+  "radioStats_averageSinceStart": "snitt sedan start",
+  "radioStats_airtimeDescription": "Tid din radio har sänt och tagit emot, {span}",
+  "radioStats_sectionSinceStart": "Sändningstid sedan start",
+  "radioStats_sinceStartDescription": "Totalt sedan din radio startade för {duration} sedan",
+  "radioStats_lastMinutes": "senaste {minutes} min",
+  "radioStats_lastSeconds": "senaste {seconds} s",
+  "radioStats_accuracyNote": "Data är mest detaljerad när det här fönstret är öppet (läses varje sekund i stället för var 30:e sekund i bakgrunden)",
+  "radioStats_airtimeChart": "Sekunder i etern per minut, {span}",
+  "radioStats_airtimeTotals": "Sändning {tx} s, mottagning {rx} s",
   "packetsHeard_title": "Hörda paket",
   "packetsHeard_description": "Nyaste först. Appen sparar de senaste {count}",
   "packetsHeard_empty": "Paket som din radio hör visas här",
@@ -3182,6 +3176,7 @@
   "packetsHeard_allRegions": "alla regioner",
   "packetsHeard_signal": "Signal",
   "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_noiseFloor": "brusgolv {dbm}dBm",
   "packetsHeard_firstHeard": "Först hörd",
   "packetsHeard_sentAt": "Skickad",
   "packetsHeard_compression": "Komprimering",

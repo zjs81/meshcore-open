@@ -10598,7 +10598,7 @@ abstract class AppLocalizations {
   /// No description provided for @radioStats_screenTitle.
   ///
   /// In en, this message translates to:
-  /// **'Radio stats'**
+  /// **'Radio Stats'**
   String get radioStats_screenTitle;
 
   /// No description provided for @radioStats_sectionSignal.
@@ -10613,59 +10613,23 @@ abstract class AppLocalizations {
   /// **'Airtime'**
   String get radioStats_sectionAirtime;
 
-  /// No description provided for @radioStats_notConnected.
+  /// No description provided for @radioStats_sectionRepeaters.
   ///
   /// In en, this message translates to:
-  /// **'Connect to a device to view radio statistics.'**
-  String get radioStats_notConnected;
+  /// **'Repeaters Seen'**
+  String get radioStats_sectionRepeaters;
 
   /// No description provided for @radioStats_firmwareTooOld.
   ///
   /// In en, this message translates to:
-  /// **'Radio statistics require companion firmware v8 or newer.'**
+  /// **'Radio Stats needs companion firmware v1.11 or newer'**
   String get radioStats_firmwareTooOld;
 
   /// No description provided for @radioStats_waiting.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for data…'**
+  /// **'Waiting for data'**
   String get radioStats_waiting;
-
-  /// No description provided for @radioStats_noiseFloor.
-  ///
-  /// In en, this message translates to:
-  /// **'Noise floor: {noiseDbm} dBm'**
-  String radioStats_noiseFloor(int noiseDbm);
-
-  /// No description provided for @radioStats_lastRssi.
-  ///
-  /// In en, this message translates to:
-  /// **'Last RSSI: {rssiDbm} dBm'**
-  String radioStats_lastRssi(int rssiDbm);
-
-  /// No description provided for @radioStats_lastSnr.
-  ///
-  /// In en, this message translates to:
-  /// **'Last SNR: {snr} dB'**
-  String radioStats_lastSnr(String snr);
-
-  /// No description provided for @radioStats_txAir.
-  ///
-  /// In en, this message translates to:
-  /// **'TX airtime (total): {seconds} s'**
-  String radioStats_txAir(int seconds);
-
-  /// No description provided for @radioStats_rxAir.
-  ///
-  /// In en, this message translates to:
-  /// **'RX airtime (total): {seconds} s'**
-  String radioStats_rxAir(int seconds);
-
-  /// No description provided for @radioStats_chartCaption.
-  ///
-  /// In en, this message translates to:
-  /// **'Noise floor (dBm) over recent samples.'**
-  String get radioStats_chartCaption;
 
   /// No description provided for @radioStats_stripNoise.
   ///
@@ -10685,11 +10649,149 @@ abstract class AppLocalizations {
   /// **'Radio Stats'**
   String get radioStats_settingsTile;
 
+  /// Subtitle of the Radio Stats row in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Signal, packets, repeaters, and airtime'**
+  String get radioStats_settingsSummary;
+
+  /// No description provided for @radioStats_noReply.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply from the radio yet. Radio Stats needs companion firmware v1.11 or newer'**
+  String get radioStats_noReply;
+
+  /// No description provided for @radioStats_signalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise floor and the packets your radio heard, {span}'**
+  String radioStats_signalDescription(String span);
+
+  /// No description provided for @radioStats_signalChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise floor and packet RSSI, {span}'**
+  String radioStats_signalChart(String span);
+
+  /// No description provided for @radioStats_noiseRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise floor {min} to {max} dBm'**
+  String radioStats_noiseRange(int min, int max);
+
+  /// No description provided for @radioStats_rssiRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Packet RSSI {min} to {max} dBm'**
+  String radioStats_rssiRange(int min, int max);
+
+  /// No description provided for @radioStats_legendNoise.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise floor'**
+  String get radioStats_legendNoise;
+
+  /// No description provided for @radioStats_legendPackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Packet RSSI'**
+  String get radioStats_legendPackets;
+
+  /// No description provided for @radioStats_axisMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}min'**
+  String radioStats_axisMinutes(int minutes);
+
+  /// No description provided for @radioStats_axisSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s'**
+  String radioStats_axisSeconds(int seconds);
+
+  /// No description provided for @radioStats_axisNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get radioStats_axisNow;
+
+  /// No description provided for @radioStats_axisDbm.
+  ///
+  /// In en, this message translates to:
+  /// **'dBm'**
+  String get radioStats_axisDbm;
+
+  /// No description provided for @radioStats_axisPacketsPerMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'packets per minute'**
+  String get radioStats_axisPacketsPerMinute;
+
+  /// No description provided for @radioStats_axisSecondsPerMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'seconds on air per minute'**
+  String get radioStats_axisSecondsPerMinute;
+
+  /// No description provided for @radioStats_sectionPackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Packets'**
+  String get radioStats_sectionPackets;
+
+  /// No description provided for @radioStats_packetsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Packets your radio heard, {span}'**
+  String radioStats_packetsDescription(String span);
+
+  /// No description provided for @radioStats_lastPacket.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Packet'**
+  String get radioStats_lastPacket;
+
+  /// No description provided for @radioStats_secondsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s ago'**
+  String radioStats_secondsAgo(int seconds);
+
+  /// No description provided for @radioStats_heard.
+  ///
+  /// In en, this message translates to:
+  /// **'Heard'**
+  String get radioStats_heard;
+
+  /// Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'/ {minutes} min'**
+  String radioStats_perMinutes(int minutes);
+
+  /// No description provided for @radioStats_packetsChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Packets heard each minute, {span}'**
+  String radioStats_packetsChart(String span);
+
+  /// No description provided for @radioStats_mostInMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'Most in one minute: {count}'**
+  String radioStats_mostInMinute(int count);
+
   /// Empty repeater list on Repeaters Heard
   ///
   /// In en, this message translates to:
   /// **'None in the last 30 minutes'**
   String get radioStats_noRepeaters;
+
+  /// Empty Repeaters Seen list on Radio Stats, for the same minutes as the section's description ('last 10 min'). Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'None in the last {minutes} min'**
+  String radioStats_noRepeatersIn(int minutes);
 
   /// No description provided for @radioStats_packetCount.
   ///
@@ -10702,6 +10804,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Repeaters Heard'**
   String get repeatersHeard_title;
+
+  /// No description provided for @radioStats_repeatersDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeaters your radio heard, {span}'**
+  String radioStats_repeatersDescription(String span);
+
+  /// No description provided for @radioStats_moreRepeaters.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String radioStats_moreRepeaters(int count);
 
   /// Info box on Repeaters Heard and in the signal icon popup; scan answers are replies to Scan for nearby nodes or Send Request
   ///
@@ -10799,11 +10913,71 @@ abstract class AppLocalizations {
   /// **'<{percent}'**
   String repeatersHeard_shareBelow(String percent);
 
-  /// No description provided for @radioStats_settingsSubtitle.
+  /// No description provided for @radioStats_timeOnAir.
   ///
   /// In en, this message translates to:
-  /// **'Noise floor, RSSI, SNR, and airtime'**
-  String get radioStats_settingsSubtitle;
+  /// **'Time on Air'**
+  String get radioStats_timeOnAir;
+
+  /// Unit under the Time on Air percentage: how many minutes the average is over, the same minutes as the Heard tile. Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'average over {minutes} min'**
+  String radioStats_averageOver(int minutes);
+
+  /// No description provided for @radioStats_averageSinceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'average, since start'**
+  String get radioStats_averageSinceStart;
+
+  /// No description provided for @radioStats_airtimeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Time your radio spent sending and receiving, {span}'**
+  String radioStats_airtimeDescription(String span);
+
+  /// No description provided for @radioStats_sectionSinceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Airtime Since Start'**
+  String get radioStats_sectionSinceStart;
+
+  /// No description provided for @radioStats_sinceStartDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals since your radio started {duration} ago'**
+  String radioStats_sinceStartDescription(String duration);
+
+  /// Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'last {minutes} min'**
+  String radioStats_lastMinutes(int minutes);
+
+  /// Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'last {seconds} s'**
+  String radioStats_lastSeconds(int seconds);
+
+  /// No description provided for @radioStats_accuracyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Data is most detailed when this window is open (read every 1s instead of 30s in the background)'**
+  String get radioStats_accuracyNote;
+
+  /// No description provided for @radioStats_airtimeChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Seconds on air each minute, {span}'**
+  String radioStats_airtimeChart(String span);
+
+  /// No description provided for @radioStats_airtimeTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'Transmit {tx} s, receive {rx} s'**
+  String radioStats_airtimeTotals(int tx, int rx);
 
   /// No description provided for @translation_title.
   ///
@@ -17149,6 +17323,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SNR {snr}dB · RSSI {rssi}dBm'**
   String packetsHeard_signalValue(String snr, int rssi);
+
+  /// The noise floor when the packet was heard
+  ///
+  /// In en, this message translates to:
+  /// **'noise floor {dbm}dBm'**
+  String packetsHeard_noiseFloor(int dbm);
 
   /// Detail label of a later copy: when and through which repeater the first copy was heard
   ///

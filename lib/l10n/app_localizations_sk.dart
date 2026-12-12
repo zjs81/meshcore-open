@@ -6315,44 +6315,14 @@ class AppLocalizationsSk extends AppLocalizations {
   String get radioStats_sectionAirtime => 'Čas vysielania';
 
   @override
-  String get radioStats_notConnected =>
-      'Pripojte sa k zariadeniu, aby ste mohli sledovať štatistiky rádiového vysielania.';
+  String get radioStats_sectionRepeaters => 'Videné opakovače';
 
   @override
   String get radioStats_firmwareTooOld =>
-      'Statistické údaje z rádia vyžadujú sprievodný softvér verzie v8 alebo novšej.';
+      'Statistické údaje z rádia vyžadujú sprievodný softvér verzie v1.11 alebo novšej.';
 
   @override
   String get radioStats_waiting => 'Čakám na údaje…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return 'Úroveň hluku: $noiseDbm dBm';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return 'Posledný údaj RSSI: $rssiDbm dBm';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return 'Posledná hodnota SNR: $snr dB';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'Čas vysielania na TX (celkový): $seconds s';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'Čas RX (celkový): $seconds s';
-  }
-
-  @override
-  String get radioStats_chartCaption =>
-      'Úroveň šumu (dBm) pre posledné vzorky.';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -6366,7 +6336,102 @@ class AppLocalizationsSk extends AppLocalizations {
   String get radioStats_settingsTile => 'Štatistiky rádiových vysielaní';
 
   @override
+  String get radioStats_settingsSummary =>
+      'Signál, pakety, opakovače a čas vysielania';
+
+  @override
+  String get radioStats_noReply =>
+      'Rádio zatiaľ neodpovedá. Štatistiky rádia vyžadujú firmvér companion v1.11 alebo novší';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'Úroveň šumu a pakety, ktoré rádio počulo, $span';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'Úroveň šumu a RSSI paketov, $span';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'Úroveň šumu $min až $max dBm';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'RSSI paketov $min až $max dBm';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'Úroveň šumu';
+
+  @override
+  String get radioStats_legendPackets => 'RSSI paketov';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '${minutes}min';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get radioStats_axisNow => 'teraz';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => 'pakety za minútu';
+
+  @override
+  String get radioStats_axisSecondsPerMinute => 'sekundy v éteri za minútu';
+
+  @override
+  String get radioStats_sectionPackets => 'Posledné pakety';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'Pakety, ktoré rádio počulo, $span';
+  }
+
+  @override
+  String get radioStats_lastPacket => 'Posledný paket';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return 'pred $seconds s';
+  }
+
+  @override
+  String get radioStats_heard => 'Počuté';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes min';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return 'Pakety počuté každú minútu, $span';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return 'Najviac za minútu: $count';
+  }
+
+  @override
   String get radioStats_noRepeaters => 'Žiadne za posledných 30 minút';
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return 'Žiadne za posledných $minutes min';
+  }
 
   @override
   String radioStats_packetCount(int count) {
@@ -6387,6 +6452,20 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get repeatersHeard_title => 'Počuté opakovače';
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'Opakovače, ktoré rádio počulo, $span';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString ďalšie';
+  }
 
   @override
   String get repeatersHeard_info =>
@@ -6490,8 +6569,52 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get radioStats_settingsSubtitle =>
-      'Úroveň hluku, RSSI, SNR a časové rozloženie';
+  String get radioStats_timeOnAir => 'Čas v éteri';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return 'priemer za $minutes min';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => 'priemer od spustenia';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'Čas, ktorý rádio strávilo vysielaním a príjmom, $span';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => 'Čas vysielania od spustenia';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return 'Súčty od spustenia rádia pred $duration';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return 'posledných $minutes min';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return 'posledných $seconds s';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'Údaje sú najpodrobnejšie, keď je toto okno otvorené (čítanie každú 1 s namiesto 30 s na pozadí)';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return 'Sekundy v éteri za minútu, $span';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return 'Vysielanie $tx s, príjem $rx s';
+  }
 
   @override
   String get translation_title => 'Preklad';
@@ -10517,6 +10640,11 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String packetsHeard_signalValue(String snr, int rssi) {
     return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'úroveň šumu ${dbm}dBm';
   }
 
   @override

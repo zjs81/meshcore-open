@@ -71,6 +71,17 @@ Settings (push from any main screen)
   │     ├─ [key row] → push → ShareContactScreen
   │     ├─ [Battery tile, Telemetry row] → push → TelemetryScreen
   │     ├─ [Noise Floor tile, Radio Stats row] → push → CompanionRadioStatsScreen
+  │     │     ├─ [thermometer action, connected] → push → TelemetryScreen
+  │     │     ├─ [Packets Heard row] → push → PacketsHeardScreen
+  │     │     │     ├─ [menu > Scan for nearby nodes, connected] → Nearby nodes scan sheet
+  │     │     │     ├─ [menu > Repeaters Heard] → push → RepeatersHeardScreen
+  │     │     │     ├─ [open card > Open Chat] → push → ChannelChatScreen
+  │     │     │     ├─ [open card > Open Contact] → node sheet
+  │     │     │     └─ [open card > View Path] → push → ChannelMessagePathMapScreen
+  │     │     └─ [Repeaters Seen list, Repeaters Heard row] → push → RepeatersHeardScreen
+  │     │           ├─ [repeater card] → Repeater Login / Room Server Login dialog (a sheet to pick one first when the card names several contacts)
+  │     │           ├─ [menu > Scan for nearby nodes, connected] → Nearby nodes scan sheet
+  │     │           └─ [menu > Packets Heard] → push → PacketsHeardScreen
   │     ├─ [Contacts / Channels tile] → replace stack → ContactsScreen / ChannelsScreen
   │     ├─ [Radio Settings row] → push → RadioSettingsScreen
   │     ├─ [Privacy Settings row] → push → PrivacySettingsScreen
@@ -83,4 +94,4 @@ A connection made from any tab or from review mode replaces the whole stack with
 
 ## Additional settings destinations
 
-Settings → Regions opens [region management](regions.md). Settings → Radio stats opens [companion statistics](radio-statistics.md), including self-telemetry access. Settings → Telemetry opens telemetry for your own radio directly. App Settings contains image model setup and translation model controls. Contact QR scanning is available from Contacts; community QR scanning is available from Channels.
+Settings → Regions opens [region management](regions.md). Settings → Radio Stats opens [companion statistics](radio-statistics.md), including self-telemetry access, Packets Heard and Repeaters Heard. Settings → Telemetry opens telemetry for your own radio directly. App Settings contains image model setup and translation model controls. Contact QR scanning is available from Contacts; community QR scanning is available from Channels.

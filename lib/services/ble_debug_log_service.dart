@@ -39,6 +39,10 @@ class BleRawLogRxEntry {
   /// The link it was heard on ([BleDebugLogService.link]).
   final int link;
 
+  /// The radio's noise floor when it was heard; null without a recent
+  /// reading.
+  final int? noiseFloorDbm;
+
   BleRawLogRxEntry({
     required this.timestamp,
     required this.payload,
@@ -46,6 +50,7 @@ class BleRawLogRxEntry {
     required this.rssi,
     this.copy = 1,
     this.link = 0,
+    this.noiseFloorDbm,
     String? packetHash,
   }) : _packetHash = packetHash;
 
@@ -91,7 +96,12 @@ class BleDebugLogService extends ChangeNotifier {
   List<BleRawLogRxEntry> get rawLogRxEntries =>
       List.unmodifiable(_rawLogRxEntries);
 
-  void logFrame(Uint8List frame, {required bool outgoing, String? note}) {
+  void logFrame(
+    Uint8List frame, {
+    required bool outgoing,
+    String? note,
+    int? noiseFloorDbm,
+  }) {
     if (frame.isEmpty) return;
     final code = frame[0];
     final description = _describeFrame(code, frame, outgoing, note);
@@ -119,6 +129,7 @@ class BleDebugLogService extends ChangeNotifier {
         rssi: frame[2].toSigned(8),
         copy: copy,
         link: _link,
+        noiseFloorDbm: noiseFloorDbm,
         packetHash: hash,
       );
       _rawLogRxEntries.add(entry);

@@ -6288,44 +6288,14 @@ class AppLocalizationsNl extends AppLocalizations {
   String get radioStats_sectionAirtime => 'Zendtijd';
 
   @override
-  String get radioStats_notConnected =>
-      'Verbind met een apparaat om radio-statistieken te bekijken.';
+  String get radioStats_sectionRepeaters => 'Geziene repeaters';
 
   @override
   String get radioStats_firmwareTooOld =>
-      'Radiostatistieken vereisen companion-firmware v8 of nieuwer.';
+      'Radiostatistieken vereisen companion-firmware v1.11 of nieuwer.';
 
   @override
   String get radioStats_waiting => 'Wachten op gegevens…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return 'Ruisvloer: $noiseDbm dBm';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return 'Laatste RSSI-waarde: $rssiDbm dBm';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return 'Laatste SNR: $snr dB';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'TX-zendtijd (totaal): $seconds s';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'RX-tijd (totaal): $seconds s';
-  }
-
-  @override
-  String get radioStats_chartCaption =>
-      'Ruisvloer (dBm) over recente metingen.';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -6339,7 +6309,102 @@ class AppLocalizationsNl extends AppLocalizations {
   String get radioStats_settingsTile => 'Radiostatistieken';
 
   @override
+  String get radioStats_settingsSummary =>
+      'Signaal, pakketten, repeaters en zendtijd';
+
+  @override
+  String get radioStats_noReply =>
+      'Nog geen antwoord van de radio. Radiostatistieken vereisen companion-firmware v1.11 of nieuwer';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'Ruisvloer en de pakketten die je radio hoorde, $span';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'Ruisvloer en pakket-RSSI, $span';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'Ruisvloer $min tot $max dBm';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'Pakket-RSSI $min tot $max dBm';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'Ruisvloer';
+
+  @override
+  String get radioStats_legendPackets => 'Pakket-RSSI';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '${minutes}min';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get radioStats_axisNow => 'nu';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => 'pakketten per minuut';
+
+  @override
+  String get radioStats_axisSecondsPerMinute => 'seconden zendtijd per minuut';
+
+  @override
+  String get radioStats_sectionPackets => 'Recente pakketten';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'Pakketten die je radio hoorde, $span';
+  }
+
+  @override
+  String get radioStats_lastPacket => 'Laatste pakket';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return '${seconds}s geleden';
+  }
+
+  @override
+  String get radioStats_heard => 'Gehoord';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes min';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return 'Gehoorde pakketten per minuut, $span';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return 'Meeste in één minuut: $count';
+  }
+
+  @override
   String get radioStats_noRepeaters => 'Geen in de laatste 30 minuten';
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return 'Geen in de laatste $minutes min';
+  }
 
   @override
   String radioStats_packetCount(int count) {
@@ -6358,6 +6423,20 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get repeatersHeard_title => 'Gehoorde repeaters';
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'Repeaters die je radio hoorde, $span';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString meer';
+  }
 
   @override
   String get repeatersHeard_info =>
@@ -6456,7 +6535,52 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get radioStats_settingsSubtitle => 'Ruisvloer, RSSI, SNR en zendtijd';
+  String get radioStats_timeOnAir => 'Time on Air';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return 'gemiddeld over $minutes min';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => 'gemiddeld, sinds start';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'Tijd die je radio zond en ontving, $span';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => 'Zendtijd sinds start';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return 'Totalen sinds je radio $duration geleden startte';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return 'laatste $minutes min';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return 'laatste $seconds s';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'Gegevens zijn het meest gedetailleerd als dit venster open is (elke 1s uitgelezen in plaats van elke 30s op de achtergrond)';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return 'Seconden zendtijd per minuut, $span';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return 'Zenden $tx s, ontvangen $rx s';
+  }
 
   @override
   String get translation_title => 'Vertaling';
@@ -10464,6 +10588,11 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String packetsHeard_signalValue(String snr, int rssi) {
     return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'ruisvloer ${dbm}dBm';
   }
 
   @override

@@ -275,8 +275,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           subtitle: !connected
               ? offline
               : !connector.supportsCompanionRadioStats
-              ? l10n.settings_requiresFirmware('v1.10')
-              : l10n.radioStats_settingsSubtitle,
+              ? l10n.settings_requiresFirmware('v1.11')
+              : l10n.radioStats_settingsSummary,
           onTap: connector.isConnected && connector.supportsCompanionRadioStats
               ? () => pushCompanionRadioStatsScreen(context)
               : null,

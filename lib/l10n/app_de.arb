@@ -2394,41 +2394,6 @@
   "settings_telemetryModeUpdated": "Telemetriemodus aktualisiert",
   "map_showOverlaps": "Repeater-Schlüsselüberlappungen",
   "map_runTraceWithReturnPath": "Auf dem gleichen Pfad zurückkehren.",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "@radioStats_stripNoise": {
     "placeholders": {
       "noiseDbm": {
@@ -2446,19 +2411,11 @@
   "appSettings_languageKo": "Koreanisch",
   "radioStats_tooltip": "Daten zu Radio- und Mesh-Netzwerken",
   "radioStats_screenTitle": "Senderinformationen",
-  "radioStats_notConnected": "Verbinden Sie ein Gerät, um Radiostatistiken anzuzeigen.",
-  "radioStats_firmwareTooOld": "Für die Verwendung der Funkstatistiken ist die Firmware-Version 8 oder höher erforderlich.",
+  "radioStats_firmwareTooOld": "Für die Verwendung der Funkstatistiken ist die Firmware-Version 1.11 oder höher erforderlich.",
   "radioStats_waiting": "Warte auf Daten…",
-  "radioStats_noiseFloor": "Rauschpegel: {noiseDbm} dBm",
-  "radioStats_lastRssi": "Letzter RSSI-Wert: {rssiDbm} dBm",
-  "radioStats_lastSnr": "Letzter SNR: {snr} dB",
-  "radioStats_txAir": "Gesamt-TX-Zeit: {seconds} s",
-  "radioStats_rxAir": "Gesamt-RX-Zeit: {seconds} s",
-  "radioStats_chartCaption": "Rauschpegel (dBm) basierend auf den letzten Messwerten.",
   "radioStats_stripNoise": "Rauschpegel: {noiseDbm} dBm",
   "radioStats_stripWaiting": "Abrufen von Radiostatus…",
   "radioStats_settingsTile": "Senderinformationen",
-  "radioStats_settingsSubtitle": "Rauschpegel, RSSI, Signal-Rausch-Verhältnis (SNR) und Nutzzeit",
   "@translation_downloadFailed": {
     "placeholders": {
       "error": {
@@ -3336,9 +3293,35 @@
   "snrIndicator_unknownRepeaterHint": "Dieser Repeater ist noch nicht in Ihren Kontakten. Name, Standort und Optionen erscheinen, sobald Ihr Funkgerät seinen Advert empfängt.",
   "radioStats_sectionSignal": "Signal",
   "radioStats_sectionAirtime": "Sendezeit",
+  "radioStats_sectionRepeaters": "Gesehene Repeater",
+  "radioStats_settingsSummary": "Signal, Pakete, Repeater und Sendezeit",
+  "radioStats_noReply": "Noch keine Antwort vom Funkgerät. Senderinformationen erfordern Companion-Firmware v1.11 oder neuer",
+  "radioStats_signalDescription": "Rauschpegel und die von Ihrem Funkgerät gehörten Pakete, {span}",
+  "radioStats_signalChart": "Rauschpegel und Paket-RSSI, {span}",
+  "radioStats_noiseRange": "Rauschpegel {min} bis {max} dBm",
+  "radioStats_rssiRange": "Paket-RSSI {min} bis {max} dBm",
+  "radioStats_legendNoise": "Rauschpegel",
+  "radioStats_legendPackets": "Paket-RSSI",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "jetzt",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "Pakete pro Minute",
+  "radioStats_axisSecondsPerMinute": "Sekunden Sendezeit pro Minute",
+  "radioStats_sectionPackets": "Letzte Pakete",
+  "radioStats_packetsDescription": "Von Ihrem Funkgerät gehörte Pakete, {span}",
+  "radioStats_lastPacket": "Letztes Paket",
+  "radioStats_secondsAgo": "vor {seconds}s",
+  "radioStats_heard": "Gehört",
+  "radioStats_perMinutes": "/ {minutes} min",
+  "radioStats_packetsChart": "Gehörte Pakete pro Minute, {span}",
+  "radioStats_mostInMinute": "Maximum pro Minute: {count}",
   "radioStats_noRepeaters": "Keine in den letzten 30 Minuten",
+  "radioStats_noRepeatersIn": "Keine in den letzten {minutes} min",
   "radioStats_packetCount": "{count, plural, =1{1 Paket} other{{count} Pakete}}",
   "repeatersHeard_title": "Gehörte Repeater",
+  "radioStats_repeatersDescription": "Von Ihrem Funkgerät gehörte Repeater, {span}",
+  "radioStats_moreRepeaters": "+{count} weitere",
   "repeatersHeard_info": "Repeater, die Ihr Funkgerät in den letzten 30 Minuten gehört hat (Ankündigungen, Flood-Pakete und Suchantworten)",
   "repeatersHeard_listTitle": "Repeater ({count})",
   "repeatersHeard_sortButton": "Sortierung: {order}",
@@ -3355,6 +3338,17 @@
   "repeatersHeard_sortPackets": "Pakete",
   "repeatersHeard_sortLastHeard": "Zuletzt gehört",
   "repeatersHeard_shareBelow": "<{percent}",
+  "radioStats_timeOnAir": "Time on Air",
+  "radioStats_averageOver": "Mittel über {minutes} min",
+  "radioStats_averageSinceStart": "Mittel seit Start",
+  "radioStats_airtimeDescription": "Zeit, in der Ihr Funkgerät gesendet und empfangen hat, {span}",
+  "radioStats_sectionSinceStart": "Sendezeit seit Start",
+  "radioStats_sinceStartDescription": "Summen seit dem Start Ihres Funkgeräts vor {duration}",
+  "radioStats_lastMinutes": "letzte {minutes} min",
+  "radioStats_lastSeconds": "letzte {seconds} s",
+  "radioStats_accuracyNote": "Die Daten sind am genauesten, solange dieses Fenster offen ist (Abfrage jede 1s statt alle 30s im Hintergrund)",
+  "radioStats_airtimeChart": "Sekunden Sendezeit pro Minute, {span}",
+  "radioStats_airtimeTotals": "Senden {tx} s, Empfangen {rx} s",
   "packetsHeard_title": "Gehörte Pakete",
   "packetsHeard_description": "Neueste zuerst. Die App behält die letzten {count}",
   "packetsHeard_empty": "Pakete, die Ihr Funkgerät hört, erscheinen hier",
@@ -3437,6 +3431,7 @@
   "packetsHeard_allRegions": "alle Regionen",
   "packetsHeard_signal": "Signal",
   "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_noiseFloor": "Rauschpegel {dbm}dBm",
   "packetsHeard_firstHeard": "Zuerst gehört",
   "packetsHeard_sentAt": "Gesendet um",
   "packetsHeard_compression": "Komprimierung",

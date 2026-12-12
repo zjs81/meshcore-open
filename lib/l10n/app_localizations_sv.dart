@@ -6257,44 +6257,14 @@ class AppLocalizationsSv extends AppLocalizations {
   String get radioStats_sectionAirtime => 'Sändningstid';
 
   @override
-  String get radioStats_notConnected =>
-      'Anslut till en enhet för att visa radiostatistik.';
+  String get radioStats_sectionRepeaters => 'Sedda repeatrar';
 
   @override
   String get radioStats_firmwareTooOld =>
-      'Radiostatistik kräver Companion-firmware v8 eller senare.';
+      'Radiostatistik kräver Companion-firmware v1.11 eller senare.';
 
   @override
   String get radioStats_waiting => 'Väntar på data…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return 'Bakgrundsnivå: $noiseDbm dBm';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return 'Senaste RSSI-värde: $rssiDbm dBm';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return 'Senaste SNR: $snr dB';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'TX-tid (total): $seconds sekunder';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'RX-tid (total): $seconds s';
-  }
-
-  @override
-  String get radioStats_chartCaption =>
-      'Brusgolv (dBm) för de senaste mätningarna.';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -6308,7 +6278,102 @@ class AppLocalizationsSv extends AppLocalizations {
   String get radioStats_settingsTile => 'Radiostatistik';
 
   @override
+  String get radioStats_settingsSummary =>
+      'Signal, paket, repeatrar och sändningstid';
+
+  @override
+  String get radioStats_noReply =>
+      'Inget svar från radion ännu. Radiostatistik kräver Companion-firmware v1.11 eller senare';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'Brusgolv och paket som din radio hört, $span';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'Brusgolv och paket-RSSI, $span';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'Brusgolv $min till $max dBm';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'Paket-RSSI $min till $max dBm';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'Brusgolv';
+
+  @override
+  String get radioStats_legendPackets => 'Paket-RSSI';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '${minutes}min';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get radioStats_axisNow => 'nu';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => 'paket per minut';
+
+  @override
+  String get radioStats_axisSecondsPerMinute => 'sekunder i etern per minut';
+
+  @override
+  String get radioStats_sectionPackets => 'Senaste paketen';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'Paket som din radio hört, $span';
+  }
+
+  @override
+  String get radioStats_lastPacket => 'Senaste paketet';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return '${seconds}s sedan';
+  }
+
+  @override
+  String get radioStats_heard => 'Hörda';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes min';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return 'Hörda paket per minut, $span';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return 'Flest på en minut: $count';
+  }
+
+  @override
   String get radioStats_noRepeaters => 'Inga de senaste 30 minuterna';
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return 'Inga de senaste $minutes min';
+  }
 
   @override
   String radioStats_packetCount(int count) {
@@ -6327,6 +6392,20 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get repeatersHeard_title => 'Hörda repeatrar';
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'Repeatrar som din radio hört, $span';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString till';
+  }
 
   @override
   String get repeatersHeard_info =>
@@ -6425,8 +6504,52 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get radioStats_settingsSubtitle =>
-      'Brusgolv, RSSI, SNR och sändningstid';
+  String get radioStats_timeOnAir => 'Tid i etern';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return 'snitt över $minutes min';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => 'snitt sedan start';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'Tid din radio har sänt och tagit emot, $span';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => 'Sändningstid sedan start';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return 'Totalt sedan din radio startade för $duration sedan';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return 'senaste $minutes min';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return 'senaste $seconds s';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'Data är mest detaljerad när det här fönstret är öppet (läses varje sekund i stället för var 30:e sekund i bakgrunden)';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return 'Sekunder i etern per minut, $span';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return 'Sändning $tx s, mottagning $rx s';
+  }
 
   @override
   String get translation_title => 'Översättning';
@@ -10420,6 +10543,11 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String packetsHeard_signalValue(String snr, int rssi) {
     return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'brusgolv ${dbm}dBm';
   }
 
   @override

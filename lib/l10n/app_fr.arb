@@ -2301,41 +2301,6 @@
   "settings_telemetryModeUpdated": "Le mode télémétrie a été mis à jour",
   "map_showOverlaps": "Chevauchements de clés de répéteur",
   "map_runTraceWithReturnPath": "Revenir sur le même chemin.",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "@radioStats_stripNoise": {
     "placeholders": {
       "noiseDbm": {
@@ -2353,21 +2318,39 @@
   "appSettings_languageKo": "Coréen",
   "radioStats_tooltip": "Statistiques des radios et des réseaux sans fil",
   "radioStats_screenTitle": "Statistiques de radio",
-  "radioStats_notConnected": "Connectez-vous à un appareil pour visualiser les statistiques de la radio.",
-  "radioStats_firmwareTooOld": "Les statistiques radio nécessitent un firmware compatible v8 ou une version ultérieure.",
+  "radioStats_firmwareTooOld": "Les statistiques radio nécessitent un firmware compatible v1.11 ou une version ultérieure.",
   "radioStats_waiting": "En attente des données…",
-  "radioStats_noiseFloor": "Niveau de bruit : {noiseDbm} dBm",
-  "radioStats_lastRssi": "Dernier RSSI : {rssiDbm} dBm",
-  "radioStats_lastSnr": "Dernier SNR : {snr} dB",
-  "radioStats_txAir": "Temps d'antenne TX (total) : {seconds} s",
-  "radioStats_rxAir": "Temps d'antenne RX (total) : {seconds} s",
-  "radioStats_chartCaption": "Niveau de bruit (dBm) sur les échantillons récents.",
   "radioStats_stripNoise": "Niveau de bruit : {noiseDbm} dBm",
   "radioStats_stripWaiting": "Récupération des statistiques de la radio…",
   "radioStats_settingsTile": "Statistiques de radio",
+  "radioStats_settingsSummary": "Signal, paquets, répéteurs et temps d'antenne",
+  "radioStats_noReply": "Pas encore de réponse de la radio. Les statistiques de radio nécessitent le firmware companion v1.11 ou plus récent",
+  "radioStats_signalDescription": "Niveau de bruit et paquets reçus par votre radio, {span}",
+  "radioStats_signalChart": "Niveau de bruit et RSSI des paquets, {span}",
+  "radioStats_noiseRange": "Niveau de bruit de {min} à {max} dBm",
+  "radioStats_rssiRange": "RSSI des paquets de {min} à {max} dBm",
+  "radioStats_legendNoise": "Niveau de bruit",
+  "radioStats_legendPackets": "RSSI des paquets",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "maint.",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "paquets par minute",
+  "radioStats_axisSecondsPerMinute": "secondes d'antenne par minute",
+  "radioStats_sectionPackets": "Paquets récents",
+  "radioStats_packetsDescription": "Paquets reçus par votre radio, {span}",
+  "radioStats_lastPacket": "Dernier paquet",
+  "radioStats_secondsAgo": "il y a {seconds}s",
+  "radioStats_heard": "Reçus",
+  "radioStats_perMinutes": "/ {minutes} min",
+  "radioStats_packetsChart": "Paquets reçus par minute, {span}",
+  "radioStats_mostInMinute": "Maximum en une minute : {count}",
   "radioStats_noRepeaters": "Aucun dans les 30 dernières minutes",
+  "radioStats_noRepeatersIn": "Aucun dans les {minutes} dernières min",
   "radioStats_packetCount": "{count, plural, one{{count} paquet} other{{count} paquets}}",
   "repeatersHeard_title": "Répéteurs entendus",
+  "radioStats_repeatersDescription": "Répéteurs entendus par votre radio, {span}",
+  "radioStats_moreRepeaters": "+{count} autres",
   "repeatersHeard_info": "Répéteurs entendus par votre radio ces 30 dernières minutes (annonces, paquets flood et réponses aux recherches)",
   "repeatersHeard_listTitle": "Répéteurs ({count})",
   "repeatersHeard_sortButton": "Tri : {order}",
@@ -2384,7 +2367,17 @@
   "repeatersHeard_sortPackets": "Paquets",
   "repeatersHeard_sortLastHeard": "Dernière écoute",
   "repeatersHeard_shareBelow": "<{percent}",
-  "radioStats_settingsSubtitle": "Niveau de bruit, RSSI, rapport signal/bruit (SNR) et temps d'antenne",
+  "radioStats_timeOnAir": "Temps d'antenne",
+  "radioStats_averageOver": "moyenne sur {minutes} min",
+  "radioStats_averageSinceStart": "moyenne depuis le démarrage",
+  "radioStats_airtimeDescription": "Temps passé par votre radio à émettre et recevoir, {span}",
+  "radioStats_sectionSinceStart": "Temps d'antenne depuis le démarrage",
+  "radioStats_sinceStartDescription": "Totaux depuis le démarrage de votre radio il y a {duration}",
+  "radioStats_lastMinutes": "{minutes} dernières min",
+  "radioStats_lastSeconds": "{seconds} dernières s",
+  "radioStats_accuracyNote": "Les données sont plus détaillées quand cette fenêtre est ouverte (lecture chaque seconde au lieu de toutes les 30 s en arrière-plan)",
+  "radioStats_airtimeChart": "Secondes d'antenne par minute, {span}",
+  "radioStats_airtimeTotals": "Émission {tx} s, réception {rx} s",
   "@translation_downloadFailed": {
     "placeholders": {
       "error": {
@@ -3239,6 +3232,7 @@
   "notification_replyAppNotRunning": "MeshCore Open n'est pas actif. Ouvrez l'application et renvoyez votre réponse.",
   "radioStats_sectionSignal": "Signal",
   "radioStats_sectionAirtime": "Temps d'antenne",
+  "radioStats_sectionRepeaters": "Répéteurs vus",
   "imageSend_lossyNote": "Compressé à environ {bytes} octets. Le modèle du récepteur le reconstruit, les détails seront donc différents.",
   "@imageSend_lossyNote": {
     "placeholders": {
@@ -4657,6 +4651,7 @@
   "packetsHeard_allRegions": "toutes les régions",
   "packetsHeard_signal": "Signal",
   "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_noiseFloor": "niveau de bruit {dbm}dBm",
   "packetsHeard_firstHeard": "Première réception",
   "packetsHeard_sentAt": "Envoyé à",
   "packetsHeard_compression": "Compression",
