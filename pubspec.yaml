@@ -208,6 +208,7 @@ build_pipe:
     default:
       clean_flutter: true          # Optional: Cleans old build artifacts before running
       generate_log: true           # Optional: Outputs a build log file for debugging
+      post_build_command: dart run scripts/web_offline_manifest.dart
       platforms:
         web:
           build:
