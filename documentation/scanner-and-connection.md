@@ -92,7 +92,7 @@ Web Bluetooth works in Chrome on Windows, macOS, ChromeOS and Android and in Edg
 - Scan shows once the browser has said that Bluetooth works. If the browser has Web Bluetooth but cannot use it (a flag switches it off, or there is no adapter), the tab says "Bluetooth isn't available in this browser or on this device. Connect over USB instead." instead, or that the browser can't connect to a radio when it has no Web Serial either (see [Web browsers](#web-browsers)). Chooser errors show the usual connection failed snackbar.
 - Pairing (the PIN prompt) is shown by the system or the browser. If you cancel it, or it is still open after 60 seconds, the snackbar says that pairing didn't finish, and the app does not try again by itself.
 - After a page reload the radio has to be picked again in the chooser, so **Reconnect to *name*** is not offered on web.
-- A lost link is noticed within a few seconds (up to a minute in a background tab) and the app reconnects on its own while the page stays open and the browser still knows the radio. Chrome on macOS forgets a radio about 3 minutes after it was picked, once the link is down. The app then stops reconnecting and shows **Connect**: tap **Scan** and pick the radio again (see [Web Bluetooth](ble-protocol.md#web-bluetooth)).
+- When the link is lost, the app reconnects on its own while the page stays open and the browser still knows the radio. Chrome on macOS forgets a radio about 3 minutes after it was picked, once the link is down. The app then stops reconnecting and shows **Connect**: tap **Scan** and pick the radio again (see [Web Bluetooth](ble-protocol.md#web-bluetooth)).
 
 ---
 
