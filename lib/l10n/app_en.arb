@@ -2598,9 +2598,44 @@
   "@telemetryProfile_noneSubtitle": {
     "description": "Subtitle of the None option"
   },
-  "telemetryProfile_import": "Import JSON",
+  "telemetryProfile_importFile": "Open file",
+  "@telemetryProfile_importFile": {
+    "description": "Imports a telemetry label profile from a .json file"
+  },
+  "telemetryProfile_importFailed": "Could not import: {error}",
+  "@telemetryProfile_importFailed": {
+    "description": "A picked profile file was not valid",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "telemetryProfile_exportFile": "Save file",
+  "@telemetryProfile_exportFile": {
+    "description": "Saves or shares the active label profile as a .json file"
+  },
+  "telemetryProfile_saved": "Saved {file}",
+  "@telemetryProfile_saved": {
+    "description": "After saving or sharing a profile file",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "telemetryProfile_saveFailed": "Could not save: {error}",
+  "@telemetryProfile_saveFailed": {
+    "description": "Saving a profile file failed",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "telemetryProfile_import": "Paste JSON",
   "@telemetryProfile_import": {
-    "description": "Button and dialog title: import a telemetry label profile from pasted JSON"
+    "description": "Button and dialog title: import a telemetry label profile from pasted JSON text"
   },
   "telemetryProfile_importHint": "Paste a telemetry label profile (JSON)",
   "@telemetryProfile_importHint": {

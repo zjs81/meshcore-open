@@ -4742,7 +4742,28 @@ class AppLocalizationsJa extends AppLocalizations {
   String get telemetryProfile_noneSubtitle => 'Plain channel labels';
 
   @override
-  String get telemetryProfile_import => 'Import JSON';
+  String get telemetryProfile_importFile => 'Open file';
+
+  @override
+  String telemetryProfile_importFailed(String error) {
+    return 'Could not import: $error';
+  }
+
+  @override
+  String get telemetryProfile_exportFile => 'Save file';
+
+  @override
+  String telemetryProfile_saved(String file) {
+    return 'Saved $file';
+  }
+
+  @override
+  String telemetryProfile_saveFailed(String error) {
+    return 'Could not save: $error';
+  }
+
+  @override
+  String get telemetryProfile_import => 'Paste JSON';
 
   @override
   String get telemetryProfile_importHint =>

@@ -5,6 +5,7 @@ import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
 import '../models/telemetry_label_profile.dart';
 import '../services/telemetry_profile_service.dart';
+import '../utils/telemetry_profile_file.dart';
 
 /// Lets the user pick the telemetry label profile for one contact:
 /// automatic (by firmware), none, or a specific profile.
@@ -143,9 +144,14 @@ class TelemetryProfileSheet extends StatelessWidget {
                 alignment: WrapAlignment.end,
                 children: [
                   OutlinedButton.icon(
-                    icon: const Icon(Icons.file_download_outlined),
+                    icon: const Icon(Icons.content_paste),
                     label: Text(l10n.telemetryProfile_import),
                     onPressed: () => _import(context),
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.folder_open_outlined),
+                    label: Text(l10n.telemetryProfile_importFile),
+                    onPressed: () => _importFile(context),
                   ),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.copy),
@@ -153,6 +159,13 @@ class TelemetryProfileSheet extends StatelessWidget {
                     onPressed: active == null
                         ? null
                         : () => _export(context, active),
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.save_alt),
+                    label: Text(l10n.telemetryProfile_exportFile),
+                    onPressed: active == null
+                        ? null
+                        : () => _exportFile(context, active),
                   ),
                 ],
               ),
@@ -171,6 +184,59 @@ class TelemetryProfileSheet extends StatelessWidget {
     await Clipboard.setData(ClipboardData(text: service.exportJson(profile)));
     if (!context.mounted) return;
     showDismissibleSnackBar(context, content: Text(message));
+  }
+
+  Future<void> _importFile(BuildContext context) async {
+    final l10n = context.l10n;
+    try {
+      final imported = await importTelemetryProfileFile(service);
+      if (imported == null || !context.mounted) return;
+      showDismissibleSnackBar(
+        context,
+        content: Text(l10n.telemetryProfile_imported(imported.name)),
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+      showDismissibleSnackBar(
+        context,
+        content: Text(
+          l10n.telemetryProfile_importFailed(
+            e is FormatException ? e.message : e.toString(),
+          ),
+        ),
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
+    }
+  }
+
+  Future<void> _exportFile(
+    BuildContext context,
+    TelemetryLabelProfile profile,
+  ) async {
+    final l10n = context.l10n;
+    final box = context.findRenderObject() as RenderBox?;
+    final origin = box == null || !box.hasSize
+        ? null
+        : box.localToGlobal(Offset.zero) & box.size;
+    try {
+      final where = await exportTelemetryProfileFile(
+        service,
+        profile,
+        sharePositionOrigin: origin,
+      );
+      if (where == null || !context.mounted) return;
+      showDismissibleSnackBar(
+        context,
+        content: Text(l10n.telemetryProfile_saved(where)),
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+      showDismissibleSnackBar(
+        context,
+        content: Text(l10n.telemetryProfile_saveFailed(e.toString())),
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
+    }
   }
 
   Future<void> _import(BuildContext context) async {

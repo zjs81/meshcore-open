@@ -8513,10 +8513,40 @@ abstract class AppLocalizations {
   /// **'Plain channel labels'**
   String get telemetryProfile_noneSubtitle;
 
-  /// Button and dialog title: import a telemetry label profile from pasted JSON
+  /// Imports a telemetry label profile from a .json file
   ///
   /// In en, this message translates to:
-  /// **'Import JSON'**
+  /// **'Open file'**
+  String get telemetryProfile_importFile;
+
+  /// A picked profile file was not valid
+  ///
+  /// In en, this message translates to:
+  /// **'Could not import: {error}'**
+  String telemetryProfile_importFailed(String error);
+
+  /// Saves or shares the active label profile as a .json file
+  ///
+  /// In en, this message translates to:
+  /// **'Save file'**
+  String get telemetryProfile_exportFile;
+
+  /// After saving or sharing a profile file
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {file}'**
+  String telemetryProfile_saved(String file);
+
+  /// Saving a profile file failed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save: {error}'**
+  String telemetryProfile_saveFailed(String error);
+
+  /// Button and dialog title: import a telemetry label profile from pasted JSON text
+  ///
+  /// In en, this message translates to:
+  /// **'Paste JSON'**
   String get telemetryProfile_import;
 
   /// Hint in the import box

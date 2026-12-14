@@ -179,7 +179,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.label_outline));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Import JSON'));
+    await tester.tap(find.text('Paste JSON'));
     await tester.pumpAndSettle();
     final dialogField = find.descendant(
       of: find.byType(AlertDialog),
@@ -187,7 +187,7 @@ void main() {
     );
 
     await tester.enterText(dialogField, '{"schemaVersion": 1}');
-    await tester.tap(find.widgetWithText(FilledButton, 'Import JSON'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Paste JSON'));
     await tester.pumpAndSettle();
     expect(find.textContaining('"id"'), findsOneWidget);
 
@@ -198,7 +198,7 @@ void main() {
       '"group": "Doors", "name": "Front door", '
       '"valueWords": {"2": "Ajar"}}]}',
     );
-    await tester.tap(find.widgetWithText(FilledButton, 'Import JSON'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Paste JSON'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Door node'));
     await tester.pumpAndSettle();
