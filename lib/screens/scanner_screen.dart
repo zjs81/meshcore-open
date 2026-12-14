@@ -266,20 +266,22 @@ class _ScannerScreenState extends State<ScannerScreen> {
         final name = result.device.platformName.isNotEmpty
             ? result.device.platformName
             : result.advertisementData.advName;
-        return ListEntrance(
-          index: index,
-          child: DeviceTile(
-            name: name.isNotEmpty ? name : context.l10n.common_unknownDevice,
-            // Web Bluetooth gives an opaque per-site id and no signal reading.
-            id: PlatformInfo.isWeb ? null : deviceId,
-            icon: Icons.router,
-            rssi: PlatformInfo.isWeb ? null : result.rssi,
-            isConnecting: isConnecting && _connectingDeviceId == deviceId,
-            onTap: isConnecting
-                ? null
-                // The page's context: on web a failed connect can remove
-                // this entry before the message is shown.
-                : () => _connectToDevice(this.context, connector, result),
+        return Builder(
+          builder: (context) => ListEntrance(
+            index: index,
+            child: DeviceTile(
+              name: name.isNotEmpty ? name : context.l10n.common_unknownDevice,
+              // Web Bluetooth gives an opaque per-site id and no signal reading.
+              id: PlatformInfo.isWeb ? null : deviceId,
+              icon: Icons.router,
+              rssi: PlatformInfo.isWeb ? null : result.rssi,
+              isConnecting: isConnecting && _connectingDeviceId == deviceId,
+              onTap: isConnecting
+                  ? null
+                  // The page's context: on web a failed connect can remove
+                  // this entry before the message is shown.
+                  : () => _connectToDevice(this.context, connector, result),
+            ),
           ),
         );
       },

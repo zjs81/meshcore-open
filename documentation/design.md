@@ -39,6 +39,7 @@ Rules:
 - Status colours (`error`, `tertiary`, `secondary`) are copied from the stock scheme of the same brightness in `fromCustom`, so they keep their meaning in custom themes.
 - A disabled destructive or warning control drops its `error` / `tertiary` colour and shows only the normal disabled look: pass `null` as the colour of `MeshMenuItemRow`, the icon or the `ListTile` text, and leave out `MeshNavTile`'s `titleColor` / `iconColor` while `onTap` is null. Examples: Clear chat and Delete channel while offline, Discovered Contacts Delete all, Reboot and Delete All Contacts in Settings while offline, Reset Learning with nothing learned.
 - `StatusChip` shows how to colour a status: the label keeps `onSurface`, and only the dot or icon carries the colour.
+- List rows read the theme with their own context. In a `ListView.builder`, `ListView.separated` or `GridView.builder` item builder, the builder's `context` belongs to the list: do not pass it to code that reads `Theme.of`, `context.l10n` or `MediaQuery`. Make the row its own widget or wrap it in a `Builder`. Otherwise Flutter can skip the rows after a light/dark or language switch, and they keep the old colours or text.
 
 Custom, preset and holiday themes (colours, icons, map markers, chat backgrounds) are described in [themes.md](themes.md). Use `ThemedIcon(ThemeIconSlot.…)` for the icons a theme can replace (tabs, send, settings, node avatars).
 
@@ -390,7 +391,7 @@ Follow the same pattern for any new remote-value screen. Exception: the read-onl
 - [ ] Top progress bars use the shared widgets (4px, theme colours); see [Progress bars](#progress-bars).
 - [ ] All strings in `app_en.arb`; checked in German or Portuguese at 1.3× and 2.0× on a narrow screen.
 - [ ] Settings row titles in Title Case (English); descriptions without a trailing full stop.
-- [ ] Light, dark and one custom theme checked.
+- [ ] Light, dark and one custom theme checked, including a light/dark switch while the page is open (list rows: see [Colour and theme](#2-colour-and-theme)).
 - [ ] This page updated if you introduced or changed a pattern.
 
 ## 12. Known inconsistencies
