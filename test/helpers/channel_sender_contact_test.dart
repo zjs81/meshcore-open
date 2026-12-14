@@ -65,6 +65,30 @@ void main() {
       expect(matches.heard, [newer, older]);
     });
 
+    test('heard nodes exclude stored keys saved under another name', () {
+      final renamed = _node(1, 'Alice B');
+      final staleAdvert = _node(1, 'Alice');
+      final matches = matchChannelSender(
+        senderName: 'Alice',
+        contacts: [renamed],
+        discovered: [staleAdvert],
+      );
+      expect(matches.isEmpty, isTrue);
+    });
+
+    test('offers saved and heard namesakes together, saved first', () {
+      final saved = _node(1, 'Alice');
+      final heard = _node(2, 'Alice');
+      final matches = matchChannelSender(
+        senderName: 'Alice',
+        contacts: [saved],
+        discovered: [heard],
+      );
+      expect(matches.all, [saved, heard]);
+      expect(matches.isSaved(saved), isTrue);
+      expect(matches.isSaved(heard), isFalse);
+    });
+
     test('blank sender matches nothing', () {
       final matches = matchChannelSender(
         senderName: '  ',

@@ -30,6 +30,12 @@ class SenderMatches {
   const SenderMatches({required this.saved, required this.heard});
 
   bool get isEmpty => saved.isEmpty && heard.isEmpty;
+
+  /// Every candidate, saved first. Keys are distinct.
+  List<Contact> get all => [...saved, ...heard];
+
+  bool isSaved(Contact contact) =>
+      saved.any((c) => c.publicKeyHex == contact.publicKeyHex);
 }
 
 SenderMatches matchChannelSender({
@@ -46,10 +52,13 @@ SenderMatches matchChannelSender({
       c.name.trim().toLowerCase() == name;
 
   final saved = contacts.where(matches).toList();
-  final savedKeys = {for (final c in saved) c.publicKeyHex};
+  // Every stored key, not just the name-matched ones: a cached advert can
+  // carry an older name than the stored contact, and must not be offered as
+  // a new contact.
+  final storedKeys = {for (final c in contacts) c.publicKeyHex};
   final heard =
       discovered
-          .where((c) => matches(c) && !savedKeys.contains(c.publicKeyHex))
+          .where((c) => matches(c) && !storedKeys.contains(c.publicKeyHex))
           .toList()
         ..sort((a, b) => b.lastSeen.compareTo(a.lastSeen));
   return SenderMatches(saved: saved, heard: heard);
@@ -69,6 +78,10 @@ List<Contact> replacementCandidates(
 
 /// "Message privately" from a channel message: opens the DM with the sender,
 /// first adding them to contacts when they are only known from an advert.
+///
+/// Every node sharing the sender's name is a candidate, saved or heard: the
+/// channel packet does not say which key sent it, so the user picks whenever
+/// there is more than one.
 Future<void> startPrivateMessageWithSender(
   BuildContext context,
   String senderName,
@@ -76,21 +89,23 @@ Future<void> startPrivateMessageWithSender(
   final connector = context.read<MeshCoreConnector>();
   final l10n = context.l10n;
   final matches = _matchesFor(connector, senderName);
+  final options = matches.all;
 
-  if (matches.saved.isNotEmpty) {
-    final contact = matches.saved.length == 1
-        ? matches.saved.first
-        : await _pickSender(context, senderName, matches.saved);
-    if (contact == null || !context.mounted) return;
-    _openChat(context, connector, contact);
-    return;
-  }
-
-  if (matches.heard.isEmpty) {
+  if (options.isEmpty) {
     showDismissibleSnackBar(
       context,
       content: Text(l10n.chat_senderNotHeard(senderName)),
     );
+    return;
+  }
+
+  final contact = options.length == 1
+      ? options.first
+      : await _pickSender(context, senderName, options);
+  if (contact == null || !context.mounted) return;
+
+  if (matches.isSaved(contact)) {
+    _openChat(context, connector, contact);
     return;
   }
 
@@ -106,17 +121,15 @@ Future<void> startPrivateMessageWithSender(
   final added = await addChannelSenderToContacts(
     context,
     senderName,
-    candidates: matches.heard,
+    candidates: [contact],
   );
   if (added == null || !context.mounted) return;
   _openChat(context, connector, added);
 }
 
 /// Whether [senderName] matches a heard node that is not yet a contact.
-bool canAddChannelSender(MeshCoreConnector connector, String senderName) {
-  final matches = _matchesFor(connector, senderName);
-  return matches.saved.isEmpty && matches.heard.isNotEmpty;
-}
+bool canAddChannelSender(MeshCoreConnector connector, String senderName) =>
+    _matchesFor(connector, senderName).heard.isNotEmpty;
 
 /// Adds the node that sent as [senderName] to the radio's contacts. When the
 /// contact table is full, offers to replace an existing contact. Returns the
