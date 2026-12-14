@@ -8566,6 +8566,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get repeaterInfo_firmwareCopied => '固件版本已复制';
 
   @override
+  String repeaterInfo_basedOn(String version) {
+    return 'Based on MeshCore $version';
+  }
+
+  @override
+  String repeaterInfo_buildId(String id) {
+    return 'Build $id';
+  }
+
+  @override
   String get repeaterInfo_operatorInfoCopied => '运营者信息已复制';
 
   @override

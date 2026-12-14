@@ -9137,6 +9137,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get repeaterInfo_firmwareCopied => 'Verze firmwaru zkopírována';
 
   @override
+  String repeaterInfo_basedOn(String version) {
+    return 'Based on MeshCore $version';
+  }
+
+  @override
+  String repeaterInfo_buildId(String id) {
+    return 'Build $id';
+  }
+
+  @override
   String get repeaterInfo_operatorInfoCopied =>
       'Informace o provozovateli zkopírovány';
 

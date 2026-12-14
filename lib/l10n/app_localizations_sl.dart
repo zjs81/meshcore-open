@@ -9151,6 +9151,16 @@ class AppLocalizationsSl extends AppLocalizations {
       'Različica vdelane programske opreme kopirana';
 
   @override
+  String repeaterInfo_basedOn(String version) {
+    return 'Based on MeshCore $version';
+  }
+
+  @override
+  String repeaterInfo_buildId(String id) {
+    return 'Build $id';
+  }
+
+  @override
   String get repeaterInfo_operatorInfoCopied =>
       'Informacije o operaterju kopirane';
 

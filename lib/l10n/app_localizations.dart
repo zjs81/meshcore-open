@@ -15070,6 +15070,18 @@ abstract class AppLocalizations {
   /// **'Firmware version copied'**
   String get repeaterInfo_firmwareCopied;
 
+  /// Under a forked firmware's version: the stock MeshCore version it is built on
+  ///
+  /// In en, this message translates to:
+  /// **'Based on MeshCore {version}'**
+  String repeaterInfo_basedOn(String version);
+
+  /// Under the build date: a forked firmware's build hash
+  ///
+  /// In en, this message translates to:
+  /// **'Build {id}'**
+  String repeaterInfo_buildId(String id);
+
   /// No description provided for @repeaterInfo_operatorInfoCopied.
   ///
   /// In en, this message translates to:

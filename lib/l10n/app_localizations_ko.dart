@@ -8745,6 +8745,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get repeaterInfo_firmwareCopied => '펌웨어 버전이 복사되었습니다';
 
   @override
+  String repeaterInfo_basedOn(String version) {
+    return 'Based on MeshCore $version';
+  }
+
+  @override
+  String repeaterInfo_buildId(String id) {
+    return 'Build $id';
+  }
+
+  @override
   String get repeaterInfo_operatorInfoCopied => '운영자 정보가 복사되었습니다';
 
   @override

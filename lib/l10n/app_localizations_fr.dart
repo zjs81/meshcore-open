@@ -9162,6 +9162,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get repeaterInfo_firmwareCopied => 'Version du firmware copiée';
 
   @override
+  String repeaterInfo_basedOn(String version) {
+    return 'Based on MeshCore $version';
+  }
+
+  @override
+  String repeaterInfo_buildId(String id) {
+    return 'Build $id';
+  }
+
+  @override
   String get repeaterInfo_operatorInfoCopied =>
       'Informations sur le propriétaire copiées';
 

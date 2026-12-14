@@ -9145,6 +9145,16 @@ class AppLocalizationsBg extends AppLocalizations {
   String get repeaterInfo_firmwareCopied => 'Версията на фърмуера е копирана';
 
   @override
+  String repeaterInfo_basedOn(String version) {
+    return 'Based on MeshCore $version';
+  }
+
+  @override
+  String repeaterInfo_buildId(String id) {
+    return 'Build $id';
+  }
+
+  @override
   String get repeaterInfo_operatorInfoCopied =>
       'Информацията за оператора е копирана';
 

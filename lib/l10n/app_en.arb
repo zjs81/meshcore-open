@@ -5422,6 +5422,24 @@
   "repeater_deviceInfoSubtitle": "Firmware and operator info",
   "repeaterInfo_operatorInfo": "Operator Info",
   "repeaterInfo_firmwareCopied": "Firmware version copied",
+  "repeaterInfo_basedOn": "Based on MeshCore {version}",
+  "@repeaterInfo_basedOn": {
+    "description": "Under a forked firmware's version: the stock MeshCore version it is built on",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "repeaterInfo_buildId": "Build {id}",
+  "@repeaterInfo_buildId": {
+    "description": "Under the build date: a forked firmware's build hash",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "repeaterInfo_operatorInfoCopied": "Operator info copied",
   "repeaterInfo_ownerInfoFailed": "No reply from the repeater",
   "repeaterInfo_needsFirmware": "This repeater's firmware doesn't share its version or operator info. It needs v1.12 or newer.",

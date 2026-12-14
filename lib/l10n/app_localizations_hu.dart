@@ -9120,6 +9120,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get repeaterInfo_firmwareCopied => 'Firmware-verzió másolva';
 
   @override
+  String repeaterInfo_basedOn(String version) {
+    return 'Based on MeshCore $version';
+  }
+
+  @override
+  String repeaterInfo_buildId(String id) {
+    return 'Build $id';
+  }
+
+  @override
   String get repeaterInfo_operatorInfoCopied => 'Üzemeltető információ másolva';
 
   @override

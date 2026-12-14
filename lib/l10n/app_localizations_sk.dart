@@ -9146,6 +9146,16 @@ class AppLocalizationsSk extends AppLocalizations {
   String get repeaterInfo_firmwareCopied => 'Verzia firmvéru skopírovaná';
 
   @override
+  String repeaterInfo_basedOn(String version) {
+    return 'Based on MeshCore $version';
+  }
+
+  @override
+  String repeaterInfo_buildId(String id) {
+    return 'Build $id';
+  }
+
+  @override
   String get repeaterInfo_operatorInfoCopied =>
       'Informácie o prevádzkovateľovi skopírované';
 
