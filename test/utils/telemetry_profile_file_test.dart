@@ -7,6 +7,8 @@ import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/utils/telemetry_profile_file.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../fixtures/telemetry_profiles.dart';
+
 const _door =
     '{"schemaVersion": 1, "id": "door.node", "name": "Door node", '
     '"channels": [{"channel": 4, "lppType": "digitalInput", "name": "Door"}]}';
@@ -20,7 +22,6 @@ void main() {
     PrefsManager.reset();
     await PrefsManager.initialize();
     service = TelemetryProfileService.forTesting();
-    await service.ensureLoaded();
   });
 
   XFile file(String text) => XFile.fromData(
@@ -55,7 +56,7 @@ void main() {
   });
 
   test('export saves <id>.profile.json that imports back', () async {
-    final rak = service.bundled.single;
+    final rak = await service.importJson(rakLteRepeaterProfileJson());
     String? savedText;
     String? savedName;
     final where = await exportTelemetryProfileFile(

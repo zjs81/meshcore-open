@@ -5,6 +5,8 @@ import 'package:meshcore_open/services/telemetry_profile_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../fixtures/telemetry_profiles.dart';
+
 const _rakVersion =
     'MeshCore RAK LTE Repeater 1.0.0-beta.1 build ce3cb097 (2026-12-14) '
     'based on MeshCore v1.19.0';
@@ -12,20 +14,28 @@ const _a = 'aa11223344556677889900aabbccddeeff00112233445566778899aabbccddee';
 const _b = 'bb11223344556677889900aabbccddeeff00112233445566778899aabbccddee';
 const _rakId = 'mesh-utility.rak-lte-repeater';
 
-Future<TelemetryProfileService> _service() async {
+/// A fresh service; [withRak] imports the example RAK profile first.
+Future<TelemetryProfileService> _service({bool withRak = true}) async {
   TestWidgetsFlutterBinding.ensureInitialized();
   SharedPreferences.setMockInitialValues({});
   PrefsManager.reset();
   await PrefsManager.initialize();
   final service = TelemetryProfileService.forTesting();
-  await service.ensureLoaded();
+  if (withRak) await service.importJson(rakLteRepeaterProfileJson());
   return service;
 }
 
 void main() {
-  test('loads the bundled RAK profile from assets', () async {
-    final service = await _service();
-    expect(service.bundled.map((p) => p.id), contains(_rakId));
+  test('no profile is built in; profiles come only from imports', () async {
+    final service = await _service(withRak: false);
+    expect(service.profiles, isEmpty);
+    await service.saveFirmwareVersion(_a, _rakVersion);
+    expect(service.profileFor(_a), isNull);
+
+    // Importing the RAK profile makes the cached firmware match.
+    await service.importJson(rakLteRepeaterProfileJson());
+    expect(service.profiles.single.id, _rakId);
+    expect(service.profileFor(_a)?.id, _rakId);
   });
 
   test('auto-applies by cached firmware version, per contact', () async {
@@ -69,7 +79,7 @@ void main() {
   );
 
   test('import, export, replace and remove', () async {
-    final service = await _service();
+    final service = await _service(withRak: false);
     final custom =
         '{"schemaVersion": 1, "id": "my.sensor", "name": "My sensor",'
         ' "channels": [{"channel": 4, "lppType": "digitalInput", "name": "Door",'
@@ -81,7 +91,6 @@ void main() {
 
     // Survives a restart.
     final again = TelemetryProfileService.forTesting();
-    await again.ensureLoaded();
     expect(again.imported.single.name, 'My sensor');
 
     // Export reads back to the same profile.
@@ -89,18 +98,15 @@ void main() {
     expect((await service.importJson(exported)).toJson(), imported.toJson());
     expect(service.imported, hasLength(1));
 
-    // An import with a bundled id replaces the bundled copy.
-    final rak = service.bundled.single;
+    // An import with an id already there replaces that profile.
+    final rak = await service.importJson(rakLteRepeaterProfileJson());
     final edited = rak.toJson()..['name'] = 'RAK (edited)';
     await service.importJson(jsonEncode(edited));
     final rakCopies = service.profiles.where((p) => p.id == _rakId);
     expect(rakCopies.single.name, 'RAK (edited)');
 
     await service.removeImported(_rakId);
-    expect(
-      service.profiles.where((p) => p.id == _rakId).single.name,
-      'RAK LTE Repeater',
-    );
+    expect(service.profiles.where((p) => p.id == _rakId), isEmpty);
 
     expect(
       () => service.importJson('{"schemaVersion": 1}'),
@@ -114,7 +120,6 @@ void main() {
     await service.setOverride(_a, TelemetryProfileService.noneId);
     await service.saveFirmwareVersion(_b, _rakVersion);
     final again = TelemetryProfileService.forTesting();
-    await again.ensureLoaded();
     expect(again.overrideFor(_a), TelemetryProfileService.noneId);
     expect(again.profileFor(_b)?.id, _rakId);
   });

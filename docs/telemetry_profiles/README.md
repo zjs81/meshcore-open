@@ -6,9 +6,13 @@ only: parsing never changes.
 
 - Schema: [telemetry-label-profile.schema.json](telemetry-label-profile.schema.json)
   (JSON Schema 2020-12).
-- Bundled profiles: `assets/telemetry_profiles/*.profile.json`. Each file in that
-  folder is loaded at start-up; list new ones in `bundledTelemetryProfileAssets`
-  (lib/services/telemetry_profile_service.dart).
+- No profile is built into the app. Profiles are added by importing JSON
+  (Open file or Paste JSON in the telemetry label sheet).
+- Example: [rak-lte-repeater.profile.json](rak-lte-repeater.profile.json) for the
+  MeshCore RAK LTE Repeater firmware. Import it on the phone to use it.
+- Check a profile: `npm install --no-save ajv && node validate.mjs` in this
+  folder validates every `*.profile.json` here against the schema and tests
+  the example firmware regexes.
 
 ## Fields
 
@@ -47,8 +51,8 @@ with.
 1. After an admin login to a repeater the app sends `ver` once per app session
    and caches the reply for that contact.
 2. With no manual choice, the first profile whose `firmwareVersionRegex`
-   matches the cached reply is used (imported profiles before bundled ones).
+   matches the cached reply is used, in import order.
 3. The telemetry screen's label button lets you pick a profile or "None" for
    that contact, or go back to automatic. Profiles can be imported from and
-   exported to JSON there; an imported profile with a bundled profile's `id`
-   replaces it.
+   exported to JSON there; importing a profile with an `id` that is
+   already there replaces it.

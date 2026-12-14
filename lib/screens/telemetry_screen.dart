@@ -124,7 +124,6 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
     final connector = Provider.of<MeshCoreConnector>(context, listen: false);
     _commandService = RepeaterCommandService(connector);
     _labelProfiles.addListener(_onLabelProfilesChanged);
-    unawaited(_labelProfiles.ensureLoaded());
     _loadAutoRefreshSettings();
     _setupMessageListener();
     _loadTelemetry();

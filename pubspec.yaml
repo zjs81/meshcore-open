@@ -144,7 +144,6 @@ flutter:
     - assets/themes/thanksgiving/
     - assets/themes/christmas/
     - assets/themes/new_year/
-    - assets/telemetry_profiles/
 
   fonts:
     - family: Inter

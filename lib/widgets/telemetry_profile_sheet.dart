@@ -118,6 +118,16 @@ class TelemetryProfileSheet extends StatelessWidget {
               title: l10n.telemetryProfile_none,
               subtitle: l10n.telemetryProfile_noneSubtitle,
             ),
+            if (profiles.isEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 8),
+                child: Text(
+                  l10n.telemetryProfile_empty,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
             for (final profile in profiles)
               option(
                 value: profile.id,

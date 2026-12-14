@@ -1,16 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 
 import '../models/telemetry_label_profile.dart';
 import '../storage/prefs_manager.dart';
 import '../utils/app_logger.dart';
-
-/// Profiles shipped with the app (assets/telemetry_profiles/).
-const List<String> bundledTelemetryProfileAssets = [
-  'assets/telemetry_profiles/rak-lte-repeater.profile.json',
-];
 
 /// The profile a contact's telemetry is shown with.
 ///
@@ -36,7 +30,7 @@ TelemetryLabelProfile? resolveTelemetryProfile({
   return null;
 }
 
-/// Telemetry label profiles: the bundled ones, each contact's manual choice
+/// Telemetry label profiles: the imported ones, each contact's manual choice
 /// and the firmware version each repeater last reported.
 class TelemetryProfileService extends ChangeNotifier {
   TelemetryProfileService._();
@@ -53,28 +47,6 @@ class TelemetryProfileService extends ChangeNotifier {
   static const String _overridePrefix = 'telemetry_label_profile_';
   static const String _firmwarePrefix = 'telemetry_firmware_version_';
   static const String _importedKey = 'telemetry_label_profiles_imported';
-
-  List<TelemetryLabelProfile> _bundled = const [];
-  Future<void>? _loading;
-
-  /// Loads the bundled profiles once; later calls return the same future.
-  Future<void> ensureLoaded({AssetBundle? bundle}) =>
-      _loading ??= _loadBundled(bundle ?? rootBundle);
-
-  Future<void> _loadBundled(AssetBundle bundle) async {
-    final loaded = <TelemetryLabelProfile>[];
-    for (final asset in bundledTelemetryProfileAssets) {
-      try {
-        loaded.add(TelemetryLabelProfile.parse(await bundle.loadString(asset)));
-      } catch (e) {
-        appLogger.error('Telemetry profile $asset not loaded: $e');
-      }
-    }
-    _bundled = List.unmodifiable(loaded);
-    notifyListeners();
-  }
-
-  List<TelemetryLabelProfile> get bundled => _bundled;
 
   List<TelemetryLabelProfile>? _imported;
 
@@ -94,17 +66,14 @@ class TelemetryProfileService extends ChangeNotifier {
     return List.unmodifiable(loaded);
   }
 
-  /// Every profile a contact can use: imported ones first, then bundled
-  /// ones an import with the same id hasn't replaced.
-  List<TelemetryLabelProfile> get profiles {
-    final importedIds = {for (final p in imported) p.id};
-    return [...imported, ..._bundled.where((p) => !importedIds.contains(p.id))];
-  }
+  /// Every profile a contact can use. None are built in: profiles only
+  /// come from importing JSON (paste or file).
+  List<TelemetryLabelProfile> get profiles => imported;
 
   bool isImported(String profileId) => imported.any((p) => p.id == profileId);
 
-  /// Adds the profile in [source] (JSON), replacing an imported or bundled
-  /// profile with the same id. Throws [FormatException] when it's invalid.
+  /// Adds the profile in [source] (JSON), replacing an imported profile with
+  /// the same id. Throws [FormatException] when it's invalid.
   Future<TelemetryLabelProfile> importJson(String source) async {
     final profile = TelemetryLabelProfile.parse(source.trim());
     await _saveImported([

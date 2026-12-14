@@ -8513,6 +8513,12 @@ abstract class AppLocalizations {
   /// **'Plain channel labels'**
   String get telemetryProfile_noneSubtitle;
 
+  /// Label sheet when no profile has been imported; no profiles are built into the app
+  ///
+  /// In en, this message translates to:
+  /// **'No label profiles yet: Open file or Paste JSON'**
+  String get telemetryProfile_empty;
+
   /// Imports a telemetry label profile from a .json file
   ///
   /// In en, this message translates to:

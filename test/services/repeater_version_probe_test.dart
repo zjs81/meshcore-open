@@ -11,6 +11,8 @@ import 'package:meshcore_open/services/telemetry_profile_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../fixtures/telemetry_profiles.dart';
+
 const _rakVersion =
     'MeshCore RAK LTE Repeater 1.0.0-beta.1 build ce3cb097 (2026-12-14) '
     'based on MeshCore v1.19.0';
@@ -83,7 +85,7 @@ void main() {
     await PrefsManager.initialize();
     RepeaterVersionProbe.resetForTesting();
     profiles = TelemetryProfileService.forTesting();
-    await profiles.ensureLoaded();
+    await profiles.importJson(rakLteRepeaterProfileJson());
   });
 
   test('cleanVerReply keeps the first line without a prompt', () {

@@ -10,7 +10,7 @@ const _rakVersion =
 
 TelemetryLabelProfile _rak() => TelemetryLabelProfile.parse(
   File(
-    'assets/telemetry_profiles/rak-lte-repeater.profile.json',
+    'docs/telemetry_profiles/rak-lte-repeater.profile.json',
   ).readAsStringSync(),
 );
 
@@ -183,7 +183,7 @@ void main() {
       expect(again.toJson(), rak.toJson());
       final file = jsonDecode(
         File(
-          'assets/telemetry_profiles/rak-lte-repeater.profile.json',
+          'docs/telemetry_profiles/rak-lte-repeater.profile.json',
         ).readAsStringSync(),
       );
       // Same content as the file (key order aside).

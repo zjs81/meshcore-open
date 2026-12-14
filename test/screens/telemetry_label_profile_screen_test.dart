@@ -14,6 +14,8 @@ import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../fixtures/telemetry_profiles.dart';
+
 const rakVersion =
     'MeshCore RAK LTE Repeater 1.0.0-beta.1 build ce3cb097 (2026-12-14) '
     'based on MeshCore v1.19.0';
@@ -109,7 +111,9 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     PrefsManager.reset();
     await PrefsManager.initialize();
-    await TelemetryProfileService.instance.ensureLoaded();
+    await TelemetryProfileService.instance.importJson(
+      rakLteRepeaterProfileJson(),
+    );
   });
 
   testWidgets('without a profile the stock channel cards show', (tester) async {
@@ -213,5 +217,30 @@ void main() {
       rakRepeater.publicKeyHex,
       null,
     );
+  });
+
+  testWidgets('with nothing imported the label sheet says how to add one', (
+    tester,
+  ) async {
+    tallView(tester);
+    final service = TelemetryProfileService.instance;
+    for (final profile in [...service.imported]) {
+      await service.removeImported(profile.id);
+    }
+    await service.saveFirmwareVersion(rakRepeater.publicKeyHex, rakVersion);
+    await tester.pumpWidget(
+      telemetryApp(TelemetryReplayConnector(rakTelemetry)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Labels:'), findsNothing);
+    await tester.tap(find.byIcon(Icons.label_outline));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('No label profiles yet: Open file or Paste JSON'),
+      findsOneWidget,
+    );
+    expect(find.text('No profile matches this firmware'), findsOneWidget);
+    expect(find.text('Open file'), findsOneWidget);
+    expect(find.text('Paste JSON'), findsOneWidget);
   });
 }

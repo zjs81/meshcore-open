@@ -4994,6 +4994,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get telemetryProfile_noneSubtitle => 'Plain channel labels';
 
   @override
+  String get telemetryProfile_empty =>
+      'No label profiles yet: Open file or Paste JSON';
+
+  @override
   String get telemetryProfile_importFile => 'Open file';
 
   @override
