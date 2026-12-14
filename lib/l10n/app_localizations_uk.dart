@@ -4984,6 +4984,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get telemetry_noData => 'Дані телеметрії недоступні.';
 
   @override
+  String telemetry_powerReportedDiffers(String power, String reported) {
+    return '$power (sensor sent $reported W)';
+  }
+
+  @override
   String telemetry_channelTitle(int channel) {
     return 'Канал $channel';
   }

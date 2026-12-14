@@ -4959,6 +4959,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get telemetry_noData => 'Não estão disponíveis dados de telemetria.';
 
   @override
+  String telemetry_powerReportedDiffers(String power, String reported) {
+    return '$power (sensor sent $reported W)';
+  }
+
+  @override
   String telemetry_channelTitle(int channel) {
     return 'Canal $channel';
   }

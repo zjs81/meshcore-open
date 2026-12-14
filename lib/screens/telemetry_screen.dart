@@ -518,7 +518,12 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (final entry in channelData.entries)
-                _buildTelemetryField(entry, channel, isImperialUnits),
+                _buildTelemetryField(
+                  entry,
+                  channel,
+                  isImperialUnits,
+                  channelData,
+                ),
             ],
           ),
         ),
@@ -530,6 +535,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
     MapEntry<String, dynamic> entry,
     int channel,
     bool isImperialUnits,
+    Map<String, dynamic> channelValues,
   ) {
     if (entry.key == 'gps') {
       return _buildGpsInfo(entry.value, isImperialUnits);
@@ -540,6 +546,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
       entry.value,
       channel,
       isImperialUnits,
+      channelValues,
     );
     return _buildInfoRow(display.label, display.value);
   }
@@ -549,6 +556,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
     dynamic value,
     int channel,
     bool isImperialUnits,
+    Map<String, dynamic> channelValues,
   ) {
     final l10n = context.l10n;
     final text = _telemetryValueText(value);
@@ -608,12 +616,12 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
               : l10n.telemetry_voltageLabel,
           channel == 1
               ? _batteryText(value)
-              : l10n.telemetry_voltageValue(text),
+              : l10n.telemetry_voltageValue(_fixedText(value, 2)),
         );
       case 'current':
         return _TelemetryFieldDisplay(
           l10n.telemetry_currentLabel,
-          l10n.telemetry_currentValue(text),
+          l10n.telemetry_currentValue(_fixedText(value, 3)),
         );
       case 'frequency':
         return _TelemetryFieldDisplay(
@@ -631,9 +639,21 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
           l10n.telemetry_concentrationValue(text),
         );
       case 'power':
+        // LPP power is whole watts; V×I on the same channel is the real
+        // reading, so it is the value shown.
+        final computed = CayenneLpp.powerFromVoltageCurrent(channelValues);
+        if (computed == null) {
+          return _TelemetryFieldDisplay(
+            l10n.telemetry_powerLabel,
+            l10n.telemetry_powerValue(text),
+          );
+        }
+        final shown = CayenneLpp.formatPower(computed);
         return _TelemetryFieldDisplay(
           l10n.telemetry_powerLabel,
-          l10n.telemetry_powerValue(text),
+          value is num && CayenneLpp.reportedPowerDisagrees(value, computed)
+              ? l10n.telemetry_powerReportedDiffers(shown, text)
+              : shown,
         );
       case 'distance':
         return _TelemetryFieldDisplay(
@@ -953,6 +973,11 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
     }
     return value.toString();
   }
+
+  /// [value] at the sensor's full precision (0.01 V, 0.001 A).
+  String _fixedText(dynamic value, int decimals) => value is num
+      ? value.toStringAsFixed(decimals)
+      : _telemetryValueText(value);
 
   String _telemetryAxisText(dynamic value) {
     if (value is! Map) return _telemetryValueText(value);

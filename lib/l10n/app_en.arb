@@ -2547,6 +2547,18 @@
     }
   },
   "telemetry_noData": "No telemetry data available.",
+  "telemetry_powerReportedDiffers": "{power} (sensor sent {reported} W)",
+  "@telemetry_powerReportedDiffers": {
+    "description": "Power from V×I, plus the sensor's whole-watt LPP value when the two don't agree.",
+    "placeholders": {
+      "power": {
+        "type": "String"
+      },
+      "reported": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_channelTitle": "Channel {channel}",
   "@telemetry_channelTitle": {
     "placeholders": {

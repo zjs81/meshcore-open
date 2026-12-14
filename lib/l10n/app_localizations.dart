@@ -8459,6 +8459,12 @@ abstract class AppLocalizations {
   /// **'No telemetry data available.'**
   String get telemetry_noData;
 
+  /// Power from V×I, plus the sensor's whole-watt LPP value when the two don't agree.
+  ///
+  /// In en, this message translates to:
+  /// **'{power} (sensor sent {reported} W)'**
+  String telemetry_powerReportedDiffers(String power, String reported);
+
   /// No description provided for @telemetry_channelTitle.
   ///
   /// In en, this message translates to:

@@ -4963,6 +4963,11 @@ class AppLocalizationsSk extends AppLocalizations {
   String get telemetry_noData => 'Nejsú dostupné žiadne údaje z telemetrie.';
 
   @override
+  String telemetry_powerReportedDiffers(String power, String reported) {
+    return '$power (sensor sent $reported W)';
+  }
+
+  @override
   String telemetry_channelTitle(int channel) {
     return 'Kanál $channel';
   }

@@ -1,5 +1,6 @@
 {
   "bg": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -7,6 +8,7 @@
   ],
 
   "cs": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -14,6 +16,7 @@
   ],
 
   "de": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -21,6 +24,7 @@
   ],
 
   "es": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -28,6 +32,7 @@
   ],
 
   "fr": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -35,6 +40,7 @@
   ],
 
   "hu": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -42,6 +48,7 @@
   ],
 
   "it": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -49,6 +56,7 @@
   ],
 
   "ja": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -56,6 +64,7 @@
   ],
 
   "ko": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -63,6 +72,7 @@
   ],
 
   "nl": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -70,6 +80,7 @@
   ],
 
   "pl": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -77,6 +88,7 @@
   ],
 
   "pt": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -84,6 +96,7 @@
   ],
 
   "pt_PT": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -91,6 +104,7 @@
   ],
 
   "ru": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -98,6 +112,7 @@
   ],
 
   "sk": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -105,6 +120,7 @@
   ],
 
   "sl": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -112,6 +128,7 @@
   ],
 
   "sv": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -119,6 +136,7 @@
   ],
 
   "uk": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",
@@ -126,6 +144,7 @@
   ],
 
   "zh": [
+    "telemetry_powerReportedDiffers",
     "companionCli_title",
     "companionCli_noReply",
     "companionCli_requiresFirmware",

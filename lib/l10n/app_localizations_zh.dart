@@ -4596,6 +4596,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get telemetry_noData => '暂无遥测数据';
 
   @override
+  String telemetry_powerReportedDiffers(String power, String reported) {
+    return '$power (sensor sent $reported W)';
+  }
+
+  @override
   String telemetry_channelTitle(int channel) {
     return '频道 $channel';
   }

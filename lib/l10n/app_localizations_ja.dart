@@ -4707,6 +4707,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get telemetry_noData => 'テレメトリデータは利用できません。';
 
   @override
+  String telemetry_powerReportedDiffers(String power, String reported) {
+    return '$power (sensor sent $reported W)';
+  }
+
+  @override
   String telemetry_channelTitle(int channel) {
     return 'チャンネル $channel';
   }

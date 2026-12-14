@@ -4955,6 +4955,11 @@ class AppLocalizationsSl extends AppLocalizations {
   String get telemetry_noData => 'Niso na voljo podatki o telemetriji.';
 
   @override
+  String telemetry_powerReportedDiffers(String power, String reported) {
+    return '$power (sensor sent $reported W)';
+  }
+
+  @override
   String telemetry_channelTitle(int channel) {
     return 'Kanal $channel';
   }
