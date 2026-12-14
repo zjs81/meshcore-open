@@ -247,7 +247,6 @@ class MeshCoreConnector extends ChangeNotifier {
   // Bumped by every BLE connect attempt so a superseded attempt can tell it
   // no longer owns the connector.
   int _bleConnectGeneration = 0;
-  Timer? _webLinkCheckTimer;
 
   /// Non-null while [disconnect] is tearing the transport down. Connect paths
   /// join it so a teardown cannot finish after a new connection and reset the
@@ -4059,8 +4058,14 @@ class MeshCoreConnector extends ChangeNotifier {
           'service discovery failure: $error',
           tag: 'BLE Connect',
         );
-        if (PlatformInfo.isWeb &&
-            error.toString().contains('GATT Server is disconnected')) {
+        // Once the drop has been reported, flutter_blue_plus fails the call
+        // with its own "device is disconnected" error instead of the
+        // browser's.
+        final linkDropped =
+            _isWebLinkLostError(error) ||
+            (error is FlutterBluePlusException &&
+                error.code == FbpErrorCode.deviceIsDisconnected.index);
+        if (PlatformInfo.isWeb && linkDropped) {
           // Chrome Web Bluetooth intermittently disconnects between connect()
           // and service discovery; retry once to recover that transient state.
           _appDebugLogService?.warn(
@@ -4068,6 +4073,12 @@ class MeshCoreConnector extends ChangeNotifier {
             tag: 'BLE Connect',
           );
           await Future<void>.delayed(const Duration(milliseconds: 300));
+          // The user's own disconnect also ends discovery this way.
+          if (connectGeneration != _bleConnectGeneration ||
+              _manualDisconnect ||
+              !identical(_device, device)) {
+            rethrow;
+          }
           await device
               .connect(
                 timeout: const Duration(seconds: 15),
@@ -4145,7 +4156,6 @@ class MeshCoreConnector extends ChangeNotifier {
       _notifySubscription = _txCharacteristic!.onValueReceived.listen(
         _handleFrame,
       );
-      if (PlatformInfo.isWeb) _scheduleWebLinkCheck();
 
       _setState(MeshCoreConnectionState.connected);
       if (_shouldGateInitialChannelSync) {
@@ -4915,7 +4925,7 @@ class MeshCoreConnector extends ChangeNotifier {
     });
   }
 
-  /// Web Bluetooth reports a lost link only through failing calls.
+  /// How Web Bluetooth calls fail once the browser has dropped the link.
   bool _isWebLinkLostError(Object error) =>
       error.toString().contains('GATT Server is disconnected');
 
@@ -4934,34 +4944,6 @@ class MeshCoreConnector extends ChangeNotifier {
         enable: true,
       ),
     );
-  }
-
-  /// Web only: the plugin reports no link loss (flutter_blue_plus issue
-  /// #1352). Starting notifications that are already on is answered by the
-  /// browser without radio traffic while the link is up, and fails at once
-  /// when it is gone.
-  void _scheduleWebLinkCheck() {
-    _webLinkCheckTimer = Timer(const Duration(seconds: 5), () async {
-      final tx = _txCharacteristic;
-      if (tx == null || !isConnected) return;
-      try {
-        await _startWebNotifications(tx);
-      } catch (error) {
-        if (!identical(tx, _txCharacteristic) || !isConnected) return;
-        if (_isWebLinkLostError(error)) {
-          _appDebugLogService?.warn('Link lost: $error', tag: 'BLE Connect');
-          _handleDisconnection();
-          return;
-        }
-        _appDebugLogService?.warn(
-          'Link check failed: $error',
-          tag: 'BLE Connect',
-        );
-      }
-      if (identical(tx, _txCharacteristic) && isConnected) {
-        _scheduleWebLinkCheck();
-      }
-    });
   }
 
   void _logTimerSendError(Object error) {
@@ -10510,8 +10492,6 @@ class MeshCoreConnector extends ChangeNotifier {
     _defaultFloodScopeKey = null;
     _stopBatteryPolling();
     _stopGpsLocationPolling();
-    _webLinkCheckTimer?.cancel();
-    _webLinkCheckTimer = null;
     _stopRadioStatsPolling();
     _latestRadioStats = null;
     radioStatsNotifier.value = null;
@@ -10917,7 +10897,6 @@ class MeshCoreConnector extends ChangeNotifier {
     _reconnectTimer?.cancel();
     _batteryPollTimer?.cancel();
     _gpsLocationPollTimer?.cancel();
-    _webLinkCheckTimer?.cancel();
     _radioStatsPollTimer?.cancel();
     radioStatsNotifier.dispose();
     _receivedFramesController.close();
