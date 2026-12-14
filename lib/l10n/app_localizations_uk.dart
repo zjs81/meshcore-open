@@ -9941,4 +9941,18 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get chess_moveConfirmPlay => 'Зіграти хід';
+
+  @override
+  String get companionCli_title => 'Companion CLI';
+
+  @override
+  String get companionCli_noReply => 'No reply received.';
+
+  @override
+  String get companionCli_requiresFirmware =>
+      'Requires firmware v1.18+ (ver code 14+)';
+
+  @override
+  String get settings_companionCliSubtitle =>
+      'Run commands on this companion radio';
 }

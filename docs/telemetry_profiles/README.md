@@ -1,0 +1,54 @@
+# Telemetry label profiles
+
+A label profile renames Cayenne LPP telemetry for one kind of node, so
+"Channel 111 · Digital Input 2" reads "LTE · Modem: Running". It is display
+only: parsing never changes.
+
+- Schema: [telemetry-label-profile.schema.json](telemetry-label-profile.schema.json)
+  (JSON Schema 2020-12).
+- Bundled profiles: `assets/telemetry_profiles/*.profile.json`. Each file in that
+  folder is loaded at start-up; list new ones in `bundledTelemetryProfileAssets`
+  (lib/services/telemetry_profile_service.dart).
+
+## Fields
+
+| Field | Effect |
+|---|---|
+| `channels[]` | a label for one fixed `channel` + `lppType` (the value key from `CayenneLpp.parseByChannel`, e.g. `digitalInput`) |
+| `sensorRules[]` (v2) | a label set for a sensor whose channel floats: claims every channel in `channelRange` whose values include all `requireTypes` |
+| `group` | replaces the "Channel N" header; entries with the same group share one card. In a rule, `{channel}` is replaced by the channel number |
+| `name` | replaces the type label ("Digital Input") |
+| `unit` | suffix after the number |
+| `valueWords` | integer value to text ("2" to "Running") |
+| `scale` | `raw * multiply + offset`, rounded to `decimals` |
+| `format` | `duration` (seconds as "1 h 5 m", two largest units) or `boolean` (0 = No) |
+| `hide` | hides the field |
+| `note` | shown when the row is long-pressed |
+| `match.firmwareVersionRegex` | auto-applies the profile when the node's `ver` reply matches |
+
+A label with none of `unit`, `valueWords`, `scale` or `format` keeps the app's
+own value text (battery %, °C/°F, etc.) and only changes the name and group.
+
+Explicit `channels` entries win over `sensorRules` for the same channel and type.
+Rules are tried in order; the first whose range and types fit claims the channel.
+
+## Versions
+
+- `schemaVersion: 1`: `channels` only (at least one).
+- `schemaVersion: 2`: adds `sensorRules`; `channels` may be empty if there is
+  at least one rule. `sensorRules` under version 1 is an error.
+
+Every version 1 file is a valid profile as-is; the app reads both versions and
+there is nothing to migrate. Export writes the version the profile was loaded
+with.
+
+## How a contact gets a profile
+
+1. After an admin login to a repeater the app sends `ver` once per app session
+   and caches the reply for that contact.
+2. With no manual choice, the first profile whose `firmwareVersionRegex`
+   matches the cached reply is used (imported profiles before bundled ones).
+3. The telemetry screen's label button lets you pick a profile or "None" for
+   that contact, or go back to automatic. Profiles can be imported from and
+   exported to JSON there; an imported profile with a bundled profile's `id`
+   replaces it.

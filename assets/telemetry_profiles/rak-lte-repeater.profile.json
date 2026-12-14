@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "id": "mesh-utility.rak-lte-repeater",
+  "name": "RAK LTE Repeater",
+  "description": "Admin-only LTE telemetry from the MeshCore RAK LTE Repeater firmware (RAK4631 + RAK5860 BG77). Channels 110-115 are sent only to an admin login; guests see channel 1 only.",
+  "author": "mesh-utility",
+  "profileVersion": "1.0.0-beta.1",
+  "match": {
+    "firmwareVersionRegex": "^MeshCore RAK LTE Repeater 1\\.\\d+\\.\\d+(-beta\\.\\d+)?\\b"
+  },
+  "channels": [
+    {
+      "channel": 1,
+      "lppType": "voltage",
+      "group": "Repeater",
+      "name": "Battery",
+      "note": "Board battery voltage (board.getBattMilliVolts). No unit here, so the app keeps its own battery % and volts text."
+    },
+    {
+      "channel": 1,
+      "lppType": "temperature",
+      "group": "Repeater",
+      "name": "MCU temperature",
+      "note": "nRF52840 die temperature."
+    },
+    {
+      "channel": 110,
+      "lppType": "analogInput",
+      "group": "LTE",
+      "name": "LTE signal",
+      "unit": "dBm",
+      "scale": {
+        "decimals": 0
+      },
+      "note": "RSSI from the last modem session (-113 + 2*CSQ). Not live: the modem is not woken for telemetry. Omitted until a session has a known CSQ."
+    },
+    {
+      "channel": 111,
+      "lppType": "digitalInput",
+      "group": "LTE",
+      "name": "Modem",
+      "valueWords": {
+        "0": "Off",
+        "1": "On (idle)",
+        "2": "Running"
+      },
+      "note": "Running = a session is in progress (check-in, GNSS, test, AT, OTA, power-on/shutdown). On includes the OTA hold."
+    },
+    {
+      "channel": 112,
+      "lppType": "generic",
+      "group": "LTE",
+      "name": "Last check-in",
+      "format": "duration",
+      "unit": "ago",
+      "note": "Seconds since the last successful check-in this boot. Omitted until the first success."
+    },
+    {
+      "channel": 113,
+      "lppType": "digitalInput",
+      "group": "LTE",
+      "name": "Check-in failures",
+      "valueWords": {
+        "0": "None",
+        "250": "250+"
+      },
+      "note": "Consecutive failed check-ins; resets on success, saturates at 250."
+    },
+    {
+      "channel": 114,
+      "lppType": "digitalInput",
+      "group": "LTE",
+      "name": "LTE battery gate",
+      "valueWords": {
+        "0": "OK",
+        "1": "Low (below lte.minv)"
+      },
+      "note": "1 when the last cached battery sample is below lte.minv, so LTE work is held back."
+    },
+    {
+      "channel": 115,
+      "lppType": "gps",
+      "group": "LTE",
+      "name": "GPS fix",
+      "note": "Exact cached BG77 GNSS fix (admin only). Omitted when no valid fix."
+    }
+  ],
+  "sensorRules": [
+    {
+      "id": "ina219",
+      "channelRange": {
+        "min": 2,
+        "max": 17
+      },
+      "requireTypes": [
+        "voltage",
+        "current",
+        "power"
+      ],
+      "group": "Power sensor (INA219)",
+      "labels": [
+        {
+          "lppType": "voltage",
+          "name": "Bus voltage",
+          "unit": "V",
+          "note": "INA219 (e.g. RAK16000). MeshCore gives I2C sensors channels from 2 up in detection order, so the channel floats; this rule finds it by its voltage+current+power set."
+        },
+        {
+          "lppType": "current",
+          "name": "Current",
+          "unit": "A"
+        },
+        {
+          "lppType": "power",
+          "name": "Power",
+          "unit": "W",
+          "note": "Firmware sends whole watts (Cayenne LPP type 128, 1 W steps). The app also shows V x I for a finer reading."
+        }
+      ]
+    }
+  ]
+}
