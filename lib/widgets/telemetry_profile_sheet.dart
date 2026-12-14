@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
 import '../models/telemetry_label_profile.dart';
 import '../services/telemetry_profile_service.dart';
@@ -47,6 +49,7 @@ class TelemetryProfileSheet extends StatelessWidget {
     final firmware = service.firmwareVersionFor(contactKeyHex);
     final automatic = service.automaticProfileFor(contactKeyHex);
     final profiles = service.profiles;
+    final active = service.profileFor(contactKeyHex);
     // An override naming a profile that is gone acts as automatic.
     final selected =
         overrideId == null ||
@@ -118,19 +121,146 @@ class TelemetryProfileSheet extends StatelessWidget {
               option(
                 value: profile.id,
                 title: profile.name,
-                subtitle: _profileSubtitle(profile),
+                subtitle: _profileSubtitle(
+                  profile,
+                  imported: service.isImported(profile.id),
+                  importedTag: l10n.telemetryProfile_importedTag,
+                ),
+                trailing: service.isImported(profile.id)
+                    ? IconButton(
+                        icon: const Icon(Icons.delete_outline),
+                        tooltip: l10n.telemetryProfile_remove,
+                        onPressed: () => service.removeImported(profile.id),
+                      )
+                    : null,
               ),
+            const Divider(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.end,
+                children: [
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.file_download_outlined),
+                    label: Text(l10n.telemetryProfile_import),
+                    onPressed: () => _import(context),
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.copy),
+                    label: Text(l10n.telemetryProfile_export),
+                    onPressed: active == null
+                        ? null
+                        : () => _export(context, active),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 
-  String? _profileSubtitle(TelemetryLabelProfile profile) {
+  Future<void> _export(
+    BuildContext context,
+    TelemetryLabelProfile profile,
+  ) async {
+    final message = context.l10n.telemetryProfile_exported(profile.name);
+    await Clipboard.setData(ClipboardData(text: service.exportJson(profile)));
+    if (!context.mounted) return;
+    showDismissibleSnackBar(context, content: Text(message));
+  }
+
+  Future<void> _import(BuildContext context) async {
+    final imported = await showDialog<TelemetryLabelProfile>(
+      context: context,
+      builder: (_) => _ImportProfileDialog(service: service),
+    );
+    if (imported == null || !context.mounted) return;
+    showDismissibleSnackBar(
+      context,
+      content: Text(context.l10n.telemetryProfile_imported(imported.name)),
+    );
+  }
+
+  String? _profileSubtitle(
+    TelemetryLabelProfile profile, {
+    required bool imported,
+    required String importedTag,
+  }) {
     final parts = [
+      if (imported) importedTag,
       if (profile.profileVersion != null) profile.profileVersion!,
       if (profile.description != null) profile.description!,
     ];
     return parts.isEmpty ? null : parts.join(' · ');
+  }
+}
+
+/// Paste box for a profile's JSON; pops the imported profile.
+class _ImportProfileDialog extends StatefulWidget {
+  const _ImportProfileDialog({required this.service});
+
+  final TelemetryProfileService service;
+
+  @override
+  State<_ImportProfileDialog> createState() => _ImportProfileDialogState();
+}
+
+class _ImportProfileDialogState extends State<_ImportProfileDialog> {
+  final TextEditingController _controller = TextEditingController();
+  String? _error;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    try {
+      final profile = await widget.service.importJson(_controller.text);
+      if (mounted) Navigator.of(context).pop(profile);
+    } on FormatException catch (e) {
+      setState(() => _error = e.message);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.telemetryProfile_import),
+      content: SizedBox(
+        width: 480,
+        child: TextField(
+          controller: _controller,
+          minLines: 6,
+          maxLines: 12,
+          style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
+          decoration: InputDecoration(
+            hintText: l10n.telemetryProfile_importHint,
+            errorText: _error,
+            errorMaxLines: 4,
+            border: const OutlineInputBorder(),
+          ),
+          onChanged: (_) {
+            if (_error != null) setState(() => _error = null);
+          },
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.common_cancel),
+        ),
+        FilledButton(
+          onPressed: _submit,
+          child: Text(l10n.telemetryProfile_import),
+        ),
+      ],
+    );
   }
 }

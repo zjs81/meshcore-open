@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
@@ -50,6 +52,7 @@ class TelemetryProfileService extends ChangeNotifier {
 
   static const String _overridePrefix = 'telemetry_label_profile_';
   static const String _firmwarePrefix = 'telemetry_firmware_version_';
+  static const String _importedKey = 'telemetry_label_profiles_imported';
 
   List<TelemetryLabelProfile> _bundled = const [];
   Future<void>? _loading;
@@ -73,8 +76,57 @@ class TelemetryProfileService extends ChangeNotifier {
 
   List<TelemetryLabelProfile> get bundled => _bundled;
 
-  /// Every profile a contact can use.
-  List<TelemetryLabelProfile> get profiles => _bundled;
+  List<TelemetryLabelProfile>? _imported;
+
+  /// Profiles the user imported, oldest first.
+  List<TelemetryLabelProfile> get imported => _imported ??= _readImported();
+
+  List<TelemetryLabelProfile> _readImported() {
+    final stored = PrefsManager.instance.getStringList(_importedKey) ?? [];
+    final loaded = <TelemetryLabelProfile>[];
+    for (final source in stored) {
+      try {
+        loaded.add(TelemetryLabelProfile.parse(source));
+      } catch (e) {
+        appLogger.error('Imported telemetry profile skipped: $e');
+      }
+    }
+    return List.unmodifiable(loaded);
+  }
+
+  /// Every profile a contact can use: imported ones first, then bundled
+  /// ones an import with the same id hasn't replaced.
+  List<TelemetryLabelProfile> get profiles {
+    final importedIds = {for (final p in imported) p.id};
+    return [...imported, ..._bundled.where((p) => !importedIds.contains(p.id))];
+  }
+
+  bool isImported(String profileId) => imported.any((p) => p.id == profileId);
+
+  /// Adds the profile in [source] (JSON), replacing an imported or bundled
+  /// profile with the same id. Throws [FormatException] when it's invalid.
+  Future<TelemetryLabelProfile> importJson(String source) async {
+    final profile = TelemetryLabelProfile.parse(source.trim());
+    await _saveImported([
+      ...imported.where((p) => p.id != profile.id),
+      profile,
+    ]);
+    return profile;
+  }
+
+  Future<void> removeImported(String profileId) =>
+      _saveImported(imported.where((p) => p.id != profileId).toList());
+
+  Future<void> _saveImported(List<TelemetryLabelProfile> list) async {
+    await PrefsManager.instance.setStringList(_importedKey, [
+      for (final p in list) jsonEncode(p.toJson()),
+    ]);
+    _imported = List.unmodifiable(list);
+    notifyListeners();
+  }
+
+  /// [profile] as pretty JSON, ready to share or import elsewhere.
+  String exportJson(TelemetryLabelProfile profile) => profile.toPrettyJson();
 
   /// The contact's manual choice: null (automatic), [noneId] or a profile id.
   String? overrideFor(String contactKeyHex) =>

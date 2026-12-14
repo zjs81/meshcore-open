@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/services/telemetry_profile_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
@@ -65,6 +67,47 @@ void main() {
       expect(service.profileFor(_b), isNull);
     },
   );
+
+  test('import, export, replace and remove', () async {
+    final service = await _service();
+    final custom =
+        '{"schemaVersion": 1, "id": "my.sensor", "name": "My sensor",'
+        ' "channels": [{"channel": 4, "lppType": "digitalInput", "name": "Door",'
+        ' "valueWords": {"0": "Closed", "1": "Open"}}]}';
+    final imported = await service.importJson(custom);
+    expect(imported.id, 'my.sensor');
+    expect(service.isImported('my.sensor'), isTrue);
+    expect(service.profiles.first.id, 'my.sensor');
+
+    // Survives a restart.
+    final again = TelemetryProfileService.forTesting();
+    await again.ensureLoaded();
+    expect(again.imported.single.name, 'My sensor');
+
+    // Export reads back to the same profile.
+    final exported = service.exportJson(imported);
+    expect((await service.importJson(exported)).toJson(), imported.toJson());
+    expect(service.imported, hasLength(1));
+
+    // An import with a bundled id replaces the bundled copy.
+    final rak = service.bundled.single;
+    final edited = rak.toJson()..['name'] = 'RAK (edited)';
+    await service.importJson(jsonEncode(edited));
+    final rakCopies = service.profiles.where((p) => p.id == _rakId);
+    expect(rakCopies.single.name, 'RAK (edited)');
+
+    await service.removeImported(_rakId);
+    expect(
+      service.profiles.where((p) => p.id == _rakId).single.name,
+      'RAK LTE Repeater',
+    );
+
+    expect(
+      () => service.importJson('{"schemaVersion": 1}'),
+      throwsFormatException,
+    );
+    expect(() => service.importJson('not json'), throwsFormatException);
+  });
 
   test('choices survive a restart', () async {
     final service = await _service();

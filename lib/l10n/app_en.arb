@@ -2598,6 +2598,44 @@
   "@telemetryProfile_noneSubtitle": {
     "description": "Subtitle of the None option"
   },
+  "telemetryProfile_import": "Import JSON",
+  "@telemetryProfile_import": {
+    "description": "Button and dialog title: import a telemetry label profile from pasted JSON"
+  },
+  "telemetryProfile_importHint": "Paste a telemetry label profile (JSON)",
+  "@telemetryProfile_importHint": {
+    "description": "Hint in the import box"
+  },
+  "telemetryProfile_imported": "Imported {name}",
+  "@telemetryProfile_imported": {
+    "description": "After a profile import",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "telemetryProfile_export": "Copy JSON",
+  "@telemetryProfile_export": {
+    "description": "Copies the contact's active label profile as JSON"
+  },
+  "telemetryProfile_exported": "{name} copied as JSON",
+  "@telemetryProfile_exported": {
+    "description": "After copying a profile",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "telemetryProfile_importedTag": "Imported",
+  "@telemetryProfile_importedTag": {
+    "description": "Tag on a profile the user imported"
+  },
+  "telemetryProfile_remove": "Remove imported profile",
+  "@telemetryProfile_remove": {
+    "description": "Tooltip of the delete button on an imported profile"
+  },
   "telemetry_powerReportedDiffers": "{power} (sensor sent {reported} W)",
   "@telemetry_powerReportedDiffers": {
     "description": "Power from V×I, plus the sensor's whole-watt LPP value when the two don't agree.",

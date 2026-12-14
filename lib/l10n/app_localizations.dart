@@ -8513,6 +8513,48 @@ abstract class AppLocalizations {
   /// **'Plain channel labels'**
   String get telemetryProfile_noneSubtitle;
 
+  /// Button and dialog title: import a telemetry label profile from pasted JSON
+  ///
+  /// In en, this message translates to:
+  /// **'Import JSON'**
+  String get telemetryProfile_import;
+
+  /// Hint in the import box
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a telemetry label profile (JSON)'**
+  String get telemetryProfile_importHint;
+
+  /// After a profile import
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {name}'**
+  String telemetryProfile_imported(String name);
+
+  /// Copies the contact's active label profile as JSON
+  ///
+  /// In en, this message translates to:
+  /// **'Copy JSON'**
+  String get telemetryProfile_export;
+
+  /// After copying a profile
+  ///
+  /// In en, this message translates to:
+  /// **'{name} copied as JSON'**
+  String telemetryProfile_exported(String name);
+
+  /// Tag on a profile the user imported
+  ///
+  /// In en, this message translates to:
+  /// **'Imported'**
+  String get telemetryProfile_importedTag;
+
+  /// Tooltip of the delete button on an imported profile
+  ///
+  /// In en, this message translates to:
+  /// **'Remove imported profile'**
+  String get telemetryProfile_remove;
+
   /// Power from V×I, plus the sensor's whole-watt LPP value when the two don't agree.
   ///
   /// In en, this message translates to:

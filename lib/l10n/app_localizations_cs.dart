@@ -4984,6 +4984,32 @@ class AppLocalizationsCs extends AppLocalizations {
   String get telemetryProfile_noneSubtitle => 'Plain channel labels';
 
   @override
+  String get telemetryProfile_import => 'Import JSON';
+
+  @override
+  String get telemetryProfile_importHint =>
+      'Paste a telemetry label profile (JSON)';
+
+  @override
+  String telemetryProfile_imported(String name) {
+    return 'Imported $name';
+  }
+
+  @override
+  String get telemetryProfile_export => 'Copy JSON';
+
+  @override
+  String telemetryProfile_exported(String name) {
+    return '$name copied as JSON';
+  }
+
+  @override
+  String get telemetryProfile_importedTag => 'Imported';
+
+  @override
+  String get telemetryProfile_remove => 'Remove imported profile';
+
+  @override
   String telemetry_powerReportedDiffers(String power, String reported) {
     return '$power (sensor sent $reported W)';
   }

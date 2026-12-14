@@ -170,4 +170,48 @@ void main() {
     expect(find.text('CHANNEL 111'), findsOneWidget);
     await TelemetryProfileService.instance.setOverride(key, null);
   });
+
+  testWidgets('a pasted profile imports and can be picked', (tester) async {
+    tallView(tester);
+    await tester.pumpWidget(
+      telemetryApp(TelemetryReplayConnector(rakTelemetry)),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.label_outline));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Import JSON'));
+    await tester.pumpAndSettle();
+    final dialogField = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.byType(TextField),
+    );
+
+    await tester.enterText(dialogField, '{"schemaVersion": 1}');
+    await tester.tap(find.widgetWithText(FilledButton, 'Import JSON'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('"id"'), findsOneWidget);
+
+    await tester.enterText(
+      dialogField,
+      '{"schemaVersion": 1, "id": "door.node", "name": "Door node", '
+      '"channels": [{"channel": 111, "lppType": "digitalInput", '
+      '"group": "Doors", "name": "Front door", '
+      '"valueWords": {"2": "Ajar"}}]}',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Import JSON'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Door node'));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Front door'), findsOneWidget);
+    expect(find.text('Ajar'), findsOneWidget);
+    expect(find.text('DOORS'), findsOneWidget);
+    await TelemetryProfileService.instance.removeImported('door.node');
+    await TelemetryProfileService.instance.setOverride(
+      rakRepeater.publicKeyHex,
+      null,
+    );
+  });
 }
