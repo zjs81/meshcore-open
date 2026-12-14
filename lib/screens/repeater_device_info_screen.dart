@@ -14,6 +14,8 @@ import '../l10n/contact_localization.dart';
 import '../l10n/l10n.dart';
 import '../models/contact.dart';
 import '../services/repeater_command_service.dart';
+import '../services/repeater_version_probe.dart';
+import '../services/telemetry_profile_service.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/radio_guard.dart';
 import '../widgets/adaptive_app_bar_title.dart';
@@ -350,6 +352,16 @@ class _RepeaterDeviceInfoScreenState extends State<RepeaterDeviceInfoScreen> {
     }
     switch (command) {
       case _verCommand:
+        // Also feeds telemetry label profile matching, whatever the format.
+        final version = cleanVerReply(text);
+        if (version != null) {
+          unawaited(
+            TelemetryProfileService.instance.saveFirmwareVersion(
+              widget.repeater.publicKeyHex,
+              version,
+            ),
+          );
+        }
         final ver = parseVerReply(text);
         if (ver == null) return false;
         _info.firmware = ver.version;
