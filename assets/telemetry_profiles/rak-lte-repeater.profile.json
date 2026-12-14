@@ -102,19 +102,16 @@
         {
           "lppType": "voltage",
           "name": "Bus voltage",
-          "unit": "V",
           "note": "INA219 (e.g. RAK16000). MeshCore gives I2C sensors channels from 2 up in detection order, so the channel floats; this rule finds it by its voltage+current+power set."
         },
         {
           "lppType": "current",
-          "name": "Current",
-          "unit": "A"
+          "name": "Current"
         },
         {
           "lppType": "power",
           "name": "Power",
-          "unit": "W",
-          "note": "Firmware sends whole watts (Cayenne LPP type 128, 1 W steps). The app also shows V x I for a finer reading."
+          "note": "Firmware sends whole watts (Cayenne LPP type 128, 1 W steps), so the app shows V x I from this channel instead (mW under 1 W). No unit here, so that app text is kept."
         }
       ]
     }

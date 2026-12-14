@@ -8459,6 +8459,60 @@ abstract class AppLocalizations {
   /// **'No telemetry data available.'**
   String get telemetry_noData;
 
+  /// Title of the sheet (and tooltip of the button) for choosing a telemetry label profile
+  ///
+  /// In en, this message translates to:
+  /// **'Telemetry labels'**
+  String get telemetryProfile_title;
+
+  /// Under the contact name on the telemetry screen when a label profile is in use
+  ///
+  /// In en, this message translates to:
+  /// **'Labels: {name}'**
+  String telemetryProfile_activeLabel(String name);
+
+  /// Cached 'ver' reply of the repeater
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware: {version}'**
+  String telemetryProfile_firmware(String version);
+
+  /// No cached 'ver' reply
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware not read yet. It is read after an admin login.'**
+  String get telemetryProfile_firmwareUnknown;
+
+  /// Pick the profile by firmware version
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get telemetryProfile_automatic;
+
+  /// Automatic option subtitle when a profile matches
+  ///
+  /// In en, this message translates to:
+  /// **'Matches this firmware: {name}'**
+  String telemetryProfile_automaticMatched(String name);
+
+  /// Automatic option subtitle when nothing matches
+  ///
+  /// In en, this message translates to:
+  /// **'No profile matches this firmware'**
+  String get telemetryProfile_automaticNoMatch;
+
+  /// Show telemetry without a label profile
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get telemetryProfile_none;
+
+  /// Subtitle of the None option
+  ///
+  /// In en, this message translates to:
+  /// **'Plain channel labels'**
+  String get telemetryProfile_noneSubtitle;
+
   /// Power from V×I, plus the sensor's whole-watt LPP value when the two don't agree.
   ///
   /// In en, this message translates to:
