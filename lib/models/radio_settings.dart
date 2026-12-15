@@ -532,7 +532,17 @@ class RadioSettings {
       ),
     ),
     (
-      'USA/Canada',
+      'USA/Canada (500KHz Compliance Mode)',
+      RadioSettings(
+        frequencyMHz: 910.100,
+        bandwidth: LoRaBandwidth.bw500,
+        spreadingFactor: LoRaSpreadingFactor.sf10,
+        codingRate: LoRaCodingRate.cr4_5,
+        txPowerDbm: 22,
+      ),
+    ),
+    (
+      'USA/Canada (62.5KHz)',
       RadioSettings(
         frequencyMHz: 910.525,
         bandwidth: LoRaBandwidth.bw62_5,
