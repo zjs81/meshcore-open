@@ -949,10 +949,18 @@ Uint8List buildSendCliCommandFrame(
 Uint8List buildRunCliCommandFrame(String command) {
   final commandBytes = Uint8List.fromList(utf8.encode(command));
   if (commandBytes.length < 2) {
-    throw ArgumentError.value(command, 'command', 'must be at least 2 UTF-8 bytes');
+    throw ArgumentError.value(
+      command,
+      'command',
+      'must be at least 2 UTF-8 bytes',
+    );
   }
   if (commandBytes.length > maxFrameSize - 1) {
-    throw ArgumentError.value(command, 'command', 'is too long for a MeshCore frame');
+    throw ArgumentError.value(
+      command,
+      'command',
+      'is too long for a MeshCore frame',
+    );
   }
   final writer = BufferWriter();
   writer.writeByte(cmdRunCliCommand);
