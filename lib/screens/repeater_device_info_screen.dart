@@ -21,6 +21,7 @@ import '../widgets/detail_card.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/radio_disconnected_banner.dart';
 import '../widgets/routing_sheet.dart';
+import '../widgets/stat_tile_grid.dart';
 import '../widgets/sync_progress_overlay.dart';
 import 'node_location_screen.dart';
 import 'share_contact_screen.dart';
@@ -458,10 +459,7 @@ class _RepeaterDeviceInfoScreenState extends State<RepeaterDeviceInfoScreen> {
     final connected = connector.isConnected;
     final isFlood = repeater.pathOverride == -1;
     // Two columns unless the text is large for the width, as on Device Info.
-    final two =
-        (MediaQuery.sizeOf(context).width - 32) /
-            MediaQuery.textScalerOf(context).scale(1) >=
-        240;
+    final two = StatTileGrid.twoColumnsFor(context);
     return Scaffold(
       appBar: AppBar(
         title: AdaptiveAppBarTitle(l10n.settings_deviceInfo),

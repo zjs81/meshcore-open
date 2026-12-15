@@ -1,1 +1,134 @@
-{}
+{
+  "bg": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "cs": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "de": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "es": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "fr": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "hu": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "it": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "ja": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "ko": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "nl": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "pl": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "pt": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "pt_PT": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "ru": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "sk": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "sl": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "sv": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "uk": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ],
+
+  "zh": [
+    "companionCli_title",
+    "companionCli_noReply",
+    "companionCli_requiresFirmware",
+    "settings_companionCliSubtitle"
+  ]
+}

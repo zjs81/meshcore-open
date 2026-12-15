@@ -23,7 +23,7 @@ After a connection made from Connect a radio or review mode, the app shows Chann
 
 ## What is available offline
 
-Available: reading, scrolling, opening chats, search and jump, copy, message details and paths, path maps, translating a message for reading, notification mode, marking channels read, chat background, text size, channel region labels, contact groups, Device Info (what the app remembers about the last radio) and Share Contact, app settings, message filter settings, themes and language.
+Available: reading, scrolling, opening chats, search and jump, copy, message details and paths, path maps, translating a message for reading, notification mode, marking channels read, chat background, text size, channel region labels, contact groups, Device Info (what the app remembers about the last radio) and Share Contact, Repeaters Heard and Packets Heard when they were open as the radio disconnected (what was kept until then, on Repeaters Heard for up to 30 minutes; login is off, and the Scan for nearby nodes menu item and the Identify Repeaters button stay but are disabled), app settings, message filter settings, themes and language.
 
 Unavailable (shown disabled or hidden):
 

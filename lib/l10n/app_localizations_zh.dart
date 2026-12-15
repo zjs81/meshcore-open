@@ -5608,14 +5608,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_gpxExportShareSubject => 'MeshCore Open GPX 地图数据导出';
 
   @override
-  String get snrIndicator_nearByRepeaters => '附近的重复器';
-
-  @override
   String get snrIndicator_lastSeen => '最近访问';
-
-  @override
-  String get snrIndicator_nearByRepeatersDescription =>
-      '你的无线电直接听到的中继器，最近听到的排在前面。';
 
   @override
   String get snrIndicator_unknownRepeater => '未知中继器';
@@ -5839,6 +5832,119 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get radioStats_settingsTile => '广播统计数据';
+
+  @override
+  String get radioStats_noRepeaters => '最近 30 分钟内没有';
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString 个数据包',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => '听到的中继器';
+
+  @override
+  String get repeatersHeard_info => '最近 30 分钟内无线电听到的中继器（广播、泛洪数据包和扫描应答）';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '中继器（$countString）';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return '排序：$order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString / $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '共 $totalString 个数据包中的 $countString 个',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first 或 $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first 或另外 $count 个',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => '哪一个？';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return '这些联系人共用 ID $id，应用无法判断无线电听到的是哪一个';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => '识别中继器';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      '请求范围内的中继器自报身份，以列出安静的中继器并区分共用的 ID';
+
+  @override
+  String get repeatersHeard_identifySend => '发送请求';
+
+  @override
+  String get repeatersHeard_identifySent => '请求已发送。应答可能需要几秒钟才能到达。';
+
+  @override
+  String get repeatersHeard_sortPackets => '数据包';
+
+  @override
+  String get repeatersHeard_sortLastHeard => '最后听到';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
 
   @override
   String get radioStats_settingsSubtitle => '噪声水平、RSSI、信噪比和空中时间';
@@ -9273,4 +9379,537 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chess_moveConfirmPlay => '走棋';
+
+  @override
+  String get companionCli_title => 'Companion CLI';
+
+  @override
+  String get companionCli_noReply => 'No reply received.';
+
+  @override
+  String get companionCli_requiresFirmware =>
+      'Requires firmware v1.18+ (ver code 14+)';
+
+  @override
+  String get settings_companionCliSubtitle =>
+      'Run commands on this companion radio';
+
+  @override
+  String get packetsHeard_title => '听到的数据包';
+
+  @override
+  String packetsHeard_description(int count) {
+    return '最新的在前。应用保留最近 $count 个';
+  }
+
+  @override
+  String get packetsHeard_empty => '无线电听到的数据包会显示在这里';
+
+  @override
+  String get packetsHeard_noMatches => '没有符合筛选条件的数据包';
+
+  @override
+  String packetsHeard_newPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '新增 $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_showNewPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '显示 $count 个新数据包',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_packets => '数据包';
+
+  @override
+  String packetsHeard_listTitle(int count) {
+    return '数据包（$count）';
+  }
+
+  @override
+  String packetsHeard_listTitleFiltered(int shown, int total) {
+    return '数据包（$shown/$total）';
+  }
+
+  @override
+  String packetsHeard_inMinutes(int minutes) {
+    return '$minutes 分钟内';
+  }
+
+  @override
+  String packetsHeard_inDuration(String duration) {
+    return '$duration内';
+  }
+
+  @override
+  String get packetsHeard_duplicates => '重复';
+
+  @override
+  String packetsHeard_duplicateShare(int percent, int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '占 $totalString 的 $percent%';
+  }
+
+  @override
+  String get packetsHeard_duplicatesHint => '只显示听到多次的数据包';
+
+  @override
+  String get packetsHeard_averageHops => '平均跳数';
+
+  @override
+  String packetsHeard_maxHops(int count) {
+    return '最多 $count';
+  }
+
+  @override
+  String get packetsHeard_perMinute => '每分钟';
+
+  @override
+  String get packetsHeard_average => '平均';
+
+  @override
+  String get packetsHeard_types => '类型';
+
+  @override
+  String get packetsHeard_tapToFilter => '点按筛选';
+
+  @override
+  String packetsHeard_typeCode(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'grp': 'GRP',
+      'dat': 'DAT',
+      'adv': 'ADV',
+      'dm': 'DM',
+      'ack': 'ACK',
+      'multi': 'MULTI',
+      'pth': 'PTH',
+      'req': 'REQ',
+      'rsp': 'RSP',
+      'anon': 'ANON',
+      'trc': 'TRC',
+      'ctl': 'CTL',
+      'raw': 'RAW',
+      'bad': 'BAD',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_typeCodeOther(int number) {
+    return 'T$number';
+  }
+
+  @override
+  String get packetsHeard_clearFilter => '清除筛选';
+
+  @override
+  String get packetsHeard_typeAdvert => '广播';
+
+  @override
+  String get packetsHeard_typeChannelMessage => '频道消息';
+
+  @override
+  String get packetsHeard_typeChannelData => '频道数据';
+
+  @override
+  String get packetsHeard_typeDirectMessage => '私信';
+
+  @override
+  String get packetsHeard_typeAck => 'ACK';
+
+  @override
+  String get packetsHeard_typePath => '路径';
+
+  @override
+  String get packetsHeard_typeTrace => '追踪';
+
+  @override
+  String get packetsHeard_typeRequest => '请求';
+
+  @override
+  String get packetsHeard_typeResponse => '响应';
+
+  @override
+  String get packetsHeard_typeAnonRequest => '匿名请求';
+
+  @override
+  String get packetsHeard_typeControl => '控制';
+
+  @override
+  String get packetsHeard_typeMultipart => '多段';
+
+  @override
+  String get packetsHeard_typeRaw => '原始';
+
+  @override
+  String packetsHeard_typeOther(int number) {
+    return '类型 $number';
+  }
+
+  @override
+  String get packetsHeard_typeUnreadable => '无法读取';
+
+  @override
+  String packetsHeard_db(String value) {
+    return '${value}dB';
+  }
+
+  @override
+  String packetsHeard_dbm(int value) {
+    return '${value}dBm';
+  }
+
+  @override
+  String packetsHeard_byteCount(int count) {
+    return '${count}B';
+  }
+
+  @override
+  String packetsHeard_ms(int ms) {
+    return '${ms}ms';
+  }
+
+  @override
+  String packetsHeard_seconds(String seconds) {
+    return '$seconds秒';
+  }
+
+  @override
+  String packetsHeard_snrLabel(String value) {
+    return 'SNR $value dB';
+  }
+
+  @override
+  String packetsHeard_rssiLabel(int value) {
+    return 'RSSI $value dBm';
+  }
+
+  @override
+  String packetsHeard_copyMark(int number, int total) {
+    return '$number/$total';
+  }
+
+  @override
+  String packetsHeard_heardOf(int number, int total) {
+    return '第 $number 次听到，共 $total 次';
+  }
+
+  @override
+  String packetsHeard_duplicateNumber(int number) {
+    return '重复 $number';
+  }
+
+  @override
+  String packetsHeard_copyNumber(int number) {
+    return '#$number';
+  }
+
+  @override
+  String packetsHeard_after(String time) {
+    return '+$time';
+  }
+
+  @override
+  String get packetsHeard_via => '经';
+
+  @override
+  String packetsHeard_moreHops(int count) {
+    return '还有 $count 个';
+  }
+
+  @override
+  String get packetsHeard_markYours => '你的';
+
+  @override
+  String get packetsHeard_markYourScan => '你的扫描';
+
+  @override
+  String get packetsHeard_markNew => '新';
+
+  @override
+  String get packetsHeard_markBadSignature => '签名无效';
+
+  @override
+  String get packetsHeard_otherChannel => '其他频道';
+
+  @override
+  String packetsHeard_channelHash(String hash) {
+    return '频道 $hash';
+  }
+
+  @override
+  String get packetsHeard_encrypted => '已加密';
+
+  @override
+  String packetsHeard_picturePart(String sender, int part, int total) {
+    return '来自 $sender 的图片 · 第 $part/$total 部分';
+  }
+
+  @override
+  String packetsHeard_pictureRepairPart(String sender) {
+    return '来自 $sender 的图片 · 修复部分';
+  }
+
+  @override
+  String get packetsHeard_picture => '图片';
+
+  @override
+  String packetsHeard_dataType(String type) {
+    return '数据类型 $type';
+  }
+
+  @override
+  String get packetsHeard_confirmsYours => '确认你的消息';
+
+  @override
+  String packetsHeard_moreParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 部分',
+    );
+    return '还有 $_temp0';
+  }
+
+  @override
+  String packetsHeard_traceProgress(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '跳',
+    );
+    return '$done/$total $_temp0';
+  }
+
+  @override
+  String get packetsHeard_traceDone => '完成';
+
+  @override
+  String get packetsHeard_discoverRequest => '发现请求';
+
+  @override
+  String get packetsHeard_discoverAnswer => '发现应答';
+
+  @override
+  String packetsHeard_tag(String tag) {
+    return '标签 $tag';
+  }
+
+  @override
+  String packetsHeard_heardYouAt(String snr) {
+    return '以 $snr 听到你';
+  }
+
+  @override
+  String get packetsHeard_time => '时间';
+
+  @override
+  String get packetsHeard_path => '路径';
+
+  @override
+  String get packetsHeard_pathZeroHop => '直接从发送方听到';
+
+  @override
+  String get packetsHeard_route => '路由';
+
+  @override
+  String packetsHeard_hopsToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '跳',
+    );
+    return '还剩 $count $_temp0';
+  }
+
+  @override
+  String packetsHeard_regionNamed(String name) {
+    return '地区 $name';
+  }
+
+  @override
+  String get packetsHeard_regionUnknown => '未知地区';
+
+  @override
+  String get packetsHeard_regionNowhere => '不转发';
+
+  @override
+  String get packetsHeard_allRegions => '所有地区';
+
+  @override
+  String get packetsHeard_signal => '信号';
+
+  @override
+  String packetsHeard_signalValue(String snr, int rssi) {
+    return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String get packetsHeard_firstHeard => '首次听到';
+
+  @override
+  String get packetsHeard_sentAt => '发送时间';
+
+  @override
+  String get packetsHeard_compression => '压缩';
+
+  @override
+  String get packetsHeard_smaz => 'SMAZ';
+
+  @override
+  String get packetsHeard_hash => '哈希';
+
+  @override
+  String get packetsHeard_key => '密钥';
+
+  @override
+  String get packetsHeard_name => '名称';
+
+  @override
+  String get packetsHeard_location => '位置';
+
+  @override
+  String get packetsHeard_locationNotShared => '未分享';
+
+  @override
+  String get packetsHeard_signedAt => '签名时间';
+
+  @override
+  String get packetsHeard_snrPerHop => '每跳 SNR';
+
+  @override
+  String get packetsHeard_bytes => '字节';
+
+  @override
+  String packetsHeard_sizeBytes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '字节',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String packetsHeard_airtimeMs(int ms) {
+    return '空中时间约 $ms 毫秒';
+  }
+
+  @override
+  String packetsHeard_airtimeSeconds(String seconds) {
+    return '空中时间约 $seconds 秒';
+  }
+
+  @override
+  String packetsHeard_field(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'header': '头部',
+      'transportCodes': '传输代码',
+      'pathLength': '路径长度',
+      'path': '路径',
+      'snrs': 'SNR',
+      'destination': '目标',
+      'source': '来源',
+      'senderKey': '发送方密钥',
+      'mac': 'MAC',
+      'encrypted': '加密数据',
+      'channelHash': '频道哈希',
+      'publicKey': '公钥',
+      'timestamp': '时间戳',
+      'signature': '签名',
+      'flags': '标志',
+      'location': '位置',
+      'features': '功能',
+      'name': '名称',
+      'ackCode': 'ACK 代码',
+      'multipart': '分段',
+      'tag': '标签',
+      'authCode': '认证代码',
+      'traceFlags': '标志',
+      'traceRoute': '路由',
+      'controlType': '子类型',
+      'typeFilter': '类型筛选',
+      'since': '起始时间',
+      'snr': 'SNR',
+      'key': '密钥',
+      'other': '数据',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_routeType(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {
+      'transportFlood': '传输泛洪',
+      'flood': '泛洪',
+      'direct': '直连',
+      'other': '传输直连',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_headerValue(String route, String type, int version) {
+    return '$route · $type · v$version';
+  }
+
+  @override
+  String packetsHeard_pathLengthValue(int count, int width) {
+    String _temp0 = intl.Intl.pluralLogic(
+      width,
+      locale: localeName,
+      other: '字节',
+    );
+    return '$count x $width $_temp0';
+  }
+
+  @override
+  String packetsHeard_idBytes(int width) {
+    return '$width 字节 ID';
+  }
+
+  @override
+  String get packetsHeard_decrypted => '已解密';
+
+  @override
+  String get packetsHeard_signatureValid => '与密钥匹配';
+
+  @override
+  String get packetsHeard_sinceAny => '任何时间';
+
+  @override
+  String get packetsHeard_copyAll => '全部复制';
+
+  @override
+  String packetsHeard_copyValue(String name) {
+    return '复制$name';
+  }
+
+  @override
+  String packetsHeard_valueCopied(String name) {
+    return '$name已复制';
+  }
+
+  @override
+  String get packetsHeard_bytesCopied => '数据包字节已复制';
+
+  @override
+  String get packetsHeard_openContact => '打开联系人';
+
+  @override
+  String get packetsHeard_viewPath => '查看路径';
 }
