@@ -7700,8 +7700,11 @@ class MeshCoreConnector extends ChangeNotifier {
         break;
       case pushCodeLogRxData:
         _lastRadioRxTime = DateTime.now();
-        _handleRxData(frame);
-        _handleLogRxData(frame);
+        if (frame.length < 4) break;
+        final packet = _parseRawPacket(frame.sublist(3));
+        if (packet == null) break;
+        _handleRxData(frame, packet);
+        _handleLogRxData(packet);
         break;
       case respCodeChannelInfo:
         _handleChannelInfo(frame);
@@ -9311,15 +9314,8 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
-  void _handleLogRxData(Uint8List frame) async {
-    if (frame.length < 4) return;
+  void _handleLogRxData(_RawPacket packet) async {
     try {
-      final reader = BufferReader(frame);
-      reader.skipBytes(3); // Skip header
-
-      final raw = reader.readRemainingBytes();
-      final packet = _parseRawPacket(raw);
-      if (packet == null) return;
       if (packet.payloadType == _payloadTypeGroupData) {
         _handleImageEcho(packet);
         return;
@@ -10004,12 +10000,20 @@ class MeshCoreConnector extends ChangeNotifier {
       final pathByteLen = decodePathByteLen(pathLenRaw);
       final pathBytes = reader.readBytes(pathByteLen);
       final payload = reader.readBytes(reader.remaining);
+      final payloadVer = (header >> _phVerShift) & _phVerMask;
+      // The radio passes on packets it hears before
+      // Dispatcher::tryParsePacket drops these, so the app drops them too.
+      if (payloadVer > 0 ||
+          (pathLenRaw >> 6) == 3 ||
+          pathByteLen > maxPathSize) {
+        throw const FormatException('dropped by the radio');
+      }
 
       return _RawPacket(
         header: header,
         routeType: routeType,
         payloadType: (header >> _phTypeShift) & _phTypeMask,
-        payloadVer: (header >> _phVerShift) & _phVerMask,
+        payloadVer: payloadVer,
         pathLenRaw: pathLenRaw,
         transportCodes: transportCodes,
         pathBytes: pathBytes,
@@ -10912,46 +10916,23 @@ class MeshCoreConnector extends ChangeNotifier {
     super.dispose();
   }
 
-  void _handleRxData(Uint8List frame) {
-    final packet = BufferReader(frame);
-    try {
-      packet.skipBytes(1); // Skip frame type byte
-      final snr = packet.readInt8() / 4.0;
-      packet.skipBytes(1); // Skip RSSI byte
-      //final rssi = packet.readByte();
-      final header = packet.readByte();
-      final routeType = header & 0x03;
-      final payloadType = (header >> 2) & 0x0F;
-      if (routeType == _routeTransportFlood ||
-          routeType == _routeTransportDirect) {
-        packet.skipBytes(4); // Skip transport-specific bytes
-      }
-      //final payloadVer = (header >> 6) & 0x03;
-      final pathLenRaw = packet.readByte();
-      final pathByteLen = decodePathByteLen(pathLenRaw);
-      final pathHashWidth = decodePathHashWidth(pathLenRaw);
-      final pathBytes = packet.readBytes(pathByteLen);
-      final payload = packet.readBytes(packet.remaining);
-
-      final rawPacket = frame.sublist(3);
-      switch (payloadType) {
-        case payloadTypeADVERT:
-          unawaited(
-            _verifyThenHandleAdvert(
-              rawPacket,
-              payload,
-              pathBytes,
-              pathHashWidth,
-              routeType,
-              snr,
-            ),
-          );
-          break;
-        default:
-      }
-    } catch (e) {
-      appLogger.warn('Malformed RX frame: $e', tag: 'Connector');
-      return;
+  void _handleRxData(Uint8List frame, _RawPacket packet) {
+    final snr = frame[1].toSigned(8) / 4.0;
+    final rawPacket = frame.sublist(3);
+    switch (packet.payloadType) {
+      case payloadTypeADVERT:
+        unawaited(
+          _verifyThenHandleAdvert(
+            rawPacket,
+            packet.payload,
+            packet.pathBytes,
+            packet.pathHashWidth,
+            packet.routeType,
+            snr,
+          ),
+        );
+        break;
+      default:
     }
   }
 
