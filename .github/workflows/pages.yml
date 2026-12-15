@@ -79,6 +79,10 @@ jobs:
             dart run scripts/web_fallback_fonts.dart
           fi
           flutter build web --release --no-pub --no-web-resources-cdn --base-href "${BASE_PATH}/app/"
+          # Releases before the offline copy don't have this script.
+          if [ -f scripts/web_offline_manifest.dart ]; then
+            dart run scripts/web_offline_manifest.dart
+          fi
 
       - name: Assemble the site
         run: |

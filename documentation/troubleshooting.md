@@ -24,6 +24,10 @@ The web app loads its rendering engine and all its fonts from its own server, in
 
 The web app keeps messages in the browser's storage, which holds about 5 million characters per site and also holds contacts, settings and chat backgrounds. To leave room for new messages, contacts and settings, the app removes the oldest messages across all chats once the saved data passes its limit. A removed message can still show until the app is reloaded.
 
+## Web app opens an older version
+
+The web app keeps a copy of itself in the browser. When its server does not answer within 5 seconds, the connection fails (as it does when a Wi-Fi login page answers instead) or the server reports an error, the app opens from that copy, which is the last version that finished downloading in the background. A version that finished while a page opened from the copy was still open is used from the next time the app opens after that page has closed. It loads from the server again the next time the page is opened or reloaded with a working connection. The browser can delete the copy: Safari after 7 days without a visit for sites not added to the Home Screen, and any browser short of storage. Fallback fonts work offline once the app has used them. Map tiles, which the web app does not save, and link previews need internet access. A self-hosted build has no copy if `dart run scripts/web_offline_manifest.dart` was skipped (see [Web (self-host)](../README.md#web-self-host)).
+
 ## Unexpected disconnect
 
 BLE and TCP retry an unexpected disconnect with exponential backoff; manual disconnects do not trigger reconnect. USB requires reconnecting from the USB tab of **Connect a radio**. If a TCP companion still drops in the background on Android, allow background activity (App Settings → Notifications → **Background Activity**) and check the phone's Wi-Fi power-saving settings. When a connection is lost, the app stays on the current screen, read-only. If reconnect continues to fail, check power, firmware, adapter state, and competing clients.
