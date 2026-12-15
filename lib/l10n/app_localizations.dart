@@ -5347,6 +5347,84 @@ abstract class AppLocalizations {
   /// **'Mark as Unread'**
   String get chat_markAsUnread;
 
+  /// No description provided for @chat_messagePrivately.
+  ///
+  /// In en, this message translates to:
+  /// **'Message privately'**
+  String get chat_messagePrivately;
+
+  /// No description provided for @chat_senderNotHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'No advert heard from {name} yet, so they can\'t be messaged privately.'**
+  String chat_senderNotHeard(String name);
+
+  /// No description provided for @chat_addSenderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to contacts?'**
+  String get chat_addSenderTitle;
+
+  /// No description provided for @chat_addSenderToMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} isn\'t in your contacts. Add them to send a private message?'**
+  String chat_addSenderToMessage(String name);
+
+  /// No description provided for @chat_pickSenderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which {name}?'**
+  String chat_pickSenderTitle(String name);
+
+  /// No description provided for @chat_pickSenderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More than one node uses this name'**
+  String get chat_pickSenderSubtitle;
+
+  /// No description provided for @chat_contactsFullTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts full ({count}/{max})'**
+  String chat_contactsFullTitle(int count, int max);
+
+  /// No description provided for @chat_contactsFullSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a contact to replace with {name}'**
+  String chat_contactsFullSubtitle(String name);
+
+  /// No description provided for @chat_contactsFullNoRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts are full and every contact is a favorite. Remove one first.'**
+  String get chat_contactsFullNoRoom;
+
+  /// No description provided for @chat_leastRecentlyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'least recently active'**
+  String get chat_leastRecentlyActive;
+
+  /// No description provided for @chat_replaceContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace contact?'**
+  String get chat_replaceContactTitle;
+
+  /// No description provided for @chat_replaceContactMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {oldName} from the radio\'s contacts and add {newName}? Chat history with {oldName} is kept.'**
+  String chat_replaceContactMessage(String oldName, String newName);
+
+  /// No description provided for @chat_replaceContactConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get chat_replaceContactConfirm;
+
   /// No description provided for @chat_newMessages.
   ///
   /// In en, this message translates to:

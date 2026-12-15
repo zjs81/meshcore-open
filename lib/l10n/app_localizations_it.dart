@@ -3116,6 +3116,58 @@ class AppLocalizationsIt extends AppLocalizations {
   String get chat_markAsUnread => 'Segna come non letto';
 
   @override
+  String get chat_messagePrivately => 'Message privately';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return 'No advert heard from $name yet, so they can\'t be messaged privately.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Add to contacts?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name isn\'t in your contacts. Add them to send a private message?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Which $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => 'More than one node uses this name';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Contacts full ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Choose a contact to replace with $name';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'Contacts are full and every contact is a favorite. Remove one first.';
+
+  @override
+  String get chat_leastRecentlyActive => 'least recently active';
+
+  @override
+  String get chat_replaceContactTitle => 'Replace contact?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return 'Remove $oldName from the radio\'s contacts and add $newName? Chat history with $oldName is kept.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Replace';
+
+  @override
   String get chat_newMessages => 'Nuovi messaggi';
 
   @override
@@ -9887,4 +9939,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get chess_moveConfirmPlay => 'Gioca la mossa';
+
+  @override
+  String get companionCli_title => 'Companion CLI';
+
+  @override
+  String get companionCli_noReply => 'No reply received.';
+
+  @override
+  String get companionCli_requiresFirmware =>
+      'Requires firmware v1.18+ (ver code 14+)';
+
+  @override
+  String get settings_companionCliSubtitle =>
+      'Run commands on this companion radio';
 }

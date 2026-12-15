@@ -144,6 +144,8 @@ Where your radio only hears nearby repeaters, turn on **Also count different nea
 | Action | Availability | Description |
 |---|---|---|
 | Reply | All messages | Triggers reply mode |
+| Message privately | Incoming messages with a sender name | Opens a direct chat with the sender. Channel messages carry only the sender's name, so the app matches it against your contacts, or against nodes heard advertising when the sender isn't a contact yet (you're asked to add them first). If several nodes share the name, you pick one. If no advert from that name has been heard, the sender can't be messaged |
+| Add to contacts | Incoming messages whose sender was heard advertising but isn't a contact | Adds the sender to the radio's contacts. When the contact list is full, you choose a contact to replace (least recently active listed first, favorites excluded); its chat history is kept |
 | Path | All messages | Opens message path view |
 | Add Reaction | Incoming messages only | Opens emoji picker (cannot react to your own messages) |
 | Mark as spam / Filter this sender / Filter messages like this… | Incoming messages (when filtering is on for the channel) | Hides spam; see [Message filter](message-filter.md) |

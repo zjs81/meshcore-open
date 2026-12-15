@@ -21,6 +21,7 @@ import '../models/community.dart';
 import '../storage/community_store.dart';
 import '../utils/platform_info.dart';
 import '../helpers/chat_jump.dart';
+import '../helpers/channel_sender_contact.dart';
 import '../helpers/hashtag_channel_join.dart';
 import '../helpers/chat_scroll_controller.dart';
 import '../connector/meshcore_protocol.dart';
@@ -3620,7 +3621,12 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
   }
 
   void _showMessageActions(ChannelMessage message) {
-    final readOnly = isRadioReadOnly(context.read<MeshCoreConnector>());
+    final connector = context.read<MeshCoreConnector>();
+    final readOnly = isRadioReadOnly(connector);
+    final hasSender =
+        !message.isOutgoing && message.senderName.trim().isNotEmpty;
+    final canAddSender =
+        hasSender && canAddChannelSender(connector, message.senderName);
     final translationService = context.read<TranslationService>();
     final canTranslateMessage =
         translationService.canTranslateIncoming(
@@ -3663,6 +3669,33 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                   _setReplyingTo(message);
                 },
               ),
+              if (hasSender) ...[
+                ListTile(
+                  leading: const Icon(Icons.chat_bubble_outline),
+                  title: Text(context.l10n.chat_messagePrivately),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    unawaited(
+                      startPrivateMessageWithSender(
+                        context,
+                        message.senderName,
+                      ),
+                    );
+                  },
+                ),
+                if (canAddSender)
+                  ListTile(
+                    enabled: !readOnly,
+                    leading: const Icon(Icons.person_add_alt_1),
+                    title: Text(context.l10n.discoveredContacts_addContact),
+                    onTap: () {
+                      Navigator.pop(sheetContext);
+                      unawaited(
+                        addChannelSenderToContacts(context, message.senderName),
+                      );
+                    },
+                  ),
+              ],
               ListTile(
                 leading: const Icon(Icons.checklist),
                 title: Text(context.l10n.chat_selectMessages),
