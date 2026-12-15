@@ -36,7 +36,10 @@ import 'package:meshcore_open/screens/channel_chat_screen.dart';
 import 'package:meshcore_open/screens/channel_message_path_screen.dart';
 import 'package:meshcore_open/screens/channels_screen.dart';
 import 'package:meshcore_open/screens/chat_screen.dart';
+import 'package:meshcore_open/models/companion_radio_stats.dart';
 import 'package:meshcore_open/screens/companion_radio_stats_screen.dart';
+import 'package:meshcore_open/screens/packets_heard_screen.dart';
+import 'package:meshcore_open/screens/repeaters_heard_screen.dart';
 import 'package:meshcore_open/screens/contact_settings_screen.dart';
 import 'package:meshcore_open/screens/contacts_screen.dart';
 import 'package:meshcore_open/screens/coordinate_map_screen.dart';
@@ -181,6 +184,74 @@ Future<_Env> _connect(WidgetTester tester) async {
   return env;
 }
 
+/// Ten minutes of radio stats and heard packets, for the charts.
+void _seedRadioStats(MeshCoreConnector c) {
+  final now = DateTime.now();
+  for (var i = 19; i >= 0; i--) {
+    final at = now.subtract(Duration(seconds: 30 * i));
+    c.radioStatsHistory.recordStats(
+      CompanionRadioStats(
+        noiseFloorDbm: -112,
+        lastRssiDbm: -90,
+        lastSnrDb: 6.5,
+        txAirSecs: 20 - i,
+        rxAirSecs: 3 * (20 - i),
+        receivedAt: at,
+      ),
+      now: at,
+    );
+    c.radioStatsHistory.recordPacket(rssi: -100 + i, now: at);
+  }
+}
+
+/// Twelve repeaters heard just now, one of them a named contact, so the app
+/// bar signal icon shows its widest text. Packets age, so each test adds
+/// them again.
+void _seedHeardRepeaters(MeshCoreConnector c) {
+  final named = _contactOfType(c, advTypeRepeater).publicKeyHex;
+  final ids = [
+    '5E19C2',
+    named.substring(0, 4).toUpperCase(),
+    'A3',
+    for (var i = 0; i < 9; i++) (0x10 + i).toRadixString(16).toUpperCase(),
+  ];
+  for (final (i, id) in ids.indexed) {
+    for (var n = 0; n < 3 - i.clamp(0, 2); n++) {
+      c.heardRepeaters.record(idHex: id, snr: -6.25 - i);
+    }
+  }
+}
+
+/// Heard packets of several types: a channel message through two
+/// repeaters, a named advert, a direct message, an ACK and a trace.
+BleDebugLogService _heardLog() {
+  final log = BleDebugLogService();
+  void heard(int type, int route, List<int> path, List<int> payload) =>
+      log.logFrame(
+        Uint8List.fromList([
+          pushCodeLogRxData,
+          26,
+          (-97) & 0xFF,
+          (type << 2) | route,
+          path.length,
+          ...path,
+          ...payload,
+        ]),
+        outgoing: false,
+      );
+  heard(payloadTypeGRPTXT, 1, [0xA3, 0x19], List<int>.filled(40, 7));
+  heard(payloadTypeADVERT, 1, [], [
+    ...List<int>.filled(32, 0x42),
+    ...List<int>.filled(68, 0),
+    0x80 | advTypeRepeater,
+    ...'Ridge Repeater on the Long Hill'.codeUnits,
+  ]);
+  heard(payloadTypeTXTMSG, 2, [0x19], [0x4F, 0x9C, 0, 0, 1, 2]);
+  heard(payloadTypeACK, 2, [], [1, 2, 3, 4]);
+  heard(payloadTypeTRACE, 2, [34, 24], [1, 2, 3, 4, 5, 6, 7, 8, 0, 0xA3, 0x19]);
+  return log;
+}
+
 const _chessGameId = 77;
 
 /// A game in progress (long names, a few moves) and an open invite.
@@ -301,6 +372,42 @@ _interactions = {
   'DeviceInfo scrolled': (t, _) async {
     await t.drag(find.byType(ListView), const Offset(0, -3000));
   },
+  'CompanionRadioStats scrolled': (t, _) async {
+    await t.drag(find.byType(ListView), const Offset(0, -3000));
+  },
+  // Opens every packet in place.
+  'PacketsHeard expanded': (t, _) async {
+    for (var i = 0; i < 5; i++) {
+      final row = find.byIcon(Icons.expand_more);
+      if (row.evaluate().isEmpty) break;
+      await t.ensureVisible(row.first);
+      await t.pump();
+      await t.tap(row.first);
+      await t.pump();
+    }
+  },
+  // Three contacts with one ID, one with a long name.
+  'RepeatersHeard chooser': (t, _) async {
+    Contact node(int b, String name, int type) => Contact(
+      publicKey: Uint8List.fromList([0xC5, b, ...List.filled(30, 7)]),
+      name: name,
+      type: type,
+      pathLength: 0,
+      path: Uint8List(0),
+      lastSeen: DateTime.now().subtract(const Duration(hours: 5)),
+    );
+    unawaited(
+      showHeardRepeaterChooser(
+        t.element(find.byType(RepeatersHeardScreen)),
+        'C5',
+        [
+          node(1, 'Ridge Repeater on the Long Hill', advTypeRepeater),
+          node(2, 'Hilltop', advTypeRepeater),
+          node(3, 'Harbour', advTypeRoom),
+        ],
+      ),
+    );
+  },
   'Routing sheet': (t, c) async {
     unawaited(
       ContactRoutingSheet.show(
@@ -397,6 +504,21 @@ final Map<String, _ScreenBuilder> _screens = {
   'RegionManagement': (_) => const RegionManagementScreen(),
   'MapCache': (_) => const MapCacheScreen(),
   'CompanionRadioStats': (_) => const CompanionRadioStatsScreen(),
+  'CompanionRadioStats scrolled': (c) {
+    _seedRadioStats(c);
+    return const CompanionRadioStatsScreen();
+  },
+  'RepeatersHeard': (_) => const RepeatersHeardScreen(),
+  'RepeatersHeard chooser': (_) => const RepeatersHeardScreen(),
+  'PacketsHeard': (_) => ChangeNotifierProvider<BleDebugLogService>.value(
+    value: _heardLog(),
+    child: const PacketsHeardScreen(),
+  ),
+  'PacketsHeard expanded': (_) =>
+      ChangeNotifierProvider<BleDebugLogService>.value(
+        value: _heardLog(),
+        child: const PacketsHeardScreen(),
+      ),
   'AppDebugLog': (_) => const AppDebugLogScreen(),
   'BleDebugLog': (_) => const BleDebugLogScreen(),
   'Map': (_) => const MapScreen(),
@@ -502,6 +624,8 @@ void main() {
             'ChessGame',
             'Settings',
             'DeviceInfo',
+            'CompanionRadioStats',
+            'PacketsHeard',
             'NodeName',
             'RadioSettings',
             'LocationSettings',
@@ -523,6 +647,7 @@ void main() {
           addTearDown(tester.view.reset);
 
           final shared = _shared ??= await _connect(tester);
+          _seedHeardRepeaters(shared.connector);
           final env = offline
               ? _Env(shared.connector, [
                   ChangeNotifierProvider.value(value: MeshCoreConnector()),
@@ -581,6 +706,11 @@ void main() {
             }
           }
           await tester.pumpWidget(const SizedBox());
+          // Radio Stats sets the stats poll back to 30 s as it closes;
+          // restart it on the real clock, as the poll runs while connected.
+          await tester.runAsync(
+            () async => shared.connector.setPollingInterval(30),
+          );
           // Let one-shot timers (scan and request timeouts) run out.
           await tester.pump(const Duration(minutes: 1));
 

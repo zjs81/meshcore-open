@@ -35,7 +35,7 @@ Read-only information about the radio. Values the app doesn't know are hidden (t
 | Section | Shows |
 |---|---|
 | Header | Name, status and link chips (tap them to open Node Name while connected), "Last connected" while disconnected, and the public key; tap the key to open Share Contact |
-| Status | Battery (% and voltage; alert icon at 15% or below; tap to open Telemetry), noise floor (tap to open Radio Stats), contacts and channels (used / max; tap to switch to that tab, which replaces the page history, so Back does not return), radio uptime (tap to reboot the radio), how long the link has been connected |
+| Status | Battery (% and voltage; alert icon at 15% or below; tap to open Telemetry), noise floor (tap to open Radio Stats; unknown until the radio has measured it), contacts and channels (used / max; tap to switch to that tab, which replaces the page history, so Back does not return), radio uptime (tap to reboot the radio), how long the link has been connected |
 | Device | Model, firmware, build date, storage (used / total), radio clock (how far ahead or behind the phone, and its time; tap to sync it) |
 | Connection | Link and its address (on iOS and macOS, Bluetooth shows an ID from the system instead), connected since (the time, and how long under it) or last connected; on Bluetooth, the signal (updated every 10 s; not shown on Windows and Linux) and the Bluetooth PIN |
 | Telemetry | Temperatures, humidity and pressure the radio reports, and a row to Telemetry |
@@ -87,8 +87,8 @@ Opens a page pre-populated with the radio's current settings.
 
 Open region management to add/fetch names and select a default flood scope. Channel chat can override it; clearing an override inherits the default. See [Regions](regions.md), including message labels and temporary reply-region choices.
 
-### Radio stats
-Opens the radio statistics screen for the paired radio: noise floor, last RSSI, last SNR, and total TX/RX airtime. Only enabled when connected to a device that supports companion radio stats (firmware code 8+). See the [radio-statistics guide](radio-statistics.md).
+### Radio Stats
+Opens Radio Stats for the connected radio: signal (last SNR, last RSSI, noise floor and a chart of up to 3 minutes), recent packets with a row to Packets Heard, the repeaters seen with a row to Repeaters Heard, airtime, and airtime since the radio started. Only enabled when the connected radio reports version code 8 or newer: firmware v1.11 or newer, and v1.10, which reports the same code but has no stats (the page then says so). See the [radio-statistics guide](radio-statistics.md).
 
 ---
 

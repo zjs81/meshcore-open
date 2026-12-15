@@ -6031,14 +6031,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'meshcore-open GPX térképadatok exportálása';
 
   @override
-  String get snrIndicator_nearByRepeaters => 'Közeli átjátszók';
-
-  @override
   String get snrIndicator_lastSeen => 'Utoljára látott';
-
-  @override
-  String get snrIndicator_nearByRepeatersDescription =>
-      'Azok az átjátszók, amelyeket a rádió közvetlenül hallott, a legutóbb hallottak elöl.';
 
   @override
   String get snrIndicator_unknownRepeater => 'Ismeretlen átjátszó';
@@ -6228,44 +6221,14 @@ class AppLocalizationsHu extends AppLocalizations {
   String get radioStats_sectionAirtime => 'Műsoridő';
 
   @override
-  String get radioStats_notConnected =>
-      'Csatlakozzon egy eszközhöz a rádióstatisztikák megtekintéséhez.';
+  String get radioStats_sectionRepeaters => 'Látott átjátszók';
 
   @override
   String get radioStats_firmwareTooOld =>
-      'A rádióstatisztikákhoz v8-as vagy újabb firmware szükséges.';
+      'A rádióstatisztikákhoz v1.11-es vagy újabb firmware szükséges.';
 
   @override
   String get radioStats_waiting => 'Várakozás az adatokra…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return 'Zajszint: $noiseDbm dBm';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return 'Utolsó RSSI: $rssiDbm dBm';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return 'Utolsó SNR: $snr dB';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'TX műsoridő (összesen): $seconds s';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'RX műsoridő (összesen): $seconds s';
-  }
-
-  @override
-  String get radioStats_chartCaption =>
-      'Zajszint (dBm) a legutóbbi mintákhoz képest.';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -6279,7 +6242,279 @@ class AppLocalizationsHu extends AppLocalizations {
   String get radioStats_settingsTile => 'Rádió statisztika';
 
   @override
-  String get radioStats_settingsSubtitle => 'Zajszint, RSSI, SNR és műsoridő';
+  String get radioStats_settingsSummary =>
+      'Jel, csomagok, átjátszók és adásidő';
+
+  @override
+  String get radioStats_noReply =>
+      'Még nincs válasz a rádiótól. A Rádió statisztikához v1.11-es vagy újabb companion firmware szükséges';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'Zajszint és a rádió által hallott csomagok, $span';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'Zajszint és csomag-RSSI, $span';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'Zajszint $min és $max dBm között';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'Csomag-RSSI $min és $max dBm között';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'Zajszint';
+
+  @override
+  String get radioStats_legendPackets => 'Csomag-RSSI';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '${minutes}min';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get radioStats_axisNow => 'most';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => 'csomag percenként';
+
+  @override
+  String get radioStats_axisSecondsPerMinute =>
+      'adásban töltött másodperc percenként';
+
+  @override
+  String get radioStats_sectionPackets => 'Legutóbbi csomagok';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'A rádió által hallott csomagok, $span';
+  }
+
+  @override
+  String get radioStats_lastPacket => 'Utolsó csomag';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return '$seconds mp-e';
+  }
+
+  @override
+  String get radioStats_heard => 'Hallott';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes perc';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return 'Percenként hallott csomagok, $span';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return 'Legtöbb egy perc alatt: $count';
+  }
+
+  @override
+  String get radioStats_noRepeaters => 'Egy sem az elmúlt 30 percben';
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return 'Egy sem az elmúlt $minutes percben';
+  }
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString csomag',
+      one: '1 csomag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => 'Hallott átjátszók';
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'A rádió által hallott átjátszók, $span';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString további';
+  }
+
+  @override
+  String get repeatersHeard_info =>
+      'A rádió által az elmúlt 30 percben hallott átjátszók (hirdetések, flood csomagok és keresési válaszok)';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Átjátszók ($countString)';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return 'Rendezés: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString / $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$totalString csomagból $countString',
+      one: '1 csomagból $countString',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first vagy $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first vagy még $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => 'Melyik?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return 'Ezeknek a névjegyeknek közös az azonosítója ($id), így az alkalmazás nem tudja, melyiket hallotta a rádió';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => 'Átjátszók azonosítása';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      'Felkéri a hatótávon belüli átjátszókat, hogy azonosítsák magukat, így a csendesek is listázódnak, és a közös azonosítók nevet kaphatnak';
+
+  @override
+  String get repeatersHeard_identifySend => 'Kérés küldése';
+
+  @override
+  String get repeatersHeard_identifySent =>
+      'Kérés elküldve. A válaszok néhány másodperc múlva érkezhetnek.';
+
+  @override
+  String get repeatersHeard_sortPackets => 'Csomagok';
+
+  @override
+  String get repeatersHeard_sortLastHeard => 'Utoljára hallva';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
+
+  @override
+  String get radioStats_timeOnAir => 'Adásidő';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return '$minutes perces átlag';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => 'átlag, indulás óta';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'A rádió adással és vétellel töltött ideje, $span';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => 'Adásidő indulás óta';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return 'Összesítés a rádió indulása óta ($duration ezelőtt)';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return 'utolsó $minutes perc';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return 'utolsó $seconds mp';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'Az adatok akkor a legrészletesebbek, ha ez az ablak nyitva van (1 mp-enként olvas, háttérben 30 mp-enként)';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return 'Percenként adásban töltött másodpercek, $span';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return 'Adás $tx s, vétel $rx s';
+  }
 
   @override
   String get translation_title => 'Fordítás';
@@ -9851,4 +10086,551 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get chess_moveConfirmPlay => 'Lépés';
+
+  @override
+  String get companionCli_title => 'Companion CLI';
+
+  @override
+  String get companionCli_noReply => 'No reply received.';
+
+  @override
+  String get companionCli_requiresFirmware =>
+      'Requires firmware v1.18+ (ver code 14+)';
+
+  @override
+  String get settings_companionCliSubtitle =>
+      'Run commands on this companion radio';
+
+  @override
+  String get packetsHeard_title => 'Hallott csomagok';
+
+  @override
+  String packetsHeard_description(int count) {
+    return 'Legújabb elöl. Az alkalmazás az utolsó $count csomagot őrzi meg';
+  }
+
+  @override
+  String get packetsHeard_empty =>
+      'A rádió által hallott csomagok itt jelennek meg';
+
+  @override
+  String get packetsHeard_noMatches => 'Egy csomag sem felel meg a szűrőnek';
+
+  @override
+  String packetsHeard_newPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count új',
+      one: '1 új',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_showNewPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count új csomag megjelenítése',
+      one: '1 új csomag megjelenítése',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_packets => 'Csomagok';
+
+  @override
+  String packetsHeard_listTitle(int count) {
+    return 'Csomagok ($count)';
+  }
+
+  @override
+  String packetsHeard_listTitleFiltered(int shown, int total) {
+    return 'Csomagok ($shown / $total)';
+  }
+
+  @override
+  String packetsHeard_inMinutes(int minutes) {
+    return '$minutes perc alatt';
+  }
+
+  @override
+  String packetsHeard_inDuration(String duration) {
+    return '$duration alatt';
+  }
+
+  @override
+  String get packetsHeard_duplicates => 'Ismétlődések';
+
+  @override
+  String packetsHeard_duplicateShare(int percent, int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$totalString közül $percent%';
+  }
+
+  @override
+  String get packetsHeard_duplicatesHint =>
+      'Csak a többször hallott csomagok megjelenítése';
+
+  @override
+  String get packetsHeard_averageHops => 'Átl. ugrásszám';
+
+  @override
+  String packetsHeard_maxHops(int count) {
+    return 'max. $count';
+  }
+
+  @override
+  String get packetsHeard_perMinute => 'Percenként';
+
+  @override
+  String get packetsHeard_average => 'átl.';
+
+  @override
+  String get packetsHeard_types => 'Típusok';
+
+  @override
+  String get packetsHeard_tapToFilter => 'Koppintson a szűréshez';
+
+  @override
+  String packetsHeard_typeCode(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'grp': 'GRP',
+      'dat': 'DAT',
+      'adv': 'ADV',
+      'dm': 'DM',
+      'ack': 'ACK',
+      'multi': 'MULTI',
+      'pth': 'PTH',
+      'req': 'REQ',
+      'rsp': 'RSP',
+      'anon': 'ANON',
+      'trc': 'TRC',
+      'ctl': 'CTL',
+      'raw': 'RAW',
+      'bad': 'BAD',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_typeCodeOther(int number) {
+    return 'T$number';
+  }
+
+  @override
+  String get packetsHeard_clearFilter => 'Szűrő törlése';
+
+  @override
+  String get packetsHeard_typeAdvert => 'Hirdetés';
+
+  @override
+  String get packetsHeard_typeChannelMessage => 'Csatornaüzenet';
+
+  @override
+  String get packetsHeard_typeChannelData => 'Csatornaadat';
+
+  @override
+  String get packetsHeard_typeDirectMessage => 'Közvetlen üzenet';
+
+  @override
+  String get packetsHeard_typeAck => 'ACK';
+
+  @override
+  String get packetsHeard_typePath => 'Útvonal';
+
+  @override
+  String get packetsHeard_typeTrace => 'Nyomkövetés';
+
+  @override
+  String get packetsHeard_typeRequest => 'Kérés';
+
+  @override
+  String get packetsHeard_typeResponse => 'Válasz';
+
+  @override
+  String get packetsHeard_typeAnonRequest => 'Névtelen kérés';
+
+  @override
+  String get packetsHeard_typeControl => 'Vezérlés';
+
+  @override
+  String get packetsHeard_typeMultipart => 'Többrészes';
+
+  @override
+  String get packetsHeard_typeRaw => 'Nyers';
+
+  @override
+  String packetsHeard_typeOther(int number) {
+    return 'Típus $number';
+  }
+
+  @override
+  String get packetsHeard_typeUnreadable => 'Olvashatatlan';
+
+  @override
+  String packetsHeard_db(String value) {
+    return '${value}dB';
+  }
+
+  @override
+  String packetsHeard_dbm(int value) {
+    return '${value}dBm';
+  }
+
+  @override
+  String packetsHeard_byteCount(int count) {
+    return '${count}B';
+  }
+
+  @override
+  String packetsHeard_ms(int ms) {
+    return '${ms}ms';
+  }
+
+  @override
+  String packetsHeard_seconds(String seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String packetsHeard_snrLabel(String value) {
+    return 'SNR $value dB';
+  }
+
+  @override
+  String packetsHeard_rssiLabel(int value) {
+    return 'RSSI $value dBm';
+  }
+
+  @override
+  String packetsHeard_copyMark(int number, int total) {
+    return '$number/$total';
+  }
+
+  @override
+  String packetsHeard_heardOf(int number, int total) {
+    return 'Hallva: $number / $total';
+  }
+
+  @override
+  String packetsHeard_duplicateNumber(int number) {
+    return 'Ismétlődés $number';
+  }
+
+  @override
+  String packetsHeard_copyNumber(int number) {
+    return '#$number';
+  }
+
+  @override
+  String packetsHeard_after(String time) {
+    return '+$time';
+  }
+
+  @override
+  String get packetsHeard_via => 'via';
+
+  @override
+  String packetsHeard_moreHops(int count) {
+    return 'még $count';
+  }
+
+  @override
+  String get packetsHeard_markYours => 'Saját';
+
+  @override
+  String get packetsHeard_markYourScan => 'Saját keresés';
+
+  @override
+  String get packetsHeard_markNew => 'Új';
+
+  @override
+  String get packetsHeard_markBadSignature => 'Hibás aláírás';
+
+  @override
+  String get packetsHeard_otherChannel => 'Más csatorna';
+
+  @override
+  String packetsHeard_channelHash(String hash) {
+    return 'Csatorna $hash';
+  }
+
+  @override
+  String get packetsHeard_encrypted => 'titkosított';
+
+  @override
+  String packetsHeard_picturePart(String sender, int part, int total) {
+    return 'Kép: $sender · $part/$total. rész';
+  }
+
+  @override
+  String packetsHeard_pictureRepairPart(String sender) {
+    return 'Kép: $sender · javítórész';
+  }
+
+  @override
+  String get packetsHeard_picture => 'Kép';
+
+  @override
+  String packetsHeard_dataType(String type) {
+    return 'Adattípus $type';
+  }
+
+  @override
+  String get packetsHeard_confirmsYours => 'Nyugtázza az üzenetét';
+
+  @override
+  String packetsHeard_moreParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'rész',
+      one: 'rész',
+    );
+    return 'még $count $_temp0';
+  }
+
+  @override
+  String packetsHeard_traceProgress(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'ugrás',
+      one: 'ugrás',
+    );
+    return '$done / $total $_temp0';
+  }
+
+  @override
+  String get packetsHeard_traceDone => 'kész';
+
+  @override
+  String get packetsHeard_discoverRequest => 'Felfedezési kérés';
+
+  @override
+  String get packetsHeard_discoverAnswer => 'Felfedezési válasz';
+
+  @override
+  String packetsHeard_tag(String tag) {
+    return 'címke $tag';
+  }
+
+  @override
+  String packetsHeard_heardYouAt(String snr) {
+    return '$snr jellel hallott minket';
+  }
+
+  @override
+  String get packetsHeard_time => 'Idő';
+
+  @override
+  String get packetsHeard_path => 'Útvonal';
+
+  @override
+  String get packetsHeard_pathZeroHop => 'Közvetlenül a feladótól hallva';
+
+  @override
+  String get packetsHeard_route => 'Útválasztás';
+
+  @override
+  String packetsHeard_hopsToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ugrás',
+      one: 'ugrás',
+    );
+    return 'még $count $_temp0 van hátra';
+  }
+
+  @override
+  String packetsHeard_regionNamed(String name) {
+    return 'régió: $name';
+  }
+
+  @override
+  String get packetsHeard_regionUnknown => 'Ismeretlen régió';
+
+  @override
+  String get packetsHeard_regionNowhere => 'Nem továbbítják';
+
+  @override
+  String get packetsHeard_allRegions => 'minden régió';
+
+  @override
+  String get packetsHeard_signal => 'Jel';
+
+  @override
+  String packetsHeard_signalValue(String snr, int rssi) {
+    return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'zajszint ${dbm}dBm';
+  }
+
+  @override
+  String get packetsHeard_firstHeard => 'Először hallva';
+
+  @override
+  String get packetsHeard_sentAt => 'Küldés ideje';
+
+  @override
+  String get packetsHeard_compression => 'Tömörítés';
+
+  @override
+  String get packetsHeard_smaz => 'SMAZ';
+
+  @override
+  String get packetsHeard_hash => 'Hash';
+
+  @override
+  String get packetsHeard_key => 'Kulcs';
+
+  @override
+  String get packetsHeard_name => 'Név';
+
+  @override
+  String get packetsHeard_location => 'Hely';
+
+  @override
+  String get packetsHeard_locationNotShared => 'Nincs megosztva';
+
+  @override
+  String get packetsHeard_signedAt => 'Aláírás ideje';
+
+  @override
+  String get packetsHeard_snrPerHop => 'SNR ugrásonként';
+
+  @override
+  String get packetsHeard_bytes => 'Bájtok';
+
+  @override
+  String packetsHeard_sizeBytes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'bájt',
+      one: 'bájt',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String packetsHeard_airtimeMs(int ms) {
+    return 'kb. $ms ms adásidő';
+  }
+
+  @override
+  String packetsHeard_airtimeSeconds(String seconds) {
+    return 'kb. $seconds s adásidő';
+  }
+
+  @override
+  String packetsHeard_field(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'header': 'Fejléc',
+      'transportCodes': 'Átviteli kódok',
+      'pathLength': 'Útvonalhossz',
+      'path': 'Útvonal',
+      'snrs': 'SNR-ek',
+      'destination': 'Cél',
+      'source': 'Forrás',
+      'senderKey': 'Feladó kulcsa',
+      'mac': 'MAC',
+      'encrypted': 'Titkosított',
+      'channelHash': 'Csatorna-hash',
+      'publicKey': 'Nyilvános kulcs',
+      'timestamp': 'Időbélyeg',
+      'signature': 'Aláírás',
+      'flags': 'Jelzők',
+      'location': 'Hely',
+      'features': 'Funkciók',
+      'name': 'Név',
+      'ackCode': 'ACK-kód',
+      'multipart': 'Részek',
+      'tag': 'Címke',
+      'authCode': 'Hitelesítési kód',
+      'traceFlags': 'Jelzők',
+      'traceRoute': 'Útvonal',
+      'controlType': 'Altípus',
+      'typeFilter': 'Típusszűrő',
+      'since': 'Mióta',
+      'snr': 'SNR',
+      'key': 'Kulcs',
+      'other': 'Adat',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_routeType(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {
+      'transportFlood': 'Transport Flood',
+      'flood': 'Flood',
+      'direct': 'Közvetlen',
+      'other': 'Transport közvetlen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_headerValue(String route, String type, int version) {
+    return '$route · $type · v$version';
+  }
+
+  @override
+  String packetsHeard_pathLengthValue(int count, int width) {
+    String _temp0 = intl.Intl.pluralLogic(
+      width,
+      locale: localeName,
+      other: 'bájt',
+      one: 'bájt',
+    );
+    return '$count x $width $_temp0';
+  }
+
+  @override
+  String packetsHeard_idBytes(int width) {
+    return '$width bájtos azonosítók';
+  }
+
+  @override
+  String get packetsHeard_decrypted => 'visszafejtve';
+
+  @override
+  String get packetsHeard_signatureValid => 'Egyezik a kulccsal';
+
+  @override
+  String get packetsHeard_sinceAny => 'Bármikor';
+
+  @override
+  String get packetsHeard_copyAll => 'Összes másolása';
+
+  @override
+  String packetsHeard_copyValue(String name) {
+    return '$name másolása';
+  }
+
+  @override
+  String packetsHeard_valueCopied(String name) {
+    return '$name másolva';
+  }
+
+  @override
+  String get packetsHeard_bytesCopied => 'Csomag bájtjai másolva';
+
+  @override
+  String get packetsHeard_openContact => 'Névjegy megnyitása';
+
+  @override
+  String get packetsHeard_viewPath => 'Útvonal megtekintése';
 }

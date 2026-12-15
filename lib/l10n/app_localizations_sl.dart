@@ -6029,14 +6029,7 @@ class AppLocalizationsSl extends AppLocalizations {
       'meshcore-open izvoz podatkov GPX karte';
 
   @override
-  String get snrIndicator_nearByRepeaters => 'Bližnji ponovitelji';
-
-  @override
   String get snrIndicator_lastSeen => 'Zadnjič videno';
-
-  @override
-  String get snrIndicator_nearByRepeatersDescription =>
-      'Ponovitelji, ki jih je vaše radio slišalo neposredno, najprej nazadnje slišani.';
 
   @override
   String get snrIndicator_unknownRepeater => 'Neznan ponovitelj';
@@ -6225,44 +6218,14 @@ class AppLocalizationsSl extends AppLocalizations {
   String get radioStats_sectionAirtime => 'Čas v etru';
 
   @override
-  String get radioStats_notConnected =>
-      'Povežite se z napravo, da si ogledate statistiko o radiju.';
+  String get radioStats_sectionRepeaters => 'Zaznani ponovitelji';
 
   @override
   String get radioStats_firmwareTooOld =>
-      'Statistika za radio zahteva združljivo programsko opremo v8 ali kasnejše.';
+      'Statistika za radio zahteva združljivo programsko opremo v1.11 ali kasnejše.';
 
   @override
   String get radioStats_waiting => 'Čakam na podatke…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return 'Število šuma: $noiseDbm dBm';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return 'Najkasnejše vrednost RSSI: $rssiDbm dBm';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return 'Najkasnejše vrednost SNR: $snr dB';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'Čas na TX (skupno): $seconds s';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'Čas, namenjen RX-ju (skupno): $seconds s';
-  }
-
-  @override
-  String get radioStats_chartCaption =>
-      'Ravnovredna raven šuma (dBm) za nedavne vzorce.';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -6276,8 +6239,280 @@ class AppLocalizationsSl extends AppLocalizations {
   String get radioStats_settingsTile => 'Radijske statistike';
 
   @override
-  String get radioStats_settingsSubtitle =>
-      'Število šumov, RSSI, SNR in čas, ki ga je napolnila oprema';
+  String get radioStats_settingsSummary =>
+      'Signal, paketi, ponovitelji in čas v etru';
+
+  @override
+  String get radioStats_noReply =>
+      'Radio še ni odgovoril. Radijske statistike potrebujejo companion vdelano programsko opremo v1.11 ali novejšo';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'Raven šuma in paketi, ki jih je slišal vaš radio, $span';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'Raven šuma in RSSI paketov, $span';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'Raven šuma od $min do $max dBm';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'RSSI paketov od $min do $max dBm';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'Raven šuma';
+
+  @override
+  String get radioStats_legendPackets => 'RSSI paketov';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '${minutes}min';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get radioStats_axisNow => 'zdaj';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => 'paketi na minuto';
+
+  @override
+  String get radioStats_axisSecondsPerMinute => 'sekunde v etru na minuto';
+
+  @override
+  String get radioStats_sectionPackets => 'Nedavni paketi';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'Paketi, ki jih je slišal vaš radio, $span';
+  }
+
+  @override
+  String get radioStats_lastPacket => 'Zadnji paket';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return 'pred ${seconds}s';
+  }
+
+  @override
+  String get radioStats_heard => 'Slišano';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes min';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return 'Slišani paketi na minuto, $span';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return 'Največ v eni minuti: $count';
+  }
+
+  @override
+  String get radioStats_noRepeaters => 'Nobenega v zadnjih 30 minutah';
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return 'Nobenega v zadnjih $minutes min';
+  }
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString paketov',
+      few: '$countString paketi',
+      two: '$countString paketa',
+      one: '$countString paket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => 'Slišani ponovitelji';
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'Ponovitelji, ki jih je slišal vaš radio, $span';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString več';
+  }
+
+  @override
+  String get repeatersHeard_info =>
+      'Ponovitelji, ki jih je vaš radio slišal v zadnjih 30 minutah (oglasi, flood paketi in odgovori na iskanje)';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Ponovitelji ($countString)';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return 'Razvrsti: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString od $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$countString od $totalString paketov',
+      one: '$countString od $totalString paketa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first ali $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first ali še $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => 'Kateri?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return 'Ti stiki si delijo ID $id, zato aplikacija ne more vedeti, katerega je slišal vaš radio';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => 'Prepoznaj ponovitelje';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      'Ponovitelje v dosegu prosi, naj se predstavijo, da so navedeni tudi tihi in da je mogoče poimenovati deljene ID-je';
+
+  @override
+  String get repeatersHeard_identifySend => 'Pošlji zahtevo';
+
+  @override
+  String get repeatersHeard_identifySent =>
+      'Zahteva poslana. Odgovori lahko prispejo v nekaj sekundah.';
+
+  @override
+  String get repeatersHeard_sortPackets => 'Paketi';
+
+  @override
+  String get repeatersHeard_sortLastHeard => 'Zadnjič slišan';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
+
+  @override
+  String get radioStats_timeOnAir => 'Čas v etru';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return 'povprečje za $minutes min';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => 'povprečje od zagona';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'Čas, ko je vaš radio oddajal in sprejemal, $span';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => 'Čas v etru od zagona';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return 'Skupaj od zagona radia pred $duration';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return 'zadnjih $minutes min';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return 'zadnjih $seconds s';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'Podatki so najbolj podrobni, ko je to okno odprto (branje vsako 1 s namesto 30 s v ozadju)';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return 'Sekunde v etru na minuto, $span';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return 'Oddajanje $tx s, sprejem $rx s';
+  }
 
   @override
   String get translation_title => 'Prevod';
@@ -9884,4 +10119,563 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get chess_moveConfirmPlay => 'Odigraj potezo';
+
+  @override
+  String get companionCli_title => 'Companion CLI';
+
+  @override
+  String get companionCli_noReply => 'No reply received.';
+
+  @override
+  String get companionCli_requiresFirmware =>
+      'Requires firmware v1.18+ (ver code 14+)';
+
+  @override
+  String get settings_companionCliSubtitle =>
+      'Run commands on this companion radio';
+
+  @override
+  String get packetsHeard_title => 'Slišani paketi';
+
+  @override
+  String packetsHeard_description(int count) {
+    return 'Najnovejši najprej. Aplikacija hrani zadnjih $count';
+  }
+
+  @override
+  String get packetsHeard_empty =>
+      'Tukaj se prikažejo paketi, ki jih sliši vaš radio';
+
+  @override
+  String get packetsHeard_noMatches => 'Noben paket se ne ujema s filtrom';
+
+  @override
+  String packetsHeard_newPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count novih',
+      few: '$count novi',
+      two: '$count nova',
+      one: '$count nov',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_showNewPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pokaži $count novih paketov',
+      few: 'Pokaži $count nove pakete',
+      two: 'Pokaži $count nova paketa',
+      one: 'Pokaži $count nov paket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_packets => 'Paketi';
+
+  @override
+  String packetsHeard_listTitle(int count) {
+    return 'Paketi ($count)';
+  }
+
+  @override
+  String packetsHeard_listTitleFiltered(int shown, int total) {
+    return 'Paketi ($shown od $total)';
+  }
+
+  @override
+  String packetsHeard_inMinutes(int minutes) {
+    return 'v $minutes min';
+  }
+
+  @override
+  String packetsHeard_inDuration(String duration) {
+    return 'v $duration';
+  }
+
+  @override
+  String get packetsHeard_duplicates => 'Duplikati';
+
+  @override
+  String packetsHeard_duplicateShare(int percent, int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$percent % od $totalString';
+  }
+
+  @override
+  String get packetsHeard_duplicatesHint =>
+      'Pokaži samo pakete, slišane večkrat';
+
+  @override
+  String get packetsHeard_averageHops => 'Povp. skoki';
+
+  @override
+  String packetsHeard_maxHops(int count) {
+    return 'največ $count';
+  }
+
+  @override
+  String get packetsHeard_perMinute => 'Na minuto';
+
+  @override
+  String get packetsHeard_average => 'povp.';
+
+  @override
+  String get packetsHeard_types => 'Vrste';
+
+  @override
+  String get packetsHeard_tapToFilter => 'Tapnite za filter';
+
+  @override
+  String packetsHeard_typeCode(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'grp': 'GRP',
+      'dat': 'DAT',
+      'adv': 'ADV',
+      'dm': 'DM',
+      'ack': 'ACK',
+      'multi': 'MULTI',
+      'pth': 'PTH',
+      'req': 'REQ',
+      'rsp': 'RSP',
+      'anon': 'ANON',
+      'trc': 'TRC',
+      'ctl': 'CTL',
+      'raw': 'RAW',
+      'bad': 'BAD',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_typeCodeOther(int number) {
+    return 'T$number';
+  }
+
+  @override
+  String get packetsHeard_clearFilter => 'Počisti filter';
+
+  @override
+  String get packetsHeard_typeAdvert => 'Oglas';
+
+  @override
+  String get packetsHeard_typeChannelMessage => 'Sporočilo kanala';
+
+  @override
+  String get packetsHeard_typeChannelData => 'Podatki kanala';
+
+  @override
+  String get packetsHeard_typeDirectMessage => 'Neposredno sporočilo';
+
+  @override
+  String get packetsHeard_typeAck => 'ACK';
+
+  @override
+  String get packetsHeard_typePath => 'Pot';
+
+  @override
+  String get packetsHeard_typeTrace => 'Sledenje';
+
+  @override
+  String get packetsHeard_typeRequest => 'Zahteva';
+
+  @override
+  String get packetsHeard_typeResponse => 'Odgovor';
+
+  @override
+  String get packetsHeard_typeAnonRequest => 'Anonimna zahteva';
+
+  @override
+  String get packetsHeard_typeControl => 'Nadzor';
+
+  @override
+  String get packetsHeard_typeMultipart => 'Večdelni';
+
+  @override
+  String get packetsHeard_typeRaw => 'Surovo';
+
+  @override
+  String packetsHeard_typeOther(int number) {
+    return 'Vrsta $number';
+  }
+
+  @override
+  String get packetsHeard_typeUnreadable => 'Neberljivo';
+
+  @override
+  String packetsHeard_db(String value) {
+    return '${value}dB';
+  }
+
+  @override
+  String packetsHeard_dbm(int value) {
+    return '${value}dBm';
+  }
+
+  @override
+  String packetsHeard_byteCount(int count) {
+    return '${count}B';
+  }
+
+  @override
+  String packetsHeard_ms(int ms) {
+    return '${ms}ms';
+  }
+
+  @override
+  String packetsHeard_seconds(String seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String packetsHeard_snrLabel(String value) {
+    return 'SNR $value dB';
+  }
+
+  @override
+  String packetsHeard_rssiLabel(int value) {
+    return 'RSSI $value dBm';
+  }
+
+  @override
+  String packetsHeard_copyMark(int number, int total) {
+    return '$number/$total';
+  }
+
+  @override
+  String packetsHeard_heardOf(int number, int total) {
+    return 'Prejem $number od $total';
+  }
+
+  @override
+  String packetsHeard_duplicateNumber(int number) {
+    return 'Duplikat $number';
+  }
+
+  @override
+  String packetsHeard_copyNumber(int number) {
+    return '#$number';
+  }
+
+  @override
+  String packetsHeard_after(String time) {
+    return '+$time';
+  }
+
+  @override
+  String get packetsHeard_via => 'prek';
+
+  @override
+  String packetsHeard_moreHops(int count) {
+    return 'še $count';
+  }
+
+  @override
+  String get packetsHeard_markYours => 'Vaš';
+
+  @override
+  String get packetsHeard_markYourScan => 'Vaše iskanje';
+
+  @override
+  String get packetsHeard_markNew => 'Nov';
+
+  @override
+  String get packetsHeard_markBadSignature => 'Neveljaven podpis';
+
+  @override
+  String get packetsHeard_otherChannel => 'Drug kanal';
+
+  @override
+  String packetsHeard_channelHash(String hash) {
+    return 'Kanal $hash';
+  }
+
+  @override
+  String get packetsHeard_encrypted => 'šifrirano';
+
+  @override
+  String packetsHeard_picturePart(String sender, int part, int total) {
+    return 'Slika od $sender · del $part od $total';
+  }
+
+  @override
+  String packetsHeard_pictureRepairPart(String sender) {
+    return 'Slika od $sender · popravni del';
+  }
+
+  @override
+  String get packetsHeard_picture => 'Slika';
+
+  @override
+  String packetsHeard_dataType(String type) {
+    return 'Vrsta podatkov $type';
+  }
+
+  @override
+  String get packetsHeard_confirmsYours => 'Potrjuje vaše sporočilo';
+
+  @override
+  String packetsHeard_moreParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'delov',
+      few: 'deli',
+      two: 'dela',
+      one: 'del',
+    );
+    return 'še $count $_temp0';
+  }
+
+  @override
+  String packetsHeard_traceProgress(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'skokov',
+      one: 'skoka',
+    );
+    return '$done od $total $_temp0';
+  }
+
+  @override
+  String get packetsHeard_traceDone => 'končano';
+
+  @override
+  String get packetsHeard_discoverRequest => 'Zahteva za odkrivanje';
+
+  @override
+  String get packetsHeard_discoverAnswer => 'Odgovor na odkrivanje';
+
+  @override
+  String packetsHeard_tag(String tag) {
+    return 'oznaka $tag';
+  }
+
+  @override
+  String packetsHeard_heardYouAt(String snr) {
+    return 'vas je slišal pri $snr';
+  }
+
+  @override
+  String get packetsHeard_time => 'Čas';
+
+  @override
+  String get packetsHeard_path => 'Pot';
+
+  @override
+  String get packetsHeard_pathZeroHop => 'Slišano neposredno od pošiljatelja';
+
+  @override
+  String get packetsHeard_route => 'Usmerjanje';
+
+  @override
+  String packetsHeard_hopsToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'skokov',
+      few: 'skoki',
+      two: 'skoka',
+      one: 'skok',
+    );
+    return 'še $count $_temp0';
+  }
+
+  @override
+  String packetsHeard_regionNamed(String name) {
+    return 'regija $name';
+  }
+
+  @override
+  String get packetsHeard_regionUnknown => 'Neznana regija';
+
+  @override
+  String get packetsHeard_regionNowhere => 'Ni posredovano';
+
+  @override
+  String get packetsHeard_allRegions => 'vse regije';
+
+  @override
+  String get packetsHeard_signal => 'Signal';
+
+  @override
+  String packetsHeard_signalValue(String snr, int rssi) {
+    return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'raven šuma ${dbm}dBm';
+  }
+
+  @override
+  String get packetsHeard_firstHeard => 'Prvič slišano';
+
+  @override
+  String get packetsHeard_sentAt => 'Poslano ob';
+
+  @override
+  String get packetsHeard_compression => 'Stiskanje';
+
+  @override
+  String get packetsHeard_smaz => 'SMAZ';
+
+  @override
+  String get packetsHeard_hash => 'Hash';
+
+  @override
+  String get packetsHeard_key => 'Ključ';
+
+  @override
+  String get packetsHeard_name => 'Ime';
+
+  @override
+  String get packetsHeard_location => 'Lokacija';
+
+  @override
+  String get packetsHeard_locationNotShared => 'Ni deljena';
+
+  @override
+  String get packetsHeard_signedAt => 'Podpisano ob';
+
+  @override
+  String get packetsHeard_snrPerHop => 'SNR po skokih';
+
+  @override
+  String get packetsHeard_bytes => 'Bajti';
+
+  @override
+  String packetsHeard_sizeBytes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'bajtov',
+      few: 'bajti',
+      two: 'bajta',
+      one: 'bajt',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String packetsHeard_airtimeMs(int ms) {
+    return 'približno $ms ms v etru';
+  }
+
+  @override
+  String packetsHeard_airtimeSeconds(String seconds) {
+    return 'približno $seconds s v etru';
+  }
+
+  @override
+  String packetsHeard_field(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'header': 'Glava',
+      'transportCodes': 'Transportne kode',
+      'pathLength': 'Dolžina poti',
+      'path': 'Pot',
+      'snrs': 'SNR-ji',
+      'destination': 'Cilj',
+      'source': 'Vir',
+      'senderKey': 'Ključ pošiljatelja',
+      'mac': 'MAC',
+      'encrypted': 'Šifrirano',
+      'channelHash': 'Hash kanala',
+      'publicKey': 'Javni ključ',
+      'timestamp': 'Časovni žig',
+      'signature': 'Podpis',
+      'flags': 'Zastavice',
+      'location': 'Lokacija',
+      'features': 'Funkcije',
+      'name': 'Ime',
+      'ackCode': 'Koda ACK',
+      'multipart': 'Deli',
+      'tag': 'Oznaka',
+      'authCode': 'Koda avt.',
+      'traceFlags': 'Zastavice',
+      'traceRoute': 'Pot',
+      'controlType': 'Podvrsta',
+      'typeFilter': 'Filter vrst',
+      'since': 'Od',
+      'snr': 'SNR',
+      'key': 'Ključ',
+      'other': 'Podatki',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_routeType(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {
+      'transportFlood': 'Transport Flood',
+      'flood': 'Flood',
+      'direct': 'Neposredno',
+      'other': 'Transport neposredno',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_headerValue(String route, String type, int version) {
+    return '$route · $type · v$version';
+  }
+
+  @override
+  String packetsHeard_pathLengthValue(int count, int width) {
+    String _temp0 = intl.Intl.pluralLogic(
+      width,
+      locale: localeName,
+      other: 'bajtov',
+      few: 'bajti',
+      two: 'bajta',
+      one: 'bajt',
+    );
+    return '$count x $width $_temp0';
+  }
+
+  @override
+  String packetsHeard_idBytes(int width) {
+    return '$width-bajtni ID-ji';
+  }
+
+  @override
+  String get packetsHeard_decrypted => 'dešifrirano';
+
+  @override
+  String get packetsHeard_signatureValid => 'Ujema se s ključem';
+
+  @override
+  String get packetsHeard_sinceAny => 'Kadar koli';
+
+  @override
+  String get packetsHeard_copyAll => 'Kopiraj vse';
+
+  @override
+  String packetsHeard_copyValue(String name) {
+    return 'Kopiraj $name';
+  }
+
+  @override
+  String packetsHeard_valueCopied(String name) {
+    return 'Kopirano: $name';
+  }
+
+  @override
+  String get packetsHeard_bytesCopied => 'Bajti paketa kopirani';
+
+  @override
+  String get packetsHeard_openContact => 'Odpri stik';
+
+  @override
+  String get packetsHeard_viewPath => 'Pokaži pot';
 }

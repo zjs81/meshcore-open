@@ -39,21 +39,30 @@ class SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final row = Row(
-      children: [
-        Expanded(
-          child: Text(
-            label.toUpperCase(),
-            style: MeshTheme.accentLabel(
-              color: scheme.onSurfaceVariant,
-              fontSize: 13,
-            ),
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        ?trailing,
-      ],
+    final text = Text(
+      label.toUpperCase(),
+      style: MeshTheme.accentLabel(
+        color: scheme.onSurfaceVariant,
+        fontSize: 13,
+      ),
     );
+    final row = trailing == null
+        ? Row(children: [Expanded(child: text)])
+        // At most 60% of the width for the trailing widget, so the label
+        // keeps room to wrap by words.
+        : LayoutBuilder(
+            builder: (context, constraints) => Row(
+              children: [
+                Expanded(child: text),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: constraints.maxWidth * 0.6,
+                  ),
+                  child: trailing,
+                ),
+              ],
+            ),
+          );
     return Padding(
       padding: padding,
       child: description == null
@@ -263,7 +272,9 @@ class StatusChip extends StatelessWidget {
 
 /// Compact metric tile: icon, mono value (+ optional unit), small label.
 /// With [onTap], a chevron ends the label row and [hint] names the action;
-/// [busy] swaps the chevron for a spinner while the action waits.
+/// [busy] swaps the chevron for a spinner while the action waits. A tile
+/// with [selected] set is a toggle instead (a filter): no chevron, and a
+/// `primary` tint and border while it is on.
 class StatTile extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -273,6 +284,7 @@ class StatTile extends StatelessWidget {
   final VoidCallback? onTap;
   final String? hint;
   final bool busy;
+  final bool? selected;
 
   const StatTile({
     super.key,
@@ -284,14 +296,18 @@ class StatTile extends StatelessWidget {
     this.onTap,
     this.hint,
     this.busy = false,
+    this.selected,
   });
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final accent = color ?? scheme.primary;
+    final on = selected ?? false;
     final tile = MeshCard(
       onTap: busy ? null : onTap,
+      color: on ? _tintedCardBackground(context, scheme.primary, 0.12) : null,
+      borderColor: on ? scheme.primary : null,
       margin: EdgeInsets.zero,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       child: Column(
@@ -323,7 +339,7 @@ class StatTile extends StatelessWidget {
                     ),
                   ),
                 )
-              else if (onTap != null)
+              else if (onTap != null && selected == null)
                 Icon(
                   Icons.chevron_right,
                   size: 20,
@@ -358,7 +374,13 @@ class StatTile extends StatelessWidget {
     );
     if (onTap == null) return MergeSemantics(child: tile);
     return MergeSemantics(
-      child: Semantics(button: true, enabled: !busy, hint: hint, child: tile),
+      child: Semantics(
+        button: true,
+        enabled: !busy,
+        selected: selected,
+        hint: hint,
+        child: tile,
+      ),
     );
   }
 }

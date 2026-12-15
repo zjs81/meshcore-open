@@ -412,9 +412,10 @@ void main() {
       expect(radio.withCode(cmdGetDeviceTime).map((f) => f.toList()), [
         [cmdGetDeviceTime],
       ]);
-      // The review radio was created moments ago.
+      // The review radio reports 3 days on, from moments ago.
       final startedAgo = DateTime.now().difference(connector.radioStartedAt!);
-      expect(startedAgo.inSeconds, inInclusiveRange(0, 10));
+      final threeDays = const Duration(days: 3).inSeconds;
+      expect(startedAgo.inSeconds, inInclusiveRange(threeDays, threeDays + 10));
       // Review mode syncs its clock to the phone on connect.
       expect(
         connector.radioClockOffset!.inMilliseconds.abs(),

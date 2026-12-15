@@ -250,6 +250,56 @@ void main() {
     },
   );
 
+  testWidgets('ChannelMessagePathMapScreen with idsOnly labels hops by ID', (
+    tester,
+  ) async {
+    final connector = _FakeConnector([
+      _repeater(
+        prefix: 0x48,
+        name: 'Twain - Clearview',
+        latitude: 33.60097,
+        longitude: -112.02457,
+      ),
+      _repeater(
+        prefix: 0x53,
+        name: "Rod's Repeater",
+        latitude: 33.46300,
+        longitude: -111.65000,
+      ),
+    ]);
+    final message = ChannelMessage(
+      senderName: 'Alice',
+      text: '',
+      timestamp: DateTime.utc(2026),
+      isOutgoing: false,
+      pathBytes: Uint8List.fromList([0x53, 0x48]),
+    );
+
+    await tester.pumpWidget(
+      _wrapWithProviders(
+        connector,
+        ChannelMessagePathMapScreen(
+          message: message,
+          channelMessage: true,
+          idsOnly: true,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.open_in_full));
+    await tester.pumpAndSettle();
+
+    // Contacts still place the hops; their names show nowhere.
+    expect(find.text('53'), findsWidgets);
+    expect(find.text('48'), findsWidgets);
+    expect(find.textContaining('Twain'), findsNothing);
+    expect(find.textContaining('Rod'), findsNothing);
+    final polylineLayer = tester.widget<PolylineLayer>(
+      find.byType(PolylineLayer),
+    );
+    expect(polylineLayer.polylines.expand((p) => p.points), hasLength(3));
+  });
+
   testWidgets(
     'ChannelMessagePathScreen timeline treats impossible distant hop as unknown',
     (tester) async {
