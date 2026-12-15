@@ -532,7 +532,7 @@ class RadioSettings {
       ),
     ),
     (
-      'USA/Canada (compliant)',
+      'USA/Canada (500KHz Compliance Mode)',
       RadioSettings(
         frequencyMHz: 910.100,
         bandwidth: LoRaBandwidth.bw500,
@@ -542,7 +542,7 @@ class RadioSettings {
       ),
     ),
     (
-      'USA/Canada (legacy)',
+      'USA/Canada (62.5KHz)',
       RadioSettings(
         frequencyMHz: 910.525,
         bandwidth: LoRaBandwidth.bw62_5,
