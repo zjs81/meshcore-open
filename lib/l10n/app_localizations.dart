@@ -1915,6 +1915,18 @@ abstract class AppLocalizations {
   /// **'Custom'**
   String get settings_presetCustom;
 
+  /// Footer note on the Radio Settings screen about the USA/Canada 500 kHz preset.
+  ///
+  /// In en, this message translates to:
+  /// **'The USA/Canada 500 kHz Compliance Mode is designed to facilitate compliance with FCC and ISED radio regulations. Actual compliance depends on the hardware, antenna, transmit power, and operating conditions.'**
+  String get settings_complianceModeNote;
+
+  /// Red warning shown below the preset selector while the USA/Canada 62.5 kHz preset is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning: This preset may not comply with FCC or ISED radio regulations. Check the applicable regulatory requirements before transmitting.'**
+  String get settings_narrowPresetWarning;
+
   /// No description provided for @settings_frequency.
   ///
   /// In en, this message translates to:
