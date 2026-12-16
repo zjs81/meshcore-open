@@ -88,14 +88,14 @@ void main() {
   });
 
   test('buildRunCliCommandFrame writes command 66 and UTF-8 bytes', () {
-    expect(
-      buildRunCliCommandFrame('get name'),
-      [cmdRunCliCommand, ...utf8.encode('get name')],
-    );
-    expect(
-      buildRunCliCommandFrame('get radio.fem.rxgain'),
-      [cmdRunCliCommand, ...utf8.encode('get radio.fem.rxgain')],
-    );
+    expect(buildRunCliCommandFrame('get name'), [
+      cmdRunCliCommand,
+      ...utf8.encode('get name'),
+    ]);
+    expect(buildRunCliCommandFrame('get radio.fem.rxgain'), [
+      cmdRunCliCommand,
+      ...utf8.encode('get radio.fem.rxgain'),
+    ]);
     expect(respCodeCliReply, 29);
   });
 

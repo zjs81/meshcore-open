@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/zjs81/meshcore-open/schemas/telemetry-label-profile.json",
+  "title": "MeshCore Open telemetry label profile",
+  "description": "Display labels for Cayenne LPP telemetry channels. Pure presentation: it never changes what is parsed. Entries are keyed by channel number plus the LPP value key that CayenneLpp.parseByChannel() produces. schemaVersion 2 adds sensorRules (match by LPP types on any channel in a range); every schemaVersion 1 profile is still a valid profile and loads unchanged.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "channels"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        1,
+        2
+      ],
+      "description": "1: channels only. 2: adds sensorRules. Readers accept both; a v1 file needs no migration."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$",
+      "description": "Stable id, used to replace an imported profile with a newer copy."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "profileVersion": {
+      "type": "string",
+      "maxLength": 32
+    },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "firmwareVersionRegex"
+      ],
+      "description": "Optional auto-apply rule. Without it the profile is only applied by hand to a contact.",
+      "properties": {
+        "firmwareVersionRegex": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "description": "Dart RegExp source tested against the node's firmware version text (repeater CLI 'ver' reply)."
+        }
+      }
+    },
+    "channels": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/channelLabel"
+      },
+      "description": "Fixed-channel labels. These win over sensorRules for the same channel and lppType. v1 profiles need at least one entry."
+    },
+    "sensorRules": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/sensorRule"
+      },
+      "description": "schemaVersion 2 only. Labels a sensor whose channel is not fixed (e.g. MeshCore assigns I2C sensors channels from 2 up in detection order). A rule claims every channel in channelRange whose parsed values include all requireTypes. Rules are tried in order and the first match claims the channel."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "channels": {
+            "type": "array",
+            "minItems": 1
+          },
+          "sensorRules": false
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "lppType": {
+      "enum": [
+        "digitalInput",
+        "digitalOutput",
+        "analogInput",
+        "analogOutput",
+        "generic",
+        "luminosity",
+        "presence",
+        "temperature",
+        "humidity",
+        "accelerometer",
+        "pressure",
+        "altitude",
+        "voltage",
+        "current",
+        "frequency",
+        "percentage",
+        "concentration",
+        "power",
+        "distance",
+        "energy",
+        "direction",
+        "time",
+        "gyrometer",
+        "colour",
+        "gps",
+        "switch",
+        "polyline"
+      ],
+      "description": "Value key from CayenneLpp.parseByChannel(), e.g. digitalInput, analogInput, generic, gps."
+    },
+    "channelLabel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "channel",
+        "lppType"
+      ],
+      "properties": {
+        "channel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "lppType": {
+          "$ref": "#/$defs/lppType"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Replaces the field label (e.g. 'Digital Input')."
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Replaces the 'Channel N' section header; entries with the same group render in one card."
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Suffix shown after the number. Ignored when a valueWords entry matches."
+        },
+        "valueWords": {
+          "type": "object",
+          "description": "Integer value (as a string key) to display text.",
+          "propertyNames": {
+            "pattern": "^-?[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "maxProperties": 32
+        },
+        "scale": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "displayed = raw * multiply + offset, applied after the app's LPP decode.",
+          "properties": {
+            "multiply": {
+              "type": "number"
+            },
+            "offset": {
+              "type": "number"
+            },
+            "decimals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            }
+          }
+        },
+        "format": {
+          "enum": [
+            "number",
+            "duration",
+            "boolean"
+          ],
+          "description": "duration: value in seconds shown as '1 h 5 m' (two largest units, d/h/m/s). boolean: 0 = No, else Yes, unless valueWords says otherwise."
+        },
+        "hide": {
+          "type": "boolean",
+          "description": "Do not show this field."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Long-press / info text. Not shown inline."
+        }
+      }
+    },
+    "sensorRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "channelRange",
+        "requireTypes",
+        "labels"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,31}$"
+        },
+        "channelRange": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          },
+          "description": "Inclusive. min must not exceed max (checked by tools/validate.mjs and the app)."
+        },
+        "requireTypes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/lppType"
+          },
+          "description": "All of these value keys must be present on the channel."
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Card header; '{channel}' is replaced by the matched channel number."
+        },
+        "labels": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/ruleLabel"
+          }
+        }
+      }
+    },
+    "ruleLabel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lppType"
+      ],
+      "properties": {
+        "lppType": {
+          "$ref": "#/$defs/lppType"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Replaces the field label (e.g. 'Digital Input')."
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Suffix shown after the number. Ignored when a valueWords entry matches."
+        },
+        "valueWords": {
+          "type": "object",
+          "description": "Integer value (as a string key) to display text.",
+          "propertyNames": {
+            "pattern": "^-?[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "maxProperties": 32
+        },
+        "scale": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "displayed = raw * multiply + offset, applied after the app's LPP decode.",
+          "properties": {
+            "multiply": {
+              "type": "number"
+            },
+            "offset": {
+              "type": "number"
+            },
+            "decimals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            }
+          }
+        },
+        "format": {
+          "enum": [
+            "number",
+            "duration",
+            "boolean"
+          ],
+          "description": "duration: value in seconds shown as '1 h 5 m' (two largest units, d/h/m/s). boolean: 0 = No, else Yes, unless valueWords says otherwise."
+        },
+        "hide": {
+          "type": "boolean",
+          "description": "Do not show this field."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Long-press / info text. Not shown inline."
+        }
+      }
+    }
+  }
+}

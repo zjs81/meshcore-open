@@ -16,10 +16,13 @@ import '../services/telemetry_location_request.dart';
 import '../utils/app_logger.dart';
 import '../widgets/routing_sheet.dart';
 import '../helpers/cayenne_lpp.dart';
+import '../models/telemetry_label_profile.dart';
+import '../services/telemetry_profile_service.dart';
 import '../utils/battery_utils.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../widgets/sync_progress_overlay.dart';
 import '../widgets/telemetry_location_map.dart';
+import '../widgets/telemetry_profile_sheet.dart';
 import '../theme/mesh_theme.dart';
 import '../widgets/mesh_ui.dart';
 
@@ -94,6 +97,9 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
 
   int _tripTime = 0;
 
+  final TelemetryProfileService _labelProfiles =
+      TelemetryProfileService.instance;
+
   int _resolveContactIndex = -1;
 
   Contact _resolveContact(MeshCoreConnector connector) {
@@ -117,6 +123,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
     super.initState();
     final connector = Provider.of<MeshCoreConnector>(context, listen: false);
     _commandService = RepeaterCommandService(connector);
+    _labelProfiles.addListener(_onLabelProfilesChanged);
     _loadAutoRefreshSettings();
     _setupMessageListener();
     _loadTelemetry();
@@ -381,8 +388,13 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
     _pendingStatusSelection = null;
   }
 
+  void _onLabelProfilesChanged() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void dispose() {
+    _labelProfiles.removeListener(_onLabelProfilesChanged);
     unawaited(_saveAutoRefreshSettings());
     _frameSubscription?.cancel();
     _commandService?.dispose();
@@ -405,6 +417,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
       orElse: () => widget.contact,
     );
     final isFloodMode = contact.pathOverride == -1;
+    final labelProfile = _labelProfiles.profileFor(widget.contact.publicKeyHex);
 
     return Scaffold(
       appBar: AppBar(
@@ -437,6 +450,14 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
                   ContactRoutingSheet.show(context, contact: widget.contact),
             ),
           IconButton(
+            icon: const Icon(Icons.label_outline),
+            tooltip: l10n.telemetryProfile_title,
+            onPressed: () => showTelemetryProfileSheet(
+              context,
+              contactKeyHex: widget.contact.publicKeyHex,
+            ),
+          ),
+          IconButton(
             icon: const Icon(Icons.refresh),
             onPressed: (_isLoading || _isAutoRefreshEnabled)
                 ? null
@@ -453,6 +474,20 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              if (labelProfile != null)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: ActionChip(
+                    avatar: const Icon(Icons.label_outline, size: 18),
+                    label: Text(
+                      l10n.telemetryProfile_activeLabel(labelProfile.name),
+                    ),
+                    onPressed: () => showTelemetryProfileSheet(
+                      context,
+                      contactKeyHex: widget.contact.publicKeyHex,
+                    ),
+                  ),
+                ),
               if (_isLoading &&
                   !_hasData &&
                   (_parsedTelemetry == null || _parsedTelemetry!.isEmpty))
@@ -487,13 +522,12 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
               if ((_isLoaded || _hasData) &&
                   _parsedTelemetry != null &&
                   _parsedTelemetry!.isNotEmpty)
-                for (final entry in _parsedTelemetry ?? [])
-                  _buildChannelInfoCard(
-                    entry['values'],
-                    l10n.telemetry_channelTitle(entry['channel']),
-                    entry['channel'],
-                    isImperialUnits,
-                  ),
+                for (final group in groupTelemetryForDisplay(
+                  _parsedTelemetry!,
+                  labelProfile,
+                  l10n.telemetry_channelTitle,
+                ))
+                  _buildTelemetryGroupCard(group, isImperialUnits),
               _buildAutoRefreshCard(),
             ],
           ),
@@ -502,23 +536,25 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
     );
   }
 
-  Widget _buildChannelInfoCard(
-    Map<String, dynamic> channelData,
-    String title,
-    int channel,
+  /// One card: a channel, or every field a label profile puts in one group.
+  Widget _buildTelemetryGroupCard(
+    TelemetryDisplayGroup group,
     bool isImperialUnits,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionHeader(title, padding: const EdgeInsets.fromLTRB(16, 16, 16, 8)),
+        SectionHeader(
+          group.title,
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+        ),
         MeshCard(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (final entry in channelData.entries)
-                _buildTelemetryField(entry, channel, isImperialUnits),
+              for (final item in group.items)
+                _buildTelemetryField(item, isImperialUnits),
             ],
           ),
         ),
@@ -526,22 +562,31 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
     );
   }
 
-  Widget _buildTelemetryField(
-    MapEntry<String, dynamic> entry,
-    int channel,
-    bool isImperialUnits,
-  ) {
-    if (entry.key == 'gps') {
-      return _buildGpsInfo(entry.value, isImperialUnits);
+  Widget _buildTelemetryField(TelemetryDisplayItem item, bool isImperialUnits) {
+    final label = item.label;
+    final Widget row;
+    if (item.key == 'gps') {
+      row = _buildGpsInfo(item.value, isImperialUnits, label: label?.name);
+    } else {
+      final display = _formatTelemetryField(
+        item.key,
+        item.value,
+        item.channel,
+        isImperialUnits,
+        item.channelValues,
+      );
+      row = _buildInfoRow(
+        label?.name ?? display.label,
+        label?.formatValue(item.value) ?? display.value,
+      );
     }
-
-    final display = _formatTelemetryField(
-      entry.key,
-      entry.value,
-      channel,
-      isImperialUnits,
+    final note = label?.note;
+    if (note == null || note.isEmpty) return row;
+    return Tooltip(
+      message: note,
+      triggerMode: TooltipTriggerMode.longPress,
+      child: row,
     );
-    return _buildInfoRow(display.label, display.value);
   }
 
   _TelemetryFieldDisplay _formatTelemetryField(
@@ -549,6 +594,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
     dynamic value,
     int channel,
     bool isImperialUnits,
+    Map<String, dynamic> channelValues,
   ) {
     final l10n = context.l10n;
     final text = _telemetryValueText(value);
@@ -608,12 +654,12 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
               : l10n.telemetry_voltageLabel,
           channel == 1
               ? _batteryText(value)
-              : l10n.telemetry_voltageValue(text),
+              : l10n.telemetry_voltageValue(_fixedText(value, 2)),
         );
       case 'current':
         return _TelemetryFieldDisplay(
           l10n.telemetry_currentLabel,
-          l10n.telemetry_currentValue(text),
+          l10n.telemetry_currentValue(_fixedText(value, 3)),
         );
       case 'frequency':
         return _TelemetryFieldDisplay(
@@ -631,9 +677,21 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
           l10n.telemetry_concentrationValue(text),
         );
       case 'power':
+        // LPP power is whole watts; V×I on the same channel is the real
+        // reading, so it is the value shown.
+        final computed = CayenneLpp.powerFromVoltageCurrent(channelValues);
+        if (computed == null) {
+          return _TelemetryFieldDisplay(
+            l10n.telemetry_powerLabel,
+            l10n.telemetry_powerValue(text),
+          );
+        }
+        final shown = CayenneLpp.formatPower(computed);
         return _TelemetryFieldDisplay(
           l10n.telemetry_powerLabel,
-          l10n.telemetry_powerValue(text),
+          value is num && CayenneLpp.reportedPowerDisagrees(value, computed)
+              ? l10n.telemetry_powerReportedDiffers(shown, text)
+              : shown,
         );
       case 'distance':
         return _TelemetryFieldDisplay(
@@ -889,7 +947,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
     return value;
   }
 
-  Widget _buildGpsInfo(dynamic value, bool isImperialUnits) {
+  Widget _buildGpsInfo(dynamic value, bool isImperialUnits, {String? label}) {
     final latitude = _readGpsValue(value, 'latitude');
     final longitude = _readGpsValue(value, 'longitude');
     final altitude = _readGpsValue(value, 'altitude');
@@ -911,7 +969,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildInfoRow(context.l10n.telemetry_gpsLabel, gpsText),
+        _buildInfoRow(label ?? context.l10n.telemetry_gpsLabel, gpsText),
         if (isValidPosition)
           TelemetryLocationMap(
             // The map renders only after bounds validation, keeping malformed
@@ -953,6 +1011,11 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
     }
     return value.toString();
   }
+
+  /// [value] at the sensor's full precision (0.01 V, 0.001 A).
+  String _fixedText(dynamic value, int decimals) => value is num
+      ? value.toStringAsFixed(decimals)
+      : _telemetryValueText(value);
 
   String _telemetryAxisText(dynamic value) {
     if (value is! Map) return _telemetryValueText(value);

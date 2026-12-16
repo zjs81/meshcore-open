@@ -8459,6 +8459,144 @@ abstract class AppLocalizations {
   /// **'No telemetry data available.'**
   String get telemetry_noData;
 
+  /// Title of the sheet (and tooltip of the button) for choosing a telemetry label profile
+  ///
+  /// In en, this message translates to:
+  /// **'Telemetry labels'**
+  String get telemetryProfile_title;
+
+  /// Under the contact name on the telemetry screen when a label profile is in use
+  ///
+  /// In en, this message translates to:
+  /// **'Labels: {name}'**
+  String telemetryProfile_activeLabel(String name);
+
+  /// Cached 'ver' reply of the repeater
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware: {version}'**
+  String telemetryProfile_firmware(String version);
+
+  /// No cached 'ver' reply
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware not read yet. It is read after an admin login.'**
+  String get telemetryProfile_firmwareUnknown;
+
+  /// Pick the profile by firmware version
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get telemetryProfile_automatic;
+
+  /// Automatic option subtitle when a profile matches
+  ///
+  /// In en, this message translates to:
+  /// **'Matches this firmware: {name}'**
+  String telemetryProfile_automaticMatched(String name);
+
+  /// Automatic option subtitle when nothing matches
+  ///
+  /// In en, this message translates to:
+  /// **'No profile matches this firmware'**
+  String get telemetryProfile_automaticNoMatch;
+
+  /// Show telemetry without a label profile
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get telemetryProfile_none;
+
+  /// Subtitle of the None option
+  ///
+  /// In en, this message translates to:
+  /// **'Plain channel labels'**
+  String get telemetryProfile_noneSubtitle;
+
+  /// Label sheet when no profile has been imported; no profiles are built into the app
+  ///
+  /// In en, this message translates to:
+  /// **'No label profiles yet: Open file or Paste JSON'**
+  String get telemetryProfile_empty;
+
+  /// Imports a telemetry label profile from a .json file
+  ///
+  /// In en, this message translates to:
+  /// **'Open file'**
+  String get telemetryProfile_importFile;
+
+  /// A picked profile file was not valid
+  ///
+  /// In en, this message translates to:
+  /// **'Could not import: {error}'**
+  String telemetryProfile_importFailed(String error);
+
+  /// Saves or shares the active label profile as a .json file
+  ///
+  /// In en, this message translates to:
+  /// **'Save file'**
+  String get telemetryProfile_exportFile;
+
+  /// After saving or sharing a profile file
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {file}'**
+  String telemetryProfile_saved(String file);
+
+  /// Saving a profile file failed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save: {error}'**
+  String telemetryProfile_saveFailed(String error);
+
+  /// Button and dialog title: import a telemetry label profile from pasted JSON text
+  ///
+  /// In en, this message translates to:
+  /// **'Paste JSON'**
+  String get telemetryProfile_import;
+
+  /// Hint in the import box
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a telemetry label profile (JSON)'**
+  String get telemetryProfile_importHint;
+
+  /// After a profile import
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {name}'**
+  String telemetryProfile_imported(String name);
+
+  /// Copies the contact's active label profile as JSON
+  ///
+  /// In en, this message translates to:
+  /// **'Copy JSON'**
+  String get telemetryProfile_export;
+
+  /// After copying a profile
+  ///
+  /// In en, this message translates to:
+  /// **'{name} copied as JSON'**
+  String telemetryProfile_exported(String name);
+
+  /// Tag on a profile the user imported
+  ///
+  /// In en, this message translates to:
+  /// **'Imported'**
+  String get telemetryProfile_importedTag;
+
+  /// Tooltip of the delete button on an imported profile
+  ///
+  /// In en, this message translates to:
+  /// **'Remove imported profile'**
+  String get telemetryProfile_remove;
+
+  /// Power from V×I, plus the sensor's whole-watt LPP value when the two don't agree.
+  ///
+  /// In en, this message translates to:
+  /// **'{power} (sensor sent {reported} W)'**
+  String telemetry_powerReportedDiffers(String power, String reported);
+
   /// No description provided for @telemetry_channelTitle.
   ///
   /// In en, this message translates to:
@@ -14967,6 +15105,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Firmware version copied'**
   String get repeaterInfo_firmwareCopied;
+
+  /// Under a forked firmware's version: the stock MeshCore version it is built on
+  ///
+  /// In en, this message translates to:
+  /// **'Based on MeshCore {version}'**
+  String repeaterInfo_basedOn(String version);
+
+  /// Under the build date: a forked firmware's build hash
+  ///
+  /// In en, this message translates to:
+  /// **'Build {id}'**
+  String repeaterInfo_buildId(String id);
 
   /// No description provided for @repeaterInfo_operatorInfoCopied.
   ///
