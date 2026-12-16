@@ -223,6 +223,23 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter build windows --release --no-pub
+      - name: Ensure SQLite DLL is bundled
+        shell: pwsh
+        run: |
+          $release = "build/windows/x64/runner/Release"
+          $target = Join-Path $release "sqlite3.dll"
+          if (!(Test-Path -LiteralPath $target -PathType Leaf)) {
+            $assets = "build/native_assets/windows"
+            $dlls = @(Get-ChildItem -LiteralPath $assets -Filter "sqlite3.dll" -File -Recurse -ErrorAction SilentlyContinue)
+            if ($dlls.Count -ne 1) {
+              throw "Expected exactly one generated SQLite DLL in $assets; found $($dlls.Count)."
+            }
+            Copy-Item -LiteralPath $dlls[0].FullName -Destination $target -Force
+          }
+          if (!(Test-Path -LiteralPath $target -PathType Leaf)) {
+            throw "SQLite DLL is missing from the Windows release directory."
+          }
+          Write-Host "SQLite DLL successfully bundled."
       - name: Zip release
         if: startsWith(github.ref, 'refs/tags/')
         shell: bash
