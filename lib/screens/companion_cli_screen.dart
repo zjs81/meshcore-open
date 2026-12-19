@@ -610,9 +610,7 @@ class _CompanionCliScreenState extends State<CompanionCliScreen> {
   String _formatUtcOffsetHours() {
     final mins = DateTime.now().timeZoneOffset.inMinutes;
     if (mins % 60 == 0) return (mins ~/ 60).toString();
-    return (mins / 60.0)
-        .toStringAsFixed(2)
-        .replaceFirst(RegExp(r'\.?0+$'), '');
+    return (mins / 60.0).toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
   }
 
   Future<void> _sendCommand([String? override]) async {
@@ -646,7 +644,8 @@ class _CompanionCliScreenState extends State<CompanionCliScreen> {
         : raw;
 
     final noReply = _isNoReplyCommand(effectiveCommand);
-    if (noReply && !await _confirmPowerCommand(effectiveCommand.toLowerCase())) {
+    if (noReply &&
+        !await _confirmPowerCommand(effectiveCommand.toLowerCase())) {
       return;
     }
     if (!mounted) return;
@@ -676,7 +675,9 @@ class _CompanionCliScreenState extends State<CompanionCliScreen> {
       } else {
         final trimmed = reply.trimRight();
         result = _ConsoleEntry(
-          _looksLikeErrorReply(trimmed) ? _EntryKind.error : _EntryKind.response,
+          _looksLikeErrorReply(trimmed)
+              ? _EntryKind.error
+              : _EntryKind.response,
           trimmed.isEmpty ? 'OK' : trimmed,
         );
       }
@@ -866,19 +867,21 @@ class _CompanionCliScreenState extends State<CompanionCliScreen> {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Row(
-              children: _CliCategory.values.map((category) {
-                final selected = _selectedCategory == category;
-                return Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: ChoiceChip(
-                    label: Text(category.label),
-                    selected: selected,
-                    visualDensity: VisualDensity.compact,
-                    onSelected: (_) =>
-                        setState(() => _selectedCategory = category),
-                  ),
-                );
-              }).toList(growable: false),
+              children: _CliCategory.values
+                  .map((category) {
+                    final selected = _selectedCategory == category;
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: ChoiceChip(
+                        label: Text(category.label),
+                        selected: selected,
+                        visualDensity: VisualDensity.compact,
+                        onSelected: (_) =>
+                            setState(() => _selectedCategory = category),
+                      ),
+                    );
+                  })
+                  .toList(growable: false),
             ),
           ),
           const SizedBox(height: 4),
@@ -886,46 +889,56 @@ class _CompanionCliScreenState extends State<CompanionCliScreen> {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Row(
-              children: chips.map((spec) {
-                final Color chipColor = spec.isDangerous
-                    ? scheme.error
-                    : spec.isTemplate
-                    ? scheme.secondary
-                    : accent;
-                final bool enabled = spec.isLocal
-                    ? !_sending && (spec.command != 'tz sync' || ready)
-                    : !_sending && ready;
-                return Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: GestureDetector(
-                    onLongPress: () =>
-                        _populateInput(spec.command, hint: spec.hint),
-                    child: ActionChip(
-                      avatar: spec.isTemplate
-                          ? Icon(Icons.edit_outlined, size: 15, color: chipColor)
-                          : spec.isDangerous
-                          ? Icon(
-                              Icons.power_settings_new,
-                              size: 15,
+              children: chips
+                  .map((spec) {
+                    final Color chipColor = spec.isDangerous
+                        ? scheme.error
+                        : spec.isTemplate
+                        ? scheme.secondary
+                        : accent;
+                    final bool enabled = spec.isLocal
+                        ? !_sending && (spec.command != 'tz sync' || ready)
+                        : !_sending && ready;
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: GestureDetector(
+                        onLongPress: () =>
+                            _populateInput(spec.command, hint: spec.hint),
+                        child: ActionChip(
+                          avatar: spec.isTemplate
+                              ? Icon(
+                                  Icons.edit_outlined,
+                                  size: 15,
+                                  color: chipColor,
+                                )
+                              : spec.isDangerous
+                              ? Icon(
+                                  Icons.power_settings_new,
+                                  size: 15,
+                                  color: chipColor,
+                                )
+                              : null,
+                          label: Text(
+                            spec.chipLabel,
+                            style: MeshTheme.mono(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
                               color: chipColor,
-                            )
-                          : null,
-                      label: Text(
-                        spec.chipLabel,
-                        style: MeshTheme.mono(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: chipColor,
+                            ),
+                          ),
+                          tooltip: spec.hint,
+                          backgroundColor: chipColor.withValues(alpha: 0.12),
+                          side: BorderSide(
+                            color: chipColor.withValues(alpha: 0.5),
+                          ),
+                          onPressed: enabled
+                              ? () => _onChipPressed(spec)
+                              : null,
                         ),
                       ),
-                      tooltip: spec.hint,
-                      backgroundColor: chipColor.withValues(alpha: 0.12),
-                      side: BorderSide(color: chipColor.withValues(alpha: 0.5)),
-                      onPressed: enabled ? () => _onChipPressed(spec) : null,
-                    ),
-                  ),
-                );
-              }).toList(growable: false),
+                    );
+                  })
+                  .toList(growable: false),
             ),
           ),
         ],
@@ -964,23 +977,30 @@ class _CompanionCliScreenState extends State<CompanionCliScreen> {
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
-                children: suggestions.map((spec) {
-                  final enabled = spec.isLocal ? !_sending : ready && !_sending;
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: ActionChip(
-                      visualDensity: VisualDensity.compact,
-                      label: Text(
-                        spec.chipLabel,
-                        style: MeshTheme.mono(fontSize: 12, color: accent),
-                      ),
-                      tooltip: spec.hint,
-                      onPressed: enabled || spec.isTemplate
-                          ? () => _populateInput(spec.command, hint: spec.hint)
-                          : null,
-                    ),
-                  );
-                }).toList(growable: false),
+                children: suggestions
+                    .map((spec) {
+                      final enabled = spec.isLocal
+                          ? !_sending
+                          : ready && !_sending;
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ActionChip(
+                          visualDensity: VisualDensity.compact,
+                          label: Text(
+                            spec.chipLabel,
+                            style: MeshTheme.mono(fontSize: 12, color: accent),
+                          ),
+                          tooltip: spec.hint,
+                          onPressed: enabled || spec.isTemplate
+                              ? () => _populateInput(
+                                  spec.command,
+                                  hint: spec.hint,
+                                )
+                              : null,
+                        ),
+                      );
+                    })
+                    .toList(growable: false),
               ),
             ),
         ],
@@ -991,9 +1011,14 @@ class _CompanionCliScreenState extends State<CompanionCliScreen> {
   Widget _buildInput(BuildContext context, bool ready, Color accent) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
-    final canSendLocal = _commandController.text.trim().isNotEmpty &&
-        const {'help', '?', 'clear', 'cls'}
-            .contains(_commandController.text.trim().toLowerCase());
+    final canSendLocal =
+        _commandController.text.trim().isNotEmpty &&
+        const {
+          'help',
+          '?',
+          'clear',
+          'cls',
+        }.contains(_commandController.text.trim().toLowerCase());
     final sendEnabled = (ready || canSendLocal) && !_sending;
 
     return Container(
@@ -1163,8 +1188,9 @@ class _CompanionCliScreenState extends State<CompanionCliScreen> {
                     'get radio.fem.rxgain',
                     style: MeshTheme.mono(fontSize: 13),
                   ),
-                  onPressed:
-                      ready ? () => _sendCommand('get radio.fem.rxgain') : null,
+                  onPressed: ready
+                      ? () => _sendCommand('get radio.fem.rxgain')
+                      : null,
                 ),
               ],
             ),
@@ -1193,10 +1219,8 @@ class _CompanionCliScreenState extends State<CompanionCliScreen> {
 
         return InkWell(
           onTap: isCommand ? () => _populateInput(entry.text) : null,
-          onLongPress: () => _copyText(
-            entry.text,
-            context.l10n.repeater_cliTranscriptCopied,
-          ),
+          onLongPress: () =>
+              _copyText(entry.text, context.l10n.repeater_cliTranscriptCopied),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 3),
             child: Row(

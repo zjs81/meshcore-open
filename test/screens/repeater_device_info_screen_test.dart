@@ -214,8 +214,38 @@ void main() {
       expect(parseVerReply('v1.19.0 (Build: 3 Dec 2026)'), (
         version: 'v1.19.0',
         buildDate: '3 Dec 2026',
+        buildId: null,
+        baseVersion: 'v1.19.0',
       ));
+      expect(parseVerReply('> v1.12.0-abc (Build: 1 Jan 2025)\n'), (
+        version: 'v1.12.0-abc',
+        buildDate: '1 Jan 2025',
+        buildId: null,
+        baseVersion: 'v1.12.0-abc',
+      ));
+      expect(
+        parseVerReply(
+          'MeshCore RAK LTE Repeater 1.0.0-beta.1 build ce3cb097 '
+          '(2026-12-14) based on MeshCore v1.19.0',
+        ),
+        (
+          version: 'MeshCore RAK LTE Repeater 1.0.0-beta.1',
+          buildDate: '2026-12-14',
+          buildId: 'ce3cb097',
+          baseVersion: 'v1.19.0',
+        ),
+      );
+      expect(
+        parseVerReply('MeshCore RAK LTE Repeater 1.0.0-beta.1 build ce3cb097'),
+        (
+          version: 'MeshCore RAK LTE Repeater 1.0.0-beta.1',
+          buildDate: '',
+          buildId: 'ce3cb097',
+          baseVersion: null,
+        ),
+      );
       expect(parseVerReply('Unknown command'), isNull);
+      expect(parseVerReply('hello there'), isNull);
       expect(
         parseBootReasonReply('> Reset: Cold Boot; Shutdown: Low Voltage'),
         (reset: 'Cold Boot', shutdown: 'Low Voltage'),
@@ -484,6 +514,33 @@ void main() {
     await tester.pump();
     expect(find.text('3 Dec 2026'), findsOneWidget);
     expect(find.text(_l10n.repeaterInfo_ownerInfoFailed), findsOneWidget);
+  });
+
+  testWidgets('a forked firmware ver shows its version, build and base', (
+    tester,
+  ) async {
+    final repeater = _repeater(86);
+    final radio = _FakeRadio(login: (at: DateTime(2026), firmwareLevel: 0));
+    await _pump(
+      tester,
+      radio,
+      RepeaterDeviceInfoScreen(repeater: repeater, isAdmin: true),
+    );
+    await tester.pump();
+    await _tapCell(tester, _l10n.settings_infoFirmware);
+    expect(radio.lastCommand, 'ver');
+    radio.answerCommand(
+      repeater,
+      'MeshCore RAK LTE Repeater 1.0.0-beta.1 build ce3cb097 (2026-12-14) '
+      'based on MeshCore v1.19.0',
+    );
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('MeshCore RAK LTE Repeater 1.0.0-beta.1'), findsOneWidget);
+    expect(find.text(_l10n.repeaterInfo_basedOn('v1.19.0')), findsOneWidget);
+    expect(find.text('2026-12-14'), findsOneWidget);
+    expect(find.text(_l10n.repeaterInfo_buildId('ce3cb097')), findsOneWidget);
+    expect(find.textContaining('Build: '), findsNothing);
   });
 
   testWidgets('room admins ask for the firmware and operator info', (
