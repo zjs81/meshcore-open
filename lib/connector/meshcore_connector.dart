@@ -6307,11 +6307,13 @@ class MeshCoreConnector extends ChangeNotifier {
       timing.lockWait = DateTime.now().difference(timing.requestedAt);
       // A priority send skips the back-off and the quiet wait; the
       // firmware still listens before it talks.
-      final quietFrom = DateTime.now();
-      if (!priority) {
+      if (priority) {
+        timing.quietWait = Duration.zero;
+      } else {
+        final quietFrom = DateTime.now();
         await _waitForRadioQuiet(lastInboundRxTime: _lastChannelMsgRxTime);
+        timing.quietWait = DateTime.now().difference(quietFrom);
       }
-      timing.quietWait = DateTime.now().difference(quietFrom);
       await _sendFrameAndWaitForCommandAck(
         buildSendChannelDataFrame(
           channelIndex: channelIndex,
