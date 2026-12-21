@@ -2608,6 +2608,146 @@
     }
   },
   "telemetry_noData": "No telemetry data available.",
+  "telemetryProfile_title": "Telemetry labels",
+  "@telemetryProfile_title": {
+    "description": "Title of the sheet (and tooltip of the button) for choosing a telemetry label profile"
+  },
+  "telemetryProfile_activeLabel": "Labels: {name}",
+  "@telemetryProfile_activeLabel": {
+    "description": "Under the contact name on the telemetry screen when a label profile is in use",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "telemetryProfile_firmware": "Firmware: {version}",
+  "@telemetryProfile_firmware": {
+    "description": "Cached 'ver' reply of the repeater",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "telemetryProfile_firmwareUnknown": "Firmware not read yet. It is read after an admin login.",
+  "@telemetryProfile_firmwareUnknown": {
+    "description": "No cached 'ver' reply"
+  },
+  "telemetryProfile_automatic": "Automatic",
+  "@telemetryProfile_automatic": {
+    "description": "Pick the profile by firmware version"
+  },
+  "telemetryProfile_automaticMatched": "Matches this firmware: {name}",
+  "@telemetryProfile_automaticMatched": {
+    "description": "Automatic option subtitle when a profile matches",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "telemetryProfile_automaticNoMatch": "No profile matches this firmware",
+  "@telemetryProfile_automaticNoMatch": {
+    "description": "Automatic option subtitle when nothing matches"
+  },
+  "telemetryProfile_none": "None",
+  "@telemetryProfile_none": {
+    "description": "Show telemetry without a label profile"
+  },
+  "telemetryProfile_noneSubtitle": "Plain channel labels",
+  "@telemetryProfile_noneSubtitle": {
+    "description": "Subtitle of the None option"
+  },
+  "telemetryProfile_empty": "No label profiles yet: Open file or Paste JSON",
+  "@telemetryProfile_empty": {
+    "description": "Label sheet when no profile has been imported; no profiles are built into the app"
+  },
+  "telemetryProfile_importFile": "Open file",
+  "@telemetryProfile_importFile": {
+    "description": "Imports a telemetry label profile from a .json file"
+  },
+  "telemetryProfile_importFailed": "Could not import: {error}",
+  "@telemetryProfile_importFailed": {
+    "description": "A picked profile file was not valid",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "telemetryProfile_exportFile": "Save file",
+  "@telemetryProfile_exportFile": {
+    "description": "Saves or shares the active label profile as a .json file"
+  },
+  "telemetryProfile_saved": "Saved {file}",
+  "@telemetryProfile_saved": {
+    "description": "After saving or sharing a profile file",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "telemetryProfile_saveFailed": "Could not save: {error}",
+  "@telemetryProfile_saveFailed": {
+    "description": "Saving a profile file failed",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "telemetryProfile_import": "Paste JSON",
+  "@telemetryProfile_import": {
+    "description": "Button and dialog title: import a telemetry label profile from pasted JSON text"
+  },
+  "telemetryProfile_importHint": "Paste a telemetry label profile (JSON)",
+  "@telemetryProfile_importHint": {
+    "description": "Hint in the import box"
+  },
+  "telemetryProfile_imported": "Imported {name}",
+  "@telemetryProfile_imported": {
+    "description": "After a profile import",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "telemetryProfile_export": "Copy JSON",
+  "@telemetryProfile_export": {
+    "description": "Copies the contact's active label profile as JSON"
+  },
+  "telemetryProfile_exported": "{name} copied as JSON",
+  "@telemetryProfile_exported": {
+    "description": "After copying a profile",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "telemetryProfile_importedTag": "Imported",
+  "@telemetryProfile_importedTag": {
+    "description": "Tag on a profile the user imported"
+  },
+  "telemetryProfile_remove": "Remove imported profile",
+  "@telemetryProfile_remove": {
+    "description": "Tooltip of the delete button on an imported profile"
+  },
+  "telemetry_powerReportedDiffers": "{power} (sensor sent {reported} W)",
+  "@telemetry_powerReportedDiffers": {
+    "description": "Power from V×I, plus the sensor's whole-watt LPP value when the two don't agree.",
+    "placeholders": {
+      "power": {
+        "type": "String"
+      },
+      "reported": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_channelTitle": "Channel {channel}",
   "@telemetry_channelTitle": {
     "placeholders": {
@@ -5382,6 +5522,24 @@
   "repeater_deviceInfoSubtitle": "Firmware and operator info",
   "repeaterInfo_operatorInfo": "Operator Info",
   "repeaterInfo_firmwareCopied": "Firmware version copied",
+  "repeaterInfo_basedOn": "Based on MeshCore {version}",
+  "@repeaterInfo_basedOn": {
+    "description": "Under a forked firmware's version: the stock MeshCore version it is built on",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "repeaterInfo_buildId": "Build {id}",
+  "@repeaterInfo_buildId": {
+    "description": "Under the build date: a forked firmware's build hash",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "repeaterInfo_operatorInfoCopied": "Operator info copied",
   "repeaterInfo_ownerInfoFailed": "No reply from the repeater",
   "repeaterInfo_needsFirmware": "This repeater's firmware doesn't share its version or operator info. It needs v1.12 or newer.",

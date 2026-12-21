@@ -395,6 +395,7 @@ class CayenneLpp {
             channelData['values']['concentration'] = buffer.readUInt16BE();
             break;
           case lppPower:
+            // Whole watts, as the spec says; see [powerFromVoltageCurrent].
             channelData['values']['power'] = buffer.readUInt16BE();
             break;
           case lppDistance:
@@ -453,6 +454,33 @@ class CayenneLpp {
       // Preserve any fields parsed before the malformed value.
       return _sortedChannelValues(channels);
     }
+  }
+
+  /// Cayenne LPP power (type 128) is 1 W per step on the wire (ElectronicCats
+  /// CayenneLPP LPP_POWER_MULT = 1), and MeshCore's INA219/INA260 code passes
+  /// mW / 1000 to addPower, so a load under 1 W arrives as 0 and no app-side
+  /// scaling can bring the fraction back. When the same channel also carries
+  /// voltage (0.01 V) and current (0.001 A), their product is a finer reading.
+  /// Returns watts, or null when either value is missing.
+  static double? powerFromVoltageCurrent(Map<String, dynamic> values) {
+    final volts = values['voltage'];
+    final amps = values['current'];
+    if (volts is! num || amps is! num) return null;
+    return volts.toDouble() * amps.toDouble();
+  }
+
+  /// Power for display: "412 mW" under 1 W, "1.23 W" from 1 W up.
+  static String formatPower(double watts) {
+    if (watts.abs() < 1) return '${(watts * 1000).round()} mW';
+    return '${watts.toStringAsFixed(2)} W';
+  }
+
+  /// True when the whole-watt LPP [reported] power can't be [computed]
+  /// truncated (CayenneLPP stores value * 1 cast to an integer), with a
+  /// little room for V and I rounding.
+  static bool reportedPowerDisagrees(num reported, double computed) {
+    const slack = 0.05;
+    return computed < reported - slack || computed >= reported + 1 + slack;
   }
 
   static Uint8List _readPolylinePayload(BufferReader buffer, int size) {

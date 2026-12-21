@@ -41,7 +41,7 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-  flutter_blue_plus: ^2.3.14
+  flutter_blue_plus: ^2.3.17
   # Vendored from MeshEnvy/flserial e1864de. Linux SerialThread waits
   # until fl_set_callback is installed so a port that transmits on open
   # does not call a null callback. Switch back upstream once that lands.

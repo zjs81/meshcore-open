@@ -14,6 +14,8 @@ import '../l10n/contact_localization.dart';
 import '../l10n/l10n.dart';
 import '../models/contact.dart';
 import '../services/repeater_command_service.dart';
+import '../services/repeater_version_probe.dart';
+import '../services/telemetry_profile_service.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/radio_guard.dart';
 import '../widgets/adaptive_app_bar_title.dart';
@@ -43,11 +45,39 @@ import 'share_contact_screen.dart';
   );
 }
 
-/// `ver` reply: "v1.19.0 (Build: 3 Dec 2026)" (CommonCLI.cpp).
-({String version, String buildDate})? parseVerReply(String reply) {
-  final match = RegExp(r'^(.*?)\s*\(Build:\s*(.*?)\)').firstMatch(reply.trim());
-  if (match == null) return null;
-  return (version: match.group(1)!, buildDate: match.group(2)!);
+/// `ver` reply. Stock firmware (CommonCLI.cpp): "v1.19.0 (Build: 3 Dec 2026)".
+/// Forks such as the RAK LTE repeater: "MeshCore RAK LTE Repeater
+/// 1.0.0-beta.1 build ce3cb097 (2026-12-14) based on MeshCore v1.19.0".
+///
+/// [baseVersion] is the stock MeshCore version underneath: the version itself
+/// on stock firmware, the "based on MeshCore" part on a fork (null when a
+/// fork doesn't say). [buildId] is the fork's build hash, if any.
+({String version, String buildDate, String? buildId, String? baseVersion})?
+parseVerReply(String reply) {
+  final text = cleanVerReply(reply);
+  if (text == null) return null;
+  final stock = RegExp(r'^(.*?)\s*\(Build:\s*(.*?)\)').firstMatch(text);
+  if (stock != null) {
+    final version = stock.group(1)!;
+    return (
+      version: version,
+      buildDate: stock.group(2)!,
+      buildId: null,
+      baseVersion: version,
+    );
+  }
+  final fork = RegExp(
+    r'^(.+?)\s+build\s+([0-9A-Za-z._-]+)(?:\s*\(([^)]*)\))?'
+    r'(?:\s+based on MeshCore\s+(\S+))?\s*$',
+    caseSensitive: false,
+  ).firstMatch(text);
+  if (fork == null) return null;
+  return (
+    version: fork.group(1)!,
+    buildDate: fork.group(3)?.trim() ?? '',
+    buildId: fork.group(2),
+    baseVersion: fork.group(4),
+  );
 }
 
 /// `get pwrmgt.bootreason` reply: "> Reset: X; Shutdown: Y". Boards that
@@ -91,6 +121,10 @@ class _RepeaterInfo {
   String? operatorInfo;
   String? model;
   String? buildDate;
+  String? buildId;
+
+  /// Stock MeshCore version under a fork's own version, from `ver`.
+  String? baseVersion;
   ({String? reset, String? shutdown})? bootReason;
   Map<String, String>? power;
 
@@ -350,10 +384,24 @@ class _RepeaterDeviceInfoScreenState extends State<RepeaterDeviceInfoScreen> {
     }
     switch (command) {
       case _verCommand:
+        // Also feeds telemetry label profile matching, whatever the format.
+        final version = cleanVerReply(text);
+        if (version != null) {
+          unawaited(
+            TelemetryProfileService.instance.saveFirmwareVersion(
+              widget.repeater.publicKeyHex,
+              version,
+            ),
+          );
+        }
         final ver = parseVerReply(text);
         if (ver == null) return false;
         _info.firmware = ver.version;
-        _info.buildDate = ver.buildDate;
+        _info.buildDate = ver.buildDate.isNotEmpty
+            ? ver.buildDate
+            : ver.buildId;
+        _info.buildId = ver.buildDate.isNotEmpty ? ver.buildId : null;
+        _info.baseVersion = ver.baseVersion;
       case _boardCommand:
         if (text.isEmpty) return false;
         _info.model = text;
@@ -385,6 +433,15 @@ class _RepeaterDeviceInfoScreenState extends State<RepeaterDeviceInfoScreen> {
   /// A value the admin asks for: "Tap to load" until asked, then the
   /// value with a refresh icon to ask again. A [note] (the board can't
   /// tell, nothing set) is shown like "Tap to load" and isn't asked again.
+  /// "Based on MeshCore v1.19.0" under a fork's firmware; null on stock.
+  String? _basedOnText(AppLocalizations l10n, String? firmware) {
+    final base = _info.baseVersion;
+    if (base == null || firmware == null || firmware.contains(base)) {
+      return null;
+    }
+    return l10n.repeaterInfo_basedOn(base);
+  }
+
   DetailCell _askCell(
     String label,
     String command,
@@ -513,6 +570,9 @@ class _RepeaterDeviceInfoScreenState extends State<RepeaterDeviceInfoScreen> {
                     l10n.deviceInfo_buildDate,
                     _verCommand,
                     _info.buildDate,
+                    sub: _info.buildId == null
+                        ? null
+                        : l10n.repeaterInfo_buildId(_info.buildId!),
                   ),
                   _askCell(
                     l10n.repeaterInfo_lastReset,
@@ -666,6 +726,7 @@ class _RepeaterDeviceInfoScreenState extends State<RepeaterDeviceInfoScreen> {
               DetailCell(
                 l10n.settings_infoFirmware,
                 firmware,
+                sub: _basedOnText(l10n, firmware),
                 wide: true,
                 trailing: _copyButton(
                   firmware,
@@ -724,6 +785,7 @@ class _RepeaterDeviceInfoScreenState extends State<RepeaterDeviceInfoScreen> {
               l10n.settings_infoFirmware,
               _verCommand,
               firmware,
+              sub: _basedOnText(l10n, firmware),
               wide: true,
               trailing: firmware == null
                   ? null

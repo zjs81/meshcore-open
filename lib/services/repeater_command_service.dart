@@ -34,7 +34,10 @@ class RepeaterCommandService {
   static const int maxRetries = 5;
   static final RegExp _prefixPattern = RegExp(r'^[0-9A-Fa-f]{2}\|');
 
-  RepeaterCommandService(this._connector);
+  /// [prefixSeed] starts the `XX|` reply tags elsewhere, so a background
+  /// service doesn't share tags with a screen's own service.
+  RepeaterCommandService(this._connector, {int prefixSeed = 0})
+    : _prefixCounter = prefixSeed & 0xFF;
 
   /// Send a CLI command to a repeater with automatic retries
   /// Returns a future that completes when a response is received or after max retries.

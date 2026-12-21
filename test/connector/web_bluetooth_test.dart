@@ -33,7 +33,7 @@ final _tx = Guid(MeshCoreUuids.txCharacteristic);
 /// Behaves like flutter_blue_plus_web on current Chromium: the chooser returns
 /// the one radio the user picked, connect() waits for the browser and is
 /// cancelled by a disconnect, setNotifyValue() returns false, and a lost link
-/// raises no event; later GATT calls just fail.
+/// is reported as a disconnect; later GATT calls fail.
 final class _FakeWebBluetooth extends FlutterBluePlusPlatform {
   final _scan = StreamController<BmScanResponse>.broadcast();
   final _connection = StreamController<BmConnectionStateResponse>.broadcast();
@@ -57,6 +57,13 @@ final class _FakeWebBluetooth extends FlutterBluePlusPlatform {
 
   /// startNotifications() waits, as for a pairing prompt nobody answers.
   bool notifyHangs = false;
+
+  /// The next link drops as soon as it is up, before service discovery.
+  bool dropAfterConnect = false;
+
+  /// The next service discovery waits until a disconnect ends it.
+  bool discoverHangs = false;
+  Completer<void>? _pendingDiscovery;
   int startScanCalls = 0;
   int connectCalls = 0;
   int disconnectCalls = 0;
@@ -69,18 +76,22 @@ final class _FakeWebBluetooth extends FlutterBluePlusPlatform {
     chooserError = null;
     connectHangs = false;
     notifyHangs = false;
+    dropAfterConnect = false;
+    discoverHangs = false;
     connectError = null;
     notifyError = null;
     disconnectDelay = null;
     startScanCalls = connectCalls = disconnectCalls = notifyCalls = 0;
-    loseLink();
+    loseLink(reported: false);
   }
 
-  /// The radio goes out of range.
-  void loseLink() {
+  /// The radio goes out of range. Without [reported], before the plugin has
+  /// said so.
+  void loseLink({bool reported = true}) {
     linkUp = false;
     _radio?.dispose();
     _radio = null;
+    if (reported) _connection.add(_state(BmConnectionStateEnum.disconnected));
   }
 
   BmConnectionStateResponse _state(BmConnectionStateEnum state) =>
@@ -191,6 +202,10 @@ final class _FakeWebBluetooth extends FlutterBluePlusPlatform {
     );
     radio.frames.listen((frame) => _received.add(_data(_tx, frame)));
     _connection.add(_state(BmConnectionStateEnum.connected));
+    if (dropAfterConnect) {
+      dropAfterConnect = false;
+      loseLink();
+    }
     return true;
   }
 
@@ -208,12 +223,22 @@ final class _FakeWebBluetooth extends FlutterBluePlusPlatform {
       );
     }
     loseLink();
-    _connection.add(_state(BmConnectionStateEnum.disconnected));
+    final discovery = _pendingDiscovery;
+    _pendingDiscovery = null;
+    if (discovery != null && !discovery.isCompleted) {
+      discovery.completeError(
+        Exception('NetworkError: GATT Server is disconnected.'),
+      );
+    }
     return true;
   }
 
   @override
   Future<bool> discoverServices(BmDiscoverServicesRequest request) async {
+    if (discoverHangs) {
+      discoverHangs = false;
+      await (_pendingDiscovery = Completer<void>()).future;
+    }
     _services.add(
       BmDiscoverServicesResult(
         remoteId: _remoteId,
@@ -582,7 +607,7 @@ void main() {
     _fake
       ..loseLink()
       ..connectHangs = true;
-    // Noticed within 5 s, first attempt 1 s later, given up 15 s after that.
+    // First attempt 1 s later, given up 15 s after that.
     await _run(tester, const Duration(seconds: 22));
     expect(_fake.connectCalls, greaterThanOrEqualTo(2));
     expect(
@@ -646,7 +671,6 @@ void main() {
     _fake
       ..loseLink()
       ..connectError = Exception(_forgotten);
-    // Noticed within 5 s, first attempt 1 s later.
     await _run(tester, const Duration(seconds: 8));
     expect(_fake.connectCalls, 2);
     expect(_connector.state, MeshCoreConnectionState.disconnected);
@@ -712,24 +736,13 @@ void main() {
     expect(_connector.isAutoReconnectScheduled, isFalse);
   });
 
-  _webTest('a lost link is noticed and the radio reconnects without a tap', (
-    tester,
-  ) async {
+  _webTest('a lost link reported by the plugin ends the link and the radio '
+      'reconnects without a tap', (tester) async {
     await _connect(tester);
     expect(_fake.connectCalls, 1);
 
-    // The link check runs every 5 s and leaves a healthy link alone.
-    final notifyCalls = _fake.notifyCalls;
-    await _run(tester, const Duration(seconds: 12));
-    expect(_fake.notifyCalls, notifyCalls + 2);
-    expect(_connector.isConnected, isTrue);
-
     _fake.loseLink();
-    final noticed = tester.binding.clock.now().add(const Duration(seconds: 6));
-    while (_connector.isConnected &&
-        tester.binding.clock.now().isBefore(noticed)) {
-      await _run(tester, const Duration(milliseconds: 100));
-    }
+    await _run(tester, const Duration(milliseconds: 100));
     expect(_connector.state, MeshCoreConnectionState.disconnected);
     expect(_connector.isAutoReconnectScheduled, isTrue);
 
@@ -738,12 +751,39 @@ void main() {
     expect(_fake.connectCalls, 2);
   });
 
+  _webTest('a link that drops before service discovery is retried once', (
+    tester,
+  ) async {
+    _fake.dropAfterConnect = true;
+    await _connect(tester);
+    expect(_connector.isConnected, isTrue);
+    expect(_fake.connectCalls, 2);
+  });
+
+  _webTest('a disconnect during service discovery is not retried', (
+    tester,
+  ) async {
+    _fake.discoverHangs = true;
+    Object? error;
+    unawaited(
+      _connector
+          .connect(_device, displayName: 'MeshCore-HX01')
+          .catchError((Object e) => error = e),
+    );
+    await _run(tester, const Duration(milliseconds: 300));
+    unawaited(_connector.disconnect());
+    await _run(tester, const Duration(seconds: 3));
+    expect(error, isNotNull);
+    expect(_connector.state, MeshCoreConnectionState.disconnected);
+    expect(_fake.connectCalls, 1);
+  });
+
   _webTest('a write that fails on a lost link drops it at once', (
     tester,
   ) async {
     await _connect(tester);
 
-    _fake.loseLink();
+    _fake.loseLink(reported: false);
     await expectLater(
       _connector.sendFrame(buildGetBattAndStorageFrame()),
       throwsA(isA<FlutterBluePlusException>()),
