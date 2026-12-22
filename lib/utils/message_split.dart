@@ -20,21 +20,6 @@ const int dmMessagePartLimit = 156;
 
 const String _multipartControlPrefix = 'MR:';
 
-/// Prefix for the end-of-message beacon: `ME:<id>` (short form). The sender
-/// transmits it (verbatim, never rendered) immediately AFTER all parts of a
-/// multi-part message have finished sending, so the receiver knows the sender
-/// is done and may start requesting any missing parts — instead of racing a
-/// timer that can fire before the (often relayed/slow) parts have even arrived.
-const String _multipartEndPrefix = 'ME:';
-
-/// Prefix for the receiver's "are you done?" handshake: `MA:<id>` (short
-/// form). When the receiver's gap timer fires it sends MA instead of MR — it
-/// asks the sender whether the whole message has been transmitted yet. The
-/// sender replies with an `ME:<id>` beacon if it's finished (which kicks off
-/// the real part re-requests), or stays silent if it's still sending. No part
-/// requests are made until ME is seen.
-const String _multipartReadyPrefix = 'MA:';
-
 final RegExp _partSuffixRegex = RegExp(r' \[(\d+)/(\d+) #([0-9a-fA-F]{2})\]$');
 // Backward-compatible variant: legacy parts without a message id.
 final RegExp _partSuffixRegexNoId = RegExp(r' \[(\d+)/(\d+)\]$');
@@ -57,18 +42,11 @@ final RegExp _partSuffixRegexNoId = RegExp(r' \[(\d+)/(\d+)\]$');
 String stripPartSuffix(String text) =>
     text.replaceFirst(RegExp(r' \[(\d+)/(\d+)( #([0-9a-fA-F]{2}))?\]$'), '');
 
-/// Returns true if [text] looks like a hidden multi-part control message —
-/// either a re-request (`MR:<id>:<index>`) or an end-of-message beacon
-/// (`ME:<id>`). Both are verbatim (never SMAZ-encoded) and never rendered.
+/// Returns true if [text] looks like a hidden multi-part re-request
+/// (`MR:<id>:<index>`). Verbatim (never SMAZ-encoded) and never rendered.
 bool isMultipartControl(String text) {
   if (text.startsWith(_multipartControlPrefix)) {
     return _validControlBody(text); // MR:id:idx (3 parts)
-  }
-  if (text.startsWith(_multipartEndPrefix)) {
-    return _validEndBody(text); // ME:id (2 parts)
-  }
-  if (text.startsWith(_multipartReadyPrefix)) {
-    return _validEndBody(text); // MA:id (2 parts)
   }
   return false;
 }
@@ -83,30 +61,9 @@ bool _validControlBody(String text) {
       int.tryParse(idx) != null;
 }
 
-bool _validEndBody(String text) {
-  final parts = text.split(':');
-  if (parts.length != 2) return false;
-  final id = parts[1];
-  return id.length == 2 && int.tryParse(id, radix: 16) != null;
-}
-
 /// Builds the control message sent back to request a missing part.
 String buildPartRequest(String msgId, int missingIndex) =>
     '$_multipartControlPrefix$msgId:$missingIndex';
-
-/// Builds the end-of-message beacon `ME:<id>` the sender transmits after
-/// all parts of a multi-part message have been sent, prompting the receiver to
-/// start requesting any missing parts. Never rendered / never SMAZ-encoded
-/// (it matches [isMultipartControl]).
-String buildEndBeacon(String msgId) => '$_multipartEndPrefix$msgId';
-
-/// Builds the receiver's "are you done?" handshake `MA:<id>`. The receiver
-/// sends this (instead of MR) when its gap timer fires, to ask the sender
-/// whether the whole message has been transmitted. It never requests parts
-/// itself — the sender's `ME` reply is what kicks off the real part
-/// re-requests. Never rendered / never SMAZ-encoded (matches
-/// [isMultipartControl]).
-String buildReadyRequest(String msgId) => '$_multipartReadyPrefix$msgId';
 
 /// Generates a random single-byte message id as a 2-char lowercase hex string.
 String generateMessageId([Random? rng]) {

@@ -3,10 +3,6 @@ import 'dart:async';
 import 'package:meshcore_open/models/message.dart';
 import 'package:meshcore_open/utils/message_split.dart';
 
-/// Default no-op "are you done?" handshake used when a caller (e.g. unit
-/// tests) doesn't supply a real [MultiPartAssembler.sendReadyRequest].
-Future<void> _defaultSendReadyRequest(String senderPubKey, String msgId) async {}
-
 /// Buffers incoming multi-part messages and reassembles them once every part
 /// arrives, requests missing parts from the sender, and exposes a short-lived
 /// cache of recently sent parts so this device can honour re-requests.
@@ -54,18 +50,13 @@ class MultiPartAssembler {
   final Future<void> Function(String senderPubKey, String msgId, int index)
       sendPartRequest;
 
-  /// Sends the "are you done?" handshake `MA:<msgId>` to the sender (in
-  /// place of an MR) when the receiver's gap timer fires. The sender replies
-  /// with an `ME` beacon if it has finished, which then triggers the real
-  /// part re-requests. No part requests are made until ME is seen.
-  final Future<void> Function(String senderPubKey, String msgId) sendReadyRequest;
-
   /// How long to wait for a missing part before giving up and emitting a
   /// partial message (and firing a single re-request shortly after arrival).
-  /// Default is long (60s) so that on a slow/relayed mesh the sender's
-  /// `MCEND` beacon — which is queued right after the parts — arrives BEFORE
-  /// this timer fires, instead of us racing to request parts that are still
-  /// in flight.
+  /// The receiver already knows the total part count from each part's
+  /// ` [i/n #hh]` suffix, so no end-of-message beacon is needed: when this
+  /// timer fires the receiver simply starts requesting whatever is still
+  /// missing. Default is long (2 minutes) so on a slow/relayed mesh we don't
+  /// race to request parts that are still in flight.
   final Duration gapTimeout;
 
   /// How long to wait for a single re-requested part to arrive after its
@@ -73,22 +64,6 @@ class MultiPartAssembler {
   /// ACKed we do NOT re-send it (just wait for the part), so this is the
   /// patience window for a part that was requested but hasn't shown up yet.
   final Duration requestTimeout;
-
-  /// How long the receiver waits after the sender's end-of-message beacon
-  /// (`ME:<id>`) before requesting any still-missing parts. The beacon
-  /// means "I've finished sending", so once it's seen the receiver waits this
-  /// window (giving any in-flight parts time to land) and then requests only
-  /// the parts that are *genuinely* still missing. Long enough to cover slow
-  /// relayed delivery.
-  final Duration mcendWait;
-
-  /// How long the receiver waits after sending the "are you done?" handshake
-  /// (`MCRDY`) — and getting an ACK but NO `MCEND` reply — before sending the
-  /// handshake a SECOND and final time. If the second handshake also yields no
-  /// MCEND, the receiver falls back to requesting missing parts anyway (so a
-  /// non-beacon sender still works). This is effectively a 2-minute patience
-  /// window for a sender that is still transmitting when we first asked.
-  final Duration extraWait;
 
   /// How long an inbound buffer stays open (keyed by sender+msgId), measured
   /// from the first part's arrival. Late parts — including those fetched via
@@ -105,11 +80,8 @@ class MultiPartAssembler {
     required this.onComplete,
     required this.onPartial,
     required this.sendPartRequest,
-    this.sendReadyRequest = _defaultSendReadyRequest,
     this.gapTimeout = const Duration(minutes: 2),
     this.requestTimeout = const Duration(seconds: 90),
-    this.mcendWait = const Duration(seconds: 90),
-    this.extraWait = const Duration(minutes: 2),
     this.messageWindow = const Duration(minutes: 10),
     this.outboundTtl = const Duration(minutes: 10),
   });
@@ -122,11 +94,6 @@ class MultiPartAssembler {
   /// `msgId:index`. Prevents the same missing part from being requested twice
   /// (e.g. a gap timer firing while an earlier request is still outstanding).
   final Set<String> _inflightRequests = {};
-
-  /// (senderPubKey + ':' + msgId) keys for which the sender's `MCEND` beacon
-  /// has been seen. Stamped onto the buffer when the first part arrives, so a
-  /// beacon that precedes all parts still enables the MCEND-aware wait.
-  final Set<String> _mcendSeen = {};
 
   Timer? _sweepTimer;
 
@@ -161,13 +128,10 @@ class MultiPartAssembler {
     if (parsed == null) return false; // Not a part — caller handles normally.
 
     final key = _key(message.senderKeyHex, parsed.msgId);
-    final buffer = _inbound.putIfAbsent(key, () {
-      final b = _InboundBuffer(template: message, total: parsed.total);
-      // If the sender's MCEND beacon was seen before this first part
-      // arrived, record it so the MCEND-aware wait applies.
-      if (_mcendSeen.contains(key)) b.mcendReceivedAt = DateTime.now();
-      return b;
-    });
+    final buffer = _inbound.putIfAbsent(
+      key,
+      () => _InboundBuffer(template: message, total: parsed.total),
+    );
 
     // Reject parts that arrive outside the message window of the FIRST part.
     // This prevents a stale/duplicated part from a *previous* logical message
@@ -274,9 +238,8 @@ class MultiPartAssembler {
         _partStatuses(buffer, parsed.total));
     buffer.partialEmitted = true;
 
-    // Arm the re-request pump. If the sender's MCEND beacon has already
-    // arrived we wait [mcendWait]; otherwise [gapTimeout] — the blind grace
-    // period for a sender that doesn't emit beacons.
+    // Arm the re-request pump: after [gapTimeout] whatever is still missing
+    // is requested directly (the receiver knows the total from the suffix).
     _startRequesting(message.senderKeyHex, parsed.msgId, parsed.total);
     _ensureSweep();
     return true; // consumed; completion handled above / on late arrival
@@ -305,8 +268,7 @@ class MultiPartAssembler {
   }
 
   /// True if we still have the parts for [msgId] cached — i.e. we sent this
-  /// multi-part message and can confirm completion to a receiver's MCRDY
-  /// handshake (by replying with an MCEND beacon).
+  /// multi-part message and can honour a receiver's `MR` re-request.
   bool hasOutbound(String msgId) => _outbound.containsKey(msgId);
 
   /// Serial re-request driver. Requests the lowest missing part (one MCREQ in
@@ -487,89 +449,15 @@ class MultiPartAssembler {
     return true;
   }
 
-  /// Handles the sender's end-of-message beacon (`ME:<id>`). This is the
-  /// authoritative "I've finished sending" signal: the receiver now starts the
-  /// REAL part re-request process (serial, ack-gated MCREQ for whatever is
-  /// still missing). Until MCEND is seen the receiver only sends the MCRDY
-  /// handshake — it never requests parts.
-  ///
-  /// If the beacon arrives before any part (the receiver missed them all), we
-  /// just record that the beacon was seen; [handleInbound] will stamp the
-  /// buffer when the first part eventually arrives.
-  void handleEndBeacon(String senderPubKey, String msgId) {
-    final key = _key(senderPubKey, msgId);
-    _mcendSeen.add(key);
-    final buffer = _inbound[key];
-    if (buffer == null) return; // first part not seen yet
-    if (buffer.mcendReceivedAt != null) return; // already handling
-    buffer.mcendReceivedAt = DateTime.now();
-    if (buffer.complete) return;
-    // Cancel any pending handshake timer; the real work starts now.
-    buffer.timer?.cancel();
-    _pumpRequestQueue(senderPubKey, msgId, buffer.total);
-  }
-
-  /// Gap-timer entry point. Per design: the gap timer does NOT request parts —
-  /// it sends the "are you done?" handshake (MCRDY) and waits for an MCEND
-  /// reply. Only once MCEND is seen do we begin requesting missing parts.
+  /// Gap-timer entry point: whatever is still missing after [gapTimeout] is
+  /// requested directly via the serial MCREQ queue. No handshake needed — the
+  /// receiver knows the total part count from each part's suffix, so a gap
+  /// alone is enough to know a re-request is warranted.
   void _startRequesting(String senderPubKey, String msgId, int total) {
     final buffer = _inbound[_key(senderPubKey, msgId)];
-    if (buffer == null) return;
-    buffer.timer?.cancel();
-    if (buffer.mcendReceivedAt != null) {
-      // MCEND already seen (e.g. beacon arrived before the first part): start
-      // the real part re-request process now.
-      _startPartRequests(senderPubKey, msgId, total);
-      return;
-    }
-    buffer.timer = Timer(gapTimeout, () {
-      _sendHandshake(senderPubKey, msgId, total);
-    });
-  }
-  /// Sends the MCRDY handshake once (the first time) or, if we already sent it
-  /// once and got an ACK but no MCEND, sends it a SECOND and final time after
-  /// [extraWait]. If even the second handshake yields no MCEND, the receiver
-  /// STOPS — it never falls back to requesting parts on its own. A missing
-  /// part can only be requested after the sender's MCEND beacon is seen; if
-  /// the sender never sends one, the message is left incomplete rather than
-  /// guessing.
-  void _sendHandshake(String senderPubKey, String msgId, int total) {
-    final key = _key(senderPubKey, msgId);
-    final buffer = _inbound[key];
-    if (buffer == null || buffer.mcendReceivedAt != null) return;
-
-    if (buffer.handshakeCount == 0) {
-      // First handshake. Send MCRDY; on ACK, wait [extraWait] then send once
-      // more (the sender may still have been transmitting). On send failure we
-      // simply give up — no part requests are made without an MCEND.
-      buffer.handshakeCount = 1;
-      unawaited(
-        sendReadyRequest(senderPubKey, msgId).then((_) {
-          // ACK received. Schedule the second (and final) handshake.
-          buffer.timer?.cancel();
-          buffer.timer = Timer(extraWait, () {
-            _sendHandshake(senderPubKey, msgId, total);
-          });
-        }),
-      );
-    } else {
-      // Second (final) handshake. Whether or not it is ACKed, and whether or
-      // not MCEND arrives, the receiver does NOT request parts on its own.
-      buffer.handshakeCount = 2;
-      unawaited(sendReadyRequest(senderPubKey, msgId));
-    }
-  }
-
-  /// Begins the real part re-request process (the serial, ack-gated MCREQ
-  /// queue). Used once MCEND is seen, or as a fallback when handshakes fail /
-  /// bring no MCEND.
-  void _startPartRequests(String senderPubKey, String msgId, int total) {
-    final buffer = _inbound[_key(senderPubKey, msgId)];
     if (buffer == null || buffer.complete) return;
-    buffer.mcendReceivedAt ??= DateTime.now();
-    // Small affordance so any last in-flight parts land before we re-request.
     buffer.timer?.cancel();
-    buffer.timer = Timer(mcendWait, () {
+    buffer.timer = Timer(gapTimeout, () {
       _pumpRequestQueue(senderPubKey, msgId, total);
     });
   }
@@ -615,18 +503,6 @@ class _InboundBuffer {
   /// always) arrive. Only if the part never shows up within [requestTimeout]
   /// do we clear this flag and allow exactly one retry.
   final Set<int> ackedRequestIndices = {};
-
-  /// When the sender's `ME:<id>` beacon arrived (the sender finished
-  /// sending). Until then the receiver only sends the "are you done?"
-  /// handshake (MCRDY); it does NOT request missing parts. After the beacon
-  /// the receiver starts the real (serial, ack-gated) MCREQ process.
-  DateTime? mcendReceivedAt;
-
-  /// How many times the receiver has sent the MCRDY handshake for this
-  /// message. 0 = not yet; 1 = first handshake sent (ACKed, no MCEND yet);
-  /// >=2 = second/final handshake sent. Used to enforce the "send it once,
-  /// wait, send once more, then give up and request parts anyway" rule.
-  int handshakeCount = 0;
 
   /// True once every part has arrived. The buffer is KEPT after completion
   /// (not removed) so a late duplicate part (the sender re-transmits when it

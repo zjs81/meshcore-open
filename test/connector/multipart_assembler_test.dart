@@ -113,13 +113,9 @@ void main() {
       final partial = partials.last;
       expect(partial.$3, 2); // 2 of 3 received
       expect(partial.$4, 3);
-      // The gap timer sends a handshake (not an MCREQ). The real re-request
-      // fires only after the sender's MCEND beacon — simulate that reply.
+      // The gap timer drives re-requests directly (no handshake needed —
+      // the receiver knows the total from the suffix).
       await Future<void>.delayed(const Duration(milliseconds: 80));
-      expect(requests, isEmpty,
-          reason: 'no MCREQ until MCEND beacon seen');
-      asm.handleEndBeacon(senderHex, 'a1');
-      await Future<void>.delayed(const Duration(milliseconds: 30));
       expect(requests, contains((senderHex, 'a1', 2)));
 
       // Late arrival of part 2 -> now complete.
@@ -156,16 +152,13 @@ void main() {
       asm.handleInbound(_part('one [1/4 #b3]'));
       asm.handleInbound(_part('two [2/4 #b3]')); // 3 and 4 missing
 
-      // Wait for the gap timer to emit the partial. The gap timer sends a
-      // handshake, not an MCREQ — simulate the sender's MCEND reply to start
-      // the real (serial) re-request process.
-      await Future<void>.delayed(const Duration(milliseconds: 60));
+      // Wait for the gap timer to emit the partial and start the real
+      // (serial) re-request process directly.
+      await Future<void>.delayed(const Duration(milliseconds: 80));
       expect(partials, isNotEmpty);
       final partial = partials.last;
       expect(partial.$3, 2); // 2 of 4 received
       expect(partial.$4, 4);
-      asm.handleEndBeacon(senderHex, 'b3');
-      await Future<void>.delayed(const Duration(milliseconds: 20));
       // Only the lowest missing part (3) is re-requested first — serial, not
       // all at once.
       expect(requests, [(senderHex, 'b3', 3)]);
@@ -287,12 +280,8 @@ void main() {
       asm.handleInbound(_part('first [1/3 #a1]'));
       asm.handleInbound(_part('third [3/3 #a1]')); // part 2 missing
 
-      // The gap timer sends a handshake; the real MCREQ fires only after the
-      // sender's MCEND beacon. Simulate that reply, then assert.
+      // The gap timer fires the MCREQ directly.
       await Future<void>.delayed(const Duration(milliseconds: 80));
-      expect(requests, isEmpty, reason: 'no MCREQ until MCEND beacon seen');
-      asm.handleEndBeacon(senderHex, 'a1');
-      await Future<void>.delayed(const Duration(milliseconds: 30));
       // Exactly one MCREQ for the missing part 2.
       expect(requests, [(senderHex, 'a1', 2)]);
       asm.dispose();
@@ -320,16 +309,12 @@ void main() {
       asm.handleInbound(_part('first [1/3 #a1]'));
       asm.handleInbound(_part('third [3/3 #a1]')); // part 2 missing
 
-      // The gap timer sends a handshake. Simulate the sender's MCEND reply to
-      // start the real (serial, ack-gated) re-request; the MCREQ then fires.
+      // The gap timer fires the MCREQ directly.
       await Future<void>.delayed(const Duration(milliseconds: 80));
-      expect(requests.where((r) => r.$3 == 2), hasLength(0));
-      asm.handleEndBeacon(senderHex, 'a1');
-      await Future<void>.delayed(const Duration(milliseconds: 30));
       expect(requests.where((r) => r.$3 == 2), hasLength(1));
 
-      // Still before requestTimeout fires (mcendWait 10ms + 120ms timeout):
-      // still only one MCREQ for part 2 — the duplicate-trigger loop is gone.
+      // Still before requestTimeout fires (120ms timeout): still only one
+      // MCREQ for part 2 — the duplicate-trigger loop is gone.
       await Future<void>.delayed(const Duration(milliseconds: 50));
       expect(requests.where((r) => r.$3 == 2), hasLength(1));
 
@@ -541,16 +526,15 @@ void main() {
       }
     });
 
-    test('end-of-message beacon makes the receiver request immediately (no '
-        'gap-timeout race)', () async {
-      // Before MCEND, the receiver waits [gapTimeout] before requesting. With
-      // the beacon the sender says "I'm done" and the receiver starts within
-      // [mcendWait] instead — robust against parts still in flight.
+    test('gap timer fires the MCREQ directly for still-missing parts',
+        () async {
+      // The receiver knows the total part count from each part's ` [i/n #hh]`
+      // suffix, so no end-of-message beacon is needed: after [gapTimeout]
+      // whatever is still missing is requested right away.
       final requests = <(String, String, int)>[];
       late MultiPartAssembler asm;
       asm = MultiPartAssembler(
-        gapTimeout: const Duration(milliseconds: 500),
-        mcendWait: const Duration(milliseconds: 20),
+        gapTimeout: const Duration(milliseconds: 40),
         requestTimeout: const Duration(milliseconds: 2000),
         messageWindow: const Duration(minutes: 10),
         onComplete: (_, __, ___) {},
@@ -559,51 +543,20 @@ void main() {
             requests.add((sender, id, idx)),
       );
 
-      final senderHex = _part('x').senderKeyHex;
-      // Receiver gets part 1 of 3, then the sender's MCEND beacon, but part 2
-      // and 3 are still missing (slow/relayed).
+      // Receiver gets part 1 of 3; parts 2 and 3 are still missing
+      // (slow/relayed).
       asm.handleInbound(_part('first [1/3 #b7]'));
-      asm.handleEndBeacon(senderHex, 'b7');
 
-      // Well before gapTimeout (500ms) but after mcendWait (20ms): the beacon
-      // must have triggered the request for the first missing part.
+      // After gapTimeout (40ms) the request for the first missing part fires.
       await Future<void>.delayed(const Duration(milliseconds: 120));
       expect(requests.where((r) => r.$3 == 2).isNotEmpty, isTrue,
-          reason: 'MCEND should trigger a request without waiting for gapTimeout');
+          reason: 'gap timer should trigger a request for the missing part');
       // Serial: only the lowest missing part (2) is requested first. Deliver
       // it and the queue should advance to request part 3.
       asm.handleInbound(_part('second [2/3 #b7]'));
       await Future<void>.delayed(const Duration(milliseconds: 120));
       expect(requests.where((r) => r.$3 == 3).isNotEmpty, isTrue,
           reason: 'after part 2 arrives the serial queue should request part 3');
-      asm.dispose();
-    });
-
-    test('beacon arriving before any part still enables MCEND-aware wait',
-        () async {
-      // Receiver missed every part but saw the beacon first; when the first
-      // part arrives the buffer must already be flagged so the request pump
-      // uses mcendWait rather than the longer gapTimeout.
-      final requests = <(String, String, int)>[];
-      late MultiPartAssembler asm;
-      asm = MultiPartAssembler(
-        gapTimeout: const Duration(milliseconds: 500),
-        mcendWait: const Duration(milliseconds: 20),
-        requestTimeout: const Duration(milliseconds: 2000),
-        messageWindow: const Duration(minutes: 10),
-        onComplete: (_, __, ___) {},
-        onPartial: (_, __, ___, ____, _____) {},
-        sendPartRequest: (sender, id, idx) async =>
-            requests.add((sender, id, idx)),
-      );
-      final senderHex = _part('x').senderKeyHex;
-      asm.handleEndBeacon(senderHex, 'c3'); // beacon before any part
-      asm.handleInbound(_part('first [1/3 #c3]')); // first part arrives later
-
-      // Within mcendWait (20ms) + margin, the request should already be fired
-      // (not waiting the full 500ms gapTimeout).
-      await Future<void>.delayed(const Duration(milliseconds: 80));
-      expect(requests.where((r) => r.$3 == 2).isNotEmpty, isTrue);
       asm.dispose();
     });
 
@@ -617,7 +570,6 @@ void main() {
       late MultiPartAssembler asm;
       asm = MultiPartAssembler(
         gapTimeout: const Duration(milliseconds: 30),
-        mcendWait: const Duration(milliseconds: 10),
         requestTimeout: const Duration(milliseconds: 2000),
         messageWindow: const Duration(minutes: 10),
         onComplete: (_, __, ___) {},
@@ -626,12 +578,10 @@ void main() {
         sendPartRequest: (sender, id, idx) async =>
             requests.add((sender, id, idx)),
       );
-      final senderHex = _part('x').senderKeyHex;
       asm.handleInbound(_part('first [1/3 #d4]'));
-      asm.handleEndBeacon(senderHex, 'd4');
 
-      // The single MCREQ fires after mcendWait.
-      await Future<void>.delayed(const Duration(milliseconds: 60));
+      // The single MCREQ fires after the gap timeout.
+      await Future<void>.delayed(const Duration(milliseconds: 80));
       final forPart2 = requests.where((r) => r.$3 == 2).toList();
       expect(forPart2, hasLength(1),
           reason: 'MCREQ for part 2 should be sent exactly once');
@@ -644,61 +594,24 @@ void main() {
       asm.dispose();
     });
 
-    test('gap timer sends the MCRDY handshake, NOT an MCREQ', () async {
-      // Per design: until MCEND is seen, the receiver must never request
-      // parts. The gap timer fires the "are you done?" handshake instead.
-      final handshakes = <String>[];
+    test('gap timer sends an MCREQ directly (no handshake round-trip)',
+        () async {
+      // Without the ME/MA handshake, the gap timer requests missing parts
+      // itself — one MCREQ for the lowest missing index.
       final partReqs = <(String, String, int)>[];
       late MultiPartAssembler asm;
       asm = MultiPartAssembler(
         gapTimeout: const Duration(milliseconds: 30),
-        extraWait: const Duration(milliseconds: 20),
-        mcendWait: const Duration(milliseconds: 10),
         requestTimeout: const Duration(milliseconds: 2000),
         messageWindow: const Duration(minutes: 10),
         onComplete: (_, __, ___) {},
         onPartial: (_, __, ___, ____, _____) {},
         sendPartRequest: (s, id, i) async => partReqs.add((s, id, i)),
-        sendReadyRequest: (s, id) async => handshakes.add(id),
       );
       asm.handleInbound(_part('first [1/3 #e1]'));
-      // Gap timer fires handshake #1 at 30ms. Before extraWait (20ms) elapses
-      // and the second/fallback handshake runs, NO part request may have been
-      // sent — the gap timer's job is only the handshake.
-      await Future<void>.delayed(const Duration(milliseconds: 42));
-      expect(handshakes, isNotEmpty,
-          reason: 'gap timer must send the MCRDY handshake');
-      expect(partReqs, isEmpty,
-          reason: 'gap timer must NOT send an MCREQ directly');
-      asm.dispose();
-    });
-
-    test('handshake ACKed with no MCEND -> wait extraWait -> second handshake, '
-        'then STOP (no part requests)', () async {
-      // Receiver sends handshake (1). Sender ACKs but sends no MCEND (still
-      // sending). Receiver waits [extraWait] then sends the handshake once
-      // more (final). After that, with no MCEND, the receiver must NOT request
-      // any parts on its own — the message is left incomplete.
-      final handshakes = <String>[];
-      final partReqs = <(String, String, int)>[];
-      late MultiPartAssembler asm;
-      asm = MultiPartAssembler(
-        gapTimeout: const Duration(milliseconds: 20),
-        extraWait: const Duration(milliseconds: 30),
-        mcendWait: const Duration(milliseconds: 10),
-        requestTimeout: const Duration(milliseconds: 2000),
-        messageWindow: const Duration(minutes: 10),
-        onComplete: (_, __, ___) {},
-        onPartial: (_, __, ___, ____, _____) {},
-        sendPartRequest: (s, id, i) async => partReqs.add((s, id, i)),
-        sendReadyRequest: (s, id) async => handshakes.add(id),
-      );
-      asm.handleInbound(_part('first [1/3 #e2]'));
-      await Future<void>.delayed(const Duration(milliseconds: 120));
-      expect(handshakes, hasLength(2),
-          reason: 'should send the handshake twice (once, then final)');
-      expect(partReqs, isEmpty,
-          reason: 'with no MCEND, the receiver must NOT request parts');
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      expect(partReqs, hasLength(1),
+          reason: 'gap timer must fire an MCREQ for the missing part');
       asm.dispose();
     });
 
@@ -711,23 +624,17 @@ void main() {
       late MultiPartAssembler asm;
       asm = MultiPartAssembler(
         gapTimeout: const Duration(milliseconds: 20),
-        mcendWait: const Duration(milliseconds: 10),
         requestTimeout: const Duration(milliseconds: 2000),
         messageWindow: const Duration(minutes: 10),
         onComplete: (tpl, body, statuses) => statusesSeen.add(statuses),
         onPartial: (tpl, body, recv, total, statuses) =>
             statusesSeen.add(statuses),
         sendPartRequest: (s, id, i) async {},
-        sendReadyRequest: (s, id) async {},
       );
-      final senderHex = _part('x').senderKeyHex;
-      // Part 1 of 3 arrives; parts 2 and 3 are still missing.
+      // Part 1 of 3 arrives; parts 2 and 3 are still missing. Once the gap
+      // timer fires, part 2 gets an MCREQ (marked rerequested in flight).
       asm.handleInbound(_part('first [1/3 #f1]'));
-      await Future<void>.delayed(const Duration(milliseconds: 5));
-      // Simulate MCEND so the re-request process starts (part 2 gets an MCREQ
-      // -> marked rerequested while it's in flight).
-      asm.handleEndBeacon(senderHex, 'f1');
-      await Future<void>.delayed(const Duration(milliseconds: 30));
+      await Future<void>.delayed(const Duration(milliseconds: 60));
       // The latest status vector should show part 1 delivered, parts 2 & 3 NOT
       // delivered (one of them amber rerequested, the other pending).
       final latest = statusesSeen.last;
@@ -741,30 +648,5 @@ void main() {
       asm.dispose();
     });
 
-    test('sender replies to MCRDY with MCEND -> part requests start', () async {
-      final handshakes = <String>[];
-      final partReqs = <(String, String, int)>[];
-      late MultiPartAssembler asm;
-      asm = MultiPartAssembler(
-        gapTimeout: const Duration(milliseconds: 20),
-        extraWait: const Duration(milliseconds: 50),
-        mcendWait: const Duration(milliseconds: 10),
-        requestTimeout: const Duration(milliseconds: 2000),
-        messageWindow: const Duration(minutes: 10),
-        onComplete: (_, __, ___) {},
-        onPartial: (_, __, ___, ____, _____) {},
-        sendPartRequest: (s, id, i) async => partReqs.add((s, id, i)),
-        sendReadyRequest: (s, id) async => handshakes.add(id),
-      );
-      final senderHex = _part('x').senderKeyHex;
-      asm.handleInbound(_part('first [1/3 #e3]'));
-      await Future<void>.delayed(const Duration(milliseconds: 40));
-      asm.handleEndBeacon(senderHex, 'e3');
-      await Future<void>.delayed(const Duration(milliseconds: 40));
-      expect(partReqs.where((r) => r.$3 == 2).isNotEmpty, isTrue,
-          reason: 'MCEND reply must kick off the part re-request process');
-      expect(handshakes, hasLength(1));
-      asm.dispose();
-    });
   });
 }

@@ -80,14 +80,6 @@ void main() {
     test('buildPartRequest formats correctly', () {
       expect(buildPartRequest('a1', 2), 'MR:a1:2');
     });
-    test('buildEndBeacon formats and is a hidden control message', () {
-      expect(buildEndBeacon('a1'), 'ME:a1');
-      expect(isMultipartControl(buildEndBeacon('a1')), isTrue);
-    });
-    test('buildReadyRequest formats and is a hidden control message', () {
-      expect(buildReadyRequest('a1'), 'MA:a1');
-      expect(isMultipartControl(buildReadyRequest('a1')), isTrue);
-    });
     test('generateMessageId is 2 lowercase hex chars', () {
       final id = generateMessageId();
       expect(id.length, 2);

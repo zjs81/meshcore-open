@@ -2548,12 +2548,6 @@ class MeshCoreConnector extends ChangeNotifier {
           await sendMessage(contact, buildPartRequest(msgId, index));
         }
       },
-      sendReadyRequest: (senderPubKey, msgId) async {
-        final contact = _contactByPubKeyHex(senderPubKey);
-        if (contact != null) {
-          await sendMessage(contact, buildReadyRequest(msgId));
-        }
-      },
     );
     _pathHistoryService = pathHistoryService;
     _appSettingsService = appSettingsService;
@@ -5583,10 +5577,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
     if (_retryService != null) {
       // Enqueue each chunk through the SAME serialized, ack-gated, retrying
-      // queue used for normal messages. `await` the future for each part so
-      // the MCEND beacon below is only sent AFTER every part has actually been
-      // transmitted — never while parts are still in flight (which would make
-      // the receiver race to request parts that haven't been sent yet).
+      // queue used for normal messages.
       for (var i = 0; i < parts.length; i++) {
         await _retryService!.sendMessageWithRetry(
           contact: contact,
@@ -5598,12 +5589,6 @@ class MeshCoreConnector extends ChangeNotifier {
           partIndex: i,
         );
       }
-      // End-of-message beacon: tells the receiver "I'm done sending" so it can
-      // start requesting any missing parts at its leisure (robust against the
-      // sender taking a long time to relay/send the parts). Sent through the
-      // same queue (after the parts) so ordering is preserved; it is hidden
-      // and bypasses SMAZ like the MCREQ control message.
-      await _sendHiddenControl(contact, buildEndBeacon(split.msgId));
     } else {
       // Fallback (retry service not initialised): send sequentially with a
       // small gap so the firmware can keep up. No retry/ACK tracking.
@@ -5621,13 +5606,12 @@ class MeshCoreConnector extends ChangeNotifier {
         }
         await Future<void>.delayed(const Duration(milliseconds: 30));
       }
-      await _sendHiddenControl(contact, buildEndBeacon(split.msgId));
     }
   }
 
-  /// Sends a hidden, never-rendered control message (`MR:...` / `ME:...` / `MA:...`)
-  /// to [contact] verbatim (SMAZ-bypassed). Used for the multi-part re-request
-  /// beacon and the end-of-message beacon. Does NOT create a chat bubble.
+  /// Sends a hidden, never-rendered control message (`MR:...`) to [contact]
+  /// verbatim (SMAZ-bypassed). Used for the multi-part part re-request.
+  /// Does NOT create a chat bubble.
   Future<void> _sendHiddenControl(Contact contact, String controlText) async {
     if (!isConnected) return;
     final outboundText = prepareContactOutboundText(contact, controlText);
@@ -8937,30 +8921,6 @@ class MeshCoreConnector extends ChangeNotifier {
       if (isMultipartControl(message.text)) {
         if (message.text.startsWith('MR:')) {
           _handlePartRequest(message);
-        } else if (message.text.startsWith('MA:')) {
-          // Receiver asks "are you done sending this message?". If we still
-          // have the parts cached (i.e. we sent them), reply with the ME
-          // beacon so the receiver starts requesting missing parts. If we no
-          // longer have them cached, ignore — we've already finished (or the
-          // message expired) and the receiver's second handshake will time out.
-          final parts = message.text.split(':');
-          if (parts.length == 2 && parts[1].length == 2) {
-            final msgId = parts[1];
-            if (_partAssembler.hasOutbound(msgId)) {
-              final contact = _contactByPubKeyHex(message.senderKeyHex);
-              if (contact != null) {
-                unawaited(_sendHiddenControl(contact, buildEndBeacon(msgId)));
-              }
-            }
-          }
-        } else {
-          // End-of-message beacon (ME:<id>): the sender finished sending all
-          // parts. Tell the assembler it may now start requesting missing parts
-          // (robust against parts still in flight on a slow/relayed mesh).
-          final parts = message.text.split(':');
-          if (parts.length == 2 && parts[1].length == 2) {
-            _partAssembler.handleEndBeacon(message.senderKeyHex, parts[1]);
-          }
         }
         return;
       }
