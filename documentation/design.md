@@ -276,6 +276,8 @@ What the code does:
 | Dialog | `showDialog` + `AlertDialog` | Confirming an action, a short input (one to three fields) outside settings, a short message | Disconnect (`showDisconnectDialog`), clear (`showConfirmClearDialog`), unsaved changes, rename point |
 | Page | `Navigator.push(MaterialPageRoute(...))` | Every settings entry, and anything with sections, many fields, its own save, or that the user stays in | App Settings, Node Name, Radio Settings, Location, Contact Settings, Privacy, About, Repeater Settings, Themes, Theme editor, Message Filter, Region management |
 
+Page transitions come from the theme: iOS slides pages in and lets the user swipe back from the left edge (`CupertinoPageTransitionsBuilder`); every other platform, and the web on any device, uses `FadeForwardsPageTransitionsBuilder`. Push `MaterialPageRoute`, not `PageRouteBuilder`, which has no swipe back. `buildQuickSwitchRoute` (Contacts/Channels/Map) is the exception. `PopScope(canPop: false)` also turns the swipe off. A drawing surface that reaches the left edge claims its touches, as the MCOimg editor canvas does.
+
 Rules for new UI:
 
 1. **Settings → page.** A row in Settings, App Settings or a repeater screen that opens settings opens a page, even for a single field. See [Settings pages](#settings-pages).
