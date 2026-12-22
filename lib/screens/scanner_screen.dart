@@ -6,6 +6,7 @@ import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
+import '../helpers/radio_name.dart';
 import '../l10n/l10n.dart';
 import '../services/linux_ble_error_classifier.dart';
 import '../utils/app_logger.dart';
@@ -263,13 +264,15 @@ class _ScannerScreenState extends State<ScannerScreen> {
       itemBuilder: (context, index) {
         final result = connector.scanResults[index];
         final deviceId = result.device.remoteId.toString();
-        final name = result.device.platformName.isNotEmpty
-            ? result.device.platformName
-            : result.advertisementData.advName;
+        final (:name, :advertised) = scannedRadioName(
+          result,
+          connector.lastRadio,
+        );
         return ListEntrance(
           index: index,
           child: DeviceTile(
             name: name.isNotEmpty ? name : context.l10n.common_unknownDevice,
+            advertisedName: advertised,
             // Web Bluetooth gives an opaque per-site id and no signal reading.
             id: PlatformInfo.isWeb ? null : deviceId,
             icon: Icons.router,
@@ -291,9 +294,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
     MeshCoreConnector connector,
     ScanResult result,
   ) async {
-    final name = result.device.platformName.isNotEmpty
-        ? result.device.platformName
-        : result.advertisementData.advName;
+    final name = scannedRadioName(result, connector.lastRadio).name;
     setState(() {
       _connectingDeviceId = result.device.remoteId.toString();
     });
