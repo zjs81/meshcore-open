@@ -54,7 +54,7 @@ void main() {
       // The splitter breaks on word boundaries, so re-joining with '\n\n'
       // (as the app does) should preserve all words in order once whitespace
       // is normalized.
-      final norm = (String s) =>
+      String norm(String s) =>
           s.replaceAll('\n\n', ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
       expect(norm(reassembled), norm(original));
     });

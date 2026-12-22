@@ -5609,30 +5609,6 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
-  /// Sends a hidden, never-rendered control message (`MR:...`) to [contact]
-  /// verbatim (SMAZ-bypassed). Used for the multi-part part re-request.
-  /// Does NOT create a chat bubble.
-  Future<void> _sendHiddenControl(Contact contact, String controlText) async {
-    if (!isConnected) return;
-    final outboundText = prepareContactOutboundText(contact, controlText);
-    if (_retryService != null) {
-      // Routed through the retry queue so it follows the parts and gets acked,
-      // but with an internal-only text so the connector's inbound handler drops
-      // it (it matches isMultipartControl) and it never becomes a bubble.
-      await _retryService!.sendMessageWithRetry(
-        contact: contact,
-        text: controlText,
-        originalText: null,
-        translatedLanguageCode: null,
-        translationModelId: null,
-      );
-    } else {
-      await sendFrame(
-        buildSendTextMsgFrame(contact.publicKey, outboundText, attempt: 0),
-      );
-    }
-  }
-
   /// Maps a single-message [MessageStatus] (as reported by the retry/ACK
   /// pipeline) to the corresponding [PartStatus] for the parent's row.
   PartStatus _partStatusFromMessageStatus(MessageStatus status) {

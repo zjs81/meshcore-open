@@ -26,8 +26,8 @@ void main() {
       asm = MultiPartAssembler(
         gapTimeout: const Duration(milliseconds: 50),
         onComplete: (tpl, body, _) => completer.complete((tpl, body)),
-        onPartial: (_, __, ___, ____, _____) {},
-        sendPartRequest: (_, __, ___) async {},
+        onPartial: (_, _, _, _, _) {},
+        sendPartRequest: (_, _, _) async {},
       );
 
       // Parts arrive out of order: 1, 3, 2.
@@ -43,9 +43,9 @@ void main() {
 
     test('different msgIds are not merged together', () {
       final asm = MultiPartAssembler(
-        onComplete: (_, __, ___) {},
-        onPartial: (_, __, ___, ____, _____) {},
-        sendPartRequest: (_, __, ___) async {},
+        onComplete: (_, _, _) {},
+        onPartial: (_, _, _, _, _) {},
+        sendPartRequest: (_, _, _) async {},
       );
       expect(asm.handleInbound(_part('a one [1/2 #a1]')), isTrue);
       expect(asm.handleInbound(_part('b one [1/2 #b2]')), isTrue);
@@ -55,9 +55,9 @@ void main() {
 
     test('non-part message is not consumed', () {
       final asm = MultiPartAssembler(
-        onComplete: (_, __, ___) {},
-        onPartial: (_, __, ___, ____, _____) {},
-        sendPartRequest: (_, __, ___) async {},
+        onComplete: (_, _, _) {},
+        onPartial: (_, _, _, _, _) {},
+        sendPartRequest: (_, _, _) async {},
       );
       expect(asm.handleInbound(_part('just chatting')), isFalse);
       asm.dispose();
@@ -70,7 +70,7 @@ void main() {
       asm = MultiPartAssembler(
         gapTimeout: const Duration(milliseconds: 200),
         onComplete: (tpl, body, _) => completeCompleter.complete((tpl, body)),
-        onPartial: (_, __, ___, ____, _____) {},
+        onPartial: (_, _, _, _, _) {},
         sendPartRequest: (sender, id, idx) async =>
             requests.add((sender, id, idx)),
       );
@@ -189,10 +189,10 @@ void main() {
       asm = MultiPartAssembler(
         gapTimeout: const Duration(milliseconds: 30),
         messageWindow: const Duration(minutes: 10),
-        onComplete: (_, __, ___) {},
+        onComplete: (_, _, _) {},
         onPartial: (tpl, body, recv, total, statuses) =>
             partials.add((tpl, body, recv, total)),
-        sendPartRequest: (_, __, ___) async {},
+        sendPartRequest: (_, _, _) async {},
       );
 
       asm.handleInbound(_part('one [1/4 #d5]'));
@@ -219,9 +219,9 @@ void main() {
       final asm = MultiPartAssembler(
         gapTimeout: const Duration(milliseconds: 10),
         messageWindow: const Duration(milliseconds: 5),
-        onComplete: (_, __, ___) {},
-        onPartial: (_, __, ___, ____, _____) {},
-        sendPartRequest: (_, __, ___) async {},
+        onComplete: (_, _, _) {},
+        onPartial: (_, _, _, _, _) {},
+        sendPartRequest: (_, _, _) async {},
       );
       // First part opens the buffer; its `created` timestamp is now.
       asm.handleInbound(_part('one [1/2 #c4]'));
@@ -242,7 +242,7 @@ void main() {
       asm = MultiPartAssembler(
         gapTimeout: const Duration(milliseconds: 200),
         onComplete: (tpl, body, _) => completeCompleter.complete((tpl, body)),
-        onPartial: (_, __, ___, ____, _____) {},
+        onPartial: (_, _, _, _, _) {},
         sendPartRequest: (sender, id, idx) async =>
             requests.add((sender, id, idx)),
       );
@@ -270,8 +270,8 @@ void main() {
       late MultiPartAssembler asm;
       asm = MultiPartAssembler(
         gapTimeout: const Duration(milliseconds: 30),
-        onComplete: (_, __, ___) {},
-        onPartial: (_, __, ___, ____, _____) {},
+        onComplete: (_, _, _) {},
+        onPartial: (_, _, _, _, _) {},
         sendPartRequest: (sender, id, idx) async =>
             requests.add((sender, id, idx)),
       );
@@ -299,13 +299,12 @@ void main() {
         gapTimeout: const Duration(milliseconds: 30),
         // Short requestTimeout so we can observe the spaced retry in the test.
         requestTimeout: const Duration(milliseconds: 120),
-        onComplete: (_, __, ___) {},
-        onPartial: (_, __, ___, ____, _____) {},
+        onComplete: (_, _, _) {},
+        onPartial: (_, _, _, _, _) {},
         sendPartRequest: (sender, id, idx) async =>
             requests.add((sender, id, idx)),
       );
 
-      final senderHex = _part('x').senderKeyHex;
       asm.handleInbound(_part('first [1/3 #a1]'));
       asm.handleInbound(_part('third [3/3 #a1]')); // part 2 missing
 
@@ -380,7 +379,7 @@ void main() {
         messageWindow: const Duration(minutes: 10),
         onComplete: (tpl, body, _) => completeTemplate = tpl,
         onPartial: (tpl, body, recv, total, statuses) => partialTemplates.add(tpl),
-        sendPartRequest: (_, __, ___) async {},
+        sendPartRequest: (_, _, _) async {},
       );
 
       asm.handleInbound(_part('alpha [1/2 #f2]'));
@@ -400,9 +399,9 @@ void main() {
   group('MultiPartAssembler outbound cache', () {
     test('records and serves cached parts', () {
       final asm = MultiPartAssembler(
-        onComplete: (_, __, ___) {},
-        onPartial: (_, __, ___, ____, _____) {},
-        sendPartRequest: (_, __, ___) async {},
+        onComplete: (_, _, _) {},
+        onPartial: (_, _, _, _, _) {},
+        sendPartRequest: (_, _, _) async {},
       );
       asm.recordOutbound('a1', ['p1 [1/3 #a1]', 'p2 [2/3 #a1]', 'p3 [3/3 #a1]']);
       expect(asm.takeOutboundPart('a1', 2), 'p2 [2/3 #a1]');
@@ -423,8 +422,8 @@ void main() {
       final asm = MultiPartAssembler(
         gapTimeout: const Duration(milliseconds: 50),
         onComplete: (_, body, _) => completed.complete(body),
-        onPartial: (_, __, ___, ____, _____) {},
-        sendPartRequest: (_, __, ___) async {},
+        onPartial: (_, _, _, _, _) {},
+        sendPartRequest: (_, _, _) async {},
       );
       for (final p in split.parts) {
         asm.handleInbound(_part(p));
@@ -458,9 +457,9 @@ void main() {
         }
         final asm = MultiPartAssembler(
           gapTimeout: const Duration(milliseconds: 50),
-          onComplete: (_, __, ___) {},
-          onPartial: (_, __, ___, ____, _____) {},
-          sendPartRequest: (_, __, ___) async {},
+          onComplete: (_, _, _) {},
+          onPartial: (_, _, _, _, _) {},
+          sendPartRequest: (_, _, _) async {},
         );
         for (final p in split.parts) {
           asm.handleInbound(_part(p));
@@ -537,8 +536,8 @@ void main() {
         gapTimeout: const Duration(milliseconds: 40),
         requestTimeout: const Duration(milliseconds: 2000),
         messageWindow: const Duration(minutes: 10),
-        onComplete: (_, __, ___) {},
-        onPartial: (_, __, ___, ____, _____) {},
+        onComplete: (_, _, _) {},
+        onPartial: (_, _, _, _, _) {},
         sendPartRequest: (sender, id, idx) async =>
             requests.add((sender, id, idx)),
       );
@@ -572,8 +571,8 @@ void main() {
         gapTimeout: const Duration(milliseconds: 30),
         requestTimeout: const Duration(milliseconds: 2000),
         messageWindow: const Duration(minutes: 10),
-        onComplete: (_, __, ___) {},
-        onPartial: (_, __, ___, ____, _____) {},
+        onComplete: (_, _, _) {},
+        onPartial: (_, _, _, _, _) {},
         // sendPartRequest resolves immediately to simulate link-ACK.
         sendPartRequest: (sender, id, idx) async =>
             requests.add((sender, id, idx)),
@@ -604,8 +603,8 @@ void main() {
         gapTimeout: const Duration(milliseconds: 30),
         requestTimeout: const Duration(milliseconds: 2000),
         messageWindow: const Duration(minutes: 10),
-        onComplete: (_, __, ___) {},
-        onPartial: (_, __, ___, ____, _____) {},
+        onComplete: (_, _, _) {},
+        onPartial: (_, _, _, _, _) {},
         sendPartRequest: (s, id, i) async => partReqs.add((s, id, i)),
       );
       asm.handleInbound(_part('first [1/3 #e1]'));
