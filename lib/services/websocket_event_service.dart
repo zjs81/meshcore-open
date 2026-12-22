@@ -127,7 +127,7 @@ class WebSocketEventService extends ChangeNotifier {
       connector.removeListener(_connectorListener!);
       _connectorListener = null;
     }
-    for (final c in _clients) {
+    for (final c in _clients.toList()) {
       await c.close();
     }
     _clients.clear();
