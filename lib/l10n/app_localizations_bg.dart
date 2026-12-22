@@ -8769,6 +8769,11 @@ class AppLocalizationsBg extends AppLocalizations {
   String get repeater_regionsAddAction => 'Добави регион';
 
   @override
+  String repeater_regionsChildOf(String parent) {
+    return 'Child of $parent';
+  }
+
+  @override
   String get repeater_regionsDefault => 'Регион по подразбиране';
 
   @override
@@ -8794,6 +8799,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => 'Забрани Flood';
 
   @override
+  String get repeater_regionsHasChildren =>
+      'it has child regions. Remove them first';
+
+  @override
   String get repeater_regionsHome => 'Домашен регион';
 
   @override
@@ -8808,6 +8817,13 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get repeater_regionsLoadHint =>
       'Натиснете «Обнови», за да заредите регионите от повторителя';
+
+  @override
+  String get repeater_regionsParent => 'Parent region';
+
+  @override
+  String get repeater_regionsParentHelper =>
+      'Optional. Places the new region under an existing one';
 
   @override
   String get repeater_regionsRefresh => 'Обнови регионите';

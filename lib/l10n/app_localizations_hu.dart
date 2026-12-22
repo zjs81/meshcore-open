@@ -8745,6 +8745,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get repeater_regionsAddAction => 'Régió hozzáadása';
 
   @override
+  String repeater_regionsChildOf(String parent) {
+    return 'Child of $parent';
+  }
+
+  @override
   String get repeater_regionsDefault => 'Alapértelmezett régió';
 
   @override
@@ -8770,6 +8775,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => 'Flood tiltása';
 
   @override
+  String get repeater_regionsHasChildren =>
+      'it has child regions. Remove them first';
+
+  @override
   String get repeater_regionsHome => 'Saját régió';
 
   @override
@@ -8784,6 +8793,13 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get repeater_regionsLoadHint =>
       'Koppintson a frissítésre a régiók ismétlőről való betöltéséhez';
+
+  @override
+  String get repeater_regionsParent => 'Parent region';
+
+  @override
+  String get repeater_regionsParentHelper =>
+      'Optional. Places the new region under an existing one';
 
   @override
   String get repeater_regionsRefresh => 'Régiók frissítése';
