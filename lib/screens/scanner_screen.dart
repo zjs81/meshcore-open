@@ -163,15 +163,9 @@ class _ScannerScreenState extends State<ScannerScreen> {
                     transitionBuilder: (child, anim) =>
                         ScaleTransition(scale: anim, child: child),
                     child: isScanning
-                        ? SizedBox(
-                            key: const ValueKey('scanning'),
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Theme.of(context).colorScheme.onPrimary,
-                            ),
-                          )
+                        // Not a spinner: it would redraw the window on every
+                        // screen refresh. The status chip shows activity.
+                        ? const Icon(Icons.stop, key: ValueKey('scanning'))
                         : const Icon(
                             Icons.bluetooth_searching,
                             key: ValueKey('idle'),

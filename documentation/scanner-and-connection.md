@@ -32,7 +32,7 @@
 
 **Device List**: When no devices are found, shows a large Bluetooth icon with a prompt: "Searching for MeshCore devices..." while scanning, or "Tap Scan to find MeshCore devices" when idle. When devices are found, shows a scrollable list of `DeviceTile` rows.
 
-**Scan Button** (bottom right): Toggles BLE scanning on/off; shows a spinner when scanning. **Disabled** (greyed out, not tappable) when Bluetooth is off. Leaving the tab stops a scan, so the other tabs can connect straight away. On web, Scan opens the browser's chooser instead (see [Bluetooth on web](#bluetooth-on-web)).
+**Scan Button** (bottom right): Toggles BLE scanning on/off; shows a stop icon when scanning. **Disabled** (greyed out, not tappable) when Bluetooth is off. Leaving the tab stops a scan, so the other tabs can connect straight away. On web, Scan opens the browser's chooser instead (see [Bluetooth on web](#bluetooth-on-web)).
 
 ### Device Tile
 

@@ -299,6 +299,38 @@ void main() {
     await _unmount(tester);
   });
 
+  testWidgets('scanning does not draw a frame on every screen refresh', (
+    tester,
+  ) async {
+    final connector = _FakeMeshCoreConnector()
+      ..fakeState = MeshCoreConnectionState.scanning;
+    await tester.pumpWidget(
+      _buildTestApp(connector, home: const ConnectScreen()),
+    );
+    await _pumpFrames(tester);
+    expect(find.text('Scanning for devices...'), findsOneWidget);
+    expect(find.text('Stop'), findsOneWidget);
+
+    // Two seconds of a 60 Hz display.
+    var frames = 0;
+    var counting = true;
+    void countFrame(Duration _) {
+      if (!counting) return;
+      frames++;
+      tester.binding.addPostFrameCallback(countFrame);
+    }
+
+    tester.binding.addPostFrameCallback(countFrame);
+    for (var i = 0; i < 120; i++) {
+      await tester.pump(const Duration(microseconds: 16667));
+    }
+    counting = false;
+    debugPrint('Frames drawn in 2 s of scanning: $frames');
+    // The status dot still pulses, at about 10 frames a second.
+    expect(frames, inInclusiveRange(10, 24));
+    await _unmount(tester);
+  });
+
   group('Need a new node? banner', () {
     setUp(() {
       SharedPreferences.setMockInitialValues({
