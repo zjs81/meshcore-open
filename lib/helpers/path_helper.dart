@@ -4,6 +4,9 @@ import '../connector/meshcore_protocol.dart';
 import '../models/contact.dart';
 
 class PathHelper {
+  /// Widest trace hop: trace flags encode the width as `1 << flags` (1-8).
+  static const int maxTraceHashWidth = 8;
+
   static String formatPathHex(List<int> pathBytes) {
     return pathBytes
         .map((b) => b.toRadixString(16).padLeft(2, '0').toUpperCase())
@@ -34,13 +37,16 @@ class PathHelper {
     return matches.map((c) => c.name).join(' | ');
   }
 
+  /// Packet paths use at most 3 bytes per hop. Trace hops can be wider, so
+  /// trace code passes [maxTraceHashWidth] as [maxWidth].
   static List<Uint8List> splitPathBytes(
     List<int> pathBytes,
-    int hashByteWidth,
-  ) {
+    int hashByteWidth, {
+    int maxWidth = 3,
+  }) {
     if (pathBytes.isEmpty) return const [];
 
-    final width = hashByteWidth.clamp(1, 3).toInt();
+    final width = hashByteWidth.clamp(1, maxWidth).toInt();
     final hops = <Uint8List>[];
     for (int i = 0; i < pathBytes.length; i += width) {
       final endIdx = (i + width).clamp(0, pathBytes.length).toInt();

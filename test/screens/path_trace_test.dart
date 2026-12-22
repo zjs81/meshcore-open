@@ -18,6 +18,7 @@ import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/services/path_history_service.dart';
 import 'package:meshcore_open/services/storage_service.dart';
 import 'package:meshcore_open/models/path_history.dart';
+import 'package:meshcore_open/widgets/mesh_ui.dart';
 
 class _FakeStorageService extends StorageService {
   @override
@@ -823,4 +824,169 @@ void main() {
       expect(find.textContaining('Unknown Repeater'), findsNothing);
     },
   );
+
+  // Repeaters and reply bytes reported in issue #603.
+  group('3-byte paths traced with 4-byte prefixes', () {
+    Contact repeater(String key, String name, double lat, {List<int>? path}) =>
+        Contact(
+          publicKey: _hex(key.padRight(64, '0')),
+          name: name,
+          type: advTypeRepeater,
+          path: Uint8List.fromList(path ?? const []),
+          pathLength: path == null ? 0 : path.length ~/ 3,
+          pathHashWidth: 3,
+          latitude: lat,
+          longitude: 2.35,
+          lastSeen: DateTime.utc(2026),
+        );
+
+    final path = _hex('6a0c344d0b6a5c96c4');
+    final follylane = repeater('6a0c34ecfad5', 'follylane', 48.90);
+    final omni = repeater('4d0b6aa4e3a9', 'OMNI', 48.95);
+    final yagi = repeater('5c96c45b4e03', 'YAGI', 49.00);
+    final seething = repeater('192f82187b62', 'SEETHING', 49.05, path: path);
+
+    Future<_FakeMeshCoreConnector> pumpTrace(WidgetTester tester) async {
+      final connector = _FakeMeshCoreConnector(
+        allContacts: [follylane, omni, yagi, seething],
+      );
+      await tester.pumpWidget(
+        _buildTestApp(
+          connector: connector,
+          child: PathTraceMapScreen(
+            title: 'Ping',
+            path: path,
+            flipPathAround: true,
+            targetContact: seething,
+            pathHashByteWidth: 3,
+          ),
+        ),
+      );
+      await tester.pump();
+      return connector;
+    }
+
+    Future<void> reply(
+      WidgetTester tester,
+      _FakeMeshCoreConnector connector, {
+      required int flags,
+      required Uint8List hops,
+    }) async {
+      connector.emitFrame(
+        Uint8List.fromList([
+          pushCodeTraceData,
+          0,
+          hops.length,
+          flags,
+          ...connector.sentFrames.single.sublist(1, 5),
+          0, 0, 0, 0, // auth
+          ...hops,
+          for (var i = 0; i <= hops.length >> flags; i++) 20 + i,
+        ]),
+      );
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    List<String> hopTitles(WidgetTester tester) => [
+      for (final tile in tester.widgetList<ListTile>(find.byType(ListTile)))
+        (tile.title! as Text).data!,
+    ];
+
+    testWidgets('shows each traced repeater with its 3-byte ID', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1200, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final connector = await pumpTrace(tester);
+      final traced = _hex(
+        '6a0c34ec4d0b6aa45c96c45b192f82185c96c45b4d0b6aa46a0c34ec',
+      );
+      expect(connector.sentFrames.single.sublist(10), traced);
+
+      await reply(tester, connector, flags: 2, hops: traced);
+
+      final points = tester
+          .widget<PolylineLayer>(find.byType(PolylineLayer))
+          .polylines
+          .expand((p) => p.points)
+          .map((p) => p.latitude)
+          .toSet();
+      expect(points, {48.8566, 48.90, 48.95, 49.00, 49.05});
+
+      await tester.tap(find.byIcon(Icons.open_in_full));
+      await tester.pumpAndSettle();
+      expect(hopTitles(tester), [
+        'You',
+        '6A0C34: follylane',
+        '4D0B6A: OMNI',
+        '5C96C4: YAGI',
+        '192F82: SEETHING',
+        '5C96C4: YAGI',
+        '4D0B6A: OMNI',
+        '6A0C34: follylane',
+      ]);
+    });
+
+    testWidgets('counts repeaters shared with a recorded 3-byte path', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1200, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final connector = await pumpTrace(tester);
+      tester
+          .element(find.byType(PathTraceMapScreen))
+          .read<PathHistoryService>()
+          .handlePathUpdated(seething);
+      await tester.pump();
+      await reply(
+        tester,
+        connector,
+        flags: 2,
+        hops: connector.sentFrames.single.sublist(10),
+      );
+
+      await tester.tap(
+        find.byWidgetPredicate(
+          (w) => w is MeshSegmentLabel && w.text == 'Combined',
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.open_in_full));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Used by 2 paths'), findsNWidgets(3));
+    });
+
+    testWidgets('reads an 8-byte trace reply', (tester) async {
+      tester.view.physicalSize = const Size(1200, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final connector = await pumpTrace(tester);
+      await reply(
+        tester,
+        connector,
+        flags: 3,
+        hops: Uint8List.fromList([
+          ...follylane.publicKey.sublist(0, 8),
+          ...seething.publicKey.sublist(0, 8),
+        ]),
+      );
+
+      await tester.tap(find.byIcon(Icons.open_in_full));
+      await tester.pumpAndSettle();
+      expect(hopTitles(tester), [
+        'You',
+        '6A0C34: follylane',
+        '192F82: SEETHING',
+      ]);
+    });
+  });
 }
+
+Uint8List _hex(String hex) => Uint8List.fromList([
+  for (var i = 0; i < hex.length; i += 2)
+    int.parse(hex.substring(i, i + 2), radix: 16),
+]);
