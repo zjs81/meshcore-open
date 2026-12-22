@@ -8813,6 +8813,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get repeater_regionsAddAction => 'Добавить регион';
 
   @override
+  String repeater_regionsChildOf(String parent) {
+    return 'Child of $parent';
+  }
+
+  @override
   String get repeater_regionsDefault => 'Регион по умолчанию';
 
   @override
@@ -8838,6 +8843,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => 'Запретить Flood';
 
   @override
+  String get repeater_regionsHasChildren =>
+      'it has child regions. Remove them first';
+
+  @override
   String get repeater_regionsHome => 'Домашний регион';
 
   @override
@@ -8852,6 +8861,13 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get repeater_regionsLoadHint =>
       'Нажмите «Обновить», чтобы загрузить регионы из репитера';
+
+  @override
+  String get repeater_regionsParent => 'Parent region';
+
+  @override
+  String get repeater_regionsParentHelper =>
+      'Optional. Places the new region under an existing one';
 
   @override
   String get repeater_regionsRefresh => 'Обновить регионы';

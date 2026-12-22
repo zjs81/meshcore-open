@@ -8823,6 +8823,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get repeater_regionsAddAction => 'Додати регіон';
 
   @override
+  String repeater_regionsChildOf(String parent) {
+    return 'Child of $parent';
+  }
+
+  @override
   String get repeater_regionsDefault => 'Регіон за замовчуванням';
 
   @override
@@ -8848,6 +8853,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => 'Заборонити Flood';
 
   @override
+  String get repeater_regionsHasChildren =>
+      'it has child regions. Remove them first';
+
+  @override
   String get repeater_regionsHome => 'Домашній регіон';
 
   @override
@@ -8862,6 +8871,13 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get repeater_regionsLoadHint =>
       'Натисніть «Оновити», щоб завантажити регіони з ретранслятора';
+
+  @override
+  String get repeater_regionsParent => 'Parent region';
+
+  @override
+  String get repeater_regionsParentHelper =>
+      'Optional. Places the new region under an existing one';
 
   @override
   String get repeater_regionsRefresh => 'Оновити регіони';

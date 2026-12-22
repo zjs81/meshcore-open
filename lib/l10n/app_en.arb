@@ -5304,6 +5304,14 @@
   "repeater_cliResendCommand": "Resend command",
   "repeater_regionsAdd": "Add region",
   "repeater_regionsAddAction": "Add region",
+  "repeater_regionsChildOf": "Child of {parent}",
+  "@repeater_regionsChildOf": {
+    "placeholders": {
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
   "repeater_regionsDefault": "Default region",
   "repeater_regionsDefaultHelper": "Scope used for this repeater's own traffic",
   "repeater_regionsDefaultNone": "None",
@@ -5312,6 +5320,7 @@
   "repeater_regionsFloodAllowTooltip": "Allow flooding",
   "repeater_regionsFloodDenied": "Flood denied",
   "repeater_regionsFloodDenyTooltip": "Deny flooding",
+  "repeater_regionsHasChildren": "it has child regions. Remove them first",
   "repeater_regionsHome": "Home region",
   "repeater_regionsHomeHelper": "Where this repeater sits in the region tree",
   "repeater_regionsLoadFailed": "Could not load regions: {error}",
@@ -5323,6 +5332,8 @@
                          }
     },
   "repeater_regionsLoadHint": "Tap refresh to load regions from the repeater",
+  "repeater_regionsParent": "Parent region",
+  "repeater_regionsParentHelper": "Optional. Places the new region under an existing one",
   "repeater_regionsRefresh": "Refresh regions",
   "repeater_regionsRemoveAction": "Remove {name}",
   "@repeater_regionsRemoveAction":     {
