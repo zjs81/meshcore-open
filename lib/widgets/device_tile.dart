@@ -5,11 +5,15 @@ import '../theme/mesh_theme.dart';
 import 'mesh_ui.dart';
 import 'signal_ui.dart';
 
-/// A MeshCard row for a radio to connect to: an AvatarCircle, the name, a
-/// mono id and, for a scanned BLE device, its signal ([rssi]) on the right.
-/// While connecting, shows a small progress ring instead of the signal.
+/// A MeshCard row for a radio to connect to: an AvatarCircle, the name, the
+/// advertised name when it differs, a mono id and, for a scanned BLE device,
+/// its signal ([rssi]) on the right. While connecting, shows a small progress
+/// ring instead of the signal.
 class DeviceTile extends StatelessWidget {
   final String name;
+
+  /// The name the radio advertises, when it is not [name].
+  final String? advertisedName;
   final String? id;
   final IconData icon;
   final Color? color;
@@ -20,6 +24,7 @@ class DeviceTile extends StatelessWidget {
   const DeviceTile({
     super.key,
     required this.name,
+    this.advertisedName,
     this.id,
     required this.icon,
     this.color,
@@ -70,6 +75,17 @@ class DeviceTile extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
+                if (advertisedName != null) ...[
+                  const SizedBox(height: 3),
+                  Text(
+                    advertisedName!,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
                 if (id != null) ...[
                   const SizedBox(height: 3),
                   Text(
