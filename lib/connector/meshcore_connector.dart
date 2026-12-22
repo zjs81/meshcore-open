@@ -21,6 +21,7 @@ import '../models/message.dart';
 import '../models/path_selection.dart';
 import '../models/send_attempt_plan.dart';
 import '../models/translation_support.dart';
+import '../helpers/radio_name.dart';
 import '../helpers/reaction_helper.dart';
 import '../helpers/channel_resend_coverage.dart';
 import '../helpers/cyr2lat.dart';
@@ -667,12 +668,13 @@ class MeshCoreConnector extends ChangeNotifier {
     if (_selfName != null && _selfName!.isNotEmpty) {
       return _selfName!;
     }
+    // The name the radio was picked by, before the system's copy.
+    if (_deviceDisplayName != null && _deviceDisplayName!.isNotEmpty) {
+      return _deviceDisplayName!;
+    }
     final platformName = _device?.platformName;
     if (platformName != null && platformName.isNotEmpty) {
       return platformName;
-    }
-    if (_deviceDisplayName != null && _deviceDisplayName!.isNotEmpty) {
-      return _deviceDisplayName!;
     }
     return 'Unknown Device';
   }
@@ -3783,7 +3785,10 @@ class MeshCoreConnector extends ChangeNotifier {
     final connectGeneration = ++_bleConnectGeneration;
     _device = device;
     _deviceId = device.remoteId.toString();
-    if (displayName != null && displayName.trim().isNotEmpty) {
+    final savedName = savedRadioName(device, _lastRadio);
+    if (savedName != null) {
+      _deviceDisplayName = savedName;
+    } else if (displayName != null && displayName.trim().isNotEmpty) {
       _deviceDisplayName = displayName.trim();
     } else if (device.platformName.isNotEmpty) {
       _deviceDisplayName = device.platformName;
@@ -11069,8 +11074,8 @@ class MeshCoreConnector extends ChangeNotifier {
         // inside each multi-byte hop in their original order.
         path: _reversePathByHop(path, pathHashWidth),
         pathHashWidth: pathHashWidth,
-        latitude: latitude,
-        longitude: longitude,
+        latitude: hasLocation ? latitude : null,
+        longitude: hasLocation ? longitude : null,
         lastSeen: DateTime.fromMillisecondsSinceEpoch(timestamp * 1000),
       );
       // The firmware decides whether to store it: PUSH_CODE_ADVERT (then
@@ -11099,6 +11104,11 @@ class MeshCoreConnector extends ChangeNotifier {
       final mergedLastMessageAt = existing.lastMessageAt.isAfter(DateTime.now())
           ? DateTime.now()
           : existing.lastMessageAt;
+      final lastSeen = DateTime.fromMillisecondsSinceEpoch(timestamp * 1000);
+      // Another copy of the advert a telemetry fix already superseded.
+      if (existing.telemetryFixAt != null && lastSeen == existing.lastSeen) {
+        hasLocation = false;
+      }
 
       appLogger.info(
         'Refreshing contact ${existing.name}: devicePath=${existing.pathLength}, existingOverride=${existing.pathOverride}',
@@ -11114,7 +11124,7 @@ class MeshCoreConnector extends ChangeNotifier {
         pathHashWidth: pathHashWidth,
         pathLength: path.isEmpty ? -1 : (path.length ~/ pathHashWidth),
         lastMessageAt: mergedLastMessageAt,
-        lastSeen: DateTime.fromMillisecondsSinceEpoch(timestamp * 1000),
+        lastSeen: lastSeen,
         pathOverride: existing.pathOverride, // Preserve user's path choice
         pathOverrideBytes: existing.pathOverrideBytes,
       );

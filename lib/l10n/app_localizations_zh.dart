@@ -8215,6 +8215,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get repeater_regionsAddAction => '添加区域';
 
   @override
+  String repeater_regionsChildOf(String parent) {
+    return 'Child of $parent';
+  }
+
+  @override
   String get repeater_regionsDefault => '默认区域';
 
   @override
@@ -8239,6 +8244,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => '禁止泛洪';
 
   @override
+  String get repeater_regionsHasChildren =>
+      'it has child regions. Remove them first';
+
+  @override
   String get repeater_regionsHome => '所属区域';
 
   @override
@@ -8251,6 +8260,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get repeater_regionsLoadHint => '点按刷新，从中继器加载区域';
+
+  @override
+  String get repeater_regionsParent => 'Parent region';
+
+  @override
+  String get repeater_regionsParentHelper =>
+      'Optional. Places the new region under an existing one';
 
   @override
   String get repeater_regionsRefresh => '刷新区域';

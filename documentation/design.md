@@ -96,6 +96,7 @@ Minimum sizes: no hard-coded `fontSize` below 12 exists in `lib/screens` or `lib
 | Screen side padding | 16 | `MeshCard.margin`, `SectionHeader.padding`, `MeshNavTile.padding` |
 | Card | margin 16 horizontal / 4 vertical, padding 14, radius `MeshRadii.md` (14), 1px `outlineVariant` border, `surfaceContainerLow` fill, no elevation | `MeshCard` |
 | Card holding tiles | `MeshCard(padding: EdgeInsets.zero)`, rows separated by `Divider(height: 1, indent: 16)` | `app_settings_screen.dart`, `settings_screen.dart` |
+| Nested items in a card list | One `MeshCard` per item, child cards indented 16px per level (at most 4 levels) right after their parent, with a "Child of" line in `bodyMedium` `onSurfaceVariant` so the nesting isn't shown by position alone | `repeater_regions_screen.dart` |
 | Section header | padding 16, 20, 16, 8 (LTRB) | `SectionHeader` |
 | Settings row | padding 16 / 12, 24px icon, 16 gap, chevron 24 | `MeshNavTile` |
 | Switch row | `SwitchListTile`, `contentPadding` 16 / 4, `secondary` icon size 24 | `app_settings_screen.dart` |
@@ -149,7 +150,7 @@ Icon sizes in use: 24 for tile and banner icons, 20 for menu icons and small act
 | Popup menu row | **always** `PopupMenuItem(child: MeshMenuItemRow(icon:, label:))` | Relies on `MeshTheme.popupMenuTheme` (`surfaceContainerHigh`, `MeshRadii.md`); `MeshMenuItemRow` gives a 20px icon slot, 12px gap, and 2-line wrap + ellipsis (`leading:` for `ThemedIcon`, no icon keeps the 20px slot). Main views share `mainOverflowTrailingItems` (`widgets/connect_sheet.dart`) |
 | Segmented button label | **always** `ButtonSegment(label: MeshSegmentLabel(text))` | Shrinks to 12 (before system scale), then wraps at word boundaries onto 2 centred lines; never breaks a word |
 | Alternatives on one page | `TabBar` (icon and label per tab) in `AppBar.bottom` with a `TabBarView` | Connect a radio (`connect_screen.dart`). A tab that needs its own FAB is its own `Scaffold` inside its own `ScaffoldMessenger`, so its snackbars lift its FAB. Labels shrink to fit (`FittedBox`) rather than fade. While an action runs that leaving the tab would cancel, lock the tabs: `ExcludeFocus` and `IgnorePointer` at 50 % opacity, and `NeverScrollableScrollPhysics`. When the keyboard leaves under 400 dp, drop the tab bar and the header so a form keeps room |
-| Status | `StatusChip` | Mono label, coloured dot or icon |
+| Status | `StatusChip` | Mono label, coloured dot or icon. `pulse` steps the dot about 10 times a second; don't add an animation that runs on every frame (such as a spinner) to a state that lasts, because each frame redraws the whole window |
 | On-device model | `ModelDownloadList` | Name, size, status, selection and one action. See [Model downloads](#model-downloads). |
 | Metric | `StatTile` | Label wraps to 2 lines; value wraps |
 | Signal | `SignalBars`, `MeshTheme.snrColor` | |
@@ -274,6 +275,8 @@ What the code does:
 | Draggable sheet | `showModalBottomSheet` + `DraggableScrollableSheet` | Tall, scrollable panels that need a drag size | `ContactRoutingSheet` (`routing_sheet.dart`), image send preview |
 | Dialog | `showDialog` + `AlertDialog` | Confirming an action, a short input (one to three fields) outside settings, a short message | Disconnect (`showDisconnectDialog`), clear (`showConfirmClearDialog`), unsaved changes, rename point |
 | Page | `Navigator.push(MaterialPageRoute(...))` | Every settings entry, and anything with sections, many fields, its own save, or that the user stays in | App Settings, Node Name, Radio Settings, Location, Contact Settings, Privacy, About, Repeater Settings, Themes, Theme editor, Message Filter, Region management |
+
+Page transitions come from the theme: iOS slides pages in and lets the user swipe back from the left edge (`CupertinoPageTransitionsBuilder`); every other platform, and the web on any device, uses `FadeForwardsPageTransitionsBuilder`. Push `MaterialPageRoute`, not `PageRouteBuilder`, which has no swipe back. `buildQuickSwitchRoute` (Contacts/Channels/Map) is the exception. `PopScope(canPop: false)` also turns the swipe off. A drawing surface that reaches the left edge claims its touches, as the MCOimg editor canvas does.
 
 Rules for new UI:
 

@@ -8392,6 +8392,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get repeater_regionsAddAction => '지역 추가';
 
   @override
+  String repeater_regionsChildOf(String parent) {
+    return 'Child of $parent';
+  }
+
+  @override
   String get repeater_regionsDefault => '기본 지역';
 
   @override
@@ -8416,6 +8421,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => '플러딩 거부';
 
   @override
+  String get repeater_regionsHasChildren =>
+      'it has child regions. Remove them first';
+
+  @override
   String get repeater_regionsHome => '홈 지역';
 
   @override
@@ -8428,6 +8437,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get repeater_regionsLoadHint => '새로고침을 눌러 리피터에서 지역을 불러오세요';
+
+  @override
+  String get repeater_regionsParent => 'Parent region';
+
+  @override
+  String get repeater_regionsParentHelper =>
+      'Optional. Places the new region under an existing one';
 
   @override
   String get repeater_regionsRefresh => '지역 새로고침';

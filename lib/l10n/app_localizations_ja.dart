@@ -8382,6 +8382,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get repeater_regionsAddAction => '地域を追加';
 
   @override
+  String repeater_regionsChildOf(String parent) {
+    return 'Child of $parent';
+  }
+
+  @override
   String get repeater_regionsDefault => '既定の地域';
 
   @override
@@ -8406,6 +8411,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => 'フラッディングを拒否';
 
   @override
+  String get repeater_regionsHasChildren =>
+      'it has child regions. Remove them first';
+
+  @override
   String get repeater_regionsHome => 'ホーム地域';
 
   @override
@@ -8418,6 +8427,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get repeater_regionsLoadHint => '更新をタップして、リピータから地域を読み込みます';
+
+  @override
+  String get repeater_regionsParent => 'Parent region';
+
+  @override
+  String get repeater_regionsParentHelper =>
+      'Optional. Places the new region under an existing one';
 
   @override
   String get repeater_regionsRefresh => '地域を更新';

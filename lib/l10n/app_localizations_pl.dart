@@ -8840,6 +8840,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get repeater_regionsAddAction => 'Dodaj region';
 
   @override
+  String repeater_regionsChildOf(String parent) {
+    return 'Child of $parent';
+  }
+
+  @override
   String get repeater_regionsDefault => 'Region domyślny';
 
   @override
@@ -8865,6 +8870,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => 'Zablokuj flooding';
 
   @override
+  String get repeater_regionsHasChildren =>
+      'it has child regions. Remove them first';
+
+  @override
   String get repeater_regionsHome => 'Region macierzysty';
 
   @override
@@ -8879,6 +8888,13 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get repeater_regionsLoadHint =>
       'Dotknij odśwież, aby wczytać regiony z repeatera';
+
+  @override
+  String get repeater_regionsParent => 'Parent region';
+
+  @override
+  String get repeater_regionsParentHelper =>
+      'Optional. Places the new region under an existing one';
 
   @override
   String get repeater_regionsRefresh => 'Odśwież regiony';

@@ -895,11 +895,15 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     final old = widget.channel;
     if (saved.name == old.name && saved.pskHex == old.pskHex) return;
     Navigator.of(context).pushReplacement(
-      PageRouteBuilder<void>(
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-        pageBuilder: (_, _, _) => ChannelChatScreen(channel: saved),
-      ),
+      Theme.of(context).platform == TargetPlatform.iOS
+          ? _InstantPageRoute<void>(
+              builder: (_) => ChannelChatScreen(channel: saved),
+            )
+          : PageRouteBuilder<void>(
+              transitionDuration: Duration.zero,
+              reverseTransitionDuration: Duration.zero,
+              pageBuilder: (_, _, _) => ChannelChatScreen(channel: saved),
+            ),
     );
   }
 
@@ -4701,6 +4705,15 @@ class _SwipeReplyBubbleState extends State<_SwipeReplyBubble> {
       ),
     );
   }
+}
+
+/// Opens at once but, unlike a [PageRouteBuilder], keeps the theme's iOS
+/// swipe-back gesture.
+class _InstantPageRoute<T> extends MaterialPageRoute<T> {
+  _InstantPageRoute({required super.builder});
+
+  @override
+  Duration get transitionDuration => Duration.zero;
 }
 
 /// One row of the channel transcript.

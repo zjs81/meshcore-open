@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -565,47 +566,57 @@ class PulseDot extends StatefulWidget {
   State<PulseDot> createState() => _PulseDotState();
 }
 
-class _PulseDotState extends State<PulseDot>
-    with SingleTickerProviderStateMixin {
-  // Created eagerly: a lazy `late final` initializer would run on first
-  // access — which can be dispose(), where ticker creation throws.
-  late final AnimationController _controller;
+class _PulseDotState extends State<PulseDot> {
+  // Steps on a timer, not a Ticker: a Ticker redraws the whole window on every
+  // screen refresh for as long as the dot shows, which costs a lot of CPU on
+  // low-end Linux machines (issue #202).
+  static const Duration _stepInterval = Duration(milliseconds: 100);
+  static const int _stepsPerFade = 14;
+
+  Timer? _timer;
+  int _step = 0;
 
   @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1400),
-    );
-    if (widget.animate) _controller.repeat(reverse: true);
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _updateTimer();
   }
 
   @override
   void didUpdateWidget(PulseDot old) {
     super.didUpdateWidget(old);
-    if (widget.animate && !_controller.isAnimating) {
-      _controller.repeat(reverse: true);
-    } else if (!widget.animate && _controller.isAnimating) {
-      _controller.stop();
-      _controller.value = 0;
+    _updateTimer();
+  }
+
+  void _updateTimer() {
+    if (!widget.animate) _step = 0;
+    // Like a Ticker, pauses on a hidden tab or a covered page.
+    if (widget.animate && TickerMode.valuesOf(context).enabled) {
+      _timer ??= Timer.periodic(_stepInterval, (_) {
+        setState(() => _step = (_step + 1) % (2 * _stepsPerFade));
+      });
+    } else {
+      _timer?.cancel();
+      _timer = null;
     }
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _timer?.cancel();
     super.dispose();
+  }
+
+  double get _opacity {
+    if (!widget.animate) return 1;
+    final distance = _step <= _stepsPerFade ? _step : 2 * _stepsPerFade - _step;
+    return 0.35 + 0.65 * Curves.easeInOut.transform(distance / _stepsPerFade);
   }
 
   @override
   Widget build(BuildContext context) {
-    return FadeTransition(
-      opacity: widget.animate
-          ? Tween(begin: 0.35, end: 1.0).animate(
-              CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-            )
-          : const AlwaysStoppedAnimation(1.0),
+    return Opacity(
+      opacity: _opacity,
       child: Container(
         width: widget.size,
         height: widget.size,

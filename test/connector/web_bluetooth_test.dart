@@ -808,4 +808,26 @@ void main() {
     expect(_connector.deviceId, _remoteId.str);
     expect(_connector.batteryDeviceKey, _connector.selfPublicKeyHex);
   });
+
+  _webTest('a renamed radio that still advertises its old name is listed and '
+      'connects under its node name', (tester) async {
+    await _connect(tester);
+    await _connector.setNodeName('Hilltop');
+    await _connector.refreshDeviceInfo();
+    await _run(tester, const Duration(milliseconds: 300));
+    expect(_connector.lastRadio?.name, 'Hilltop');
+    unawaited(_connector.disconnect());
+    await _run(tester, const Duration(seconds: 1));
+
+    _fake.connectHangs = true;
+    await _openScanner(tester);
+    await tester.tap(find.text('Scan'));
+    await _run(tester, const Duration(milliseconds: 300));
+
+    expect(find.text('Hilltop'), findsOneWidget);
+    expect(find.text('MeshCore-HX01'), findsOneWidget);
+    expect(_connector.state, MeshCoreConnectionState.connecting);
+    expect(_connector.deviceDisplayName, 'Hilltop');
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 }

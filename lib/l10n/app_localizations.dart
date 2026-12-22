@@ -14494,6 +14494,12 @@ abstract class AppLocalizations {
   /// **'Add region'**
   String get repeater_regionsAddAction;
 
+  /// No description provided for @repeater_regionsChildOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Child of {parent}'**
+  String repeater_regionsChildOf(String parent);
+
   /// No description provided for @repeater_regionsDefault.
   ///
   /// In en, this message translates to:
@@ -14542,6 +14548,12 @@ abstract class AppLocalizations {
   /// **'Deny flooding'**
   String get repeater_regionsFloodDenyTooltip;
 
+  /// No description provided for @repeater_regionsHasChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'it has child regions. Remove them first'**
+  String get repeater_regionsHasChildren;
+
   /// No description provided for @repeater_regionsHome.
   ///
   /// In en, this message translates to:
@@ -14565,6 +14577,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap refresh to load regions from the repeater'**
   String get repeater_regionsLoadHint;
+
+  /// No description provided for @repeater_regionsParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent region'**
+  String get repeater_regionsParent;
+
+  /// No description provided for @repeater_regionsParentHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Places the new region under an existing one'**
+  String get repeater_regionsParentHelper;
 
   /// No description provided for @repeater_regionsRefresh.
   ///

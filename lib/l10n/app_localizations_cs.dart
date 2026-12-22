@@ -8764,6 +8764,11 @@ class AppLocalizationsCs extends AppLocalizations {
   String get repeater_regionsAddAction => 'Přidat region';
 
   @override
+  String repeater_regionsChildOf(String parent) {
+    return 'Child of $parent';
+  }
+
+  @override
   String get repeater_regionsDefault => 'Výchozí region';
 
   @override
@@ -8789,6 +8794,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => 'Zakázat flood';
 
   @override
+  String get repeater_regionsHasChildren =>
+      'it has child regions. Remove them first';
+
+  @override
   String get repeater_regionsHome => 'Domovský region';
 
   @override
@@ -8803,6 +8812,13 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get repeater_regionsLoadHint =>
       'Klepnutím na Obnovit načtete regiony z opakovače';
+
+  @override
+  String get repeater_regionsParent => 'Parent region';
+
+  @override
+  String get repeater_regionsParentHelper =>
+      'Optional. Places the new region under an existing one';
 
   @override
   String get repeater_regionsRefresh => 'Obnovit regiony';

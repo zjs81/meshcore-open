@@ -8657,6 +8657,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get repeater_regionsAddAction => 'Add region';
 
   @override
+  String repeater_regionsChildOf(String parent) {
+    return 'Child of $parent';
+  }
+
+  @override
   String get repeater_regionsDefault => 'Default region';
 
   @override
@@ -8682,6 +8687,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => 'Deny flooding';
 
   @override
+  String get repeater_regionsHasChildren =>
+      'it has child regions. Remove them first';
+
+  @override
   String get repeater_regionsHome => 'Home region';
 
   @override
@@ -8696,6 +8705,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get repeater_regionsLoadHint =>
       'Tap refresh to load regions from the repeater';
+
+  @override
+  String get repeater_regionsParent => 'Parent region';
+
+  @override
+  String get repeater_regionsParentHelper =>
+      'Optional. Places the new region under an existing one';
 
   @override
   String get repeater_regionsRefresh => 'Refresh regions';

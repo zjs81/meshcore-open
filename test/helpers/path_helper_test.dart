@@ -22,6 +22,19 @@ Contact _contact({
 }
 
 void main() {
+  test('splitPathBytes splits 4- and 8-byte trace hops when allowed', () {
+    final bytes = List.generate(16, (i) => i);
+    for (final width in [4, 8]) {
+      final hops = PathHelper.splitPathBytes(
+        bytes,
+        width,
+        maxWidth: PathHelper.maxTraceHashWidth,
+      );
+      expect(hops, hasLength(16 ~/ width));
+      expect(hops.last, bytes.sublist(16 - width));
+    }
+  });
+
   test('splitPathBytes groups bytes by hash width', () {
     final hops = PathHelper.splitPathBytes([0xA1, 0xA2, 0xC1, 0xC2], 2);
 
