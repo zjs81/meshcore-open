@@ -8022,6 +8022,13 @@ class AppLocalizationsPl extends AppLocalizations {
       'Długie ciągi jednego znaku, np. „aaaaaaaaaaaaaaaaaaaa”';
 
   @override
+  String get messageFilter_futureTimestamps => 'Future Message Times';
+
+  @override
+  String get messageFilter_futureTimestampsSubtitle =>
+      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+
+  @override
   String get messageFilter_learning => 'Ucz się ze zgłoszeń spamu';
 
   @override
@@ -8111,6 +8118,10 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get messageFilter_reasonCrossSenderDuplicate =>
       'Przefiltrowano: ta sama wiadomość od kilku nadawców';
+
+  @override
+  String get messageFilter_reasonFutureTimestamp =>
+      'Filtered: sent with a time in the future';
 
   @override
   String get messageFilter_reasonLearned =>

@@ -7603,6 +7603,13 @@ class AppLocalizationsKo extends AppLocalizations {
       '같은 문자가 길게 반복되는 경우, 예: \"aaaaaaaaaaaaaaaaaaaa\"';
 
   @override
+  String get messageFilter_futureTimestamps => 'Future Message Times';
+
+  @override
+  String get messageFilter_futureTimestampsSubtitle =>
+      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+
+  @override
   String get messageFilter_learning => '스팸 신고에서 학습';
 
   @override
@@ -7680,6 +7687,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get messageFilter_reasonCrossSenderDuplicate => '필터링됨: 여러 발신자의 같은 메시지';
+
+  @override
+  String get messageFilter_reasonFutureTimestamp =>
+      'Filtered: sent with a time in the future';
 
   @override
   String get messageFilter_reasonLearned => '필터링됨: 스팸으로 표시한 메시지와 비슷함';

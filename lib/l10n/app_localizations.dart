@@ -13156,6 +13156,18 @@ abstract class AppLocalizations {
   /// **'Long runs of one character, like \"aaaaaaaaaaaaaaaaaaaa\"'**
   String get messageFilter_repeatedCharactersSubtitle;
 
+  /// Message filter: switch for hiding messages whose send time is in the future
+  ///
+  /// In en, this message translates to:
+  /// **'Future Message Times'**
+  String get messageFilter_futureTimestamps;
+
+  /// Message filter: subtitle of the Future Message Times switch
+  ///
+  /// In en, this message translates to:
+  /// **'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.'**
+  String get messageFilter_futureTimestampsSubtitle;
+
   /// Message filter: switch that lets the filter learn from the messages the user marks as spam or not spam
   ///
   /// In en, this message translates to:
@@ -13263,6 +13275,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Filtered: same message from several senders'**
   String get messageFilter_reasonCrossSenderDuplicate;
+
+  /// Message filter: reason shown on a message hidden because its send time is in the future
+  ///
+  /// In en, this message translates to:
+  /// **'Filtered: sent with a time in the future'**
+  String get messageFilter_reasonFutureTimestamp;
 
   /// Message filter: Filtered: looks like messages you marked as spam
   ///

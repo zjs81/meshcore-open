@@ -30,7 +30,8 @@ The message is then checked in this order. The first check that matches decides,
    - The **same sender** sends the same message again, each send within 10 minutes of the previous one. By default the second send is caught; **Sends to Count as a Repeat** (2-5) lets people re-send a few times first, for example when they see no repeat or reply. This applies to messages of any length, so one word sent over and over, such as "hello", is caught too.
    - The **same text from 3 or more different senders** within 30 minutes. This only applies to longer messages, at least 10 characters and at least 6 words, so short greetings such as "Happy New Year!" are never caught.
    - Replies and messages that mention someone (`@[name]`) are never checked for repeats, so asking several people the same question is fine.
-5. **Learned from your spam reports** (automatic): a small classifier scores how much the message looks like the messages you marked as spam (see below). It needs at least 2 messages marked as spam, and it hides a message only when it is at least 80% confident.
+5. **Future message times** (automatic, off by default): the message's send time is more than 5 minutes ahead of when it arrived on this device. These are the messages chats mark with the small clock-warning icon (see [Chat & Messaging](chat-and-messaging.md)). A lot of spam is sent this way, but so are messages from people whose radio clock is wrong. The 5 minutes allow for ordinary clock drift.
+6. **Learned from your spam reports** (automatic): a small classifier scores how much the message looks like the messages you marked as spam (see below). It needs at least 2 messages marked as spam, and it hides a message only when it is at least 80% confident.
 
 ### Matching text
 
@@ -123,6 +124,7 @@ The page has four sections: **Filtering** (the master switch), **Filtered Messag
 | **Repeated Messages** | On | "Sent again by one person, or by 3 or more people". Both checks are described under Repeated messages above. |
 | **Sends to Count as a Repeat** | 2 | A slider (2-5, the number shows in the title) for which send of the same message by the same sender is hidden. Shown under Repeated Messages while it is on. |
 | **Repeated Characters** | On | Long runs of one character, like "aaaaaaaaaaaaaaaaaaaa". |
+| **Future Message Times** | Off | "Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong." |
 | **Learn from Spam Reports** | On | Shows how many messages you have marked, for example "2 marked as spam, 1 as not spam". Recent ordinary messages used for learning are not counted. |
 | **Reset Learning** | | Asks first ("Forget everything the filter has learned?"), then forgets the messages you marked as spam or not spam, the recent messages the filter learned from and the trained model. Your rules and settings are kept. Shows "Nothing learned yet" and is unavailable while no message is marked as spam or not spam. |
 
@@ -137,9 +139,10 @@ Rules, settings and the examples used for learning are stored on your device in 
 ## Limitations
 
 - **Channels only.** Direct messages and room chats are not filtered.
-- **Rules apply to existing messages; automatic checks don't.** Adding, editing, turning off or deleting a rule updates messages already in your chats: "Filter this sender" also hides that sender's earlier messages, and deleting a rule shows again what only that rule was hiding. The automatic checks (repeats, repeated characters, learning) only judge messages as they arrive. Use Mark as spam on an old message to hide it.
+- **Rules apply to existing messages; automatic checks don't.** Adding, editing, turning off or deleting a rule updates messages already in your chats: "Filter this sender" also hides that sender's earlier messages, and deleting a rule shows again what only that rule was hiding. The automatic checks (repeats, repeated characters, future message times, learning) only judge messages as they arrive. Use Mark as spam on an old message to hide it.
 - **Reveal lasts while the chat is open.** Messages you open stay open until you tap the "Tap to hide" header (or Hide on one of them) or leave the chat; they collapse again next time.
 - **Learning is per device.** It is not shared between your phones or computers, and it needs at least 2 messages marked as spam before it does anything.
+- **Future message times use this device's clock.** If your phone or computer's clock is more than 5 minutes behind, messages with a correct time look like they are from the future.
 - **Repeat tracking is not remembered.** The recent-message memory used for repeat checks is kept only while the app is running.
 - **Filtering happens in the app.** Spam still travels over the radio channel and uses airtime; the filter only keeps it from your screen.
 

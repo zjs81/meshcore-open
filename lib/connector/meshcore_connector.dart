@@ -1479,6 +1479,7 @@ class MeshCoreConnector extends ChangeNotifier {
       isReply:
           message.replyToSenderName != null ||
           ChannelMessage.parseReplyMention(message.text) != null,
+      hasFutureTimestamp: message.hasFutureTimestamp,
     );
     return applyFilterVerdict(message, verdict);
   }

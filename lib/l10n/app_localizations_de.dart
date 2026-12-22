@@ -7972,6 +7972,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Lange Folgen desselben Zeichens, z. B. „aaaaaaaaaaaaaaaaaaaa“';
 
   @override
+  String get messageFilter_futureTimestamps => 'Future Message Times';
+
+  @override
+  String get messageFilter_futureTimestampsSubtitle =>
+      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+
+  @override
   String get messageFilter_learning => 'Aus Spam-Meldungen lernen';
 
   @override
@@ -8058,6 +8065,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get messageFilter_reasonCrossSenderDuplicate =>
       'Gefiltert: dieselbe Nachricht von mehreren Absendern';
+
+  @override
+  String get messageFilter_reasonFutureTimestamp =>
+      'Filtered: sent with a time in the future';
 
   @override
   String get messageFilter_reasonLearned =>

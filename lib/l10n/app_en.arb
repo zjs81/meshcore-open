@@ -4616,6 +4616,14 @@
   "@messageFilter_repeatedCharactersSubtitle": {
     "description": "Message filter: subtitle of the Repeated Characters switch"
   },
+  "messageFilter_futureTimestamps": "Future Message Times",
+  "@messageFilter_futureTimestamps": {
+    "description": "Message filter: switch for hiding messages whose send time is in the future"
+  },
+  "messageFilter_futureTimestampsSubtitle": "Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.",
+  "@messageFilter_futureTimestampsSubtitle": {
+    "description": "Message filter: subtitle of the Future Message Times switch"
+  },
   "messageFilter_learning": "Learn from Spam Reports",
   "@messageFilter_learning": {
     "description": "Message filter: switch that lets the filter learn from the messages the user marks as spam or not spam"
@@ -4720,6 +4728,10 @@
   "messageFilter_reasonCrossSenderDuplicate": "Filtered: same message from several senders",
   "@messageFilter_reasonCrossSenderDuplicate": {
     "description": "Message filter: Filtered: same message from several senders"
+  },
+  "messageFilter_reasonFutureTimestamp": "Filtered: sent with a time in the future",
+  "@messageFilter_reasonFutureTimestamp": {
+    "description": "Message filter: reason shown on a message hidden because its send time is in the future"
   },
   "messageFilter_reasonLearned": "Filtered: looks like messages you marked as spam",
   "@messageFilter_reasonLearned": {
