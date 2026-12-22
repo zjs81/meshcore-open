@@ -35,6 +35,7 @@
   ],
 
   "cs": [
+    "chat_parts",
     "telemetryProfile_title",
     "telemetryProfile_activeLabel",
     "telemetryProfile_firmware",

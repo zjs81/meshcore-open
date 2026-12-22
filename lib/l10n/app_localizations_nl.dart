@@ -3096,6 +3096,11 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String chat_parts(Object count) {
+    return '$count onderdelen';
+  }
+
+  @override
   String get chat_markAsUnread => 'Markeer als ongelezen';
 
   @override
@@ -6961,7 +6966,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String imageSend_secondsValue(String seconds) {
-    return '$seconds s';
+    return '$seconds seconden';
   }
 
   @override

@@ -2917,6 +2917,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String chat_parts(Object count) {
+    return '$count 个部分';
+  }
+
+  @override
   String get chat_markAsUnread => '标记为未读';
 
   @override

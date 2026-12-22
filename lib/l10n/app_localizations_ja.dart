@@ -2963,6 +2963,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String chat_parts(Object count) {
+    return '$count 個の部品';
+  }
+
+  @override
   String get chat_markAsUnread => '未読としてマークする';
 
   @override

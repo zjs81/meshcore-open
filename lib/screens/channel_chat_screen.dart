@@ -64,6 +64,7 @@ import '../widgets/filtered_message_ghost.dart';
 import '../widgets/chat_composer.dart';
 import '../widgets/chat_send_pipeline.dart';
 import '../widgets/chat_zoom_wrapper.dart';
+import '../widgets/translated_message_content.dart';
 import '../widgets/message_bubble_frame.dart';
 import '../widgets/message_hover_actions.dart';
 import '../widgets/reaction_chips.dart';
@@ -76,7 +77,7 @@ import '../widgets/image_send_preview_sheet.dart';
 import '../widgets/message_status_icon.dart';
 import '../widgets/radio_stats_entry.dart';
 import '../widgets/sync_progress_overlay.dart';
-import '../widgets/translated_message_content.dart';
+import '../utils/message_fold.dart';
 import '../widgets/unread_divider.dart';
 import '../theme/mesh_theme.dart';
 import '../widgets/future_timestamp_indicator.dart';
@@ -1079,6 +1080,33 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                           final messages = connector.getChannelMessages(
                             widget.channel,
                           );
+                          // Fold multi-part channel messages into single rows.
+                          final folded = foldPartMessages<ChannelMessage>(
+                            messages: messages,
+                            getDirection: (m) => m.isOutgoing,
+                            getText: (m) => m.text,
+                            // Channel authors live in the text ("Alice: ..."),
+                            // not on the model — group by that prefix so parts
+                            // from two different senders never merge.
+                            getGroupKey: (m) => m.text.split(':').first,
+                            buildMerged: (first, mergedText, partCount) =>
+                                first.copyWith(text: mergedText, partCount: partCount),
+                          );
+                          // A filtered part must keep the whole merged row
+                          // hidden: `copyWith` on the representative only
+                          // carries part 1's verdict, so a spam word in a
+                          // later part would leak through the merge.
+                          final messagesForRows = folded.map((f) {
+                            if (f.parts.length <= 1) return f.representative;
+                            final rep = f.representative;
+                            if (rep.isFiltered) return rep;
+                            final hidden = f.parts.where(
+                                (m) => m.filterReason != null);
+                            if (hidden.isEmpty) return rep;
+                            return rep.copyWith(
+                              filterReason: hidden.first.filterReason,
+                            );
+                          }).toList();
                           // A filtered message must not trigger holiday effects.
                           final newest = connector.latestVisibleChannelMessage(
                             widget.channel,
@@ -1095,16 +1123,17 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                           );
                           final layout = _transcriptLayoutFor(
                             context,
-                            messages,
+                            messagesForRows,
                           );
                           final slots = _channelSlots(
                             context,
                             layout,
-                            messages,
+                            messagesForRows,
                           );
                           // Fewer entries than messages means the message filter
                           // hid or collapsed some.
-                          final hidesMessages = layout.length < messages.length;
+                          final hidesMessages =
+                              layout.length < messagesForRows.length;
                           if (hidesMessages) _scheduleHiddenHistoryBackfill();
 
                           if (slots.isEmpty) {

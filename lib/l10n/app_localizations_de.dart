@@ -3116,6 +3116,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String chat_parts(Object count) {
+    return '$count Teile';
+  }
+
+  @override
   String get chat_markAsUnread => 'Als ungelesen markieren';
 
   @override

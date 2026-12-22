@@ -4423,5 +4423,6 @@
   "channels_gameNoticesDefault": "По настройката на приложението",
   "chess_moveConfirmTitle": "Да изиграете ли този ход?",
   "chess_moveConfirmBody": "Сигурни ли сте, че искате да изиграете {move}?",
-  "chess_moveConfirmPlay": "Изиграй хода"
+  "chess_moveConfirmPlay": "Изиграй хода",
+  "chat_parts": "{count} части"
 }

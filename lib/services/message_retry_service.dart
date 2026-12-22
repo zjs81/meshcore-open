@@ -44,6 +44,12 @@ class RetryServiceConfig {
   final void Function(String, Message) addMessage;
   final void Function(Message) updateMessage;
   final Function(Contact)? clearContactPath;
+
+  /// Opt-in: ALSO reset the device path when a message exhausts its retries
+  /// (the flood sync at send time always uses [clearContactPath]
+  /// unconditionally; this flag governs the failure-path reset only, so
+  /// manually selected routes survive normal retry exhaustion).
+  final bool clearPathOnMaxRetry;
   final Function(Contact, Uint8List, int)? setContactPath;
   final int Function(
     int pathLength,
@@ -64,13 +70,20 @@ class RetryServiceConfig {
     int directRetries,
     List<PathSelection> recentSelections,
   )?
-  selectRetryPath;
+      selectRetryPath;
+
+  /// Pin the path that just delivered back onto the contact so the next
+  /// send reuses the last-known-good route instead of whatever the
+  /// device last advertised (which is often a freshly re-discovered path).
+  final void Function(Contact, int pathLength, Uint8List pathBytes)?
+      pinPathOnDelivery;
 
   const RetryServiceConfig({
     required this.sendMessage,
     required this.addMessage,
     required this.updateMessage,
     this.clearContactPath,
+    this.clearPathOnMaxRetry = false,
     this.setContactPath,
     this.calculateTimeout,
     this.getSelfPublicKey,
@@ -80,6 +93,7 @@ class RetryServiceConfig {
     this.recordPathResult,
     this.onDeliveryObserved,
     this.selectRetryPath,
+    this.pinPathOnDelivery,
   });
 }
 
@@ -205,6 +219,11 @@ class MessageRetryService extends ChangeNotifier {
     Uint8List? pathBytes,
     int? pathLength,
     bool isSmazCompressed = false,
+    // Multi-part: when set, this message is one chunk of a parent bubble.
+    // It rides the same serialized/ack-gated queue but does NOT create its
+    // own bubble; its status updates flow to the parent via parentMessageId.
+    String? parentMessageId,
+    int? partIndex,
   }) async {
     final messageId = const Uuid().v4();
     final resolved = resolvePathSelection(contact);
@@ -229,12 +248,18 @@ class MessageRetryService extends ChangeNotifier {
       retryCount: 0,
       pathLength: messagePathLength,
       pathBytes: messagePathBytes,
+      parentMessageId: parentMessageId,
+      partIndex: partIndex,
     );
 
     _pendingMessages[messageId] = message;
     _pendingContacts[messageId] = contact;
 
-    _config?.addMessage(contact.publicKeyHex, message);
+    // Parts of a multi-part message don't get their own bubble — the parent
+    // bubble shows the per-part status row instead.
+    if (parentMessageId == null) {
+      _config?.addMessage(contact.publicKeyHex, message);
+    }
 
     // Queue per contact — one message in-flight per contact at a time, and
     // bounded globally by _maxGlobalInFlight across all contacts so we never
@@ -743,9 +768,14 @@ class MessageRetryService extends ChangeNotifier {
       final failedMessage = message.copyWith(status: MessageStatus.failed);
       _pendingMessages[messageId] = failedMessage;
 
-      if (config?.appSettingsService?.settings.clearPathOnMaxRetry == true &&
-          config?.clearContactPath != null) {
-        config!.clearContactPath!(contact);
+      // Release any sticky last-delivered path pin so the NEXT message
+      // re-discovers rather than reusing a path that just failed. This is
+      // the failure counterpart to pinPathOnDelivery: a path that can't
+      // deliver should not stay pinned (the device resets it and will
+      // re-discover on the next send). The device-side path reset frame
+      // is issued by clearContactPath itself.
+      if (config?.clearContactPath != null && config!.clearPathOnMaxRetry) {
+        config.clearContactPath!(contact);
       }
 
       // Nothing got through on any route: treat the contact as unreachable

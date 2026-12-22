@@ -5341,6 +5341,12 @@ abstract class AppLocalizations {
   /// **'Unread: {count}'**
   String chat_unread(int count);
 
+  /// No description provided for @chat_parts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} parts'**
+  String chat_parts(Object count);
+
   /// No description provided for @chat_markAsUnread.
   ///
   /// In en, this message translates to:

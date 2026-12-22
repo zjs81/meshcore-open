@@ -4485,5 +4485,6 @@
   "channels_gameNoticesDefault": "Conforme o ajuste do aplicativo",
   "chess_moveConfirmTitle": "Jogar este lance?",
   "chess_moveConfirmBody": "Tem certeza de que quer jogar {move}?",
-  "chess_moveConfirmPlay": "Jogar"
+  "chess_moveConfirmPlay": "Jogar",
+  "chat_parts": "{count} partes"
 }

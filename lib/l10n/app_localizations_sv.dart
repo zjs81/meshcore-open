@@ -3073,6 +3073,11 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String chat_parts(Object count) {
+    return '$count delar';
+  }
+
+  @override
   String get chat_markAsUnread => 'Markera som oläst';
 
   @override

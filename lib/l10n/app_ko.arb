@@ -4795,5 +4795,6 @@
   "channels_gameNoticesDefault": "앱 기본값 사용",
   "chess_moveConfirmTitle": "이 수를 둘까요?",
   "chess_moveConfirmBody": "{move}를 두시겠습니까?",
-  "chess_moveConfirmPlay": "두기"
+  "chess_moveConfirmPlay": "두기",
+  "chat_parts": "{count}개 부품"
 }

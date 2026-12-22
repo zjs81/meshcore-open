@@ -4403,5 +4403,6 @@
   "channels_gameNoticesDefault": "Як у налаштуваннях застосунку",
   "chess_moveConfirmTitle": "Зіграти цей хід?",
   "chess_moveConfirmBody": "Ви впевнені, що хочете зіграти {move}?",
-  "chess_moveConfirmPlay": "Зіграти хід"
+  "chess_moveConfirmPlay": "Зіграти хід",
+  "chat_parts": "{count} частин"
 }

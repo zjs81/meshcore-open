@@ -3097,6 +3097,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String chat_parts(Object count) {
+    return '$count rész';
+  }
+
+  @override
   String get chat_markAsUnread => 'Megjelölés olvasatlanként';
 
   @override
