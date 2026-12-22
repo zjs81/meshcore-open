@@ -7958,6 +7958,13 @@ class AppLocalizationsSl extends AppLocalizations {
       'Dolga zaporedja istega znaka, kot je „aaaaaaaaaaaaaaaaaaaa“';
 
   @override
+  String get messageFilter_futureTimestamps => 'Future Message Times';
+
+  @override
+  String get messageFilter_futureTimestampsSubtitle =>
+      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+
+  @override
   String get messageFilter_learning => 'Uči se iz prijav neželenih sporočil';
 
   @override
@@ -8046,6 +8053,10 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get messageFilter_reasonCrossSenderDuplicate =>
       'Filtrirano: isto sporočilo od več pošiljateljev';
+
+  @override
+  String get messageFilter_reasonFutureTimestamp =>
+      'Filtered: sent with a time in the future';
 
   @override
   String get messageFilter_reasonLearned =>

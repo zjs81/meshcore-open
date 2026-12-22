@@ -200,6 +200,39 @@ void main() {
     );
   });
 
+  test('future-dated messages are stored tagged from both frame types '
+      'when that check is on', () async {
+    await _connect();
+    await _filter.updateSettings(
+      _filter.settings.copyWith(futureTimestamps: true),
+    );
+    addTearDown(
+      () => _filter.updateSettings(
+        _filter.settings.copyWith(futureTimestamps: false),
+      ),
+    );
+    final channel = _channelAt(2);
+    final unreadBefore = channel.unreadCount;
+    const synced = 'Sent from next week';
+    const logged = 'Sent from next month';
+    final future = _nowSecs() + const Duration(days: 7).inSeconds;
+    _connector.handleFrameForTest(
+      ReviewFrames.channelMessage(
+        channelIndex: 2,
+        sender: 'Marty',
+        message: synced,
+        timestampSecs: future,
+      ),
+    );
+    _connector.handleFrameForTest(
+      _logRxGroupText(_psk(2), 'Doc: $logged', future),
+    );
+    await _waitFor(() => _find(2, synced) != null && _find(2, logged) != null);
+    expect(_find(2, synced)!.filterReason, 'futureTimestamp');
+    expect(_find(2, logged)!.filterReason, 'futureTimestamp');
+    expect(channel.unreadCount, unreadBefore);
+  });
+
   test('mark spam and not spam update the stored message', () async {
     await _connect();
     const text = 'Selling radios cheap, message me';

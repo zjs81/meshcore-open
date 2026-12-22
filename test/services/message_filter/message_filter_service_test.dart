@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:meshcore_open/models/channel_message.dart';
+import 'package:meshcore_open/models/message.dart'
+    show futureTimestampTolerance;
 import 'package:meshcore_open/models/message_filter.dart';
 import 'package:meshcore_open/services/message_filter/message_filter_service.dart';
 import 'package:meshcore_open/storage/message_filter_store.dart';
@@ -265,6 +268,76 @@ void main() {
     }
     // Mentions were not recorded, so the plain text starts fresh.
     expect(eval('a', 'are you home yet'), isNull);
+  });
+
+  group('future message times', () {
+    /// Evaluates [text] sent [ahead] of its arrival, as the connector does.
+    FilterVerdict? evalAhead(
+      String text,
+      Duration ahead, {
+      String channel = _channel,
+      String sender = 'a',
+    }) {
+      final message = ChannelMessage(
+        senderName: sender,
+        text: text,
+        timestamp: now.add(ahead),
+        receivedAt: now,
+        isOutgoing: false,
+      );
+      return service.evaluate(
+        channelId: channel,
+        sender: message.senderName,
+        text: message.text,
+        sentAt: message.timestamp,
+        hasFutureTimestamp: message.hasFutureTimestamp,
+      );
+    }
+
+    Future<void> turnOn() => service.updateSettings(
+      service.settings.copyWith(futureTimestamps: true),
+    );
+
+    test('off by default', () {
+      expect(evalAhead('hello', const Duration(days: 1)), isNull);
+    });
+
+    test('hides only times past the tolerance', () async {
+      await turnOn();
+      const second = Duration(seconds: 1);
+      expect(evalAhead('one', const Duration(days: -30)), isNull);
+      expect(evalAhead('two', Duration.zero), isNull);
+      expect(evalAhead('three', futureTimestampTolerance - second), isNull);
+      expect(evalAhead('four', futureTimestampTolerance), isNull);
+      expect(
+        evalAhead('five', futureTimestampTolerance + second),
+        const FilterVerdict(reason: FilterReason.futureTimestamp),
+      );
+    });
+
+    test('skips excluded channels, GIFs and the master switch off', () async {
+      await turnOn();
+      const day = Duration(days: 1);
+      expect(evalAhead('g:some-gif', day), isNull);
+      await service.setChannelExcluded('off', true);
+      expect(evalAhead('one', day, channel: 'off'), isNull);
+      await service.updateSettings(service.settings.copyWith(enabled: false));
+      expect(evalAhead('two', day), isNull);
+    });
+
+    test('rules, repeated characters and repeats decide first', () async {
+      await turnOn();
+      const day = Duration(days: 1);
+      await service.addRule(const FilterRule(id: 'r', pattern: 'promo'));
+      expect(evalAhead('promo', day)?.reason, FilterReason.textRule);
+      expect(
+        evalAhead('n${'o' * 20}', day)?.reason,
+        FilterReason.repeatedCharacters,
+      );
+      expect(evalAhead('hello', day)?.reason, FilterReason.futureTimestamp);
+      now = now.add(const Duration(minutes: 1));
+      expect(evalAhead('hello', day)?.reason, FilterReason.duplicate);
+    });
   });
 
   test('not spam exempts duplicates in that channel', () async {

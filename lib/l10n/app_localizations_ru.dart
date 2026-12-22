@@ -8003,6 +8003,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Длинные последовательности одного символа, например «aaaaaaaaaaaaaaaaaaaa»';
 
   @override
+  String get messageFilter_futureTimestamps => 'Future Message Times';
+
+  @override
+  String get messageFilter_futureTimestampsSubtitle =>
+      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+
+  @override
   String get messageFilter_learning => 'Учиться на жалобах на спам';
 
   @override
@@ -8093,6 +8100,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get messageFilter_reasonCrossSenderDuplicate =>
       'Отфильтровано: одно и то же сообщение от нескольких отправителей';
+
+  @override
+  String get messageFilter_reasonFutureTimestamp =>
+      'Filtered: sent with a time in the future';
 
   @override
   String get messageFilter_reasonLearned =>
