@@ -24,6 +24,9 @@ final RegExp _partSuffixRegex = RegExp(r' \[(\d+)/(\d+) #([0-9a-fA-F]{2})\]$');
 // Backward-compatible variant: legacy parts without a message id.
 final RegExp _partSuffixRegexNoId = RegExp(r' \[(\d+)/(\d+)\]$');
 
+/// Upper bound on part counts accepted on the wire (sender and receiver).
+const int maxMultipartTotal = 64;
+
 /// Parses a part suffix ` [i/n #hh]` (or the legacy ` [i/n]` without an id).
 /// Returns `(index, total, msgIdHex)` where `msgIdHex` is `''` when the suffix
 /// carried no id; or `null` if [text] does not end with a valid part suffix.
@@ -35,6 +38,9 @@ final RegExp _partSuffixRegexNoId = RegExp(r' \[(\d+)/(\d+)\]$');
   final total = int.tryParse(m.group(2)!);
   final msgId = m.groupCount >= 3 ? m.group(3)!.toLowerCase() : '';
   if (index == null || total == null || total < 2 || index < 1) return null;
+  // A peer controls `total` — clamp to the supported limit and validate the
+  // index so a crafted suffix (` [1/100000000 #ab]`) can't blow up memory.
+  if (total > maxMultipartTotal || index > total) return null;
   return (index: index, total: total, msgId: msgId);
 }
 
@@ -113,43 +119,58 @@ SplitResult splitMessageForMeshCore(
     final suffixExample = ' [$maxParts/$maxParts #$id]';
     final suffixBytes = utf8.encode(suffixExample).length;
     chunks = <String>[];
-    var start = 0;
+    // Walk RUNE boundaries: indexes into [rb] are code-unit offsets that never
+    // split a surrogate pair (a chunk ending mid-emoji would be re-encoded by
+    // the receiver as replacement characters).
+    final rb = <int>[0];
+    var ci = 0;
+    for (final r in text.runes) {
+      ci += r > 0xFFFF ? 2 : 1; // surrogate pair = 2 UTF-16 code units
+      rb.add(ci);
+    }
+    var bi = 0; // boundary index (rune counter)
     final textLen = text.length;
 
-    while (start < textLen) {
-      var end = start;
-      int? lastGood;
-      while (end < textLen) {
-        final candidate = text.substring(start, end + 1);
+    while (rb[bi] < textLen) {
+      var end = bi; // rune index of last rune in candidate
+      int? lastGood; // rune index AFTER the last split char that fit
+      while (end + 1 < rb.length && rb[end + 1] <= textLen) {
+        final candidate = text.substring(rb[bi], rb[end + 1]);
         if (utf8.encode(candidate).length + suffixBytes > limit) break;
-        if (splitChars.contains(text[end])) lastGood = end + 1;
+        if (splitChars.contains(text[rb[end]])) lastGood = end + 1;
         end++;
       }
-      if (end == start) {
+      // Exclusive rune indexes must stay <= rb.length - 1 (rb's last entry
+      // IS the end-of-text offset).
+      final endX = end + 1 <= rb.length - 1 ? end + 1 : rb.length - 1;
+      if (end == bi) {
         // Single rune too big — force split on a rune boundary.
-        var i = start + 1;
-        while (i < textLen &&
-            utf8.encode(text.substring(start, i)).length + suffixBytes <=
+        var i = bi + 1;
+        while (i < rb.length &&
+            utf8.encode(text.substring(rb[bi], rb[i])).length + suffixBytes <=
                 limit) {
           i++;
         }
-        chunks.add(text.substring(start, max(i, start + 1)));
-        start = max(i, start + 1);
-      } else if (lastGood != null && lastGood > start) {
-        chunks.add(text.substring(start, lastGood));
-        start = lastGood;
+        chunks.add(text.substring(
+            rb[bi], rb[min(max(i, bi + 1), rb.length - 1)]));
+        bi = min(max(i, bi + 1), rb.length - 1);
+      } else if (lastGood != null && lastGood > bi) {
+        chunks.add(text.substring(rb[bi], rb[lastGood]));
+        bi = lastGood;
       } else {
-        chunks.add(text.substring(start, end));
-        start = end;
+        chunks.add(text.substring(rb[bi], rb[endX]));
+        bi = endX;
       }
     }
 
     if (chunks.length == 1) {
       return SplitResult(parts: [text], msgId: id);
     }
+    // Converged only when the count stops changing — reserving space for the
+    // new count's digit-width can itself change the count, so keep looping
+    // until stable (otherwise the trim below would DELETE original text).
     if (chunks.length == maxParts) break;
     maxParts = chunks.length;
-    if (chunks.length == maxParts) break;
   }
 
   // Attach suffixes. Trim a part if part+suffix exceeds the limit (rare).

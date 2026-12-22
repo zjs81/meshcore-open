@@ -7,10 +7,16 @@ class FoldedMessage<T> {
   final String mergedText;
   final int partCount;
 
+  /// Every message that was folded into this run (including the
+  /// representative), in order. Callers that must preserve per-part verdicts
+  /// (e.g. spam filtering) inspect this instead of only the representative.
+  final List<T> parts;
+
   const FoldedMessage({
     required this.representative,
     required this.mergedText,
     required this.partCount,
+    this.parts = const [],
   });
 }
 
@@ -35,6 +41,11 @@ List<FoldedMessage<T>> foldPartMessages<T>({
   required String Function(T) getText,
   required T Function(T first, String mergedText, int partCount) buildMerged,
   int Function(T)? getPartCount,
+
+  /// Extra grouping key (e.g. the sender's identity). Parts of one logical
+  /// message always share it; two different senders never merge even when
+  /// their direction, total, and msgId collide.
+  String Function(T)? getGroupKey,
 }) {
   final result = <FoldedMessage<T>>[];
   var i = 0;
@@ -56,15 +67,17 @@ List<FoldedMessage<T>> foldPartMessages<T>({
     }
 
     // Gather a maximal run of consecutive part-messages with the same
-    // direction, total, and msgId.
+    // direction, group key (sender), total, and msgId.
     final direction = getDirection(current);
     final total = suffix.total;
     final msgId = suffix.msgId;
+    final groupKey = getGroupKey?.call(current);
     final run = <T>[current];
     var j = i + 1;
     while (j < messages.length) {
       final next = messages[j];
       if (getDirection(next) != direction) break;
+      if (groupKey != null && getGroupKey?.call(next) != groupKey) break;
       final nextSuffix = parsePartSuffix(getText(next));
       if (nextSuffix == null ||
           nextSuffix.total != total ||

@@ -118,6 +118,20 @@ class MultiPartAssembler {
 
   String _key(String senderPubKey, String msgId) => '$senderPubKey:$msgId';
 
+  /// Drops ALL assembler state — inbound buffers (with their timers) and the
+  /// outbound part cache. Called when the connector switches to a different
+  /// radio session so timers from the old session can't commit old messages
+  /// under the new session's storage scope.
+  void resetSession() {
+    for (final b in _inbound.values) {
+      b.timer?.cancel();
+      b.requestTimer?.cancel();
+    }
+    _inbound.clear();
+    _outbound.clear();
+    _inflightRequests.clear();
+  }
+
   /// Feed an inbound part. [message] is the parsed `Message` for this part
   /// (its `.text` still contains the suffix). Returns `true` if the part was
   /// consumed by the assembler (i.e. the connector should NOT render it as a
@@ -128,7 +142,7 @@ class MultiPartAssembler {
     if (parsed == null) return false; // Not a part — caller handles normally.
 
     final key = _key(message.senderKeyHex, parsed.msgId);
-    final buffer = _inbound.putIfAbsent(
+    var buffer = _inbound.putIfAbsent(
       key,
       () => _InboundBuffer(template: message, total: parsed.total),
     );
@@ -155,26 +169,27 @@ class MultiPartAssembler {
 
     // A part arrived on a COMPLETED buffer with a DIFFERENT body than what we
     // stored: that's a new message that happened to reuse the 1-byte msgId.
-    // Reset the buffer so it's treated as a fresh message.
+    // Replace the buffer with a FRESH one — reusing the old instance would
+    // keep the previous message's template (id/total/creation time), so the
+    // reassembled callback would overwrite the old bubble instead of making
+    // a new one.
     if (buffer.complete) {
-      buffer.parts.clear();
-      buffer.complete = false;
-      buffer.partialEmitted = false;
       buffer.timer?.cancel();
       buffer.requestTimer?.cancel();
-      buffer.activeRequestIndex = null;
-      buffer.activeRequestCompleter = null;
-      buffer.received = 0;
-      buffer.requestedIndices.clear();
-      buffer.ackedRequestIndices.clear();
+      buffer = _InboundBuffer(template: message, total: parsed.total);
+      _inbound[key] = buffer;
     }
 
     buffer.parts[parsed.index] = body;
     buffer.received = buffer.parts.length;
     // The part arrived, so any outstanding re-request for it is satisfied.
-    _inflightRequests.remove('${parsed.msgId}:${parsed.index}');
+    _inflightRequests.remove('${parsed.msgId}:${parsed.index}'); // legacy key
+    _inflightRequests.remove(
+        '${message.senderKeyHex}:${parsed.msgId}:${parsed.index}');
     buffer.requestedIndices.remove(parsed.index);
     buffer.ackedRequestIndices.remove(parsed.index);
+    buffer.requestAttempts.remove(parsed.index);
+    buffer.exhaustedIndices.remove(parsed.index);
     // If this was the part the serial re-request queue was waiting on,
     // complete its completer so the queue advances to the next missing part.
     if (buffer.activeRequestIndex == parsed.index) {
@@ -199,7 +214,9 @@ class MultiPartAssembler {
       buffer.activeRequestIndex = null;
       buffer.activeRequestCompleter?.complete();
       buffer.activeRequestCompleter = null;
-      _inflightRequests.remove('${parsed.msgId}:${parsed.index}');
+      _inflightRequests.remove('${parsed.msgId}:${parsed.index}'); // legacy key
+    _inflightRequests.remove(
+        '${message.senderKeyHex}:${parsed.msgId}:${parsed.index}');
       // KEEP the buffer (mark complete) instead of removing it: a late
       // duplicate final part would otherwise create a fresh phantom buffer
       // that re-requests the already-received parts. The sweep removes it
@@ -249,16 +266,27 @@ class MultiPartAssembler {
   /// control message. If we still have that part cached, the connector is
   /// expected to resend it (this method returns the cached part text, or
   /// null). [senderPubKey] identifies who asked.
-  String? takeOutboundPart(String msgId, int index) {
-    final entry = _outbound[msgId];
+  String? takeOutboundPart(
+    String recipientKeyHex,
+    String msgId,
+    int index,
+  ) {
+    final entry = _outbound['$recipientKeyHex:$msgId'];
     if (entry == null) return null;
     return entry.parts[index];
   }
 
-  /// Records an outbound part so it can be re-sent if the recipient later
-  /// requests it. [fullPartText] must include the ` [x/y #hh]` suffix.
-  void recordOutbound(String msgId, List<String> fullPartTexts) {
-    _outbound[msgId] = _OutboundEntry(
+  /// Records an outbound part so the RECIPIENT ([recipientKeyHex]) can later
+  /// re-request it. Cache entries are scoped by recipient + 1-byte id: ids
+  /// collide between conversations, and a cached part must only ever be
+  /// re-sent to the peer it was originally addressed to. [fullPartText] must
+  /// include the ` [x/y #hh]` suffix.
+  void recordOutbound(
+    String recipientKeyHex,
+    String msgId,
+    List<String> fullPartTexts,
+  ) {
+    _outbound['$recipientKeyHex:$msgId'] = _OutboundEntry(
       parts: {
         for (var i = 0; i < fullPartTexts.length; i++) i + 1: fullPartTexts[i],
       },
@@ -267,9 +295,15 @@ class MultiPartAssembler {
     _ensureSweep();
   }
 
-  /// True if we still have the parts for [msgId] cached — i.e. we sent this
-  /// multi-part message and can honour a receiver's `MR` re-request.
-  bool hasOutbound(String msgId) => _outbound.containsKey(msgId);
+  /// True if we still have the parts for [msgId] cached for [recipientKeyHex]
+  /// — i.e. we sent this multi-part message and can honour their `MR`
+  /// re-request.
+  bool hasOutbound(String recipientKeyHex, String msgId) =>
+      _outbound.containsKey('$recipientKeyHex:$msgId');
+
+  /// Max MCREQs we send for any single missing index before giving up on it
+  /// (and moving on to other gaps).
+  static const int _maxRequestsPerIndex = 2;
 
   /// Serial re-request driver. Requests the lowest missing part (one MCREQ in
   /// flight at a time for this message), waits for it to arrive, then advances
@@ -284,7 +318,7 @@ class MultiPartAssembler {
     final have = buffer.parts.keys.toSet();
     int? next;
     for (var i = 1; i <= total; i++) {
-      if (!have.contains(i)) {
+      if (!have.contains(i) && !buffer.exhaustedIndices.contains(i)) {
         next = i;
         break;
       }
@@ -303,7 +337,7 @@ class MultiPartAssembler {
     // handler clears this flag to allow one retry.
     if (buffer.ackedRequestIndices.contains(idx)) return;
 
-    final reqKey = '$msgId:$idx';
+    final reqKey = '$senderPubKey:$msgId:$idx';
     // Serialised: only one outstanding MCREQ per message. The _inflightRequests
     // set additionally guards against a duplicate request for the same index
     // from a concurrent code path.
@@ -342,6 +376,13 @@ class MultiPartAssembler {
       buffer.activeRequestCompleter = null;
       buffer.requestedIndices.remove(idx);
       buffer.ackedRequestIndices.remove(idx);
+      // Bounded retries: after N failed attempts, give up on THIS index and
+      // advance the serial queue to other gaps instead of retrying it forever.
+      final attempts = (buffer.requestAttempts[idx] ?? 0) + 1;
+      buffer.requestAttempts[idx] = attempts;
+      if (attempts >= _maxRequestsPerIndex) {
+        buffer.exhaustedIndices.add(idx);
+      }
       _pumpRequestQueue(senderPubKey, msgId, total);
     });
 
@@ -351,11 +392,12 @@ class MultiPartAssembler {
     unawaited(
       sendPartRequest(senderPubKey, msgId, idx)
           .then((_) {
-            // MCREQ link-ACKed. Mark it so we do NOT re-send the same MCREQ while
-            // we're just waiting for the requested part to arrive — that's exactly
-            // the duplicate-MCREQ bug. The part's arrival (_pumpRequestQueue /
-            // handleInbound) clears the ack flag and advances the queue.
-            buffer.ackedRequestIndices.add(idx);
+            // The retry-service future resolves when the MCREQ is ENQUEUED,
+            // not when it is ACKed — so we deliberately do NOT mark it acked
+            // here (that would suppress the bounded retry if the queue takes
+            // longer than [requestTimeout] to drain). The part's arrival
+            // (_pumpRequestQueue / handleInbound) clears the flags and
+            // advances the queue; the requestTimer bounds the wait.
           })
           .catchError((_) {
             _inflightRequests.remove(reqKey);
@@ -496,6 +538,13 @@ class _InboundBuffer {
   /// [_pumpRequestQueue]), which prevents re-sending the SAME part over and
   /// over the moment its MCREQ is ACKed — we wait for the part to arrive.
   final Set<int> requestedIndices = {};
+
+  /// How many times we have re-requested each index. After
+  /// [_maxRequestsPerIndex] tries we give up on that index and let the serial
+  /// queue advance to other gaps, instead of retrying the same dead part
+  /// forever (a late part is still accepted whenever it does arrive).
+  final Map<int, int> requestAttempts = {};
+  final Set<int> exhaustedIndices = {};
 
   /// Indexes whose MCREQ has been SENT and link-ACKed but whose part has not
   /// yet arrived. While an index is in this set we MUST NOT re-send its MCREQ

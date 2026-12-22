@@ -77,6 +77,15 @@ void main() {
       expect(isMultipartControl('normal message'), isFalse);
       expect(isMultipartControl('MR:a1'), isFalse);
     });
+    test('crafted suffixes are rejected', () {
+      // Huge totals and out-of-range indices must not be accepted — a peer
+      // controls the suffix and could otherwise exhaust memory.
+      expect(parsePartSuffix('x [1/100000000 #ab]'), isNull);
+      expect(parsePartSuffix('x [5/3 #ab]'), isNull);
+      expect(parsePartSuffix('x [0/3 #ab]'), isNull);
+      expect(parsePartSuffix('x [2/2 #ab]'), isNotNull);
+    });
+
     test('buildPartRequest formats correctly', () {
       expect(buildPartRequest('a1', 2), 'MR:a1:2');
     });

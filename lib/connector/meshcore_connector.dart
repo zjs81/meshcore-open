@@ -584,6 +584,8 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Reassembles multi-part messages, requests missing parts, and caches
   /// recently sent parts so this device can honour re-requests from others.
   late final MultiPartAssembler _partAssembler;
+  bool _partAssemblerReady = false;
+
   /// Maps a multi-part message id (the 2-char hex from the ` [x/y #hh]`
   /// suffix) to the outgoing bubble that owns it, so an inbound MCREQ can
   /// flip the right part's status to "rerequested".
@@ -2532,6 +2534,7 @@ class MeshCoreConnector extends ChangeNotifier {
     Future<void> Function(String channelId)? onChannelStorageCleared,
   }) {
     _retryService = retryService;
+    _partAssemblerReady = true;
     _partAssembler = MultiPartAssembler(
       onComplete: (template, mergedBody, partStatuses) {
         final total = parsePartSuffix(template.text)?.total ?? 1;
@@ -2592,6 +2595,11 @@ class MeshCoreConnector extends ChangeNotifier {
         addMessage: _addMessage,
         updateMessage: _updateMessage,
         clearContactPath: clearContactPath,
+        // Failure-path reset is opt-in (the pre-send flood sync above always
+        // clears regardless); otherwise manually selected routes would be
+        // discarded for ordinary (non-multipart) messages too.
+        clearPathOnMaxRetry:
+            _appSettingsService?.settings.clearPathOnMaxRetry ?? false,
         setContactPath: setContactPath,
         calculateTimeout:
             (
@@ -5568,8 +5576,9 @@ class MeshCoreConnector extends ChangeNotifier {
     _addMessage(contact.publicKeyHex, outgoing);
     notifyListeners();
 
-    // Cache parts for re-request (receiver-side MCREQ handling).
-    _partAssembler.recordOutbound(split.msgId, parts);
+    // Cache parts for re-request (receiver-side MCREQ handling), scoped to
+    // this recipient.
+    _partAssembler.recordOutbound(contact.publicKeyHex, split.msgId, parts);
     _outboundMsgIndex[split.msgId] = (
       contactKeyHex: contact.publicKeyHex,
       messageId: outgoing.messageId,
@@ -5649,7 +5658,21 @@ class MeshCoreConnector extends ChangeNotifier {
     }
     final updated = List<PartStatus>.from(statuses);
     updated[partIndex] = status;
-    messages[index] = msg.copyWith(partStatuses: updated);
+    // Recompute the parent bubble's overall status from the part vector so
+    // the UI icon tracks reality: all failed -> failed (enables Retry),
+    // all delivered -> delivered, otherwise still in-flight (sent).
+    MessageStatus parentStatus;
+    if (updated.every((s) => s == PartStatus.failed)) {
+      parentStatus = MessageStatus.failed;
+    } else if (updated.every((s) => s == PartStatus.delivered)) {
+      parentStatus = MessageStatus.delivered;
+    } else {
+      parentStatus = MessageStatus.sent;
+    }
+    messages[index] = msg.copyWith(
+      partStatuses: updated,
+      status: parentStatus,
+    );
     unawaited(_messageStore.saveMessages(contactKeyHex, messages));
     notifyListeners();
   }
@@ -10039,6 +10062,9 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   void _addMessage(String pubKeyHex, Message message) {
+    // Hidden control messages (multipart re-requests) are protocol traffic:
+    // never insert them into the conversation.
+    if (isMultipartControl(message.text)) return;
     _conversations.putIfAbsent(pubKeyHex, () => []);
     final messages = _conversations[pubKeyHex]!;
 
@@ -10117,7 +10143,9 @@ class MeshCoreConnector extends ChangeNotifier {
   /// suppressed (hidden + not forwarded to the agent). After the window
   /// elapses, the same text is allowed again — a legitimate repeat (e.g. "ok"
   /// sent 5 minutes later) must not be swallowed forever.
-  static const Duration _duplicateSuppressWindow = Duration(seconds: 90);
+  /// Max clock skew tolerated when deciding two inbound frames are the same
+  /// frame re-delivered (same text AND same sender timestamp).
+  static const Duration _redeliveryWindow = Duration(seconds: 2);
 
   /// Returns true if [incoming] is a plain (non-parted) message whose body is
   /// identical to the most recent previously-received plain message in the
@@ -10139,10 +10167,13 @@ class MeshCoreConnector extends ChangeNotifier {
       if (prev.isOutgoing) continue;
       if (prev.partCount > 1) continue;
       if (prev.text != incoming.text) return false;
-      // Same body: suppress only if it arrived recently (re-delivery), not a
-      // legitimate repeat after the window has elapsed.
-      return incoming.timestamp.difference(prev.timestamp) <=
-          _duplicateSuppressWindow;
+      // Same body: suppress ONLY when it is a re-delivery of the same frame —
+      // i.e. the sender's timestamp is (near-)identical. A literal repeat with
+      // a NEW sender timestamp is a legitimate second message, not a
+      // re-delivery, and must be shown.
+      return incoming.timestamp == prev.timestamp ||
+          incoming.timestamp.difference(prev.timestamp).abs() <=
+              _redeliveryWindow;
     }
     return false;
   }
@@ -10158,16 +10189,19 @@ class MeshCoreConnector extends ChangeNotifier {
   /// [template] carries sender/direction/timestamp; [mergedBody] is the
   /// suffix-stripped concatenation; [partCount] is how many parts were
   /// actually received (== total when complete).
-  /// Handles an inbound `MR|<msgId>|<index>` control message by resending
+  /// Handles an inbound `MR:<msgId>:<index>` control message by resending
   /// only the requested part (if still cached), verbatim (no SMAZ). The
-  /// control message itself is never rendered.
+  /// control message itself is never rendered. The outbound cache is scoped
+  /// by recipient, so only the peer a multi-part message was addressed to can
+  /// pull its parts back.
   void _handlePartRequest(Message message) {
-    final parts = message.text.split('|');
+    final parts = message.text.split(':');
     if (parts.length != 3) return;
     final msgId = parts[1];
     final index = int.tryParse(parts[2]);
     if (msgId.length != 2 || index == null) return;
-    final cached = _partAssembler.takeOutboundPart(msgId, index);
+    final cached =
+        _partAssembler.takeOutboundPart(message.senderKeyHex, msgId, index);
     if (cached == null) return;
     final contact = _contactByPubKeyHex(message.senderKeyHex);
     if (contact == null) return;
@@ -10874,6 +10908,10 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Drops the conversation and channel history held in memory, so a
   /// different radio never shows or persists another radio's messages.
   void _clearSessionMessageState() {
+    // The assembler outlives histories: its gap timers would otherwise commit
+    // the OLD radio's partial messages under the NEW radio's storage scope.
+    if (_partAssemblerReady) _partAssembler.resetSession();
+    _outboundMsgIndex.clear();
     _messageHistoryGeneration++;
     _conversationPageLoads.clear();
     _channelPageLoads.clear();
@@ -11229,6 +11267,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _notifySubscription?.cancel();
     _notificationReplySubscription?.cancel();
     _notificationService.releaseReplyPort();
+    if (_partAssemblerReady) _partAssembler.dispose();
     _notifyListenersTimer?.cancel();
     unawaited(_coalescedWrites.flush());
     _reconnectTimer?.cancel();

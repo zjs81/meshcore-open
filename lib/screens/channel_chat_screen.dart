@@ -1081,11 +1081,28 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                             messages: messages,
                             getDirection: (m) => m.isOutgoing,
                             getText: (m) => m.text,
+                            // Channel authors live in the text ("Alice: ..."),
+                            // not on the model — group by that prefix so parts
+                            // from two different senders never merge.
+                            getGroupKey: (m) => m.text.split(':').first,
                             buildMerged: (first, mergedText, partCount) =>
                                 first.copyWith(text: mergedText, partCount: partCount),
                           );
-                          final messagesForRows =
-                              folded.map((f) => f.representative).toList();
+                          // A filtered part must keep the whole merged row
+                          // hidden: `copyWith` on the representative only
+                          // carries part 1's verdict, so a spam word in a
+                          // later part would leak through the merge.
+                          final messagesForRows = folded.map((f) {
+                            if (f.parts.length <= 1) return f.representative;
+                            final rep = f.representative;
+                            if (rep.isFiltered) return rep;
+                            final hidden = f.parts.where(
+                                (m) => m.filterReason != null);
+                            if (hidden.isEmpty) return rep;
+                            return rep.copyWith(
+                              filterReason: hidden.first.filterReason,
+                            );
+                          }).toList();
                           // A filtered message must not trigger holiday effects.
                           final newest = connector.latestVisibleChannelMessage(
                             widget.channel,

@@ -19,6 +19,7 @@ Message _part(String text) => Message(
     );
 
 void main() {
+  const String recipient = 'aabbccdd';
   group('MultiPartAssembler inbound', () {
     test('reassembles a 3-part message and fires onComplete', () async {
       final completer = Completer<(Message, String)>();
@@ -403,10 +404,10 @@ void main() {
         onPartial: (_, _, _, _, _) {},
         sendPartRequest: (_, _, _) async {},
       );
-      asm.recordOutbound('a1', ['p1 [1/3 #a1]', 'p2 [2/3 #a1]', 'p3 [3/3 #a1]']);
-      expect(asm.takeOutboundPart('a1', 2), 'p2 [2/3 #a1]');
-      expect(asm.takeOutboundPart('a1', 9), isNull);
-      expect(asm.takeOutboundPart('zz', 1), isNull);
+      asm.recordOutbound(recipient, 'a1', ['p1 [1/3 #a1]', 'p2 [2/3 #a1]', 'p3 [3/3 #a1]']);
+      expect(asm.takeOutboundPart(recipient, 'a1', 2), 'p2 [2/3 #a1]');
+      expect(asm.takeOutboundPart(recipient, 'a1', 9), isNull);
+      expect(asm.takeOutboundPart('zz', 'a1', 1), isNull);
       asm.dispose();
     });
   });

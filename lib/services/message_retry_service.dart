@@ -44,6 +44,12 @@ class RetryServiceConfig {
   final void Function(String, Message) addMessage;
   final void Function(Message) updateMessage;
   final Function(Contact)? clearContactPath;
+
+  /// Opt-in: ALSO reset the device path when a message exhausts its retries
+  /// (the flood sync at send time always uses [clearContactPath]
+  /// unconditionally; this flag governs the failure-path reset only, so
+  /// manually selected routes survive normal retry exhaustion).
+  final bool clearPathOnMaxRetry;
   final Function(Contact, Uint8List, int)? setContactPath;
   final int Function(
     int pathLength,
@@ -77,6 +83,7 @@ class RetryServiceConfig {
     required this.addMessage,
     required this.updateMessage,
     this.clearContactPath,
+    this.clearPathOnMaxRetry = false,
     this.setContactPath,
     this.calculateTimeout,
     this.getSelfPublicKey,
@@ -767,8 +774,8 @@ class MessageRetryService extends ChangeNotifier {
       // deliver should not stay pinned (the device resets it and will
       // re-discover on the next send). The device-side path reset frame
       // is issued by clearContactPath itself.
-      if (config?.clearContactPath != null) {
-        config!.clearContactPath!(contact);
+      if (config?.clearContactPath != null && config!.clearPathOnMaxRetry) {
+        config.clearContactPath!(contact);
       }
 
       // Nothing got through on any route: treat the contact as unreachable

@@ -119,7 +119,13 @@ class ByteCountedTextField extends StatelessWidget {
         final effectiveText = encoder != null
             ? encoder!(value.text)
             : value.text;
-        final usedBytes = utf8.encode(effectiveText).length;
+        // Multi-part DMs are sent from the RAW text with encoding bypassed
+        // for the parts, so the counter must measure the same raw text the
+        // connector will split — otherwise compression could show one part
+        // while the message actually enqueues several.
+        final counterSource =
+            partLimitBytes != null ? value.text : effectiveText;
+        final usedBytes = utf8.encode(counterSource).length;
         final ratio = maxBytes > 0 ? usedBytes / maxBytes : 0.0;
         final showCounter = counterOnlyNearLimit
             ? ratio > warningThreshold
@@ -133,8 +139,9 @@ class ByteCountedTextField extends StatelessWidget {
         // rather than a meaningless "/ maxBytes" that we no longer enforce.
         final String counterText;
         if (partLimitBytes != null && usedBytes > partLimitBytes!) {
-          final parts =
-              splitMessageForMeshCore(effectiveText, limit: partLimitBytes!).parts.length;
+          final parts = splitMessageForMeshCore(
+                  counterSource, limit: partLimitBytes!)
+              .parts.length;
           counterText = '$usedBytes B · $parts parts';
         } else {
           counterText = '$usedBytes / $maxBytes';
