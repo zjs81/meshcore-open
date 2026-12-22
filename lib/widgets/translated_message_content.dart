@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../helpers/link_handler.dart';
 import 'markdown_message_content.dart';
 
 class TranslatedMessageContent extends StatelessWidget {

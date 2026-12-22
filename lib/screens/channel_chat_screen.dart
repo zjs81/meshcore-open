@@ -162,7 +162,6 @@ class _JoinedHashtagChannelState extends State<_JoinedHashtagChannel> {
     );
   }
 }
-import '../widgets/markdown_message_content.dart';
 
 class ChannelChatScreen extends StatefulWidget {
   final Channel channel;
