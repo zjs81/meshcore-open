@@ -194,6 +194,15 @@ class WebSocketEventService extends ChangeNotifier {
     try {
       final msg = jsonDecode(data as String) as Map<String, dynamic>;
       final cmd = msg['cmd'] as String?;
+      if ((cmd == 'send_channel_message' || cmd == 'send_contact_message') &&
+          !connector.isConnected) {
+        _send(socket, {
+          'type': 'error',
+          'cmd': cmd,
+          'reason': 'radio_not_connected',
+        });
+        return;
+      }
       switch (cmd) {
         case 'ping':
           _send(socket, {'type': 'ack', 'cmd': 'ping'});
