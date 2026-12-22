@@ -11068,8 +11068,8 @@ class MeshCoreConnector extends ChangeNotifier {
         // inside each multi-byte hop in their original order.
         path: _reversePathByHop(path, pathHashWidth),
         pathHashWidth: pathHashWidth,
-        latitude: latitude,
-        longitude: longitude,
+        latitude: hasLocation ? latitude : null,
+        longitude: hasLocation ? longitude : null,
         lastSeen: DateTime.fromMillisecondsSinceEpoch(timestamp * 1000),
       );
       // The firmware decides whether to store it: PUSH_CODE_ADVERT (then
@@ -11098,6 +11098,11 @@ class MeshCoreConnector extends ChangeNotifier {
       final mergedLastMessageAt = existing.lastMessageAt.isAfter(DateTime.now())
           ? DateTime.now()
           : existing.lastMessageAt;
+      final lastSeen = DateTime.fromMillisecondsSinceEpoch(timestamp * 1000);
+      // Another copy of the advert a telemetry fix already superseded.
+      if (existing.telemetryFixAt != null && lastSeen == existing.lastSeen) {
+        hasLocation = false;
+      }
 
       appLogger.info(
         'Refreshing contact ${existing.name}: devicePath=${existing.pathLength}, existingOverride=${existing.pathOverride}',
@@ -11113,7 +11118,7 @@ class MeshCoreConnector extends ChangeNotifier {
         pathHashWidth: pathHashWidth,
         pathLength: path.isEmpty ? -1 : (path.length ~/ pathHashWidth),
         lastMessageAt: mergedLastMessageAt,
-        lastSeen: DateTime.fromMillisecondsSinceEpoch(timestamp * 1000),
+        lastSeen: lastSeen,
         pathOverride: existing.pathOverride, // Preserve user's path choice
         pathOverrideBytes: existing.pathOverrideBytes,
       );
