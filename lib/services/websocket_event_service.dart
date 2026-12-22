@@ -158,6 +158,9 @@ class WebSocketEventService extends ChangeNotifier {
   void _onFrame(Uint8List frame) {
     if (frame.isEmpty) return;
     final code = frame[0];
+    if (code == respCodeChannelInfo || code == respCodePrivateKey) {
+      return;
+    }
     final hex = _toHex(frame);
     final type = switch (code) {
       respCodeChannelMsgRecv || respCodeChannelMsgRecvV3 => 'channel_message',
