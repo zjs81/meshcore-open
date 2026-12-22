@@ -663,8 +663,8 @@ class AppSettingsService extends ChangeNotifier {
     await updateSettings(_settings.copyWith(wsPort: value));
   }
 
-  Future<void> setWsHost(String value) async {
-    await updateSettings(_settings.copyWith(wsHost: value));
+  Future<void> setWsApiKey(String value) async {
+    await updateSettings(_settings.copyWith(wsApiKey: value));
   }
 
   /// See [AppSettings.imageProcessAutomatically]. `main.dart` mirrors this into

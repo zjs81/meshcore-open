@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -251,7 +253,17 @@ void main() async {
   final wsSettings = appSettingsService.settings;
   if (wsSettings.wsEnabled) {
     try {
-      await wsEventService.start(host: wsSettings.wsHost, port: wsSettings.wsPort);
+      // Generate the bridge API key on first run and persist it. Clients must
+      // present it (`?key=` or Bearer header); the server is loopback-only.
+      var apiKey = wsSettings.wsApiKey;
+      if (apiKey.isEmpty) {
+        apiKey = base64Url
+            .encode(List<int>.generate(
+                24, (_) => Random.secure().nextInt(256)))
+            .replaceAll('=', '');
+        await appSettingsService.setWsApiKey(apiKey);
+      }
+      await wsEventService.start(port: wsSettings.wsPort, apiKey: apiKey);
     } catch (e, st) {
       appLogger.error('WebSocketEventService failed to start: $e\n$st', tag: 'WS');
     }

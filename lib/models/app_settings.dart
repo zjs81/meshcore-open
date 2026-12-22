@@ -204,7 +204,10 @@ class AppSettings {
   final bool imageMessagesEnabled;
   final bool wsEnabled;
   final int wsPort;
-  final String wsHost;
+
+  /// Secret required on every WebSocket connection (`?key=` or Bearer
+  /// header). Generated on first run; the server lives on loopback only.
+  final String wsApiKey;
 
   /// Master switch for fetching images behind links in messages.
   final bool loadLinkImages;
@@ -370,7 +373,7 @@ class AppSettings {
     this.imageMessagesEnabled = false,
     this.wsEnabled = true,
     this.wsPort = 8081,
-    this.wsHost = '127.0.0.1',
+    this.wsApiKey = '',
     this.imageProcessAutomatically = false,
     this.imageCodecEnabled = false,
     this.imageCodecSelectedModelId,
@@ -495,7 +498,7 @@ class AppSettings {
       'image_messages_enabled': imageMessagesEnabled,
       'ws_enabled': wsEnabled,
       'ws_port': wsPort,
-      'ws_host': wsHost,
+      'ws_api_key': wsApiKey,
       'image_process_automatically': imageProcessAutomatically,
       'image_codec_enabled': imageCodecEnabled,
       'image_codec_selected_model_id': imageCodecSelectedModelId,
@@ -684,7 +687,6 @@ class AppSettings {
       imageMessagesEnabled: json['image_messages_enabled'] as bool? ?? false,
       wsEnabled: json['ws_enabled'] as bool? ?? true,
       wsPort: json['ws_port'] as int? ?? 8081,
-      wsHost: json['ws_host'] as String? ?? '127.0.0.1',
       imageProcessAutomatically:
           json['image_process_automatically'] as bool? ?? false,
       imageCodecEnabled: json['image_codec_enabled'] as bool? ?? false,
@@ -831,7 +833,7 @@ class AppSettings {
     bool? imageMessagesEnabled,
     bool? wsEnabled,
     int? wsPort,
-    String? wsHost,
+    String? wsApiKey,
     bool? imageProcessAutomatically,
     bool? imageCodecEnabled,
     Object? imageCodecSelectedModelId = _unset,
@@ -959,7 +961,7 @@ class AppSettings {
       imageMessagesEnabled: imageMessagesEnabled ?? this.imageMessagesEnabled,
       wsEnabled: wsEnabled ?? this.wsEnabled,
       wsPort: wsPort ?? this.wsPort,
-      wsHost: wsHost ?? this.wsHost,
+      wsApiKey: wsApiKey ?? this.wsApiKey,
       imageProcessAutomatically:
           imageProcessAutomatically ?? this.imageProcessAutomatically,
       imageCodecEnabled: imageCodecEnabled ?? this.imageCodecEnabled,

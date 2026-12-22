@@ -1,5 +1,9 @@
+import 'dart:convert';
+import 'dart:math';
+
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart'
     show WebNotificationPermission;
 import 'package:provider/provider.dart';
@@ -1254,11 +1258,17 @@ class AppSettingsScreen extends StatelessWidget {
           onChanged: (value) async {
             final ws = Provider.of<WebSocketEventService>(context,
                 listen: false);
-            final host = settingsService.settings.wsHost;
-            final port = settingsService.settings.wsPort;
+            var apiKey = settingsService.settings.wsApiKey;
+            if (apiKey.isEmpty) {
+              apiKey = base64Url
+                  .encode(List<int>.generate(
+                      24, (_) => Random.secure().nextInt(256)))
+                  .replaceAll('=', '');
+              await settingsService.setWsApiKey(apiKey);
+            }
             await settingsService.setWsEnabled(value);
             if (value) {
-              await ws.start(host: host, port: port);
+              await ws.start(port: settingsService.settings.wsPort, apiKey: apiKey);
             } else {
               await ws.stop();
             }
@@ -1309,13 +1319,11 @@ class AppSettingsScreen extends StatelessWidget {
                       ],
                     ],
                   ),
-                  if (ws.status == WsServerStatus.running &&
-                      ws.boundHost != null &&
-                      ws.port != null)
+                  if (ws.status == WsServerStatus.running && ws.port != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
-                        'ws://${ws.boundHost}:${ws.port}',
+                        'ws://127.0.0.1:${ws.port}?key=…',
                         style: textTheme.bodySmall
                             ?.copyWith(fontFamily: 'monospace'),
                       ),
@@ -1337,29 +1345,55 @@ class AppSettingsScreen extends StatelessWidget {
         ),
         const Divider(height: 1, indent: 16),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
-          child: Text(
-            'Bind host',
-            style: textTheme.titleSmall
-                ?.copyWith(color: scheme.onSurfaceVariant),
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+          child: Row(
+            children: [
+              Text(
+                'API key',
+                style: textTheme.titleSmall
+                    ?.copyWith(color: scheme.onSurfaceVariant),
+              ),
+              const Spacer(),
+              IconButton(
+                tooltip: 'Generate new key',
+                icon: const Icon(Icons.refresh, size: 20),
+                onPressed: () async {
+                  final ws = Provider.of<WebSocketEventService>(context,
+                      listen: false);
+                  final key = base64Url
+                      .encode(List<int>.generate(
+                          24, (_) => Random.secure().nextInt(256)))
+                      .replaceAll('=', '');
+                  await settingsService.setWsApiKey(key);
+                  // Restart the server so it enforces the new key.
+                  if (ws.isRunning) {
+                    await ws.stop();
+                    await ws.start(port: settingsService.settings.wsPort, apiKey: key);
+                  }
+                },
+              ),
+              IconButton(
+                tooltip: 'Copy key',
+                icon: const Icon(Icons.copy, size: 20),
+                onPressed: () {
+                  Clipboard.setData(
+                      ClipboardData(text: settingsService.settings.wsApiKey));
+                  showDismissibleSnackBar(
+                    context,
+                    content: const Text('API key copied'),
+                  );
+                },
+              ),
+            ],
           ),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-          child: TextFormField(
-            initialValue: settingsService.settings.wsHost,
-            decoration: const InputDecoration(
-              hintText: '127.0.0.1',
-              helperText:
-                  'Loopback is the safe default. Use 0.0.0.0 only to expose to '
-                  'the LAN.',
-            ),
-            onFieldSubmitted: (value) async {
-              final trimmed = value.trim();
-              if (trimmed.isNotEmpty) {
-                await settingsService.setWsHost(trimmed);
-              }
-            },
+          child: Text(
+            settingsService.settings.wsApiKey.isEmpty
+                ? '(key will be generated on next start)'
+                : settingsService.settings.wsApiKey,
+            style: textTheme.bodySmall?.copyWith(fontFamily: 'monospace'),
           ),
         ),
         const Divider(height: 1, indent: 16),

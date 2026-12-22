@@ -65,7 +65,7 @@ class WebSocketEventService extends ChangeNotifier {
   HttpServer? _server;
   final Set<WebSocket> _clients = {};
   int? _port;
-  String? _boundHost;
+  String? _apiKey;
 
   WsServerStatus _status = WsServerStatus.stopped;
   String? _errorMessage;
@@ -80,20 +80,24 @@ class WebSocketEventService extends ChangeNotifier {
   bool get isRunning => _server != null;
   WsServerStatus get status => _status;
   String? get errorMessage => _errorMessage;
-  String? get boundHost => _boundHost;
+  String? get apiKey => _apiKey;
 
-  /// Starts the WebSocket server. Safe to call once at startup; a bind failure
-  /// is reported via the return value rather than thrown.
-  Future<int?> start({String host = host, int port = defaultPort}) async {
+  /// Starts the WebSocket server. Always binds to loopback (never exposed to
+  /// the LAN); every client must present the API key — either as a
+  /// `?key=<apiKey>` query parameter or an `Authorization: Bearer <apiKey>`
+  /// header — or its upgrade request is rejected with 401. Safe to call once
+  /// at startup; a bind failure is reported via the return value rather than
+  /// thrown.
+  Future<int?> start({int port = defaultPort, required String apiKey}) async {
     if (_server != null) return _port;
     _status = WsServerStatus.starting;
     _errorMessage = null;
     notifyListeners();
     try {
+      _apiKey = apiKey;
       _server = await HttpServer.bind(host, port);
       _port = _server!.port;
-      _boundHost = host;
-      _server!.transform(WebSocketTransformer()).listen(_onClient);
+      _server!.listen(_onRequest);
       _frameSub = connector.receivedFrames.listen(_onFrame);
       _msgSub = connector.contactMessageAdded.listen(_onContactMessage);
       _connectorListener = () {
@@ -104,7 +108,7 @@ class WebSocketEventService extends ChangeNotifier {
       connector.addListener(_connectorListener!);
       _status = WsServerStatus.running;
       notifyListeners();
-      appLogger.info('WebSocketEventService listening on ws://$_boundHost:$_port',
+      appLogger.info('WebSocketEventService listening on ws://$host:$_port',
           tag: 'WS');
       return _port;
     } catch (e, st) {
@@ -116,6 +120,39 @@ class WebSocketEventService extends ChangeNotifier {
       notifyListeners();
       return null;
     }
+  }
+
+  /// Handles an incoming HTTP request: only websocket upgrades carrying the
+  /// correct API key are upgraded; everything else gets a bare 401/404.
+  void _onRequest(HttpRequest request) async {
+    if (!WebSocketTransformer.isUpgradeRequest(request)) {
+      request.response.statusCode = HttpStatus.notFound;
+      await request.response.close();
+      return;
+    }
+    final presented =
+        request.uri.queryParameters['key'] ??
+        _bearerToken(request.headers.value(HttpHeaders.authorizationHeader));
+    if (_apiKey == null ||
+        _apiKey!.isEmpty ||
+        presented == null ||
+        presented != _apiKey) {
+      appLogger.error(
+          'WS connection rejected: bad or missing API key from '
+          '${request.connectionInfo?.remoteAddress}', tag: 'WS');
+      request.response.statusCode = HttpStatus.unauthorized;
+      await request.response.close();
+      return;
+    }
+    final socket = await WebSocketTransformer.upgrade(request);
+    _onClient(socket);
+  }
+
+  String? _bearerToken(String? header) {
+    if (header == null) return null;
+    final m = RegExp(r'^Bearer\s+(.+)$', caseSensitive: false)
+        .firstMatch(header.trim());
+    return m?.group(1)?.trim();
   }
 
   Future<void> stop() async {
@@ -134,7 +171,7 @@ class WebSocketEventService extends ChangeNotifier {
     await _server?.close(force: true);
     _server = null;
     _port = null;
-    _boundHost = null;
+    _apiKey = null;
     _status = WsServerStatus.stopped;
     notifyListeners();
   }
