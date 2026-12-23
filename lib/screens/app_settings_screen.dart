@@ -1,5 +1,9 @@
+import 'dart:convert';
+import 'dart:math';
+
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart'
     show WebNotificationPermission;
 import 'package:provider/provider.dart';
@@ -9,6 +13,7 @@ import '../l10n/l10n.dart';
 import '../models/app_settings.dart';
 import '../services/app_settings_service.dart';
 import '../services/background_service.dart';
+import '../services/websocket_event_service.dart';
 import '../services/image_codec_service.dart';
 import '../services/map_tile_cache_service.dart';
 import '../services/notification_service.dart';
@@ -85,6 +90,13 @@ class AppSettingsScreen extends StatelessWidget {
               MeshCard(
                 padding: EdgeInsets.zero,
                 child: _settingsCard(_buildRoutingContent),
+              ),
+
+              // WEBSOCKET SERVER
+              const SectionHeader('WebSocket Server'),
+              MeshCard(
+                padding: EdgeInsets.zero,
+                child: _settingsCard(_buildWebSocketContent),
               ),
 
               // REPEATERS AND ROOMS
@@ -1221,6 +1233,197 @@ class AppSettingsScreen extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildWebSocketContent(
+    BuildContext context,
+    AppSettingsService settingsService,
+  ) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SwitchListTile(
+          title: const Text('Enable WebSocket server'),
+          subtitle: const Text(
+            'Exposes the live mesh firehose to a local interface app '
+            '(loopback only, not exposed to the LAN).',
+          ),
+          value: settingsService.settings.wsEnabled,
+          onChanged: (value) async {
+            final ws = Provider.of<WebSocketEventService>(context,
+                listen: false);
+            var apiKey = settingsService.settings.wsApiKey;
+            if (apiKey.isEmpty) {
+              apiKey = base64Url
+                  .encode(List<int>.generate(
+                      24, (_) => Random.secure().nextInt(256)))
+                  .replaceAll('=', '');
+              await settingsService.setWsApiKey(apiKey);
+            }
+            await settingsService.setWsEnabled(value);
+            if (value) {
+              await ws.start(port: settingsService.settings.wsPort, apiKey: apiKey);
+            } else {
+              await ws.stop();
+            }
+          },
+        ),
+        const Divider(height: 1, indent: 16),
+        Consumer<WebSocketEventService>(
+          builder: (context, ws, child) {
+            final statusColor = {
+              WsServerStatus.stopped: Colors.grey,
+              WsServerStatus.starting: Colors.orange,
+              WsServerStatus.running: Colors.green,
+              WsServerStatus.error: Colors.red,
+            }[ws.status]!;
+            final statusLabel = {
+              WsServerStatus.stopped: 'Stopped',
+              WsServerStatus.starting: 'Starting…',
+              WsServerStatus.running: 'Running',
+              WsServerStatus.error: 'Error',
+            }[ws.status]!;
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: statusColor,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Status: $statusLabel',
+                        style: textTheme.bodySmall,
+                      ),
+                      if (ws.port != null) ...[
+                        const SizedBox(width: 8),
+                        Text(
+                          ':${ws.port}',
+                          style: textTheme.bodySmall
+                              ?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    ],
+                  ),
+                  if (ws.status == WsServerStatus.running && ws.port != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        'ws://127.0.0.1:${ws.port}?key=…',
+                        style: textTheme.bodySmall
+                            ?.copyWith(fontFamily: 'monospace'),
+                      ),
+                    ),
+                  if (ws.status == WsServerStatus.error &&
+                      ws.errorMessage != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        ws.errorMessage!,
+                        style: textTheme.bodySmall
+                            ?.copyWith(color: scheme.error),
+                      ),
+                    ),
+                ],
+              ),
+            );
+          },
+        ),
+        const Divider(height: 1, indent: 16),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+          child: Row(
+            children: [
+              Text(
+                'API key',
+                style: textTheme.titleSmall
+                    ?.copyWith(color: scheme.onSurfaceVariant),
+              ),
+              const Spacer(),
+              IconButton(
+                tooltip: 'Generate new key',
+                icon: const Icon(Icons.refresh, size: 20),
+                onPressed: () async {
+                  final ws = Provider.of<WebSocketEventService>(context,
+                      listen: false);
+                  final key = base64Url
+                      .encode(List<int>.generate(
+                          24, (_) => Random.secure().nextInt(256)))
+                      .replaceAll('=', '');
+                  await settingsService.setWsApiKey(key);
+                  // Restart the server so it enforces the new key.
+                  if (ws.isRunning) {
+                    await ws.stop();
+                    await ws.start(port: settingsService.settings.wsPort, apiKey: key);
+                  }
+                },
+              ),
+              IconButton(
+                tooltip: 'Copy key',
+                icon: const Icon(Icons.copy, size: 20),
+                onPressed: () {
+                  Clipboard.setData(
+                      ClipboardData(text: settingsService.settings.wsApiKey));
+                  showDismissibleSnackBar(
+                    context,
+                    content: const Text('API key copied'),
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: Text(
+            settingsService.settings.wsApiKey.isEmpty
+                ? '(key will be generated on next start)'
+                : settingsService.settings.wsApiKey,
+            style: textTheme.bodySmall?.copyWith(fontFamily: 'monospace'),
+          ),
+        ),
+        const Divider(height: 1, indent: 16),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+          child: Text(
+            'Port',
+            style: textTheme.titleSmall
+                ?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: TextFormField(
+            initialValue: settingsService.settings.wsPort.toString(),
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(hintText: '8081'),
+            onFieldSubmitted: (value) async {
+              final parsed = int.tryParse(value.trim());
+              if (parsed != null && parsed > 0 && parsed <= 65535) {
+                await settingsService.setWsPort(parsed);
+              } else if (context.mounted) {
+                showDismissibleSnackBar(
+                  context,
+                  content: const Text('Enter a port between 1 and 65535.'),
+                  duration: const Duration(seconds: 2),
+                );
+              }
+            },
+          ),
         ),
       ],
     );

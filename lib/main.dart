@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -45,6 +47,7 @@ import 'services/translation_service.dart';
 import 'services/ui_view_state_service.dart';
 import 'services/chat_background_service.dart';
 import 'services/timeout_prediction_service.dart';
+import 'services/websocket_event_service.dart';
 import 'storage/prefs_manager.dart';
 import 'storage/history_archive.dart';
 import 'storage/history_store.dart';
@@ -242,6 +245,30 @@ void main() async {
   await HistoryArchive.trimOldest(HistoryStore.instance);
   await connector.restoreLastRadio();
 
+  // WebSocket event bridge (loopback). Exposes the live mesh firehose as a
+  // bidirectional socket for an interface app. The service is always
+  // instantiated (so the settings UI can show its status) and started only
+  // when wsEnabled. Guarded so a bind failure can never crash startup.
+  final wsEventService = WebSocketEventService(connector);
+  final wsSettings = appSettingsService.settings;
+  if (wsSettings.wsEnabled) {
+    try {
+      // Generate the bridge API key on first run and persist it. Clients must
+      // present it (`?key=` or Bearer header); the server is loopback-only.
+      var apiKey = wsSettings.wsApiKey;
+      if (apiKey.isEmpty) {
+        apiKey = base64Url
+            .encode(List<int>.generate(
+                24, (_) => Random.secure().nextInt(256)))
+            .replaceAll('=', '');
+        await appSettingsService.setWsApiKey(apiKey);
+      }
+      await wsEventService.start(port: wsSettings.wsPort, apiKey: apiKey);
+    } catch (e, st) {
+      appLogger.error('WebSocketEventService failed to start: $e\n$st', tag: 'WS');
+    }
+  }
+
   runApp(
     MeshCoreApp(
       connector: connector,
@@ -264,6 +291,7 @@ void main() async {
       chessService: chessService,
       chatBackgroundService: chatBackgroundService,
       messageFilterService: messageFilterService,
+      wsEventService: wsEventService,
     ),
   );
 }
@@ -445,6 +473,7 @@ class MeshCoreApp extends StatefulWidget {
   final ChessService chessService;
   final ChatBackgroundService chatBackgroundService;
   final MessageFilterService messageFilterService;
+  final WebSocketEventService wsEventService;
 
   const MeshCoreApp({
     super.key,
@@ -468,6 +497,7 @@ class MeshCoreApp extends StatefulWidget {
     required this.chessService,
     required this.chatBackgroundService,
     required this.messageFilterService,
+    required this.wsEventService,
   });
 
   @override
@@ -582,6 +612,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
         ChangeNotifierProvider.value(value: widget.chessService),
         ChangeNotifierProvider.value(value: widget.chatBackgroundService),
         ChangeNotifierProvider.value(value: widget.messageFilterService),
+        ChangeNotifierProvider.value(value: widget.wsEventService),
       ],
       child: Consumer<AppSettingsService>(
         builder: (context, settingsService, child) {
