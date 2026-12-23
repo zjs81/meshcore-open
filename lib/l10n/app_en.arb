@@ -1641,6 +1641,67 @@
     }
   },
   "chat_markAsUnread": "Mark as Unread",
+  "chat_messagePrivately": "Message privately",
+  "chat_senderNotHeard": "No advert heard from {name} yet, so they can't be messaged privately.",
+  "@chat_senderNotHeard": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chat_addSenderTitle": "Add to contacts?",
+  "chat_addSenderToMessage": "{name} isn't in your contacts. Add them to send a private message?",
+  "@chat_addSenderToMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chat_pickSenderTitle": "Which {name}?",
+  "@chat_pickSenderTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chat_pickSenderSubtitle": "More than one node uses this name",
+  "chat_contactsFullTitle": "Contacts full ({count}/{max})",
+  "@chat_contactsFullTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chat_contactsFullSubtitle": "Choose a contact to replace with {name}",
+  "@chat_contactsFullSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chat_contactsFullNoRoom": "Contacts are full and every contact is a favorite. Remove one first.",
+  "chat_leastRecentlyActive": "least recently active",
+  "chat_replaceContactTitle": "Replace contact?",
+  "chat_replaceContactMessage": "Remove {oldName} from the radio's contacts and add {newName}? Chat history with {oldName} is kept.",
+  "@chat_replaceContactMessage": {
+    "placeholders": {
+      "oldName": {
+        "type": "String"
+      },
+      "newName": {
+        "type": "String"
+      }
+    }
+  },
+  "chat_replaceContactConfirm": "Replace",
   "chat_newMessages": "New messages",
   "chat_today": "Today",
   "chat_yesterday": "Yesterday",
