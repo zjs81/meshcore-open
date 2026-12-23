@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1022,6 +1023,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_presetCustom => 'Custom';
+
+  @override
+  String get settings_complianceModeNote =>
+      'The USA/Canada 500 kHz Compliance Mode is designed to facilitate compliance with FCC and ISED radio regulations. Actual compliance depends on the hardware, antenna, transmit power, and operating conditions.';
+
+  @override
+  String get settings_narrowPresetWarning =>
+      'Warning: This preset may not comply with FCC or ISED radio regulations. Check the applicable regulatory requirements before transmitting.';
 
   @override
   String get settings_frequency => 'Frequency (MHz)';

@@ -434,6 +434,14 @@
   "settings_presets": "Presets",
   "settings_radioParameters": "Parameters",
   "settings_presetCustom": "Custom",
+  "settings_complianceModeNote": "The USA/Canada 500 kHz Compliance Mode is designed to facilitate compliance with FCC and ISED radio regulations. Actual compliance depends on the hardware, antenna, transmit power, and operating conditions.",
+  "@settings_complianceModeNote": {
+    "description": "Footer note on the Radio Settings screen about the USA/Canada 500 kHz preset."
+  },
+  "settings_narrowPresetWarning": "Warning: This preset may not comply with FCC or ISED radio regulations. Check the applicable regulatory requirements before transmitting.",
+  "@settings_narrowPresetWarning": {
+    "description": "Red warning shown below the preset selector while the USA/Canada 62.5 kHz preset is selected."
+  },
   "settings_frequency": "Frequency (MHz)",
   "settings_frequencyHelper": "150.0 - 2500.0 MHz",
   "settings_frequencyInvalid": "Invalid frequency (150-2500 MHz)",
