@@ -177,6 +177,10 @@ void main() {
     );
     expect(created.psk, community.deriveCommunityHashtagPsk('testing'));
     expect(created.psk, isNot(Channel.derivePskFromHashtag('testing')));
+    await _flushUntil(
+      tester,
+      () => find.text('Trail Club #testing').evaluate().isNotEmpty,
+    );
     expect(find.text('Trail Club #testing'), findsWidgets);
     await _tearDown(tester);
   });
