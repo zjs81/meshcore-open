@@ -10039,4 +10039,87 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Befehle auf diesem Companion-Funkgerät ausführen';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Kontakte & Datenschutz';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Textgröße im Chat: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'Sie können im Chat auch mit zwei Fingern zoomen';
+
+  @override
+  String get appSettings_chatTextSizeSample => 'So sehen Ihre Nachrichten aus.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Standardgröße wiederherstellen';
+
+  @override
+  String get scanner_noRadiosTitle => 'Keine Funkgeräte gefunden';
+
+  @override
+  String get scanner_checkRadioOn =>
+      'Ist das Funkgerät eingeschaltet und in der Nähe?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Ist es schon mit einem anderen Telefon oder einer anderen App verbunden? Trennen Sie es dort zuerst.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Ist Bluetooth an, und darf diese App es nutzen?';
+
+  @override
+  String get scanner_scanFailedTitle => 'Die Suche hat nicht geklappt';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Schalten Sie Bluetooth aus und wieder ein und tippen Sie dann auf Scannen.';
+
+  @override
+  String get scanner_notAllowedTitle => 'Diese App darf Bluetooth nicht nutzen';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Öffnen Sie die Geräteeinstellungen, erlauben Sie Bluetooth für diese App und tippen Sie erneut auf Scannen.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Öffnen Sie die Android-Einstellungen, dann Apps, diese App und Berechtigungen. Erlauben Sie Geräte in der Nähe (bei Android 11 oder älter Standort) und tippen Sie erneut auf Scannen.';
+
+  @override
+  String get login_passwordRejected =>
+      'Das Passwort wurde nicht angenommen. Prüfen Sie es und versuchen Sie es erneut.';
+
+  @override
+  String get login_noAnswer =>
+      'Keine Antwort. Das Gerät ist vielleicht aus oder außer Reichweite, oder das Passwort ist falsch: Darauf kommt oft keine Antwort. Prüfen Sie das Passwort oder ändern Sie hier das Routing und versuchen Sie es erneut.';
+
+  @override
+  String get login_notSent =>
+      'Die Anmeldung konnte nicht gesendet werden. Prüfen Sie, ob Ihr Funkgerät noch verbunden ist, und versuchen Sie es erneut.';
+
+  @override
+  String get login_usingSavedPassword =>
+      'Anmeldung mit gespeichertem Passwort…';
+
+  @override
+  String get snrIndicator_about =>
+      'Dieses Symbol zeigt, wie gut Ihr Funkgerät Repeater in der Nähe empfängt. Mehr Balken bedeuten ein stärkeres Signal.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Ihr Funkgerät hat noch keinen Repeater direkt empfangen. Sobald das passiert, erscheint hier das Signal, und Sie können darauf tippen, um die Liste zu sehen.';
+
+  @override
+  String get radioStats_dotHint =>
+      'Der Punkt in der oberen Leiste blinkt, während dein Funkgerät sendet oder empfängt.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Ein Knoten auf der Route ist möglicherweise außer Reichweite oder ausgeschaltet.';
 }

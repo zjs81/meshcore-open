@@ -9594,4 +9594,79 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settings_companionCliSubtitle => '이 컴패니언 라디오에서 명령 실행';
+
+  @override
+  String get settings_contactsAndPrivacy => '연락처 및 개인 정보';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return '채팅 글자 크기: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle => '채팅에서 두 손가락으로 벌리거나 오므려도 됩니다';
+
+  @override
+  String get appSettings_chatTextSizeSample => '메시지가 이렇게 보입니다.';
+
+  @override
+  String get appSettings_chatTextSizeReset => '기본 크기로 되돌리기';
+
+  @override
+  String get scanner_noRadiosTitle => '라디오를 찾지 못했습니다';
+
+  @override
+  String get scanner_checkRadioOn => '라디오가 켜져 있고 가까이에 있나요?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      '다른 휴대전화나 앱에 이미 연결되어 있나요? 먼저 거기서 연결을 해제하세요.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Bluetooth가 켜져 있고 이 앱의 사용이 허용되어 있나요?';
+
+  @override
+  String get scanner_scanFailedTitle => '스캔하지 못했습니다';
+
+  @override
+  String get scanner_scanFailedMessage => 'Bluetooth를 껐다가 다시 켠 다음 스캔을 누르세요.';
+
+  @override
+  String get scanner_notAllowedTitle => '이 앱에 Bluetooth 사용 권한이 없습니다';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      '기기 설정을 열어 이 앱에 Bluetooth를 허용한 다음 스캔을 다시 누르세요.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Android 설정에서 애플리케이션, 이 앱, 권한 순으로 여세요. 근처 기기를 허용하고(Android 11 이하는 위치 허용) 스캔을 다시 누르세요.';
+
+  @override
+  String get login_passwordRejected => '비밀번호가 맞지 않아 거부되었습니다. 확인하고 다시 시도하세요.';
+
+  @override
+  String get login_noAnswer =>
+      '응답이 없습니다. 꺼져 있거나 범위를 벗어났거나 비밀번호가 틀렸을 수 있습니다. 비밀번호가 틀리면 응답이 없는 경우가 많습니다. 비밀번호를 확인하거나 여기서 라우팅을 바꾼 뒤 다시 시도하세요.';
+
+  @override
+  String get login_notSent => '로그인을 보내지 못했습니다. 라디오가 아직 연결되어 있는지 확인하고 다시 시도하세요.';
+
+  @override
+  String get login_usingSavedPassword => '저장한 비밀번호로 로그인하는 중…';
+
+  @override
+  String get snrIndicator_about =>
+      '이 아이콘은 라디오가 근처 리피터를 얼마나 잘 수신하는지 보여줍니다. 막대가 많을수록 신호가 강합니다.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      '라디오가 아직 리피터를 직접 수신하지 못했습니다. 수신하면 여기에 신호가 표시되고, 눌러서 목록을 볼 수 있습니다.';
+
+  @override
+  String get radioStats_dotHint => '상단 바의 점은 무전기가 송신하거나 수신하는 동안 깜박입니다.';
+
+  @override
+  String get pathTrace_notAvailableHint => '경로의 노드가 통신 범위를 벗어났거나 꺼져 있을 수 있습니다.';
 }

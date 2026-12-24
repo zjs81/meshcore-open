@@ -10025,4 +10025,87 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Изпълнявайте команди на това радио';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Контакти и поверителност';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Размер на текста в чата: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'Можете и да щипнете с два пръста в чата';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'Така ще изглеждат вашите съобщения.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Върни размера по подразбиране';
+
+  @override
+  String get scanner_noRadiosTitle => 'Няма намерени радиа';
+
+  @override
+  String get scanner_checkRadioOn => 'Радиото включено ли е и наблизо ли е?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Свързано ли е вече с друг телефон или приложение? Първо го прекъснете там.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Включен ли е Bluetooth и разрешено ли е на приложението да го ползва?';
+
+  @override
+  String get scanner_scanFailedTitle => 'Сканирането не успя';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Изключете и включете Bluetooth, после натиснете Сканирай.';
+
+  @override
+  String get scanner_notAllowedTitle =>
+      'Приложението няма разрешение за Bluetooth';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Отворете настройките на устройството, разрешете Bluetooth за това приложение и натиснете Сканирай отново.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Отворете настройките на Android, после Приложения, това приложение и Разрешения. Разрешете Устройства в близост (при Android 11 или по-стар разрешете Местоположение) и натиснете Сканирай отново.';
+
+  @override
+  String get login_passwordRejected =>
+      'Паролата не беше приета. Проверете я и опитайте отново.';
+
+  @override
+  String get login_noAnswer =>
+      'Няма отговор. Може да е изключен или извън обхват, или паролата да е грешна: при грешна парола често няма отговор. Проверете паролата или сменете маршрута тук и опитайте отново.';
+
+  @override
+  String get login_notSent =>
+      'Входът не можа да бъде изпратен. Проверете дали радиото още е свързано и опитайте отново.';
+
+  @override
+  String get login_usingSavedPassword => 'Вход със запазената парола…';
+
+  @override
+  String get snrIndicator_about =>
+      'Тази икона показва колко добре радиото ви чува близките повторители. Повече чертички означават по-силен сигнал.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Радиото ви още не е чуло директно повторител. Когато чуе, сигналът се показва тук и можете да го натиснете, за да видите списъка.';
+
+  @override
+  String get radioStats_dotHint =>
+      'Точката в горната лента мига, докато радиото изпраща или приема.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Възел по маршрута може да е извън обхват или изключен.';
 }

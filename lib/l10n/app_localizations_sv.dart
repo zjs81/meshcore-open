@@ -9940,4 +9940,87 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settings_companionCliSubtitle => 'Kör kommandon på den här radion';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Kontakter och sekretess';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Textstorlek i chatten: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'Du kan också nypa med två fingrar i en chatt';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'Så här kommer dina meddelanden att se ut.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Återställ standardstorlek';
+
+  @override
+  String get scanner_noRadiosTitle => 'Inga radior hittades';
+
+  @override
+  String get scanner_checkRadioOn => 'Är radion påslagen och i närheten?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Är den redan ansluten till en annan telefon eller app? Koppla från den där först.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Är Bluetooth på, och får den här appen använda det?';
+
+  @override
+  String get scanner_scanFailedTitle => 'Sökningen fungerade inte';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Stäng av Bluetooth och slå på det igen, tryck sedan på Skanna.';
+
+  @override
+  String get scanner_notAllowedTitle =>
+      'Den här appen får inte använda Bluetooth';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Öppna enhetens inställningar, tillåt Bluetooth för appen och tryck på Skanna igen.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Öppna Androids inställningar, sedan Appar, den här appen och Behörigheter. Tillåt Enheter i närheten (på Android 11 eller äldre, tillåt Plats) och tryck på Skanna igen.';
+
+  @override
+  String get login_passwordRejected =>
+      'Lösenordet godkändes inte. Kontrollera det och försök igen.';
+
+  @override
+  String get login_noAnswer =>
+      'Inget svar. Den kan vara avstängd eller utom räckhåll, eller så är lösenordet fel: ett fel lösenord får ofta inget svar. Kontrollera lösenordet, eller ändra ruttningen här, och försök igen.';
+
+  @override
+  String get login_notSent =>
+      'Inloggningen kunde inte skickas. Kontrollera att radion fortfarande är ansluten och försök igen.';
+
+  @override
+  String get login_usingSavedPassword => 'Loggar in med ditt sparade lösenord…';
+
+  @override
+  String get snrIndicator_about =>
+      'Ikonen visar hur bra din radio hör repeatrar i närheten. Fler staplar betyder starkare signal.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Din radio har inte hört någon repeater direkt än. När den gör det visas signalen här, och du kan trycka på den för att se listan.';
+
+  @override
+  String get radioStats_dotHint =>
+      'Pricken i det övre fältet blinkar medan din radio sänder eller tar emot.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'En nod längs vägen kan vara utom räckhåll eller avstängd.';
 }

@@ -10079,4 +10079,86 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_companionCliSubtitle => 'Выполнять команды на этом радио';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Контакты и конфиденциальность';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Размер текста в чате: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'Можно также менять размер двумя пальцами прямо в чате';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'Так будут выглядеть ваши сообщения.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Вернуть обычный размер';
+
+  @override
+  String get scanner_noRadiosTitle => 'Радио не найдены';
+
+  @override
+  String get scanner_checkRadioOn => 'Радио включено и находится рядом?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Оно уже подключено к другому телефону или приложению? Сначала отключите его там.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Bluetooth включён, и приложению разрешено его использовать?';
+
+  @override
+  String get scanner_scanFailedTitle => 'Поиск не удался';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Выключите и снова включите Bluetooth, затем нажмите «Сканировать».';
+
+  @override
+  String get scanner_notAllowedTitle => 'Приложению не разрешён Bluetooth';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Откройте настройки устройства, разрешите этому приложению Bluetooth и снова нажмите «Сканировать».';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Откройте настройки Android, затем «Приложения», это приложение и «Разрешения». Разрешите «Устройства рядом» (на Android 11 и старше — «Местоположение») и снова нажмите «Сканировать».';
+
+  @override
+  String get login_passwordRejected =>
+      'Пароль не принят. Проверьте его и попробуйте снова.';
+
+  @override
+  String get login_noAnswer =>
+      'Нет ответа. Возможно, устройство выключено или вне зоны связи либо пароль неверный: на неверный пароль ответ часто не приходит. Проверьте пароль или измените здесь маршрутизацию и попробуйте снова.';
+
+  @override
+  String get login_notSent =>
+      'Не удалось отправить запрос на вход. Проверьте, что радио всё ещё подключено, и попробуйте снова.';
+
+  @override
+  String get login_usingSavedPassword => 'Вход с сохранённым паролем…';
+
+  @override
+  String get snrIndicator_about =>
+      'Этот значок показывает, насколько хорошо ваше радио слышит ближайшие репитеры. Чем больше полосок, тем сильнее сигнал.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Ваше радио пока не слышало ни одного репитера напрямую. Когда услышит, здесь появится сигнал, и по нажатию откроется список.';
+
+  @override
+  String get radioStats_dotHint =>
+      'Точка на верхней панели мигает, пока рация передаёт или принимает.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Возможно, один из узлов маршрута вне зоны действия или выключен.';
 }

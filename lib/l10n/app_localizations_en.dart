@@ -9895,4 +9895,87 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Contacts & Privacy';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Chat text size: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'You can also pinch with two fingers in a chat';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'This is how your messages will look.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Reset to default size';
+
+  @override
+  String get scanner_noRadiosTitle => 'No radios found';
+
+  @override
+  String get scanner_checkRadioOn => 'Is the radio switched on and close by?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Is it already connected to another phone or app? Disconnect it there first.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Is Bluetooth on, and is this app allowed to use it?';
+
+  @override
+  String get scanner_scanFailedTitle => 'The scan didn\'t work';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Turn Bluetooth off and on again, then tap Scan.';
+
+  @override
+  String get scanner_notAllowedTitle =>
+      'This app isn\'t allowed to use Bluetooth';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Open your device\'s settings, allow Bluetooth for this app, then tap Scan again.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Open Android settings, then Apps, then this app, then Permissions. Allow Nearby devices (on Android 11 or older, allow Location), then tap Scan again.';
+
+  @override
+  String get login_passwordRejected =>
+      'That password was not accepted. Check it and try again.';
+
+  @override
+  String get login_noAnswer =>
+      'No answer. It may be off or out of range, or the password may be wrong: a wrong password often gets no reply. Check the password, or change the routing here, then try again.';
+
+  @override
+  String get login_notSent =>
+      'The login could not be sent. Check that your radio is still connected, then try again.';
+
+  @override
+  String get login_usingSavedPassword => 'Logging in with your saved password…';
+
+  @override
+  String get snrIndicator_about =>
+      'This icon shows how well your radio hears nearby repeaters. More bars mean a stronger signal.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Your radio has not heard a repeater directly yet. When it does, the signal shows here and you can tap it to see the list.';
+
+  @override
+  String get radioStats_dotHint =>
+      'The dot in the top bar blinks while your radio is sending or receiving.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'A node on the route may be out of range or switched off.';
 }

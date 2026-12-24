@@ -9983,4 +9983,86 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Opdrachten uitvoeren op deze companion-radio';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Contacten en privacy';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Tekstgrootte in chats: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'Je kunt ook met twee vingers knijpen in een chat';
+
+  @override
+  String get appSettings_chatTextSizeSample => 'Zo zien je berichten eruit.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Standaardgrootte herstellen';
+
+  @override
+  String get scanner_noRadiosTitle => 'Geen radio\'s gevonden';
+
+  @override
+  String get scanner_checkRadioOn => 'Staat de radio aan en is hij dichtbij?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Is hij al verbonden met een andere telefoon of app? Verbreek daar eerst de verbinding.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Staat Bluetooth aan en mag deze app het gebruiken?';
+
+  @override
+  String get scanner_scanFailedTitle => 'Het scannen is niet gelukt';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Zet Bluetooth uit en weer aan en tik dan op Scannen.';
+
+  @override
+  String get scanner_notAllowedTitle => 'Deze app mag Bluetooth niet gebruiken';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Open de instellingen van je apparaat, sta Bluetooth toe voor deze app en tik dan weer op Scannen.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Open de Android-instellingen, dan Apps, deze app en Rechten. Sta Apparaten in de buurt toe (op Android 11 of ouder: Locatie) en tik dan weer op Scannen.';
+
+  @override
+  String get login_passwordRejected =>
+      'Dat wachtwoord is niet geaccepteerd. Controleer het en probeer opnieuw.';
+
+  @override
+  String get login_noAnswer =>
+      'Geen antwoord. Misschien staat het uit of is het buiten bereik, of is het wachtwoord fout: dan komt er vaak geen antwoord. Controleer het wachtwoord of wijzig hier de routering en probeer opnieuw.';
+
+  @override
+  String get login_notSent =>
+      'De login kon niet worden verzonden. Controleer of je radio nog verbonden is en probeer opnieuw.';
+
+  @override
+  String get login_usingSavedPassword =>
+      'Inloggen met je opgeslagen wachtwoord…';
+
+  @override
+  String get snrIndicator_about =>
+      'Dit pictogram laat zien hoe goed je radio repeaters in de buurt hoort. Meer streepjes betekent een sterker signaal.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Je radio heeft nog geen repeater rechtstreeks gehoord. Gebeurt dat, dan zie je hier het signaal en kun je erop tikken voor de lijst.';
+
+  @override
+  String get radioStats_dotHint =>
+      'De stip in de bovenbalk knippert terwijl je radio zendt of ontvangt.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Een knooppunt op de route is mogelijk buiten bereik of uitgeschakeld.';
 }

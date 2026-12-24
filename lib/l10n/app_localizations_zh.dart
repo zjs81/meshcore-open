@@ -9406,4 +9406,75 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settings_companionCliSubtitle => '在此无线电上运行命令';
+
+  @override
+  String get settings_contactsAndPrivacy => '联系人与隐私';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return '聊天文字大小：$percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle => '也可以在聊天中用两指缩放';
+
+  @override
+  String get appSettings_chatTextSizeSample => '您的消息将显示成这样。';
+
+  @override
+  String get appSettings_chatTextSizeReset => '恢复默认大小';
+
+  @override
+  String get scanner_noRadiosTitle => '未找到无线电';
+
+  @override
+  String get scanner_checkRadioOn => '无线电开机了吗？在附近吗？';
+
+  @override
+  String get scanner_checkNotInUse => '它是否已连接到其他手机或应用？请先在那里断开。';
+
+  @override
+  String get scanner_checkBluetoothAllowed => '蓝牙是否已开启，并允许此应用使用？';
+
+  @override
+  String get scanner_scanFailedTitle => '扫描失败';
+
+  @override
+  String get scanner_scanFailedMessage => '请关闭蓝牙再重新打开，然后点按“扫描”。';
+
+  @override
+  String get scanner_notAllowedTitle => '此应用无权使用蓝牙';
+
+  @override
+  String get scanner_notAllowedMessage => '打开设备设置，允许此应用使用蓝牙，然后再次点按“扫描”。';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      '打开 Android 设置，依次进入“应用”、本应用、“权限”。允许“附近的设备”（Android 11 及更早版本请允许“位置信息”），然后再次点按“扫描”。';
+
+  @override
+  String get login_passwordRejected => '密码不正确，请检查后重试。';
+
+  @override
+  String get login_noAnswer =>
+      '没有回应。对方可能已关机或超出范围，也可能是密码错误：密码错误时常常没有回复。请检查密码，或在此更改路由后重试。';
+
+  @override
+  String get login_notSent => '无法发送登录请求。请确认无线电仍已连接，然后重试。';
+
+  @override
+  String get login_usingSavedPassword => '正在使用已保存的密码登录…';
+
+  @override
+  String get snrIndicator_about => '此图标显示您的无线电接收附近转发节点的情况。格数越多，信号越强。';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      '您的无线电还没有直接收到任何转发节点。收到后，这里会显示信号，点按即可查看列表。';
+
+  @override
+  String get radioStats_dotHint => '顶栏中的圆点会在电台发送或接收时闪烁。';
+
+  @override
+  String get pathTrace_notAvailableHint => '路径上的某个节点可能超出范围或已关机。';
 }

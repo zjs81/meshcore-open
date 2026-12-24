@@ -13,6 +13,7 @@ import '../utils/app_logger.dart';
 import '../widgets/device_tile.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/mesh_ui.dart';
+import '../widgets/scan_outcome_state.dart';
 import '../widgets/settings_reveal.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../utils/main_navigation.dart';
@@ -33,6 +34,10 @@ class _ScannerScreenState extends State<ScannerScreen> {
   late final VoidCallback _connectionListener;
   BluetoothAdapterState _bluetoothState = BluetoothAdapterState.unknown;
   late StreamSubscription<BluetoothAdapterState> _bluetoothStateSubscription;
+
+  // A started scan the user has not stopped; its end sets [_scanOutcome].
+  bool _awaitingScanEnd = false;
+  ScanOutcome? _scanOutcome;
 
   // Web: null until the browser says whether Bluetooth works. Scan shows only
   // once it does, so a Scan that cannot work never appears.
@@ -56,6 +61,16 @@ class _ScannerScreenState extends State<ScannerScreen> {
     _connectionListener = () {
       // ModalRoute.of needs a live element, so bail out before touching it.
       if (!mounted) return;
+      if (_awaitingScanEnd &&
+          _connector.state != MeshCoreConnectionState.scanning) {
+        setState(() {
+          _awaitingScanEnd = false;
+          final error = _connector.lastScanError;
+          _scanOutcome = error == null
+              ? ScanOutcome.noRadios
+              : scanFailureOutcome(error, _bluetoothState);
+        });
+      }
       final isCurrentRoute = ModalRoute.of(context)?.isCurrent ?? true;
       if (_connector.state == MeshCoreConnectionState.disconnected) {
         _changedNavigation = false;
@@ -80,6 +95,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
           });
           // Cancel scan if Bluetooth turns off while scanning
           if (state != BluetoothAdapterState.on) {
+            _awaitingScanEnd = false;
             unawaited(_connector.stopScan());
           }
         }
@@ -185,15 +201,24 @@ class _ScannerScreenState extends State<ScannerScreen> {
 
   void _toggleScan(MeshCoreConnector connector) {
     if (connector.state == MeshCoreConnectionState.scanning) {
+      _awaitingScanEnd = false;
       connector.stopScan();
     } else if (PlatformInfo.isWeb) {
       unawaited(_pickWebRadio(connector));
     } else {
-      unawaited(
-        connector.startScan().catchError((e) {
-          appLogger.warn('startScan error: $e', tag: 'ScannerScreen');
-        }),
-      );
+      unawaited(_startScan(connector));
+    }
+  }
+
+  Future<void> _startScan(MeshCoreConnector connector) async {
+    setState(() => _scanOutcome = null);
+    try {
+      await connector.startScan();
+      _awaitingScanEnd = connector.state == MeshCoreConnectionState.scanning;
+    } catch (e) {
+      appLogger.warn('startScan error: $e', tag: 'ScannerScreen');
+      if (!mounted) return;
+      setState(() => _scanOutcome = scanFailureOutcome(e, _bluetoothState));
     }
   }
 
@@ -238,6 +263,10 @@ class _ScannerScreenState extends State<ScannerScreen> {
       }
       final isBluetoothOff = _bluetoothState == BluetoothAdapterState.off;
       final isScanning = connector.state == MeshCoreConnectionState.scanning;
+      final outcome = _scanOutcome;
+      if (outcome != null && !isBluetoothOff && !isScanning) {
+        return ScanOutcomeState(key: ValueKey(outcome), outcome: outcome);
+      }
       return EmptyState(
         icon: isBluetoothOff ? Icons.bluetooth_disabled : Icons.bluetooth,
         title: isBluetoothOff

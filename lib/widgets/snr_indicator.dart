@@ -161,38 +161,75 @@ class _SNRIndicatorState extends State<SNRIndicator> {
       widget.connector.currentSf,
     );
 
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-      child: InkWell(
-        onTap: directRepeater != null
-            ? () => _showFullPathDialog(context, directBestRepeaters)
-            : null,
-        borderRadius: BorderRadius.circular(8),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(snrUi.icon, size: 18, color: snrUi.color),
-              Text(
-                snrUi.text,
-                style: TextStyle(fontSize: 12, color: snrUi.color),
-              ),
-              if (directRepeater != null)
+    final color = directRepeater != null
+        ? snrUi.color
+        : Theme.of(context).colorScheme.onSurfaceVariant;
+
+    return Tooltip(
+      message: context.l10n.snrIndicator_nearByRepeaters,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+        child: InkWell(
+          onTap: directRepeater != null
+              ? () => _showFullPathDialog(context, directBestRepeaters)
+              : () => _showNoneHeardDialog(context),
+          borderRadius: BorderRadius.circular(8),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(snrUi.icon, size: 18, color: color),
                 Text(
-                  '${directRepeaters.length}: ${directRepeater.pubkeyPrefixHex}: ${_formatLastUpdated(directRepeater.lastUpdated)}',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
+                  snrUi.text,
+                  style: TextStyle(fontSize: 12, color: color),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-            ],
+                if (directRepeater != null)
+                  Text(
+                    '${directRepeaters.length}: ${directRepeater.pubkeyPrefixHex}: ${_formatLastUpdated(directRepeater.lastUpdated)}',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+              ],
+            ),
           ),
         ),
       ),
+    );
+  }
+
+  void _showNoneHeardDialog(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (context) {
+        final l10n = context.l10n;
+        final style = Theme.of(context).textTheme.bodyLarge;
+        return AlertDialog(
+          scrollable: true,
+          title: Text(l10n.snrIndicator_nearByRepeaters),
+          content: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.snrIndicator_noneHeard, style: style),
+              const SizedBox(height: 12),
+              Text(l10n.snrIndicator_about, style: style),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(l10n.common_close),
+            ),
+          ],
+        );
+      },
     );
   }
 

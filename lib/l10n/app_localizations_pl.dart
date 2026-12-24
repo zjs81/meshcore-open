@@ -10094,4 +10094,87 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Uruchamiaj polecenia na tym radiu';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Kontakty i prywatność';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Rozmiar tekstu czatu: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'Możesz też rozsunąć lub zsunąć dwa palce na czacie';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'Tak będą wyglądać Twoje wiadomości.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Przywróć domyślny rozmiar';
+
+  @override
+  String get scanner_noRadiosTitle => 'Nie znaleziono radia';
+
+  @override
+  String get scanner_checkRadioOn => 'Czy radio jest włączone i blisko?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Czy jest już połączone z innym telefonem lub aplikacją? Najpierw je tam rozłącz.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Czy Bluetooth jest włączony i czy ta aplikacja może z niego korzystać?';
+
+  @override
+  String get scanner_scanFailedTitle => 'Skanowanie nie powiodło się';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Wyłącz i włącz Bluetooth, a potem dotknij Przeskanuj.';
+
+  @override
+  String get scanner_notAllowedTitle =>
+      'Ta aplikacja nie ma dostępu do Bluetooth';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Otwórz ustawienia urządzenia, zezwól tej aplikacji na Bluetooth, a potem ponownie dotknij Przeskanuj.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Otwórz ustawienia Androida, potem Aplikacje, potem tę aplikację i Uprawnienia. Zezwól na Urządzenia w pobliżu (w Androidzie 11 lub starszym zezwól na Lokalizację), a potem ponownie dotknij Przeskanuj.';
+
+  @override
+  String get login_passwordRejected =>
+      'Hasło nie zostało przyjęte. Sprawdź je i spróbuj ponownie.';
+
+  @override
+  String get login_noAnswer =>
+      'Brak odpowiedzi. Urządzenie może być wyłączone lub poza zasięgiem albo hasło jest błędne: na błędne hasło często nie ma odpowiedzi. Sprawdź hasło lub zmień tutaj trasowanie i spróbuj ponownie.';
+
+  @override
+  String get login_notSent =>
+      'Nie udało się wysłać logowania. Sprawdź, czy radio jest nadal połączone, i spróbuj ponownie.';
+
+  @override
+  String get login_usingSavedPassword => 'Logowanie zapisanym hasłem…';
+
+  @override
+  String get snrIndicator_about =>
+      'Ta ikona pokazuje, jak dobrze Twoje radio słyszy pobliskie przekaźniki. Więcej kresek to silniejszy sygnał.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Twoje radio nie usłyszało jeszcze bezpośrednio żadnego przekaźnika. Gdy to nastąpi, pojawi się tu sygnał i możesz go dotknąć, aby zobaczyć listę.';
+
+  @override
+  String get radioStats_dotHint =>
+      'Kropka na górnym pasku miga, gdy radio nadaje lub odbiera.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Któryś węzeł na trasie może być poza zasięgiem lub wyłączony.';
 }

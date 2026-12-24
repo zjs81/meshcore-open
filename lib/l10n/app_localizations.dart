@@ -16555,6 +16555,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run commands on this companion radio'**
   String get settings_companionCliSubtitle;
+
+  /// Settings screen: header above the Contact Settings and Privacy Settings rows
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts & Privacy'**
+  String get settings_contactsAndPrivacy;
+
+  /// App Settings: title of the chat text size slider
+  ///
+  /// In en, this message translates to:
+  /// **'Chat text size: {percent}%'**
+  String appSettings_chatTextSize(int percent);
+
+  /// App Settings: hint under the chat text size title
+  ///
+  /// In en, this message translates to:
+  /// **'You can also pinch with two fingers in a chat'**
+  String get appSettings_chatTextSizeSubtitle;
+
+  /// App Settings: sample chat message shown at the chosen text size
+  ///
+  /// In en, this message translates to:
+  /// **'This is how your messages will look.'**
+  String get appSettings_chatTextSizeSample;
+
+  /// App Settings: button that sets the chat text size back to 100%
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default size'**
+  String get appSettings_chatTextSizeReset;
+
+  /// No description provided for @scanner_noRadiosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No radios found'**
+  String get scanner_noRadiosTitle;
+
+  /// No description provided for @scanner_checkRadioOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the radio switched on and close by?'**
+  String get scanner_checkRadioOn;
+
+  /// No description provided for @scanner_checkNotInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it already connected to another phone or app? Disconnect it there first.'**
+  String get scanner_checkNotInUse;
+
+  /// No description provided for @scanner_checkBluetoothAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Is Bluetooth on, and is this app allowed to use it?'**
+  String get scanner_checkBluetoothAllowed;
+
+  /// No description provided for @scanner_scanFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The scan didn\'t work'**
+  String get scanner_scanFailedTitle;
+
+  /// No description provided for @scanner_scanFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn Bluetooth off and on again, then tap Scan.'**
+  String get scanner_scanFailedMessage;
+
+  /// No description provided for @scanner_notAllowedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This app isn\'t allowed to use Bluetooth'**
+  String get scanner_notAllowedTitle;
+
+  /// No description provided for @scanner_notAllowedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your device\'s settings, allow Bluetooth for this app, then tap Scan again.'**
+  String get scanner_notAllowedMessage;
+
+  /// No description provided for @scanner_notAllowedAndroidMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Android settings, then Apps, then this app, then Permissions. Allow Nearby devices (on Android 11 or older, allow Location), then tap Scan again.'**
+  String get scanner_notAllowedAndroidMessage;
+
+  /// No description provided for @login_passwordRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'That password was not accepted. Check it and try again.'**
+  String get login_passwordRejected;
+
+  /// No description provided for @login_noAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer. It may be off or out of range, or the password may be wrong: a wrong password often gets no reply. Check the password, or change the routing here, then try again.'**
+  String get login_noAnswer;
+
+  /// No description provided for @login_notSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The login could not be sent. Check that your radio is still connected, then try again.'**
+  String get login_notSent;
+
+  /// No description provided for @login_usingSavedPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Logging in with your saved password…'**
+  String get login_usingSavedPassword;
+
+  /// No description provided for @snrIndicator_about.
+  ///
+  /// In en, this message translates to:
+  /// **'This icon shows how well your radio hears nearby repeaters. More bars mean a stronger signal.'**
+  String get snrIndicator_about;
+
+  /// No description provided for @snrIndicator_noneHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Your radio has not heard a repeater directly yet. When it does, the signal shows here and you can tap it to see the list.'**
+  String get snrIndicator_noneHeard;
+
+  /// No description provided for @radioStats_dotHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The dot in the top bar blinks while your radio is sending or receiving.'**
+  String get radioStats_dotHint;
+
+  /// No description provided for @pathTrace_notAvailableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A node on the route may be out of range or switched off.'**
+  String get pathTrace_notAvailableHint;
 }
 
 class _AppLocalizationsDelegate

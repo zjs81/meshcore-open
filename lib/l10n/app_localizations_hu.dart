@@ -9993,4 +9993,88 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Parancsok futtatása ezen a companion rádión';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Kapcsolatok és adatvédelem';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Csevegés szövegmérete: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'A csevegésben két ujjal is nagyíthat';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'Így fognak kinézni az üzenetei.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Alapméret visszaállítása';
+
+  @override
+  String get scanner_noRadiosTitle => 'Nem található rádió';
+
+  @override
+  String get scanner_checkRadioOn =>
+      'Be van kapcsolva a rádió, és a közelben van?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Nem csatlakozik már másik telefonhoz vagy alkalmazáshoz? Előbb ott válassza le.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Be van kapcsolva a Bluetooth, és használhatja ez az alkalmazás?';
+
+  @override
+  String get scanner_scanFailedTitle => 'A keresés nem sikerült';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Kapcsolja ki, majd be a Bluetooth-t, aztán koppintson a Keresés gombra.';
+
+  @override
+  String get scanner_notAllowedTitle =>
+      'Az alkalmazás nem használhatja a Bluetooth-t';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Nyissa meg az eszköz beállításait, engedélyezze a Bluetooth-t ennek az alkalmazásnak, majd koppintson újra a Keresés gombra.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Nyissa meg az Android beállításait, majd az Alkalmazások, ez az alkalmazás, Engedélyek menüt. Engedélyezze a Közeli eszközöket (Android 11 vagy régebbi esetén a Helyet), majd koppintson újra a Keresés gombra.';
+
+  @override
+  String get login_passwordRejected =>
+      'A jelszót nem fogadta el. Ellenőrizze, és próbálja újra.';
+
+  @override
+  String get login_noAnswer =>
+      'Nincs válasz. Lehet kikapcsolva, hatótávon kívül, vagy hibás a jelszó: hibás jelszóra gyakran nem jön válasz. Ellenőrizze a jelszót, vagy módosítsa itt az útválasztást, majd próbálja újra.';
+
+  @override
+  String get login_notSent =>
+      'A bejelentkezést nem sikerült elküldeni. Ellenőrizze, hogy a rádió még csatlakozik-e, majd próbálja újra.';
+
+  @override
+  String get login_usingSavedPassword => 'Bejelentkezés a mentett jelszóval…';
+
+  @override
+  String get snrIndicator_about =>
+      'Ez az ikon mutatja, milyen jól hallja a rádiója a közeli átjátszókat. Több vonal erősebb jelet jelent.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'A rádiója még nem hallott közvetlenül átjátszót. Amikor hall, itt megjelenik a jel, és rákoppintva láthatja a listát.';
+
+  @override
+  String get radioStats_dotHint =>
+      'A felső sávban lévő pont villog, amíg a rádió ad vagy vesz.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Előfordulhat, hogy az útvonal egyik csomópontja hatótávon kívül van vagy ki van kapcsolva.';
 }

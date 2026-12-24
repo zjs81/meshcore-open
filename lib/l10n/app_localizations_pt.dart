@@ -10003,6 +10003,89 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Executar comandos neste rádio companion';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Contatos e privacidade';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Tamanho do texto do chat: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'Você também pode fazer pinça com dois dedos em um chat';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'Suas mensagens vão ficar assim.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Voltar ao tamanho padrão';
+
+  @override
+  String get scanner_noRadiosTitle => 'Nenhum rádio encontrado';
+
+  @override
+  String get scanner_checkRadioOn => 'O rádio está ligado e por perto?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Ele já está conectado a outro celular ou app? Desconecte-o lá primeiro.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'O Bluetooth está ligado e este app tem permissão para usá-lo?';
+
+  @override
+  String get scanner_scanFailedTitle => 'A busca não funcionou';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Desligue e ligue o Bluetooth e depois toque em Escanear.';
+
+  @override
+  String get scanner_notAllowedTitle =>
+      'Este app não tem permissão para usar o Bluetooth';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Abra as configurações do aparelho, permita o Bluetooth para este app e toque em Escanear de novo.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Abra as configurações do Android, depois Apps, depois este app e Permissões. Permita Dispositivos por perto (no Android 11 ou anterior, permita Localização) e toque em Escanear de novo.';
+
+  @override
+  String get login_passwordRejected =>
+      'Essa senha não foi aceita. Confira e tente de novo.';
+
+  @override
+  String get login_noAnswer =>
+      'Sem resposta. Ele pode estar desligado ou fora de alcance, ou a senha pode estar errada: uma senha errada muitas vezes não recebe resposta. Confira a senha ou mude a rota aqui e tente de novo.';
+
+  @override
+  String get login_notSent =>
+      'Não foi possível enviar o login. Confira se o rádio continua conectado e tente de novo.';
+
+  @override
+  String get login_usingSavedPassword => 'Entrando com sua senha salva…';
+
+  @override
+  String get snrIndicator_about =>
+      'Este ícone mostra quão bem o seu rádio escuta os repetidores próximos. Mais barras significam um sinal mais forte.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Seu rádio ainda não escutou nenhum repetidor diretamente. Quando escutar, o sinal aparece aqui e você pode tocar nele para ver a lista.';
+
+  @override
+  String get radioStats_dotHint =>
+      'O ponto na barra superior pisca enquanto o rádio transmite ou recebe.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Um nó da rota pode estar fora de alcance ou desligado.';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -19982,4 +20065,88 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get settings_companionCliSubtitle =>
       'Executar comandos neste rádio companion';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Contactos e privacidade';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Tamanho do texto das conversas: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'Também pode juntar ou afastar dois dedos numa conversa';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'É assim que as suas mensagens vão aparecer.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Repor tamanho predefinido';
+
+  @override
+  String get scanner_noRadiosTitle => 'Nenhum rádio encontrado';
+
+  @override
+  String get scanner_checkRadioOn => 'O rádio está ligado e perto de si?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Já está ligado a outro telemóvel ou app? Desligue-o lá primeiro.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'O Bluetooth está ligado e esta app tem permissão para o usar?';
+
+  @override
+  String get scanner_scanFailedTitle => 'A procura não funcionou';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Desligue e volte a ligar o Bluetooth e depois toque em Procurar.';
+
+  @override
+  String get scanner_notAllowedTitle =>
+      'Esta app não tem permissão para usar o Bluetooth';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Abra as definições do dispositivo, permita o Bluetooth para esta app e toque novamente em Procurar.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Abra as definições do Android, depois Aplicações, depois esta app e Permissões. Permita Dispositivos próximos (no Android 11 ou anterior, permita Localização) e toque novamente em Procurar.';
+
+  @override
+  String get login_passwordRejected =>
+      'Essa palavra-passe não foi aceite. Verifique-a e tente novamente.';
+
+  @override
+  String get login_noAnswer =>
+      'Sem resposta. Pode estar desligado ou fora de alcance, ou a palavra-passe pode estar errada: uma palavra-passe errada muitas vezes não tem resposta. Verifique a palavra-passe ou altere aqui o encaminhamento e tente novamente.';
+
+  @override
+  String get login_notSent =>
+      'Não foi possível enviar o início de sessão. Verifique se o rádio continua ligado e tente novamente.';
+
+  @override
+  String get login_usingSavedPassword =>
+      'A iniciar sessão com a palavra-passe guardada…';
+
+  @override
+  String get snrIndicator_about =>
+      'Este ícone mostra quão bem o seu rádio ouve os repetidores próximos. Mais barras significam um sinal mais forte.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'O seu rádio ainda não ouviu nenhum repetidor diretamente. Quando ouvir, o sinal aparece aqui e pode tocar nele para ver a lista.';
+
+  @override
+  String get radioStats_dotHint =>
+      'O ponto na barra superior pisca enquanto o rádio transmite ou recebe.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Um nó do trajeto pode estar fora de alcance ou desligado.';
 }

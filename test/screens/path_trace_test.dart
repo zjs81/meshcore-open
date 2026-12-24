@@ -143,6 +143,35 @@ Widget _buildTestApp({
 }
 
 void main() {
+  testWidgets('an unanswered trace says why it may be and can be retried', (
+    tester,
+  ) async {
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    final connector = _FakeMeshCoreConnector();
+    await tester.pumpWidget(
+      _buildTestApp(
+        connector: connector,
+        child: PathTraceMapScreen(
+          title: 'Test Trace',
+          path: Uint8List.fromList([0x12]),
+          pathHashByteWidth: 1,
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(minutes: 2));
+    expect(
+      find.textContaining(l10n.pathTrace_notAvailableHint),
+      findsOneWidget,
+    );
+    final sent = connector.sentFrames.length;
+    await tester.tap(find.text(l10n.common_retry));
+    await tester.pump();
+    expect(connector.sentFrames.length, sent + 1);
+    await tester.pump(const Duration(minutes: 2));
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('PathTraceMapScreen parses response frames correctly', (
     tester,
   ) async {

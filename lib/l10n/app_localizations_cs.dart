@@ -10013,4 +10013,87 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get settings_companionCliSubtitle => 'Spouštět příkazy na tomto rádiu';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Kontakty a soukromí';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Velikost textu v chatu: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'V chatu můžete také roztáhnout dvěma prsty';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'Takto budou vypadat vaše zprávy.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Obnovit výchozí velikost';
+
+  @override
+  String get scanner_noRadiosTitle => 'Nenalezena žádná rádia';
+
+  @override
+  String get scanner_checkRadioOn => 'Je rádio zapnuté a poblíž?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Není už připojené k jinému telefonu nebo aplikaci? Nejprve ho tam odpojte.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Je Bluetooth zapnutý a smí ho tato aplikace používat?';
+
+  @override
+  String get scanner_scanFailedTitle => 'Skenování se nezdařilo';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Vypněte a znovu zapněte Bluetooth a potom klepněte na Skenovat.';
+
+  @override
+  String get scanner_notAllowedTitle =>
+      'Aplikace nemá povolení používat Bluetooth';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Otevřete nastavení zařízení, povolte této aplikaci Bluetooth a znovu klepněte na Skenovat.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Otevřete nastavení Androidu, pak Aplikace, tuto aplikaci a Oprávnění. Povolte Zařízení v okolí (v Androidu 11 a starším povolte Poloha) a znovu klepněte na Skenovat.';
+
+  @override
+  String get login_passwordRejected =>
+      'Heslo nebylo přijato. Zkontrolujte ho a zkuste to znovu.';
+
+  @override
+  String get login_noAnswer =>
+      'Žádná odpověď. Může být vypnutý nebo mimo dosah, nebo je špatné heslo: na špatné heslo často nepřijde odpověď. Zkontrolujte heslo nebo tady změňte směrování a zkuste to znovu.';
+
+  @override
+  String get login_notSent =>
+      'Přihlášení se nepodařilo odeslat. Zkontrolujte, že je rádio stále připojené, a zkuste to znovu.';
+
+  @override
+  String get login_usingSavedPassword => 'Přihlašování s uloženým heslem…';
+
+  @override
+  String get snrIndicator_about =>
+      'Tato ikona ukazuje, jak dobře vaše rádio slyší blízké opakovače. Více čárek znamená silnější signál.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Vaše rádio zatím žádný opakovač přímo neslyšelo. Až ho uslyší, signál se zobrazí tady a klepnutím uvidíte seznam.';
+
+  @override
+  String get radioStats_dotHint =>
+      'Tečka v horní liště bliká, když vaše rádio vysílá nebo přijímá.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Některý uzel na trase může být mimo dosah nebo vypnutý.';
 }
