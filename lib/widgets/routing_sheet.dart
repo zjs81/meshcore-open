@@ -721,7 +721,7 @@ class _RoutingSheetBodyState extends State<_RoutingSheetBody> {
             const SizedBox(height: 12),
             Text(l10n.routing_title, style: theme.textTheme.titleLarge),
             Text(
-              contact.name,
+              contact.displayName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.bodySmall?.copyWith(

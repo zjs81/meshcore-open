@@ -11363,4 +11363,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Historial de telemetría';
+
+  @override
+  String get contacts_customName => 'Nombre personalizado';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Solo se muestra en esta aplicación. Nunca se envía a la radio ni a la malla.';
+
+  @override
+  String get contacts_originalName => 'Nombre original';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Nombre original: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Usar nombre original';
 }

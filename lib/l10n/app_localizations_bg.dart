@@ -11367,4 +11367,22 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'История на телеметрията';
+
+  @override
+  String get contacts_customName => 'Собствено име';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Показва се само в това приложение. Никога не се изпраща към радиото или мрежата.';
+
+  @override
+  String get contacts_originalName => 'Оригинално име';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Оригинално име: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Използвай оригиналното име';
 }

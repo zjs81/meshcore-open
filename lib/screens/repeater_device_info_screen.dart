@@ -620,7 +620,7 @@ class _RepeaterDeviceInfoScreenState extends State<RepeaterDeviceInfoScreen> {
             child: Column(
               children: [
                 Text(
-                  repeater.name,
+                  repeater.displayName,
                   textAlign: TextAlign.center,
                   style: MeshTheme.mono(
                     fontSize: 20,
@@ -628,6 +628,16 @@ class _RepeaterDeviceInfoScreenState extends State<RepeaterDeviceInfoScreen> {
                     color: scheme.onSurface,
                   ),
                 ),
+                if (repeater.customName != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    l10n.contacts_originalNameValue(repeater.name),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 2),
                 Text(
                   repeater.typeLabel(l10n),
@@ -695,7 +705,7 @@ class _RepeaterDeviceInfoScreenState extends State<RepeaterDeviceInfoScreen> {
                 context,
                 MaterialPageRoute<void>(
                   builder: (_) => NodeLocationScreen(
-                    name: repeater.name,
+                    name: repeater.displayName,
                     type: repeater.type,
                     latitude: latitude,
                     longitude: longitude,

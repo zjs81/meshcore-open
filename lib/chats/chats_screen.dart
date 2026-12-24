@@ -495,7 +495,7 @@ class _ChatsScreenState extends State<ChatsScreen>
               Conversation(
                 key: Conversation.contactKey(contact),
                 contact: contact,
-                name: contact.name,
+                name: contact.displayName,
                 pinned: contact.isFavorite,
               ),
         ),

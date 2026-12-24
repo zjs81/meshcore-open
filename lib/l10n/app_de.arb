@@ -4848,5 +4848,10 @@
   "telemetry_visitsNote": "Eine gestrichelte Linie markiert eine neue Sitzung.",
   "telemetry_positions": "{count, plural, =1{1 Position} other{{count} Positionen}}",
   "telemetry_chartDescription": "{label}: {count} Antworten, von {min} bis {max}, zuletzt {latest}",
-  "backupRestore_telemetryHistory": "Telemetrieverlauf"
+  "backupRestore_telemetryHistory": "Telemetrieverlauf",
+  "contacts_customName": "Eigener Name",
+  "contacts_customNameHelper": "Wird nur in dieser App angezeigt. Er wird nie an das Funkgerät oder ins Mesh gesendet.",
+  "contacts_originalName": "Originalname",
+  "contacts_originalNameValue": "Originalname: {name}",
+  "contacts_useOriginalName": "Originalname verwenden"
 }

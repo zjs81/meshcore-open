@@ -4909,5 +4909,10 @@
   "telemetry_visitsNote": "Una línea discontinua marca una nueva sesión.",
   "telemetry_positions": "{count, plural, =1{1 posición} other{{count} posiciones}}",
   "telemetry_chartDescription": "{label}: {count} respuestas, de {min} a {max}, la última {latest}",
-  "backupRestore_telemetryHistory": "Historial de telemetría"
+  "backupRestore_telemetryHistory": "Historial de telemetría",
+  "contacts_customName": "Nombre personalizado",
+  "contacts_customNameHelper": "Solo se muestra en esta aplicación. Nunca se envía a la radio ni a la malla.",
+  "contacts_originalName": "Nombre original",
+  "contacts_originalNameValue": "Nombre original: {name}",
+  "contacts_useOriginalName": "Usar nombre original"
 }

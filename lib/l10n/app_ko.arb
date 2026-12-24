@@ -5085,5 +5085,10 @@
   "telemetry_visitsNote": "점선은 새 방문을 표시합니다.",
   "telemetry_positions": "{count, plural, =1{위치 1개} other{위치 {count}개}}",
   "telemetry_chartDescription": "{label}: 응답 {count}개, {min}~{max}, 최근 {latest}",
-  "backupRestore_telemetryHistory": "텔레메트리 기록"
+  "backupRestore_telemetryHistory": "텔레메트리 기록",
+  "contacts_customName": "사용자 지정 이름",
+  "contacts_customNameHelper": "이 앱에서만 표시됩니다. 무전기나 메시 네트워크로 전송되지 않습니다.",
+  "contacts_originalName": "원래 이름",
+  "contacts_originalNameValue": "원래 이름: {name}",
+  "contacts_useOriginalName": "원래 이름 사용"
 }

@@ -4787,5 +4787,10 @@
   "@telemetry_positions": {"placeholders": {"count": {"type": "int"}}},
   "telemetry_chartDescription": "{label}: {count} svar, från {min} till {max}, senaste {latest}",
   "@telemetry_chartDescription": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}, "min": {"type": "String"}, "max": {"type": "String"}, "latest": {"type": "String"}}},
-  "backupRestore_telemetryHistory": "Telemetrihistorik"
+  "backupRestore_telemetryHistory": "Telemetrihistorik",
+  "contacts_customName": "Eget namn",
+  "contacts_customNameHelper": "Visas bara i den här appen. Namnet skickas aldrig till radion eller mesh-nätet.",
+  "contacts_originalName": "Ursprungligt namn",
+  "contacts_originalNameValue": "Ursprungligt namn: {name}",
+  "contacts_useOriginalName": "Använd ursprungligt namn"
 }

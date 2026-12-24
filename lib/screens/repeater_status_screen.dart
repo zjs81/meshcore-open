@@ -481,7 +481,7 @@ class _RepeaterStatusScreenState extends State<RepeaterStatusScreen> {
                 onRefresh: connector.isConnected ? _loadStatus : () async {},
                 child: _isLoading && !_hasAnyStatus
                     ? const Center(child: CircularProgressIndicator())
-                    : _buildBody(l10n, repeater.name),
+                    : _buildBody(l10n, repeater.displayName),
               ),
             ),
           ],

@@ -18,6 +18,7 @@ import '../screens/telemetry_screen.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/app_logger.dart';
 import '../utils/radio_guard.dart';
+import 'contact_name_dialog.dart';
 import 'mesh_ui.dart';
 import 'node_info_sheet.dart';
 import 'routing_sheet.dart';
@@ -32,6 +33,7 @@ enum ContactActionId {
   pathTrace,
   telemetry,
   favorite,
+  customName,
   copy,
   shareByAdvert,
   remove,
@@ -192,6 +194,13 @@ List<ContactAction> contactActions(
         iconColor: MeshPalette.warn,
       ),
       action(
+        ContactActionId.customName,
+        Icons.edit,
+        l10n.contacts_customName,
+        (context) => showContactNameDialog(context, contact),
+        needsRadio: false,
+      ),
+      action(
         ContactActionId.copy,
         Icons.copy,
         l10n.contacts_ShareContact,
@@ -308,8 +317,12 @@ Future<void> showContactActionsSheet(
           mainAxisSize: MainAxisSize.min,
           children: [
             BottomSheetHeader(
-              title: contact.name,
-              subtitle: contact.typeLabel(sheetContext.l10n),
+              title: contact.displayName,
+              subtitle: [
+                contact.typeLabel(sheetContext.l10n),
+                if (contact.customName != null)
+                  sheetContext.l10n.contacts_originalNameValue(contact.name),
+              ].join(' · '),
             ),
             ContactActionTiles(screenContext: context, actions: actions),
             const SizedBox(height: 8),
@@ -365,7 +378,7 @@ void showContactOnMap(BuildContext context, Contact contact) {
     MaterialPageRoute<void>(
       builder: (_) => MapScreen(
         highlightPosition: LatLng(contact.latitude!, contact.longitude!),
-        highlightLabel: contact.name,
+        highlightLabel: contact.displayName,
       ),
     ),
   );
@@ -375,11 +388,18 @@ void showContactInfoDialog(BuildContext context, Contact contact) {
   showDialog<void>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      title: SelectableText(contact.name),
+      title: SelectableText(contact.displayName),
       content: SingleChildScrollView(
         child: ContactInfoRows(contact: contact, showType: true),
       ),
       actions: [
+        TextButton(
+          onPressed: () {
+            Navigator.pop(dialogContext);
+            showContactNameDialog(context, contact);
+          },
+          child: Text(dialogContext.l10n.contacts_customName),
+        ),
         TextButton(
           onPressed: () => Navigator.pop(dialogContext),
           child: Text(dialogContext.l10n.common_close),
@@ -397,7 +417,7 @@ void _tracePath(BuildContext context, Contact contact) {
     context,
     MaterialPageRoute<void>(
       builder: (_) => PathTraceMapScreen(
-        title: l10n.contacts_pathTraceTo(contact.name),
+        title: l10n.contacts_pathTraceTo(contact.displayName),
         // With no known hops, trace straight to the node itself.
         path: path.isNotEmpty
             ? path
@@ -492,7 +512,11 @@ void confirmRemoveContact(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(context.l10n.contacts_removeFromContactsConfirm(contact.name)),
+            Text(
+              context.l10n.contacts_removeFromContactsConfirm(
+                contact.displayName,
+              ),
+            ),
             if (connector.autoAddsContactType(contact.type)) ...[
               const SizedBox(height: 12),
               Text(

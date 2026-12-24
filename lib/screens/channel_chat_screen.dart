@@ -3289,7 +3289,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     final matches = connector.contacts
         .where((c) => c.publicKeyHex.toLowerCase().startsWith(hex))
         .toList();
-    if (matches.length == 1) return matches.single.name;
+    if (matches.length == 1) return matches.single.displayName;
     return context.l10n.receivedImage_senderPrefix(hex);
   }
 
@@ -3403,6 +3403,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     return buildMentionCandidates(
       preferred: preferred,
       others: [for (final contact in connector.contacts) contact.name],
+      customNames: customNamesByMention(connector.contacts),
       excludeName: connector.selfName,
       preferredSubtitle: context.l10n.mention_recent,
     );

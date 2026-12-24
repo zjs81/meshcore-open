@@ -136,7 +136,9 @@ class _MentionSuggestionHostState extends State<MentionSuggestionHost> {
 
   bool _sameNames(List<MentionCandidate> a, List<MentionCandidate> b) {
     for (var i = 0; i < a.length; i++) {
-      if (a[i].name != b[i].name || a[i].subtitle != b[i].subtitle) {
+      if (a[i].name != b[i].name ||
+          a[i].subtitle != b[i].subtitle ||
+          a[i].customName != b[i].customName) {
         return false;
       }
     }
@@ -272,7 +274,10 @@ class MentionSuggestionList extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final candidate = candidates[index];
                   final selected = index == selectedIndex;
-                  final subtitle = candidate.subtitle;
+                  final subtitle = [
+                    ?candidate.customName,
+                    ?candidate.subtitle,
+                  ].join(' · ');
                   return InkWell(
                     key: rowKeys[index],
                     canRequestFocus: false,
@@ -311,7 +316,7 @@ class MentionSuggestionList extends StatelessWidget {
                                                 : scheme.onSurface,
                                           ),
                                     ),
-                                    if (subtitle != null)
+                                    if (subtitle.isNotEmpty)
                                       Text(
                                         subtitle,
                                         maxLines: 1,

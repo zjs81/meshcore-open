@@ -11457,4 +11457,22 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Історія телеметрії';
+
+  @override
+  String get contacts_customName => 'Власна назва';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Видно лише в цьому застосунку. Ніколи не надсилається на радіо чи в мережу.';
+
+  @override
+  String get contacts_originalName => 'Початкова назва';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Початкова назва: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Повернути початкову назву';
 }

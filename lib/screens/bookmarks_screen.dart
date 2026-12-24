@@ -11,6 +11,7 @@ import '../helpers/message_url_image_helper.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
 import '../models/bookmarked_message.dart';
+import '../models/contact.dart';
 import '../services/app_settings_service.dart';
 import '../services/chat_text_scale_service.dart';
 import '../theme/mesh_theme.dart';
@@ -129,6 +130,21 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
     return filtered;
   }
 
+  /// Bookmarks store the names from when they were saved; a custom name given
+  /// to the contact is looked up when showing them.
+  String _sourceNameOf(BookmarkedMessage bookmark) =>
+      _customNameOf(bookmark) ?? bookmark.sourceName;
+
+  String _senderNameOf(BookmarkedMessage bookmark) =>
+      !bookmark.isOutgoing && bookmark.senderName == bookmark.sourceName
+      ? _sourceNameOf(bookmark)
+      : bookmark.senderName;
+
+  String? _customNameOf(BookmarkedMessage bookmark) =>
+      bookmark.sourceType == BookmarkSourceType.contact
+      ? Contact.customNames[bookmark.sourceId]
+      : null;
+
   void _openSearch() => setState(() => _searching = true);
 
   void _closeSearch() {
@@ -170,7 +186,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
       for (final bookmark in visible)
         ChatSearchEntry(
           id: bookmark.storageId,
-          sender: '${bookmark.senderName} · ${bookmark.sourceName}',
+          sender: '${_senderNameOf(bookmark)} · ${_sourceNameOf(bookmark)}',
           text: bookmark.text,
           translatedText: bookmark.translatedText,
           time: bookmark.receivedAt,
@@ -536,14 +552,14 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                                                   CrossAxisAlignment.start,
                                               children: [
                                                 Text(
-                                                  '$sourceType · ${bookmark.sourceName}',
+                                                  '$sourceType · ${_sourceNameOf(bookmark)}',
                                                   style: Theme.of(
                                                     context,
                                                   ).textTheme.titleSmall,
                                                 ),
                                                 const SizedBox(height: 2),
                                                 Text(
-                                                  '${bookmark.senderName} · $dateTime',
+                                                  '${_senderNameOf(bookmark)} · $dateTime',
                                                   style: Theme.of(
                                                     context,
                                                   ).textTheme.bodySmall,

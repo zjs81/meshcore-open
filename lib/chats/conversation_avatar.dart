@@ -20,7 +20,7 @@ class ContactAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final emoji = firstEmoji(contact.name);
+    final emoji = firstEmoji(contact.displayName);
     if (emoji != null) {
       return Container(
         width: _size,
@@ -35,7 +35,7 @@ class ContactAvatar extends StatelessWidget {
       );
     }
     return AvatarCircle(
-      name: contact.name,
+      name: contact.displayName,
       size: _size,
       color: contact.type == advTypeChat
           ? null

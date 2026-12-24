@@ -36,7 +36,7 @@ class _MessageContactSheetState extends State<_MessageContactSheet> {
 
   static int _favoritesThenName(Contact a, Contact b) {
     if (a.isFavorite != b.isFavorite) return a.isFavorite ? -1 : 1;
-    return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+    return a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase());
   }
 
   @override
@@ -90,7 +90,7 @@ class _MessageContactSheetState extends State<_MessageContactSheet> {
                         return ListTile(
                           minTileHeight: 56,
                           leading: ContactAvatar(contact: contact),
-                          title: Text(contact.name),
+                          title: Text(contact.displayName),
                           subtitle: contact.type == advTypeChat
                               ? null
                               : Text(contact.typeLabel(l10n)),

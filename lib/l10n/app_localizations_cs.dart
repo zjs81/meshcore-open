@@ -11392,4 +11392,22 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Historie telemetrie';
+
+  @override
+  String get contacts_customName => 'Vlastní název';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Zobrazuje se jen v této aplikaci. Do rádia ani do sítě se nikdy neposílá.';
+
+  @override
+  String get contacts_originalName => 'Původní název';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Původní název: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Použít původní název';
 }

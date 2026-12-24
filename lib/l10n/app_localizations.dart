@@ -18337,6 +18337,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Telemetry History'**
   String get backupRestore_telemetryHistory;
+
+  /// Menu entry, dialog title and field label for naming a contact in this app only
+  ///
+  /// In en, this message translates to:
+  /// **'Custom name'**
+  String get contacts_customName;
+
+  /// Explains that a contact's custom name stays in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Shown only in this app. It is never sent to the radio or the mesh.'**
+  String get contacts_customNameHelper;
+
+  /// Label for the name a node advertises, shown when the contact has a custom name
+  ///
+  /// In en, this message translates to:
+  /// **'Original name'**
+  String get contacts_originalName;
+
+  /// The name a node advertises, shown when the contact has a custom name
+  ///
+  /// In en, this message translates to:
+  /// **'Original name: {name}'**
+  String contacts_originalNameValue(String name);
+
+  /// Button that removes a contact's custom name
+  ///
+  /// In en, this message translates to:
+  /// **'Use original name'**
+  String get contacts_useOriginalName;
 }
 
 class _AppLocalizationsDelegate

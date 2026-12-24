@@ -190,7 +190,7 @@ class _NodeScanSheetState extends State<NodeScanSheet> {
         child: Row(
           children: [
             AvatarCircle(
-              name: contact.name,
+              name: contact.displayName,
               size: 42,
               color: color,
               iconSlot: contactTypeIconSlot(response.nodeType),
@@ -205,7 +205,7 @@ class _NodeScanSheetState extends State<NodeScanSheet> {
                     children: [
                       Expanded(
                         child: Text(
-                          contact.name,
+                          contact.displayName,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(

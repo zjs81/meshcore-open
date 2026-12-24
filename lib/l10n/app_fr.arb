@@ -4847,5 +4847,10 @@
   "telemetry_visitsNote": "Une ligne pointillée marque une nouvelle session.",
   "telemetry_positions": "{count, plural, =1{1 position} other{{count} positions}}",
   "telemetry_chartDescription": "{label} : {count} réponses, de {min} à {max}, dernière valeur {latest}",
-  "backupRestore_telemetryHistory": "Historique de télémétrie"
+  "backupRestore_telemetryHistory": "Historique de télémétrie",
+  "contacts_customName": "Nom personnalisé",
+  "contacts_customNameHelper": "Affiché uniquement dans cette application. Il n'est jamais envoyé à la radio ni au réseau mesh.",
+  "contacts_originalName": "Nom d'origine",
+  "contacts_originalNameValue": "Nom d'origine : {name}",
+  "contacts_useOriginalName": "Utiliser le nom d'origine"
 }

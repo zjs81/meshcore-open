@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 
+import '../models/contact.dart';
 import '../utils/fuzzy_search.dart';
 
 /// One nickname the composer can insert as `@[name]`.
@@ -13,10 +14,15 @@ class MentionCandidate {
   /// Short label under the name, such as "Recent". Null shows the name only.
   final String? subtitle;
 
+  /// The name the user gave this contact in the app. Shown and searched, but
+  /// [name] is what gets inserted: others only know that one.
+  final String? customName;
+
   const MentionCandidate({
     required this.name,
     this.priority = 1,
     this.subtitle,
+    this.customName,
   });
 }
 
@@ -89,6 +95,22 @@ TextEditingValue applyMention(
   );
 }
 
+/// Custom names of [contacts] by lower-case node name, for
+/// [buildMentionCandidates]. A node name used by more than one contact is left
+/// out, since a mention does not say which of them is meant.
+Map<String, String> customNamesByMention(List<Contact> contacts) {
+  if (Contact.customNames.isEmpty) return const {};
+  final byName = <String, List<Contact>>{};
+  for (final contact in contacts) {
+    (byName[contact.name.trim().toLowerCase()] ??= []).add(contact);
+  }
+  return {
+    for (final MapEntry(:key, :value) in byName.entries)
+      if (value.length == 1 && value.single.customName != null)
+        key: value.single.customName!,
+  };
+}
+
 /// [preferred] first (recent senders, or the open DM), then [others].
 /// Names are trimmed, de-duplicated case-insensitively, and names that cannot
 /// round-trip through `@[name]` are dropped. [excludeName] is the local node.
@@ -97,6 +119,7 @@ List<MentionCandidate> buildMentionCandidates({
   required Iterable<String> others,
   String? excludeName,
   String? preferredSubtitle,
+  Map<String, String> customNames = const {},
 }) {
   final seen = <String>{};
   final excluded = excludeName?.trim().toLowerCase();
@@ -109,7 +132,12 @@ List<MentionCandidate> buildMentionCandidates({
     if (excluded != null && excluded.isNotEmpty && key == excluded) return;
     if (!seen.add(key)) return;
     out.add(
-      MentionCandidate(name: name, priority: priority, subtitle: subtitle),
+      MentionCandidate(
+        name: name,
+        priority: priority,
+        subtitle: subtitle,
+        customName: customNames[key],
+      ),
     );
   }
 
@@ -133,17 +161,18 @@ List<MentionCandidate> rankMentionCandidates(
   if (query.trim().isEmpty) {
     ranked = candidates;
   } else {
-    ranked = rankByFuzzy(
-      candidates,
-      (candidate) => fuzzyMatch(
-        candidate.name,
-        query,
-        typos: true,
-        loosest: FuzzyRank.typo,
-      ),
-      tieBreak: (a, b) => a.priority.compareTo(b.priority),
-    );
+    ranked = rankByFuzzy(candidates, (candidate) {
+      final byName = _mentionMatch(candidate.name, query);
+      final customName = candidate.customName;
+      if (customName == null) return byName;
+      final byCustom = _mentionMatch(customName, query);
+      if (byName == null || byCustom == null) return byName ?? byCustom;
+      return byCustom.rank.index < byName.rank.index ? byCustom : byName;
+    }, tieBreak: (a, b) => a.priority.compareTo(b.priority));
   }
   if (ranked.length <= limit) return ranked;
   return ranked.sublist(0, limit);
 }
+
+FuzzyMatch? _mentionMatch(String name, String query) =>
+    fuzzyMatch(name, query, typos: true, loosest: FuzzyRank.typo);

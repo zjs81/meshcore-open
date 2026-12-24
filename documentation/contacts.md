@@ -40,7 +40,7 @@ Pull-to-refresh re-fetches the full contact list from the device. Telemetry loca
 
 A toolbar at the top provides:
 
-**Search**: Matches a contact name, or a public-key hex prefix when the name does not. Names ignore case, accents and separators, so `zrepeater`, `z repeater` and `Z_Repeater` all find `z-repeater`. Initials (`bb` for Big Brother) and a single typo match too. Exact and prefix hits come first, then a word start, a substring, a looser match, and finally a key prefix. Within a group the selected sort still applies. Debounced at 300ms.
+**Search**: Matches a contact's name or [custom name](#custom-names), or a public-key hex prefix when the name does not. Names ignore case, accents and separators, so `zrepeater`, `z repeater` and `Z_Repeater` all find `z-repeater`. Initials (`bb` for Big Brother) and a single typo match too. Exact and prefix hits come first, then a word start, a substring, a looser match, and finally a key prefix. Within a group the selected sort still applies. Debounced at 300ms.
 
 **Sort options**:
 - Latest Messages (by most recent message)
@@ -51,6 +51,16 @@ Favorites come first in every sort.
 
 **Filter options**:
 - All, Favorites, Users, Repeaters, Room Servers, Unread Only
+
+## Custom Names
+
+Long-press a contact (or a discovered node) and choose **Custom name** to give it a name of your own, for example when a node advertises itself with a cryptic number. In a chat it is also in **Contact Info**.
+
+- The custom name is shown wherever the app shows the contact: lists, chat titles, room posts, notifications, the map, routes and path traces, neighbours, and repeater screens. Search finds both names.
+- The original name stays visible in the long-press menu, in Contact Info, on the map details sheet, and on the repeater's Device Info page. **Use original name** in the dialog, or saving an empty name, removes the custom one.
+- It is stored in the app for the connected radio only and is never sent. Mentions, shared contacts, copied adverts, exports and the radio's own contact list keep the original name. The mention list finds a contact by its custom name but inserts the original one, because that is the name others know.
+- Names in channel messages are not replaced: a channel message carries only text, so it does not prove which node wrote it.
+- It survives a contact refresh, a new advert with another name, and removing and adding the contact again. Backups include it under **Per-Contact Settings**.
 
 ## Contact Groups
 
@@ -91,11 +101,12 @@ Long-press or right-click a contact to open its actions. The same list, with the
 | Path Trace | Repeaters and rooms; chat/sensor only with a known path | Opens PathTraceMapScreen. With no known hops, a repeater or room is traced directly (a ping) |
 | Telemetry | Saved contacts | Opens the Telemetry screen. A repeater or room may only answer after you have logged in to it |
 | Add/Remove Favorite | Saved contacts | Toggles the favorite flag |
+| Custom name | Saved contacts | Names the contact in this app only; see [Custom Names](#custom-names) |
 | Copy contact to Clipboard | Saved contacts | Requests advert from device → copies `meshcore://<hex>` URI to clipboard |
 | Share contact by advert | Saved contacts | Broadcasts the contact's advertisement one hop |
 | Remove from contacts | Saved contacts | Confirmation dialog → removes from device and deletes its chat history and [saved telemetry replies](repeater-management.md#saved-replies-and-storage), unless **Keep chat history** is chosen. If auto-add is on for that type, the radio adds it back the next time it advertises; the dialog warns about this |
 
-Without a radio, only Open Chat, Contact Info, Show on map and Routing stay enabled. Nodes that were heard but not added have no saved-contact actions.
+Without a radio, only Open Chat, Contact Info, Show on map, Routing and Custom name stay enabled. Nodes that were heard but not added have no saved-contact actions.
 
 ## App Bar Menus
 

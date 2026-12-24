@@ -4969,5 +4969,10 @@
   "@telemetry_positions": {"placeholders": {"count": {"type": "int"}}},
   "telemetry_chartDescription": "{label}: število odgovorov {count}, od {min} do {max}, zadnja vrednost {latest}",
   "@telemetry_chartDescription": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}, "min": {"type": "String"}, "max": {"type": "String"}, "latest": {"type": "String"}}},
-  "backupRestore_telemetryHistory": "Zgodovina telemetrije"
+  "backupRestore_telemetryHistory": "Zgodovina telemetrije",
+  "contacts_customName": "Ime po meri",
+  "contacts_customNameHelper": "Prikazano samo v tej aplikaciji. Nikoli se ne pošlje v radio ali omrežje mesh.",
+  "contacts_originalName": "Izvirno ime",
+  "contacts_originalNameValue": "Izvirno ime: {name}",
+  "contacts_useOriginalName": "Uporabi izvirno ime"
 }

@@ -11449,4 +11449,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'История телеметрии';
+
+  @override
+  String get contacts_customName => 'Своё имя';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Видно только в этом приложении. Никогда не отправляется на радио или в сеть.';
+
+  @override
+  String get contacts_originalName => 'Исходное имя';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Исходное имя: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Вернуть исходное имя';
 }

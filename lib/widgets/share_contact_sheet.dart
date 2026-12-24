@@ -107,7 +107,7 @@ class _ShareContactSheetState extends State<_ShareContactSheet> {
           for (final contact in contacts)
             (
               rank: rankContactQuery(contact, _query)?.index ?? 3,
-              name: contact.name.toLowerCase(),
+              name: contact.displayName.toLowerCase(),
               tile: _contactTile(context, contact),
             ),
           if (selfRank != null && selfKey != null)
@@ -151,7 +151,7 @@ class _ShareContactSheetState extends State<_ShareContactSheet> {
   Widget _contactTile(BuildContext context, Contact c) {
     return _tile(
       context,
-      name: c.name,
+      name: c.displayName,
       subtitle: c.typeLabel(context.l10n),
       token: encodeContactShare(
         publicKey: c.publicKey,
