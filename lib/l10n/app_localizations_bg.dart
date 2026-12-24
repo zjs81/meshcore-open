@@ -2656,7 +2656,8 @@ class AppLocalizationsBg extends AppLocalizations {
   String get chat_cancelReply => 'Отмени отговора';
 
   @override
-  String get chat_sendImageLora => 'Изпращане на изображение чрез MeshCore';
+  String get chat_sendImageLora =>
+      'Изпрати изображение с ниска резолюция по радиото';
 
   @override
   String get chat_sendImageIpfs =>
@@ -2699,7 +2700,7 @@ class AppLocalizationsBg extends AppLocalizations {
       'Линкът към изображението е добавен, но съобщението вече е твърде дълго. Съкратете го преди изпращане.';
 
   @override
-  String get chat_imagePickFailed => 'Не мог да откривам та изображин';
+  String get chat_imagePickFailed => 'Изображението не можа да се отвори';
 
   @override
   String get chat_receivedGif => 'Получил GIF';
@@ -4971,94 +4972,93 @@ class AppLocalizationsBg extends AppLocalizations {
   String get telemetry_noData => 'Няма налични данни за телеметрията.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'Етикети за телеметрия';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return 'Етикети: $name';
   }
 
   @override
   String telemetryProfile_firmware(String version) {
-    return 'Firmware: $version';
+    return 'Фърмуер: $version';
   }
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'Фърмуерът още не е прочетен. Чете се след вход като администратор.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => 'Автоматично';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'Отговаря на този фърмуер: $name';
   }
 
   @override
-  String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+  String get telemetryProfile_automaticNoMatch => 'Няма профил за този фърмуер';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'Без';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => 'Обикновени етикети на каналите';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'Още няма профили с етикети: Отворете файл или поставете JSON';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'Отвори файл';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return 'Неуспешно импортиране: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'Запази файл';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return 'Запазен $file';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return 'Неуспешно запазване: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'Постави JSON';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'Поставете профил с етикети за телеметрия (JSON)';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return 'Импортиран $name';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'Копирай JSON';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name е копиран като JSON';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => 'Импортиран';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => 'Премахни импортирания профил';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (сензорът изпрати $reported W)';
   }
 
   @override
@@ -6102,10 +6102,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get settings_gpxExportAll => 'Всички контакти';
 
   @override
-  String get settings_gpxExportSuccess => 'Успешно изlexport на файл GPX.';
+  String get settings_gpxExportSuccess => 'GPX файлът е експортиран успешно.';
 
   @override
-  String get settings_gpxExportNoContacts => 'Няма контакти за изlexport.';
+  String get settings_gpxExportNoContacts => 'Няма контакти за експортиране.';
 
   @override
   String get settings_gpxExportError => 'Възникна грешка при изнасяне.';
@@ -6385,42 +6385,43 @@ class AppLocalizationsBg extends AppLocalizations {
   String get translation_title => 'Превод';
 
   @override
-  String get imageMessages_enableTitle => 'Абilitiraм изображените сообщения';
+  String get imageMessages_enableTitle =>
+      'Включване на съобщения с изображения';
 
   @override
   String get imageMessages_enableSubtitle =>
-      'Изправате изображения чрез сетката. Треба е одноразовна загрузка модел на изображение.';
+      'Изпращайте изображения по мрежата. Изисква еднократно изтегляне на модела за изображения.';
 
   @override
-  String get imageMessages_modelSectionTitle => 'Изображени модель';
+  String get imageMessages_modelSectionTitle => 'Модел за изображения';
 
   @override
-  String get imageMessages_downloadModel => 'Скачане';
+  String get imageMessages_downloadModel => 'Изтегли';
 
   @override
-  String get imageMessages_cancelDownload => 'Отмена';
+  String get imageMessages_cancelDownload => 'Отказ';
 
   @override
-  String get imageMessages_removeModel => 'Удалете модель';
+  String get imageMessages_removeModel => 'Изтрий модела';
 
   @override
   String get imageMessages_modelReady => 'Готов';
 
   @override
   String get imageMessages_modelNotPublished =>
-      'Еще не опубликовано — тази версия не може да скане.';
+      'Още не е публикуван – тази версия не може да го изтегли.';
 
   @override
   String get imageMessages_downloadFailed =>
-      'Модел за изображение не може да бъде скачан.';
+      'Моделът за изображения не можа да се изтегли.';
 
   @override
   String get imageMessages_autoProcessTitle =>
-      'Автоматически обрабатвате изображения';
+      'Автоматична обработка на изображения';
 
   @override
   String get imageMessages_autoProcessSubtitle =>
-      'Катализиране на всята изображение сразу по пришествие. Използване на около 2 ГБ на втора пъти; откажете от реконструкцията чаке при натискане.';
+      'Възстановява всяко изображение веднага щом пристигне. Всеки път използва около 2 GB памет за секунда; оставете изключено, за да възстановявате с докосване.';
 
   @override
   String get translation_enableTitle => 'Активирайте превода';
@@ -6709,11 +6710,11 @@ class AppLocalizationsBg extends AppLocalizations {
   String get pathMap_unfollowPacket => 'Спри проследяването на пакета';
 
   @override
-  String get imageSend_title => 'Изпрати изображение';
+  String get imageSend_title => 'Изпращане на изображение';
 
   @override
   String get imageSend_cropNote =>
-      'Масштабиран до 512 × 512 · соотношение сторон не съхранясе';
+      'Преоразмерено до 512 × 512 · пропорциите не се запазват';
 
   @override
   String imageSend_lossyNote(int bytes) {
@@ -6794,19 +6795,19 @@ class AppLocalizationsBg extends AppLocalizations {
   String get imageSend_quality => 'Качество';
 
   @override
-  String get imageSend_qualityStandard => 'Стандарт';
+  String get imageSend_qualityStandard => 'Стандартно';
 
   @override
-  String get imageSend_qualityHigh => 'Высок';
+  String get imageSend_qualityHigh => 'Високо';
 
   @override
   String get imageSend_packetsLabel => 'Пакети';
 
   @override
-  String get imageSend_airtimeLabel => 'Времето на изкъсване';
+  String get imageSend_airtimeLabel => 'Време в ефир';
 
   @override
-  String get imageSend_sizeLabel => 'Баланса';
+  String get imageSend_sizeLabel => 'Данни';
 
   @override
   String imageSend_packetsCount(int count) {
@@ -6828,18 +6829,18 @@ class AppLocalizationsBg extends AppLocalizations {
   String get imageSend_unknownValue => '—';
 
   @override
-  String get imageSend_radioUnknownTitle => 'Настройки на радио неизвестни';
+  String get imageSend_radioUnknownTitle => 'Неизвестни настройки на радиото';
 
   @override
   String get imageSend_radioUnknownBody =>
-      'Усредете се с устройство, за да се отработа часът на изстъпане.';
+      'Свържете се с устройство, за да се изчисли времето в ефир.';
 
   @override
-  String get imageSend_longSendTitle => 'Долга пресилка';
+  String get imageSend_longSendTitle => 'Дълго предаване';
 
   @override
   String imageSend_longSendBody(String duration) {
-    return 'Тази буде поддержива открит отряд на около $duration.';
+    return 'Това ще заеме канала за около $duration.';
   }
 
   @override
@@ -6847,45 +6848,45 @@ class AppLocalizationsBg extends AppLocalizations {
       'Flood маршрутизация: всеки повторител в обхват препредава всеки пакет, затова каналът остава зает по-дълго от посоченото тук време.';
 
   @override
-  String get imageSend_parityTitle => 'Возобновителен пакет';
+  String get imageSend_parityTitle => 'Добавяне на пакет за възстановяване';
 
   @override
   String get imageSend_paritySubtitle =>
-      'Едно дополително пакет. Групни извещания не принимаются, след това разбирателят едно пакетто, какщо е пропущен един пакет.';
+      'Един допълнителен пакет. Груповите съобщения не се потвърждават, затова така получателят може да възстанови изображението, ако се загуби един пакет.';
 
   @override
-  String get imageSend_send => 'Отправляй';
+  String get imageSend_send => 'Изпрати';
 
   @override
-  String get imageSend_cancel => 'Отмена';
+  String get imageSend_cancel => 'Отказ';
 
   @override
   String get imageSend_encodeFailed =>
-      'Тази изображение не може да бъде кодирано.';
+      'Това изображение не може да бъде кодирано.';
 
   @override
   String get imageSend_codecDownloading =>
-      'Модел на изображение еще разгрузира.';
+      'Моделът за изображения още се изтегля.';
 
   @override
   String get imageSend_codecUnavailable =>
-      'Изглед отправа не е доступен на този устройство.';
+      'Изпращането на изображения не е налично на това устройство.';
 
   @override
   String get imageSend_codecDisabled =>
-      'Изображенията на извещенията е отключена в настройките.';
+      'Съобщенията с изображения са изключени в настройките.';
 
   @override
   String get imageSend_deviceUnsupported =>
-      'Та радиота не може да пресылава изображени пакети. Подключите устройство, който работи с компанионски прошивка 13 или новия.';
+      'Това радио не може да изпраща пакети с изображения. Свържете устройство с companion фърмуер 13 или по-нов.';
 
   @override
   String get imageSend_directMessagesUnsupported =>
-      'Изображенията се превозводя се как групова информация, следато да се отправят единствено на канал — не в лична вестка.';
+      'Изображенията се предават като групови данни, затова могат да се изпращат само в канал, а не в лично съобщение.';
 
   @override
   String get imageSend_tooLarge =>
-      'Таата изображение е кодирано в по-числа пакети, отгоре както формат на сетта разрешава.';
+      'Това изображение се кодира в повече пакети, отколкото форматът на мрежата позволява.';
 
   @override
   String imageSend_sentConfirmation(int count) {
@@ -6900,17 +6901,17 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String imageSend_sendFailed(String error) {
-    return 'Изображение не може да бъде отправено: $error';
+    return 'Изображението не можа да бъде изпратено: $error';
   }
 
   @override
   String imageSend_sendingProgress(int sent, int total) {
-    return 'Отправка наизображение — пакет $sent от $total';
+    return 'Изпращане на изображение – пакет $sent от $total';
   }
 
   @override
   String receivedImage_senderPrefix(String prefix) {
-    return 'Узъдето $prefix';
+    return 'Възел $prefix';
   }
 
   @override
@@ -6919,37 +6920,38 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_queued => 'Ожидането за декодиране';
+  String get receivedImage_queued => 'Изчаква декодиране';
 
   @override
-  String get receivedImage_tapToDecode => 'Натискнете за декодиране';
+  String get receivedImage_tapToDecode => 'Натиснете за декодиране';
 
   @override
-  String get receivedImage_decoding => 'Повторно… за приблизително 1 секунда';
+  String get receivedImage_decoding => 'Възстановяване… около 1 сек';
 
   @override
   String receivedImage_incomplete(int received, int total) {
-    return 'Изображение неполно — $received от $total пакети отправили';
+    return 'Непълно изображение – пристигнаха $received от $total пакета';
   }
 
   @override
-  String get receivedImage_corrupt => 'Изображение не може да бъде воссоздано';
+  String get receivedImage_corrupt =>
+      'Изображението не можа да бъде възстановено';
 
   @override
   String get receivedImage_decoderMissing =>
-      'Получена изображение — разгадка на изображение е вреjan';
+      'Получено изображение – декодирането на изображения е изключено';
 
   @override
-  String get receivedImage_evicted => 'Изображение не е хранитено';
+  String get receivedImage_evicted => 'Изображението вече не се пази';
 
   @override
-  String get receivedImage_retry => 'Повтори';
+  String get receivedImage_retry => 'Опитай отново';
 
   @override
-  String get receivedImage_decodeAgain => 'Правилейте заново';
+  String get receivedImage_decodeAgain => 'Декодирай отново';
 
   @override
-  String get receivedImage_openSettings => 'Настройте';
+  String get receivedImage_openSettings => 'Настройка';
 
   @override
   String get receivedImage_tapToProcess => 'Натискнете за обработка';
@@ -7965,11 +7967,11 @@ class AppLocalizationsBg extends AppLocalizations {
       'Дълги поредици от един и същ знак, като „aaaaaaaaaaaaaaaaaaaa“';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => 'Час на съобщение в бъдещето';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      'Изпратени с час над 5 минути напред. Скрива и хора с грешен часовник на радиото.';
 
   @override
   String get messageFilter_learning => 'Учи се от сигналите за спам';
@@ -8059,7 +8061,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+      'Филтрирано: изпратено с час в бъдещето';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8781,7 +8783,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return 'Подрегион на $parent';
   }
 
   @override
@@ -8811,7 +8813,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+      'има подрегиони. Първо премахнете тях';
 
   @override
   String get repeater_regionsHome => 'Домашен регион';
@@ -8830,11 +8832,11 @@ class AppLocalizationsBg extends AppLocalizations {
       'Натиснете «Обнови», за да заредите регионите от повторителя';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => 'Родителски регион';
 
   @override
   String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+      'По избор. Поставя новия регион под съществуващ';
 
   @override
   String get repeater_regionsRefresh => 'Обнови регионите';
@@ -9198,12 +9200,12 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'Базиран на MeshCore $version';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return 'Компилация $id';
   }
 
   @override
@@ -10011,16 +10013,16 @@ class AppLocalizationsBg extends AppLocalizations {
   String get chess_moveConfirmPlay => 'Изиграй хода';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'CLI на радиото';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => 'Не е получен отговор.';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'Изисква фърмуер v1.18+ (ver code 14+)';
 
   @override
   String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+      'Изпълнявайте команди на това радио';
 }

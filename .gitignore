@@ -98,3 +98,6 @@ keystore.properties
 # Downloaded by scripts/web_fallback_fonts.dart
 /web/fallback-fonts/*
 !/web/fallback-fonts/LICENSE.txt
+
+# Written by flutter gen-l10n: strings missing from each locale
+/untranslated.json

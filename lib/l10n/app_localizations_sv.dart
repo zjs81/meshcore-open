@@ -2623,7 +2623,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get chat_cancelReply => 'Avbryt svar';
 
   @override
-  String get chat_sendImageLora => 'Skicka bild via MeshCore';
+  String get chat_sendImageLora => 'Skicka lågupplöst bild via radio';
 
   @override
   String get chat_sendImageIpfs => 'Skicka bild eller fil via IPFS';
@@ -4913,11 +4913,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get telemetry_noData => 'Inga telemetridata tillgängliga.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'Telemetrietiketter';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return 'Etiketter: $name';
   }
 
   @override
@@ -4927,80 +4927,80 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'Firmware har inte lästs än. Den läses efter en administratörsinloggning.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => 'Automatiskt';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'Passar denna firmware: $name';
   }
 
   @override
   String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+      'Ingen profil passar denna firmware';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'Ingen';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => 'Vanliga kanaletiketter';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'Inga etikettprofiler än: Öppna fil eller Klistra in JSON';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'Öppna fil';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return 'Kunde inte importera: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'Spara fil';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return 'Sparade $file';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return 'Kunde inte spara: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'Klistra in JSON';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'Klistra in en telemetrietikettprofil (JSON)';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return 'Importerade $name';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'Kopiera JSON';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name kopierades som JSON';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => 'Importerad';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => 'Ta bort importerad profil';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (sensorn skickade $reported W)';
   }
 
   @override
@@ -6765,7 +6765,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get imageSend_unknownValue => '—';
 
   @override
-  String get imageSend_radioUnknownTitle => 'Radioindikatorer inte kända';
+  String get imageSend_radioUnknownTitle => 'Radioinställningarna är okända';
 
   @override
   String get imageSend_radioUnknownBody =>
@@ -6791,7 +6791,7 @@ class AppLocalizationsSv extends AppLocalizations {
       'Ett extra paket. Gruppmeddelanden kvitteras inte, så mottagaren kan återskapa bilden om ett enda paket går förlorat.';
 
   @override
-  String get imageSend_send => 'Sänd';
+  String get imageSend_send => 'Skicka';
 
   @override
   String get imageSend_cancel => 'Avbryt';
@@ -6821,7 +6821,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get imageSend_tooLarge =>
-      'Bilden kodades till mer paket än meshformaten tillåter.';
+      'Bilden kodades till fler paket än meshformatet tillåter.';
 
   @override
   String imageSend_sentConfirmation(int count) {
@@ -6861,7 +6861,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get receivedImage_tapToDecode => 'Tryck för att avkoda';
 
   @override
-  String get receivedImage_decoding => 'Rekonstruktion… om 1 sekund';
+  String get receivedImage_decoding => 'Rekonstruerar… cirka 1 s';
 
   @override
   String receivedImage_incomplete(int received, int total) {
@@ -6876,7 +6876,7 @@ class AppLocalizationsSv extends AppLocalizations {
       'Bild mottagen — bildavkodning är avstängd';
 
   @override
-  String get receivedImage_evicted => 'Bild inte lagrad längre';
+  String get receivedImage_evicted => 'Bilden lagras inte längre';
 
   @override
   String get receivedImage_retry => 'Försök igen';
@@ -6895,7 +6895,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String receivedImage_shareCaption(int bytes) {
-    return 'AI-rekonstruerad från $bytes byte; finstyrkan genereras och överförs inte.';
+    return 'AI-rekonstruerad från $bytes byte; fina detaljer skapas av modellen och överförs inte.';
   }
 
   @override
@@ -6929,7 +6929,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String imageSend_secondsValue(String seconds) {
-    return '$seconds sekunder';
+    return '$seconds s';
   }
 
   @override
@@ -7887,11 +7887,11 @@ class AppLocalizationsSv extends AppLocalizations {
       'Långa följder av samma tecken, som ”aaaaaaaaaaaaaaaaaaaa”';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => 'Meddelanden från framtiden';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      'Skickade med en tid mer än 5 minuter framåt. Döljer även personer vars radio har fel klocka.';
 
   @override
   String get messageFilter_learning => 'Lär av skräppostanmälningar';
@@ -7981,7 +7981,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+      'Filtrerat: skickat med en tid i framtiden';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8702,7 +8702,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return 'Underregion till $parent';
   }
 
   @override
@@ -8732,7 +8732,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+      'den har underregioner. Ta bort dem först';
 
   @override
   String get repeater_regionsHome => 'Hemregion';
@@ -8751,11 +8751,11 @@ class AppLocalizationsSv extends AppLocalizations {
       'Tryck på uppdatera för att ladda regioner från repeatern';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => 'Överordnad region';
 
   @override
   String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+      'Valfritt. Placerar den nya regionen under en befintlig';
 
   @override
   String get repeater_regionsRefresh => 'Uppdatera regioner';
@@ -9118,12 +9118,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'Bygger på MeshCore $version';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return 'Bygge $id';
   }
 
   @override
@@ -9929,16 +9929,15 @@ class AppLocalizationsSv extends AppLocalizations {
   String get chess_moveConfirmPlay => 'Spela draget';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'Companion-CLI';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => 'Inget svar mottaget.';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'Kräver firmware v1.18+ (versionskod 14+)';
 
   @override
-  String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+  String get settings_companionCliSubtitle => 'Kör kommandon på den här radion';
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/widgets/mesh_ui.dart';
 
 Widget _segments(double width, List<String> labels) {
@@ -52,6 +53,22 @@ void main() {
       final box = tester.renderObject<RenderBox>(labels.at(i));
       final parent = box.parent! as RenderBox;
       expect(box.size.width, lessThanOrEqualTo(parent.size.width));
+    }
+  });
+
+  testWidgets('the Spanish theme buttons are not cut off on a phone', (
+    tester,
+  ) async {
+    final es = lookupAppLocalizations(const Locale('es'));
+    await tester.pumpWidget(
+      _segments(348, [
+        es.appSettings_themeSystem,
+        es.appSettings_themeLight,
+        es.appSettings_themeDark,
+      ]),
+    );
+    for (final label in find.byType(MeshSegmentLabel).evaluate()) {
+      expect((label.renderObject! as dynamic).debugTruncated, isFalse);
     }
   });
 
