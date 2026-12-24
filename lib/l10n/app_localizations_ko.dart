@@ -9669,4 +9669,86 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pathTrace_notAvailableHint => '경로의 노드가 통신 범위를 벗어났거나 꺼져 있을 수 있습니다.';
+
+  @override
+  String get settingsSearch_hint => '설정 검색';
+
+  @override
+  String get settingsSearch_noResults => '일치하는 설정이 없습니다';
+
+  @override
+  String get settingsSearch_wordsNodeName => '내 이름, 사용자 이름, 닉네임, 별명, 이름 바꾸기';
+
+  @override
+  String get settingsSearch_wordsRadio => 'LoRa, 주파수, 통신 거리, 프리셋, 전파';
+
+  @override
+  String get settingsSearch_wordsTxPower => '송신 출력, 신호 세기, 통신 거리, 전파 세기';
+
+  @override
+  String get settingsSearch_wordsLocation => '현재 위치, GPS, 좌표, 내가 어디, 장소';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      '내 위치 공유, 위치 숨기기, 위치 추적, 내 위치';
+
+  @override
+  String get settingsSearch_wordsTelemetry => '센서, 온도, 기온, 배터리, 측정값';
+
+  @override
+  String get settingsSearch_wordsAutoAdd => '사람 추가, 새 연락처, 자동 저장, 친구 추가';
+
+  @override
+  String get settingsSearch_wordsTheme => '다크 모드, 야간 모드, 라이트 모드, 화면 모드, 외관';
+
+  @override
+  String get settingsSearch_wordsColorTheme => '색깔, 색상, 스타일, 배경, 꾸미기';
+
+  @override
+  String get settingsSearch_wordsTextSize => '글꼴 크기, 큰 글씨, 글씨 키우기, 확대, 줌';
+
+  @override
+  String get settingsSearch_wordsLanguage => '언어 변경, 한국어, 영어, 말';
+
+  @override
+  String get settingsSearch_wordsNotifications => '알람, 소리, 음소거, 무음, 진동';
+
+  @override
+  String get settingsSearch_wordsImages => '사진, 그림, 이미지, 카메라';
+
+  @override
+  String get settingsSearch_wordsBattery => '배터리 퍼센트, 배터리 잔량 오류, 충전, 잔량';
+
+  @override
+  String get settingsSearch_wordsUnits => '킬로미터, 마일, 거리, 미터, 피트';
+
+  @override
+  String get settingsSearch_wordsOfflineMap => '지도 다운로드, 지도 저장, 인터넷 없이, 데이터 없이';
+
+  @override
+  String get settingsSearch_wordsMapType => '위성, 위성 지도, 지도 스타일, 지도 종류, 지형도';
+
+  @override
+  String get settingsSearch_wordsFilter => '스팸, 차단, 메시지 숨기기, 광고, 금지어';
+
+  @override
+  String get settingsSearch_wordsTranslation => '번역하기, 번역기, 외국어, 메시지 번역';
+
+  @override
+  String get settingsSearch_wordsBackup => '데이터 저장, 옮기기, 새 휴대폰, 가져오기, 내보내기';
+
+  @override
+  String get settingsSearch_wordsReboot => '다시 시작, 리셋, 멈춤, 먹통, 응답 없음';
+
+  @override
+  String get settingsSearch_wordsDelete => '지우기, 제거, 비우기, 초기화';
+
+  @override
+  String get settingsSearch_wordsClock => '시계, 시간이 틀림, 날짜, 시간 맞추기';
+
+  @override
+  String get settingsSearch_wordsLogs => '문제 신고, 문제 해결, 진단, 오류, 버그';
+
+  @override
+  String get settingsSearch_wordsAbout => '앱 버전, 라이선스, 도움말, 정보';
 }

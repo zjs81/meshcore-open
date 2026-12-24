@@ -10108,4 +10108,110 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get pathTrace_notAvailableHint =>
       'Възел по маршрута може да е извън обхват или изключен.';
+
+  @override
+  String get settingsSearch_hint => 'Търсене в настройките';
+
+  @override
+  String get settingsSearch_noResults => 'Няма намерени настройки';
+
+  @override
+  String get settingsSearch_wordsNodeName =>
+      'моето име, потребителско име, прякор, преименуване, псевдоним';
+
+  @override
+  String get settingsSearch_wordsRadio =>
+      'LoRa, честота, обхват, предварителни настройки, честотна лента';
+
+  @override
+  String get settingsSearch_wordsTxPower =>
+      'мощност на предаване, сила на сигнала, обхват, предавател';
+
+  @override
+  String get settingsSearch_wordsLocation =>
+      'позиция, GPS, координати, къде съм, локация';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      'споделяне на локация, скриване на локация, позиция, проследяване, къде съм';
+
+  @override
+  String get settingsSearch_wordsTelemetry =>
+      'сензори, температура, батерия, измервания, данни от сензори';
+
+  @override
+  String get settingsSearch_wordsAutoAdd =>
+      'добавяне на хора, нови приятели, запазване на контакти, автоматично приемане, нови хора';
+
+  @override
+  String get settingsSearch_wordsTheme =>
+      'тъмен режим, нощен режим, светъл режим, външен вид, изглед';
+
+  @override
+  String get settingsSearch_wordsColorTheme =>
+      'цветове, цвят, стил, фон, оцветяване';
+
+  @override
+  String get settingsSearch_wordsTextSize =>
+      'шрифт, по-голям текст, едри букви, увеличаване, мащаб';
+
+  @override
+  String get settingsSearch_wordsLanguage =>
+      'смяна на езика, английски, български, превключване на език';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'известия, нотификации, звуци, звук, без звук, заглушаване';
+
+  @override
+  String get settingsSearch_wordsImages =>
+      'снимки, снимка, картинки, фотоапарат, камера';
+
+  @override
+  String get settingsSearch_wordsBattery =>
+      'процент на батерията, грешно ниво на батерията, заряд, зареждане, акумулатор';
+
+  @override
+  String get settingsSearch_wordsUnits =>
+      'километри, мили, разстояние, метри, футове';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      'изтегляне на карта, сваляне на карта, запазване на карта, без интернет';
+
+  @override
+  String get settingsSearch_wordsMapType =>
+      'сателит, сателитна карта, стил на картата, вид карта, топографска, релеф';
+
+  @override
+  String get settingsSearch_wordsFilter =>
+      'спам, блокиране, скриване на съобщения, нежелани, боклук, забранени думи';
+
+  @override
+  String get settingsSearch_wordsTranslation =>
+      'преведи, преводач, чужд език, превеждане на чат';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'архив, запазване на данните, прехвърляне, нов телефон, импорт, експорт';
+
+  @override
+  String get settingsSearch_wordsReboot =>
+      'ресет, рестарт, замръзнало, не реагира, забило';
+
+  @override
+  String get settingsSearch_wordsDelete =>
+      'премахване, изчистване, нулиране, триене';
+
+  @override
+  String get settingsSearch_wordsClock =>
+      'часовник, грешен час, дата, сверяване, час';
+
+  @override
+  String get settingsSearch_wordsLogs =>
+      'доклад за проблем, отстраняване на проблеми, диагностика, грешки, бъг';
+
+  @override
+  String get settingsSearch_wordsAbout =>
+      'версия на приложението, лицензи, помощ, информация';
 }

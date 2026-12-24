@@ -10098,4 +10098,109 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get pathTrace_notAvailableHint =>
       'Puede que un nodo de la ruta esté fuera de alcance o apagado.';
+
+  @override
+  String get settingsSearch_hint => 'Buscar en ajustes';
+
+  @override
+  String get settingsSearch_noResults => 'No hay ajustes que coincidan';
+
+  @override
+  String get settingsSearch_wordsNodeName =>
+      'mi nombre, nombre de usuario, apodo, renombrar, cambiar nombre';
+
+  @override
+  String get settingsSearch_wordsRadio =>
+      'LoRa, frecuencia, alcance, preajuste, banda';
+
+  @override
+  String get settingsSearch_wordsTxPower =>
+      'potencia de transmisión, intensidad de señal, alcance, emisor';
+
+  @override
+  String get settingsSearch_wordsLocation =>
+      'posición, GPS, coordenadas, dónde estoy, localización';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      'compartir mi ubicación, ocultar mi ubicación, posición, rastreo, seguimiento';
+
+  @override
+  String get settingsSearch_wordsTelemetry =>
+      'sensores, temperatura, batería, mediciones, lecturas';
+
+  @override
+  String get settingsSearch_wordsAutoAdd =>
+      'agregar gente, contactos nuevos, guardar personas, aceptar automáticamente';
+
+  @override
+  String get settingsSearch_wordsTheme =>
+      'modo oscuro, modo noche, modo claro, apariencia, aspecto';
+
+  @override
+  String get settingsSearch_wordsColorTheme => 'colores, color, estilo, fondo';
+
+  @override
+  String get settingsSearch_wordsTextSize =>
+      'tamaño de letra, texto más grande, letras grandes, agrandar, zoom';
+
+  @override
+  String get settingsSearch_wordsLanguage =>
+      'cambiar idioma, español, inglés, lengua';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'alertas, avisos, sonidos, sonido, silenciar, silencio';
+
+  @override
+  String get settingsSearch_wordsImages =>
+      'imágenes, imagen, fotos, foto, cámara';
+
+  @override
+  String get settingsSearch_wordsBattery =>
+      'porcentaje de batería, nivel de batería incorrecto, carga, cargar, pila';
+
+  @override
+  String get settingsSearch_wordsUnits =>
+      'kilómetros, millas, distancia, metros, pies';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      'descargar mapa, guardar mapa, sin internet, sin cobertura';
+
+  @override
+  String get settingsSearch_wordsMapType =>
+      'satélite, estilo de mapa, tipo de mapa, topográfico, relieve';
+
+  @override
+  String get settingsSearch_wordsFilter =>
+      'spam, bloquear, ocultar, basura, publicidad, palabras silenciadas';
+
+  @override
+  String get settingsSearch_wordsTranslation =>
+      'traducir, traductor, idioma extranjero, traducir mensajes';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'guardar mis datos, transferir, teléfono nuevo, importar, exportar, respaldo';
+
+  @override
+  String get settingsSearch_wordsReboot =>
+      'reinicio, resetear, colgado, congelado, no responde';
+
+  @override
+  String get settingsSearch_wordsDelete =>
+      'borrar, quitar, limpiar, vaciar, restablecer';
+
+  @override
+  String get settingsSearch_wordsClock =>
+      'reloj, hora incorrecta, fecha, poner en hora';
+
+  @override
+  String get settingsSearch_wordsLogs =>
+      'reportar un problema, solucionar problemas, diagnóstico, errores, fallos';
+
+  @override
+  String get settingsSearch_wordsAbout =>
+      'versión de la aplicación, licencias, ayuda, información';
 }

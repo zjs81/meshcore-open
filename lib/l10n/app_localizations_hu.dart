@@ -10077,4 +10077,108 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get pathTrace_notAvailableHint =>
       'Előfordulhat, hogy az útvonal egyik csomópontja hatótávon kívül van vagy ki van kapcsolva.';
+
+  @override
+  String get settingsSearch_hint => 'Keresés a beállításokban';
+
+  @override
+  String get settingsSearch_noResults => 'Nincs egyező beállítás';
+
+  @override
+  String get settingsSearch_wordsNodeName =>
+      'saját nevem, felhasználónév, becenév, átnevezés, név módosítása';
+
+  @override
+  String get settingsSearch_wordsRadio =>
+      'LoRa, frekvencia, hatótáv, előbeállítás, sáv';
+
+  @override
+  String get settingsSearch_wordsTxPower =>
+      'adóteljesítmény, jelerősség, hatótáv, adó';
+
+  @override
+  String get settingsSearch_wordsLocation =>
+      'pozíció, GPS, koordináták, hol vagyok, helyzet';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      'helyzet megosztása, helyzet elrejtése, pozíció, követés, hol vagyok';
+
+  @override
+  String get settingsSearch_wordsTelemetry =>
+      'szenzorok, érzékelők, hőmérséklet, akkumulátor, mérések';
+
+  @override
+  String get settingsSearch_wordsAutoAdd =>
+      'emberek hozzáadása, új névjegyek, ismerősök mentése, automatikus elfogadás';
+
+  @override
+  String get settingsSearch_wordsTheme =>
+      'sötét mód, éjszakai mód, világos mód, megjelenés, kinézet';
+
+  @override
+  String get settingsSearch_wordsColorTheme => 'színek, szín, stílus, háttér';
+
+  @override
+  String get settingsSearch_wordsTextSize =>
+      'betűméret, nagyobb szöveg, nagy betűk, nagyítás, zoom';
+
+  @override
+  String get settingsSearch_wordsLanguage =>
+      'nyelv váltása, magyar, angol, átállítás';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'riasztások, figyelmeztetések, hangok, hang, némítás, csend';
+
+  @override
+  String get settingsSearch_wordsImages => 'képek, kép, fotók, fénykép, kamera';
+
+  @override
+  String get settingsSearch_wordsBattery =>
+      'akku százalék, rossz töltöttségi szint, töltés, töltöttség, elem';
+
+  @override
+  String get settingsSearch_wordsUnits =>
+      'kilométer, mérföld, távolság, méter, láb';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      'térkép letöltése, térkép mentése, nincs internet, internet nélkül';
+
+  @override
+  String get settingsSearch_wordsMapType =>
+      'műhold, műholdas, térképstílus, térkép típusa, domborzati, turistatérkép';
+
+  @override
+  String get settingsSearch_wordsFilter =>
+      'spam, tiltás, üzenetek elrejtése, kéretlen, szemét, tiltott szavak';
+
+  @override
+  String get settingsSearch_wordsTranslation =>
+      'lefordítás, fordító, idegen nyelv, üzenetek fordítása';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'adatok mentése, átvitel, új telefon, importálás, exportálás, biztonsági másolat';
+
+  @override
+  String get settingsSearch_wordsReboot =>
+      'újraindítás, alaphelyzet, lefagyott, nem válaszol, akadozik';
+
+  @override
+  String get settingsSearch_wordsDelete =>
+      'eltávolítás, törlés, kiürítés, takarítás, nullázás';
+
+  @override
+  String get settingsSearch_wordsClock =>
+      'óra, rossz idő, dátum, pontos idő, óra beállítása';
+
+  @override
+  String get settingsSearch_wordsLogs =>
+      'hiba jelentése, hibaelhárítás, diagnosztika, hibák, probléma';
+
+  @override
+  String get settingsSearch_wordsAbout =>
+      'alkalmazás verziója, licencek, súgó, segítség, névjegy';
 }

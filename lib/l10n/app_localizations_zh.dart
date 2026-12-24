@@ -9477,4 +9477,85 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pathTrace_notAvailableHint => '路径上的某个节点可能超出范围或已关机。';
+
+  @override
+  String get settingsSearch_hint => '搜索设置';
+
+  @override
+  String get settingsSearch_noResults => '没有匹配的设置';
+
+  @override
+  String get settingsSearch_wordsNodeName => '我的名字, 用户名, 昵称, 改名, 名称';
+
+  @override
+  String get settingsSearch_wordsRadio => 'LoRa, 预设, 通信距离, 频率, 频段';
+
+  @override
+  String get settingsSearch_wordsTxPower => '发射功率, 信号强度, 传输距离, 信号弱, 发送功率';
+
+  @override
+  String get settingsSearch_wordsLocation => '定位, GPS, 坐标, 我在哪, 经纬度';
+
+  @override
+  String get settingsSearch_wordsShareLocation => '分享我的位置, 隐藏位置, 定位, 追踪, 隐私';
+
+  @override
+  String get settingsSearch_wordsTelemetry => '传感器, 温度, 电池, 电量, 湿度';
+
+  @override
+  String get settingsSearch_wordsAutoAdd => '自动加人, 新联系人, 加好友, 自动保存, 好友';
+
+  @override
+  String get settingsSearch_wordsTheme => '深色模式, 夜间模式, 浅色模式, 外观, 黑色背景';
+
+  @override
+  String get settingsSearch_wordsColorTheme => '颜色, 色彩, 风格, 背景, 外观';
+
+  @override
+  String get settingsSearch_wordsTextSize => '字体大小, 字号, 放大字体, 大字, 缩放';
+
+  @override
+  String get settingsSearch_wordsLanguage => '切换语言, 中文, 英文, 修改语言';
+
+  @override
+  String get settingsSearch_wordsNotifications => '提醒, 声音, 静音, 消息提示, 免打扰';
+
+  @override
+  String get settingsSearch_wordsImages => '图片, 照片, 相机, 拍照, 发图';
+
+  @override
+  String get settingsSearch_wordsBattery => '电量百分比, 电量不准, 充电, 剩余电量, 电芯';
+
+  @override
+  String get settingsSearch_wordsUnits => '公里, 英里, 距离, 米, 英尺';
+
+  @override
+  String get settingsSearch_wordsOfflineMap => '下载地图, 保存地图, 没有网络, 断网, 无网';
+
+  @override
+  String get settingsSearch_wordsMapType => '卫星图, 地图样式, 地图类型, 地形图, 图层';
+
+  @override
+  String get settingsSearch_wordsFilter => '垃圾信息, 屏蔽, 拉黑, 隐藏消息, 屏蔽词';
+
+  @override
+  String get settingsSearch_wordsTranslation => '翻译消息, 外语, 译文, 英文';
+
+  @override
+  String get settingsSearch_wordsBackup => '保存数据, 换手机, 数据迁移, 导入, 导出';
+
+  @override
+  String get settingsSearch_wordsReboot => '重新启动, 复位, 死机, 卡住, 没反应';
+
+  @override
+  String get settingsSearch_wordsDelete => '移除, 清空, 清除, 抹掉, 重置';
+
+  @override
+  String get settingsSearch_wordsClock => '时钟, 时间不对, 日期, 校时, 对时';
+
+  @override
+  String get settingsSearch_wordsLogs => '报告问题, 故障排除, 诊断, 错误, 反馈';
+
+  @override
+  String get settingsSearch_wordsAbout => '版本号, 许可证, 帮助, 软件信息';
 }

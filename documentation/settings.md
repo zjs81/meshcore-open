@@ -7,6 +7,16 @@
 
 Settings opens while disconnected too; rows that need the radio are disabled or show what the app remembers.
 
+## Search Settings
+
+The search field at the top of Settings finds settings on this screen and on Radio Settings, Location, Contact Settings, Privacy, App Settings and Message Filter.
+
+- It matches titles, descriptions, section names and everyday words, so "font size" finds **Chat text size** and "dark mode" finds **Theme**. Small misspellings work when nothing matches exactly.
+- Each result shows where the setting is. Tapping it opens that page, scrolls to the setting and outlines it for a moment. If the setting is hidden until a switch is on, the switch is shown instead.
+- Actions such as **Reboot Device** and **Delete All Contacts** are only shown in the list, not run.
+- Settings that need the radio are listed but disabled while disconnected.
+- Going back returns to the results. The clear button, or going back again, returns to the full list.
+
 ## Settings Screen Layout
 
 The settings screen is a scrollable list of cards:

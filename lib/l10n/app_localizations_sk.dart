@@ -10106,4 +10106,109 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get pathTrace_notAvailableHint =>
       'Niektorý uzol na trase môže byť mimo dosahu alebo vypnutý.';
+
+  @override
+  String get settingsSearch_hint => 'Hľadať v nastaveniach';
+
+  @override
+  String get settingsSearch_noResults => 'Žiadne zodpovedajúce nastavenia';
+
+  @override
+  String get settingsSearch_wordsNodeName =>
+      'moje meno, prezývka, nick, premenovať, zmeniť meno';
+
+  @override
+  String get settingsSearch_wordsRadio =>
+      'LoRa, frekvencia, dosah, predvoľba, pásmo';
+
+  @override
+  String get settingsSearch_wordsTxPower =>
+      'sila signálu, vysielanie, vysielač, dosah, slabý signál';
+
+  @override
+  String get settingsSearch_wordsLocation =>
+      'poloha, GPS, súradnice, kde som, pozícia';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      'zdieľať polohu, skryť polohu, pozícia, sledovanie, súkromie';
+
+  @override
+  String get settingsSearch_wordsTelemetry =>
+      'senzory, teplota, batéria, merania, vlhkosť';
+
+  @override
+  String get settingsSearch_wordsAutoAdd =>
+      'pridávať ľudí, nové kontakty, priatelia, samo, ukladať ľudí';
+
+  @override
+  String get settingsSearch_wordsTheme =>
+      'tmavý režim, nočný režim, svetlý režim, vzhľad, čierne pozadie';
+
+  @override
+  String get settingsSearch_wordsColorTheme =>
+      'farby, farba, štýl, pozadie, vzhľad';
+
+  @override
+  String get settingsSearch_wordsTextSize =>
+      'písmo, väčší text, veľké písmená, priblíženie, zoom';
+
+  @override
+  String get settingsSearch_wordsLanguage =>
+      'zmeniť jazyk, slovenčina, angličtina, reč';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'notifikácie, zvuky, stlmiť, ticho, oznámenia';
+
+  @override
+  String get settingsSearch_wordsImages =>
+      'obrázky, fotky, fotografie, fotoaparát, kamera';
+
+  @override
+  String get settingsSearch_wordsBattery =>
+      'percentá batérie, zlá úroveň batérie, nabitie, akumulátor, článok';
+
+  @override
+  String get settingsSearch_wordsUnits =>
+      'kilometre, míle, vzdialenosť, metre, stopy';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      'stiahnuť mapu, uložiť mapu, bez internetu, mapa bez signálu';
+
+  @override
+  String get settingsSearch_wordsMapType =>
+      'satelit, štýl mapy, typ mapy, topografická, letecká';
+
+  @override
+  String get settingsSearch_wordsFilter =>
+      'spam, blokovať, skryť správy, nevyžiadané, stlmiť slová';
+
+  @override
+  String get settingsSearch_wordsTranslation =>
+      'preložiť správy, cudzí jazyk, prekladač, angličtina';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'uložiť dáta, prenos, nový telefón, import, export';
+
+  @override
+  String get settingsSearch_wordsReboot =>
+      'reštart, reset, zamrznuté, nereaguje, reštartovanie';
+
+  @override
+  String get settingsSearch_wordsDelete =>
+      'vymazať, zmazať, vyčistiť, reset, mazanie';
+
+  @override
+  String get settingsSearch_wordsClock =>
+      'hodiny, zlý čas, dátum, nastaviť čas';
+
+  @override
+  String get settingsSearch_wordsLogs =>
+      'nahlásiť problém, riešenie problémov, diagnostika, chyby, logy';
+
+  @override
+  String get settingsSearch_wordsAbout => 'verzia, licencie, pomoc, informácie';
 }

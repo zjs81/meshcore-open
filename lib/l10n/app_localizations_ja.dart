@@ -9659,4 +9659,88 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pathTrace_notAvailableHint => '経路上のノードが通信圏外か、電源が切れている可能性があります。';
+
+  @override
+  String get settingsSearch_hint => '設定を検索';
+
+  @override
+  String get settingsSearch_noResults => '一致する設定はありません';
+
+  @override
+  String get settingsSearch_wordsNodeName => '自分の名前, ユーザー名, ニックネーム, 名前変更, 表示名';
+
+  @override
+  String get settingsSearch_wordsRadio => 'LoRa, 周波数, 通信距離, プリセット, 電波';
+
+  @override
+  String get settingsSearch_wordsTxPower => '送信出力, 電波の強さ, 通信距離, 送信強度';
+
+  @override
+  String get settingsSearch_wordsLocation => '現在地, GPS, 座標, 自分の居場所, ロケーション';
+
+  @override
+  String get settingsSearch_wordsShareLocation => '現在地を共有, 位置を隠す, 居場所, 追跡, GPS';
+
+  @override
+  String get settingsSearch_wordsTelemetry => 'センサー, 温度, 気温, 電池, バッテリー';
+
+  @override
+  String get settingsSearch_wordsAutoAdd => '友達追加, 新しい連絡先, 自動登録, 人を追加';
+
+  @override
+  String get settingsSearch_wordsTheme => 'ダークモード, 夜間モード, ライトモード, 外観, 見た目';
+
+  @override
+  String get settingsSearch_wordsColorTheme => '色, 配色, スタイル, 背景, デザイン';
+
+  @override
+  String get settingsSearch_wordsTextSize => 'フォントサイズ, 文字を大きく, 大きい文字, 拡大, ズーム';
+
+  @override
+  String get settingsSearch_wordsLanguage => '言語変更, 日本語, 英語, 切り替え';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'お知らせ, アラート, 音, サウンド, ミュート, 消音';
+
+  @override
+  String get settingsSearch_wordsImages => '写真, 画像, 絵, カメラ, フォト';
+
+  @override
+  String get settingsSearch_wordsBattery => '電池残量, バッテリー残量がおかしい, パーセント, 充電';
+
+  @override
+  String get settingsSearch_wordsUnits => 'キロメートル, マイル, 距離, メートル, フィート';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      '地図をダウンロード, 地図を保存, ネットなし, 圏外, オフラインマップ';
+
+  @override
+  String get settingsSearch_wordsMapType => '衛星写真, 航空写真, 地図の種類, 地図のスタイル, 地形図';
+
+  @override
+  String get settingsSearch_wordsFilter => 'スパム, ブロック, 非表示, 迷惑メッセージ, NGワード';
+
+  @override
+  String get settingsSearch_wordsTranslation => '訳す, 通訳, 外国語, 英語を日本語に';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'データ保存, 引き継ぎ, 機種変更, インポート, エクスポート, 移行';
+
+  @override
+  String get settingsSearch_wordsReboot => '再起動, リセット, フリーズ, 反応しない, 固まった';
+
+  @override
+  String get settingsSearch_wordsDelete => '消去, 消す, クリア, 初期化, リセット';
+
+  @override
+  String get settingsSearch_wordsClock => '時計, 時間がずれている, 日付, 時間合わせ';
+
+  @override
+  String get settingsSearch_wordsLogs => '不具合の報告, トラブル, 診断, エラー, バグ';
+
+  @override
+  String get settingsSearch_wordsAbout => 'バージョン, ライセンス, ヘルプ, 情報';
 }

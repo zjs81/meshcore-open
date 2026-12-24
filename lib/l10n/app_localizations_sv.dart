@@ -10023,4 +10023,110 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get pathTrace_notAvailableHint =>
       'En nod längs vägen kan vara utom räckhåll eller avstängd.';
+
+  @override
+  String get settingsSearch_hint => 'Sök i inställningar';
+
+  @override
+  String get settingsSearch_noResults => 'Inga matchande inställningar';
+
+  @override
+  String get settingsSearch_wordsNodeName =>
+      'mitt namn, användarnamn, smeknamn, byt namn, döp om';
+
+  @override
+  String get settingsSearch_wordsRadio =>
+      'LoRa, frekvens, räckvidd, förval, band';
+
+  @override
+  String get settingsSearch_wordsTxPower =>
+      'signalstyrka, sändning, sändare, räckvidd, svag signal';
+
+  @override
+  String get settingsSearch_wordsLocation =>
+      'position, GPS, koordinater, var jag är';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      'dela min plats, dölj min plats, position, spårning, integritet';
+
+  @override
+  String get settingsSearch_wordsTelemetry =>
+      'sensorer, temperatur, batteri, mätvärden, luftfuktighet';
+
+  @override
+  String get settingsSearch_wordsAutoAdd =>
+      'lägg till personer, nya kontakter, automatiskt, vänner, spara folk';
+
+  @override
+  String get settingsSearch_wordsTheme =>
+      'mörkt läge, nattläge, ljust läge, utseende, svart bakgrund';
+
+  @override
+  String get settingsSearch_wordsColorTheme =>
+      'färger, färg, stil, bakgrund, utseende';
+
+  @override
+  String get settingsSearch_wordsTextSize =>
+      'teckenstorlek, större text, stora bokstäver, förstora, zoom';
+
+  @override
+  String get settingsSearch_wordsLanguage =>
+      'byt språk, svenska, engelska, ändra språk';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'aviseringar, ljud, tysta, ljudlös, varningar';
+
+  @override
+  String get settingsSearch_wordsImages =>
+      'bilder, foton, kamera, fotografier, bild';
+
+  @override
+  String get settingsSearch_wordsBattery =>
+      'batteriprocent, fel batterinivå, laddning, ackumulator, battericell';
+
+  @override
+  String get settingsSearch_wordsUnits =>
+      'kilometer, engelska mil, avstånd, meter, fot';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      'ladda ner karta, spara karta, utan internet, utan täckning';
+
+  @override
+  String get settingsSearch_wordsMapType =>
+      'satellit, kartstil, karttyp, topografisk, terräng';
+
+  @override
+  String get settingsSearch_wordsFilter =>
+      'skräppost, spam, blockera, dölj meddelanden, tysta ord';
+
+  @override
+  String get settingsSearch_wordsTranslation =>
+      'översätt meddelanden, främmande språk, översättare, engelska';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'spara mina data, överföra, ny telefon, importera, exportera';
+
+  @override
+  String get settingsSearch_wordsReboot =>
+      'omstart, återställ, hängt sig, svarar inte, fryst';
+
+  @override
+  String get settingsSearch_wordsDelete =>
+      'ta bort, rensa, sudda, nollställ, återställ';
+
+  @override
+  String get settingsSearch_wordsClock =>
+      'klocka, fel tid, datum, ställa klockan';
+
+  @override
+  String get settingsSearch_wordsLogs =>
+      'rapportera problem, felsökning, diagnostik, fel, loggar';
+
+  @override
+  String get settingsSearch_wordsAbout =>
+      'appversion, licenser, hjälp, information';
 }
