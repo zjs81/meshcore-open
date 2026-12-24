@@ -12,6 +12,10 @@ class CompanionRadioStats {
   final int rxAirSecs;
   final DateTime receivedAt;
 
+  /// [noiseFloorDbm], or null while the radio hasn't measured it (it reports
+  /// 0 then).
+  int? get measuredNoiseFloorDbm => noiseFloorDbm == 0 ? null : noiseFloorDbm;
+
   const CompanionRadioStats({
     required this.noiseFloorDbm,
     required this.lastRssiDbm,

@@ -18,31 +18,10 @@ void pushCompanionRadioStatsScreen(BuildContext context) {
   );
 }
 
-class RadioStatsIconButton extends StatefulWidget {
+class RadioStatsIconButton extends StatelessWidget {
   final bool compact;
 
   const RadioStatsIconButton({super.key, this.compact = false});
-
-  @override
-  State<RadioStatsIconButton> createState() => _RadioStatsIconButtonState();
-}
-
-class _RadioStatsIconButtonState extends State<RadioStatsIconButton> {
-  MeshCoreConnector? _connector;
-
-  @override
-  void initState() {
-    super.initState();
-    final c = context.read<MeshCoreConnector>();
-    _connector = c;
-    c.acquireRadioStatsPolling();
-  }
-
-  @override
-  void dispose() {
-    _connector?.releaseRadioStatsPolling();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +39,7 @@ class _RadioStatsIconButtonState extends State<RadioStatsIconButton> {
             final dot = AirActivityDot(
               active: connector.radioStatsAirActivityPulse,
             );
-            if (widget.compact) {
+            if (compact) {
               return Semantics(
                 label: context.l10n.radioStats_tooltip,
                 button: true,

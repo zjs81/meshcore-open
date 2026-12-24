@@ -22,6 +22,15 @@ String formatChatTime(BuildContext context, DateTime time) {
   return format.format(time.toLocal());
 }
 
+/// [formatChatTime] with seconds.
+String formatChatTimeWithSeconds(BuildContext context, DateTime time) {
+  final locale = Localizations.localeOf(context).toString();
+  final format = MediaQuery.alwaysUse24HourFormatOf(context)
+      ? DateFormat.Hms(locale)
+      : DateFormat.jms(locale);
+  return format.format(time.toLocal());
+}
+
 String formatChatDayLabel(BuildContext context, DateTime time) {
   final now = DateTime.now();
   if (isSameChatDay(time, now)) return context.l10n.chat_today;

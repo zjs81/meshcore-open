@@ -10313,23 +10313,11 @@ abstract class AppLocalizations {
   /// **'meshcore-open GPX map data export'**
   String get settings_gpxExportShareSubject;
 
-  /// No description provided for @snrIndicator_nearByRepeaters.
-  ///
-  /// In en, this message translates to:
-  /// **'Nearby Repeaters'**
-  String get snrIndicator_nearByRepeaters;
-
   /// No description provided for @snrIndicator_lastSeen.
   ///
   /// In en, this message translates to:
   /// **'Last seen'**
   String get snrIndicator_lastSeen;
-
-  /// No description provided for @snrIndicator_nearByRepeatersDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Repeaters your radio heard directly, most recently heard first.'**
-  String get snrIndicator_nearByRepeatersDescription;
 
   /// No description provided for @snrIndicator_unknownRepeater.
   ///
@@ -10610,7 +10598,7 @@ abstract class AppLocalizations {
   /// No description provided for @radioStats_screenTitle.
   ///
   /// In en, this message translates to:
-  /// **'Radio stats'**
+  /// **'Radio Stats'**
   String get radioStats_screenTitle;
 
   /// No description provided for @radioStats_sectionSignal.
@@ -10625,59 +10613,23 @@ abstract class AppLocalizations {
   /// **'Airtime'**
   String get radioStats_sectionAirtime;
 
-  /// No description provided for @radioStats_notConnected.
+  /// No description provided for @radioStats_sectionRepeaters.
   ///
   /// In en, this message translates to:
-  /// **'Connect to a device to view radio statistics.'**
-  String get radioStats_notConnected;
+  /// **'Repeaters Seen'**
+  String get radioStats_sectionRepeaters;
 
   /// No description provided for @radioStats_firmwareTooOld.
   ///
   /// In en, this message translates to:
-  /// **'Radio statistics require companion firmware v8 or newer.'**
+  /// **'Radio Stats needs companion firmware v1.11 or newer'**
   String get radioStats_firmwareTooOld;
 
   /// No description provided for @radioStats_waiting.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for data…'**
+  /// **'Waiting for data'**
   String get radioStats_waiting;
-
-  /// No description provided for @radioStats_noiseFloor.
-  ///
-  /// In en, this message translates to:
-  /// **'Noise floor: {noiseDbm} dBm'**
-  String radioStats_noiseFloor(int noiseDbm);
-
-  /// No description provided for @radioStats_lastRssi.
-  ///
-  /// In en, this message translates to:
-  /// **'Last RSSI: {rssiDbm} dBm'**
-  String radioStats_lastRssi(int rssiDbm);
-
-  /// No description provided for @radioStats_lastSnr.
-  ///
-  /// In en, this message translates to:
-  /// **'Last SNR: {snr} dB'**
-  String radioStats_lastSnr(String snr);
-
-  /// No description provided for @radioStats_txAir.
-  ///
-  /// In en, this message translates to:
-  /// **'TX airtime (total): {seconds} s'**
-  String radioStats_txAir(int seconds);
-
-  /// No description provided for @radioStats_rxAir.
-  ///
-  /// In en, this message translates to:
-  /// **'RX airtime (total): {seconds} s'**
-  String radioStats_rxAir(int seconds);
-
-  /// No description provided for @radioStats_chartCaption.
-  ///
-  /// In en, this message translates to:
-  /// **'Noise floor (dBm) over recent samples.'**
-  String get radioStats_chartCaption;
 
   /// No description provided for @radioStats_stripNoise.
   ///
@@ -10697,11 +10649,335 @@ abstract class AppLocalizations {
   /// **'Radio Stats'**
   String get radioStats_settingsTile;
 
-  /// No description provided for @radioStats_settingsSubtitle.
+  /// Subtitle of the Radio Stats row in Settings
   ///
   /// In en, this message translates to:
-  /// **'Noise floor, RSSI, SNR, and airtime'**
-  String get radioStats_settingsSubtitle;
+  /// **'Signal, packets, repeaters, and airtime'**
+  String get radioStats_settingsSummary;
+
+  /// No description provided for @radioStats_noReply.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply from the radio yet. Radio Stats needs companion firmware v1.11 or newer'**
+  String get radioStats_noReply;
+
+  /// No description provided for @radioStats_signalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise floor and the packets your radio heard, {span}'**
+  String radioStats_signalDescription(String span);
+
+  /// No description provided for @radioStats_signalChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise floor and packet RSSI, {span}'**
+  String radioStats_signalChart(String span);
+
+  /// No description provided for @radioStats_noiseRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise floor {min} to {max} dBm'**
+  String radioStats_noiseRange(int min, int max);
+
+  /// No description provided for @radioStats_rssiRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Packet RSSI {min} to {max} dBm'**
+  String radioStats_rssiRange(int min, int max);
+
+  /// No description provided for @radioStats_legendNoise.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise floor'**
+  String get radioStats_legendNoise;
+
+  /// No description provided for @radioStats_legendPackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Packet RSSI'**
+  String get radioStats_legendPackets;
+
+  /// No description provided for @radioStats_axisMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}min'**
+  String radioStats_axisMinutes(int minutes);
+
+  /// No description provided for @radioStats_axisSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s'**
+  String radioStats_axisSeconds(int seconds);
+
+  /// No description provided for @radioStats_axisNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get radioStats_axisNow;
+
+  /// No description provided for @radioStats_axisDbm.
+  ///
+  /// In en, this message translates to:
+  /// **'dBm'**
+  String get radioStats_axisDbm;
+
+  /// No description provided for @radioStats_axisPacketsPerMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'packets per minute'**
+  String get radioStats_axisPacketsPerMinute;
+
+  /// No description provided for @radioStats_axisSecondsPerMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'seconds on air per minute'**
+  String get radioStats_axisSecondsPerMinute;
+
+  /// No description provided for @radioStats_sectionPackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Packets'**
+  String get radioStats_sectionPackets;
+
+  /// No description provided for @radioStats_packetsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Packets your radio heard, {span}'**
+  String radioStats_packetsDescription(String span);
+
+  /// No description provided for @radioStats_lastPacket.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Packet'**
+  String get radioStats_lastPacket;
+
+  /// No description provided for @radioStats_secondsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s ago'**
+  String radioStats_secondsAgo(int seconds);
+
+  /// No description provided for @radioStats_heard.
+  ///
+  /// In en, this message translates to:
+  /// **'Heard'**
+  String get radioStats_heard;
+
+  /// Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'/ {minutes} min'**
+  String radioStats_perMinutes(int minutes);
+
+  /// No description provided for @radioStats_packetsChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Packets heard each minute, {span}'**
+  String radioStats_packetsChart(String span);
+
+  /// No description provided for @radioStats_mostInMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'Most in one minute: {count}'**
+  String radioStats_mostInMinute(int count);
+
+  /// Empty repeater list on Repeaters Heard
+  ///
+  /// In en, this message translates to:
+  /// **'None in the last 30 minutes'**
+  String get radioStats_noRepeaters;
+
+  /// Empty Repeaters Seen list on Radio Stats, for the same minutes as the section's description ('last 10 min'). Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'None in the last {minutes} min'**
+  String radioStats_noRepeatersIn(int minutes);
+
+  /// No description provided for @radioStats_packetCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 packet} other{{count} packets}}'**
+  String radioStats_packetCount(int count);
+
+  /// No description provided for @repeatersHeard_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeaters Heard'**
+  String get repeatersHeard_title;
+
+  /// No description provided for @radioStats_repeatersDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeaters your radio heard, {span}'**
+  String radioStats_repeatersDescription(String span);
+
+  /// No description provided for @radioStats_moreRepeaters.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String radioStats_moreRepeaters(int count);
+
+  /// Info box on Repeaters Heard and in the signal icon popup; scan answers are replies to Scan for nearby nodes or Send Request
+  ///
+  /// In en, this message translates to:
+  /// **'Repeaters your radio heard in the last 30 minutes (adverts, flood packets and scan answers)'**
+  String get repeatersHeard_info;
+
+  /// Label above the list, with how many repeaters it shows
+  ///
+  /// In en, this message translates to:
+  /// **'Repeaters ({count})'**
+  String repeatersHeard_listTitle(int count);
+
+  /// {order} is the Packets or Last Heard sort name
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: {order}'**
+  String repeatersHeard_sortButton(String order);
+
+  /// This repeater's packets out of all listed, e.g. 20 of 50
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total}'**
+  String repeatersHeard_countOfTotal(int count, int total);
+
+  /// Screen reader text for the visible "20 of 50"
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =1{{count} of 1 packet} other{{count} of {total} packets}}'**
+  String repeatersHeard_countOfTotalLabel(int count, int total);
+
+  /// A repeater's name when two contacts share its ID, e.g. Hilltop or Ridge
+  ///
+  /// In en, this message translates to:
+  /// **'{first} or {second}'**
+  String repeatersHeard_twoNames(String first, String second);
+
+  /// A repeater's name when three or more contacts share its ID, e.g. Hilltop or 2 more
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{first} or {count} more}}'**
+  String repeatersHeard_moreNames(String first, int count);
+
+  /// Title of a sheet listing the repeater and room contacts that share one ID; the user picks one
+  ///
+  /// In en, this message translates to:
+  /// **'Which one?'**
+  String get repeatersHeard_chooserTitle;
+
+  /// {id} is a hex ID such as 5E
+  ///
+  /// In en, this message translates to:
+  /// **'These contacts share the ID {id}, so the app can\'t tell which one your radio heard'**
+  String repeatersHeard_chooserInfo(String id);
+
+  /// Section title above the Send Request button; the button asks nearby repeaters to identify themselves
+  ///
+  /// In en, this message translates to:
+  /// **'Identify Repeaters'**
+  String get repeatersHeard_identifyTitle;
+
+  /// Under Identify Repeaters; quiet ones are repeaters in range that passed on no packets; ID means the short hex ID shown on each repeater card
+  ///
+  /// In en, this message translates to:
+  /// **'Asks the repeaters in range to identify themselves, so quiet ones are listed and shared IDs can be named'**
+  String get repeatersHeard_identifyDescription;
+
+  /// Button that sends one nearby node discovery request; disabled for 30 seconds after
+  ///
+  /// In en, this message translates to:
+  /// **'Send Request'**
+  String get repeatersHeard_identifySend;
+
+  /// Snackbar after Send Request; keep both full stops
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. Answers can take a few seconds to arrive.'**
+  String get repeatersHeard_identifySent;
+
+  /// No description provided for @repeatersHeard_sortPackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Packets'**
+  String get repeatersHeard_sortPackets;
+
+  /// No description provided for @repeatersHeard_sortLastHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Heard'**
+  String get repeatersHeard_sortLastHeard;
+
+  /// A repeater's share of the packets when it is above 0 but under {percent}; {percent} is 0.1% formatted for the language
+  ///
+  /// In en, this message translates to:
+  /// **'<{percent}'**
+  String repeatersHeard_shareBelow(String percent);
+
+  /// No description provided for @radioStats_timeOnAir.
+  ///
+  /// In en, this message translates to:
+  /// **'Time on Air'**
+  String get radioStats_timeOnAir;
+
+  /// Unit under the Time on Air percentage: how many minutes the average is over, the same minutes as the Heard tile. Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'average over {minutes} min'**
+  String radioStats_averageOver(int minutes);
+
+  /// No description provided for @radioStats_averageSinceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'average, since start'**
+  String get radioStats_averageSinceStart;
+
+  /// No description provided for @radioStats_airtimeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Time your radio spent sending and receiving, {span}'**
+  String radioStats_airtimeDescription(String span);
+
+  /// No description provided for @radioStats_sectionSinceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Airtime Since Start'**
+  String get radioStats_sectionSinceStart;
+
+  /// No description provided for @radioStats_sinceStartDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals since your radio started {duration} ago'**
+  String radioStats_sinceStartDescription(String duration);
+
+  /// Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'last {minutes} min'**
+  String radioStats_lastMinutes(int minutes);
+
+  /// Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'last {seconds} s'**
+  String radioStats_lastSeconds(int seconds);
+
+  /// No description provided for @radioStats_accuracyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Data is most detailed when this window is open (read every 1s instead of 30s in the background)'**
+  String get radioStats_accuracyNote;
+
+  /// No description provided for @radioStats_airtimeChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Seconds on air each minute, {span}'**
+  String radioStats_airtimeChart(String span);
+
+  /// No description provided for @radioStats_airtimeTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'Transmit {tx} s, receive {rx} s'**
+  String radioStats_airtimeTotals(int tx, int rx);
 
   /// No description provided for @translation_title.
   ///
@@ -16555,6 +16831,678 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run commands on this companion radio'**
   String get settings_companionCliSubtitle;
+
+  /// Title of the page that lists every packet the radio heard
+  ///
+  /// In en, this message translates to:
+  /// **'Packets Heard'**
+  String get packetsHeard_title;
+
+  /// Description under the packet list header; count is how many packets the app keeps
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first. The app keeps the last {count}'**
+  String packetsHeard_description(int count);
+
+  /// Shown while no packet was heard
+  ///
+  /// In en, this message translates to:
+  /// **'Packets your radio hears appear here'**
+  String get packetsHeard_empty;
+
+  /// Shown when a packet type or Duplicates filter hides every packet
+  ///
+  /// In en, this message translates to:
+  /// **'No packets match your filter'**
+  String get packetsHeard_noMatches;
+
+  /// Button floating at the top of the packet list while a card is open: how many packets were heard since then and are not shown yet. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new} other{{count} new}}'**
+  String packetsHeard_newPackets(int count);
+
+  /// Screen reader label of the button with the number of new packets (packetsHeard_newPackets)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Show 1 new packet} other{Show {count} new packets}}'**
+  String packetsHeard_showNewPackets(int count);
+
+  /// Label of the tile with the number of packets heard, and of the list header
+  ///
+  /// In en, this message translates to:
+  /// **'Packets'**
+  String get packetsHeard_packets;
+
+  /// Header of the packet list with how many packets it shows
+  ///
+  /// In en, this message translates to:
+  /// **'Packets ({count})'**
+  String packetsHeard_listTitle(int count);
+
+  /// Header of the packet list while a filter is on: how many packets are shown out of all
+  ///
+  /// In en, this message translates to:
+  /// **'Packets ({shown} of {total})'**
+  String packetsHeard_listTitleFiltered(int shown, int total);
+
+  /// Unit after the packet count: the minutes from the first packet shown to the last
+  ///
+  /// In en, this message translates to:
+  /// **'in {minutes} min'**
+  String packetsHeard_inMinutes(int minutes);
+
+  /// Unit after the packet count from an hour up: the time from the first packet shown to the last, such as 2h 28m
+  ///
+  /// In en, this message translates to:
+  /// **'in {duration}'**
+  String packetsHeard_inDuration(String duration);
+
+  /// Packets Heard tile: how many packets were heard again (the same packet through another repeater); MeshCore calls these duplicates
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicates'**
+  String get packetsHeard_duplicates;
+
+  /// Under the Duplicates count: the duplicates as a share of every packet heard, and that total
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of {total}'**
+  String packetsHeard_duplicateShare(int percent, int total);
+
+  /// Screen reader hint for the Duplicates tile, which filters the list
+  ///
+  /// In en, this message translates to:
+  /// **'Show only packets heard more than once'**
+  String get packetsHeard_duplicatesHint;
+
+  /// Packets Heard tile: average number of repeaters flood packets came through. Keep it short, abbreviated like packetsHeard_average
+  ///
+  /// In en, this message translates to:
+  /// **'Avg Hops'**
+  String get packetsHeard_averageHops;
+
+  /// Under Average Hops: the most hops any flood packet came through
+  ///
+  /// In en, this message translates to:
+  /// **'max {count}'**
+  String packetsHeard_maxHops(int count);
+
+  /// Label of the tile with the average number of packets per minute
+  ///
+  /// In en, this message translates to:
+  /// **'Per Minute'**
+  String get packetsHeard_perMinute;
+
+  /// Short for average, the unit after the packets per minute
+  ///
+  /// In en, this message translates to:
+  /// **'avg'**
+  String get packetsHeard_average;
+
+  /// Label of the card with a bar of the packet types heard
+  ///
+  /// In en, this message translates to:
+  /// **'Types'**
+  String get packetsHeard_types;
+
+  /// Hint beside the Types label: tapping a type shows only packets of that type
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to filter'**
+  String get packetsHeard_tapToFilter;
+
+  /// Short codes of packet types in the type bar legend, after the firmware names (GRP_TXT, ADVERT, TXT_MSG...); keep them 3 to 5 characters. bad is a packet too short or broken to read
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}'**
+  String packetsHeard_typeCode(String type);
+
+  /// Short code in the type bar legend for a packet type this app does not know, by its number
+  ///
+  /// In en, this message translates to:
+  /// **'T{number}'**
+  String packetsHeard_typeCodeOther(int number);
+
+  /// Button beside the packet list header that shows every packet again
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Filter'**
+  String get packetsHeard_clearFilter;
+
+  /// Packet type: a node announcing itself
+  ///
+  /// In en, this message translates to:
+  /// **'Advert'**
+  String get packetsHeard_typeAdvert;
+
+  /// Packet type: a message on a channel
+  ///
+  /// In en, this message translates to:
+  /// **'Channel Message'**
+  String get packetsHeard_typeChannelMessage;
+
+  /// Packet type: data on a channel, such as a picture part
+  ///
+  /// In en, this message translates to:
+  /// **'Channel Data'**
+  String get packetsHeard_typeChannelData;
+
+  /// Packet type: a message between two nodes
+  ///
+  /// In en, this message translates to:
+  /// **'Direct Message'**
+  String get packetsHeard_typeDirectMessage;
+
+  /// Packet type: confirms a message was received
+  ///
+  /// In en, this message translates to:
+  /// **'ACK'**
+  String get packetsHeard_typeAck;
+
+  /// Packet type: a route sent back to a node
+  ///
+  /// In en, this message translates to:
+  /// **'Path'**
+  String get packetsHeard_typePath;
+
+  /// Packet type: a route test that collects the SNR at each repeater
+  ///
+  /// In en, this message translates to:
+  /// **'Trace'**
+  String get packetsHeard_typeTrace;
+
+  /// Packet type: a request to a node (status, telemetry, login)
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get packetsHeard_typeRequest;
+
+  /// Packet type: the answer to a request
+  ///
+  /// In en, this message translates to:
+  /// **'Response'**
+  String get packetsHeard_typeResponse;
+
+  /// Packet type: a request carrying the sender key, such as a login
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous Request'**
+  String get packetsHeard_typeAnonRequest;
+
+  /// Packet type: control packets such as node discovery
+  ///
+  /// In en, this message translates to:
+  /// **'Control'**
+  String get packetsHeard_typeControl;
+
+  /// Packet type: one of several parts
+  ///
+  /// In en, this message translates to:
+  /// **'Multipart'**
+  String get packetsHeard_typeMultipart;
+
+  /// Packet type: data defined by an app
+  ///
+  /// In en, this message translates to:
+  /// **'Raw'**
+  String get packetsHeard_typeRaw;
+
+  /// Packet type this app does not know, by its number
+  ///
+  /// In en, this message translates to:
+  /// **'Type {number}'**
+  String packetsHeard_typeOther(int number);
+
+  /// Label of a packet too short or broken to read
+  ///
+  /// In en, this message translates to:
+  /// **'Unreadable'**
+  String get packetsHeard_typeUnreadable;
+
+  /// SNR value with its unit, no space (compact list)
+  ///
+  /// In en, this message translates to:
+  /// **'{value}dB'**
+  String packetsHeard_db(String value);
+
+  /// RSSI value with its unit, no space (compact list)
+  ///
+  /// In en, this message translates to:
+  /// **'{value}dBm'**
+  String packetsHeard_dbm(int value);
+
+  /// A size in bytes, short, no space
+  ///
+  /// In en, this message translates to:
+  /// **'{count}B'**
+  String packetsHeard_byteCount(int count);
+
+  /// Airtime in milliseconds, short, no space
+  ///
+  /// In en, this message translates to:
+  /// **'{ms}ms'**
+  String packetsHeard_ms(int ms);
+
+  /// Airtime in seconds, short, no space
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s'**
+  String packetsHeard_seconds(String seconds);
+
+  /// Screen reader label of the SNR of a packet
+  ///
+  /// In en, this message translates to:
+  /// **'SNR {value} dB'**
+  String packetsHeard_snrLabel(String value);
+
+  /// Screen reader label of the RSSI of a packet
+  ///
+  /// In en, this message translates to:
+  /// **'RSSI {value} dBm'**
+  String packetsHeard_rssiLabel(int value);
+
+  /// Copy mark on a packet heard more than once: which copy of how many
+  ///
+  /// In en, this message translates to:
+  /// **'{number}/{total}'**
+  String packetsHeard_copyMark(int number, int total);
+
+  /// Screen reader label for the 1/3 mark: which arrival of the same packet this is
+  ///
+  /// In en, this message translates to:
+  /// **'Heard {number} of {total}'**
+  String packetsHeard_heardOf(int number, int total);
+
+  /// Screen reader label of a later arrival of a packet heard before (shown as packetsHeard_copyNumber); number counts the arrivals, the first being 1
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate {number}'**
+  String packetsHeard_duplicateNumber(int number);
+
+  /// Short number on a later arrival of a packet heard before, such as #2; screen readers hear packetsHeard_duplicateNumber instead. Keep the # form
+  ///
+  /// In en, this message translates to:
+  /// **'#{number}'**
+  String packetsHeard_copyNumber(int number);
+
+  /// How long after the first copy a later copy was heard, such as +3s
+  ///
+  /// In en, this message translates to:
+  /// **'+{time}'**
+  String packetsHeard_after(String time);
+
+  /// Before the ID of the repeater a copy came through
+  ///
+  /// In en, this message translates to:
+  /// **'via'**
+  String get packetsHeard_via;
+
+  /// Screen reader label of the ellipsis between the first and last repeater IDs
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more'**
+  String packetsHeard_moreHops(int count);
+
+  /// Mark on a packet your radio sent, heard back after a repeater passed it on
+  ///
+  /// In en, this message translates to:
+  /// **'Yours'**
+  String get packetsHeard_markYours;
+
+  /// Mark on an answer to a nearby node scan this app sent
+  ///
+  /// In en, this message translates to:
+  /// **'Your Scan'**
+  String get packetsHeard_markYourScan;
+
+  /// Mark on an advert from a node that is not in your contacts
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get packetsHeard_markNew;
+
+  /// Mark on an advert whose signature does not match its key; the app ignores it
+  ///
+  /// In en, this message translates to:
+  /// **'Bad Signature'**
+  String get packetsHeard_markBadSignature;
+
+  /// Channel of a channel packet that is not one of yours
+  ///
+  /// In en, this message translates to:
+  /// **'Other channel'**
+  String get packetsHeard_otherChannel;
+
+  /// A channel you do not have, by its 1-byte hash in hex
+  ///
+  /// In en, this message translates to:
+  /// **'Channel {hash}'**
+  String packetsHeard_channelHash(String hash);
+
+  /// Screen reader label of the lock before the size of an encrypted packet
+  ///
+  /// In en, this message translates to:
+  /// **'encrypted'**
+  String get packetsHeard_encrypted;
+
+  /// A part of a picture sent on a channel; sender is the ID of the sending node
+  ///
+  /// In en, this message translates to:
+  /// **'Picture from {sender} · part {part} of {total}'**
+  String packetsHeard_picturePart(String sender, int part, int total);
+
+  /// The extra part of a picture that lets the receiver rebuild one lost part
+  ///
+  /// In en, this message translates to:
+  /// **'Picture from {sender} · repair part'**
+  String packetsHeard_pictureRepairPart(String sender);
+
+  /// Channel data that is a picture
+  ///
+  /// In en, this message translates to:
+  /// **'Picture'**
+  String get packetsHeard_picture;
+
+  /// Channel data of another kind, by its type number in hex
+  ///
+  /// In en, this message translates to:
+  /// **'Data type {type}'**
+  String packetsHeard_dataType(String type);
+
+  /// An ACK for one of your messages
+  ///
+  /// In en, this message translates to:
+  /// **'Confirms your message'**
+  String get packetsHeard_confirmsYours;
+
+  /// How many parts follow a multipart packet
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more {count, plural, =1{part} other{parts}}'**
+  String packetsHeard_moreParts(int count);
+
+  /// How far a trace got along its route
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} {total, plural, =1{hop} other{hops}}'**
+  String packetsHeard_traceProgress(int done, int total);
+
+  /// A trace that passed every repeater on its route
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get packetsHeard_traceDone;
+
+  /// A node scan asking nearby nodes to answer
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Request'**
+  String get packetsHeard_discoverRequest;
+
+  /// A node answering a node scan
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Answer'**
+  String get packetsHeard_discoverAnswer;
+
+  /// The tag of a scan or trace, in hex
+  ///
+  /// In en, this message translates to:
+  /// **'tag {tag}'**
+  String packetsHeard_tag(String tag);
+
+  /// The SNR at which the answering node heard your scan
+  ///
+  /// In en, this message translates to:
+  /// **'heard you at {snr}'**
+  String packetsHeard_heardYouAt(String snr);
+
+  /// Detail label: when the packet was heard
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get packetsHeard_time;
+
+  /// Detail label: the repeaters of the packet, by ID
+  ///
+  /// In en, this message translates to:
+  /// **'Path'**
+  String get packetsHeard_path;
+
+  /// Path of a packet no repeater passed on
+  ///
+  /// In en, this message translates to:
+  /// **'Heard straight from the sender'**
+  String get packetsHeard_pathZeroHop;
+
+  /// Detail label: flood or direct, hops and region
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get packetsHeard_route;
+
+  /// Repeaters a direct packet must still pass
+  ///
+  /// In en, this message translates to:
+  /// **'{count} {count, plural, =1{hop} other{hops}} to go'**
+  String packetsHeard_hopsToGo(int count);
+
+  /// The region a packet was sent to; name is a saved region name
+  ///
+  /// In en, this message translates to:
+  /// **'region {name}'**
+  String packetsHeard_regionNamed(String name);
+
+  /// A region flood sent to a region this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown region'**
+  String get packetsHeard_regionUnknown;
+
+  /// A packet whose transport codes are 0, 0: firmware means send to nowhere, so repeaters do not pass it on
+  ///
+  /// In en, this message translates to:
+  /// **'Not passed on'**
+  String get packetsHeard_regionNowhere;
+
+  /// A flood packet sent to every region
+  ///
+  /// In en, this message translates to:
+  /// **'all regions'**
+  String get packetsHeard_allRegions;
+
+  /// Detail label: SNR, RSSI and noise floor
+  ///
+  /// In en, this message translates to:
+  /// **'Signal'**
+  String get packetsHeard_signal;
+
+  /// SNR and RSSI of a packet, units without a space
+  ///
+  /// In en, this message translates to:
+  /// **'SNR {snr}dB · RSSI {rssi}dBm'**
+  String packetsHeard_signalValue(String snr, int rssi);
+
+  /// The noise floor when the packet was heard
+  ///
+  /// In en, this message translates to:
+  /// **'noise floor {dbm}dBm'**
+  String packetsHeard_noiseFloor(int dbm);
+
+  /// Detail label of a later copy: when and through which repeater the first copy was heard
+  ///
+  /// In en, this message translates to:
+  /// **'First Heard'**
+  String get packetsHeard_firstHeard;
+
+  /// Detail label: the time on the sender clock inside a channel message
+  ///
+  /// In en, this message translates to:
+  /// **'Sent At'**
+  String get packetsHeard_sentAt;
+
+  /// Packets Heard details label: how a channel message's text was compressed by its sender
+  ///
+  /// In en, this message translates to:
+  /// **'Compression'**
+  String get packetsHeard_compression;
+
+  /// Name of the SMAZ text compression; usually kept as is
+  ///
+  /// In en, this message translates to:
+  /// **'SMAZ'**
+  String get packetsHeard_smaz;
+
+  /// Detail label: the packet hash, the same for every copy
+  ///
+  /// In en, this message translates to:
+  /// **'Hash'**
+  String get packetsHeard_hash;
+
+  /// Detail label: a public key
+  ///
+  /// In en, this message translates to:
+  /// **'Key'**
+  String get packetsHeard_key;
+
+  /// Packets Heard details label: the node's name, from its own advert or a known node with the same full key
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get packetsHeard_name;
+
+  /// Detail label: where an advert says the node is
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get packetsHeard_location;
+
+  /// An advert without a location
+  ///
+  /// In en, this message translates to:
+  /// **'Not shared'**
+  String get packetsHeard_locationNotShared;
+
+  /// Detail label: when the node signed its advert, by its own clock
+  ///
+  /// In en, this message translates to:
+  /// **'Signed At'**
+  String get packetsHeard_signedAt;
+
+  /// Detail label: the SNR each repeater on a trace heard it with
+  ///
+  /// In en, this message translates to:
+  /// **'SNR per Hop'**
+  String get packetsHeard_snrPerHop;
+
+  /// Label of the folded row with every byte of the packet; keep it one short word
+  ///
+  /// In en, this message translates to:
+  /// **'Bytes'**
+  String get packetsHeard_bytes;
+
+  /// A size in bytes
+  ///
+  /// In en, this message translates to:
+  /// **'{count} {count, plural, =1{byte} other{bytes}}'**
+  String packetsHeard_sizeBytes(int count);
+
+  /// Screen reader text: the estimated airtime of the packet
+  ///
+  /// In en, this message translates to:
+  /// **'about {ms} ms on air'**
+  String packetsHeard_airtimeMs(int ms);
+
+  /// Screen reader text: the estimated airtime of the packet
+  ///
+  /// In en, this message translates to:
+  /// **'about {seconds} s on air'**
+  String packetsHeard_airtimeSeconds(String seconds);
+
+  /// Names of the fields of a packet in the byte view
+  ///
+  /// In en, this message translates to:
+  /// **'{field, select, header{Header} transportCodes{Transport Codes} pathLength{Path Length} path{Path} snrs{SNRs} destination{Destination} source{Source} senderKey{Sender Key} mac{MAC} encrypted{Encrypted} channelHash{Channel Hash} publicKey{Public Key} timestamp{Timestamp} signature{Signature} flags{Flags} location{Location} features{Features} name{Name} ackCode{ACK Code} multipart{Parts} tag{Tag} authCode{Auth Code} traceFlags{Flags} traceRoute{Route} controlType{Subtype} typeFilter{Type Filter} since{Since} snr{SNR} key{Key} other{Data}}'**
+  String packetsHeard_field(String field);
+
+  /// Route type in the packet header
+  ///
+  /// In en, this message translates to:
+  /// **'{route, select, transportFlood{Transport Flood} flood{Flood} direct{Direct} other{Transport Direct}}'**
+  String packetsHeard_routeType(String route);
+
+  /// Meaning of the header byte: route type, packet type and payload version
+  ///
+  /// In en, this message translates to:
+  /// **'{route} · {type} · v{version}'**
+  String packetsHeard_headerValue(String route, String type, int version);
+
+  /// Meaning of the path length byte: how many IDs of how many bytes
+  ///
+  /// In en, this message translates to:
+  /// **'{count} x {width} {width, plural, =1{byte} other{bytes}}'**
+  String packetsHeard_pathLengthValue(int count, int width);
+
+  /// Meaning of a trace flags byte: the size of the IDs on its route
+  ///
+  /// In en, this message translates to:
+  /// **'{width}-byte IDs'**
+  String packetsHeard_idBytes(int width);
+
+  /// The encrypted part was read with your channel key
+  ///
+  /// In en, this message translates to:
+  /// **'decrypted'**
+  String get packetsHeard_decrypted;
+
+  /// An advert signature that matches its key
+  ///
+  /// In en, this message translates to:
+  /// **'Matches the key'**
+  String get packetsHeard_signatureValid;
+
+  /// A node scan asking for nodes heard at any time
+  ///
+  /// In en, this message translates to:
+  /// **'Any time'**
+  String get packetsHeard_sinceAny;
+
+  /// Button that copies every byte of the packet
+  ///
+  /// In en, this message translates to:
+  /// **'Copy All'**
+  String get packetsHeard_copyAll;
+
+  /// Tooltip of a copy button; name is the label of what it copies, such as Path or Hash
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {name}'**
+  String packetsHeard_copyValue(String name);
+
+  /// Shown after copying a value; name is the label of what was copied
+  ///
+  /// In en, this message translates to:
+  /// **'{name} copied'**
+  String packetsHeard_valueCopied(String name);
+
+  /// Shown after copying every byte of the packet
+  ///
+  /// In en, this message translates to:
+  /// **'Packet bytes copied'**
+  String get packetsHeard_bytesCopied;
+
+  /// Button that opens the contact of an advert
+  ///
+  /// In en, this message translates to:
+  /// **'Open Contact'**
+  String get packetsHeard_openContact;
+
+  /// Button that draws the path on a map, sending nothing
+  ///
+  /// In en, this message translates to:
+  /// **'View Path'**
+  String get packetsHeard_viewPath;
 }
 
 class _AppLocalizationsDelegate

@@ -609,12 +609,17 @@ class ChannelMessagePathMapScreen extends StatefulWidget {
   final bool channelMessage;
   final List<Contact> onlinePathContacts;
 
+  /// Label hops by their ID only, never by a contact's name. Contacts still
+  /// place them on the map.
+  final bool idsOnly;
+
   const ChannelMessagePathMapScreen({
     super.key,
     required this.message,
     this.initialPath,
     this.channelMessage = false,
     this.onlinePathContacts = const [],
+    this.idsOnly = false,
   });
 
   @override
@@ -776,7 +781,7 @@ class _ChannelMessagePathMapScreenState
       }
       locatedHops++;
       points.add(hop.position!);
-      labels.add(hop.contact?.name ?? _formatPrefix(hop.prefix));
+      labels.add(hop.mapLabel);
       confirmed.add(true);
       rowIdx.add(i);
       gapBefore.add(pendingGap);
@@ -869,6 +874,7 @@ class _ChannelMessagePathMapScreenState
       l10n,
       width,
       resolveFromEnd: resolveFromEnd,
+      idsOnly: widget.idsOnly,
     );
 
     // Renderable paths for the animation and combined view.
@@ -884,6 +890,7 @@ class _ChannelMessagePathMapScreenState
               l10n,
               width,
               resolveFromEnd: resolveFromEnd,
+              idsOnly: widget.idsOnly,
             );
       final display = _buildDisplayPath(
         index: i,
@@ -1335,10 +1342,7 @@ class _ChannelMessagePathMapScreenState
       );
       if (showLabels) {
         markers.add(
-          buildPathNodeLabelMarker(
-            point: point,
-            label: hop.contact?.name ?? _formatPrefix(hop.prefix),
-          ),
+          buildPathNodeLabelMarker(point: point, label: hop.mapLabel),
         );
       }
     }
@@ -1430,7 +1434,9 @@ class _ChannelMessagePathMapScreenState
           child: GestureDetector(
             onTap: () => showSharedNodeSheet(
               context,
-              title: '$label: ${_resolveName(hop.contact, context.l10n)}',
+              title: hop.idsOnly
+                  ? hop.prefixLabel
+                  : '$label: ${_resolveName(hop.contact, context.l10n)}',
               paths: node.paths,
               onSelect: (display) {
                 for (final entry in visibleEntries) {
@@ -1483,10 +1489,7 @@ class _ChannelMessagePathMapScreenState
       );
       if (showLabels) {
         markers.add(
-          buildPathNodeLabelMarker(
-            point: point,
-            label: hop.contact?.name ?? label,
-          ),
+          buildPathNodeLabelMarker(point: point, label: hop.mapLabel),
         );
       }
     }
@@ -1777,6 +1780,7 @@ class _PathHop {
   final LatLng? position;
   final AppLocalizations l10n;
   final Uint8List? hopBytes;
+  final bool idsOnly;
 
   const _PathHop({
     required this.index,
@@ -1785,6 +1789,7 @@ class _PathHop {
     required this.position,
     required this.l10n,
     this.hopBytes,
+    this.idsOnly = false,
   });
 
   bool get hasLocation => position != null;
@@ -1796,12 +1801,17 @@ class _PathHop {
             .toUpperCase()
       : _formatPrefix(prefix);
 
-  String get displayLabel => '($prefixLabel) ${_resolveName(contact, l10n)}';
+  String get displayLabel =>
+      idsOnly ? prefixLabel : '($prefixLabel) ${_resolveName(contact, l10n)}';
+
+  /// The marker label: the contact's name, else the hop's ID.
+  String get mapLabel =>
+      idsOnly ? prefixLabel : contact?.name ?? _formatPrefix(prefix);
 
   /// Avatar source: the repeater's own name, or the hop's hex prefix when
   /// the hop is unresolved or its name has nothing to make initials from.
   String get avatarName {
-    final name = contact?.name.trim() ?? '';
+    final name = idsOnly ? '' : contact?.name.trim() ?? '';
     if (name.toLowerCase() == 'unknown' || avatarInitials(name) == null) {
       return prefixLabel;
     }
@@ -1823,6 +1833,7 @@ List<_PathHop> _buildPathHops(
   AppLocalizations l10n,
   int hashByteWidth, {
   bool resolveFromEnd = false,
+  bool idsOnly = false,
 }) {
   if (pathBytes.isEmpty) return const [];
   final width = hashByteWidth.clamp(1, 4).toInt();
@@ -1848,6 +1859,7 @@ List<_PathHop> _buildPathHops(
         position: resolvedPosition,
         l10n: l10n,
         hopBytes: hopBytes,
+        idsOnly: idsOnly,
       ),
     );
   }

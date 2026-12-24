@@ -73,15 +73,20 @@ class AppBarTitle extends StatelessWidget {
             ),
             if (showIndicators) const SizedBox(width: 6),
             if (showIndicators)
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (showBattery) BatteryIndicator(connector: connector),
-                  if (showSnr) SNRIndicator(connector: connector),
-                  if (connector.supportsCompanionRadioStats)
-                    const RadioStatsIconButton(compact: true),
-                ],
+              // The signal text shortens before the title runs out of room.
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: availableWidth * 0.6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (showBattery) BatteryIndicator(connector: connector),
+                    if (showSnr)
+                      Flexible(child: SNRIndicator(connector: connector)),
+                    if (connector.supportsCompanionRadioStats)
+                      const RadioStatsIconButton(compact: true),
+                  ],
+                ),
               ),
             if (showConnect) const SizedBox(width: 6),
             if (showConnect) ConnectButton(iconOnly: availableWidth < 220),

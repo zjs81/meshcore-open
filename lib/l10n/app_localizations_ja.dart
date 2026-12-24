@@ -5832,14 +5832,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'meshcore-open GPX形式の地図データのエクスポート';
 
   @override
-  String get snrIndicator_nearByRepeaters => '近くのリピータ';
-
-  @override
   String get snrIndicator_lastSeen => '最後に確認された場所';
-
-  @override
-  String get snrIndicator_nearByRepeatersDescription =>
-      'ラジオが直接受信したリピータ（最近受信した順）';
 
   @override
   String get snrIndicator_unknownRepeater => '不明なリピータ';
@@ -6019,42 +6012,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get radioStats_sectionAirtime => '放送時間';
 
   @override
-  String get radioStats_notConnected => 'ラジオの統計情報を表示するために、デバイスに接続してください。';
+  String get radioStats_sectionRepeaters => '検出されたリピータ';
 
   @override
   String get radioStats_firmwareTooOld =>
-      'ラジオの統計機能を使用するには、v8またはそれ以降のファームウェアが必要です。';
+      'ラジオの統計機能を使用するには、v1.11またはそれ以降のファームウェアが必要です。';
 
   @override
   String get radioStats_waiting => 'データ待ち…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return 'ノイズレベル: $noiseDbm dBm';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return '最後のRSSI: $rssiDbm dBm';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return '最終SNR: $snr dB';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'TX 放送時間（合計）：$seconds 秒';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'RX 放送時間（合計）：$seconds 秒';
-  }
-
-  @override
-  String get radioStats_chartCaption => '最近のサンプルのノイズレベル（dBm）。';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -6068,7 +6033,274 @@ class AppLocalizationsJa extends AppLocalizations {
   String get radioStats_settingsTile => 'ラジオの統計';
 
   @override
-  String get radioStats_settingsSubtitle => 'ノイズレベル、RSSI、SNR、および通信時間';
+  String get radioStats_settingsSummary => '信号、パケット、リピータ、放送時間';
+
+  @override
+  String get radioStats_noReply =>
+      'ラジオからまだ応答がありません。ラジオの統計にはコンパニオンファームウェア v1.11 以降が必要です';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'ノイズレベルとラジオが受信したパケット（$span）';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'ノイズレベルとパケット RSSI（$span）';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'ノイズレベル $min～$max dBm';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'パケット RSSI $min～$max dBm';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'ノイズレベル';
+
+  @override
+  String get radioStats_legendPackets => 'パケット RSSI';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '$minutes分';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '$seconds秒';
+  }
+
+  @override
+  String get radioStats_axisNow => '現在';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => '1分あたりのパケット数';
+
+  @override
+  String get radioStats_axisSecondsPerMinute => '1分あたりの放送時間（秒）';
+
+  @override
+  String get radioStats_sectionPackets => '最近のパケット';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'ラジオが受信したパケット（$span）';
+  }
+
+  @override
+  String get radioStats_lastPacket => '最終パケット';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return '$seconds秒前';
+  }
+
+  @override
+  String get radioStats_heard => '受信';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes分';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return '1分ごとの受信パケット数（$span）';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return '1分間の最大: $count';
+  }
+
+  @override
+  String get radioStats_noRepeaters => '直近30分間はなし';
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return '直近$minutes分間はなし';
+  }
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countStringパケット',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => '受信したリピータ';
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'ラジオが受信したリピータ（$span）';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString件';
+  }
+
+  @override
+  String get repeatersHeard_info =>
+      '直近30分間にラジオが受信したリピータ（アドバート、フラッドパケット、スキャン応答）';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'リピータ（$countString）';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return '並び替え: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString / $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$totalStringパケット中$countString',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first または $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first または他$count件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => 'どれですか?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return 'これらの連絡先は ID $id を共有しているため、ラジオがどれを受信したかアプリでは判別できません';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => 'リピータを識別';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      '範囲内のリピータに名乗るよう要求します。静かなリピータも一覧に表示され、共有 ID の名前も特定できます';
+
+  @override
+  String get repeatersHeard_identifySend => '要求を送信';
+
+  @override
+  String get repeatersHeard_identifySent => '要求を送信しました。応答が届くまで数秒かかることがあります。';
+
+  @override
+  String get repeatersHeard_sortPackets => 'パケット';
+
+  @override
+  String get repeatersHeard_sortLastHeard => '最終受信';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
+
+  @override
+  String get radioStats_timeOnAir => '放送時間';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return '$minutes分間の平均';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => '起動以降の平均';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'ラジオが送受信に費やした時間（$span）';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => '起動以降の放送時間';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return '$duration前のラジオ起動以降の合計';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return '直近$minutes分';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return '直近$seconds秒';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'この画面を開いている間はデータが最も詳細になります（バックグラウンドの30秒ごとではなく1秒ごとに読み取り）';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return '1分ごとの放送秒数（$span）';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return '送信 $tx秒、受信 $rx秒';
+  }
 
   @override
   String get translation_title => '翻訳';
@@ -9589,4 +9821,528 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get packetsHeard_title => '受信パケット';
+
+  @override
+  String packetsHeard_description(int count) {
+    return '新しい順。アプリは最新$count件を保持します';
+  }
+
+  @override
+  String get packetsHeard_empty => 'ラジオが受信したパケットがここに表示されます';
+
+  @override
+  String get packetsHeard_noMatches => 'フィルターに一致するパケットはありません';
+
+  @override
+  String packetsHeard_newPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '新着$count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_showNewPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '新しいパケット$count件を表示',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_packets => 'パケット';
+
+  @override
+  String packetsHeard_listTitle(int count) {
+    return 'パケット（$count）';
+  }
+
+  @override
+  String packetsHeard_listTitleFiltered(int shown, int total) {
+    return 'パケット（$shown/$total）';
+  }
+
+  @override
+  String packetsHeard_inMinutes(int minutes) {
+    return '$minutes分間';
+  }
+
+  @override
+  String packetsHeard_inDuration(String duration) {
+    return '$duration間';
+  }
+
+  @override
+  String get packetsHeard_duplicates => '重複';
+
+  @override
+  String packetsHeard_duplicateShare(int percent, int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$totalString件中$percent%';
+  }
+
+  @override
+  String get packetsHeard_duplicatesHint => '複数回受信したパケットのみ表示';
+
+  @override
+  String get packetsHeard_averageHops => '平均ホップ数';
+
+  @override
+  String packetsHeard_maxHops(int count) {
+    return '最大 $count';
+  }
+
+  @override
+  String get packetsHeard_perMinute => '1分あたり';
+
+  @override
+  String get packetsHeard_average => '平均';
+
+  @override
+  String get packetsHeard_types => '種類';
+
+  @override
+  String get packetsHeard_tapToFilter => 'タップで絞り込み';
+
+  @override
+  String packetsHeard_typeCode(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'grp': 'GRP',
+      'dat': 'DAT',
+      'adv': 'ADV',
+      'dm': 'DM',
+      'ack': 'ACK',
+      'multi': 'MULTI',
+      'pth': 'PTH',
+      'req': 'REQ',
+      'rsp': 'RSP',
+      'anon': 'ANON',
+      'trc': 'TRC',
+      'ctl': 'CTL',
+      'raw': 'RAW',
+      'bad': 'BAD',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_typeCodeOther(int number) {
+    return 'T$number';
+  }
+
+  @override
+  String get packetsHeard_clearFilter => 'フィルターを解除';
+
+  @override
+  String get packetsHeard_typeAdvert => 'アドバート';
+
+  @override
+  String get packetsHeard_typeChannelMessage => 'チャンネルメッセージ';
+
+  @override
+  String get packetsHeard_typeChannelData => 'チャンネルデータ';
+
+  @override
+  String get packetsHeard_typeDirectMessage => 'ダイレクトメッセージ';
+
+  @override
+  String get packetsHeard_typeAck => 'ACK';
+
+  @override
+  String get packetsHeard_typePath => '経路';
+
+  @override
+  String get packetsHeard_typeTrace => 'トレース';
+
+  @override
+  String get packetsHeard_typeRequest => '要求';
+
+  @override
+  String get packetsHeard_typeResponse => '応答';
+
+  @override
+  String get packetsHeard_typeAnonRequest => '匿名要求';
+
+  @override
+  String get packetsHeard_typeControl => '制御';
+
+  @override
+  String get packetsHeard_typeMultipart => 'マルチパート';
+
+  @override
+  String get packetsHeard_typeRaw => '生データ';
+
+  @override
+  String packetsHeard_typeOther(int number) {
+    return 'タイプ $number';
+  }
+
+  @override
+  String get packetsHeard_typeUnreadable => '読み取り不可';
+
+  @override
+  String packetsHeard_db(String value) {
+    return '${value}dB';
+  }
+
+  @override
+  String packetsHeard_dbm(int value) {
+    return '${value}dBm';
+  }
+
+  @override
+  String packetsHeard_byteCount(int count) {
+    return '${count}B';
+  }
+
+  @override
+  String packetsHeard_ms(int ms) {
+    return '${ms}ms';
+  }
+
+  @override
+  String packetsHeard_seconds(String seconds) {
+    return '$seconds秒';
+  }
+
+  @override
+  String packetsHeard_snrLabel(String value) {
+    return 'SNR $value dB';
+  }
+
+  @override
+  String packetsHeard_rssiLabel(int value) {
+    return 'RSSI $value dBm';
+  }
+
+  @override
+  String packetsHeard_copyMark(int number, int total) {
+    return '$number/$total';
+  }
+
+  @override
+  String packetsHeard_heardOf(int number, int total) {
+    return '$total回中$number回目の受信';
+  }
+
+  @override
+  String packetsHeard_duplicateNumber(int number) {
+    return '重複 $number';
+  }
+
+  @override
+  String packetsHeard_copyNumber(int number) {
+    return '#$number';
+  }
+
+  @override
+  String packetsHeard_after(String time) {
+    return '+$time';
+  }
+
+  @override
+  String get packetsHeard_via => '経由';
+
+  @override
+  String packetsHeard_moreHops(int count) {
+    return '他$count個';
+  }
+
+  @override
+  String get packetsHeard_markYours => '自分';
+
+  @override
+  String get packetsHeard_markYourScan => '自分のスキャン';
+
+  @override
+  String get packetsHeard_markNew => '新規';
+
+  @override
+  String get packetsHeard_markBadSignature => '署名不正';
+
+  @override
+  String get packetsHeard_otherChannel => '他のチャンネル';
+
+  @override
+  String packetsHeard_channelHash(String hash) {
+    return 'チャンネル $hash';
+  }
+
+  @override
+  String get packetsHeard_encrypted => '暗号化';
+
+  @override
+  String packetsHeard_picturePart(String sender, int part, int total) {
+    return '$sender からの画像 · パート $part/$total';
+  }
+
+  @override
+  String packetsHeard_pictureRepairPart(String sender) {
+    return '$sender からの画像 · 修復パート';
+  }
+
+  @override
+  String get packetsHeard_picture => '画像';
+
+  @override
+  String packetsHeard_dataType(String type) {
+    return 'データ種別 $type';
+  }
+
+  @override
+  String get packetsHeard_confirmsYours => '自分のメッセージの確認';
+
+  @override
+  String packetsHeard_moreParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '残り$countパート',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_traceProgress(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done/$totalホップ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_traceDone => '完了';
+
+  @override
+  String get packetsHeard_discoverRequest => '探索要求';
+
+  @override
+  String get packetsHeard_discoverAnswer => '探索応答';
+
+  @override
+  String packetsHeard_tag(String tag) {
+    return 'タグ $tag';
+  }
+
+  @override
+  String packetsHeard_heardYouAt(String snr) {
+    return '$snr で自分を受信';
+  }
+
+  @override
+  String get packetsHeard_time => '時刻';
+
+  @override
+  String get packetsHeard_path => '経路';
+
+  @override
+  String get packetsHeard_pathZeroHop => '送信者から直接受信';
+
+  @override
+  String get packetsHeard_route => 'ルート';
+
+  @override
+  String packetsHeard_hopsToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '残り$countホップ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_regionNamed(String name) {
+    return '地域 $name';
+  }
+
+  @override
+  String get packetsHeard_regionUnknown => '不明な地域';
+
+  @override
+  String get packetsHeard_regionNowhere => '転送されない';
+
+  @override
+  String get packetsHeard_allRegions => '全地域';
+
+  @override
+  String get packetsHeard_signal => '信号';
+
+  @override
+  String packetsHeard_signalValue(String snr, int rssi) {
+    return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'ノイズレベル ${dbm}dBm';
+  }
+
+  @override
+  String get packetsHeard_firstHeard => '初回受信';
+
+  @override
+  String get packetsHeard_sentAt => '送信時刻';
+
+  @override
+  String get packetsHeard_compression => '圧縮';
+
+  @override
+  String get packetsHeard_smaz => 'SMAZ';
+
+  @override
+  String get packetsHeard_hash => 'ハッシュ';
+
+  @override
+  String get packetsHeard_key => '鍵';
+
+  @override
+  String get packetsHeard_name => '名前';
+
+  @override
+  String get packetsHeard_location => '位置';
+
+  @override
+  String get packetsHeard_locationNotShared => '共有なし';
+
+  @override
+  String get packetsHeard_signedAt => '署名時刻';
+
+  @override
+  String get packetsHeard_snrPerHop => 'ホップごとの SNR';
+
+  @override
+  String get packetsHeard_bytes => 'バイト';
+
+  @override
+  String packetsHeard_sizeBytes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countバイト',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_airtimeMs(int ms) {
+    return '放送時間 約 $ms ms';
+  }
+
+  @override
+  String packetsHeard_airtimeSeconds(String seconds) {
+    return '放送時間 約 $seconds 秒';
+  }
+
+  @override
+  String packetsHeard_field(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'header': 'ヘッダー',
+      'transportCodes': 'トランスポートコード',
+      'pathLength': '経路長',
+      'path': '経路',
+      'snrs': 'SNR',
+      'destination': '宛先',
+      'source': '送信元',
+      'senderKey': '送信者の鍵',
+      'mac': 'MAC',
+      'encrypted': '暗号化データ',
+      'channelHash': 'チャンネルハッシュ',
+      'publicKey': '公開鍵',
+      'timestamp': 'タイムスタンプ',
+      'signature': '署名',
+      'flags': 'フラグ',
+      'location': '位置',
+      'features': '機能',
+      'name': '名前',
+      'ackCode': 'ACK コード',
+      'multipart': 'パート',
+      'tag': 'タグ',
+      'authCode': '認証コード',
+      'traceFlags': 'フラグ',
+      'traceRoute': 'ルート',
+      'controlType': 'サブタイプ',
+      'typeFilter': '種類フィルター',
+      'since': '以降',
+      'snr': 'SNR',
+      'key': '鍵',
+      'other': 'データ',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_routeType(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {
+      'transportFlood': 'トランスポートフラッド',
+      'flood': 'フラッド',
+      'direct': '直接',
+      'other': 'トランスポート直接',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_headerValue(String route, String type, int version) {
+    return '$route · $type · v$version';
+  }
+
+  @override
+  String packetsHeard_pathLengthValue(int count, int width) {
+    String _temp0 = intl.Intl.pluralLogic(
+      width,
+      locale: localeName,
+      other: '$count x $widthバイト',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_idBytes(int width) {
+    return '$widthバイト ID';
+  }
+
+  @override
+  String get packetsHeard_decrypted => '復号済み';
+
+  @override
+  String get packetsHeard_signatureValid => '鍵と一致';
+
+  @override
+  String get packetsHeard_sinceAny => '全期間';
+
+  @override
+  String get packetsHeard_copyAll => 'すべてコピー';
+
+  @override
+  String packetsHeard_copyValue(String name) {
+    return '$nameをコピー';
+  }
+
+  @override
+  String packetsHeard_valueCopied(String name) {
+    return '$nameをコピーしました';
+  }
+
+  @override
+  String get packetsHeard_bytesCopied => 'パケットのバイトをコピーしました';
+
+  @override
+  String get packetsHeard_openContact => '連絡先を開く';
+
+  @override
+  String get packetsHeard_viewPath => '経路を表示';
 }
