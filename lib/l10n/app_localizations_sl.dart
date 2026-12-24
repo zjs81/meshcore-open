@@ -10113,4 +10113,110 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get pathTrace_notAvailableHint =>
       'Katero od vozlišč na poti je morda izven dosega ali izklopljeno.';
+
+  @override
+  String get settingsSearch_hint => 'Iskanje po nastavitvah';
+
+  @override
+  String get settingsSearch_noResults => 'Ni ustreznih nastavitev';
+
+  @override
+  String get settingsSearch_wordsNodeName =>
+      'moje ime, vzdevek, uporabniško ime, preimenuj, spremeni ime';
+
+  @override
+  String get settingsSearch_wordsRadio =>
+      'LoRa, frekvenca, doseg, prednastavitev, pas';
+
+  @override
+  String get settingsSearch_wordsTxPower =>
+      'moč signala, oddajanje, oddajnik, doseg, šibek signal';
+
+  @override
+  String get settingsSearch_wordsLocation =>
+      'položaj, GPS, koordinate, kje sem, pozicija';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      'deli lokacijo, skrij lokacijo, položaj, sledenje, zasebnost';
+
+  @override
+  String get settingsSearch_wordsTelemetry =>
+      'senzorji, temperatura, baterija, meritve, vlaga';
+
+  @override
+  String get settingsSearch_wordsAutoAdd =>
+      'dodajaj ljudi, novi stiki, samodejno, prijatelji, shrani osebe';
+
+  @override
+  String get settingsSearch_wordsTheme =>
+      'temni način, nočni način, svetli način, videz, črno ozadje';
+
+  @override
+  String get settingsSearch_wordsColorTheme =>
+      'barve, barva, slog, ozadje, videz';
+
+  @override
+  String get settingsSearch_wordsTextSize =>
+      'pisava, večje besedilo, velike črke, povečava, zoom';
+
+  @override
+  String get settingsSearch_wordsLanguage =>
+      'spremeni jezik, slovenščina, angleščina, govor';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'opozorila, zvoki, utišaj, tiho, zvonjenje';
+
+  @override
+  String get settingsSearch_wordsImages =>
+      'slike, fotografije, fotke, kamera, fotoaparat';
+
+  @override
+  String get settingsSearch_wordsBattery =>
+      'odstotek baterije, napačno stanje baterije, napolnjenost, polnjenje, akumulator';
+
+  @override
+  String get settingsSearch_wordsUnits =>
+      'kilometri, milje, razdalja, metri, čevlji';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      'prenesi zemljevid, shrani zemljevid, brez interneta, karta brez signala';
+
+  @override
+  String get settingsSearch_wordsMapType =>
+      'satelit, slog zemljevida, vrsta zemljevida, topografski, relief';
+
+  @override
+  String get settingsSearch_wordsFilter =>
+      'vsiljena pošta, spam, blokiraj, skrij sporočila, smeti, utišaj besede';
+
+  @override
+  String get settingsSearch_wordsTranslation =>
+      'prevedi sporočila, tuj jezik, prevajalnik, angleščina';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'shrani podatke, prenos, nov telefon, uvoz, izvoz';
+
+  @override
+  String get settingsSearch_wordsReboot =>
+      'ponovni zagon, ponastavitev, zamrznjeno, se ne odziva, resetiraj';
+
+  @override
+  String get settingsSearch_wordsDelete =>
+      'odstrani, počisti, pobriši, ponastavi, brisanje';
+
+  @override
+  String get settingsSearch_wordsClock =>
+      'ura, napačen čas, datum, nastavi čas';
+
+  @override
+  String get settingsSearch_wordsLogs =>
+      'prijavi težavo, odpravljanje težav, diagnostika, napake, dnevniki';
+
+  @override
+  String get settingsSearch_wordsAbout =>
+      'različica, licence, pomoč, informacije';
 }

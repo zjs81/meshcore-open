@@ -10171,4 +10171,110 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get pathTrace_notAvailableHint =>
       'Можливо, один із вузлів маршруту поза зоною дії або вимкнений.';
+
+  @override
+  String get settingsSearch_hint => 'Пошук у налаштуваннях';
+
+  @override
+  String get settingsSearch_noResults => 'Відповідних налаштувань немає';
+
+  @override
+  String get settingsSearch_wordsNodeName =>
+      'моє ім\'я, нік, нікнейм, перейменувати, позивний';
+
+  @override
+  String get settingsSearch_wordsRadio =>
+      'LoRa, частота, дальність, пресет, діапазон';
+
+  @override
+  String get settingsSearch_wordsTxPower =>
+      'сила сигналу, дальність, передавач, слабкий сигнал, підсилення';
+
+  @override
+  String get settingsSearch_wordsLocation =>
+      'місцезнаходження, GPS, координати, де я, локація';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      'поділитися місцезнаходженням, приховати локацію, відстеження, приватність, позиція';
+
+  @override
+  String get settingsSearch_wordsTelemetry =>
+      'датчики, температура, батарея, заряд, вологість';
+
+  @override
+  String get settingsSearch_wordsAutoAdd =>
+      'додавати людей, нові контакти, автоматично, друзі, зберігати співрозмовників';
+
+  @override
+  String get settingsSearch_wordsTheme =>
+      'темний режим, темна тема, нічний режим, світла тема, вигляд';
+
+  @override
+  String get settingsSearch_wordsColorTheme =>
+      'кольори, колір, стиль, фон, вигляд';
+
+  @override
+  String get settingsSearch_wordsTextSize =>
+      'шрифт, більший текст, великі літери, збільшити, масштаб';
+
+  @override
+  String get settingsSearch_wordsLanguage =>
+      'змінити мову, українська, англійська, поміняти мову';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'оповіщення, звуки, без звуку, вимкнути звук, сигнали';
+
+  @override
+  String get settingsSearch_wordsImages =>
+      'картинки, фото, фотографії, камера, знімки';
+
+  @override
+  String get settingsSearch_wordsBattery =>
+      'відсоток батареї, неправильний заряд, рівень заряду, акумулятор, зарядка';
+
+  @override
+  String get settingsSearch_wordsUnits =>
+      'кілометри, милі, відстань, метри, фути';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      'завантажити карту, зберегти карту, без інтернету, скачати карту';
+
+  @override
+  String get settingsSearch_wordsMapType =>
+      'супутник, стиль карти, тип карти, топографічна, рельєф';
+
+  @override
+  String get settingsSearch_wordsFilter =>
+      'спам, блокувати, приховати повідомлення, сміття, стоп-слова';
+
+  @override
+  String get settingsSearch_wordsTranslation =>
+      'перекласти повідомлення, іноземна мова, перекладач, англійська';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'зберегти дані, перенесення, новий телефон, імпорт, експорт';
+
+  @override
+  String get settingsSearch_wordsReboot =>
+      'перезапуск, скидання, зависло, не відповідає, ребут';
+
+  @override
+  String get settingsSearch_wordsDelete =>
+      'прибрати, очистити, стерти, скинути, видалення';
+
+  @override
+  String get settingsSearch_wordsClock =>
+      'годинник, неправильний час, дата, встановити час';
+
+  @override
+  String get settingsSearch_wordsLogs =>
+      'повідомити про проблему, несправності, діагностика, помилки, логи';
+
+  @override
+  String get settingsSearch_wordsAbout =>
+      'версія, ліцензії, довідка, допомога, інформація';
 }

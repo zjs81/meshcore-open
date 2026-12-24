@@ -48,6 +48,7 @@ For Linux, use `nix develop`; see [Linux with Nix](README.md#linux-with-nix) for
 | Image models/inference and GRP_DATA chunks | `lib/services/image_codec_service.dart`, `lib/services/image_chunk_transport.dart` |
 | Image reassembly and file persistence | `lib/services/received_image_store.dart`, `lib/services/received_image_blob_store_io.dart` |
 | Material themes | `lib/theme/mesh_theme.dart` |
+| Settings search (index of every setting, scroll to a row) | `lib/settings_search/` |
 | Screens and reusable UI | `lib/screens/`, `lib/widgets/` |
 | Localization | `lib/l10n/` (19 locales) |
 

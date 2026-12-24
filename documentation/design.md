@@ -317,6 +317,8 @@ Text search goes through `lib/utils/fuzzy_search.dart`. It lowercases, strips ac
 
 Contact, repeater, room and user search use `lib/utils/contact_search.dart` on top of that helper. Sort with `compareContactQueryRank`. A public-key / hop-hash prefix ranks last, and only when the name does not match; a hex-looking query (`0x6060`, at least two hex digits) does not use subsequence or typo matches. Use `rankLabeledKeyQuery` for a label that is not itself a contact, such as "my contact" on the share sheet. Do not filter with a separate name `contains`.
 
+Settings search (`lib/settings_search/`) has its own order on the same helper: title, hidden everyday words (`settingsSearch_words…` strings), description, section, and misspellings only when nothing else matches. When you add, rename or remove a settings row, update `settings_search_index.dart`; `test/settings_search/` fails until they agree. `SettingsRowFinder` scrolls to a row by its title and outlines it.
+
 That is the Contacts list and its group member picker, Discovery, Map node search ("Search node name or ID"), Map "send to contact", Share contact, the repeater ACL picker, and the Build Path repeater and room list. The same helper, stopping at a contiguous substring so a short query stays quiet, filters channel names, chat and bookmark message search, filtered-message search, message-filter rules, repeater CLI command help, and the translation language pickers. The path-trace hex field is parsed as hops, not searched. The map key-prefix setting is a filter, not a ranked search.
 
 ## 8. App bars

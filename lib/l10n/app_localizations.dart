@@ -16687,6 +16687,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A node on the route may be out of range or switched off.'**
   String get pathTrace_notAvailableHint;
+
+  /// No description provided for @settingsSearch_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search settings'**
+  String get settingsSearch_hint;
+
+  /// No description provided for @settingsSearch_noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching settings'**
+  String get settingsSearch_noResults;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Node Name; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'my name, username, nickname, rename'**
+  String get settingsSearch_wordsNodeName;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Radio Settings; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'LoRa, preset, range'**
+  String get settingsSearch_wordsRadio;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting TX Power; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'transmit power, signal strength, range'**
+  String get settingsSearch_wordsTxPower;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Location; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'position, GPS, coordinates, where I am'**
+  String get settingsSearch_wordsLocation;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Advert Location; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'share my location, hide my location, position, tracking'**
+  String get settingsSearch_wordsShareLocation;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Telemetry; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'sensors, temperature, battery'**
+  String get settingsSearch_wordsTelemetry;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Auto-add contacts; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'add people automatically, new contacts'**
+  String get settingsSearch_wordsAutoAdd;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Theme; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'dark mode, night mode, light mode, appearance'**
+  String get settingsSearch_wordsTheme;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Color theme; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'colors, style, background'**
+  String get settingsSearch_wordsColorTheme;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Chat text size; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'font size, bigger text, larger letters, zoom'**
+  String get settingsSearch_wordsTextSize;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Language; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'change language, English'**
+  String get settingsSearch_wordsLanguage;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Enable Notifications; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'alerts, sounds, mute, silence'**
+  String get settingsSearch_wordsNotifications;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Enable image messages; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'pictures, photos, camera'**
+  String get settingsSearch_wordsImages;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Battery Chemistry; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'battery percentage, wrong battery level, charge'**
+  String get settingsSearch_wordsBattery;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Units; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'kilometers, miles, distance, meters, feet'**
+  String get settingsSearch_wordsUnits;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Offline Map Cache; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'download map, save map, no internet'**
+  String get settingsSearch_wordsOfflineMap;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting map tile source; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'satellite, map style, map type, topographic'**
+  String get settingsSearch_wordsMapType;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Message Filter; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'spam, block, hide messages, junk, mute words'**
+  String get settingsSearch_wordsFilter;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Translation; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'translate messages, foreign language'**
+  String get settingsSearch_wordsTranslation;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Create Backup and Restore Backup; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'save my data, transfer, new phone, import, export'**
+  String get settingsSearch_wordsBackup;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Reboot Device; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'restart, reset, frozen, not responding'**
+  String get settingsSearch_wordsReboot;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Delete All Contacts / Paths; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'remove, clear, erase, reset'**
+  String get settingsSearch_wordsDelete;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Sync Time; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'clock, wrong time, date'**
+  String get settingsSearch_wordsClock;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting debug logs; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'report a problem, troubleshooting, diagnostics, errors'**
+  String get settingsSearch_wordsLogs;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting About the App; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'app version, licenses, help'**
+  String get settingsSearch_wordsAbout;
 }
 
 class _AppLocalizationsDelegate

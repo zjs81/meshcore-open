@@ -10065,4 +10065,109 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get pathTrace_notAvailableHint =>
       'Een knooppunt op de route is mogelijk buiten bereik of uitgeschakeld.';
+
+  @override
+  String get settingsSearch_hint => 'Instellingen zoeken';
+
+  @override
+  String get settingsSearch_noResults => 'Geen overeenkomende instellingen';
+
+  @override
+  String get settingsSearch_wordsNodeName =>
+      'mijn naam, gebruikersnaam, bijnaam, hernoemen, naam wijzigen';
+
+  @override
+  String get settingsSearch_wordsRadio =>
+      'LoRa, frequentie, bereik, voorinstelling, band';
+
+  @override
+  String get settingsSearch_wordsTxPower =>
+      'zendvermogen, signaalsterkte, bereik, zender';
+
+  @override
+  String get settingsSearch_wordsLocation =>
+      'positie, GPS, coördinaten, waar ik ben, plek';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      'mijn locatie delen, mijn locatie verbergen, positie, volgen, tracking';
+
+  @override
+  String get settingsSearch_wordsTelemetry =>
+      'sensoren, temperatuur, batterij, accu, metingen';
+
+  @override
+  String get settingsSearch_wordsAutoAdd =>
+      'mensen toevoegen, nieuwe contacten, personen opslaan, automatisch accepteren';
+
+  @override
+  String get settingsSearch_wordsTheme =>
+      'donkere modus, nachtmodus, lichte modus, uiterlijk, weergave';
+
+  @override
+  String get settingsSearch_wordsColorTheme =>
+      'kleuren, kleur, stijl, achtergrond';
+
+  @override
+  String get settingsSearch_wordsTextSize =>
+      'lettergrootte, grotere tekst, grote letters, vergroten, zoom';
+
+  @override
+  String get settingsSearch_wordsLanguage =>
+      'taal wijzigen, Nederlands, Engels, spraak';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'meldingen, geluiden, geluid, dempen, stil';
+
+  @override
+  String get settingsSearch_wordsImages =>
+      'foto\'s, foto, plaatjes, afbeelding, camera';
+
+  @override
+  String get settingsSearch_wordsBattery =>
+      'batterijpercentage, verkeerd batterijniveau, lading, opladen, accu';
+
+  @override
+  String get settingsSearch_wordsUnits =>
+      'kilometers, mijlen, afstand, meters, voet';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      'kaart downloaden, kaart opslaan, geen internet, zonder bereik';
+
+  @override
+  String get settingsSearch_wordsMapType =>
+      'satelliet, kaartstijl, kaarttype, topografisch, terrein';
+
+  @override
+  String get settingsSearch_wordsFilter =>
+      'spam, blokkeren, berichten verbergen, rommel, reclame, woorden dempen';
+
+  @override
+  String get settingsSearch_wordsTranslation =>
+      'vertalen, vertaler, vreemde taal, berichten vertalen';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'gegevens opslaan, overzetten, nieuwe telefoon, importeren, exporteren, reservekopie';
+
+  @override
+  String get settingsSearch_wordsReboot =>
+      'herstarten, resetten, vastgelopen, bevroren, reageert niet';
+
+  @override
+  String get settingsSearch_wordsDelete =>
+      'verwijderen, wissen, leegmaken, opschonen, resetten';
+
+  @override
+  String get settingsSearch_wordsClock =>
+      'klok, verkeerde tijd, datum, klok gelijkzetten';
+
+  @override
+  String get settingsSearch_wordsLogs =>
+      'probleem melden, problemen oplossen, diagnose, fouten, bug';
+
+  @override
+  String get settingsSearch_wordsAbout => 'appversie, licenties, hulp, info';
 }
