@@ -358,6 +358,43 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('a row above where the list was scrolled to is shown', (
+    tester,
+  ) async {
+    final harness = await _Harness.create(tester);
+    tester.view.physicalSize = const Size(412, 500);
+    await tester.pumpWidget(harness.app(const SettingsScreen()));
+    final list = tester.state<ScrollableState>(
+      find
+          .descendant(
+            of: find.byType(ListView),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    // Extents are estimates until the last row is built.
+    for (var i = 0; i < 5; i++) {
+      list.position.jumpTo(list.position.maxScrollExtent);
+      await tester.pump();
+    }
+    expect(find.text(_l10n.settings_syncTime), findsNothing);
+    await tester.enterText(_field, _l10n.settings_syncTime);
+    await tester.pump();
+    await tester.tap(
+      find.widgetWithText(MeshNavTile, _l10n.settings_syncTime).first,
+    );
+    await _settle(tester);
+    expect(
+      _titleOf(
+        tester
+            .state<SettingsRowFinderState>(find.byType(SettingsRowFinder))
+            .debugRow!,
+      ),
+      _l10n.settings_syncTime,
+    );
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('offline, a radio setting is listed but disabled', (
     tester,
   ) async {

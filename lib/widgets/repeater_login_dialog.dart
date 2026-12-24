@@ -255,7 +255,8 @@ class _RepeaterLoginDialogState extends State<RepeaterLoginDialog> {
         }
       }
 
-      if (mounted) {
+      // Cancel may have been tapped since the answer came.
+      if (mounted && run == _loginRun) {
         Navigator.pop(context, password);
         Future.microtask(() => widget.onLogin(password, isAdmin));
       }
