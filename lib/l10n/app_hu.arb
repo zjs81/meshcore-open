@@ -4814,5 +4814,9 @@
   "telemetry_visitsNote": "A szaggatott vonal új látogatást jelöl.",
   "telemetry_positions": "{count, plural, =1{1 pozíció} other{{count} pozíció}}",
   "telemetry_chartDescription": "{label}: {count} válasz, {min} és {max} között, legutóbbi {latest}",
-  "backupRestore_telemetryHistory": "Telemetria-előzmények"
+  "backupRestore_telemetryHistory": "Telemetria-előzmények",
+  "tcpSaved_header": "Mentett kapcsolatok",
+  "tcpSaved_editTitle": "Kapcsolat szerkesztése",
+  "tcpSaved_nameLabel": "Név (nem kötelező)",
+  "tcpSaved_removed": "Eltávolítva: {name}"
 }

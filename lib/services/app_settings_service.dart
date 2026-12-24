@@ -8,6 +8,7 @@ import '../models/custom_theme.dart';
 import '../models/send_attempt_plan.dart';
 import '../models/holiday_schedule.dart';
 import '../models/image_codec_support.dart';
+import '../models/tcp_connection.dart';
 import '../models/translation_support.dart';
 
 export '../models/app_settings.dart' show ChannelNotificationMode;
@@ -607,6 +608,33 @@ class AppSettingsService extends ChangeNotifier {
 
   Future<void> setTcpServerPort(int value) async {
     await updateSettings(_settings.copyWith(tcpServerPort: value));
+  }
+
+  Future<void> setSavedTcpConnections(List<TcpConnection> value) async {
+    await updateSettings(_settings.copyWith(savedTcpConnections: value));
+  }
+
+  /// Puts an endpoint that just connected first in the saved list. One that
+  /// was already there keeps its name.
+  Future<void> rememberTcpConnection(String host, int port) async {
+    final used = TcpConnection(host: host, port: port);
+    final saved = _settings.savedTcpConnections;
+    await setSavedTcpConnections([
+      saved.where(used.sameEndpoint).firstOrNull ?? used,
+      ...saved.where((c) => !c.sameEndpoint(used)),
+    ]);
+  }
+
+  /// Puts [edited] in the place of [old]. Another entry with the same
+  /// endpoint goes away.
+  Future<void> updateTcpConnection(
+    TcpConnection old,
+    TcpConnection edited,
+  ) async {
+    await setSavedTcpConnections([
+      for (final c in _settings.savedTcpConnections)
+        if (c.sameEndpoint(old)) edited else if (!c.sameEndpoint(edited)) c,
+    ]);
   }
 
   Future<void> setJumpToOldestUnread(bool value) async {

@@ -11222,4 +11222,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Telemetry History';
+
+  @override
+  String get tcpSaved_header => 'Saved connections';
+
+  @override
+  String get tcpSaved_editTitle => 'Edit connection';
+
+  @override
+  String get tcpSaved_nameLabel => 'Name (optional)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '$name removed';
+  }
 }

@@ -4909,5 +4909,9 @@
   "telemetry_visitsNote": "Una línea discontinua marca una nueva sesión.",
   "telemetry_positions": "{count, plural, =1{1 posición} other{{count} posiciones}}",
   "telemetry_chartDescription": "{label}: {count} respuestas, de {min} a {max}, la última {latest}",
-  "backupRestore_telemetryHistory": "Historial de telemetría"
+  "backupRestore_telemetryHistory": "Historial de telemetría",
+  "tcpSaved_header": "Conexiones guardadas",
+  "tcpSaved_editTitle": "Editar conexión",
+  "tcpSaved_nameLabel": "Nombre (opcional)",
+  "tcpSaved_removed": "Se quitó {name}"
 }

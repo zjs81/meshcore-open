@@ -4024,5 +4024,9 @@
   "telemetry_visitsNote": "Пунктирная линия отмечает новый сеанс.",
   "telemetry_positions": "{count, plural, one{{count} позиция} few{{count} позиции} many{{count} позиций} other{{count} позиции}}",
   "telemetry_chartDescription": "{label}: ответов: {count}, от {min} до {max}, последнее {latest}",
-  "backupRestore_telemetryHistory": "История телеметрии"
+  "backupRestore_telemetryHistory": "История телеметрии",
+  "tcpSaved_header": "Сохранённые подключения",
+  "tcpSaved_editTitle": "Изменить подключение",
+  "tcpSaved_nameLabel": "Имя (необязательно)",
+  "tcpSaved_removed": "Удалено: {name}"
 }

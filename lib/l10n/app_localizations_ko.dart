@@ -10883,4 +10883,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => '텔레메트리 기록';
+
+  @override
+  String get tcpSaved_header => '저장된 연결';
+
+  @override
+  String get tcpSaved_editTitle => '연결 편집';
+
+  @override
+  String get tcpSaved_nameLabel => '이름(선택 사항)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '$name 삭제됨';
+  }
 }

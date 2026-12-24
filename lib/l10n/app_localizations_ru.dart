@@ -11449,4 +11449,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'История телеметрии';
+
+  @override
+  String get tcpSaved_header => 'Сохранённые подключения';
+
+  @override
+  String get tcpSaved_editTitle => 'Изменить подключение';
+
+  @override
+  String get tcpSaved_nameLabel => 'Имя (необязательно)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Удалено: $name';
+  }
 }

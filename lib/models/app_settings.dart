@@ -1,6 +1,7 @@
 import 'custom_theme.dart';
 import 'image_codec_support.dart';
 import 'send_attempt_plan.dart';
+import 'tcp_connection.dart';
 import 'translation_support.dart';
 
 enum UnitSystem { metric, imperial }
@@ -199,6 +200,9 @@ class AppSettings {
   final bool evictDiscoveredContactsEnabled;
   final String tcpServerAddress;
   final int tcpServerPort;
+
+  /// Last used first.
+  final List<TcpConnection> savedTcpConnections;
   final bool jumpToOldestUnread;
   final bool autoFetchRepeaterSettings;
   final bool imageMessagesEnabled;
@@ -354,6 +358,7 @@ class AppSettings {
     this.evictDiscoveredContactsEnabled = true,
     this.tcpServerAddress = '',
     this.tcpServerPort = 0,
+    this.savedTcpConnections = const [],
     this.jumpToOldestUnread = false,
     this.autoFetchRepeaterSettings = false,
     this.networkMapUploadEnabled = false,
@@ -476,6 +481,9 @@ class AppSettings {
       'evict_discovered_contacts_enabled': evictDiscoveredContactsEnabled,
       'tcp_server_address': tcpServerAddress,
       'tcp_server_port': tcpServerPort,
+      'saved_tcp_connections': savedTcpConnections
+          .map((c) => c.toJson())
+          .toList(),
       'jump_to_oldest_unread': jumpToOldestUnread,
       'auto_fetch_repeater_settings': autoFetchRepeaterSettings,
       'network_map_upload_enabled': networkMapUploadEnabled,
@@ -658,6 +666,9 @@ class AppSettings {
           json['evict_discovered_contacts_enabled'] as bool? ?? true,
       tcpServerAddress: json['tcp_server_address'] as String? ?? '',
       tcpServerPort: json['tcp_server_port'] as int? ?? 0,
+      savedTcpConnections: TcpConnection.listFromJson(
+        json['saved_tcp_connections'],
+      ),
       jumpToOldestUnread: json['jump_to_oldest_unread'] as bool? ?? false,
       autoFetchRepeaterSettings:
           json['auto_fetch_repeater_settings'] as bool? ?? false,
@@ -806,6 +817,7 @@ class AppSettings {
     bool? evictDiscoveredContactsEnabled,
     String? tcpServerAddress,
     int? tcpServerPort,
+    List<TcpConnection>? savedTcpConnections,
     bool? jumpToOldestUnread,
     bool? autoFetchRepeaterSettings,
     bool? networkMapUploadEnabled,
@@ -927,6 +939,7 @@ class AppSettings {
           evictDiscoveredContactsEnabled ?? this.evictDiscoveredContactsEnabled,
       tcpServerAddress: tcpServerAddress ?? this.tcpServerAddress,
       tcpServerPort: tcpServerPort ?? this.tcpServerPort,
+      savedTcpConnections: savedTcpConnections ?? this.savedTcpConnections,
       jumpToOldestUnread: jumpToOldestUnread ?? this.jumpToOldestUnread,
       autoFetchRepeaterSettings:
           autoFetchRepeaterSettings ?? this.autoFetchRepeaterSettings,

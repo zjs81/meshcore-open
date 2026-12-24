@@ -130,6 +130,7 @@ Web Bluetooth works in Chrome on Windows, macOS, ChromeOS and Android and in Edg
 - **Endpoint** text field
 - **Port** text field
 - **Connect** button
+- **Saved connections**, once you have connected to a radio over TCP, last used first
 
 ### Key Interactions
 
@@ -141,6 +142,7 @@ Web Bluetooth works in Chrome on Windows, macOS, ChromeOS and Android and in Edg
   - Validation errors are shown under the fields
 - The Connect button shows a spinner and "Connecting..." label while in progress
 - On success, navigates to the Chats screen and saves the endpoint and port to settings
+- Once the radio has answered, the endpoint is also added to **Saved connections**. Tap a row to connect to it. Its ⋮ menu has **Edit** (an optional name, endpoint and port) and **Remove**, which can be undone from the message that follows. The list is the same for all radios and is part of the App Settings in a [backup](settings.md#create-backup)
 - On connection, the status chip shows the active TCP endpoint (e.g., "Connected to 192.168.1.1:5000")
 - Error messages for timeout, unsupported platform, and connection failures
 

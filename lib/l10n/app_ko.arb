@@ -5085,5 +5085,9 @@
   "telemetry_visitsNote": "점선은 새 방문을 표시합니다.",
   "telemetry_positions": "{count, plural, =1{위치 1개} other{위치 {count}개}}",
   "telemetry_chartDescription": "{label}: 응답 {count}개, {min}~{max}, 최근 {latest}",
-  "backupRestore_telemetryHistory": "텔레메트리 기록"
+  "backupRestore_telemetryHistory": "텔레메트리 기록",
+  "tcpSaved_header": "저장된 연결",
+  "tcpSaved_editTitle": "연결 편집",
+  "tcpSaved_nameLabel": "이름(선택 사항)",
+  "tcpSaved_removed": "{name} 삭제됨"
 }

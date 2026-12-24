@@ -4775,5 +4775,9 @@
   "telemetry_visitsNote": "Prerušovaná čiara označuje novú reláciu.",
   "telemetry_positions": "{count, plural, =1{1 poloha} few{{count} polohy} many{{count} polohy} other{{count} polôh}}",
   "telemetry_chartDescription": "{label}: počet odpovedí {count}, od {min} do {max}, posledná {latest}",
-  "backupRestore_telemetryHistory": "História telemetrie"
+  "backupRestore_telemetryHistory": "História telemetrie",
+  "tcpSaved_header": "Uložené pripojenia",
+  "tcpSaved_editTitle": "Upraviť pripojenie",
+  "tcpSaved_nameLabel": "Názov (nepovinný)",
+  "tcpSaved_removed": "Odstránené: {name}"
 }

@@ -4847,5 +4847,9 @@
   "telemetry_visitsNote": "Une ligne pointillée marque une nouvelle session.",
   "telemetry_positions": "{count, plural, =1{1 position} other{{count} positions}}",
   "telemetry_chartDescription": "{label} : {count} réponses, de {min} à {max}, dernière valeur {latest}",
-  "backupRestore_telemetryHistory": "Historique de télémétrie"
+  "backupRestore_telemetryHistory": "Historique de télémétrie",
+  "tcpSaved_header": "Connexions enregistrées",
+  "tcpSaved_editTitle": "Modifier la connexion",
+  "tcpSaved_nameLabel": "Nom (facultatif)",
+  "tcpSaved_removed": "{name} supprimé"
 }

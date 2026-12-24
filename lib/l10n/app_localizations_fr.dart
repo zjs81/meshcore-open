@@ -11394,4 +11394,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Historique de télémétrie';
+
+  @override
+  String get tcpSaved_header => 'Connexions enregistrées';
+
+  @override
+  String get tcpSaved_editTitle => 'Modifier la connexion';
+
+  @override
+  String get tcpSaved_nameLabel => 'Nom (facultatif)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '$name supprimé';
+  }
 }

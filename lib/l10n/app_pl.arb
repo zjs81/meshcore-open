@@ -4984,5 +4984,9 @@
   "telemetry_visitsNote": "Linia przerywana oznacza nową sesję.",
   "telemetry_positions": "{count, plural, =1{1 pozycja} few{{count} pozycje} many{{count} pozycji} other{{count} pozycji}}",
   "telemetry_chartDescription": "{label}: liczba odpowiedzi {count}, od {min} do {max}, ostatnia {latest}",
-  "backupRestore_telemetryHistory": "Historia telemetrii"
+  "backupRestore_telemetryHistory": "Historia telemetrii",
+  "tcpSaved_header": "Zapisane połączenia",
+  "tcpSaved_editTitle": "Edytuj połączenie",
+  "tcpSaved_nameLabel": "Nazwa (opcjonalnie)",
+  "tcpSaved_removed": "Usunięto: {name}"
 }

@@ -6,11 +6,13 @@ import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
+import '../models/tcp_connection.dart';
 import '../services/app_settings_service.dart';
 import '../theme/mesh_theme.dart';
 import '../widgets/mesh_ui.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../utils/main_navigation.dart';
+import '../widgets/tcp_connection_dialog.dart';
 
 class TcpScreen extends StatefulWidget {
   const TcpScreen({super.key});
@@ -169,6 +171,8 @@ class _TcpScreenState extends State<TcpScreen> {
                   ),
                 ),
 
+                _buildSaved(context, enabled: !isButtonDisabled),
+
                 // Last used endpoint
                 if (connector.activeTcpEndpoint != null &&
                     connector.isTcpTransportConnected) ...[
@@ -231,12 +235,126 @@ class _TcpScreenState extends State<TcpScreen> {
     }
 
     _startedConnect = true;
+    final settings = context.read<AppSettingsService>();
     try {
       await _connector.connectTcp(host: host, port: parsedPort);
+      // Returns without an error too when cancelled or replaced by another
+      // connection.
+      if (_connector.isTcpTransportConnected &&
+          _connector.activeTcpEndpoint == '$host:$parsedPort') {
+        await settings.rememberTcpConnection(host, parsedPort);
+      }
     } catch (error) {
       if (!mounted) return;
       _showError(_friendlyErrorMessage(error));
     }
+  }
+
+  Widget _buildSaved(BuildContext context, {required bool enabled}) {
+    final saved = context.select<AppSettingsService, List<TcpConnection>>(
+      (s) => s.settings.savedTcpConnections,
+    );
+    if (saved.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(context.l10n.tcpSaved_header),
+        MeshCard(
+          padding: EdgeInsets.zero,
+          child: Column(
+            children: [
+              for (final (i, connection) in saved.indexed) ...[
+                if (i > 0) const Divider(height: 1, indent: 16),
+                _buildSavedRow(context, connection, enabled: enabled),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSavedRow(
+    BuildContext context,
+    TcpConnection connection, {
+    required bool enabled,
+  }) {
+    final l10n = context.l10n;
+    final named = connection.name.isNotEmpty;
+    return ListTile(
+      contentPadding: const EdgeInsetsDirectional.only(start: 16, end: 4),
+      enabled: enabled,
+      leading: const Icon(Icons.lan_outlined),
+      title: Text(named ? connection.name : connection.endpoint),
+      subtitle: named ? Text(connection.endpoint) : null,
+      onTap: () => _connectSaved(connection),
+      trailing: PopupMenuButton<void>(
+        tooltip: l10n.contacts_moreOptions,
+        icon: const Icon(Icons.more_vert),
+        itemBuilder: (_) => [
+          PopupMenuItem(
+            onTap: () => _editSaved(connection),
+            child: MeshMenuItemRow(
+              icon: Icons.edit_outlined,
+              label: l10n.common_edit,
+            ),
+          ),
+          PopupMenuItem(
+            onTap: () => _removeSaved(connection),
+            child: MeshMenuItemRow(
+              icon: Icons.delete_outline,
+              label: l10n.common_remove,
+              color: Theme.of(context).colorScheme.error,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _connectSaved(TcpConnection connection) {
+    HapticFeedback.lightImpact();
+    // The fields hold what is being connected to, and become the last used
+    // endpoint.
+    _hostController.text = connection.host;
+    _portController.text = '${connection.port}';
+    _connectTcp();
+  }
+
+  Future<void> _editSaved(TcpConnection connection) async {
+    final edited = await showTcpConnectionDialog(context, connection);
+    if (edited == null || !mounted) return;
+    await context.read<AppSettingsService>().updateTcpConnection(
+      connection,
+      edited,
+    );
+  }
+
+  void _removeSaved(TcpConnection connection) {
+    final l10n = context.l10n;
+    final settings = context.read<AppSettingsService>();
+    final index = settings.settings.savedTcpConnections.indexOf(connection);
+    List<TcpConnection> others() => [
+      for (final c in settings.settings.savedTcpConnections)
+        if (!c.sameEndpoint(connection)) c,
+    ];
+    unawaited(settings.setSavedTcpConnections(others()));
+    showDismissibleSnackBar(
+      context,
+      content: Text(
+        l10n.tcpSaved_removed(
+          connection.name.isEmpty ? connection.endpoint : connection.name,
+        ),
+      ),
+      action: SnackBarAction(
+        label: l10n.common_undo,
+        onPressed: () {
+          final list = others();
+          list.insert(index.clamp(0, list.length), connection);
+          settings.setSavedTcpConnections(list);
+        },
+      ),
+    );
   }
 
   void _showError(String message) {

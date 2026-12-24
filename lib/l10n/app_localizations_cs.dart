@@ -11392,4 +11392,18 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Historie telemetrie';
+
+  @override
+  String get tcpSaved_header => 'Uložená připojení';
+
+  @override
+  String get tcpSaved_editTitle => 'Upravit připojení';
+
+  @override
+  String get tcpSaved_nameLabel => 'Název (nepovinný)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Odstraněno: $name';
+  }
 }
