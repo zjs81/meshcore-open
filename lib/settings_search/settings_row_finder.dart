@@ -59,6 +59,13 @@ class SettingsRowFinderState extends State<SettingsRowFinder>
   Future<void> reveal(List<String> titles) async {
     if (!mounted) return;
     final seenAt = <String, double>{};
+    // The list may have been scrolled past the row.
+    final start = _scrollPosition();
+    if (start != null && start.pixels > 0 && _find(titles.first) == null) {
+      start.jumpTo(0);
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted) return;
+    }
     // Long lists build their rows lazily, so step through the page.
     while (true) {
       // Read each time: a page can replace its list while it loads.
