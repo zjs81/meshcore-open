@@ -14,6 +14,7 @@ import '../services/map_tile_cache_service.dart';
 import '../services/notification_service.dart';
 import '../utils/platform_info.dart';
 import '../widgets/adaptive_app_bar_title.dart';
+import '../widgets/chat_text_size_setting.dart';
 import '../widgets/image_codec_models_section.dart';
 import '../widgets/confirm_clear_dialog.dart';
 import '../widgets/cyr2lat_profile_dialog.dart';
@@ -245,6 +246,8 @@ class AppSettingsScreen extends StatelessWidget {
             context,
           ).push(MaterialPageRoute(builder: (_) => const ThemesScreen())),
         ),
+        const Divider(height: 1, indent: 16),
+        const ChatTextSizeSetting(),
         const Divider(height: 1, indent: 16),
         SwitchListTile(
           contentPadding: const EdgeInsets.symmetric(

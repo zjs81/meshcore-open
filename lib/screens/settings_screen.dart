@@ -121,6 +121,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
 
+            // CONTACTS AND PRIVACY section
+            SectionHeader(l10n.settings_contactsAndPrivacy),
+            MeshCard(
+              padding: EdgeInsets.zero,
+              child: _selectConnector(
+                (c) => c.isConnected,
+                _buildContactsPrivacyCardContent,
+              ),
+            ),
+
             // APP SETTINGS
             SectionHeader(l10n.settings_appSettings),
             MeshCard(
@@ -313,18 +323,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
   ) {
     final l10n = context.l10n;
     final connected = connector.isConnected;
+    return MeshNavTile(
+      icon: Icons.location_on_outlined,
+      title: l10n.settings_location,
+      subtitle: connected
+          ? l10n.settings_locationSubtitle
+          : l10n.settings_requiresConnection,
+      onTap: connected
+          ? () => _push(context, const LocationSettingsScreen())
+          : null,
+    );
+  }
+
+  Widget _buildContactsPrivacyCardContent(
+    BuildContext context,
+    MeshCoreConnector connector,
+  ) {
+    final l10n = context.l10n;
+    final connected = connector.isConnected;
     final offline = l10n.settings_requiresConnection;
     return Column(
       children: [
-        MeshNavTile(
-          icon: Icons.location_on_outlined,
-          title: l10n.settings_location,
-          subtitle: connected ? l10n.settings_locationSubtitle : offline,
-          onTap: connected
-              ? () => _push(context, const LocationSettingsScreen())
-              : null,
-        ),
-        const Divider(height: 1, indent: 16),
         MeshNavTile(
           icon: Icons.group_add_outlined,
           title: l10n.settings_contactSettings,

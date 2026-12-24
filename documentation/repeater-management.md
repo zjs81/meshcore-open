@@ -15,10 +15,11 @@ From the Contacts screen:
 ### Login Dialog
 
 - Password field with show/hide toggle. It accepts up to 20 characters so longer passwords from a password manager can be pasted, but MeshCore firmware only uses the first 15 characters of a login password (and stores only 15 when a password is set), so the first 15 must match
-- "Save password" checkbox (persists for future logins). If a saved password exists, it is pre-filled and the checkbox is pre-checked, making login one-tap
+- "Save password" checkbox (persists for future logins). If a saved password exists, it is pre-filled and the checkbox is pre-checked, and the login starts by itself when the dialog opens with a radio connected. It shows "Logging in with your saved password…"; **Cancel** goes back to the form with the password filled in, so you can use another one, and so does a failed login. This happens once each time the dialog opens
 - Saved passwords are stored as plain text in the app's preferences on the device (the browser's local storage on web). They are included in App Settings backups and can be included in the device's own backups
-- Routing mode selector and "Manage Paths" link are available directly in the dialog (configure routing before login)
+- Routing mode selector and "Manage Paths" link are available directly in the dialog under **Advanced** (configure routing before login)
 - Auto-retries up to 5 times on timeout, showing progress ("Attempt 2 of 5"). A wrong password (explicit failure response) stops immediately — only timeouts trigger retries
+- A failed login says which: the password was not accepted, nothing answered, or the login could not be sent. Repeater firmware sends no reply to a wrong password, so "No answer" mentions the password too. It also shows the routing mode and **Manage Paths** right under the message
 - CLI commands to a repeater are matched to their reply by a short prefix. A reply that arrives late for an earlier attempt still completes the command, and no further attempts are sent
 - If clock sync on login is on for this repeater, a `clock sync` command is sent automatically on successful login. The repeater's choice is Default, On, or Off. Default follows **Sync repeater clock on login** in App Settings → Repeaters and Rooms, which is off unless you turn it on
 

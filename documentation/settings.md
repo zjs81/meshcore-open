@@ -14,11 +14,12 @@ The settings screen is a scrollable list of cards:
 1. [Device Info](#device-info)
 2. [Node Settings](#node-settings)
 3. [Location](#location)
-4. [App Settings](#app-settings) (link to sub-screen)
-5. [Actions](#actions)
-6. [Backup & Restore and Export Data](#backup--restore-and-export-data)
-7. [Debug](#debug)
-8. [About](#about)
+4. [Contacts & Privacy](#contacts--privacy)
+5. [App Settings](#app-settings) (link to sub-screen)
+6. [Actions](#actions)
+7. [Backup & Restore and Export Data](#backup--restore-and-export-data)
+8. [Debug](#debug)
+9. [About](#about)
 
 Every entry opens its own page. Settings stored on the radio (Node Name, Radio Settings, Location, Contact Settings, Privacy) are sent only when you tap **Save**, which appears once something changes. Leaving with unsaved changes asks to discard or save. While disconnected, the page stays open with a banner and Save is disabled. A failed save keeps your edits.
 
@@ -103,6 +104,10 @@ The location is shown on the map, used when you share your location, and sent in
 
 **Save** validates all fields, then sends the GPS switch (if changed), the interval and the coordinates.
 
+---
+
+## Contacts & Privacy
+
 ### Contact Settings
 - **Auto-add contacts**: users, repeaters, room servers and sensors. Newly heard nodes of the enabled types are added to the radio's contacts; others can be added later from Discovered Contacts
 - **Contact List Limits**:
@@ -124,9 +129,10 @@ A dedicated sub-screen for app-level preferences (nothing here is sent to the de
 ### Appearance
 - **Theme**: System / Light / Dark, the brightness of the standard MeshCore theme. While a custom, preset, or holiday theme is active, no option is selected; tapping one returns to the standard theme
 - **Color theme**: Opens the Themes screen: the standard MeshCore theme, built-in presets, holiday themes, and your own themes (create, edit, share codes, `.jsonl` import/export). See [Themes](themes.md)
+- **Chat text size**: slider from 80% to 180% with a sample message that changes as you drag. It is the same setting as pinching with two fingers in a chat. **Reset to default size** returns to 100%
 - **Automatic holiday themes** (on by default, toggled on the Themes screen as **Switch automatically**): Shows the Halloween, Thanksgiving, Christmas, or New Year's theme from 17 days before each holiday through the day itself, then restores your own theme. Picking any theme or Light/Dark keeps your choice for the rest of that holiday; turn the toggle off to stop it entirely. See [Automatic holiday themes](themes.md#automatic-holiday-themes)
 - **Holiday message animations** (on by default): Plays a short animation when a holiday greeting arrives in or is sent from an open chat. See [Holiday message animations](themes.md#holiday-message-animations)
-- **Language**: System default or one of 19 languages (English, French, Spanish, German, Polish, Slovenian, Portuguese, Italian, Chinese, Swedish, Dutch, Slovak, Czech, Bulgarian, Russian, Ukrainian, Hungarian, Japanese, Korean). System default uses the first of the system's preferred languages the app supports, or English when it supports none (on iOS and macOS, a device region set to Portugal picks Portuguese (Portugal) instead)
+- **Language**: System default or one of 19 languages, each listed by its own name whatever language the app is in (English, French, Spanish, German, Polish, Slovenian, Portuguese, Italian, Chinese, Swedish, Dutch, Slovak, Czech, Bulgarian, Russian, Ukrainian, Hungarian, Japanese, Korean). System default uses the first of the system's preferred languages the app supports, or English when it supports none (on iOS and macOS, a device region set to Portugal picks Portuguese (Portugal) instead)
 
 ### Notifications
 - **Master enable/disable**: Requests OS permission when enabling. On web it asks the browser; when the browser has blocked the site, the row says to allow notifications in the browser settings instead. A browser without the Notification API or service workers does not show this section. See [Notifications on web](notifications.md#web)

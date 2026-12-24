@@ -11,6 +11,7 @@ import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/screens/app_settings_screen.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
+import 'package:meshcore_open/services/chat_text_scale_service.dart';
 import 'package:meshcore_open/services/network_map/network_map_upload_service.dart';
 import 'package:meshcore_open/services/notification_service.dart';
 import 'package:meshcore_open/services/translation_service.dart';
@@ -63,6 +64,7 @@ Future<void> _pumpAppSettingsScreen(
         ChangeNotifierProvider.value(value: connector),
         ChangeNotifierProvider.value(value: translation),
         ChangeNotifierProvider.value(value: uploads),
+        ChangeNotifierProvider(create: (_) => ChatTextScaleService()),
       ],
       child: MaterialApp(
         theme: MeshTheme.light(),
@@ -485,6 +487,7 @@ void main() {
             ChangeNotifierProvider.value(value: connector),
             ChangeNotifierProvider.value(value: translation),
             ChangeNotifierProvider.value(value: uploads),
+            ChangeNotifierProvider(create: (_) => ChatTextScaleService()),
           ],
           child: MaterialApp(
             theme: MeshTheme.light(),

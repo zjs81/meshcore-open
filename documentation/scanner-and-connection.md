@@ -30,7 +30,7 @@
 
 **Bluetooth-Off Warning Banner** (conditional): Appears when the Bluetooth adapter is off (never on web, where the browser does not report it), showing a `bluetooth_disabled` icon, a warning message, and on Android, an "Enable Bluetooth" button.
 
-**Device List**: When no devices are found, shows a large Bluetooth icon with a prompt: "Searching for MeshCore devices..." while scanning, or "Tap Scan to find MeshCore devices" when idle. When devices are found, shows a scrollable list of `DeviceTile` rows.
+**Device List**: When no devices are found, shows a large Bluetooth icon with a prompt: "Searching for MeshCore devices..." while scanning, or "Tap Scan to find MeshCore devices" when no scan has run or you stopped it. A scan that finishes without a radio shows "No radios found" and what to check: the radio is on and close, it is not connected to another phone or app, and Bluetooth is on and allowed. A scan that fails says so, and names the missing Bluetooth permission when that is the cause. Scan stays available. When devices are found, shows a scrollable list of `DeviceTile` rows.
 
 **Scan Button** (bottom right): Toggles BLE scanning on/off; shows a stop icon when scanning. **Disabled** (greyed out, not tappable) when Bluetooth is off. Leaving the tab stops a scan, so the other tabs can connect straight away. On web, Scan opens the browser's chooser instead (see [Bluetooth on web](#bluetooth-on-web)).
 

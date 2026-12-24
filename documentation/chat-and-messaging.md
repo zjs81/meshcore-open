@@ -37,7 +37,7 @@ The top-right menu has a **Compression: Off**, **SMAZ** or **Cyr2Lat** item for 
 - Bubble width capped at 72% of screen width
 - Hyperlinks rendered as tappable underlined text; inline decimal GPS coordinates are rendered as bold underlined links (see [Inline GPS Coordinates](#inline-gps-coordinates))
 - Message text follows the system font size (Android/iOS accessibility text size); pinch-to-zoom scales on top of it
-- **Pinch-to-zoom**: Two-finger zoom (0.8x–1.8x) and double-tap to reset
+- **Pinch-to-zoom**: Two-finger zoom (0.8x–1.8x) and double-tap to reset; the same size can be set with the **Chat text size** slider in App Settings → Appearance
 - **Jump to bottom**: Floating button appears when scrolled away from the bottom
 - **Lazy loading**: Scrolling to top loads older messages from storage. The newest 200 messages are kept in memory, plus any older pages loaded while the chat is open; up to 1000 per conversation are kept in storage
 - **Reading position**: Near the bottom, the chat follows new messages. Scrolled up, it stays on the messages you are reading while new ones arrive below, such as a room's backlog right after login, and never pulls a scroll in progress back to the bottom

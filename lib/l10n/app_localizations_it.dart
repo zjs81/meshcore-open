@@ -10028,4 +10028,87 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Esegui comandi su questa radio companion';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Contatti e privacy';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Dimensione testo chat: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'Puoi anche pizzicare con due dita in una chat';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'Così appariranno i tuoi messaggi.';
+
+  @override
+  String get appSettings_chatTextSizeReset =>
+      'Ripristina dimensione predefinita';
+
+  @override
+  String get scanner_noRadiosTitle => 'Nessuna radio trovata';
+
+  @override
+  String get scanner_checkRadioOn => 'La radio è accesa e vicina?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'È già collegata a un altro telefono o app? Prima scollegala lì.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Il Bluetooth è attivo e questa app può usarlo?';
+
+  @override
+  String get scanner_scanFailedTitle => 'La scansione non è riuscita';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Spegni e riaccendi il Bluetooth, poi tocca Scansiona.';
+
+  @override
+  String get scanner_notAllowedTitle => 'Questa app non può usare il Bluetooth';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Apri le impostazioni del dispositivo, consenti il Bluetooth a questa app, poi tocca di nuovo Scansiona.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Apri le impostazioni di Android, poi App, questa app e Autorizzazioni. Consenti Dispositivi nelle vicinanze (su Android 11 o precedente, consenti Posizione), poi tocca di nuovo Scansiona.';
+
+  @override
+  String get login_passwordRejected =>
+      'La password non è stata accettata. Controllala e riprova.';
+
+  @override
+  String get login_noAnswer =>
+      'Nessuna risposta. Forse è spento o fuori portata, o la password è sbagliata: con una password errata spesso non arriva risposta. Controlla la password o cambia qui l\'instradamento, poi riprova.';
+
+  @override
+  String get login_notSent =>
+      'Non è stato possibile inviare l\'accesso. Controlla che la radio sia ancora connessa, poi riprova.';
+
+  @override
+  String get login_usingSavedPassword => 'Accesso con la password salvata…';
+
+  @override
+  String get snrIndicator_about =>
+      'Questa icona mostra quanto bene la tua radio sente i ripetitori vicini. Più tacche significano un segnale più forte.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'La tua radio non ha ancora sentito direttamente un ripetitore. Quando succede, il segnale appare qui e puoi toccarlo per vedere l\'elenco.';
+
+  @override
+  String get radioStats_dotHint =>
+      'Il punto nella barra in alto lampeggia mentre la radio trasmette o riceve.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Un nodo del percorso potrebbe essere fuori portata o spento.';
 }

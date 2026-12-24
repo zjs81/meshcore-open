@@ -9584,4 +9584,79 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settings_companionCliSubtitle => 'このコンパニオン無線機でコマンドを実行します';
+
+  @override
+  String get settings_contactsAndPrivacy => '連絡先とプライバシー';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'チャットの文字サイズ: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle => 'チャット画面で2本指でピンチしても変えられます';
+
+  @override
+  String get appSettings_chatTextSizeSample => 'メッセージはこのように表示されます。';
+
+  @override
+  String get appSettings_chatTextSizeReset => '標準のサイズに戻す';
+
+  @override
+  String get scanner_noRadiosTitle => '無線機が見つかりません';
+
+  @override
+  String get scanner_checkRadioOn => '無線機の電源は入っていて、近くにありますか？';
+
+  @override
+  String get scanner_checkNotInUse => '別の電話やアプリに接続されていませんか？先にそちらで切断してください。';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Bluetooth はオンで、このアプリの使用は許可されていますか？';
+
+  @override
+  String get scanner_scanFailedTitle => 'スキャンできませんでした';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Bluetooth をいったんオフにしてからオンにし、「スキャン」をタップしてください。';
+
+  @override
+  String get scanner_notAllowedTitle => 'このアプリは Bluetooth の使用を許可されていません';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      '端末の設定を開き、このアプリに Bluetooth を許可してから、もう一度「スキャン」をタップしてください。';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Android の設定を開き、「アプリ」→このアプリ→「権限」の順に進みます。「付近のデバイス」を許可し（Android 11 以前は「位置情報」を許可）、もう一度「スキャン」をタップしてください。';
+
+  @override
+  String get login_passwordRejected => 'パスワードが受け付けられませんでした。確認してもう一度お試しください。';
+
+  @override
+  String get login_noAnswer =>
+      '応答がありません。電源が切れているか圏外、またはパスワードが違う可能性があります（違うと応答がないことがよくあります）。パスワードを確認するか、ここで経路設定を変えてもう一度お試しください。';
+
+  @override
+  String get login_notSent => 'ログインを送信できませんでした。無線機が接続されたままか確認して、もう一度お試しください。';
+
+  @override
+  String get login_usingSavedPassword => '保存したパスワードでログインしています…';
+
+  @override
+  String get snrIndicator_about =>
+      'このアイコンは、無線機が近くのリピータをどれだけよく受信できるかを示します。バーが多いほど信号が強いです。';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      '無線機はまだリピータを直接受信していません。受信すると、ここに信号が表示され、タップして一覧を見られます。';
+
+  @override
+  String get radioStats_dotHint => '上部バーの点は、無線機が送受信している間、点滅します。';
+
+  @override
+  String get pathTrace_notAvailableHint => '経路上のノードが通信圏外か、電源が切れている可能性があります。';
 }

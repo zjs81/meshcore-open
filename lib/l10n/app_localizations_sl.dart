@@ -10030,4 +10030,87 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get settings_companionCliSubtitle => 'Zaganjanje ukazov na tem radiu';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Stiki in zasebnost';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Velikost besedila v klepetu: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'V klepetu lahko velikost spremenite tudi z dvema prstoma';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'Tako bodo videti vaša sporočila.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Ponastavi na privzeto velikost';
+
+  @override
+  String get scanner_noRadiosTitle => 'Ni najdenih radiev';
+
+  @override
+  String get scanner_checkRadioOn => 'Je radio vklopljen in v bližini?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Je že povezan z drugim telefonom ali aplikacijo? Najprej ga tam odklopite.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Je Bluetooth vklopljen in ga ta aplikacija sme uporabljati?';
+
+  @override
+  String get scanner_scanFailedTitle => 'Iskanje ni uspelo';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Izklopite in znova vklopite Bluetooth, nato tapnite Skeniraj.';
+
+  @override
+  String get scanner_notAllowedTitle =>
+      'Ta aplikacija ne sme uporabljati Bluetootha';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Odprite nastavitve naprave, dovolite Bluetooth tej aplikaciji in znova tapnite Skeniraj.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Odprite nastavitve Androida, nato Aplikacije, to aplikacijo in Dovoljenja. Dovolite Naprave v bližini (v Androidu 11 ali starejšem dovolite Lokacijo) in znova tapnite Skeniraj.';
+
+  @override
+  String get login_passwordRejected =>
+      'Geslo ni bilo sprejeto. Preverite ga in poskusite znova.';
+
+  @override
+  String get login_noAnswer =>
+      'Ni odgovora. Naprava je morda izklopljena ali zunaj dosega, lahko pa je geslo napačno: na napačno geslo pogosto ni odgovora. Preverite geslo ali tukaj spremenite usmerjanje in poskusite znova.';
+
+  @override
+  String get login_notSent =>
+      'Prijave ni bilo mogoče poslati. Preverite, da je radio še povezan, in poskusite znova.';
+
+  @override
+  String get login_usingSavedPassword => 'Prijava s shranjenim geslom…';
+
+  @override
+  String get snrIndicator_about =>
+      'Ta ikona kaže, kako dobro vaš radio sliši bližnje repetitorje. Več črtic pomeni močnejši signal.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Vaš radio še ni neposredno slišal nobenega repetitorja. Ko ga bo, se bo tu pokazal signal, s tapom nanj pa boste videli seznam.';
+
+  @override
+  String get radioStats_dotHint =>
+      'Pika v zgornji vrstici utripa, ko radio oddaja ali sprejema.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Katero od vozlišč na poti je morda izven dosega ali izklopljeno.';
 }

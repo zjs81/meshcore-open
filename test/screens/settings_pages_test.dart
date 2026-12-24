@@ -478,6 +478,27 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('Contact and privacy rows have their own section', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final connector = await _connectedConnector(tester);
+    await tester.pumpWidget(_app(connector, const SettingsScreen()));
+    await tester.pump();
+
+    double top(Finder finder) => tester.getTopLeft(finder).dy;
+    Finder row(String title) => find.widgetWithText(MeshNavTile, title);
+    final header = top(
+      find.text(_l10n.settings_contactsAndPrivacy.toUpperCase()),
+    );
+    expect(top(row(_l10n.settings_location)), lessThan(header));
+    expect(top(row(_l10n.settings_contactSettings)), greaterThan(header));
+    expect(top(row(_l10n.settings_privacy)), greaterThan(header));
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('Reboot and Delete All Paths use theme colours and confirm', (
     tester,
   ) async {
