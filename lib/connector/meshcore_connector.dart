@@ -14,6 +14,7 @@ import '../models/channel.dart';
 import '../models/channel_message.dart';
 import '../models/chat_compression_mode.dart';
 import '../models/bookmarked_message.dart';
+import '../models/mesh_event.dart';
 import '../models/companion_radio_stats.dart';
 import '../models/contact.dart';
 import '../models/message_filter.dart';
@@ -36,11 +37,12 @@ import '../services/image_chunk_transport.dart'
         ImageChunkHeader,
         ImageChunkOutcome,
         ImageChunkTransport,
+        ParsedChannelData,
         buildSendChannelDataFrame,
         dataTypeAeicImage,
         kImageReassemblyTtl,
+        kMaxChannelDataPayload,
         outPathUnknown,
-        ParsedChannelData,
         parseChannelDataFrame,
         parseImageChunkHeader,
         respCodeChannelDataRecv,
@@ -334,6 +336,10 @@ class MeshCoreConnector extends ChangeNotifier {
 
   final StreamController<Uint8List> _receivedFramesController =
       StreamController<Uint8List>.broadcast();
+
+  /// Live traffic for consumers outside the chat UI, such as bridges.
+  final StreamController<MeshEvent> _meshEventController =
+      StreamController<MeshEvent>.broadcast();
 
   Uint8List? _selfPublicKey;
   String? _selfName;
@@ -784,6 +790,11 @@ class MeshCoreConnector extends ChangeNotifier {
   /// slot map was read or restored).
   bool get channelMapConfirmed => _channelMapConfirmed;
   Stream<Uint8List> get receivedFrames => _receivedFramesController.stream;
+
+  /// Every live mesh event (channel text, channel data of any `dataType`,
+  /// direct messages and adverts) as one stream. Own sends are included and
+  /// flagged `outgoing`.
+  Stream<MeshEvent> get meshEvents => _meshEventController.stream;
   Uint8List? get selfPublicKey => _selfPublicKey;
   String get selfPublicKeyHex => pubKeyToHex(_selfPublicKey ?? Uint8List(0));
 
@@ -5555,6 +5566,7 @@ class MeshCoreConnector extends ChangeNotifier {
         isSmazCompressed: prepared.isSmazCompressed,
       );
       _addMessage(contact.publicKeyHex, message); // recipient as "sender"
+      _emitDirectTextEvent(message);
       notifyListeners();
       await sendFrame(buildSendTextMsgFrame(contact.publicKey, prepared.text));
     }
@@ -6018,6 +6030,7 @@ class MeshCoreConnector extends ChangeNotifier {
       isSmazCompressed: prepared.isSmazCompressed,
     );
     _addChannelMessage(channel.index, message);
+    _emitChannelTextEvent(message);
     _pendingChannelSentQueue.add(message.messageId);
     notifyListeners();
 
@@ -6228,17 +6241,30 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   /// Sends one application [payload] as a GRP_DATA packet on [channelIndex]
-  /// with the given [dataType], flooded on the channel's region scope.
+  /// with the given [dataType], flooded on the channel's region scope or on
+  /// [region] when given (for this datagram only).
   ///
-  /// Like [sendImageChunks] the command ACK only means the radio queued the
-  /// packet; GRP_DATA is never acknowledged end to end. Returns false when the
-  /// transport is unavailable; throws like [_sendFrameAndWaitForCommandAck].
+  /// This is the general form of [sendImageChunks]: [dataType] selects the
+  /// application namespace and [payload] is opaque to the radio. Like
+  /// [sendImageChunks] the command ACK only means the radio queued the packet;
+  /// GRP_DATA is never acknowledged end to end. A sent datagram is emitted on
+  /// [meshEvents] flagged `outgoing`.
+  ///
+  /// Returns false when the transport is unavailable (disconnected, firmware
+  /// too old), the payload is empty or larger than [kMaxChannelDataPayload],
+  /// or [dataType] is outside 1..0xFFFF. Throws like
+  /// [_sendFrameAndWaitForCommandAck].
   Future<bool> sendChannelData({
     required int channelIndex,
     required int dataType,
     required Uint8List payload,
+    String? region,
   }) async {
     if (!supportsChannelData) return false;
+    if (payload.isEmpty || payload.length > kMaxChannelDataPayload) {
+      return false;
+    }
+    if (dataType <= 0 || dataType > 0xFFFF) return false;
     var sent = false;
     await _runScopedChannelSend(() async {
       if (!isConnected) return;
@@ -6252,8 +6278,19 @@ class MeshCoreConnector extends ChangeNotifier {
         ),
       );
       sent = true;
-    }, region: _channelSendScope(channelIndex));
-    return sent;
+    }, region: region ?? _channelSendScope(channelIndex));
+    if (!sent) return false;
+    _emitChannelData(
+      ParsedChannelData(
+        snrRaw: 0,
+        channelIndex: channelIndex,
+        pathLenByte: outPathUnknown,
+        dataType: dataType,
+        payload: payload,
+      ),
+      outgoing: true,
+    );
+    return true;
   }
 
   /// Sends one MCOimg application payload as a single GRP_DATA packet on
@@ -6443,6 +6480,70 @@ class MeshCoreConnector extends ChangeNotifier {
       _imageRepairsInFlight.remove(key);
       notifyListeners();
     }
+  }
+
+  void _emitMeshEvent(MeshEvent event) {
+    if (!_meshEventController.isClosed) _meshEventController.add(event);
+  }
+
+  void _emitChannelTextEvent(ChannelMessage message) {
+    final index = message.channelIndex;
+    if (index == null) return;
+    _emitMeshEvent(
+      ChannelTextEvent(
+        channelIndex: index,
+        channelName: _channelNameForIndex(index),
+        senderName: message.senderName,
+        senderKeyHex: message.senderKey == null
+            ? null
+            : pubKeyToHex(message.senderKey!),
+        text: message.text,
+        sentAt: message.timestamp,
+        messageId: message.messageId,
+        outgoing: message.isOutgoing,
+        receivedAt: DateTime.now(),
+      ),
+    );
+  }
+
+  void _emitDirectTextEvent(Message message) {
+    final keyHex = pubKeyToHex(message.senderKey);
+    _emitMeshEvent(
+      DirectTextEvent(
+        pubkeyHex: keyHex,
+        name: getContactByPubKeyHex(keyHex)?.name,
+        text: message.text,
+        sentAt: message.timestamp,
+        messageId: message.messageId,
+        outgoing: message.isOutgoing,
+        receivedAt: DateTime.now(),
+      ),
+    );
+  }
+
+  void _emitChannelData(ParsedChannelData parsed, {required bool outgoing}) {
+    _emitMeshEvent(
+      ChannelDataEvent(
+        channelIndex: parsed.channelIndex,
+        channelName: _channelNameForIndex(parsed.channelIndex),
+        dataType: parsed.dataType,
+        payload: parsed.payload,
+        snrRaw: parsed.snrRaw,
+        hops: outgoing ? null : parsed.hopCount,
+        outgoing: outgoing,
+        receivedAt: DateTime.now(),
+      ),
+    );
+  }
+
+  String _channelNameForIndex(int index) {
+    for (final channel in _channels) {
+      if (channel.index == index) return channel.name;
+    }
+    for (final channel in _cachedChannels) {
+      if (channel.index == index) return channel.name;
+    }
+    return '';
   }
 
   Future<void> _runScopedChannelSend(
@@ -7673,9 +7774,10 @@ class MeshCoreConnector extends ChangeNotifier {
           _handleQueuedMessageReceived();
         }
         // Advance the sync state machine ALWAYS (above). Dispatch is
-        // type-specific inside _handleIncomingChannelData: MCOimg is decoded
-        // whenever it arrives; AEIC keeps its own imageMessagesEnabled gate so a
-        // user who never enabled AEIC image messages does not receive them.
+        // type-specific inside _handleIncomingChannelData: every frame is
+        // emitted on meshEvents, MCOimg is decoded whenever it arrives, and
+        // AEIC keeps its own imageMessagesEnabled gate so a user who never
+        // enabled AEIC image messages does not receive them.
         _handleIncomingChannelData(frame);
         break;
       case respCodeSent:
@@ -8348,6 +8450,15 @@ class MeshCoreConnector extends ChangeNotifier {
       return;
     }
     _handleDiscovery(contact, frame);
+    _emitMeshEvent(
+      AdvertEvent(
+        pubkeyHex: contact.publicKeyHex,
+        name: contact.name,
+        type: contact.type,
+        lastSeen: contact.lastSeen,
+        receivedAt: DateTime.now(),
+      ),
+    );
     notifyListeners();
   }
 
@@ -8747,6 +8858,7 @@ class MeshCoreConnector extends ChangeNotifier {
         }
       }
       _addMessage(message.senderKeyHex, message);
+      _emitDirectTextEvent(message);
       _maybeIncrementContactUnread(message);
       notifyListeners();
 
@@ -9173,17 +9285,18 @@ class MeshCoreConnector extends ChangeNotifier {
     ).hasMatch(text);
   }
 
-  /// Handles RESP_CODE_CHANNEL_DATA_RECV (GRP_DATA). The frame is parsed once
-  /// and dispatched by application data type: MCOimg `0x0120` is handled
-  /// whenever the envelope decodes, independent of the AEIC model; AEIC
-  /// `0xAE1C` keeps its existing `imageMessagesEnabled` gate; anything else is
-  /// ignored without disturbing other behaviour.
+  /// Handles RESP_CODE_CHANNEL_DATA_RECV (GRP_DATA). The frame is parsed once,
+  /// emitted on [meshEvents] whatever its data type, and then dispatched by
+  /// application data type: MCOimg `0x0120` is handled whenever the envelope
+  /// decodes, independent of the AEIC model; AEIC `0xAE1C` keeps its existing
+  /// `imageMessagesEnabled` gate; anything else goes no further.
   void _handleIncomingChannelData(Uint8List frame) {
     // Anchor the post-RX backoff for our own next channel send, exactly as
     // _handleIncomingChannelMessage does.
     _lastChannelMsgRxTime = DateTime.now();
     final parsed = parseChannelDataFrame(frame);
     if (parsed == null) return;
+    _emitChannelData(parsed, outgoing: false);
     if (isMcoimgChannelDataType(parsed.dataType)) {
       _handleIncomingMcoimgChannelData(parsed);
       return;
@@ -9299,8 +9412,9 @@ class MeshCoreConnector extends ChangeNotifier {
       final message = _withFilterOf(incoming, stored);
       _recordCleanChannelMessage(message, isNew: isNew);
       // Filtered messages are stored but never count as unread, notify or
-      // get auto-translated.
+      // get auto-translated or reach event listeners.
       if (!message.isFiltered) {
+        if (isNew) _emitChannelTextEvent(message);
         _maybeIncrementChannelUnread(message, isNew: isNew);
       }
       notifyListeners();
@@ -9415,9 +9529,10 @@ class MeshCoreConnector extends ChangeNotifier {
           final isNew = stored != null;
           final message = _withFilterOf(incoming, stored);
           _recordCleanChannelMessage(message, isNew: isNew);
-          // Filtered messages are stored but never count as unread, notify
-          // or get auto-translated.
+          // Filtered messages are stored but never count as unread, notify,
+          // get auto-translated or reach event listeners.
           if (!message.isFiltered) {
+            if (isNew) _emitChannelTextEvent(message);
             _maybeIncrementChannelUnread(message, isNew: isNew);
           }
           notifyListeners();
@@ -10890,6 +11005,7 @@ class MeshCoreConnector extends ChangeNotifier {
   void dispose() {
     _messageFilterService?.removeListener(_onMessageFilterChanged);
     _disposed = true;
+    _meshEventController.close();
     _appSettingsService?.removeListener(_onAppSettingsChanged);
     _scanSubscription?.cancel();
     _isScanningSubscription?.cancel();
