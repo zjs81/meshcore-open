@@ -5,12 +5,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:meshcore_open/chats/chats_screen.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/models/channel.dart';
 import 'package:meshcore_open/models/channel_message.dart';
 import 'package:meshcore_open/models/contact.dart';
+import 'package:meshcore_open/models/message.dart';
 import 'package:meshcore_open/screens/channels_screen.dart';
 import 'package:meshcore_open/screens/contacts_screen.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
@@ -34,6 +36,7 @@ class _Connector extends MeshCoreConnector {
   List<Channel> slots = [];
   final Map<String, int> unread = {};
   final Map<int, ChannelMessage> latest = {};
+  final Map<String, List<Message>> direct = {};
 
   @override
   List<Contact> get contacts => List.unmodifiable(nodes);
@@ -51,6 +54,10 @@ class _Connector extends MeshCoreConnector {
   @override
   ChannelMessage? latestVisibleChannelMessage(Channel channel) =>
       latest[channel.index];
+
+  @override
+  List<Message> getMessages(Contact contact) =>
+      direct[contact.publicKeyHex] ?? const [];
 
   @override
   Future<void> getChannels({int? maxChannels, bool force = false}) async {}
@@ -265,12 +272,13 @@ void main() {
     final changeTiles = counter['_ContactTile'];
     expect(find.text('42'), findsOneWidget);
 
-    // So does a replaced contact.
+    // So does a replaced contact (this name keeps its place in the order).
+    final renamed = '${visible.first.name} renamed';
     final renamedAt = connector.nodes.indexOf(visible.first);
     connector.nodes = List.of(connector.nodes)
-      ..[renamedAt] = visible.first.copyWith(name: 'Renamed node');
+      ..[renamedAt] = visible.first.copyWith(name: renamed);
     await notifyAndSettle(tester);
-    expect(find.text('Renamed node'), findsOneWidget);
+    expect(find.text(renamed), findsOneWidget);
 
     // ignore: avoid_print
     print(
@@ -293,6 +301,69 @@ void main() {
     expect(notifyTiles, 0);
     expect(changeTiles, 1);
 
+    await close(tester);
+  });
+
+  testWidgets('chats list: a notify rebuilds only the rows that changed', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    connector.nodes = [
+      for (var i = 0; i < _contactCount; i++) _contact(i, now),
+    ];
+    Message message(Contact contact, String text, DateTime at) => Message(
+      senderKey: contact.publicKey,
+      text: text,
+      timestamp: at,
+      isOutgoing: false,
+    );
+    for (final (i, contact) in connector.nodes.take(100).indexed) {
+      connector.direct[contact.publicKeyHex] = [
+        message(contact, 'Hello $i', now.subtract(Duration(hours: 2 + i))),
+      ];
+    }
+    connector.slots = [
+      for (var i = 0; i < _channelCount; i++)
+        Channel(
+          index: i,
+          name: '#topic-$i',
+          psk: Uint8List.fromList(List.filled(16, i + 1)),
+        ),
+    ];
+    final animatedRows = await open(tester, const ChatsScreen());
+    final list = find.byType(ListView);
+
+    counter.start();
+    await notifyAndSettle(tester);
+    final notifyTiles = counter['ConversationTile'];
+
+    // The chat comes in from below the screen; the rows it pushes down are
+    // moved, not built again.
+    final target = connector.nodes[61];
+    connector.direct[target.publicKeyHex] = [message(target, 'Newest', now)];
+    counter.start();
+    await notifyAndSettle(tester);
+    final changeTiles = counter['ConversationTile'];
+    expect(find.text('Newest'), findsOneWidget);
+
+    counter.start();
+    final down = await _fling(
+      tester,
+      list,
+      connector,
+      offset: const Offset(0, -2500),
+    );
+    // ignore: avoid_print
+    print(
+      '[list-perf] chats fling: frames=${down.frames} '
+      'tileBuilds=${counter['ConversationTile']} allBuilds=${counter.total}\n'
+      '[list-perf] chats notify (no change): tileBuilds=$notifyTiles; '
+      'one new message: tileBuilds=$changeTiles',
+    );
+    expect(animatedRows, greaterThan(0));
+    expect(down.notFullyDrawnRowFrames, 0);
+    expect(notifyTiles, 0);
+    expect(changeTiles, lessThanOrEqualTo(1));
     await close(tester);
   });
 

@@ -36,6 +36,7 @@ const List<String> _channelPreferencePrefixes = [
   'channel_messages_',
   'mcoimg_messages_',
   'channel_order_',
+  'channel_pins_',
   'channel_smaz_',
   'channel_cyr2lat_',
   'channel_url_images_',
@@ -1115,7 +1116,8 @@ class BackupService {
             key.startsWith('channel_url_images_$devicePrefix') ||
             key.startsWith('channel_region_$devicePrefix') ||
             key.startsWith('default_region_$devicePrefix') ||
-            key.startsWith('channel_order_$devicePrefix'))) {
+            key.startsWith('channel_order_$devicePrefix') ||
+            key.startsWith('channel_pins_$devicePrefix'))) {
       return true;
     }
     if (items.contains(BackupItem.communities) &&

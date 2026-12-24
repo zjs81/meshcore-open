@@ -8,16 +8,16 @@ import '../theme/theme_icons.dart';
 class QuickSwitchBar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
-  final int contactsUnreadCount;
-  final int channelsUnreadCount;
+
+  /// Unread direct, room and channel messages together.
+  final int chatsUnreadCount;
   final bool highContrast;
 
   const QuickSwitchBar({
     super.key,
     required this.selectedIndex,
     required this.onDestinationSelected,
-    this.contactsUnreadCount = 0,
-    this.channelsUnreadCount = 0,
+    this.chatsUnreadCount = 0,
     this.highContrast = false,
   });
 
@@ -86,8 +86,8 @@ class QuickSwitchBar extends StatelessWidget {
                 // room above the labels.
                 height:
                     MeshIconTheme.of(context).hasPictureFor(const [
-                      ThemeIconSlot.contacts,
                       ThemeIconSlot.channels,
+                      ThemeIconSlot.contacts,
                       ThemeIconSlot.map,
                     ])
                     ? 76
@@ -97,29 +97,22 @@ class QuickSwitchBar extends StatelessWidget {
                 destinations: [
                   NavigationDestination(
                     icon: _buildIconWithBadge(
-                      context,
-                      const ThemedIcon(ThemeIconSlot.contacts),
-                      contactsUnreadCount,
+                      const ThemedIcon(ThemeIconSlot.channels),
+                      chatsUnreadCount,
                     ),
                     selectedIcon: _buildIconWithBadge(
-                      context,
-                      const ThemedIcon(ThemeIconSlot.contacts, selected: true),
-                      contactsUnreadCount,
+                      const ThemedIcon(ThemeIconSlot.channels, selected: true),
+                      chatsUnreadCount,
                     ),
-                    label: context.l10n.nav_contacts,
+                    label: context.l10n.nav_chats,
                   ),
                   NavigationDestination(
-                    icon: _buildIconWithBadge(
-                      context,
-                      const ThemedIcon(ThemeIconSlot.channels),
-                      channelsUnreadCount,
+                    icon: const ThemedIcon(ThemeIconSlot.contacts),
+                    selectedIcon: const ThemedIcon(
+                      ThemeIconSlot.contacts,
+                      selected: true,
                     ),
-                    selectedIcon: _buildIconWithBadge(
-                      context,
-                      const ThemedIcon(ThemeIconSlot.channels, selected: true),
-                      channelsUnreadCount,
-                    ),
-                    label: context.l10n.nav_channels,
+                    label: context.l10n.nav_contacts,
                   ),
                   NavigationDestination(
                     icon: const ThemedIcon(ThemeIconSlot.map),
@@ -138,7 +131,7 @@ class QuickSwitchBar extends StatelessWidget {
     );
   }
 
-  Widget _buildIconWithBadge(BuildContext context, Widget icon, int count) {
+  Widget _buildIconWithBadge(Widget icon, int count) {
     if (count <= 0) return icon;
     final label = count > 99 ? '99+' : '$count';
     return Badge(label: Text(label), child: icon);

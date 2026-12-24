@@ -8,6 +8,9 @@ import 'package:meshcore_open/widgets/app_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
+import '../chats/conversation.dart' show channelDisplayName;
+import '../chats/conversation_avatar.dart';
+import '../chats/conversation_preview.dart';
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
 import '../services/app_settings_service.dart'
@@ -23,17 +26,13 @@ import '../storage/community_store.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/fuzzy_search.dart';
 import '../utils/radio_guard.dart';
-import '../utils/route_transitions.dart';
 import '../widgets/channel_notification_mode_sheet.dart';
 import '../widgets/confirm_clear_dialog.dart';
 import '../widgets/connect_sheet.dart';
 import '../widgets/list_filter_widget.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/mesh_ui.dart';
-import '../widgets/network_map_opt_in_dialog.dart';
-import '../widgets/notification_hint_card.dart';
 import '../widgets/qr_code_display.dart';
-import '../widgets/quick_switch_bar.dart';
 import '../widgets/sync_progress_overlay.dart';
 import '../widgets/unread_badge.dart';
 import '../helpers/channel_slots.dart';
@@ -45,24 +44,21 @@ import '../helpers/utf8_length_limiter.dart';
 import 'bookmarks_screen.dart';
 import 'channel_chat_screen.dart';
 import 'community_qr_scanner_screen.dart';
-import 'contacts_screen.dart';
-import 'map_screen.dart';
+import 'share_channel_screen.dart';
 import '../review_mode/review_mode_banner.dart';
 
+/// Channel management: manual order, communities, add, edit and delete. Opened
+/// from Chats, which lists the same channels among the other conversations.
 class ChannelsScreen extends StatefulWidget {
-  final bool hideBackButton;
-
-  const ChannelsScreen({super.key, this.hideBackButton = false});
+  const ChannelsScreen({super.key});
 
   @override
   State<ChannelsScreen> createState() => _ChannelsScreenState();
 }
 
-class _ChannelsScreenState extends State<ChannelsScreen> {
+class _ChannelsScreenState extends State<ChannelsScreen>
+    with ChannelActions<ChannelsScreen> {
   final TextEditingController _searchController = TextEditingController();
-  final CommunityStore _communityStore = CommunityStore();
-  final CommunityPskIndex _communityIndex = CommunityPskIndex();
-  List<Community> _communities = [];
   Timer? _searchDebounce;
 
   @override
@@ -73,21 +69,8 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
         .channelsSearchText;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<MeshCoreConnector>().getChannels();
-      _loadCommunities();
-      maybeShowNetworkMapOptInDialog(context);
+      loadCommunities();
     });
-  }
-
-  Future<void> _loadCommunities() async {
-    final connector = context.read<MeshCoreConnector>();
-    _communityStore.setPublicKeyHex = connector.storageKeyHex;
-    final communities = await _communityStore.loadCommunities();
-    if (mounted) {
-      setState(() {
-        _communities = communities;
-        _communityIndex.initialize(communities);
-      });
-    }
   }
 
   @override
@@ -117,15 +100,6 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     );
   }
 
-  String _relativeTime(DateTime t) {
-    final diff = DateTime.now().difference(t);
-    final l10n = context.l10n;
-    if (diff.inMinutes < 1) return l10n.channels_timeNow;
-    if (diff.inMinutes < 60) return l10n.channels_timeMinutes(diff.inMinutes);
-    if (diff.inHours < 24) return l10n.channels_timeHours(diff.inHours);
-    return l10n.channels_timeDays(diff.inDays);
-  }
-
   @override
   Widget build(BuildContext context) {
     final connector = context.watch<MeshCoreConnector>();
@@ -143,256 +117,236 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     }
 
     final readOnly = isRadioReadOnly(connector);
-    final allowBack = !connector.isConnected;
 
-    return PopScope(
-      canPop: allowBack,
-      child: Scaffold(
-        appBar: AppBar(
-          title: AppBarTitle(context.l10n.channels_title),
-          centerTitle: true,
-          automaticallyImplyLeading: false,
-          bottom: const SyncProgressAppBarBottom(),
-          actions: [
-            PopupMenuButton(
-              tooltip: context.l10n.contacts_moreOptions,
-              // onTap handlers run after the menu route pops, so they must
-              // capture the screen's context — not the itemBuilder's menu
-              // context, which is deactivated by then.
-              itemBuilder: (menuContext) => [
-                PopupMenuItem(
-                  child: MeshMenuItemRow(
-                    icon: Icons.bookmark_border,
-                    label: menuContext.l10n.bookmarks_title,
-                  ),
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const BookmarksScreen()),
-                  ),
+    return Scaffold(
+      appBar: AppBar(
+        title: AppBarTitle(context.l10n.channels_title),
+        centerTitle: true,
+        bottom: const SyncProgressAppBarBottom(),
+        actions: [
+          PopupMenuButton(
+            tooltip: context.l10n.contacts_moreOptions,
+            // onTap handlers run after the menu route pops, so they must
+            // capture the screen's context — not the itemBuilder's menu
+            // context, which is deactivated by then.
+            itemBuilder: (menuContext) => [
+              PopupMenuItem(
+                child: MeshMenuItemRow(
+                  icon: Icons.bookmark_border,
+                  label: menuContext.l10n.bookmarks_title,
                 ),
-                PopupMenuItem(
-                  child: MeshMenuItemRow(
-                    icon: Icons.groups,
-                    label: menuContext.l10n.community_manageCommunities,
-                  ),
-                  onTap: () => _showManageCommunitiesDialog(context),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const BookmarksScreen()),
                 ),
-                PopupMenuItem(
-                  enabled: connector.getTotalChannelsUnreadCount() > 0,
-                  child: MeshMenuItemRow(
-                    icon: Icons.mark_chat_read_outlined,
-                    label: menuContext.l10n.channels_markAllRead,
-                  ),
-                  onTap: () => _markAllChannelsRead(connector),
+              ),
+              PopupMenuItem(
+                child: MeshMenuItemRow(
+                  icon: Icons.groups,
+                  label: menuContext.l10n.community_manageCommunities,
                 ),
-                ...mainOverflowTrailingItems(context, menuContext),
-              ],
-              icon: const Icon(Icons.more_vert),
-            ),
-          ],
-        ),
-        body: Column(
-          children: [
-            const ReviewModeBanner(),
-            const NotificationHintCard(),
-            Expanded(
-              child: RefreshIndicator(
-                onRefresh: () async {
-                  // Offline there is no radio to refresh from.
-                  if (readOnly) return;
-                  await context.read<MeshCoreConnector>().getChannels(
-                    force: true,
-                  );
-                },
-                child: () {
-                  final channels = connector.channels;
-                  final waitingForFirstChannel =
-                      connector.isLoadingChannels && channels.isEmpty;
+                onTap: () => showManageCommunitiesSheet(),
+              ),
+              PopupMenuItem(
+                enabled: connector.getTotalChannelsUnreadCount() > 0,
+                child: MeshMenuItemRow(
+                  icon: Icons.mark_chat_read_outlined,
+                  label: menuContext.l10n.channels_markAllRead,
+                ),
+                onTap: () => _markAllChannelsRead(connector),
+              ),
+              ...mainOverflowTrailingItems(context, menuContext),
+            ],
+            icon: const Icon(Icons.more_vert),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          const ReviewModeBanner(),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: () async {
+                // Offline there is no radio to refresh from.
+                if (readOnly) return;
+                await context.read<MeshCoreConnector>().getChannels(
+                  force: true,
+                );
+              },
+              child: () {
+                final channels = connector.channels;
+                final waitingForFirstChannel =
+                    connector.isLoadingChannels && channels.isEmpty;
 
-                  // Only block the list while the first channel is actively loading.
-                  // If the initial sync aborts, show cached/partial channels instead
-                  // of trapping the user behind an idle spinner.
-                  if (waitingForFirstChannel) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
+                // Only block the list while the first channel is actively loading.
+                // If the initial sync aborts, show cached/partial channels instead
+                // of trapping the user behind an idle spinner.
+                if (waitingForFirstChannel) {
+                  return const Center(child: CircularProgressIndicator());
+                }
 
-                  if (channels.isEmpty) {
-                    return ListView(
-                      children: [
-                        SizedBox(
-                          height: MediaQuery.of(context).size.height - 200,
-                          child: EmptyState(
-                            icon: Icons.tag,
-                            title: context.l10n.channels_noChannelsConfigured,
-                            action: FilledButton.icon(
-                              onPressed: readOnly
-                                  ? null
-                                  : () => _addPublicChannel(context, connector),
-                              icon: const Icon(Icons.public),
-                              label: Text(
-                                context.l10n.channels_addPublicChannel,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    );
-                  }
-
-                  final filteredChannels = _filterAndSortChannels(
-                    channels,
-                    connector,
-                    viewState,
-                  );
-
-                  return Column(
+                if (channels.isEmpty) {
+                  return ListView(
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: TextField(
-                          controller: _searchController,
-                          decoration: InputDecoration(
-                            hintText: context.l10n.channels_searchChannels,
-                            prefixIcon: const Icon(Icons.search),
-                            suffixIcon: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                if (viewState.channelsSearchText.isNotEmpty)
-                                  IconButton(
-                                    icon: const Icon(Icons.clear),
-                                    tooltip: context.l10n.common_clearSearch,
-                                    onPressed: () {
-                                      _searchDebounce?.cancel();
-                                      _searchDebounce = null;
-                                      _searchController.clear();
-                                      context
-                                          .read<UiViewStateService>()
-                                          .setChannelsSearchText('');
-                                    },
-                                  ),
-                                _buildFilterButton(viewState),
-                              ],
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 12,
-                            ),
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height - 200,
+                        child: EmptyState(
+                          icon: Icons.tag,
+                          title: context.l10n.channels_noChannelsConfigured,
+                          action: FilledButton.icon(
+                            onPressed: readOnly
+                                ? null
+                                : () => addPublicChannel(),
+                            icon: const Icon(Icons.public),
+                            label: Text(context.l10n.channels_addPublicChannel),
                           ),
-                          onChanged: (value) {
-                            _searchDebounce?.cancel();
-                            _searchDebounce = Timer(
-                              const Duration(milliseconds: 300),
-                              () {
-                                if (!mounted) return;
-                                context
-                                    .read<UiViewStateService>()
-                                    .setChannelsSearchText(value);
-                              },
-                            );
-                          },
                         ),
-                      ),
-                      Expanded(
-                        child: filteredChannels.isEmpty
-                            ? LayoutBuilder(
-                                builder: (context, constraints) => ListView(
-                                  physics:
-                                      const AlwaysScrollableScrollPhysics(),
-                                  children: [
-                                    ConstrainedBox(
-                                      constraints: BoxConstraints(
-                                        minHeight: constraints.maxHeight,
-                                      ),
-                                      child: EmptyState(
-                                        icon: Icons.search_off,
-                                        title: context
-                                            .l10n
-                                            .channels_noChannelsFound,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              )
-                            : (viewState.channelsSortOption ==
-                                      ChannelSortOption.manual &&
-                                  viewState.channelsSearchText.isEmpty)
-                            ? ReorderableListView.builder(
-                                padding: const EdgeInsets.only(
-                                  left: 0,
-                                  right: 0,
-                                  top: 8,
-                                  bottom: 88,
-                                ),
-                                buildDefaultDragHandles: false,
-                                itemCount: filteredChannels.length,
-                                onReorderItem: (oldIndex, newIndex) {
-                                  final reordered = List<Channel>.from(
-                                    filteredChannels,
-                                  );
-                                  final item = reordered.removeAt(oldIndex);
-                                  reordered.insert(newIndex, item);
-                                  unawaited(
-                                    connector.setChannelOrder(
-                                      reordered.map((c) => c.index).toList(),
-                                    ),
-                                  );
-                                },
-                                itemBuilder: (context, index) {
-                                  final channel = filteredChannels[index];
-                                  return _buildChannelTile(
-                                    context,
-                                    connector,
-                                    channel,
-                                    showDragHandle: true,
-                                    dragIndex: index,
-                                    listIndex: index,
-                                  );
-                                },
-                              )
-                            : ListView.builder(
-                                padding: const EdgeInsets.only(
-                                  left: 0,
-                                  right: 0,
-                                  top: 8,
-                                  bottom: 88,
-                                ),
-                                itemCount: filteredChannels.length,
-                                itemBuilder: (context, index) {
-                                  final channel = filteredChannels[index];
-                                  return _buildChannelTile(
-                                    context,
-                                    connector,
-                                    channel,
-                                    listIndex: index,
-                                  );
-                                },
-                              ),
                       ),
                     ],
                   );
-                }(),
-              ),
+                }
+
+                final filteredChannels = _filterAndSortChannels(
+                  channels,
+                  connector,
+                  viewState,
+                );
+
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: TextField(
+                        controller: _searchController,
+                        decoration: InputDecoration(
+                          hintText: context.l10n.channels_searchChannels,
+                          prefixIcon: const Icon(Icons.search),
+                          suffixIcon: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (viewState.channelsSearchText.isNotEmpty)
+                                IconButton(
+                                  icon: const Icon(Icons.clear),
+                                  tooltip: context.l10n.common_clearSearch,
+                                  onPressed: () {
+                                    _searchDebounce?.cancel();
+                                    _searchDebounce = null;
+                                    _searchController.clear();
+                                    context
+                                        .read<UiViewStateService>()
+                                        .setChannelsSearchText('');
+                                  },
+                                ),
+                              _buildFilterButton(viewState),
+                            ],
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
+                        ),
+                        onChanged: (value) {
+                          _searchDebounce?.cancel();
+                          _searchDebounce = Timer(
+                            const Duration(milliseconds: 300),
+                            () {
+                              if (!mounted) return;
+                              context
+                                  .read<UiViewStateService>()
+                                  .setChannelsSearchText(value);
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                    Expanded(
+                      child: filteredChannels.isEmpty
+                          ? LayoutBuilder(
+                              builder: (context, constraints) => ListView(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                children: [
+                                  ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      minHeight: constraints.maxHeight,
+                                    ),
+                                    child: EmptyState(
+                                      icon: Icons.search_off,
+                                      title:
+                                          context.l10n.channels_noChannelsFound,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )
+                          : (viewState.channelsSortOption ==
+                                    ChannelSortOption.manual &&
+                                viewState.channelsSearchText.isEmpty)
+                          ? ReorderableListView.builder(
+                              padding: const EdgeInsets.only(
+                                left: 0,
+                                right: 0,
+                                top: 8,
+                                bottom: 88,
+                              ),
+                              buildDefaultDragHandles: false,
+                              itemCount: filteredChannels.length,
+                              onReorderItem: (oldIndex, newIndex) {
+                                final reordered = List<Channel>.from(
+                                  filteredChannels,
+                                );
+                                final item = reordered.removeAt(oldIndex);
+                                reordered.insert(newIndex, item);
+                                unawaited(
+                                  connector.setChannelOrder(
+                                    reordered.map((c) => c.index).toList(),
+                                  ),
+                                );
+                              },
+                              itemBuilder: (context, index) {
+                                final channel = filteredChannels[index];
+                                return _buildChannelTile(
+                                  context,
+                                  connector,
+                                  channel,
+                                  showDragHandle: true,
+                                  dragIndex: index,
+                                  listIndex: index,
+                                );
+                              },
+                            )
+                          : ListView.builder(
+                              padding: const EdgeInsets.only(
+                                left: 0,
+                                right: 0,
+                                top: 8,
+                                bottom: 88,
+                              ),
+                              itemCount: filteredChannels.length,
+                              itemBuilder: (context, index) {
+                                final channel = filteredChannels[index];
+                                return _buildChannelTile(
+                                  context,
+                                  connector,
+                                  channel,
+                                  listIndex: index,
+                                );
+                              },
+                            ),
+                    ),
+                  ],
+                );
+              }(),
             ),
-          ],
-        ),
-        floatingActionButton: readOnly
-            ? null
-            : FloatingActionButton(
-                onPressed: () => _showAddChannelDialog(context),
-                tooltip: context.l10n.channels_addChannel,
-                child: const Icon(Icons.add),
-              ),
-        bottomNavigationBar: SafeArea(
-          top: false,
-          child: QuickSwitchBar(
-            selectedIndex: 1,
-            onDestinationSelected: (index) =>
-                _handleQuickSwitch(index, context),
-            contactsUnreadCount: connector.getTotalContactsUnreadCount(),
-            channelsUnreadCount: connector.getTotalChannelsUnreadCount(),
           ),
-        ),
+        ],
       ),
+      floatingActionButton: readOnly
+          ? null
+          : FloatingActionButton(
+              onPressed: () => showAddChannelSheet(),
+              tooltip: context.l10n.channels_addChannel,
+              child: const Icon(Icons.add),
+            ),
     );
   }
 
@@ -410,9 +364,6 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
         .getChannelNotificationMode(channel.muteKey);
     final scheme = Theme.of(context).colorScheme;
 
-    // Determine icon and colors based on channel type
-    IconData icon;
-    Color iconColor;
     final ChannelType channelType = Channel.getChannelType(
       channel,
       _communityIndex,
@@ -430,30 +381,11 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
               connector.supportsExplicitUnscopedFlood
         ? context.l10n.channels_regionNotSet
         : '';
-    switch (channelType) {
-      case ChannelType.communityPublic:
-        icon = Icons.groups;
-        iconColor = MeshPalette.magenta;
-        if (community != null) {
-          subtitle =
-              '${context.l10n.community_publicChannel} • ${community.name}';
-        }
-      case ChannelType.communityHashtag:
-        icon = Icons.groups;
-        iconColor = MeshPalette.magenta;
-        if (community != null) {
-          subtitle =
-              '${context.l10n.community_hashtagChannel} • ${community.name}';
-        }
-      case ChannelType.public:
-        icon = Icons.public;
-        iconColor = MeshPalette.signal;
-      case ChannelType.hashtag:
-        icon = Icons.tag;
-        iconColor = MeshPalette.warn;
-      case ChannelType.private:
-        icon = Icons.lock;
-        iconColor = MeshPalette.blue;
+    if (community != null) {
+      final kind = channelType == ChannelType.communityPublic
+          ? context.l10n.community_publicChannel
+          : context.l10n.community_hashtagChannel;
+      subtitle = '$kind • ${community.name}';
     }
 
     // Last message preview. Messages hidden by the message filter never
@@ -505,50 +437,14 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
             ),
           );
         },
-        onLongPress: () =>
-            _showChannelActions(this.context, connector, channel),
+        onLongPress: () => showChannelActions(channel),
         onSecondaryTap: PlatformInfo.usesDesktopInput
-            ? () => _showChannelActions(this.context, connector, channel)
+            ? () => showChannelActions(channel)
             : null,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Leading avatar with optional community badge
-            Stack(
-              clipBehavior: Clip.none,
-              children: [
-                AvatarCircle(
-                  name: channelLabel,
-                  size: 42,
-                  color: iconColor,
-                  icon: icon,
-                ),
-                if (isCommunityChannel)
-                  Positioned(
-                    right: -2,
-                    bottom: -2,
-                    child: Container(
-                      width: 16,
-                      height: 16,
-                      decoration: BoxDecoration(
-                        color: MeshPalette.magenta,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.surfaceContainerLow,
-                          width: 2,
-                        ),
-                      ),
-                      child: const Icon(
-                        Icons.people,
-                        size: 8,
-                        color: MeshPalette.ink,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
+            ChannelAvatar(name: channelLabel, type: channelType),
             const SizedBox(width: 12),
             // Title + subtitle + ch chip
             Expanded(
@@ -616,7 +512,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
               children: [
                 if (lastTime != null)
                   Text(
-                    _relativeTime(lastTime),
+                    formatChatListTime(context.l10n, lastTime),
                     style: MeshTheme.mono(
                       fontSize: 12,
                       color: scheme.onSurfaceVariant,
@@ -665,175 +561,6 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
         ),
       ),
     );
-  }
-
-  void _showChannelActions(
-    BuildContext context,
-    MeshCoreConnector connector,
-    Channel channel,
-  ) {
-    final parentContext = context;
-    final readOnly = isRadioReadOnly(connector);
-
-    showMeshSheet(
-      parentContext,
-      builder: (sheetContext) => SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                enabled: connector.getUnreadCountForChannel(channel) > 0,
-                leading: const Icon(Icons.mark_chat_read_outlined),
-                title: Text(sheetContext.l10n.channels_markRead),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  _markChannelRead(connector, channel);
-                },
-              ),
-              ListTile(
-                enabled: !readOnly,
-                leading: const Icon(Icons.edit_outlined),
-                title: Text(sheetContext.l10n.channels_editChannel),
-                onTap: () async {
-                  Navigator.pop(sheetContext);
-                  await Future.delayed(const Duration(milliseconds: 100));
-                  if (parentContext.mounted) {
-                    showEditChannelSheet(parentContext, connector, channel);
-                  }
-                },
-              ),
-              // Hidden in a browser that cannot show notifications, as in
-              // App Settings.
-              if (NotificationService().isSupported)
-                ListTile(
-                  leading: const Icon(Icons.notifications_outlined),
-                  title: Text(sheetContext.l10n.channels_notificationSettings),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () async {
-                    Navigator.pop(sheetContext);
-                    await Future.delayed(const Duration(milliseconds: 100));
-                    if (parentContext.mounted) {
-                      showChannelNotificationModeSheet(
-                        parentContext,
-                        channel.muteKey,
-                      );
-                    }
-                  },
-                ),
-              if (channel.storageId != null)
-                Consumer<AppSettingsService>(
-                  builder: (context, settings, _) {
-                    final id = channel.storageId!;
-                    final visible = settings.gameNoticesVisible(id);
-                    final overridden = settings
-                        .settings
-                        .channelGameNoticeOverrides
-                        .containsKey(id);
-                    final l10n = context.l10n;
-                    final subtitle = overridden
-                        ? (visible
-                              ? l10n.channels_gameNoticesShown
-                              : l10n.channels_gameNoticesHidden)
-                        : l10n.channels_gameNoticesDefault;
-                    return SwitchListTile(
-                      secondary: const Icon(Icons.extension_outlined),
-                      title: Text(l10n.channels_gameNotices),
-                      subtitle: Text(subtitle),
-                      value: visible,
-                      onChanged: (value) =>
-                          settings.setChannelGameNotices(id, value),
-                    );
-                  },
-                ),
-              ListTile(
-                enabled: !readOnly,
-                leading: Icon(
-                  Icons.delete_outline,
-                  color: readOnly
-                      ? null
-                      : Theme.of(sheetContext).colorScheme.error,
-                ),
-                title: Text(
-                  sheetContext.l10n.channels_deleteChannel,
-                  style: TextStyle(
-                    color: readOnly
-                        ? null
-                        : Theme.of(sheetContext).colorScheme.error,
-                  ),
-                ),
-                onTap: () async {
-                  Navigator.pop(sheetContext);
-                  await Future.delayed(const Duration(milliseconds: 100));
-                  if (parentContext.mounted) {
-                    confirmDeleteChannel(parentContext, connector, channel);
-                  }
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _markChannelRead(MeshCoreConnector connector, Channel channel) {
-    final unread = connector.getUnreadCountForChannel(channel);
-    connector.markChannelRead(channel.index);
-    showDismissibleSnackBar(
-      context,
-      content: Text(context.l10n.channels_markedRead),
-      action: SnackBarAction(
-        label: context.l10n.common_undo,
-        // Messages that arrived since stay unread.
-        onPressed: () => connector.setChannelUnreadCount(
-          channel.index,
-          connector.getUnreadCountForChannel(channel) + unread,
-        ),
-      ),
-    );
-  }
-
-  Future<void> _markAllChannelsRead(MeshCoreConnector connector) async {
-    final l10n = context.l10n;
-    final confirmed = await showConfirmClearDialog(
-      context,
-      title: l10n.channels_markAllRead,
-      message: l10n.channels_markAllReadConfirm,
-      confirmLabel: l10n.channels_markRead,
-      warning: true,
-    );
-    if (!confirmed || !mounted) return;
-    // Until a channel sync ends, it copies the saved unread counts back.
-    if (connector.isConnected && !connector.hasLoadedChannels) {
-      showDismissibleSnackBar(
-        context,
-        content: Text(l10n.channels_waitForSync),
-      );
-      return;
-    }
-    for (final channel in connector.channels) {
-      connector.markChannelRead(channel.index);
-    }
-  }
-
-  void _handleQuickSwitch(int index, BuildContext context) {
-    FocusManager.instance.primaryFocus?.unfocus();
-    if (index == 1) return;
-    switch (index) {
-      case 0:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const ContactsScreen(hideBackButton: true)),
-        );
-        break;
-      case 2:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const MapScreen(hideBackButton: true)),
-        );
-        break;
-    }
   }
 
   Widget _buildFilterButton(UiViewStateService viewState) {
@@ -986,12 +713,211 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     }
     return trimmed;
   }
+}
 
-  void _showAddChannelDialog(BuildContext context) {
+/// Everything that can be done with channels, shared by Chats and
+/// [ChannelsScreen]. Call [loadCommunities] when the screen opens.
+mixin ChannelActions<T extends StatefulWidget> on State<T> {
+  final CommunityStore _communityStore = CommunityStore();
+  final CommunityPskIndex _communityIndex = CommunityPskIndex();
+  List<Community> _communities = [];
+
+  CommunityPskIndex get communityIndex => _communityIndex;
+
+  /// Called once the Add Channel sheet has saved [channel] to the radio.
+  void onChannelAdded(Channel channel) {}
+
+  void _saveNewChannel(MeshCoreConnector connector, Channel channel) {
+    unawaited(
+      connector.setChannel(channel.index, channel.name, channel.psk).then((_) {
+        if (mounted) onChannelAdded(channel);
+      }),
+    );
+  }
+
+  Future<void> loadCommunities() async {
+    final connector = context.read<MeshCoreConnector>();
+    _communityStore.setPublicKeyHex = connector.storageKeyHex;
+    final communities = await _communityStore.loadCommunities();
+    if (mounted) {
+      setState(() {
+        _communities = communities;
+        _communityIndex.initialize(communities);
+      });
+    }
+  }
+
+  /// The sheet a long-press or right-click on a channel opens. [leading] adds
+  /// rows of the calling screen on top.
+  void showChannelActions(
+    Channel channel, {
+    List<Widget> Function(BuildContext sheetContext)? leading,
+  }) {
+    final parentContext = context;
+    final connector = context.read<MeshCoreConnector>();
+    final readOnly = isRadioReadOnly(connector);
+
+    showMeshSheet(
+      parentContext,
+      builder: (sheetContext) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              BottomSheetHeader(
+                title: channelDisplayName(sheetContext.l10n, channel),
+              ),
+              ...?leading?.call(sheetContext),
+              ListTile(
+                enabled: connector.getUnreadCountForChannel(channel) > 0,
+                leading: const Icon(Icons.mark_chat_read_outlined),
+                title: Text(sheetContext.l10n.channels_markRead),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  _markChannelRead(connector, channel);
+                },
+              ),
+              ListTile(
+                enabled: !readOnly,
+                leading: const Icon(Icons.edit_outlined),
+                title: Text(sheetContext.l10n.channels_editChannel),
+                onTap: () async {
+                  Navigator.pop(sheetContext);
+                  await Future.delayed(const Duration(milliseconds: 100));
+                  if (parentContext.mounted) {
+                    showEditChannelSheet(parentContext, connector, channel);
+                  }
+                },
+              ),
+              if (canShareChannel(channel, _communityIndex))
+                ListTile(
+                  leading: const Icon(Icons.qr_code),
+                  title: Text(sheetContext.l10n.shareChannel_title),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    openShareChannelScreen(parentContext, channel);
+                  },
+                ),
+              // Hidden in a browser that cannot show notifications, as in
+              // App Settings.
+              if (NotificationService().isSupported)
+                ListTile(
+                  leading: const Icon(Icons.notifications_outlined),
+                  title: Text(sheetContext.l10n.channels_notificationSettings),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () async {
+                    Navigator.pop(sheetContext);
+                    await Future.delayed(const Duration(milliseconds: 100));
+                    if (parentContext.mounted) {
+                      showChannelNotificationModeSheet(
+                        parentContext,
+                        channel.muteKey,
+                      );
+                    }
+                  },
+                ),
+              if (channel.storageId != null)
+                Consumer<AppSettingsService>(
+                  builder: (context, settings, _) {
+                    final id = channel.storageId!;
+                    final visible = settings.gameNoticesVisible(id);
+                    final overridden = settings
+                        .settings
+                        .channelGameNoticeOverrides
+                        .containsKey(id);
+                    final l10n = context.l10n;
+                    final subtitle = overridden
+                        ? (visible
+                              ? l10n.channels_gameNoticesShown
+                              : l10n.channels_gameNoticesHidden)
+                        : l10n.channels_gameNoticesDefault;
+                    return SwitchListTile(
+                      secondary: const Icon(Icons.extension_outlined),
+                      title: Text(l10n.channels_gameNotices),
+                      subtitle: Text(subtitle),
+                      value: visible,
+                      onChanged: (value) =>
+                          settings.setChannelGameNotices(id, value),
+                    );
+                  },
+                ),
+              ListTile(
+                enabled: !readOnly,
+                leading: Icon(
+                  Icons.delete_outline,
+                  color: readOnly
+                      ? null
+                      : Theme.of(sheetContext).colorScheme.error,
+                ),
+                title: Text(
+                  sheetContext.l10n.channels_deleteChannel,
+                  style: TextStyle(
+                    color: readOnly
+                        ? null
+                        : Theme.of(sheetContext).colorScheme.error,
+                  ),
+                ),
+                onTap: () async {
+                  Navigator.pop(sheetContext);
+                  await Future.delayed(const Duration(milliseconds: 100));
+                  if (parentContext.mounted) {
+                    confirmDeleteChannel(parentContext, connector, channel);
+                  }
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _markChannelRead(MeshCoreConnector connector, Channel channel) {
+    final unread = connector.getUnreadCountForChannel(channel);
+    connector.markChannelRead(channel.index);
+    showDismissibleSnackBar(
+      context,
+      content: Text(context.l10n.channels_markedRead),
+      action: SnackBarAction(
+        label: context.l10n.common_undo,
+        // Messages that arrived since stay unread.
+        onPressed: () => connector.setChannelUnreadCount(
+          channel.index,
+          connector.getUnreadCountForChannel(channel) + unread,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _markAllChannelsRead(MeshCoreConnector connector) async {
+    final l10n = context.l10n;
+    final confirmed = await showConfirmClearDialog(
+      context,
+      title: l10n.channels_markAllRead,
+      message: l10n.channels_markAllReadConfirm,
+      confirmLabel: l10n.channels_markRead,
+      warning: true,
+    );
+    if (!confirmed || !mounted) return;
+    // Until a channel sync ends, it copies the saved unread counts back.
+    if (connector.isConnected && !connector.hasLoadedChannels) {
+      showDismissibleSnackBar(
+        context,
+        content: Text(l10n.channels_waitForSync),
+      );
+      return;
+    }
+    for (final channel in connector.channels) {
+      connector.markChannelRead(channel.index);
+    }
+  }
+
+  void showAddChannelSheet({int? initialOption}) {
+    final context = this.context;
     final connector = context.read<MeshCoreConnector>();
     if (_resolveFreeChannelSlot(context, connector) == null) return;
     final hasPublicChannel = connector.channels.any((c) => c.isPublicChannel);
-    int? selectedOption;
+    int? selectedOption = initialOption;
     bool addPublicChannel = true;
     bool isRegularHashtag = true;
     Community? selectedCommunity;
@@ -1110,6 +1036,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                           ),
                           child: TextField(
                             controller: nameController,
+                            autofocus: true,
                             decoration: InputDecoration(
                               labelText: sheetContext.l10n.channels_channelName,
                               border: const OutlineInputBorder(),
@@ -1161,6 +1088,30 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                                             name,
                                           ),
                                         ),
+                                        duration: const Duration(seconds: 10),
+                                        action: SnackBarAction(
+                                          label: context.l10n.common_share,
+                                          onPressed: () {
+                                            if (!context.mounted) return;
+                                            openShareChannelScreen(
+                                              context,
+                                              Channel(
+                                                index: nextIndex,
+                                                name: name,
+                                                psk: psk,
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      );
+                                    }
+                                    if (mounted) {
+                                      onChannelAdded(
+                                        Channel(
+                                          index: nextIndex,
+                                          name: name,
+                                          psk: psk,
+                                        ),
                                       );
                                     }
                                   },
@@ -1184,6 +1135,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                           ),
                           child: TextField(
                             controller: nameController,
+                            autofocus: true,
                             decoration: InputDecoration(
                               labelText: sheetContext.l10n.channels_channelName,
                               border: const OutlineInputBorder(),
@@ -1249,7 +1201,14 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                                     );
                                     if (nextIndex == null) return;
                                     Navigator.pop(sheetContext);
-                                    connector.setChannel(nextIndex, name, psk);
+                                    _saveNewChannel(
+                                      connector,
+                                      Channel(
+                                        index: nextIndex,
+                                        name: name,
+                                        psk: psk,
+                                      ),
+                                    );
                                     if (context.mounted) {
                                       showDismissibleSnackBar(
                                         context,
@@ -1292,10 +1251,13 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                                   Channel.publicChannelPsk,
                                 );
                                 Navigator.pop(sheetContext);
-                                connector.setChannel(
-                                  nextIndex,
-                                  context.l10n.channels_public,
-                                  psk,
+                                _saveNewChannel(
+                                  connector,
+                                  Channel(
+                                    index: nextIndex,
+                                    name: context.l10n.channels_public,
+                                    psk: psk,
+                                  ),
                                 );
                                 if (context.mounted) {
                                   showDismissibleSnackBar(
@@ -1401,6 +1363,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                           ),
                           child: TextField(
                             controller: hashtagController,
+                            autofocus: true,
                             decoration: InputDecoration(
                               labelText:
                                   sheetContext.l10n.channels_enterHashtag,
@@ -1525,7 +1488,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                                         selectedCommunity!.id,
                                         spec.tag,
                                       );
-                                      _loadCommunities();
+                                      loadCommunities();
                                     }
                                     final channelName = spec.name;
                                     final psk = spec.psk;
@@ -1533,10 +1496,13 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                                     if (sheetContext.mounted) {
                                       Navigator.pop(sheetContext);
                                     }
-                                    connector.setChannel(
-                                      nextIndex,
-                                      channelName,
-                                      psk,
+                                    _saveNewChannel(
+                                      connector,
+                                      Channel(
+                                        index: nextIndex,
+                                        name: channelName,
+                                        psk: psk,
+                                      ),
                                     );
                                     if (context.mounted) {
                                       showDismissibleSnackBar(
@@ -1568,22 +1534,10 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                         children: [
                           Expanded(
                             child: FilledButton.icon(
-                              onPressed: () async {
+                              onPressed: () {
                                 Navigator.pop(sheetContext);
                                 if (context.mounted) {
-                                  final result =
-                                      await Navigator.push<Community>(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) =>
-                                              const CommunityQrScannerScreen(),
-                                        ),
-                                      );
-                                  // The scanner saves the community; reload so the
-                                  // list, badges and hashtag options include it.
-                                  if (result != null && mounted) {
-                                    _loadCommunities();
-                                  }
+                                  unawaited(_scanCommunityQr());
                                 }
                               },
                               icon: const Icon(Icons.qr_code_scanner),
@@ -1606,6 +1560,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                           ),
                           child: TextField(
                             controller: nameController,
+                            autofocus: true,
                             decoration: InputDecoration(
                               labelText: sheetContext.l10n.community_name,
                               hintText: sheetContext.l10n.community_enterName,
@@ -1701,7 +1656,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                                     }
 
                                     // Refresh communities list
-                                    _loadCommunities();
+                                    loadCommunities();
 
                                     if (context.mounted) {
                                       showDismissibleSnackBar(
@@ -1838,7 +1793,8 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     return resolveFreeChannelSlot(context, connector);
   }
 
-  void _addPublicChannel(BuildContext context, MeshCoreConnector connector) {
+  void addPublicChannel() {
+    final connector = context.read<MeshCoreConnector>();
     if (!ensureRadioConnected(context)) return;
     final index = _resolveFreeChannelSlot(context, connector);
     if (index == null) return;
@@ -1850,7 +1806,50 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     );
   }
 
-  void _showManageCommunitiesDialog(BuildContext context) {
+  /// The two ways to get a first community, on the empty Manage Communities
+  /// sheet.
+  Widget _communityStartButtons(BuildContext sheetContext) {
+    final readOnly = isRadioReadOnly(context.read<MeshCoreConnector>());
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 12,
+      runSpacing: 8,
+      children: [
+        FilledButton.icon(
+          onPressed: readOnly
+              ? null
+              : () {
+                  Navigator.pop(sheetContext);
+                  unawaited(_scanCommunityQr());
+                },
+          icon: const Icon(Icons.qr_code_scanner),
+          label: Text(sheetContext.l10n.channels_scanQrCode),
+        ),
+        OutlinedButton.icon(
+          onPressed: readOnly
+              ? null
+              : () {
+                  Navigator.pop(sheetContext);
+                  showAddChannelSheet(initialOption: 5);
+                },
+          icon: const Icon(Icons.groups),
+          label: Text(sheetContext.l10n.community_create),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _scanCommunityQr() async {
+    final result = await Navigator.push<Community>(
+      context,
+      MaterialPageRoute(builder: (context) => const CommunityQrScannerScreen()),
+    );
+    // The scanner saves the community; reload so the list, badges and hashtag
+    // options include it.
+    if (result != null && mounted) await loadCommunities();
+  }
+
+  void showManageCommunitiesSheet() {
     showMeshSheet(
       context,
       builder: (sheetContext) => DraggableScrollableSheet(
@@ -1866,42 +1865,11 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
             const Divider(height: 1),
             Expanded(
               child: _communities.isEmpty
-                  ? Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.groups_outlined,
-                            size: 64,
-                            color: Theme.of(sheetContext)
-                                .colorScheme
-                                .onSurfaceVariant
-                                .withValues(alpha: 0.6),
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            sheetContext.l10n.community_noCommunities,
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Theme.of(
-                                sheetContext,
-                              ).colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            sheetContext.l10n.community_scanOrCreate,
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Theme.of(sheetContext)
-                                  .colorScheme
-                                  .onSurfaceVariant
-                                  .withValues(alpha: 0.8),
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
+                  ? EmptyState(
+                      icon: Icons.groups_outlined,
+                      title: sheetContext.l10n.community_noCommunities,
+                      subtitle: sheetContext.l10n.community_scanOrCreate,
+                      action: _communityStartButtons(sheetContext),
                     )
                   : ListView.builder(
                       controller: scrollController,
@@ -2049,7 +2017,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
 
               // Remove community from store
               await _communityStore.removeCommunity(community.id);
-              _loadCommunities();
+              loadCommunities();
 
               if (context.mounted) {
                 showDismissibleSnackBar(

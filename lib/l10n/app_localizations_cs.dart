@@ -10034,6 +10034,83 @@ class AppLocalizationsCs extends AppLocalizations {
   String get appSettings_chatTextSizeReset => 'Obnovit výchozí velikost';
 
   @override
+  String get chat_messagePrivately => 'Napsat soukromě';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return 'Od $name zatím nepřišel žádný advert, proto nelze psát soukromě.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Přidat do kontaktů?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name není ve vašich kontaktech. Přidat a poslat soukromou zprávu?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Který $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => 'Toto jméno používá více uzlů';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Kontakty jsou plné ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Vyberte kontakt, který nahradí $name';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'Kontakty jsou plné a všechny jsou oblíbené. Nejprve některý odeberte.';
+
+  @override
+  String get chat_leastRecentlyActive => 'nejdéle neaktivní';
+
+  @override
+  String get chat_replaceContactTitle => 'Nahradit kontakt?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return 'Odebrat $oldName z kontaktů v rádiu a přidat $newName? Historie chatu s $oldName zůstane.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Nahradit';
+
+  @override
+  String get shareChannel_title => 'Sdílet kanál';
+
+  @override
+  String get shareChannel_scanHint =>
+      'Naskenujte tento kód a připojte se ke kanálu';
+
+  @override
+  String get shareChannel_warning =>
+      'Kdokoli s tímto kódem může v kanálu číst a psát. Sdílejte ho jen s lidmi, kterým věříte.';
+
+  @override
+  String get shareChannel_copyLink => 'Kopírovat odkaz';
+
+  @override
+  String get shareChannel_linkCopied => 'Odkaz na kanál zkopírován';
+
+  @override
+  String get shareChannel_shareFailed => 'Kanál se nepodařilo sdílet';
+
+  @override
+  String channelSender_options(String name) {
+    return 'Možnosti pro $name';
+  }
+
+  @override
   String get scanner_noRadiosTitle => 'Nenalezena žádná rádia';
 
   @override
@@ -10088,6 +10165,85 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get snrIndicator_noneHeard =>
       'Vaše rádio zatím žádný opakovač přímo neslyšelo. Až ho uslyší, signál se zobrazí tady a klepnutím uvidíte seznam.';
+
+  @override
+  String get contacts_showOnMap => 'Zobrazit na mapě';
+
+  @override
+  String get contacts_myCode => 'Můj kód';
+
+  @override
+  String get nav_chats => 'Chaty';
+
+  @override
+  String get chats_search => 'Hledat chaty a zprávy';
+
+  @override
+  String get chats_filterPeople => 'Lidé';
+
+  @override
+  String get chats_noUnread => 'Nic nepřečteného';
+
+  @override
+  String get chats_noPeople => 'Zatím žádné zprávy s lidmi';
+
+  @override
+  String get chats_noPeopleHint =>
+      'Vyberte kontakt a napište mu. Vaše konverzace se pak zobrazí tady.';
+
+  @override
+  String get chats_empty => 'Zatím žádné chaty';
+
+  @override
+  String get chats_emptyHint =>
+      'Klepnutím na + někomu napíšete nebo přidáte kanál. Vaše konverzace se zobrazí tady.';
+
+  @override
+  String get chats_new => 'Nový chat nebo kanál';
+
+  @override
+  String get chats_messageContact => 'Napsat kontaktu';
+
+  @override
+  String get chats_noContactsHint =>
+      'Nejprve přidejte kontakt, pak mu můžete psát.';
+
+  @override
+  String get chats_manageChannels => 'Spravovat kanály';
+
+  @override
+  String get chats_pin => 'Připnout nahoru';
+
+  @override
+  String get chats_unpin => 'Odepnout';
+
+  @override
+  String get chats_pinned => 'Připnuté';
+
+  @override
+  String get chats_markAllReadConfirm =>
+      'Označit všechny chaty a kanály jako přečtené? Tuto akci nelze vrátit.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'Zprávy';
+
+  @override
+  String get chats_nothingFound => 'Nic nenalezeno';
+
+  @override
+  String chats_showAll(int count) {
+    return 'Zobrazit vše ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return 'Zobrazeny nejnovější zprávy: $count. Pište dál a hledání zúžíte.';
+  }
 
   @override
   String get radioStats_dotHint =>

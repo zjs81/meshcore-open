@@ -6,6 +6,7 @@ import 'package:meshcore_open/helpers/smaz.dart';
 import 'package:meshcore_open/models/channel_message.dart';
 import 'package:meshcore_open/models/message.dart';
 import 'package:meshcore_open/storage/channel_message_store.dart';
+import 'package:meshcore_open/storage/history_store.dart';
 import 'package:meshcore_open/storage/message_store.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -62,6 +63,19 @@ void main() {
       expect(reloaded.map((m) => m.text), [
         for (var i = 0; i <= 10; i++) 'm$i',
       ]);
+    });
+
+    test('messages stored before replies existed still load', () async {
+      await _init();
+      final store = _messageStore();
+      await store.saveMessages(_contact, [_dm(0, text: '@[Bob] hello')]);
+      final raw = await HistoryStore.instance.getString(
+        '${store.keyFor}$_contact',
+      );
+      expect(raw, isNot(contains('replyTo')));
+      final message = (await store.loadMessages(_contact)).single;
+      expect(message.replyTo, isNull);
+      expect(message.bodyText, '@[Bob] hello');
     });
 
     test('trimmed messages are archived, deletes stay deleted', () async {

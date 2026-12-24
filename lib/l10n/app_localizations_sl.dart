@@ -10051,6 +10051,83 @@ class AppLocalizationsSl extends AppLocalizations {
   String get appSettings_chatTextSizeReset => 'Ponastavi na privzeto velikost';
 
   @override
+  String get chat_messagePrivately => 'Piši zasebno';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return 'Od $name še ni bil prejet noben oglas, zato mu ni mogoče pisati zasebno.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Dodam med stike?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name ni med vašimi stiki. Ga dodam, da pošljete zasebno sporočilo?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Kateri $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => 'To ime uporablja več vozlišč';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Stiki so polni ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Izberite stik, ki ga zamenja $name';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'Stiki so polni in vsi so priljubljeni. Najprej enega odstranite.';
+
+  @override
+  String get chat_leastRecentlyActive => 'najdlje neaktiven';
+
+  @override
+  String get chat_replaceContactTitle => 'Zamenjam stik?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return 'Odstranim $oldName iz stikov radia in dodam $newName? Zgodovina klepeta z $oldName se ohrani.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Zamenjaj';
+
+  @override
+  String get shareChannel_title => 'Deli kanal';
+
+  @override
+  String get shareChannel_scanHint =>
+      'Skenirajte to kodo za pridružitev kanalu';
+
+  @override
+  String get shareChannel_warning =>
+      'Kdor ima to kodo, lahko bere in piše v tem kanalu. Delite jo le z ljudmi, ki jim zaupate.';
+
+  @override
+  String get shareChannel_copyLink => 'Kopiraj povezavo';
+
+  @override
+  String get shareChannel_linkCopied => 'Povezava do kanala kopirana';
+
+  @override
+  String get shareChannel_shareFailed => 'Kanala ni bilo mogoče deliti';
+
+  @override
+  String channelSender_options(String name) {
+    return 'Možnosti za $name';
+  }
+
+  @override
   String get scanner_noRadiosTitle => 'Ni najdenih radiev';
 
   @override
@@ -10105,6 +10182,85 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get snrIndicator_noneHeard =>
       'Vaš radio še ni neposredno slišal nobenega repetitorja. Ko ga bo, se bo tu pokazal signal, s tapom nanj pa boste videli seznam.';
+
+  @override
+  String get contacts_showOnMap => 'Pokaži na zemljevidu';
+
+  @override
+  String get contacts_myCode => 'Moja koda';
+
+  @override
+  String get nav_chats => 'Klepeti';
+
+  @override
+  String get chats_search => 'Iskanje po klepetih in sporočilih';
+
+  @override
+  String get chats_filterPeople => 'Osebe';
+
+  @override
+  String get chats_noUnread => 'Nič neprebranega';
+
+  @override
+  String get chats_noPeople => 'Sporočil z osebami še ni';
+
+  @override
+  String get chats_noPeopleHint =>
+      'Izberite stik, ki mu želite pisati. Vaši pogovori se bodo nato prikazali tukaj.';
+
+  @override
+  String get chats_empty => 'Klepetov še ni';
+
+  @override
+  String get chats_emptyHint =>
+      'Tapnite +, da komu pišete ali dodate kanal. Vaši pogovori se prikažejo tukaj.';
+
+  @override
+  String get chats_new => 'Nov klepet ali kanal';
+
+  @override
+  String get chats_messageContact => 'Piši stiku';
+
+  @override
+  String get chats_noContactsHint =>
+      'Najprej dodajte stik, nato mu lahko pišete.';
+
+  @override
+  String get chats_manageChannels => 'Upravljanje kanalov';
+
+  @override
+  String get chats_pin => 'Pripni na vrh';
+
+  @override
+  String get chats_unpin => 'Odpni';
+
+  @override
+  String get chats_pinned => 'Pripeto';
+
+  @override
+  String get chats_markAllReadConfirm =>
+      'Označim vse klepete in kanale kot prebrane? Tega ni mogoče razveljaviti.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'Sporočila';
+
+  @override
+  String get chats_nothingFound => 'Nič ni najdeno';
+
+  @override
+  String chats_showAll(int count) {
+    return 'Pokaži vse ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return 'Prikazana so najnovejša sporočila: $count. Vnesite več, da zožite iskanje.';
+  }
 
   @override
   String get radioStats_dotHint =>

@@ -16586,6 +16586,126 @@ abstract class AppLocalizations {
   /// **'Reset to default size'**
   String get appSettings_chatTextSizeReset;
 
+  /// No description provided for @chat_messagePrivately.
+  ///
+  /// In en, this message translates to:
+  /// **'Message privately'**
+  String get chat_messagePrivately;
+
+  /// No description provided for @chat_senderNotHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'No advert heard from {name} yet, so they can\'t be messaged privately.'**
+  String chat_senderNotHeard(String name);
+
+  /// No description provided for @chat_addSenderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to contacts?'**
+  String get chat_addSenderTitle;
+
+  /// No description provided for @chat_addSenderToMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} isn\'t in your contacts. Add them to send a private message?'**
+  String chat_addSenderToMessage(String name);
+
+  /// No description provided for @chat_pickSenderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which {name}?'**
+  String chat_pickSenderTitle(String name);
+
+  /// No description provided for @chat_pickSenderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More than one node uses this name'**
+  String get chat_pickSenderSubtitle;
+
+  /// No description provided for @chat_contactsFullTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts full ({count}/{max})'**
+  String chat_contactsFullTitle(int count, int max);
+
+  /// No description provided for @chat_contactsFullSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a contact to replace with {name}'**
+  String chat_contactsFullSubtitle(String name);
+
+  /// No description provided for @chat_contactsFullNoRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts are full and every contact is a favorite. Remove one first.'**
+  String get chat_contactsFullNoRoom;
+
+  /// No description provided for @chat_leastRecentlyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'least recently active'**
+  String get chat_leastRecentlyActive;
+
+  /// No description provided for @chat_replaceContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace contact?'**
+  String get chat_replaceContactTitle;
+
+  /// No description provided for @chat_replaceContactMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {oldName} from the radio\'s contacts and add {newName}? Chat history with {oldName} is kept.'**
+  String chat_replaceContactMessage(String oldName, String newName);
+
+  /// No description provided for @chat_replaceContactConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get chat_replaceContactConfirm;
+
+  /// No description provided for @shareChannel_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Share channel'**
+  String get shareChannel_title;
+
+  /// No description provided for @shareChannel_scanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this code to join the channel'**
+  String get shareChannel_scanHint;
+
+  /// No description provided for @shareChannel_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with this code can read and write in this channel. Share it only with people you trust.'**
+  String get shareChannel_warning;
+
+  /// No description provided for @shareChannel_copyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get shareChannel_copyLink;
+
+  /// No description provided for @shareChannel_linkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel link copied'**
+  String get shareChannel_linkCopied;
+
+  /// No description provided for @shareChannel_shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t share the channel'**
+  String get shareChannel_shareFailed;
+
+  /// Screen reader label of the sender's picture beside a channel message; opens message privately and add to contacts
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String channelSender_options(String name);
+
   /// No description provided for @scanner_noRadiosTitle.
   ///
   /// In en, this message translates to:
@@ -16675,6 +16795,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your radio has not heard a repeater directly yet. When it does, the signal shows here and you can tap it to see the list.'**
   String get snrIndicator_noneHeard;
+
+  /// No description provided for @contacts_showOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on map'**
+  String get contacts_showOnMap;
+
+  /// No description provided for @contacts_myCode.
+  ///
+  /// In en, this message translates to:
+  /// **'My code'**
+  String get contacts_myCode;
+
+  /// No description provided for @nav_chats.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats'**
+  String get nav_chats;
+
+  /// No description provided for @chats_search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search chats and messages'**
+  String get chats_search;
+
+  /// No description provided for @chats_filterPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get chats_filterPeople;
+
+  /// No description provided for @chats_noUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing unread'**
+  String get chats_noUnread;
+
+  /// No description provided for @chats_noPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages with people yet'**
+  String get chats_noPeople;
+
+  /// No description provided for @chats_noPeopleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a contact to write to. Your conversations then show up here.'**
+  String get chats_noPeopleHint;
+
+  /// No description provided for @chats_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No chats yet'**
+  String get chats_empty;
+
+  /// No description provided for @chats_emptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + to write to someone or add a channel. Your conversations show up here.'**
+  String get chats_emptyHint;
+
+  /// No description provided for @chats_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat or channel'**
+  String get chats_new;
+
+  /// No description provided for @chats_messageContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Message a contact'**
+  String get chats_messageContact;
+
+  /// No description provided for @chats_noContactsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a contact first, then you can write to them.'**
+  String get chats_noContactsHint;
+
+  /// No description provided for @chats_manageChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage channels'**
+  String get chats_manageChannels;
+
+  /// No description provided for @chats_pin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin to top'**
+  String get chats_pin;
+
+  /// No description provided for @chats_unpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get chats_unpin;
+
+  /// No description provided for @chats_pinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get chats_pinned;
+
+  /// No description provided for @chats_markAllReadConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark every chat and channel as read? This cannot be undone.'**
+  String get chats_markAllReadConfirm;
+
+  /// No description provided for @chats_previewFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {message}'**
+  String chats_previewFrom(String name, String message);
+
+  /// No description provided for @chats_messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get chats_messages;
+
+  /// No description provided for @chats_nothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get chats_nothingFound;
+
+  /// No description provided for @chats_showAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({count})'**
+  String chats_showAll(int count);
+
+  /// No description provided for @chats_moreMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the newest {count} messages. Type more to narrow the search.'**
+  String chats_moreMatches(int count);
 
   /// No description provided for @radioStats_dotHint.
   ///

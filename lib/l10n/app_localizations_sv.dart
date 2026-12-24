@@ -9961,6 +9961,82 @@ class AppLocalizationsSv extends AppLocalizations {
   String get appSettings_chatTextSizeReset => 'Återställ standardstorlek';
 
   @override
+  String get chat_messagePrivately => 'Skriv privat';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return 'Ingen annons har hörts från $name än, så det går inte att skriva privat.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Lägg till i kontakter?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name finns inte bland dina kontakter. Lägga till för att skicka ett privat meddelande?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Vilken $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => 'Flera noder använder det här namnet';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Kontakterna är fulla ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Välj en kontakt att ersätta med $name';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'Kontakterna är fulla och alla är favoriter. Ta bort en först.';
+
+  @override
+  String get chat_leastRecentlyActive => 'minst nyligen aktiv';
+
+  @override
+  String get chat_replaceContactTitle => 'Ersätta kontakt?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return 'Ta bort $oldName från radions kontakter och lägga till $newName? Chatthistoriken med $oldName sparas.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Ersätt';
+
+  @override
+  String get shareChannel_title => 'Dela kanal';
+
+  @override
+  String get shareChannel_scanHint => 'Skanna koden för att gå med i kanalen';
+
+  @override
+  String get shareChannel_warning =>
+      'Alla med den här koden kan läsa och skriva i kanalen. Dela den bara med personer du litar på.';
+
+  @override
+  String get shareChannel_copyLink => 'Kopiera länk';
+
+  @override
+  String get shareChannel_linkCopied => 'Kanallänken kopierad';
+
+  @override
+  String get shareChannel_shareFailed => 'Det gick inte att dela kanalen';
+
+  @override
+  String channelSender_options(String name) {
+    return 'Alternativ för $name';
+  }
+
+  @override
   String get scanner_noRadiosTitle => 'Inga radior hittades';
 
   @override
@@ -10015,6 +10091,85 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get snrIndicator_noneHeard =>
       'Din radio har inte hört någon repeater direkt än. När den gör det visas signalen här, och du kan trycka på den för att se listan.';
+
+  @override
+  String get contacts_showOnMap => 'Visa på kartan';
+
+  @override
+  String get contacts_myCode => 'Min kod';
+
+  @override
+  String get nav_chats => 'Chattar';
+
+  @override
+  String get chats_search => 'Sök chattar och meddelanden';
+
+  @override
+  String get chats_filterPeople => 'Personer';
+
+  @override
+  String get chats_noUnread => 'Inget oläst';
+
+  @override
+  String get chats_noPeople => 'Inga meddelanden med personer än';
+
+  @override
+  String get chats_noPeopleHint =>
+      'Välj en kontakt att skriva till. Dina konversationer visas sedan här.';
+
+  @override
+  String get chats_empty => 'Inga chattar än';
+
+  @override
+  String get chats_emptyHint =>
+      'Tryck på + för att skriva till någon eller lägga till en kanal. Dina konversationer visas här.';
+
+  @override
+  String get chats_new => 'Ny chatt eller kanal';
+
+  @override
+  String get chats_messageContact => 'Skriv till en kontakt';
+
+  @override
+  String get chats_noContactsHint =>
+      'Lägg först till en kontakt, sedan kan du skriva till den.';
+
+  @override
+  String get chats_manageChannels => 'Hantera kanaler';
+
+  @override
+  String get chats_pin => 'Fäst överst';
+
+  @override
+  String get chats_unpin => 'Lossa';
+
+  @override
+  String get chats_pinned => 'Fästa';
+
+  @override
+  String get chats_markAllReadConfirm =>
+      'Markera alla chattar och kanaler som lästa? Det går inte att ångra.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'Meddelanden';
+
+  @override
+  String get chats_nothingFound => 'Inget hittades';
+
+  @override
+  String chats_showAll(int count) {
+    return 'Visa alla ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return 'Visar de $count nyaste meddelandena. Skriv mer för att begränsa sökningen.';
+  }
 
   @override
   String get radioStats_dotHint =>

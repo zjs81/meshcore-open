@@ -845,11 +845,13 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  for (final (label, screen) in [
-    (_l10n.contacts_title, ContactsScreen),
-    (_l10n.channels_title, ChannelsScreen),
+  // Contacts is a tab and replaces the stack, so Back can't return to Device
+  // Info; Channels is a page on top of it.
+  for (final (label, screen, isTab) in [
+    (_l10n.contacts_title, ContactsScreen, true),
+    (_l10n.channels_title, ChannelsScreen, false),
   ]) {
-    testWidgets('$label tile switches to its tab', (tester) async {
+    testWidgets('$label tile opens its screen', (tester) async {
       tester.view.physicalSize = const Size(400, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -864,8 +866,10 @@ void main() {
       await tester.tap(find.text(label.toUpperCase()));
       await _frames(tester);
       expect(find.byType(screen), findsOneWidget);
-      // The tab replaces the stack, so Back can't return to Device Info.
-      expect(find.byType(DeviceInfoScreen, skipOffstage: false), findsNothing);
+      expect(
+        find.byType(DeviceInfoScreen, skipOffstage: false),
+        isTab ? findsNothing : findsOneWidget,
+      );
       await tester.pumpWidget(const SizedBox());
     });
   }

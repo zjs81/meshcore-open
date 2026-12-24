@@ -10014,6 +10014,84 @@ class AppLocalizationsHu extends AppLocalizations {
   String get appSettings_chatTextSizeReset => 'Alapméret visszaállítása';
 
   @override
+  String get chat_messagePrivately => 'Privát üzenet';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return '$name hirdetése még nem érkezett meg, ezért nem küldhet neki privát üzenetet.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Hozzáadja a kapcsolatokhoz?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name nincs a kapcsolatai között. Hozzáadja, hogy privát üzenetet küldhessen?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Melyik $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle =>
+      'Több csomópont is ezt a nevet használja';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Kapcsolatok megteltek ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Válasszon kapcsolatot, amelyet erre cserél: $name';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'A kapcsolatlista tele van, és mind kedvenc. Előbb távolítson el egyet.';
+
+  @override
+  String get chat_leastRecentlyActive => 'legrégebben aktív';
+
+  @override
+  String get chat_replaceContactTitle => 'Lecseréli a kapcsolatot?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return 'Eltávolítja $oldName kapcsolatot a rádióról, és hozzáadja ezt: $newName? A(z) $oldName csevegési előzményei megmaradnak.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Csere';
+
+  @override
+  String get shareChannel_title => 'Csatorna megosztása';
+
+  @override
+  String get shareChannel_scanHint =>
+      'Olvassa be a kódot a csatornához való csatlakozáshoz';
+
+  @override
+  String get shareChannel_warning =>
+      'A kód birtokában bárki olvashat és írhat ebben a csatornában. Csak megbízható emberekkel ossza meg.';
+
+  @override
+  String get shareChannel_copyLink => 'Link másolása';
+
+  @override
+  String get shareChannel_linkCopied => 'Csatornalink másolva';
+
+  @override
+  String get shareChannel_shareFailed => 'A csatornát nem sikerült megosztani';
+
+  @override
+  String channelSender_options(String name) {
+    return 'Lehetőségek: $name';
+  }
+
+  @override
   String get scanner_noRadiosTitle => 'Nem található rádió';
 
   @override
@@ -10069,6 +10147,85 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get snrIndicator_noneHeard =>
       'A rádiója még nem hallott közvetlenül átjátszót. Amikor hall, itt megjelenik a jel, és rákoppintva láthatja a listát.';
+
+  @override
+  String get contacts_showOnMap => 'Mutatás a térképen';
+
+  @override
+  String get contacts_myCode => 'Saját kódom';
+
+  @override
+  String get nav_chats => 'Csevegések';
+
+  @override
+  String get chats_search => 'Keresés csevegésekben és üzenetekben';
+
+  @override
+  String get chats_filterPeople => 'Emberek';
+
+  @override
+  String get chats_noUnread => 'Nincs olvasatlan';
+
+  @override
+  String get chats_noPeople => 'Még nincs üzenetváltás senkivel';
+
+  @override
+  String get chats_noPeopleHint =>
+      'Válasszon egy kapcsolatot, akinek írna. A beszélgetései ezután itt jelennek meg.';
+
+  @override
+  String get chats_empty => 'Még nincs csevegés';
+
+  @override
+  String get chats_emptyHint =>
+      'Koppintson a + gombra, hogy írjon valakinek vagy csatornát adjon hozzá. A beszélgetései itt jelennek meg.';
+
+  @override
+  String get chats_new => 'Új csevegés vagy csatorna';
+
+  @override
+  String get chats_messageContact => 'Üzenet egy kapcsolatnak';
+
+  @override
+  String get chats_noContactsHint =>
+      'Előbb adjon hozzá egy kapcsolatot, utána írhat neki.';
+
+  @override
+  String get chats_manageChannels => 'Csatornák kezelése';
+
+  @override
+  String get chats_pin => 'Rögzítés felülre';
+
+  @override
+  String get chats_unpin => 'Feloldás';
+
+  @override
+  String get chats_pinned => 'Rögzítve';
+
+  @override
+  String get chats_markAllReadConfirm =>
+      'Minden csevegést és csatornát olvasottnak jelöl? Ez nem vonható vissza.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'Üzenetek';
+
+  @override
+  String get chats_nothingFound => 'Nincs találat';
+
+  @override
+  String chats_showAll(int count) {
+    return 'Összes mutatása ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return 'A legújabb $count üzenet látható. A szűkítéshez írjon be többet.';
+  }
 
   @override
   String get radioStats_dotHint =>

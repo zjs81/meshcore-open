@@ -645,7 +645,7 @@ String themeIconSlotLabel(BuildContext context, ThemeIconSlot slot) {
     case ThemeIconSlot.contacts:
       return l10n.nav_contacts;
     case ThemeIconSlot.channels:
-      return l10n.nav_channels;
+      return l10n.nav_chats;
     case ThemeIconSlot.map:
       return l10n.nav_map;
     case ThemeIconSlot.send:

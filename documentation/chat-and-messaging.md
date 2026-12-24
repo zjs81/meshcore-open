@@ -19,8 +19,8 @@ From the Contacts screen, tap any Chat-type contact to open the ChatScreen.
 - **Title**: Contact name
 - **Subtitle**: Current routing path label (e.g., "2 hops", "flood (auto)", "direct (forced)") and unread count. Tapping the subtitle shows the full path details.
 - **Action buttons**:
-  - **Search** (magnifier icon): Replaces the title with a search field and lists every message in this conversation's full history whose text (or translation) matches the typed word, newest first, with matches highlighted. Matching ignores case, accents and separators (`zrepeater` finds `z-repeater`). Channel search also matches sender names and skips messages caught by the [message filter](message-filter.md). Back, Esc or the arrow closes search. Channel chats have the same button.
-  - **Overflow menu** (⋮ icon): Contains Routing, Info, Bookmarks, Telemetry, Settings (link images and telemetry permissions), Chat background, Clear Chat, and Remove from contacts (rooms also have Room Server Management). Routing opens the routing sheet where you can switch between Auto, Direct, and Flood routing and manage recent paths (hop count, round-trip time, age, success count, color-coded by repeater). Info shows a dialog with contact type, path, GPS coordinates, and public key. Chat background sets a color or picture (with a fade slider) behind this chat only; see [Chat backgrounds](themes.md#chat-backgrounds).
+  - **Search** (magnifier icon): Replaces the title with a search field and lists every message in this conversation's full history whose text (or translation) matches the typed word, newest first, with matches highlighted. Matching ignores case, accents and separators (`zrepeater` finds `z-repeater`). Channel search also matches sender names and skips messages caught by the [message filter](message-filter.md). Each result shows the time its message shows in the chat. Back, Esc or the arrow closes search. Channel chats have the same button.
+  - **Overflow menu** (⋮ icon): Contains the [contact actions](contacts.md#contact-actions) (Contact Info, Show on map, Routing, Path Trace, Telemetry, favorite, copy and share; rooms also have Room Server Management), then Compression, Settings (link images and telemetry permissions), Bookmarks, Chat background, Clear Chat, and Remove from contacts. Routing opens the routing sheet where you can switch between Auto, Direct, and Flood routing and manage recent paths (hop count, round-trip time, age, success count, color-coded by repeater). Contact Info shows a dialog with contact type, path, GPS coordinates, last seen, and public key. Chat background sets a color or picture (with a fade slider) behind this chat only; see [Chat backgrounds](themes.md#chat-backgrounds).
 
 ### Compression
 
@@ -33,7 +33,7 @@ The top-right menu has a **Compression: Off**, **SMAZ** or **Cyr2Lat** item for 
 - **Holiday animations**: A new message with a holiday greeting ("Happy Halloween", "Merry Christmas", and so on, in any app language) plays a short animation. Turn off in App Settings → Appearance; see [Holiday message animations](themes.md#holiday-message-animations)
 - **Outgoing messages**: Right-aligned, primary color background. **Failed messages** change to a red-toned error container background
 - **Incoming messages**: Left-aligned, grey background with a colored avatar (initial letter or first emoji of sender name; color is deterministic from a hash of the sender name)
-- Long-press a message and choose **Bookmark** to show a yellow bookmark on the bubble (choosing **Remove bookmark** prompts for confirmation before removing it). **Bookmarks** in the chat menu opens the **Bookmarks** screen scoped to this conversation, with a split pill at the top to switch between **All** and the current contact; use **Bookmarks** in the Contacts or Channels screen menu to browse all saved messages across conversations, including those from deleted contacts or channels. The **Bookmarks** screen includes search (matching message text, translations, sender names, and conversation names, and scrolling to the highlighted card when a result is tapped), a copy button and remove button on each card, long-press multi-selection for bulk removal, and a confirmation dialog before removing single or selected bookmarks. It is ordered oldest-to-newest and opens at the newest message. The Export screen can save or share a dated Markdown file, grouped by contact and then channel, with linked URLs and URL-image embeds. Links remain tappable, and supported URL-image previews are shown when **Load images from links** is enabled in App Settings.
+- Long-press a message and choose **Bookmark** to show a yellow bookmark on the bubble (choosing **Remove bookmark** prompts for confirmation before removing it). **Bookmarks** in the chat menu opens the **Bookmarks** screen scoped to this conversation, with a split pill at the top to switch between **All** and the current contact; use **Bookmarks** in the Chats, Contacts or Channels screen menu to browse all saved messages across conversations, including those from deleted contacts or channels. The **Bookmarks** screen includes search (matching message text, translations, sender names, and conversation names, and scrolling to the highlighted card when a result is tapped), a copy button and remove button on each card, long-press multi-selection for bulk removal, and a confirmation dialog before removing single or selected bookmarks. It is ordered oldest-to-newest and opens at the newest message. The Export screen can save or share a dated Markdown file, grouped by contact and then channel, with linked URLs and URL-image embeds. Links remain tappable, and supported URL-image previews are shown when **Load images from links** is enabled in App Settings.
 - Bubble width capped at 72% of screen width
 - Hyperlinks rendered as tappable underlined text; inline decimal GPS coordinates are rendered as bold underlined links (see [Inline GPS Coordinates](#inline-gps-coordinates))
 - Message text follows the system font size (Android/iOS accessibility text size); pinch-to-zoom scales on top of it
@@ -53,7 +53,7 @@ The composer is a rounded bubble at the bottom of the chat with one round button
 - **Mentions**: Typing `@` at the start of a word opens a short list above the field. In a channel the people who recently posted there come first, then contacts. In a direct chat the open contact comes first, then the others. The list uses the same fuzzy ranking as contact search, so `@bigbro` can offer Big Brother and `@zrep` can offer `z-repeater`. Tap a row (or press Enter, on a keyboard) to replace the `@query` with `@[Name] ` — the same token a reply sends, including names that contain spaces or emoji. Space, Esc, or moving the cursor off the `@query` closes the list. The list stays above the field while the soft keyboard is open.
 - **Byte counter**: appears in the bottom-right of the bubble once a message passes 70 % of the limit, and turns red near the limit
 - **Translation button** (inside the bubble, right): Shown only when translation is enabled in App Settings. Tap to configure outgoing-message translation language and on/off toggle.
-- **Reply preview**: In channel chat, replying shows the quoted message at the top of the bubble with a **✕** to cancel and, when the original had a region, the region chip
+- **Reply preview**: Replying shows the quoted message at the top of the bubble with a **✕** to cancel and, in channel chat when the original had a region, the region chip
 - With a hardware keyboard (browsers, desktop apps, iPhone and iPad): Enter or Numpad Enter sends, Shift+Enter starts a new line. In the Android app, Enter and Shift+Enter both start a new line
 - When a GIF is selected, the bubble shows a GIF preview with a remove button; Enter sends it
 - With no radio connected, the bubble says so and a **Connect** button takes the place of the round button
@@ -152,6 +152,17 @@ When a direct message is sent:
 
 Long-press a failed message → "Retry" to re-send using the current routing settings.
 
+## Replies
+
+Direct and room chats can answer a specific message, as [channels](channels.md#replies) can:
+
+- **Start a reply**: long-press (or right-click) any message and choose **Reply**, swipe an incoming message left on a phone or in a mobile browser, or point at a message with a mouse and click **Reply** beside it. In a desktop browser, drag from the sender name or time row.
+- The quoted message shows above the text field; **✕** cancels. The **Location** and **Draw image** actions are never sent as a reply.
+- The sent text starts with `@[Name] `, so other MeshCore apps show who is answered. The name counts toward the message length limit. `Name` is the contact in a direct chat and the author of the post in a room; a room author the app does not know is named by the first 8 characters of their key.
+- Your reply shows the quote inside its bubble. Tap the quote to go to the original, loading older messages when needed.
+- **Received replies**: the text only carries a name, not which message is meant. As in channels, the quote is the latest message from that name, including your own messages when it is your name. When no message matches, the text is shown as it came, with `@[Name]` in front.
+- Retry and Resend keep the quote. Copy gives the text as sent or received, `@[Name] ` included, as in channels. Replying needs a connected radio.
+
 ## Reactions
 
 Add emoji reactions to incoming messages (not your own):
@@ -167,6 +178,7 @@ Add emoji reactions to incoming messages (not your own):
 
 | Action | Availability | Description |
 |---|---|---|
+| Reply | All messages, radio connected | Quotes the message in the composer; see [Replies](#replies) |
 | Add reaction | Incoming messages only | Opens emoji picker |
 | View path | All platforms: long-press/right-click menu | Shows message routing path |
 | Copy | All messages | Copies text to clipboard |
@@ -185,7 +197,7 @@ In a desktop app, or in a desktop browser on macOS, Windows or Linux whose main 
 
 ### Buttons Beside a Message
 
-On any platform, a mouse, trackpad or hovering pen over a message shows round buttons beside its bubble: **Reply** on channel text messages, yours included, and **More options**, which opens the message menu. Direct chats, rooms, image messages and channels while offline get More options only. Each message shows what fits beside its own bubble: both, More options only, or none; in a desktop app or desktop browser a long bubble narrows instead to keep More options. Touch and Tab never show them, and they hide while dragging and selecting. Screen readers reach them after each message in the desktop apps and all browsers; the phone apps are unchanged.
+On any platform, a mouse, trackpad or hovering pen over a message shows round buttons beside its bubble: **Reply** on text messages, yours included, and **More options**, which opens the message menu. Image messages, and every chat while offline, get More options only. Each message shows what fits beside its own bubble: both, More options only, or none; in a desktop app or desktop browser a long bubble narrows instead to keep More options. Touch and Tab never show them, and they hide while dragging and selecting. Screen readers reach them after each message in the desktop apps and all browsers; the phone apps are unchanged.
 
 ## Selecting Several Messages
 

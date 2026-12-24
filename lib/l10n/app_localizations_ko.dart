@@ -9613,6 +9613,81 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appSettings_chatTextSizeReset => '기본 크기로 되돌리기';
 
   @override
+  String get chat_messagePrivately => '개인 메시지';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return '아직 $name의 어드버트를 받지 못해 개인 메시지를 보낼 수 없습니다.';
+  }
+
+  @override
+  String get chat_addSenderTitle => '연락처에 추가할까요?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name은(는) 연락처에 없습니다. 추가해서 개인 메시지를 보낼까요?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return '어느 $name인가요?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => '이 이름을 쓰는 노드가 여러 개입니다';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return '연락처 가득 참 ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return '$name(으)로 바꿀 연락처를 고르세요';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom => '연락처가 가득 찼고 모두 즐겨찾기입니다. 먼저 하나를 제거하세요.';
+
+  @override
+  String get chat_leastRecentlyActive => '가장 오래 활동 없음';
+
+  @override
+  String get chat_replaceContactTitle => '연락처를 바꿀까요?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return '라디오의 연락처에서 $oldName을(를) 제거하고 $newName을(를) 추가할까요? $oldName과의 채팅 기록은 유지됩니다.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => '바꾸기';
+
+  @override
+  String get shareChannel_title => '채널 공유';
+
+  @override
+  String get shareChannel_scanHint => '이 코드를 스캔해 채널에 참여하세요';
+
+  @override
+  String get shareChannel_warning =>
+      '이 코드가 있으면 누구나 이 채널을 읽고 쓸 수 있습니다. 믿는 사람에게만 공유하세요.';
+
+  @override
+  String get shareChannel_copyLink => '링크 복사';
+
+  @override
+  String get shareChannel_linkCopied => '채널 링크를 복사했습니다';
+
+  @override
+  String get shareChannel_shareFailed => '채널을 공유할 수 없습니다';
+
+  @override
+  String channelSender_options(String name) {
+    return '$name 옵션';
+  }
+
+  @override
   String get scanner_noRadiosTitle => '라디오를 찾지 못했습니다';
 
   @override
@@ -9663,6 +9738,82 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get snrIndicator_noneHeard =>
       '라디오가 아직 리피터를 직접 수신하지 못했습니다. 수신하면 여기에 신호가 표시되고, 눌러서 목록을 볼 수 있습니다.';
+
+  @override
+  String get contacts_showOnMap => '지도에서 보기';
+
+  @override
+  String get contacts_myCode => '내 코드';
+
+  @override
+  String get nav_chats => '채팅';
+
+  @override
+  String get chats_search => '채팅과 메시지 검색';
+
+  @override
+  String get chats_filterPeople => '사람';
+
+  @override
+  String get chats_noUnread => '읽지 않은 항목 없음';
+
+  @override
+  String get chats_noPeople => '아직 사람과 주고받은 메시지가 없습니다';
+
+  @override
+  String get chats_noPeopleHint => '메시지를 보낼 연락처를 고르세요. 대화가 여기에 표시됩니다.';
+
+  @override
+  String get chats_empty => '아직 채팅이 없습니다';
+
+  @override
+  String get chats_emptyHint =>
+      '+를 눌러 누군가에게 메시지를 보내거나 채널을 추가하세요. 대화가 여기에 표시됩니다.';
+
+  @override
+  String get chats_new => '새 채팅 또는 채널';
+
+  @override
+  String get chats_messageContact => '연락처에 메시지 보내기';
+
+  @override
+  String get chats_noContactsHint => '먼저 연락처를 추가하면 메시지를 보낼 수 있습니다.';
+
+  @override
+  String get chats_manageChannels => '채널 관리';
+
+  @override
+  String get chats_pin => '맨 위에 고정';
+
+  @override
+  String get chats_unpin => '고정 해제';
+
+  @override
+  String get chats_pinned => '고정됨';
+
+  @override
+  String get chats_markAllReadConfirm => '모든 채팅과 채널을 읽음으로 표시할까요? 되돌릴 수 없습니다.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => '메시지';
+
+  @override
+  String get chats_nothingFound => '결과 없음';
+
+  @override
+  String chats_showAll(int count) {
+    return '모두 보기 ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return '최신 메시지 $count개를 표시합니다. 더 입력해 검색을 좁히세요.';
+  }
 
   @override
   String get radioStats_dotHint => '상단 바의 점은 무전기가 송신하거나 수신하는 동안 깜박입니다.';
