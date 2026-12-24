@@ -1657,7 +1657,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get appSettings_ipfsImageLinksSubtitle =>
-      'Nahrávání obrázků (nebo souborů) z URL přes poskytovatele IPFS a výchozí brána pro příjem';
+      'Nahrávání obrázků (nebo souborů) pro odkazy URL přes poskytovatele IPFS a výchozí brána pro příjem';
 
   @override
   String get appSettings_loadLinkImages => 'Načítat obrázky z odkazů';
@@ -1705,7 +1705,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get appSettings_ipfsImageLinksDescription =>
-      'Veřejná brána stahuje obrázky ve formátu ipfs:. Brána pro nahrávání slouží k vytváření odkazů ke sdílení nahraných obrázků nebo souborů z URL.';
+      'Veřejná brána stahuje obrázky ve formátu ipfs:. Brána pro nahrávání slouží k vytváření odkazů ke sdílení nahraných URL obrázků nebo souborů.';
 
   @override
   String get appSettings_battery => 'Baterie';
@@ -4949,11 +4949,11 @@ class AppLocalizationsCs extends AppLocalizations {
   String get telemetry_noData => 'Žádná telemetrická data nejsou k dispozici.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'Popisky telemetrie';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return 'Popisky: $name';
   }
 
   @override
@@ -4963,80 +4963,80 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'Firmware zatím nebyl načten. Načte se po přihlášení správce.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => 'Automaticky';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'Odpovídá tomuto firmwaru: $name';
   }
 
   @override
   String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+      'Tomuto firmwaru neodpovídá žádný profil';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'Žádný';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => 'Obyčejné popisky kanálů';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'Zatím žádné profily popisků: Otevřete soubor nebo vložte JSON';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'Otevřít soubor';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return 'Import se nezdařil: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'Uložit soubor';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return 'Uloženo: $file';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return 'Uložení se nezdařilo: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'Vložit JSON';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'Vložte profil popisků telemetrie (JSON)';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return 'Importováno: $name';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'Kopírovat JSON';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name zkopírováno jako JSON';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => 'Importováno';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => 'Odebrat importovaný profil';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (senzor poslal $reported W)';
   }
 
   @override
@@ -6958,7 +6958,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get receivedImage_syntheticBadge => 'Rekonstruováno AI';
 
   @override
-  String get receivedImage_packetInfo => 'Informace o paketech';
+  String get receivedImage_packetInfo => 'Informace o paketu';
 
   @override
   String get receivedImage_parityRecovered =>
@@ -7949,11 +7949,11 @@ class AppLocalizationsCs extends AppLocalizations {
       'Dlouhé řady jednoho znaku, například \"aaaaaaaaaaaaaaaaaaaa\"';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => 'Budoucí čas zpráv';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      'Zprávy s časem o více než 5 minut napřed. Skryje i lidi, kterým jdou hodiny rádia špatně.';
 
   @override
   String get messageFilter_learning => 'Učit se z nahlášení spamu';
@@ -8045,7 +8045,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+      'Filtrováno: odesláno s časem v budoucnosti';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8765,7 +8765,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return 'Podřízený regionu $parent';
   }
 
   @override
@@ -8795,7 +8795,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+      'má podřízené regiony. Nejprve je odeberte';
 
   @override
   String get repeater_regionsHome => 'Domovský region';
@@ -8814,11 +8814,11 @@ class AppLocalizationsCs extends AppLocalizations {
       'Klepnutím na Obnovit načtete regiony z opakovače';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => 'Nadřazený region';
 
   @override
   String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+      'Nepovinné. Umístí nový region pod existující';
 
   @override
   String get repeater_regionsRefresh => 'Obnovit regiony';
@@ -9190,12 +9190,12 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'Vychází z MeshCore $version';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return 'Sestavení $id';
   }
 
   @override
@@ -10002,16 +10002,15 @@ class AppLocalizationsCs extends AppLocalizations {
   String get chess_moveConfirmPlay => 'Zahrát tah';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'CLI rádia';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => 'Nepřišla žádná odpověď.';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'Vyžaduje firmware v1.18+ (ver code 14+)';
 
   @override
-  String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+  String get settings_companionCliSubtitle => 'Spouštět příkazy na tomto rádiu';
 }

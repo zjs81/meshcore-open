@@ -1661,7 +1661,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get appSettings_loadLinkImagesSubtitle =>
-      'A hivatkozásokban lévő képek megjelenítése az üzenetekben. A kép betöltése megosztja az IP-címedet a képet tároló webhellyel.';
+      'A hivatkozásokban lévő képek megjelenítése az üzenetekben. A kép betöltése megosztja az IP-címét a képet tároló webhellyel.';
 
   @override
   String get appSettings_showLinkImagesByDefault =>
@@ -1669,7 +1669,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get appSettings_showLinkImagesByDefaultSubtitle =>
-      'A hivatkozott képek betöltése minden csevegésben, ha ott nem kapcsoltad ki. Ez minden csevegésben megosztja az IP-címedet a képtárolókkal.';
+      'A hivatkozott képek betöltése minden csevegésben, ha ott nem kapcsolta ki. Ez minden csevegésben megosztja az IP-címét a képtárolókkal.';
 
   @override
   String get appSettings_publicIpfsGateway => 'Nyilvános átjáró';
@@ -1688,7 +1688,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get appSettings_uploadIpfsGatewaySubtitle =>
-      'Átjáró a kép vagy fájl URL-hivatkozásként való megosztásához. Hagyd üresen az ipfs: formátumhoz, amelyet más kliensek esetleg nem tudnak megnyitni.';
+      'Átjáró a kép vagy fájl URL-hivatkozásként való megosztásához. Hagyja üresen az ipfs: formátumhoz, amelyet más kliensek esetleg nem tudnak megnyitni.';
 
   @override
   String get appSettings_uploadIpfsEndpoint => 'Feltöltési végpont';
@@ -2648,7 +2648,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chat_cancelReply => 'Válasz visszavonása';
 
   @override
-  String get chat_sendImageLora => 'Kép küldése MeshCore-on keresztül';
+  String get chat_sendImageLora => 'Kis felbontású kép küldése rádión';
 
   @override
   String get chat_sendImageIpfs => 'Kép vagy fájl küldése IPFS-en';
@@ -2660,37 +2660,37 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get chat_ipfsUploadNotConfigured =>
-      'Először állíts be egy IPFS-feltöltési szolgáltatót az Alkalmazásbeállításokban.';
+      'Először állítson be egy IPFS-feltöltési szolgáltatót az Alkalmazásbeállításokban.';
 
   @override
   String get chat_ipfsSelectedFileEmpty => 'A kiválasztott fájl üres.';
 
   @override
   String get chat_ipfsEndpointInvalid =>
-      'Az IPFS-feltöltési végpontnak teljes http:// vagy https:// címnek kell lennie. Ellenőrizd az Alkalmazásbeállításokban.';
+      'Az IPFS-feltöltési végpontnak teljes http:// vagy https:// címnek kell lennie. Ellenőrizze az Alkalmazásbeállításokban.';
 
   @override
   String get chat_ipfsPinataTokenMissing =>
-      'A Pinatához API-kulcs vagy JWT szükséges. Add meg az Alkalmazásbeállításokban.';
+      'A Pinatához API-kulcs vagy JWT szükséges. Adja meg az Alkalmazásbeállításokban.';
 
   @override
   String get chat_ipfsFilebaseTokenMissing =>
-      'A Filebase-hez API-token szükséges. Add meg az Alkalmazásbeállításokban.';
+      'A Filebase-hez API-token szükséges. Adja meg az Alkalmazásbeállításokban.';
 
   @override
   String get chat_ipfsKuboPathInvalid =>
-      'A Kubo feltöltési végpontnak /api/v0/add-ra kell végződnie. Ellenőrizd az Alkalmazásbeállításokban.';
+      'A Kubo feltöltési végpontnak /api/v0/add-ra kell végződnie. Ellenőrizze az Alkalmazásbeállításokban.';
 
   @override
   String get chat_ipfsLinkNoRoom =>
-      'Nincs elég hely a képhivatkozásnak. Rövidítsd az üzenetet, majd próbáld újra.';
+      'Nincs elég hely a képhivatkozásnak. Rövidítse az üzenetet, majd próbálja újra.';
 
   @override
   String get chat_ipfsLinkOverLimit =>
-      'A képhivatkozás hozzáadva, de az üzenet túl hosszú lett. Küldés előtt rövidítsd.';
+      'A képhivatkozás hozzáadva, de az üzenet túl hosszú lett. Küldés előtt rövidítse le.';
 
   @override
-  String get chat_imagePickFailed => 'Nem tudtam ezt a fenti fényre kapni';
+  String get chat_imagePickFailed => 'Ezt a képet nem sikerült megnyitni';
 
   @override
   String get chat_receivedGif => 'GIF-ot kapott';
@@ -4955,11 +4955,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get telemetry_noData => 'Nincsenek telemetriai adatok.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'Telemetria-címkék';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return 'Címkék: $name';
   }
 
   @override
@@ -4969,80 +4969,80 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'A firmware még nincs beolvasva. Rendszergazdai bejelentkezés után olvassa be.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => 'Automatikus';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'Ehhez a firmware-hez illik: $name';
   }
 
   @override
   String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+      'Egy profil sem illik ehhez a firmware-hez';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'Nincs';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => 'Egyszerű csatornacímkék';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'Még nincs címkeprofil: nyisson meg fájlt vagy illesszen be JSON-t';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'Fájl megnyitása';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return 'Az importálás nem sikerült: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'Fájl mentése';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return 'Mentve: $file';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return 'A mentés nem sikerült: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'JSON beillesztése';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'Illesszen be egy telemetria-címkeprofilt (JSON)';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return 'Importálva: $name';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'JSON másolása';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name JSON-ként másolva';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => 'Importált';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => 'Importált profil eltávolítása';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (az érzékelő ezt küldte: $reported W)';
   }
 
   @override
@@ -6376,41 +6376,41 @@ class AppLocalizationsHu extends AppLocalizations {
   String get translation_title => 'Fordítás';
 
   @override
-  String get imageMessages_enableTitle => 'Fenti hírüket biztosítani';
+  String get imageMessages_enableTitle => 'Képüzenetek engedélyezése';
 
   @override
   String get imageMessages_enableSubtitle =>
-      'Fényokat a hálózatban küldd el. Egyértelmű fénymodell hozzáadásra kell.';
+      'Képek küldése a mesh hálózaton. A képmodellt egyszer le kell tölteni.';
 
   @override
   String get imageMessages_modelSectionTitle => 'Képmodell';
 
   @override
-  String get imageMessages_downloadModel => 'Hozzáladás';
+  String get imageMessages_downloadModel => 'Letöltés';
 
   @override
-  String get imageMessages_cancelDownload => 'Színviselés';
+  String get imageMessages_cancelDownload => 'Mégsem';
 
   @override
-  String get imageMessages_removeModel => 'Kisnövezdés';
+  String get imageMessages_removeModel => 'Modell törlése';
 
   @override
-  String get imageMessages_modelReady => 'Hozzá';
+  String get imageMessages_modelReady => 'Kész';
 
   @override
   String get imageMessages_modelNotPublished =>
-      'Érkeztetve nem — ez a építési módszert nem lehet lejobbítani.';
+      'Még nem jelent meg — ez a verzió nem tudja letölteni.';
 
   @override
-  String get imageMessages_downloadFailed => 'Életmódelmát nem tudtam hozni.';
+  String get imageMessages_downloadFailed =>
+      'A képmodellt nem sikerült letölteni.';
 
   @override
-  String get imageMessages_autoProcessTitle =>
-      'Automatikusan kínaltatja fénybetek';
+  String get imageMessages_autoProcessTitle => 'Képek automatikus feldolgozása';
 
   @override
   String get imageMessages_autoProcessSubtitle =>
-      'Minden fenti image-t kiválasztsa meg, amikor érkezik. Minden más esetben 2 GB fényre kell szükséges; megoldja a rekonstruálisi a támogatásra egy klikkel.';
+      'Minden kép helyreállítása, amint megérkezik. Ez alkalmanként egy másodpercig kb. 2 GB memóriát használ; hagyja kikapcsolva, ha inkább koppintással állítaná helyre.';
 
   @override
   String get translation_enableTitle => 'Fordítás engedélyezése';
@@ -6699,15 +6699,15 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pathMap_unfollowPacket => 'A nézet feloldása a csomagból';
 
   @override
-  String get imageSend_title => 'Felhasználj az image';
+  String get imageSend_title => 'Kép küldése';
 
   @override
   String get imageSend_cropNote =>
-      '512 × 512 órák számára megosztva · képszöget nem biztosítva';
+      'Átméretezve 512 × 512-re · a képarány nem marad meg';
 
   @override
   String imageSend_lossyNote(int bytes) {
-    return 'Tömörítve körülbelül $bytes bájtra. A címzett modellje rekonstruálja, így a részletek eltérnek.';
+    return 'Tömörítve körülbelül $bytes bájtra. A címzett modellje állítja helyre, így a részletek eltérnek majd.';
   }
 
   @override
@@ -6718,15 +6718,15 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get imageSend_reconstructionUnavailable =>
-      'Ezen az eszközön nem jeleníthető meg a rekonstrukció előnézete.';
+      'Ezen az eszközön nem lehet előre megnézni a helyreállított képet.';
 
   @override
   String receivedImage_packetEchoes(int number, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count-szor ismételték',
-      one: 'egyszer ismételték',
+      other: '$count-szor ismételték meg',
+      one: 'egyszer ismételték meg',
       zero: 'egy átjátszó sem hallotta',
     );
     return '$number. csomag: $_temp0';
@@ -6737,8 +6737,8 @@ class AppLocalizationsHu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count-szor ismételték',
-      one: 'egyszer ismételték',
+      other: '$count-szor ismételték meg',
+      one: 'egyszer ismételték meg',
       zero: 'egy átjátszó sem hallotta',
     );
     return 'Helyreállító csomag: $_temp0';
@@ -6752,7 +6752,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get imageSend_versionsHint =>
-      'Minden változat kissé másként van rekonstruálva. Válassza azt, amelyik leginkább hasonlít a fényképére.';
+      'Minden változat kissé másként áll helyre. Válassza azt, amelyik leginkább hasonlít a fényképére.';
 
   @override
   String imageSend_versionLabel(int number) {
@@ -6772,31 +6772,31 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get imageSend_modelNotDownloaded =>
-      'A képmodell még nincs letöltve. Töltse le a Beállításokban a képek küldéséhez.';
+      'A képmodell még nincs letöltve. Képek küldéséhez töltse le a Beállításokban.';
 
   @override
   String get imageSend_originalSize => 'Eredeti';
 
   @override
-  String get imageSend_onAirSize => 'Erőben';
+  String get imageSend_onAirSize => 'Elküldve';
 
   @override
-  String get imageSend_quality => 'Hosszú Képesség';
+  String get imageSend_quality => 'Minőség';
 
   @override
-  String get imageSend_qualityStandard => 'Standard';
+  String get imageSend_qualityStandard => 'Normál';
 
   @override
-  String get imageSend_qualityHigh => 'High: Magas';
+  String get imageSend_qualityHigh => 'Magas';
 
   @override
-  String get imageSend_packetsLabel => 'Paketek';
+  String get imageSend_packetsLabel => 'Csomagok';
 
   @override
-  String get imageSend_airtimeLabel => 'Kiválasztás a fent';
+  String get imageSend_airtimeLabel => 'Adásidő';
 
   @override
-  String get imageSend_sizeLabel => 'Kártya';
+  String get imageSend_sizeLabel => 'Adatméret';
 
   @override
   String imageSend_packetsCount(int count) {
@@ -6818,83 +6818,83 @@ class AppLocalizationsHu extends AppLocalizations {
   String get imageSend_unknownValue => '—';
 
   @override
-  String get imageSend_radioUnknownTitle => 'Radiooldalok nem tudom';
+  String get imageSend_radioUnknownTitle => 'A rádió beállításai ismeretlenek';
 
   @override
   String get imageSend_radioUnknownBody =>
-      'Kizárdhoz kapcsolódd a rendszert, hogy a súly az az álló időt lehet elismerni.';
+      'Csatlakozzon egy eszközhöz, hogy az adásidő kiszámítható legyen.';
 
   @override
-  String get imageSend_longSendTitle => 'Uzun hírás';
+  String get imageSend_longSendTitle => 'Hosszú adás';
 
   @override
   String imageSend_longSendBody(String duration) {
-    return 'Ez megbízható a kanal $duration-n.';
+    return 'Ez körülbelül ennyi ideig foglalja a csatornát: $duration.';
   }
 
   @override
   String get imageSend_floodNote =>
-      'Flood útválasztás: a hatótávolságon belüli minden átjátszó minden csomagot újra sugároz, ezért a csatorna ennél tovább foglalt marad.';
+      'Elárasztásos útválasztás: a hatótávolságon belüli minden átjátszó minden csomagot újra elküld, ezért a csatorna ennél tovább foglalt marad.';
 
   @override
-  String get imageSend_parityTitle => 'Korzolás paksa';
+  String get imageSend_parityTitle => 'Helyreállító csomag hozzáadása';
 
   @override
   String get imageSend_paritySubtitle =>
-      'Egy kibőbbes kapszula. Gruppos hírselek nem érkezik, ezért az empfangó nem kell elismerni a jel, ha egy egyes kapszula kaland, hogy nem teljesen érkezz.';
+      'Egy további csomag. A csoportos üzeneteket nem igazolják vissza, így ha egyetlen csomag elvész, a címzett akkor is helyre tudja állítani a képet.';
 
   @override
-  String get imageSend_send => 'Keresés';
+  String get imageSend_send => 'Küldés';
 
   @override
-  String get imageSend_cancel => 'Színviselés';
+  String get imageSend_cancel => 'Mégsem';
 
   @override
-  String get imageSend_encodeFailed => 'Ez a fényet nem tudtam kódolni.';
+  String get imageSend_encodeFailed => 'Ezt a képet nem sikerült kódolni.';
 
   @override
   String get imageSend_codecDownloading =>
-      'Érdekesz az image model megstálása még van.';
+      'A képmodell letöltése még folyamatban van.';
 
   @override
   String get imageSend_codecUnavailable =>
-      'Felhasználó észintje nem kapható ezen a rendszert.';
+      'Ezen az eszközön nem lehet képet küldeni.';
 
   @override
   String get imageSend_codecDisabled =>
-      'Image hírletek belsőoldal elkalmáznak a konfigurációban.';
+      'A képüzenetek ki vannak kapcsolva a beállításokban.';
 
   @override
   String get imageSend_deviceUnsupported =>
-      'Ez a radio nem tudja verseni színekfájltakat. Habilítd a kompatibilis firmware 13 vagy újabb versionot kapcsált eszközet.';
+      'Ez a rádió nem tud képcsomagokat küldeni. Csatlakoztasson 13-as vagy újabb companion firmware-t futtató eszközt.';
 
   @override
   String get imageSend_directMessagesUnsupported =>
-      'Fényiak gyakorolják grupos adatban, ezért nem lehetek versenek egy hozzáfűzésre, csak egy kanalra.';
+      'A képek csoportos adatként utaznak, ezért csak csatornára küldhetők — közvetlen üzenetben nem.';
 
   @override
   String get imageSend_tooLarge =>
-      'A figyelmetes fentet nem kínálhat a körközlettel ismétálás elterjesztésére.';
+      'A kódolt kép több csomagból állna, mint amennyit a mesh formátum enged.';
 
   @override
   String imageSend_sentConfirmation(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'csomagként',
-      one: 'csomagként',
+      other: 'csomagban',
+      one: 'csomagban',
     );
     return 'Kép elküldve $count $_temp0.';
   }
 
   @override
   String imageSend_sendFailed(String error) {
-    return 'Fentami nem tűnik: $error';
+    return 'A képet nem sikerült elküldeni: $error';
   }
 
   @override
   String imageSend_sendingProgress(int sent, int total) {
-    return 'Felhasználó: Lehet a következőkét kifejezetet – $sent paket $total';
+    return 'Kép küldése — $sent. csomag, összesen: $total';
   }
 
   @override
@@ -6904,66 +6904,66 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String receivedImage_incoming(int received, int total) {
-    return 'Kulcsfontosságú: Kiválasztja meg a $received $total paketot';
+    return '$received/$total csomag';
   }
 
   @override
-  String get receivedImage_queued => 'Kódoláshoz küldőzve';
+  String get receivedImage_queued => 'Dekódolásra vár';
 
   @override
-  String get receivedImage_tapToDecode => 'Kódoláshoz klikd el';
+  String get receivedImage_tapToDecode => 'Koppintson a dekódoláshoz';
 
   @override
-  String get receivedImage_decoding => 'Korlátozás… egy 1 perc után';
+  String get receivedImage_decoding => 'Helyreállítás… kb. 1 mp';
 
   @override
   String receivedImage_incomplete(int received, int total) {
-    return 'Kérem, az $received $total paketet kapottak.';
+    return 'Hiányos kép — $received/$total csomag érkezett meg';
   }
 
   @override
-  String get receivedImage_corrupt => 'Fény nem tudtam megrealítani';
+  String get receivedImage_corrupt => 'A képet nem sikerült helyreállítani';
 
   @override
   String get receivedImage_decoderMissing =>
-      'Kezd az image — image decodálás nem kapható';
+      'Kép érkezett — a képdekódolás ki van kapcsolva';
 
   @override
-  String get receivedImage_evicted => 'Fény nem tartalmazva';
+  String get receivedImage_evicted => 'A kép már nincs tárolva';
 
   @override
-  String get receivedImage_retry => 'Kérem kell próbálni';
+  String get receivedImage_retry => 'Próbálja újra';
 
   @override
-  String get receivedImage_decodeAgain => 'Kodoldó';
+  String get receivedImage_decodeAgain => 'Újradekódolás';
 
   @override
-  String get receivedImage_openSettings => 'Jelzése';
+  String get receivedImage_openSettings => 'Beállítás';
 
   @override
-  String get receivedImage_tapToProcess => 'Klikd a feljelenítést';
+  String get receivedImage_tapToProcess => 'Koppintson a feldolgozáshoz';
 
   @override
   String get receivedImage_save => 'Kép mentése';
 
   @override
   String receivedImage_shareCaption(int bytes) {
-    return 'AI-jel rekonstruálva $bytes bájtból; a finom részletek generáltak, nem továbbítottak.';
+    return 'MI által helyreállítva $bytes bájtból; a finom részleteket a modell hozta létre, nem lettek elküldve.';
   }
 
   @override
-  String get receivedImage_syntheticBadge => 'MI által rekonstruálva';
+  String get receivedImage_syntheticBadge => 'MI-rekonstrukció';
 
   @override
   String get receivedImage_packetInfo => 'Csomag adatai';
 
   @override
   String get receivedImage_parityRecovered =>
-      'Egy csomag újra lett építve a helyreállító csomagból.';
+      'Egy csomag a helyreállító csomagból lett pótolva.';
 
   @override
   String receivedImage_decodeTime(int ms) {
-    return '$ms ms alatt rekonstruálva';
+    return 'Helyreállítva $ms ms alatt';
   }
 
   @override
@@ -7945,11 +7945,11 @@ class AppLocalizationsHu extends AppLocalizations {
       'Ugyanazon karakter hosszú sorozata, például „aaaaaaaaaaaaaaaaaaaa”';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => 'Jövőbeli üzenetidők';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      'Több mint 5 perccel előre időzítve küldték. Azokat is elrejti, akiknek rosszul jár a rádió órája.';
 
   @override
   String get messageFilter_learning => 'Tanulás a spambejelentésekből';
@@ -8038,7 +8038,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+      'Kiszűrve: jövőbeli idővel küldték';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8757,7 +8757,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return '$parent alrégiója';
   }
 
   @override
@@ -8787,7 +8787,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+      'alrégiói vannak. Előbb távolítsa el azokat';
 
   @override
   String get repeater_regionsHome => 'Saját régió';
@@ -8806,11 +8806,11 @@ class AppLocalizationsHu extends AppLocalizations {
       'Koppintson a frissítésre a régiók ismétlőről való betöltéséhez';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => 'Szülőrégió';
 
   @override
   String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+      'Nem kötelező. Az új régiót egy meglévő alá helyezi';
 
   @override
   String get repeater_regionsRefresh => 'Régiók frissítése';
@@ -9173,12 +9173,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'Alapja: MeshCore $version';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return 'Build: $id';
   }
 
   @override
@@ -9338,10 +9338,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mcoimg_useInEditor => 'Használat a szerkesztőben';
 
   @override
-  String get mcoimg_transportChannelData => 'Csatorna adat';
+  String get mcoimg_transportChannelData => 'Csatornaadat';
 
   @override
-  String get mcoimg_transportChannelText => 'Csatorna szöveg';
+  String get mcoimg_transportChannelText => 'Csatornaszöveg';
 
   @override
   String get mcoimg_transportDirectMessage => 'Közvetlen üzenet';
@@ -9427,7 +9427,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mcoimg_toolEllipse => 'Ellipszis';
 
   @override
-  String get mcoimg_redo => 'Mégis';
+  String get mcoimg_redo => 'Újra';
 
   @override
   String mcoimg_bytesOver(int bytes) {
@@ -9443,7 +9443,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get mcoimg_compressingFurther =>
-      'Kisebb kódolást keres. Már most elküldheti.';
+      'Kisebb kódolás keresése folyik. Már most elküldheti.';
 
   @override
   String get mcoimg_senderNameUnknown =>
@@ -9984,13 +9984,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get companionCli_title => 'Companion CLI';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => 'Nem érkezett válasz.';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'v1.18+ firmware szükséges (ver code 14+)';
 
   @override
   String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+      'Parancsok futtatása ezen a companion rádión';
 }

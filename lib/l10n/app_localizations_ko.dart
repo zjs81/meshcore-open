@@ -2524,7 +2524,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chat_cancelReply => '답장 취소';
 
   @override
-  String get chat_sendImageLora => 'MeshCore를 통해 이미지 보내기';
+  String get chat_sendImageLora => '무선으로 저해상도 이미지 보내기';
 
   @override
   String get chat_sendImageIpfs => 'IPFS로 이미지 또는 파일 보내기';
@@ -2564,7 +2564,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '이미지 링크를 추가했지만 메시지가 너무 깁니다. 보내기 전에 줄이세요.';
 
   @override
-  String get chat_imagePickFailed => '그 이미지를 열 수 없었어요.';
+  String get chat_imagePickFailed => '이미지를 열 수 없습니다';
 
   @override
   String get chat_receivedGif => 'GIF를 받았습니다';
@@ -4715,94 +4715,91 @@ class AppLocalizationsKo extends AppLocalizations {
   String get telemetry_noData => '텔레메트리 데이터는 제공되지 않습니다.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => '텔레메트리 라벨';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return '라벨: $name';
   }
 
   @override
   String telemetryProfile_firmware(String version) {
-    return 'Firmware: $version';
+    return '펌웨어: $version';
   }
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      '펌웨어를 아직 읽지 않았습니다. 관리자 로그인 후에 읽습니다.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => '자동';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return '이 펌웨어에 맞음: $name';
   }
 
   @override
-  String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+  String get telemetryProfile_automaticNoMatch => '이 펌웨어에 맞는 프로필이 없습니다';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => '없음';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => '기본 채널 라벨';
 
   @override
-  String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+  String get telemetryProfile_empty => '라벨 프로필이 없습니다. 파일을 열거나 JSON을 붙여넣으세요';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => '파일 열기';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return '가져올 수 없습니다: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => '파일 저장';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return '$file 저장됨';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return '저장할 수 없습니다: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'JSON 붙여넣기';
 
   @override
-  String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+  String get telemetryProfile_importHint => '텔레메트리 라벨 프로필(JSON)을 붙여넣으세요';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return '$name 가져옴';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'JSON 복사';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name을(를) JSON으로 복사함';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => '가져옴';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => '가져온 프로필 제거';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (센서 전송값 $reported W)';
   }
 
   @override
@@ -6088,7 +6085,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get imageMessages_enableSubtitle =>
-      '메시를 통해 이미지를 전송하세요. 일회성 이미지 모델 다운로드가 필요합니다.';
+      '메시를 통해 이미지를 보냅니다. 이미지 모델을 한 번 다운로드해야 합니다.';
 
   @override
   String get imageMessages_modelSectionTitle => '이미지 모델';
@@ -6107,17 +6104,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get imageMessages_modelNotPublished =>
-      '아직 출판되지 않았습니다 — 이 빌드로는 다운로드할 수 없습니다.';
+      '아직 게시되지 않았습니다 — 이 빌드에서는 다운로드할 수 없습니다.';
 
   @override
   String get imageMessages_downloadFailed => '이미지 모델을 다운로드할 수 없었습니다.';
 
   @override
-  String get imageMessages_autoProcessTitle => '자동으로 프로세스 이미지를 처리합니다.';
+  String get imageMessages_autoProcessTitle => '이미지 자동 처리';
 
   @override
   String get imageMessages_autoProcessSubtitle =>
-      '이미지가 도착하는 즉시 재구성하세요. 매번 2GB의 메모리를 사용하며, 탭으로 재구성을 원할 경우 해제하세요.';
+      '이미지가 도착하는 즉시 복원합니다. 매번 1초 동안 약 2GB의 메모리를 사용합니다. 끄면 탭해서 복원합니다.';
 
   @override
   String get translation_enableTitle => '번역 기능 활성화';
@@ -6398,10 +6395,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pathMap_unfollowPacket => '패킷 고정 해제';
 
   @override
-  String get imageSend_title => '이미지를 보내세요';
+  String get imageSend_title => '이미지 보내기';
 
   @override
-  String get imageSend_cropNote => '512 × 512로 크기가 조정되었으며, 종횡비는 유지되지 않았습니다.';
+  String get imageSend_cropNote => '512 × 512로 크기 조정 · 가로세로 비율 유지 안 됨';
 
   @override
   String imageSend_lossyNote(int bytes) {
@@ -6425,7 +6422,7 @@ class AppLocalizationsKo extends AppLocalizations {
       locale: localeName,
       other: '$count회 재전송',
       one: '1회 재전송',
-      zero: '수신한 반복기 없음',
+      zero: '수신한 리피터 없음',
     );
     return '패킷 $number: $_temp0';
   }
@@ -6437,7 +6434,7 @@ class AppLocalizationsKo extends AppLocalizations {
       locale: localeName,
       other: '$count회 재전송',
       one: '1회 재전송',
-      zero: '수신한 반복기 없음',
+      zero: '수신한 리피터 없음',
     );
     return '복구 패킷: $_temp0';
   }
@@ -6476,7 +6473,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get imageSend_originalSize => '원본';
 
   @override
-  String get imageSend_onAirSize => '방송 중';
+  String get imageSend_onAirSize => '전송 크기';
 
   @override
   String get imageSend_quality => '품질';
@@ -6485,13 +6482,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get imageSend_qualityStandard => '표준';
 
   @override
-  String get imageSend_qualityHigh => '높다';
+  String get imageSend_qualityHigh => '높음';
 
   @override
   String get imageSend_packetsLabel => '패킷';
 
   @override
-  String get imageSend_airtimeLabel => '방송 시간';
+  String get imageSend_airtimeLabel => '에어타임';
 
   @override
   String get imageSend_sizeLabel => '페이로드';
@@ -6519,14 +6516,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get imageSend_radioUnknownTitle => '라디오 설정 정보 없음';
 
   @override
-  String get imageSend_radioUnknownBody => '방송 시간을 계산할 수 있도록 기기와 연결하세요.';
+  String get imageSend_radioUnknownBody => '에어타임을 계산할 수 있도록 기기를 연결하세요.';
 
   @override
-  String get imageSend_longSendTitle => '장거리 송신';
+  String get imageSend_longSendTitle => '긴 전송';
 
   @override
   String imageSend_longSendBody(String duration) {
-    return '이것은 약 $duration 동안 채널을 유지할 것입니다.';
+    return '약 $duration 동안 채널을 점유합니다.';
   }
 
   @override
@@ -6534,14 +6531,14 @@ class AppLocalizationsKo extends AppLocalizations {
       '플러딩 라우팅: 범위 내의 모든 리피터가 각 패킷을 재전송하므로, 채널이 이보다 더 오래 점유 상태를 유지합니다.';
 
   @override
-  String get imageSend_parityTitle => '회복 패킷';
+  String get imageSend_parityTitle => '복구 패킷 추가';
 
   @override
   String get imageSend_paritySubtitle =>
-      '추가 한 개의 패킷입니다. 그룹 메시지는 확인되지 않으므로, 하나의 패킷이 손실되었을 경우 수신자가 이미지를 다시 구성할 수 있습니다.';
+      '패킷을 하나 더 보냅니다. 그룹 메시지는 수신 확인이 없으므로, 패킷 하나가 손실되어도 받는 쪽에서 이미지를 복원할 수 있습니다.';
 
   @override
-  String get imageSend_send => '보내다';
+  String get imageSend_send => '보내기';
 
   @override
   String get imageSend_cancel => '취소';
@@ -6587,7 +6584,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String imageSend_sendingProgress(int sent, int total) {
-    return '이미지 전송 — $sent개의 $total 패킷';
+    return '이미지 보내는 중 — 패킷 $sent/$total';
   }
 
   @override
@@ -6601,13 +6598,13 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_queued => '해독을 기다리는 중입니다.';
+  String get receivedImage_queued => '디코딩 대기 중';
 
   @override
-  String get receivedImage_tapToDecode => '해독하려면 탭을 누르세요.';
+  String get receivedImage_tapToDecode => '탭하여 디코딩';
 
   @override
-  String get receivedImage_decoding => '재구성하는… 약 1초 정도';
+  String get receivedImage_decoding => '복원 중… 약 1초';
 
   @override
   String receivedImage_incomplete(int received, int total) {
@@ -6615,25 +6612,25 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_corrupt => '이미지는 재구성될 수 없습니다.';
+  String get receivedImage_corrupt => '이미지를 복원할 수 없습니다';
 
   @override
-  String get receivedImage_decoderMissing => '수신된 이미지 — 이미지 해독이 되지 않았습니다';
+  String get receivedImage_decoderMissing => '이미지 수신됨 — 이미지 디코딩이 꺼져 있습니다';
 
   @override
-  String get receivedImage_evicted => '이미지는 더 이상 저장되지 않았습니다.';
+  String get receivedImage_evicted => '이미지가 더 이상 저장되어 있지 않습니다';
 
   @override
-  String get receivedImage_retry => '다시 시도해 보세요';
+  String get receivedImage_retry => '다시 시도';
 
   @override
-  String get receivedImage_decodeAgain => '다시 해독하다';
+  String get receivedImage_decodeAgain => '다시 디코딩';
 
   @override
-  String get receivedImage_openSettings => '설정하다';
+  String get receivedImage_openSettings => '설정하기';
 
   @override
-  String get receivedImage_tapToProcess => '처리하려면 탭을 누르세요.';
+  String get receivedImage_tapToProcess => '탭하여 처리';
 
   @override
   String get receivedImage_save => '이미지 저장';
@@ -6644,17 +6641,17 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_syntheticBadge => 'AI 재구성';
+  String get receivedImage_syntheticBadge => 'AI 복원';
 
   @override
   String get receivedImage_packetInfo => '패킷 정보';
 
   @override
-  String get receivedImage_parityRecovered => '패킷 1개를 복구 패킷에서 재구성했습니다.';
+  String get receivedImage_parityRecovered => '복구 패킷으로 패킷 1개를 복원했습니다.';
 
   @override
   String receivedImage_decodeTime(int ms) {
-    return '$ms밀리초에 재구성됨';
+    return '$ms밀리초 만에 복원됨';
   }
 
   @override
@@ -7603,11 +7600,11 @@ class AppLocalizationsKo extends AppLocalizations {
       '같은 문자가 길게 반복되는 경우, 예: \"aaaaaaaaaaaaaaaaaaaa\"';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => '미래 시각 메시지';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      '5분 넘게 앞선 시각으로 보낸 메시지입니다. 라디오 시계가 틀린 사람도 숨겨집니다.';
 
   @override
   String get messageFilter_learning => '스팸 신고에서 학습';
@@ -7689,8 +7686,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get messageFilter_reasonCrossSenderDuplicate => '필터링됨: 여러 발신자의 같은 메시지';
 
   @override
-  String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+  String get messageFilter_reasonFutureTimestamp => '필터링됨: 미래 시각으로 보냄';
 
   @override
   String get messageFilter_reasonLearned => '필터링됨: 스팸으로 표시한 메시지와 비슷함';
@@ -8393,7 +8389,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return '$parent의 하위 지역';
   }
 
   @override
@@ -8421,8 +8417,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => '플러딩 거부';
 
   @override
-  String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+  String get repeater_regionsHasChildren => '하위 지역이 있습니다. 먼저 삭제하세요';
 
   @override
   String get repeater_regionsHome => '홈 지역';
@@ -8439,11 +8434,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get repeater_regionsLoadHint => '새로고침을 눌러 리피터에서 지역을 불러오세요';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => '상위 지역';
 
   @override
-  String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+  String get repeater_regionsParentHelper => '선택 사항. 새 지역을 기존 지역 아래에 둡니다';
 
   @override
   String get repeater_regionsRefresh => '지역 새로고침';
@@ -8798,12 +8792,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'MeshCore $version 기반';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return '빌드 $id';
   }
 
   @override
@@ -8968,7 +8962,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mcoimg_transportChannelText => '채널 텍스트';
 
   @override
-  String get mcoimg_transportDirectMessage => '다이렉트 메시지';
+  String get mcoimg_transportDirectMessage => '직접 메시지';
 
   @override
   String get mcoimg_sendTitle => 'MCOimg 보내기';
@@ -8984,7 +8978,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get mcoimg_airtime => '방송 시간';
+  String get mcoimg_airtime => '에어타임';
 
   @override
   String get mcoimg_airtimeUnknown => '알 수 없음';
@@ -9059,7 +9053,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get mcoimg_airtimeOnePacket => '예상 방송 시간(패킷 1개, 이 무전기)';
+  String get mcoimg_airtimeOnePacket => '예상 에어타임(패킷 1개, 이 무전기)';
 
   @override
   String get mcoimg_encoding => '인코딩 중…';
@@ -9590,16 +9584,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chess_moveConfirmPlay => '두기';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => '컴패니언 CLI';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => '응답이 없습니다.';
 
   @override
-  String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+  String get companionCli_requiresFirmware => '펌웨어 v1.18+ 필요 (ver code 14+)';
 
   @override
-  String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+  String get settings_companionCliSubtitle => '이 컴패니언 라디오에서 명령 실행';
 }

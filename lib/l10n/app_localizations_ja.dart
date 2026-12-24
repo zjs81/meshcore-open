@@ -2522,7 +2522,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chat_cancelReply => '返信を取り消す';
 
   @override
-  String get chat_sendImageLora => 'MeshCore経由で画像を送信';
+  String get chat_sendImageLora => '無線で低解像度画像を送信';
 
   @override
   String get chat_sendImageIpfs => 'IPFSで画像またはファイルを送信';
@@ -4707,94 +4707,93 @@ class AppLocalizationsJa extends AppLocalizations {
   String get telemetry_noData => 'テレメトリデータは利用できません。';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'テレメトリーのラベル';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return 'ラベル: $name';
   }
 
   @override
   String telemetryProfile_firmware(String version) {
-    return 'Firmware: $version';
+    return 'ファームウェア: $version';
   }
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'ファームウェアはまだ読み取られていません。管理者ログイン後に読み取ります。';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => '自動';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'このファームウェアに一致: $name';
   }
 
   @override
-  String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+  String get telemetryProfile_automaticNoMatch => 'このファームウェアに一致するプロファイルはありません';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'なし';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => '通常のチャンネルラベル';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'ラベルのプロファイルはまだありません。ファイルを開くか JSON を貼り付けてください';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'ファイルを開く';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return '読み込めませんでした: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'ファイルを保存';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return '$file を保存しました';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return '保存できませんでした: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'JSON を貼り付け';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'テレメトリーのラベルプロファイル (JSON) を貼り付けてください';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return '$name を読み込みました';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'JSON をコピー';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name を JSON としてコピーしました';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => '読み込み済み';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => '読み込んだプロファイルを削除';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power（センサーの送信値 $reported W）';
   }
 
   @override
@@ -6078,7 +6077,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get imageMessages_enableSubtitle =>
-      'メッシュ経由で画像を送信してください。画像モデルを一度限りのダウンロードが必要です。';
+      'メッシュ経由で画像を送信します。画像モデルを一度だけダウンロードする必要があります。';
 
   @override
   String get imageMessages_modelSectionTitle => '画像モデル';
@@ -6107,7 +6106,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get imageMessages_autoProcessSubtitle =>
-      '画像が届き次第、すぐに再構築してください。1回あたり約2GBのメモリを使用します。タップで再構築を解除できます。';
+      '画像が届き次第すぐに復元します。毎回1秒ほど約2GBのメモリを使います。オフにすると、タップしたときに復元します。';
 
   @override
   String get translation_enableTitle => '翻訳機能を有効にする';
@@ -6391,7 +6390,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageSend_title => '画像を送信';
 
   @override
-  String get imageSend_cropNote => '512 × 512にリサイズされました。アスペクト比は保持されませんでした。';
+  String get imageSend_cropNote => '512 × 512にリサイズ · 縦横比は保持されません';
 
   @override
   String imageSend_lossyNote(int bytes) {
@@ -6465,7 +6464,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageSend_originalSize => 'オリジナル';
 
   @override
-  String get imageSend_onAirSize => '放送中';
+  String get imageSend_onAirSize => '送信サイズ';
 
   @override
   String get imageSend_quality => '品質';
@@ -6474,13 +6473,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageSend_qualityStandard => '標準';
 
   @override
-  String get imageSend_qualityHigh => 'ハイ';
+  String get imageSend_qualityHigh => '高';
 
   @override
   String get imageSend_packetsLabel => 'パケット';
 
   @override
-  String get imageSend_airtimeLabel => '放送時間';
+  String get imageSend_airtimeLabel => '送信時間';
 
   @override
   String get imageSend_sizeLabel => 'ペイロード';
@@ -6508,29 +6507,29 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageSend_radioUnknownTitle => 'ラジオの設定が不明です';
 
   @override
-  String get imageSend_radioUnknownBody => '放送時間の計算ができるように、デバイスに接続してください。';
+  String get imageSend_radioUnknownBody => '送信時間を計算できるように、デバイスに接続してください。';
 
   @override
-  String get imageSend_longSendTitle => '長距離伝送';
+  String get imageSend_longSendTitle => '長時間の送信';
 
   @override
   String imageSend_longSendBody(String duration) {
-    return 'このチャンネルは約 $duration 間保持されます。';
+    return '約$durationの間、チャンネルを占有します。';
   }
 
   @override
   String get imageSend_floodNote =>
-      'フラッドルーティング：範囲内の各リピーターが各パケットを再送信するため、チャネルはこれよりも長く占有されたままになります。';
+      'フラッドルーティング：範囲内のすべてのリピータが各パケットを再送信するため、チャンネルはこれより長く使用中になります。';
 
   @override
-  String get imageSend_parityTitle => '回復パケット';
+  String get imageSend_parityTitle => '復元パケットを追加';
 
   @override
   String get imageSend_paritySubtitle =>
-      '追加のパケットが1つあります。グループメッセージは確認されないため、1つのパケットが失われても受信者が画像を再構築できます。';
+      'パケットを1つ追加します。グループメッセージは受信確認がないため、パケットが1つ失われても受信側で画像を復元できます。';
 
   @override
-  String get imageSend_send => '送る';
+  String get imageSend_send => '送信';
 
   @override
   String get imageSend_cancel => 'キャンセル';
@@ -6553,7 +6552,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get imageSend_directMessagesUnsupported =>
-      '画像はグループデータとして送信されるため、ダイレクトメッセージではなくチャンネルに送ることができます。';
+      '画像はグループデータとして送られるため、ダイレクトメッセージではなく、チャンネルにのみ送信できます。';
 
   @override
   String get imageSend_tooLarge => 'その画像は、メッシュ形式が許容するよりも多くのパケットにエンコードされています。';
@@ -6576,7 +6575,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String imageSend_sendingProgress(int sent, int total) {
-    return '画像送信 — パケット $sent 件、合計 $total 件';
+    return '画像を送信中 — パケット $sent/$total';
   }
 
   @override
@@ -6590,13 +6589,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_queued => '復号を待っている';
+  String get receivedImage_queued => 'デコード待ち';
 
   @override
-  String get receivedImage_tapToDecode => 'デコードするにはタップしてください。';
+  String get receivedImage_tapToDecode => 'タップしてデコード';
 
   @override
-  String get receivedImage_decoding => '再構築… 約1秒';
+  String get receivedImage_decoding => '復元中… 約1秒';
 
   @override
   String receivedImage_incomplete(int received, int total) {
@@ -6604,19 +6603,19 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_corrupt => '画像を再構成することはできませんでした';
+  String get receivedImage_corrupt => '画像を復元できませんでした';
 
   @override
-  String get receivedImage_decoderMissing => '画像を受信しました — 画像のデコードが失敗しました';
+  String get receivedImage_decoderMissing => '画像を受信しました — 画像のデコードはオフです';
 
   @override
   String get receivedImage_evicted => '画像はもう保存されていません';
 
   @override
-  String get receivedImage_retry => 'もう一度試してください';
+  String get receivedImage_retry => '再試行';
 
   @override
-  String get receivedImage_decodeAgain => 'もう一度デコードしてください';
+  String get receivedImage_decodeAgain => '再デコード';
 
   @override
   String get receivedImage_openSettings => '設定する';
@@ -6633,17 +6632,17 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_syntheticBadge => 'AI再構築';
+  String get receivedImage_syntheticBadge => 'AIで復元';
 
   @override
   String get receivedImage_packetInfo => 'パケット情報';
 
   @override
-  String get receivedImage_parityRecovered => '1 つのパケットを回復パケットから再構築しました。';
+  String get receivedImage_parityRecovered => '復元パケットからパケットを1つ復元しました。';
 
   @override
   String receivedImage_decodeTime(int ms) {
-    return '$ms ミリ秒で再構築';
+    return '$ms ミリ秒で復元';
   }
 
   @override
@@ -7592,11 +7591,11 @@ class AppLocalizationsJa extends AppLocalizations {
       '同じ文字の長い連続（例：「aaaaaaaaaaaaaaaaaaaa」）';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => '未来の日時のメッセージ';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      '5分以上先の時刻で送られたものです。無線機の時計がずれている人も非表示になります。';
 
   @override
   String get messageFilter_learning => 'スパム報告から学習';
@@ -7679,8 +7678,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'フィルター: 複数の送信者から同じメッセージ';
 
   @override
-  String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+  String get messageFilter_reasonFutureTimestamp => '非表示: 未来の時刻で送信されました';
 
   @override
   String get messageFilter_reasonLearned => 'フィルター: スパムにしたメッセージに似ています';
@@ -8383,7 +8381,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return '$parent の下位リージョン';
   }
 
   @override
@@ -8411,8 +8409,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => 'フラッディングを拒否';
 
   @override
-  String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+  String get repeater_regionsHasChildren => '下位リージョンがあります。先にそれらを削除してください';
 
   @override
   String get repeater_regionsHome => 'ホーム地域';
@@ -8429,11 +8426,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get repeater_regionsLoadHint => '更新をタップして、リピータから地域を読み込みます';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => '親リージョン';
 
   @override
-  String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+  String get repeater_regionsParentHelper => '省略可。新しいリージョンを既存のリージョンの下に置きます';
 
   @override
   String get repeater_regionsRefresh => '地域を更新';
@@ -8788,12 +8784,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'MeshCore $version がベース';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return 'ビルド $id';
   }
 
   @override
@@ -8974,7 +8970,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get mcoimg_airtime => '放送時間';
+  String get mcoimg_airtime => '送信時間';
 
   @override
   String get mcoimg_airtimeUnknown => '不明';
@@ -9048,7 +9044,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get mcoimg_airtimeOnePacket => '推定放送時間（1パケット、この無線機）';
+  String get mcoimg_airtimeOnePacket => '推定送信時間（1パケット、この無線機）';
 
   @override
   String get mcoimg_encoding => 'エンコード中…';
@@ -9577,16 +9573,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chess_moveConfirmPlay => '指す';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'コンパニオン CLI';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => '応答がありません。';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'ファームウェア v1.18+ (ver code 14+) が必要です';
 
   @override
-  String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+  String get settings_companionCliSubtitle => 'このコンパニオン無線機でコマンドを実行します';
 }

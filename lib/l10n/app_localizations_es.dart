@@ -152,7 +152,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get urlImage_disabledInAppSettings =>
-      'Desactivado en los ajustes de la app';
+      'Desactivado en la configuración de la app';
 
   @override
   String get common_reboot => 'Reiniciar';
@@ -1109,7 +1109,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appSettings_theme => 'Tema';
 
   @override
-  String get appSettings_themeSystem => 'Valor predeterminado del sistema';
+  String get appSettings_themeSystem => 'Del sistema';
 
   @override
   String get appSettings_themeLight => 'Claro';
@@ -2649,7 +2649,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chat_cancelReply => 'Cancelar respuesta';
 
   @override
-  String get chat_sendImageLora => 'Enviar imagen mediante MeshCore';
+  String get chat_sendImageLora => 'Enviar imagen de baja resolución por radio';
 
   @override
   String get chat_sendImageIpfs => 'Enviar imagen o archivo por IPFS';
@@ -2661,7 +2661,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get chat_ipfsUploadNotConfigured =>
-      'Configura primero un proveedor de subida IPFS en Ajustes de la app.';
+      'Configura primero un proveedor de subida IPFS en Configuración de la app.';
 
   @override
   String get chat_ipfsSelectedFileEmpty =>
@@ -2669,19 +2669,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get chat_ipfsEndpointInvalid =>
-      'El endpoint de subida IPFS debe ser una dirección completa http:// o https://. Compruébalo en Ajustes de la app.';
+      'El endpoint de subida IPFS debe ser una dirección completa http:// o https://. Compruébalo en Configuración de la app.';
 
   @override
   String get chat_ipfsPinataTokenMissing =>
-      'Pinata necesita una clave API o un JWT. Añádelo en Ajustes de la app.';
+      'Pinata necesita una clave API o un JWT. Añádelo en Configuración de la app.';
 
   @override
   String get chat_ipfsFilebaseTokenMissing =>
-      'Filebase necesita un token de API. Añádelo en Ajustes de la app.';
+      'Filebase necesita un token de API. Añádelo en Configuración de la app.';
 
   @override
   String get chat_ipfsKuboPathInvalid =>
-      'El endpoint de subida de Kubo debe terminar en /api/v0/add. Compruébalo en Ajustes de la app.';
+      'El endpoint de subida de Kubo debe terminar en /api/v0/add. Compruébalo en Configuración de la app.';
 
   @override
   String get chat_ipfsLinkNoRoom =>
@@ -2692,7 +2692,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Enlace de imagen añadido, pero el mensaje ahora es demasiado largo. Acórtalo antes de enviarlo.';
 
   @override
-  String get chat_imagePickFailed => 'No pude abrir esa imagen';
+  String get chat_imagePickFailed => 'No se pudo abrir esa imagen';
 
   @override
   String get chat_receivedGif => 'Recibido un GIF';
@@ -4959,11 +4959,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get telemetry_noData => 'No hay datos de telemetría disponibles.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'Etiquetas de telemetría';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return 'Etiquetas: $name';
   }
 
   @override
@@ -4973,80 +4973,80 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'Firmware aún no leído. Se lee tras iniciar sesión como administrador.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => 'Automático';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'Coincide con este firmware: $name';
   }
 
   @override
   String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+      'Ningún perfil coincide con este firmware';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'Ninguno';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => 'Etiquetas de canal normales';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'Aún no hay perfiles de etiquetas: Abre un archivo o pega JSON';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'Abrir archivo';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return 'No se pudo importar: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'Guardar archivo';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return '$file guardado';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return 'No se pudo guardar: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'Pegar JSON';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'Pega un perfil de etiquetas de telemetría (JSON)';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return '$name importado';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'Copiar JSON';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name copiado como JSON';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => 'Importado';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => 'Eliminar perfil importado';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (el sensor envió $reported W)';
   }
 
   @override
@@ -6352,12 +6352,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String radioStats_txAir(int seconds) {
-    return 'Tiempo de emisión en Texas (total): $seconds s';
+    return 'Tiempo de emisión TX (total): $seconds s';
   }
 
   @override
   String radioStats_rxAir(int seconds) {
-    return 'Tiempo de transmisión de RX (total): $seconds s';
+    return 'Tiempo de recepción RX (total): $seconds s';
   }
 
   @override
@@ -6383,11 +6383,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get translation_title => 'Traducción';
 
   @override
-  String get imageMessages_enableTitle => 'Mensajes de imagen';
+  String get imageMessages_enableTitle => 'Activar mensajes de imagen';
 
   @override
   String get imageMessages_enableSubtitle =>
-      'Enviar imágenes a través de la malla. Requiere la descarga de un modelo de imagen único.';
+      'Envía imágenes a través de la malla. Requiere descargar una sola vez un modelo de imagen.';
 
   @override
   String get imageMessages_modelSectionTitle => 'Modelo de imagen';
@@ -6418,7 +6418,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get imageMessages_autoProcessSubtitle =>
-      'Reconstruya cada imagen tan pronto como llegue. Utiliza aproximadamente 2 GB de memoria durante un segundo cada vez; desactívelo para reconstruir con un toque.';
+      'Reconstruye cada imagen en cuanto llega. Usa unos 2 GB de memoria durante un segundo cada vez; déjalo desactivado para reconstruirlas con un toque.';
 
   @override
   String get translation_enableTitle => 'Habilitar la traducción';
@@ -6737,7 +6737,7 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: 'repetido $count veces',
       one: 'repetido una vez',
-      zero: 'ningún repetidor lo oyó',
+      zero: 'no se oyó ningún repetidor',
     );
     return 'Paquete $number: $_temp0';
   }
@@ -6749,7 +6749,7 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: 'repetido $count veces',
       one: 'repetido una vez',
-      zero: 'ningún repetidor lo oyó',
+      zero: 'no se oyó ningún repetidor',
     );
     return 'Paquete de recuperación: $_temp0';
   }
@@ -6788,7 +6788,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get imageSend_originalSize => 'Original';
 
   @override
-  String get imageSend_onAirSize => 'En emisión';
+  String get imageSend_onAirSize => 'Transmitido';
 
   @override
   String get imageSend_quality => 'Calidad';
@@ -6797,13 +6797,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get imageSend_qualityStandard => 'Estándar';
 
   @override
-  String get imageSend_qualityHigh => 'Alto';
+  String get imageSend_qualityHigh => 'Alta';
 
   @override
   String get imageSend_packetsLabel => 'Paquetes';
 
   @override
-  String get imageSend_airtimeLabel => 'Tiempo en pantalla';
+  String get imageSend_airtimeLabel => 'Tiempo de emisión';
 
   @override
   String get imageSend_sizeLabel => 'Carga útil';
@@ -6833,14 +6833,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get imageSend_radioUnknownBody =>
-      'Conéctese a un dispositivo para que se pueda calcular la hora de transmisión.';
+      'Conéctate a un dispositivo para poder calcular el tiempo de emisión.';
 
   @override
-  String get imageSend_longSendTitle => 'Larga transmisión';
+  String get imageSend_longSendTitle => 'Transmisión larga';
 
   @override
   String imageSend_longSendBody(String duration) {
-    return 'Esto mantendrá el canal durante aproximadamente $duration.';
+    return 'Esto ocupará el canal durante unos $duration.';
   }
 
   @override
@@ -6848,11 +6848,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Enrutamiento Flood: cada repetidor dentro del rango retransmite cada paquete, por lo que el canal permanece ocupado durante más tiempo que esto.';
 
   @override
-  String get imageSend_parityTitle => 'Paquete de recuperación';
+  String get imageSend_parityTitle => 'Añadir paquete de recuperación';
 
   @override
   String get imageSend_paritySubtitle =>
-      'Un paquete adicional. Los mensajes grupales no son reconocidos, por lo que esto permite al receptor reconstruir la imagen si se pierde un solo paquete.';
+      'Un paquete adicional. Los mensajes de grupo no se confirman, así que esto permite al receptor reconstruir la imagen si se pierde un solo paquete.';
 
   @override
   String get imageSend_send => 'Enviar';
@@ -6877,7 +6877,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get imageSend_deviceUnsupported =>
-      'Esta radio no puede enviar paquetes de imagen. Conecte un dispositivo con el firmware Companion versión 13 o superior.';
+      'Esta radio no puede enviar paquetes de imagen. Conecta un dispositivo con el firmware Companion versión 13 o superior.';
 
   @override
   String get imageSend_directMessagesUnsupported =>
@@ -6895,7 +6895,7 @@ class AppLocalizationsEs extends AppLocalizations {
       other: 'paquetes',
       one: 'paquete',
     );
-    return 'Imagen enviada como $count $_temp0.';
+    return 'Imagen enviada en $count $_temp0.';
   }
 
   @override
@@ -6919,10 +6919,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_queued => 'Esperando descifrar';
+  String get receivedImage_queued => 'Esperando para decodificar';
 
   @override
-  String get receivedImage_tapToDecode => 'Toque para decodificar';
+  String get receivedImage_tapToDecode => 'Toca para decodificar';
 
   @override
   String get receivedImage_decoding =>
@@ -6930,7 +6930,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String receivedImage_incomplete(int received, int total) {
-    return 'Imagen incompleta — $received de $total paquetes llegados';
+    return 'Imagen incompleta — llegaron $received de $total paquetes';
   }
 
   @override
@@ -6938,7 +6938,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get receivedImage_decoderMissing =>
-      'Imagen recibida — la decodificación de la imagen no funciona';
+      'Imagen recibida — la decodificación de imágenes está desactivada';
 
   @override
   String get receivedImage_evicted => 'Imagen ya no almacenada';
@@ -6953,14 +6953,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get receivedImage_openSettings => 'Configurar';
 
   @override
-  String get receivedImage_tapToProcess => 'Toque para procesar';
+  String get receivedImage_tapToProcess => 'Toca para procesar';
 
   @override
   String get receivedImage_save => 'Guardar imagen';
 
   @override
   String receivedImage_shareCaption(int bytes) {
-    return 'Reconstruido por IA a partir de $bytes bytes; los detalles finos se generan, no se transmiten.';
+    return 'Reconstruida por IA a partir de $bytes bytes; los detalles finos se generan, no se transmiten.';
   }
 
   @override
@@ -6975,7 +6975,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String receivedImage_decodeTime(int ms) {
-    return 'Reconstruido en $ms ms';
+    return 'Reconstruida en $ms ms';
   }
 
   @override
@@ -6994,7 +6994,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String imageSend_secondsValue(String seconds) {
-    return '$seconds segundos';
+    return '$seconds s';
   }
 
   @override
@@ -7493,7 +7493,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Configuración de enrutamiento restablecida';
 
   @override
-  String get appSettings_imageMessagesSection => 'Mensajes con imágenes';
+  String get appSettings_imageMessagesSection => 'Mensajes de imagen';
 
   @override
   String get appSettings_showApiKey => 'Mostrar clave de API';
@@ -7958,11 +7958,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Secuencias largas de un mismo carácter, como \"aaaaaaaaaaaaaaaaaaaa\"';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => 'Horas de mensaje futuras';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      'Enviados con una hora adelantada más de 5 minutos. También oculta a quienes tienen mal el reloj de la radio.';
 
   @override
   String get messageFilter_learning => 'Aprender de las denuncias de spam';
@@ -8051,7 +8051,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+      'Filtrado: enviado con una hora futura';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8772,7 +8772,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return 'Subregión de $parent';
   }
 
   @override
@@ -8802,7 +8802,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+      'tiene subregiones. Elimínalas primero';
 
   @override
   String get repeater_regionsHome => 'Región de origen';
@@ -8821,11 +8821,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Toque actualizar para cargar las regiones desde el repetidor';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => 'Región principal';
 
   @override
   String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+      'Opcional. Coloca la nueva región dentro de una existente';
 
   @override
   String get repeater_regionsRefresh => 'Actualizar regiones';
@@ -9192,12 +9192,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'Basado en MeshCore $version';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return 'Compilación $id';
   }
 
   @override
@@ -9463,7 +9463,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mcoimg_compressingFurther =>
-      'Buscando una codificación más pequeña. Puede enviar ahora.';
+      'Buscando una codificación más pequeña. Puedes enviar ahora.';
 
   @override
   String get mcoimg_senderNameUnknown =>
@@ -9471,7 +9471,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mcoimg_radioDisconnected =>
-      'Conecte una radio para enviar esta imagen.';
+      'Conecta una radio para enviar esta imagen.';
 
   @override
   String get mcoimg_previewFailed =>
@@ -9479,7 +9479,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mcoimg_encodeFailed =>
-      'Este dibujo no se puede codificar. Pruebe con menos colores o menos texto.';
+      'Este dibujo no se puede codificar. Prueba con menos colores o menos texto.';
 
   @override
   String get mcoimg_flattenToV3 =>
@@ -9494,19 +9494,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mcoimg_sendFailed =>
-      'La imagen no se envió. Su dibujo se conserva.';
+      'La imagen no se envió. Tu dibujo se conserva.';
 
   @override
   String get mcoimg_sendUnconfirmed =>
-      'La radio no confirmó la imagen, así que puede que no se haya enviado. Su dibujo se conserva.';
+      'La radio no confirmó la imagen, así que puede que no se haya enviado. Tu dibujo se conserva.';
 
   @override
   String get mcoimg_sendNoLongerFits =>
-      'La imagen ya no cabe en un paquete. Su dibujo se conserva.';
+      'La imagen ya no cabe en un paquete. Tu dibujo se conserva.';
 
   @override
   String get mcoimg_sendConnectionChanged =>
-      'La conexión cambió. Revise la vista previa y envíe de nuevo.';
+      'La conexión cambió. Revisa la vista previa y envía de nuevo.';
 
   @override
   String get mcoimg_imagePreview => 'Imagen';
@@ -9691,7 +9691,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mcoimg_clearTitle => '¿Borrar el lienzo?';
 
   @override
-  String get mcoimg_clearMessage => 'Se eliminará todo lo que dibujó.';
+  String get mcoimg_clearMessage => 'Se eliminará todo lo que has dibujado.';
 
   @override
   String get mcoimg_discardTitle => '¿Descartar este dibujo?';
@@ -9704,7 +9704,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mcoimg_tooManyColors =>
-      'Este dibujo ya usa 64 colores. Elija un color que ya use.';
+      'Este dibujo ya usa 64 colores. Elige un color que ya use.';
 
   @override
   String get mcoimg_noTransparentColor =>
@@ -9785,7 +9785,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mcoimg_cropAreaLabel =>
-      'Área de recorte. Arrástrela para moverla, o arrastre una esquina para cambiar su tamaño.';
+      'Área de recorte. Arrástrala para moverla, o arrastra una esquina para cambiar su tamaño.';
 
   @override
   String get mcoimg_importPreview => 'Vista previa';
@@ -9905,7 +9905,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String mcoimg_tooBigBody(int over) {
-    return 'Supera en $over bytes el límite de un paquete. Aún puede abrirla en el editor para simplificarla, o elegir un tamaño o una paleta más pequeños.';
+    return 'Supera en $over bytes el límite de un paquete. Aún puedes abrirla en el editor para simplificarla, o elegir un tamaño o una paleta más pequeños.';
   }
 
   @override
@@ -9916,7 +9916,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mcoimg_optimizeToFitHelp =>
-      'El dibujo no cabe en un paquete. Elija una versión que sí quepa. No cambia nada hasta que elija una.';
+      'El dibujo no cabe en un paquete. Elige una versión que sí quepa. No cambia nada hasta que elijas una.';
 
   @override
   String get mcoimg_optimizeToFitCurrent => 'Actual';
@@ -9941,7 +9941,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mcoimg_fitNone =>
-      'Ninguna versión más pequeña cabe. Simplifique el dibujo o use menos colores.';
+      'Ninguna versión más pequeña cabe. Simplifica el dibujo o usa menos colores.';
 
   @override
   String get mcoimg_fitSearching => 'Buscando versiones que quepan…';
@@ -10003,16 +10003,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chess_moveConfirmPlay => 'Jugar';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'CLI del compañero';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => 'No se recibió respuesta.';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'Requiere firmware v1.18+ (ver code 14+)';
 
   @override
   String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+      'Ejecutar comandos en esta radio compañera';
 }
