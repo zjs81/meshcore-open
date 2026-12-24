@@ -118,7 +118,7 @@ class _ChatSearchResultsState extends State<ChatSearchResults> {
                     height: 1,
                     color: scheme.outlineVariant.withValues(alpha: 0.5),
                   ),
-                  itemBuilder: (context, index) => _ResultRow(
+                  itemBuilder: (context, index) => ChatSearchResultRow(
                     entry: _results[index],
                     needle: needle,
                     textScale: scale,
@@ -133,16 +133,21 @@ class _ChatSearchResultsState extends State<ChatSearchResults> {
   }
 }
 
-class _ResultRow extends StatelessWidget {
+class ChatSearchResultRow extends StatelessWidget {
   final ChatSearchEntry entry;
+
+  /// Heads the row in a search across several chats.
+  final String? chatName;
   final String needle;
   final double textScale;
   final VoidCallback? onTap;
 
-  const _ResultRow({
+  const ChatSearchResultRow({
+    super.key,
     required this.entry,
+    this.chatName,
     required this.needle,
-    required this.textScale,
+    this.textScale = 1.0,
     this.onTap,
   });
 
@@ -150,6 +155,17 @@ class _ResultRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final s = textScale;
+    final chat = chatName;
+    Widget sender() => _highlight(
+      entry.sender,
+      entry.matchSender ? needle : '',
+      TextStyle(
+        fontSize: 14 * s,
+        fontWeight: FontWeight.w700,
+        color: chat == null ? scheme.primary : scheme.onSurfaceVariant,
+      ),
+      scheme,
+    );
     final translated = entry.translatedText;
     final body = translated != null && translated.isNotEmpty
         ? translated
@@ -177,16 +193,16 @@ class _ResultRow extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: _highlight(
-                    entry.sender,
-                    entry.matchSender ? needle : '',
-                    TextStyle(
-                      fontSize: 14 * s,
-                      fontWeight: FontWeight.w700,
-                      color: scheme.primary,
-                    ),
-                    scheme,
-                  ),
+                  child: chat == null
+                      ? sender()
+                      : Text(
+                          chat,
+                          style: TextStyle(
+                            fontSize: 16 * s,
+                            fontWeight: FontWeight.w700,
+                            color: scheme.primary,
+                          ),
+                        ),
                 ),
                 const SizedBox(width: 8),
                 Text(
@@ -200,6 +216,7 @@ class _ResultRow extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 4),
+            if (chat != null && chat != entry.sender) sender(),
             _highlight(
               shown,
               needle,

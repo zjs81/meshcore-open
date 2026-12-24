@@ -81,7 +81,7 @@ Tapping a direct or channel message notification opens that chat while a radio i
 
 The web client shows notifications in browsers with the Notification API and service workers. In a browser without them, the Notifications section in App Settings and the [per-channel notification controls](#per-channel-notification-modes) are hidden.
 
-- **Asking**: some browsers show their permission prompt only right after a tap, so the app never asks on connect. Tap **Turn on** in the card at the top of the Contacts and Channels lists, or turn on **Enable Notifications** in App Settings. The card appears once a radio is connected, while the browser has not been asked and Enable Notifications is on; **Turn on** or close hides it for good, and it also goes once permission is answered in App Settings.
+- **Asking**: some browsers show their permission prompt only right after a tap, so the app never asks on connect. Tap **Turn on** in the card at the top of the Chats and Contacts lists, or turn on **Enable Notifications** in App Settings. The card appears once a radio is connected, while the browser has not been asked and Enable Notifications is on; **Turn on** or close hides it for good, and it also goes once permission is answered in App Settings.
 - **Blocked**: when the site is blocked, the browser cannot ask again. Enable Notifications stays off and says to allow notifications for this site in the browser settings.
 - The same rules decide when a notification appears as on Android and iOS, also while the tab is visible. In Chrome and Edge, each new message alerts again, bursts update quietly, and each conversation keeps one notification with its latest message; other browsers may differ.
 - Direct and channel message notifications have a **Mark as read** button, and channel notifications also **Mute channel**; both do the same as on Android. There is no **Reply**. On Android, Mark as read is hidden in the notification shade and shows only on watches and Android Auto; on web it is a visible button. In Chromium browsers on macOS the buttons are under **Options** on the banner, and some browsers show them only when their alert style in System Settings is Persistent. Safari and browsers on iOS show no buttons.
@@ -94,7 +94,8 @@ The web client shows notifications in browsers with the Notification API and ser
 
 Red numeric badges appear throughout the UI:
 - **Contacts list**: Each contact row shows a red pill badge (e.g., "3") for unread messages
-- **Channels list**: Each channel row shows an unread badge
+- **Chats and Channels lists**: Each row shows an unread badge
+- **Chats tab**: The total of all direct, room and channel chats, capped at "99+"
 - **Chat screen subtitle**: Shows unread count inline
 - Badges cap at "9999+" for display
 
@@ -156,7 +157,8 @@ The notification system prevents notification storms:
 - **Connecting a different radio, or entering or leaving review mode**: Cancels all notifications, since they point at a channel slot or contact of the previous radio
 - **Opening a contact chat**: Cancels the OS notification and resets unread count
 - **Opening a channel**: Cancels the channel notification and resets unread count
-- **Mark as read / Mark All as Read** on the Channels screen: Same as opening the channel, for one channel or all of them
+- **Mark as read** on a channel: Same as opening it
+- **Mark All as Read**: on the Channels screen for every channel, on Chats for every direct, room and channel chat
 - **Opening Contacts screen**: Cancels all advertisement notifications
 - **A channel slot that now holds another channel, or none**: Cancels that slot's notification as soon as the channel sync reads the slot, so it cannot open the new channel
 

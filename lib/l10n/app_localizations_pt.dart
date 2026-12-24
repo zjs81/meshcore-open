@@ -10024,6 +10024,84 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appSettings_chatTextSizeReset => 'Voltar ao tamanho padrão';
 
   @override
+  String get chat_messagePrivately => 'Mensagem privada';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return 'Nenhum anúncio de $name foi recebido ainda, por isso não dá para enviar mensagem privada.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Adicionar aos contatos?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name não está nos seus contatos. Adicionar para enviar uma mensagem privada?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Qual $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => 'Mais de um nó usa este nome';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Contatos cheios ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Escolha um contato para substituir por $name';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'Os contatos estão cheios e todos são favoritos. Remova um primeiro.';
+
+  @override
+  String get chat_leastRecentlyActive => 'inativo há mais tempo';
+
+  @override
+  String get chat_replaceContactTitle => 'Substituir contato?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return 'Remover $oldName dos contatos do rádio e adicionar $newName? O histórico do chat com $oldName é mantido.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Substituir';
+
+  @override
+  String get shareChannel_title => 'Compartilhar canal';
+
+  @override
+  String get shareChannel_scanHint =>
+      'Escaneie este código para entrar no canal';
+
+  @override
+  String get shareChannel_warning =>
+      'Qualquer pessoa com este código pode ler e escrever neste canal. Compartilhe só com pessoas de confiança.';
+
+  @override
+  String get shareChannel_copyLink => 'Copiar link';
+
+  @override
+  String get shareChannel_linkCopied => 'Link do canal copiado';
+
+  @override
+  String get shareChannel_shareFailed =>
+      'Não foi possível compartilhar o canal';
+
+  @override
+  String channelSender_options(String name) {
+    return 'Opções para $name';
+  }
+
+  @override
   String get scanner_noRadiosTitle => 'Nenhum rádio encontrado';
 
   @override
@@ -10078,6 +10156,85 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get snrIndicator_noneHeard =>
       'Seu rádio ainda não escutou nenhum repetidor diretamente. Quando escutar, o sinal aparece aqui e você pode tocar nele para ver a lista.';
+
+  @override
+  String get contacts_showOnMap => 'Mostrar no mapa';
+
+  @override
+  String get contacts_myCode => 'Meu código';
+
+  @override
+  String get nav_chats => 'Chats';
+
+  @override
+  String get chats_search => 'Pesquisar chats e mensagens';
+
+  @override
+  String get chats_filterPeople => 'Pessoas';
+
+  @override
+  String get chats_noUnread => 'Nada não lido';
+
+  @override
+  String get chats_noPeople => 'Ainda não há mensagens com pessoas';
+
+  @override
+  String get chats_noPeopleHint =>
+      'Escolha um contato para escrever. Suas conversas aparecem aqui.';
+
+  @override
+  String get chats_empty => 'Ainda não há chats';
+
+  @override
+  String get chats_emptyHint =>
+      'Toque em + para escrever a alguém ou adicionar um canal. Suas conversas aparecem aqui.';
+
+  @override
+  String get chats_new => 'Novo chat ou canal';
+
+  @override
+  String get chats_messageContact => 'Escrever a um contato';
+
+  @override
+  String get chats_noContactsHint =>
+      'Primeiro adicione um contato, depois você pode escrever para ele.';
+
+  @override
+  String get chats_manageChannels => 'Gerenciar canais';
+
+  @override
+  String get chats_pin => 'Fixar no topo';
+
+  @override
+  String get chats_unpin => 'Desafixar';
+
+  @override
+  String get chats_pinned => 'Fixados';
+
+  @override
+  String get chats_markAllReadConfirm =>
+      'Marcar todos os chats e canais como lidos? Não dá para desfazer.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'Mensagens';
+
+  @override
+  String get chats_nothingFound => 'Nada encontrado';
+
+  @override
+  String chats_showAll(int count) {
+    return 'Mostrar tudo ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return 'Mostrando as $count mensagens mais recentes. Digite mais para refinar a busca.';
+  }
 
   @override
   String get radioStats_dotHint =>
@@ -20192,6 +20349,82 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get appSettings_chatTextSizeReset => 'Repor tamanho predefinido';
 
   @override
+  String get chat_messagePrivately => 'Mensagem privada';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return 'Ainda não foi recebido nenhum anúncio de $name, por isso não é possível enviar-lhe uma mensagem privada.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Adicionar aos contactos?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name não está nos seus contactos. Adicionar para enviar uma mensagem privada?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Qual $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => 'Há mais de um nó com este nome';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Contactos cheios ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Escolha um contacto para substituir por $name';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'Os contactos estão cheios e todos são favoritos. Remova um primeiro.';
+
+  @override
+  String get chat_leastRecentlyActive => 'inativo há mais tempo';
+
+  @override
+  String get chat_replaceContactTitle => 'Substituir contacto?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return 'Remover $oldName dos contactos do rádio e adicionar $newName? O histórico da conversa com $oldName é mantido.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Substituir';
+
+  @override
+  String get shareChannel_title => 'Partilhar canal';
+
+  @override
+  String get shareChannel_scanHint => 'Leia este código para entrar no canal';
+
+  @override
+  String get shareChannel_warning =>
+      'Qualquer pessoa com este código pode ler e escrever neste canal. Partilhe-o apenas com pessoas de confiança.';
+
+  @override
+  String get shareChannel_copyLink => 'Copiar ligação';
+
+  @override
+  String get shareChannel_linkCopied => 'Ligação do canal copiada';
+
+  @override
+  String get shareChannel_shareFailed => 'Não foi possível partilhar o canal';
+
+  @override
+  String channelSender_options(String name) {
+    return 'Opções de $name';
+  }
+
+  @override
   String get scanner_noRadiosTitle => 'Nenhum rádio encontrado';
 
   @override
@@ -20247,6 +20480,85 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get snrIndicator_noneHeard =>
       'O seu rádio ainda não ouviu nenhum repetidor diretamente. Quando ouvir, o sinal aparece aqui e pode tocar nele para ver a lista.';
+
+  @override
+  String get contacts_showOnMap => 'Mostrar no mapa';
+
+  @override
+  String get contacts_myCode => 'O meu código';
+
+  @override
+  String get nav_chats => 'Conversas';
+
+  @override
+  String get chats_search => 'Procurar conversas e mensagens';
+
+  @override
+  String get chats_filterPeople => 'Pessoas';
+
+  @override
+  String get chats_noUnread => 'Nada por ler';
+
+  @override
+  String get chats_noPeople => 'Ainda não há mensagens com pessoas';
+
+  @override
+  String get chats_noPeopleHint =>
+      'Escolha um contacto a quem escrever. As suas conversas aparecem aqui.';
+
+  @override
+  String get chats_empty => 'Ainda não há conversas';
+
+  @override
+  String get chats_emptyHint =>
+      'Toque em + para escrever a alguém ou adicionar um canal. As suas conversas aparecem aqui.';
+
+  @override
+  String get chats_new => 'Nova conversa ou canal';
+
+  @override
+  String get chats_messageContact => 'Escrever a um contacto';
+
+  @override
+  String get chats_noContactsHint =>
+      'Primeiro adicione um contacto e depois pode escrever-lhe.';
+
+  @override
+  String get chats_manageChannels => 'Gerir canais';
+
+  @override
+  String get chats_pin => 'Afixar no topo';
+
+  @override
+  String get chats_unpin => 'Desafixar';
+
+  @override
+  String get chats_pinned => 'Afixadas';
+
+  @override
+  String get chats_markAllReadConfirm =>
+      'Marcar todas as conversas e canais como lidos? Não é possível anular.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'Mensagens';
+
+  @override
+  String get chats_nothingFound => 'Nada encontrado';
+
+  @override
+  String chats_showAll(int count) {
+    return 'Mostrar tudo ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return 'A mostrar as $count mensagens mais recentes. Escreva mais para restringir a procura.';
+  }
 
   @override
   String get radioStats_dotHint =>

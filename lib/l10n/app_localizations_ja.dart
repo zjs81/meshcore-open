@@ -9603,6 +9603,81 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appSettings_chatTextSizeReset => '標準のサイズに戻す';
 
   @override
+  String get chat_messagePrivately => '個別にメッセージ';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return '$name のアドバートをまだ受信していないため、個別メッセージを送れません。';
+  }
+
+  @override
+  String get chat_addSenderTitle => '連絡先に追加しますか？';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name は連絡先にありません。追加して個別メッセージを送りますか？';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'どの $name ですか？';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => 'この名前のノードが複数あります';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return '連絡先がいっぱいです ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return '$name と入れ替える連絡先を選んでください';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom => '連絡先がいっぱいで、すべてお気に入りです。先にどれかを削除してください。';
+
+  @override
+  String get chat_leastRecentlyActive => '最も長く使われていない';
+
+  @override
+  String get chat_replaceContactTitle => '連絡先を入れ替えますか？';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return '無線機の連絡先から $oldName を削除して $newName を追加しますか？$oldName とのチャット履歴は残ります。';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => '入れ替える';
+
+  @override
+  String get shareChannel_title => 'チャンネルを共有';
+
+  @override
+  String get shareChannel_scanHint => 'このコードをスキャンしてチャンネルに参加';
+
+  @override
+  String get shareChannel_warning =>
+      'このコードを持つ人は誰でもこのチャンネルを読み書きできます。信頼できる人にだけ共有してください。';
+
+  @override
+  String get shareChannel_copyLink => 'リンクをコピー';
+
+  @override
+  String get shareChannel_linkCopied => 'チャンネルのリンクをコピーしました';
+
+  @override
+  String get shareChannel_shareFailed => 'チャンネルを共有できませんでした';
+
+  @override
+  String channelSender_options(String name) {
+    return '$name の操作';
+  }
+
+  @override
   String get scanner_noRadiosTitle => '無線機が見つかりません';
 
   @override
@@ -9653,6 +9728,82 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get snrIndicator_noneHeard =>
       '無線機はまだリピータを直接受信していません。受信すると、ここに信号が表示され、タップして一覧を見られます。';
+
+  @override
+  String get contacts_showOnMap => '地図で表示';
+
+  @override
+  String get contacts_myCode => '自分のコード';
+
+  @override
+  String get nav_chats => 'チャット';
+
+  @override
+  String get chats_search => 'チャットとメッセージを検索';
+
+  @override
+  String get chats_filterPeople => '個人';
+
+  @override
+  String get chats_noUnread => '未読はありません';
+
+  @override
+  String get chats_noPeople => '個人とのメッセージはまだありません';
+
+  @override
+  String get chats_noPeopleHint => '連絡先を選んでメッセージを送ってください。会話はここに表示されます。';
+
+  @override
+  String get chats_empty => 'チャットはまだありません';
+
+  @override
+  String get chats_emptyHint =>
+      '「+」をタップしてメッセージを送るか、チャンネルを追加してください。会話はここに表示されます。';
+
+  @override
+  String get chats_new => '新しいチャット・チャンネル';
+
+  @override
+  String get chats_messageContact => '連絡先にメッセージ';
+
+  @override
+  String get chats_noContactsHint => '先に連絡先を追加すると、メッセージを送れます。';
+
+  @override
+  String get chats_manageChannels => 'チャンネル管理';
+
+  @override
+  String get chats_pin => '上に固定';
+
+  @override
+  String get chats_unpin => '固定を解除';
+
+  @override
+  String get chats_pinned => '固定';
+
+  @override
+  String get chats_markAllReadConfirm => 'すべてのチャットとチャンネルを既読にしますか？元に戻せません。';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'メッセージ';
+
+  @override
+  String get chats_nothingFound => '見つかりません';
+
+  @override
+  String chats_showAll(int count) {
+    return 'すべて表示 ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return '最新の $count 件を表示しています。さらに入力して絞り込んでください。';
+  }
 
   @override
   String get radioStats_dotHint => '上部バーの点は、無線機が送受信している間、点滅します。';

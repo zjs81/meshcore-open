@@ -11,6 +11,9 @@ import '../models/contact.dart';
 import '../screens/chat_screen.dart';
 import '../screens/repeater_hub_screen.dart';
 import '../theme/mesh_theme.dart';
+import '../utils/radio_guard.dart';
+import 'contact_actions.dart';
+import 'contact_visuals.dart';
 import 'mesh_ui.dart';
 import 'repeater_login_dialog.dart';
 import 'room_login_dialog.dart';
@@ -97,6 +100,7 @@ class NodeInfoRow extends StatelessWidget {
 
 /// Repeater login, then the repeater hub on success.
 void showRepeaterLoginDialog(BuildContext context, Contact repeater) {
+  if (!ensureRadioConnected(context)) return;
   showDialog(
     context: context,
     builder: (context) => RepeaterLoginDialog(
@@ -123,6 +127,7 @@ void showRoomLoginDialog(
   Contact room, {
   bool manage = false,
 }) {
+  if (!ensureRadioConnected(context)) return;
   showDialog(
     context: context,
     builder: (context) => RoomLoginDialog(
@@ -148,142 +153,112 @@ void showRoomLoginDialog(
   );
 }
 
-/// Node details sheet (path, location, last seen, key) with the actions for
-/// its type: open chat, manage repeater, or join/manage room.
+/// What is known about a contact: path, location, last seen and key.
+class ContactInfoRows extends StatelessWidget {
+  final Contact contact;
+  final LatLng? guessedPosition;
+  final bool showType;
+
+  const ContactInfoRows({
+    super.key,
+    required this.contact,
+    this.guessedPosition,
+    this.showType = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final guess = guessedPosition;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (showType)
+          NodeInfoRow(label: l10n.chat_type, value: contact.typeLabel(l10n)),
+        NodeInfoRow(
+          label: l10n.map_path,
+          value: contact.pathLabel(
+            l10n,
+            pathHashByteWidth: context
+                .read<MeshCoreConnector>()
+                .pathHashByteWidth,
+          ),
+        ),
+        if (contact.hasLocation)
+          NodeInfoRow(
+            label: l10n.map_location,
+            value:
+                '${contact.latitude!.toStringAsFixed(6)}, ${contact.longitude!.toStringAsFixed(6)}',
+          )
+        else if (guess != null)
+          NodeInfoRow(
+            label: l10n.map_estLocation,
+            value:
+                '~${guess.latitude.toStringAsFixed(6)}, ${guess.longitude.toStringAsFixed(6)}',
+          ),
+        NodeInfoRow(
+          label: l10n.map_lastSeen,
+          value: formatContactLastSeen(l10n, resolveContactLastSeen(contact)),
+        ),
+        NodeInfoRow(label: l10n.map_publicKey, value: contact.publicKeyHex),
+      ],
+    );
+  }
+}
+
+/// Node details sheet: what is known about the node, then the shared contact
+/// actions.
 void showNodeInfoSheet(
   BuildContext context,
   Contact contact, {
   LatLng? guessedPosition,
+  Set<ContactActionId> omit = const {},
+  VoidCallback? onRemoved,
 }) {
-  final connector = context.read<MeshCoreConnector>();
-  showMeshSheet(
+  final actions = contactActions(
     context,
-    builder: (sheetContext) {
-      final l10n = context.l10n;
-      void importIfNeeded() {
-        if (!contact.isActive) {
-          connector.importDiscoveredContact(contact);
-        }
-      }
-
-      final actions = <Widget>[];
-      if (contact.type == advTypeChat) {
-        actions.add(
-          FilledButton(
-            onPressed: () {
-              importIfNeeded();
-              final unread = connector.getUnreadCountForContactKey(
-                contact.publicKeyHex,
-              );
-              Navigator.pop(sheetContext);
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) =>
-                      ChatScreen(contact: contact, initialUnreadCount: unread),
-                ),
-              );
-            },
-            child: Text(l10n.contacts_openChat),
-          ),
-        );
-      }
-      if (contact.type == advTypeRepeater) {
-        actions.add(
-          FilledButton(
-            onPressed: () {
-              importIfNeeded();
-              Navigator.pop(sheetContext);
-              showRepeaterLoginDialog(context, contact);
-            },
-            child: Text(l10n.map_manageRepeater),
-          ),
-        );
-      }
-      if (contact.type == advTypeRoom) {
-        actions.add(
-          FilledButton(
-            onPressed: () {
-              importIfNeeded();
-              Navigator.pop(sheetContext);
-              showRoomLoginDialog(context, contact);
-            },
-            child: Text(l10n.map_joinRoom),
-          ),
-        );
-        actions.add(
-          FilledButton(
-            onPressed: () {
-              importIfNeeded();
-              Navigator.pop(sheetContext);
-              showRoomLoginDialog(context, contact, manage: true);
-            },
-            child: Text(l10n.map_manageServer),
-          ),
-        );
-      }
-      return SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              BottomSheetHeader(
-                title: contact.name,
-                subtitle: contact.typeLabel(l10n),
-                trailing: mapMarkerSlotForNodeType(contact.type) == null
-                    ? Icon(
-                        mapNodeTypeIcon(contact.type),
-                        color: mapNodeTypeColor(contact.type),
-                        size: 20,
-                      )
-                    : ThemedIcon(
-                        mapMarkerSlotForNodeType(contact.type)!,
-                        color: mapNodeTypeColor(contact.type),
-                        size: 20,
-                      ),
+    contact,
+    // The sheet already shows the info.
+    omit: {ContactActionId.info, ...omit},
+    onRemoved: onRemoved,
+  );
+  showMeshSheet<void>(
+    context,
+    builder: (sheetContext) => SafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            BottomSheetHeader(
+              title: contact.name,
+              subtitle: contact.typeLabel(sheetContext.l10n),
+              trailing: mapMarkerSlotForNodeType(contact.type) == null
+                  ? Icon(
+                      mapNodeTypeIcon(contact.type),
+                      color: mapNodeTypeColor(contact.type),
+                      size: 20,
+                    )
+                  : ThemedIcon(
+                      mapMarkerSlotForNodeType(contact.type)!,
+                      color: mapNodeTypeColor(contact.type),
+                      size: 20,
+                    ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: ContactInfoRows(
+                contact: contact,
+                guessedPosition: guessedPosition,
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    NodeInfoRow(
-                      label: l10n.map_path,
-                      value: contact.pathLabel(
-                        l10n,
-                        pathHashByteWidth: connector.pathHashByteWidth,
-                      ),
-                    ),
-                    if (contact.hasLocation)
-                      NodeInfoRow(
-                        label: l10n.map_location,
-                        value:
-                            '${contact.latitude!.toStringAsFixed(6)}, ${contact.longitude!.toStringAsFixed(6)}',
-                      )
-                    else if (guessedPosition != null)
-                      NodeInfoRow(
-                        label: l10n.map_estLocation,
-                        value:
-                            '~${guessedPosition.latitude.toStringAsFixed(6)}, ${guessedPosition.longitude.toStringAsFixed(6)}',
-                      ),
-                    NodeInfoRow(
-                      label: l10n.map_lastSeen,
-                      value: formatNodeLastSeen(l10n, contact.lastHeard),
-                    ),
-                    NodeInfoRow(
-                      label: l10n.map_publicKey,
-                      value: contact.publicKeyHex,
-                    ),
-                    const SizedBox(height: 16),
-                    ...actions,
-                  ],
-                ),
-              ),
-            ],
-          ),
+            ),
+            const Divider(height: 1),
+            ContactActionTiles(screenContext: context, actions: actions),
+            const SizedBox(height: 8),
+          ],
         ),
-      );
-    },
+      ),
+    ),
   );
 }

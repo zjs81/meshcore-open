@@ -10046,6 +10046,84 @@ class AppLocalizationsBg extends AppLocalizations {
   String get appSettings_chatTextSizeReset => 'Върни размера по подразбиране';
 
   @override
+  String get chat_messagePrivately => 'Лично съобщение';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return 'Още няма обява от $name, затова не можете да пишете лично.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Добавяне в контактите?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name не е в контактите ви. Да го добавите ли, за да изпратите лично съобщение?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Кой $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle =>
+      'Повече от един възел използва това име';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Контактите са пълни ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Изберете контакт, който да замените с $name';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'Контактите са пълни и всички са любими. Първо премахнете един.';
+
+  @override
+  String get chat_leastRecentlyActive => 'най-отдавна неактивен';
+
+  @override
+  String get chat_replaceContactTitle => 'Замяна на контакт?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return 'Да се премахне ли $oldName от контактите на радиото и да се добави $newName? Историята на чата с $oldName се запазва.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Замени';
+
+  @override
+  String get shareChannel_title => 'Споделяне на канала';
+
+  @override
+  String get shareChannel_scanHint =>
+      'Сканирайте кода, за да се присъедините към канала';
+
+  @override
+  String get shareChannel_warning =>
+      'Всеки с този код може да чете и пише в канала. Споделяйте го само с хора, на които имате доверие.';
+
+  @override
+  String get shareChannel_copyLink => 'Копирай връзката';
+
+  @override
+  String get shareChannel_linkCopied => 'Връзката към канала е копирана';
+
+  @override
+  String get shareChannel_shareFailed => 'Каналът не можа да бъде споделен';
+
+  @override
+  String channelSender_options(String name) {
+    return 'Опции за $name';
+  }
+
+  @override
   String get scanner_noRadiosTitle => 'Няма намерени радиа';
 
   @override
@@ -10100,6 +10178,85 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get snrIndicator_noneHeard =>
       'Радиото ви още не е чуло директно повторител. Когато чуе, сигналът се показва тук и можете да го натиснете, за да видите списъка.';
+
+  @override
+  String get contacts_showOnMap => 'Покажи на картата';
+
+  @override
+  String get contacts_myCode => 'Моят код';
+
+  @override
+  String get nav_chats => 'Чатове';
+
+  @override
+  String get chats_search => 'Търсене в чатове и съобщения';
+
+  @override
+  String get chats_filterPeople => 'Хора';
+
+  @override
+  String get chats_noUnread => 'Няма непрочетени';
+
+  @override
+  String get chats_noPeople => 'Още няма съобщения с хора';
+
+  @override
+  String get chats_noPeopleHint =>
+      'Изберете контакт, на когото да пишете. Разговорите ви ще се появят тук.';
+
+  @override
+  String get chats_empty => 'Още няма чатове';
+
+  @override
+  String get chats_emptyHint =>
+      'Натиснете +, за да пишете на някого или да добавите канал. Разговорите ви се появяват тук.';
+
+  @override
+  String get chats_new => 'Нов чат или канал';
+
+  @override
+  String get chats_messageContact => 'Пиши на контакт';
+
+  @override
+  String get chats_noContactsHint =>
+      'Първо добавете контакт, после можете да му пишете.';
+
+  @override
+  String get chats_manageChannels => 'Управление на каналите';
+
+  @override
+  String get chats_pin => 'Закачи най-горе';
+
+  @override
+  String get chats_unpin => 'Откачи';
+
+  @override
+  String get chats_pinned => 'Закачени';
+
+  @override
+  String get chats_markAllReadConfirm =>
+      'Да се отбележат ли всички чатове и канали като прочетени? Това не може да се отмени.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'Съобщения';
+
+  @override
+  String get chats_nothingFound => 'Нищо не е намерено';
+
+  @override
+  String chats_showAll(int count) {
+    return 'Покажи всички ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return 'Показани са най-новите съобщения: $count. Напишете още, за да стесните търсенето.';
+  }
 
   @override
   String get radioStats_dotHint =>

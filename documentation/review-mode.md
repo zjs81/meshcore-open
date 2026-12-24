@@ -6,7 +6,7 @@ Review mode is a hidden mode for Google Play and App Store reviewers who have no
 
 1. Open the **Connect a radio** screen.
 2. **Long-press the "Connect a radio" title.**
-3. Tap **Enter** in the dialog. The app connects to the simulated radio and opens the channel list.
+3. Tap **Enter** in the dialog. The app connects to the simulated radio and opens the Chats list.
 
 While review mode is active, a banner at the top of the channel and contact lists shows **Send test message** and **Exit**. Tap **Exit**, or disconnect as usual, to leave review mode. The simulator is shut down, its data is deleted, and the app returns to the Connect screen.
 
@@ -32,7 +32,7 @@ Channel mutes are app-wide and stored by channel name, so muting the simulated *
 
 Review mode works on Android, iOS, desktop, and web; it is not platform-gated.
 
-- On web, the browser must allow notifications first: tap **Turn on** in the card on the Contacts or Channels list, or turn on **Enable Notifications** in App Settings. See [Notifications on web](notifications.md#web).
+- On web, the browser must allow notifications first: tap **Turn on** in the card on the Chats or Contacts list, or turn on **Enable Notifications** in App Settings. See [Notifications on web](notifications.md#web).
 - On iOS, the simulator's timers run only while the app is in the foreground, so scheduled messages stop in the background. Use **Send test message** in the foreground.
 - iOS notifications have no reply actions.
 

@@ -14,6 +14,16 @@ class ScannedChannel {
 
 const int _channelSecretBytes = 16;
 
+/// Channel link that [parseChannelQr] reads back. It carries the channel's
+/// secret, so never log it.
+String buildChannelQrLink({required String name, required Uint8List psk}) {
+  final secret = [
+    for (final byte in psk) byte.toRadixString(16).padLeft(2, '0'),
+  ].join();
+  return 'meshcore://channel/add?name=${Uri.encodeComponent(name)}'
+      '&secret=$secret';
+}
+
 /// Returns null when [data] is not a recognizable MeshCore channel QR/link.
 ScannedChannel? parseChannelQr(String data) {
   final trimmed = data.trim();

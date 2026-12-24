@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:meshcore_open/chats/chats_screen.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/review_mode/review_radio.dart';
@@ -30,6 +31,7 @@ import 'package:meshcore_open/services/translation_service.dart';
 import 'package:meshcore_open/services/ui_view_state_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
+import 'package:meshcore_open/widgets/quick_switch_bar.dart';
 import 'package:meshcore_open/widgets/connect_sheet.dart';
 
 final _l10n = lookupAppLocalizations(const Locale('en'));
@@ -372,6 +374,7 @@ void main() {
 
         expect(_openMenuEntries(tester), [
           _l10n.addContact_title,
+          _l10n.contacts_myCode,
           _l10n.discoveredContacts_Title,
           _l10n.bookmarks_title,
           '---',
@@ -401,6 +404,36 @@ void main() {
         expect(_menuItemByLabel(_l10n.manualTrace_menuItem).enabled, connected);
         expect(_menuItemByLabel(connectionLabel).enabled, isTrue);
         expect(_menuItemByLabel(_l10n.settings_title).enabled, isTrue);
+
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(minutes: 1));
+      });
+
+      testWidgets('Chats overflow menu ($stateLabel)', (tester) async {
+        final env = await _createEnv(tester, connected: connected);
+        await tester.pumpWidget(env.wrap(const ChatsScreen()));
+        await _pumpSettleFrames(tester);
+        await tester.tap(find.byIcon(Icons.more_vert));
+        await _pumpSettleFrames(tester);
+
+        expect(_openMenuEntries(tester), [
+          _l10n.chats_manageChannels,
+          _l10n.bookmarks_title,
+          _l10n.channels_markAllRead,
+          '---',
+          connectionLabel,
+          _l10n.settings_title,
+        ]);
+
+        // Channel management is a page with a way back, not a tab.
+        await tester.tap(find.text(_l10n.chats_manageChannels));
+        await _pumpSettleFrames(tester);
+        expect(find.byType(ChannelsScreen), findsOneWidget);
+        expect(find.byType(QuickSwitchBar), findsNothing);
+        await tester.tap(find.byType(BackButton));
+        await _pumpSettleFrames(tester);
+        expect(find.byType(ChannelsScreen), findsNothing);
+        expect(find.byType(ChatsScreen), findsOneWidget);
 
         await tester.pumpWidget(const SizedBox());
         await tester.pump(const Duration(minutes: 1));
@@ -503,6 +536,7 @@ void main() {
 
   group('Overflow menus at 320dp with 1.3x and 2.0x text scale', () {
     final screens = <String, Widget Function()>{
+      'Chats': () => const ChatsScreen(),
       'Contacts': () => const ContactsScreen(),
       'Channels': () => const ChannelsScreen(),
       'Map': () => const MapScreen(),

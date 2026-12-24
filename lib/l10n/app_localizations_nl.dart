@@ -10003,6 +10003,83 @@ class AppLocalizationsNl extends AppLocalizations {
   String get appSettings_chatTextSizeReset => 'Standaardgrootte herstellen';
 
   @override
+  String get chat_messagePrivately => 'Privé bericht sturen';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return 'Nog geen advert van $name ontvangen, dus je kunt geen privébericht sturen.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Aan contacten toevoegen?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name staat niet in je contacten. Toevoegen om een privébericht te sturen?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Welke $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => 'Meer dan één node gebruikt deze naam';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Contacten vol ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Kies een contact om te vervangen door $name';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'De contacten zijn vol en allemaal favoriet. Verwijder er eerst een.';
+
+  @override
+  String get chat_leastRecentlyActive => 'langst niet actief';
+
+  @override
+  String get chat_replaceContactTitle => 'Contact vervangen?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return '$oldName uit de contacten van de radio verwijderen en $newName toevoegen? De chatgeschiedenis met $oldName blijft bewaard.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Vervangen';
+
+  @override
+  String get shareChannel_title => 'Kanaal delen';
+
+  @override
+  String get shareChannel_scanHint =>
+      'Scan deze code om mee te doen met het kanaal';
+
+  @override
+  String get shareChannel_warning =>
+      'Iedereen met deze code kan in dit kanaal lezen en schrijven. Deel hem alleen met mensen die je vertrouwt.';
+
+  @override
+  String get shareChannel_copyLink => 'Link kopiëren';
+
+  @override
+  String get shareChannel_linkCopied => 'Kanaallink gekopieerd';
+
+  @override
+  String get shareChannel_shareFailed => 'Kanaal delen is niet gelukt';
+
+  @override
+  String channelSender_options(String name) {
+    return 'Opties voor $name';
+  }
+
+  @override
   String get scanner_noRadiosTitle => 'Geen radio\'s gevonden';
 
   @override
@@ -10057,6 +10134,85 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get snrIndicator_noneHeard =>
       'Je radio heeft nog geen repeater rechtstreeks gehoord. Gebeurt dat, dan zie je hier het signaal en kun je erop tikken voor de lijst.';
+
+  @override
+  String get contacts_showOnMap => 'Op kaart tonen';
+
+  @override
+  String get contacts_myCode => 'Mijn code';
+
+  @override
+  String get nav_chats => 'Chats';
+
+  @override
+  String get chats_search => 'Zoek in chats en berichten';
+
+  @override
+  String get chats_filterPeople => 'Mensen';
+
+  @override
+  String get chats_noUnread => 'Niets ongelezen';
+
+  @override
+  String get chats_noPeople => 'Nog geen berichten met mensen';
+
+  @override
+  String get chats_noPeopleHint =>
+      'Kies een contact om te schrijven. Je gesprekken verschijnen dan hier.';
+
+  @override
+  String get chats_empty => 'Nog geen chats';
+
+  @override
+  String get chats_emptyHint =>
+      'Tik op + om iemand te schrijven of een kanaal toe te voegen. Je gesprekken verschijnen hier.';
+
+  @override
+  String get chats_new => 'Nieuwe chat of kanaal';
+
+  @override
+  String get chats_messageContact => 'Bericht aan een contact';
+
+  @override
+  String get chats_noContactsHint =>
+      'Voeg eerst een contact toe, dan kun je dat schrijven.';
+
+  @override
+  String get chats_manageChannels => 'Kanalen beheren';
+
+  @override
+  String get chats_pin => 'Bovenaan vastzetten';
+
+  @override
+  String get chats_unpin => 'Losmaken';
+
+  @override
+  String get chats_pinned => 'Vastgezet';
+
+  @override
+  String get chats_markAllReadConfirm =>
+      'Alle chats en kanalen als gelezen markeren? Dit kan niet ongedaan worden gemaakt.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'Berichten';
+
+  @override
+  String get chats_nothingFound => 'Niets gevonden';
+
+  @override
+  String chats_showAll(int count) {
+    return 'Alles tonen ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return 'De nieuwste berichten worden getoond: $count. Typ meer om verder te zoeken.';
+  }
 
   @override
   String get radioStats_dotHint =>

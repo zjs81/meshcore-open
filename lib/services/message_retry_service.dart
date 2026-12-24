@@ -8,6 +8,7 @@ import 'package:crypto/crypto.dart';
 import '../connector/meshcore_protocol.dart';
 import '../models/contact.dart';
 import '../models/message.dart';
+import '../models/message_reply.dart';
 import '../models/path_selection.dart';
 import '../models/send_attempt_plan.dart';
 import 'app_settings_service.dart';
@@ -205,6 +206,7 @@ class MessageRetryService extends ChangeNotifier {
     Uint8List? pathBytes,
     int? pathLength,
     bool isSmazCompressed = false,
+    MessageReply? replyTo,
   }) async {
     final messageId = const Uuid().v4();
     final resolved = resolvePathSelection(contact);
@@ -218,6 +220,7 @@ class MessageRetryService extends ChangeNotifier {
     final message = Message(
       senderKey: contact.publicKey,
       text: text,
+      replyTo: replyTo,
       originalText: originalText,
       translatedLanguageCode: translatedLanguageCode,
       translationModelId: translationModelId,

@@ -26,7 +26,7 @@ class UiViewStateService extends ChangeNotifier {
   String _contactsSelectedGroupName = contactsAllGroupsValue;
   String _contactsSearchText = '';
   bool _contactsSearchExpanded = false;
-  ContactSortOption _contactsSortOption = ContactSortOption.lastSeen;
+  ContactSortOption _contactsSortOption = ContactSortOption.name;
   bool _contactsShowUnreadOnly = false;
   ContactTypeFilter _contactsTypeFilter = ContactTypeFilter.all;
 
@@ -58,7 +58,7 @@ class UiViewStateService extends ChangeNotifier {
     if (sortStr != null) {
       _contactsSortOption = ContactSortOption.values.firstWhere(
         (e) => e.name == sortStr,
-        orElse: () => ContactSortOption.lastSeen,
+        orElse: () => ContactSortOption.name,
       );
     }
 

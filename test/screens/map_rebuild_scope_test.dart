@@ -37,6 +37,9 @@ class _Connector extends MeshCoreConnector {
 
   @override
   int getTotalChannelsUnreadCount() => channelUnread;
+
+  @override
+  int getTotalUnreadCount() => contactUnread + channelUnread;
 }
 
 class _UnusedCacheManager implements BaseCacheManager {
@@ -145,8 +148,7 @@ void main() {
     final navigation = tester.widget<QuickSwitchBar>(
       find.byType(QuickSwitchBar),
     );
-    expect(navigation.contactsUnreadCount, 3);
-    expect(navigation.channelsUnreadCount, 5);
+    expect(navigation.chatsUnreadCount, 8);
     expect(tiles.builds, originalBuilds);
 
     connector.notifyListeners();

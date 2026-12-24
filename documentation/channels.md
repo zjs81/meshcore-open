@@ -8,7 +8,7 @@ The number of active channels is determined by the firmware (default 40); the de
 
 ## How to Access
 
-QuickSwitchBar tab 1 (middle) from any main screen.
+Channel chats are in the [Chats](navigation.md#chats) list, together with direct and room chats. The Channels page described below is for managing them: open it from Chats → overflow menu (⋮) → **Manage channels**, or from the Channels tile in Device Info.
 
 ## Channel Types
 
@@ -50,7 +50,7 @@ Pull-to-refresh (swipe down) forces a re-fetch of channels from the device firmw
 
 Tap the "+" FAB to open a dialog with six options:
 
-1. **Create Private Channel** — Enter a name (max 31 bytes of UTF-8, so fewer characters for accented letters, Cyrillic, or emoji); a random PSK is generated
+1. **Create Private Channel** — Enter a name (max 31 bytes of UTF-8, so fewer characters for accented letters, Cyrillic, or emoji); a random PSK is generated. The message that confirms it has a **Share** button that opens [Share channel](#sharing-a-channel)
 2. **Join Private Channel** — Enter a name and a 32-hex PSK (non-hex characters like spaces and dashes are silently stripped, so pasted keys with formatting are accepted)
 3. **Join Public Channel** — One tap; uses the well-known public PSK (only shown if no public channel exists)
 4. **Join Hashtag Channel** — Enter a hashtag name; PSK is derived from the name. If communities exist, choose between regular hashtag (SHA-256) or community hashtag (HMAC)
@@ -63,12 +63,20 @@ Name limits count the `#` and any community prefix, so the name stored on the ra
 
 | Action | Description |
 |---|---|
+| Pin to top / Unpin | Only in Chats: keeps the channel above the other chats. Stored per radio, included in backups |
 | Mark as read | Clears the channel's unread count and notification; a snackbar offers **Undo**, which brings the count back. Disabled while the channel has no unread messages |
 | Edit | Change name, PSK (with a dice icon to generate a random PSK), or "Enable URL images" toggle (previews image links; requires internet). Compression is chosen inside the channel chat (see below) |
+| Share channel | Opens [Share channel](#sharing-a-channel). Not shown for Public or for community channels |
 | Notification settings | Choose all messages, mentions only or muted for this channel. Hidden on web in a browser that cannot show notifications; see [Notifications on web](notifications.md#web) |
 | Delete | Remove the channel from the device and delete its messages, settings, region and images (confirmation required) |
 
 Channel history and settings belong to the channel's key, not its slot on the radio. A slot reused for another channel (here or in another app) starts empty, editing a channel's PSK starts a fresh history, and adding a channel again with its old PSK brings its history back.
+
+## Sharing a Channel
+
+**Share channel** shows the channel's QR code with **Copy link** and **Share**. The code is the official `meshcore://channel/add?name=…&secret=…` link, so this app (**Scan a QR Code**) and the official app can read it. It holds the channel's key: anyone with the code can read and write in the channel, and the page says so.
+
+Open it from a long-press in the channel list, the channel chat's overflow menu (⋮), or the **Share** button shown right after creating a private channel. It works offline. Community channels are shared through their community instead (see [Sharing a Community](#sharing-a-community)).
 
 ## Channel Chat
 
@@ -78,10 +86,11 @@ Tap a channel card to open the channel chat screen.
 
 - Type icon: globe for public channels, tag (#) for all other channel types
 - Channel name
-- Subtitle: channel type and effective region when set, with `(default)` when inherited
+- Subtitle: channel type and effective region when set, with `(default)` when inherited. The type is left out when it only repeats the name (the Public channel)
 - Tap the title or landscape icon to select a region; see [Regions](regions.md)
 - Overflow menu (⋮) → **Notifications**: choose all messages, mentions only or muted for this channel. The row shows the current mode. Hidden on web in a browser that cannot show notifications; see [Notifications on web](notifications.md#web)
 - Overflow menu (⋮) → **Edit channel** and **Delete channel**: the same sheet and confirmation as a long-press in the channel list
+- Overflow menu (⋮) → **Share channel**: the channel's QR code and link; see [Sharing a Channel](#sharing-a-channel)
 - Overflow menu (⋮) → **Bookmarks**: opens the **Bookmarks** screen scoped to this channel, with a split pill at the top to switch between **All** and `#channel` (plus in-screen search, copy, and single or bulk removal with confirmation).
 - Overflow menu (⋮) → **Chat background**: a color or picture, with a fade slider, behind this channel only. See [Chat backgrounds](themes.md#chat-backgrounds). Holiday greetings in new messages play a short animation, as in [direct chat](chat-and-messaging.md#message-list)
 
@@ -116,7 +125,9 @@ Messages also show a region label when known, independently of message tracing. 
 
 The app bar overflow menu (⋮) has **Filter messages in this channel** (shown while the master switch is on) to turn the [message filter](message-filter.md) on or off for just this channel. Hidden messages do not count as unread, notify, or appear in the channel list preview.
 
-### Replies (Channel Chat Only)
+### Replies
+
+Direct and room chats have replies too; see [Replies](chat-and-messaging.md#replies).
 
 - **Mobile**: Swipe an **incoming** message left to trigger reply (with haptic feedback). You cannot swipe your own outgoing messages. Swipe reply is not available in the desktop apps.
 - **Desktop browser**: Drag an incoming message left with the mouse from the sender name, timestamp row or avatar to reply; a drag over the message text selects it.
@@ -139,11 +150,17 @@ With **Resend channel messages until they travel far enough** on (App Settings �
 
 Where your radio only hears nearby repeaters, turn on **Also count different nearby repeaters**: the message then also counts as sent once the required number of *different* first-hop repeaters have repeated it, across all attempts. Your own radio's echo and zero-hop echoes don't count.
 
+### Sender Actions
+
+Tap the sender's picture or name on an incoming message to open a small sheet with **Message privately** and, when the sender was heard advertising but is not a contact, **Add Contact**. They are the same actions as in the message menu below.
+
 ### Context Actions (Long-Press / Right-Click)
 
 | Action | Availability | Description |
 |---|---|---|
 | Reply | All messages | Triggers reply mode |
+| Message privately | Incoming messages with a sender name | Opens a direct chat with the sender. Channel messages carry only the sender's name, so the app matches it against your contacts, or against nodes heard advertising when the sender isn't a contact yet (you're asked to add them first). If several nodes share the name, you pick one. If no advert from that name has been heard, the sender can't be messaged |
+| Add to contacts | Incoming messages whose sender was heard advertising but isn't a contact | Adds the sender to the radio's contacts. When the contact list is full, you choose a contact to replace (least recently active listed first, favorites excluded); its chat history is kept |
 | Path | All messages | Opens message path view |
 | Add Reaction | Incoming messages only | Opens emoji picker (cannot react to your own messages) |
 | Mark as spam / Filter this sender / Filter messages like this… | Incoming messages (when filtering is on for the channel) | Hides spam; see [Message filter](message-filter.md) |
@@ -177,6 +194,7 @@ Communities are shared via QR codes containing a JSON payload:
 From the channels screen overflow menu → "Manage Communities". Opens a draggable scrollable sheet (resizable 30–90% of screen height):
 
 - Each community shows its name and a short community ID (first 8 hex characters)
+- With no communities yet, the sheet has **Scan a QR Code** and **Create Community** buttons (disabled while the radio is offline)
 - **Tap a community** to directly show its QR code for sharing
 - **Popup menu** per community:
   - **Show QR** — displays the QR code for sharing with new members

@@ -21,6 +21,7 @@ import '../models/community.dart';
 import '../storage/community_store.dart';
 import '../utils/platform_info.dart';
 import '../helpers/chat_jump.dart';
+import '../helpers/channel_sender_contact.dart';
 import '../helpers/hashtag_channel_join.dart';
 import '../helpers/chat_scroll_controller.dart';
 import '../connector/meshcore_protocol.dart';
@@ -57,6 +58,7 @@ import '../utils/radio_guard.dart';
 import '../widgets/marker_label_dialog.dart';
 import '../widgets/received_image_message.dart';
 import '../widgets/channel_notification_mode_sheet.dart';
+import '../widgets/channel_sender_sheet.dart';
 import '../widgets/chat_day_separator.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/filter_rule_dialog.dart';
@@ -91,6 +93,7 @@ import 'channels_screen.dart' show confirmDeleteChannel, showEditChannelSheet;
 import 'channel_message_path_screen.dart';
 import 'map_screen.dart';
 import 'region_management_screen.dart';
+import 'share_channel_screen.dart';
 import '../storage/region_store.dart';
 import '../utils/share_origin.dart';
 import '../services/chat_background_service.dart';
@@ -167,10 +170,14 @@ class ChannelChatScreen extends StatefulWidget {
   final Channel channel;
   final int initialUnreadCount;
 
+  /// Message to scroll to and highlight on opening, such as a search result.
+  final String? initialMessageId;
+
   const ChannelChatScreen({
     super.key,
     required this.channel,
     this.initialUnreadCount = 0,
+    this.initialMessageId,
   });
 
   @override
@@ -278,6 +285,10 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       _connector = connector;
       if (_route?.isCurrent ?? true) _registerActive();
       unawaited(_showUnreadAnchor(connector));
+      final initialMessage = widget.initialMessageId;
+      if (initialMessage != null) {
+        unawaited(_jumpToSearchResult(initialMessage));
+      }
     });
   }
 
@@ -321,7 +332,9 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     setState(() {
       if (anchor != null) _unreadDividerMessageId = anchor;
     });
-    if (anchor != null && settings.jumpToOldestUnread) {
+    if (anchor != null &&
+        settings.jumpToOldestUnread &&
+        widget.initialMessageId == null) {
       _channelSkipNextBottomSnap = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -747,6 +760,8 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
               widget.channel,
               onSaved: _onChannelEdited,
             );
+          case 'shareChannel':
+            openShareChannelScreen(context, widget.channel);
           case 'showBookmarks':
             final channelLabel = widget.channel.name.isEmpty
                 ? '#${context.l10n.channels_channelIndex(widget.channel.index)}'
@@ -854,6 +869,12 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
             enabled: !readOnly,
             child: _menuRow(Icons.settings, context.l10n.channels_editChannel),
           ),
+          if (_communitiesLoaded &&
+              canShareChannel(widget.channel, _communityIndex))
+            PopupMenuItem(
+              value: 'shareChannel',
+              child: _menuRow(Icons.qr_code, context.l10n.shareChannel_title),
+            ),
           PopupMenuItem(
             value: 'showBookmarks',
             child: _menuRow(
@@ -921,7 +942,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
             sender: m.senderName,
             text: m.fullText,
             translatedText: m.translatedText,
-            time: m.receivedAt,
+            time: m.timestamp,
             matchSender: true,
           ),
     ];
@@ -1023,8 +1044,12 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                                                   )
                                         ? '${context.l10n.channels_regionSetTo(radioDefault)} ${context.l10n.channels_regionRadioDefaultSuffix}'
                                         : null;
+                                    // "Public / Public" says nothing twice.
+                                    final repeatsName =
+                                        privacy?.toLowerCase() ==
+                                        widget.channel.name.toLowerCase();
                                     final subtitle = [
-                                      ?privacy,
+                                      if (!repeatsName) ?privacy,
                                       ?regionText,
                                     ].join(' • ');
                                     if (subtitle.isEmpty) {
@@ -1558,7 +1583,10 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
 
     const maxSwipeOffset = 64.0;
     const replySwipeThreshold = 64.0;
-    final messageBody = LayoutBuilder(
+    final onSenderTap = isOutgoing || _selecting
+        ? null
+        : () => showChannelSenderSheet(context, message.senderName);
+    final messageRow = LayoutBuilder(
       builder: (context, constraints) => Column(
         crossAxisAlignment: isOutgoing
             ? CrossAxisAlignment.end
@@ -1605,12 +1633,15 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                                       bottom: 4,
                                     )
                                   : EdgeInsets.zero,
-                              child: Text(
-                                message.senderName,
-                                style: TextStyle(
-                                  fontSize: 13 * textScale,
-                                  fontWeight: FontWeight.w700,
-                                  color: textColor,
+                              child: ChannelSenderName(
+                                onTap: onSenderTap,
+                                child: Text(
+                                  message.senderName,
+                                  style: TextStyle(
+                                    fontSize: 13 * textScale,
+                                    fontWeight: FontWeight.w700,
+                                    color: textColor,
+                                  ),
                                 ),
                               ),
                             ),
@@ -1923,6 +1954,12 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
           ],
         ],
       ),
+    );
+    final messageBody = ChannelSenderTapArea(
+      senderName: message.senderName,
+      avatarSize: _avatarSize(textScale),
+      onTap: onSenderTap,
+      child: messageRow,
     );
 
     if (_selecting) {
@@ -2813,71 +2850,89 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     final textColor = isOutgoing ? bubbleTheme.meInk : scheme.onSurface;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(
-        mainAxisAlignment: isOutgoing
-            ? MainAxisAlignment.end
-            : MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          if (!isOutgoing) ...[
-            _buildAvatar(message.senderName, textScale),
-            const SizedBox(width: 6),
-          ],
-          Flexible(
-            child: Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: isOutgoing ? bubbleTheme.me : scheme.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(MeshRadii.lg),
-                border: Border.all(
+      child: ChannelSenderTapArea(
+        senderName: message.senderName,
+        avatarSize: _avatarSize(textScale),
+        alignBottom: true,
+        onTap: isOutgoing || _selecting
+            ? null
+            : () => showChannelSenderSheet(context, message.senderName),
+        child: Row(
+          mainAxisAlignment: isOutgoing
+              ? MainAxisAlignment.end
+              : MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            if (!isOutgoing) ...[
+              _buildAvatar(message.senderName, textScale),
+              const SizedBox(width: 6),
+            ],
+            Flexible(
+              child: Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
                   color: isOutgoing
-                      ? bubbleTheme.meBorder
-                      : scheme.outlineVariant,
+                      ? bubbleTheme.me
+                      : scheme.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(MeshRadii.lg),
+                  border: Border.all(
+                    color: isOutgoing
+                        ? bubbleTheme.meBorder
+                        : scheme.outlineVariant,
+                  ),
                 ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (!isOutgoing)
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        left: 4,
-                        top: 2,
-                        bottom: 4,
-                      ),
-                      child: Text(
-                        message.senderName,
-                        style: TextStyle(
-                          fontSize: 13 * textScale,
-                          fontWeight: FontWeight.w700,
-                          color: textColor,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (!isOutgoing)
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          left: 4,
+                          top: 2,
+                          bottom: 4,
+                        ),
+                        child: ChannelSenderName(
+                          onTap: _selecting
+                              ? null
+                              : () => showChannelSenderSheet(
+                                  context,
+                                  message.senderName,
+                                ),
+                          child: Text(
+                            message.senderName,
+                            style: TextStyle(
+                              fontSize: 13 * textScale,
+                              fontWeight: FontWeight.w700,
+                              color: textColor,
+                            ),
+                          ),
                         ),
                       ),
+                    McoimgMessageBubble(
+                      binaryPayload: message.payload,
+                      isOutgoing: isOutgoing,
+                      maxSize: 200,
+                      title: isOutgoing ? null : message.senderName,
+                      timestamp: message.timestamp,
+                      status: message.status,
+                      hopCount: message.hopCount,
+                      snrRaw: message.snrRaw,
+                      textScale: textScale,
+                      metaColor: textColor.withValues(alpha: 0.65),
+                      onRetry:
+                          (message.status == McoimgMessageStatus.failed ||
+                                  message.status ==
+                                      McoimgMessageStatus.unconfirmed) &&
+                              !_mcoimgRetrying.contains(message.rowId)
+                          ? () => _retryMcoimg(message)
+                          : null,
                     ),
-                  McoimgMessageBubble(
-                    binaryPayload: message.payload,
-                    isOutgoing: isOutgoing,
-                    maxSize: 200,
-                    title: isOutgoing ? null : message.senderName,
-                    timestamp: message.timestamp,
-                    status: message.status,
-                    hopCount: message.hopCount,
-                    snrRaw: message.snrRaw,
-                    textScale: textScale,
-                    metaColor: textColor.withValues(alpha: 0.65),
-                    onRetry:
-                        (message.status == McoimgMessageStatus.failed ||
-                                message.status ==
-                                    McoimgMessageStatus.unconfirmed) &&
-                            !_mcoimgRetrying.contains(message.rowId)
-                        ? () => _retryMcoimg(message)
-                        : null,
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -3236,11 +3291,10 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
   }
 
   Widget _buildAvatar(String senderName, double textScale) {
-    return AvatarCircle(
-      name: senderName,
-      size: (32 * textScale).clamp(28.0, 56.0),
-    );
+    return AvatarCircle(name: senderName, size: _avatarSize(textScale));
   }
+
+  double _avatarSize(double textScale) => (32 * textScale).clamp(28.0, 56.0);
 
   Widget _buildComposerReplyQuote(double textScale) {
     final message = _replyingToMessage!;
@@ -3624,7 +3678,12 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
   }
 
   void _showMessageActions(ChannelMessage message) {
-    final readOnly = isRadioReadOnly(context.read<MeshCoreConnector>());
+    final connector = context.read<MeshCoreConnector>();
+    final readOnly = isRadioReadOnly(connector);
+    final hasSender =
+        !message.isOutgoing && message.senderName.trim().isNotEmpty;
+    final canAddSender =
+        hasSender && canAddChannelSender(connector, message.senderName);
     final translationService = context.read<TranslationService>();
     final canTranslateMessage =
         translationService.canTranslateIncoming(
@@ -3667,6 +3726,33 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                   _setReplyingTo(message);
                 },
               ),
+              if (hasSender) ...[
+                ListTile(
+                  leading: const Icon(Icons.chat_bubble_outline),
+                  title: Text(context.l10n.chat_messagePrivately),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    unawaited(
+                      startPrivateMessageWithSender(
+                        context,
+                        message.senderName,
+                      ),
+                    );
+                  },
+                ),
+                if (canAddSender)
+                  ListTile(
+                    enabled: !readOnly,
+                    leading: const Icon(Icons.person_add_alt_1),
+                    title: Text(context.l10n.discoveredContacts_addContact),
+                    onTap: () {
+                      Navigator.pop(sheetContext);
+                      unawaited(
+                        addChannelSenderToContacts(context, message.senderName),
+                      );
+                    },
+                  ),
+              ],
               ListTile(
                 leading: const Icon(Icons.checklist),
                 title: Text(context.l10n.chat_selectMessages),

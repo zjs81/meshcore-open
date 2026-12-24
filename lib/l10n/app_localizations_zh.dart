@@ -9425,6 +9425,80 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appSettings_chatTextSizeReset => '恢复默认大小';
 
   @override
+  String get chat_messagePrivately => '私信';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return '尚未收到 $name 的广播，暂时无法私信。';
+  }
+
+  @override
+  String get chat_addSenderTitle => '添加到联系人？';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name 不在您的联系人中。要添加并发送私信吗？';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return '哪一个 $name？';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => '有多个节点使用此名称';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return '联系人已满（$count/$max）';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return '选择一个联系人，用 $name 替换';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom => '联系人已满，且全部是收藏。请先删除一个。';
+
+  @override
+  String get chat_leastRecentlyActive => '最久未活动';
+
+  @override
+  String get chat_replaceContactTitle => '替换联系人？';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return '从无线电联系人中删除 $oldName 并添加 $newName？与 $oldName 的聊天记录会保留。';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => '替换';
+
+  @override
+  String get shareChannel_title => '分享频道';
+
+  @override
+  String get shareChannel_scanHint => '扫描此二维码加入频道';
+
+  @override
+  String get shareChannel_warning => '任何拿到此二维码的人都能在此频道中阅读和发言。请只分享给您信任的人。';
+
+  @override
+  String get shareChannel_copyLink => '复制链接';
+
+  @override
+  String get shareChannel_linkCopied => '频道链接已复制';
+
+  @override
+  String get shareChannel_shareFailed => '无法分享频道';
+
+  @override
+  String channelSender_options(String name) {
+    return '$name 的选项';
+  }
+
+  @override
   String get scanner_noRadiosTitle => '未找到无线电';
 
   @override
@@ -9471,6 +9545,81 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get snrIndicator_noneHeard =>
       '您的无线电还没有直接收到任何转发节点。收到后，这里会显示信号，点按即可查看列表。';
+
+  @override
+  String get contacts_showOnMap => '在地图上显示';
+
+  @override
+  String get contacts_myCode => '我的二维码';
+
+  @override
+  String get nav_chats => '聊天';
+
+  @override
+  String get chats_search => '搜索聊天和消息';
+
+  @override
+  String get chats_filterPeople => '个人';
+
+  @override
+  String get chats_noUnread => '没有未读内容';
+
+  @override
+  String get chats_noPeople => '还没有与个人的消息';
+
+  @override
+  String get chats_noPeopleHint => '选择一个联系人发消息，对话会显示在这里。';
+
+  @override
+  String get chats_empty => '还没有聊天';
+
+  @override
+  String get chats_emptyHint => '点按 + 给别人发消息或添加频道。对话会显示在这里。';
+
+  @override
+  String get chats_new => '新建聊天或频道';
+
+  @override
+  String get chats_messageContact => '给联系人发消息';
+
+  @override
+  String get chats_noContactsHint => '请先添加联系人，然后就能给对方发消息。';
+
+  @override
+  String get chats_manageChannels => '管理频道';
+
+  @override
+  String get chats_pin => '置顶';
+
+  @override
+  String get chats_unpin => '取消置顶';
+
+  @override
+  String get chats_pinned => '已置顶';
+
+  @override
+  String get chats_markAllReadConfirm => '将所有聊天和频道标为已读？此操作无法撤销。';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name：$message';
+  }
+
+  @override
+  String get chats_messages => '消息';
+
+  @override
+  String get chats_nothingFound => '未找到任何内容';
+
+  @override
+  String chats_showAll(int count) {
+    return '显示全部（$count）';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return '显示最新的 $count 条消息。输入更多内容以缩小搜索范围。';
+  }
 
   @override
   String get radioStats_dotHint => '顶栏中的圆点会在电台发送或接收时闪烁。';
