@@ -7434,6 +7434,13 @@ class AppLocalizationsZh extends AppLocalizations {
       '同一字符的长串重复，例如“aaaaaaaaaaaaaaaaaaaa”';
 
   @override
+  String get messageFilter_futureTimestamps => 'Future Message Times';
+
+  @override
+  String get messageFilter_futureTimestampsSubtitle =>
+      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+
+  @override
   String get messageFilter_learning => '从垃圾消息举报中学习';
 
   @override
@@ -7510,6 +7517,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get messageFilter_reasonCrossSenderDuplicate => '已过滤：多个发送者发送的相同消息';
+
+  @override
+  String get messageFilter_reasonFutureTimestamp =>
+      'Filtered: sent with a time in the future';
 
   @override
   String get messageFilter_reasonLearned => '已过滤：与你标记为垃圾消息的内容相似';
@@ -8204,6 +8215,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get repeater_regionsAddAction => '添加区域';
 
   @override
+  String repeater_regionsChildOf(String parent) {
+    return 'Child of $parent';
+  }
+
+  @override
   String get repeater_regionsDefault => '默认区域';
 
   @override
@@ -8228,6 +8244,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => '禁止泛洪';
 
   @override
+  String get repeater_regionsHasChildren =>
+      'it has child regions. Remove them first';
+
+  @override
   String get repeater_regionsHome => '所属区域';
 
   @override
@@ -8240,6 +8260,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get repeater_regionsLoadHint => '点按刷新，从中继器加载区域';
+
+  @override
+  String get repeater_regionsParent => 'Parent region';
+
+  @override
+  String get repeater_regionsParentHelper =>
+      'Optional. Places the new region under an existing one';
 
   @override
   String get repeater_regionsRefresh => '刷新区域';

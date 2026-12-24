@@ -149,10 +149,11 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
   final Map<String, ({List<Contact?> contacts, List<LatLng?> inferred})>
   _resolvedDisplayPaths = {};
 
-  String _formatPathPrefixes(Uint8List pathBytes, [int? hashByteWidth]) {
+  String _formatTracePrefixes(Uint8List traceBytes, int traceHashByteWidth) {
     return PathHelper.splitPathBytes(
-      pathBytes,
-      hashByteWidth ?? widget.pathHashByteWidth,
+      traceBytes,
+      traceHashByteWidth,
+      maxWidth: PathHelper.maxTraceHashWidth,
     ).map(PathHelper.formatHopHex).join(',');
   }
 
@@ -425,7 +426,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
 
     appLogger.info(
       'Initiating path trace with path: '
-      '${_formatPathPrefixes(path, traceHashByteWidth)}',
+      '${_formatTracePrefixes(path, traceHashByteWidth)}',
       tag: 'PathTraceMapScreen',
       noNotify: !mounted,
     );
@@ -567,7 +568,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
       final flags = buffer.readUInt8();
       buffer.skipBytes(4); // Skip tag data
       buffer.skipBytes(4); // Skip auth code
-      var width = _traceHashByteWidth(1 << (flags & 0x03));
+      var width = 1 << (flags & 0x03);
       var pathLength = pathLenByte == 0xFF ? 0 : pathLenByte;
       if (pathLength > buffer.remaining && (pathLenByte & 0xC0) != 0) {
         final packedWidth = ((pathLenByte & 0xC0) >> 6) + 1;
@@ -578,7 +579,16 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
         }
       }
       final pathBytes = buffer.readBytes(pathLength);
-      final pathData = PathHelper.splitPathBytes(pathBytes, width);
+      // 3-byte hops are traced as 4-byte prefixes. Trim them back to the path's
+      // own width so labels and keys match the user's IDs and other paths.
+      final pathData = [
+        for (final hop in PathHelper.splitPathBytes(
+          pathBytes,
+          width,
+          maxWidth: PathHelper.maxTraceHashWidth,
+        ))
+          hop.sublist(0, min(hop.length, _tracedPathHashWidth)),
+      ];
       // Firmware emits (path_len >> path_sz) hop SNRs plus 1 final SNR (to this node).
       final snrCount = (pathLength ~/ width) + 1;
       List<double> snrData = buffer

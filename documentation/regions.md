@@ -14,7 +14,7 @@ Tapping the selected region again, or choosing Clear region, removes the channel
 
 ## Manage regions on a repeater
 
-The list above is local to the app. To configure a repeater itself, log in as admin and open Repeater Settings → **Regions** (next to Access control). The screen loads the repeater's regions with their flood permission, and lets you add or remove regions, allow or deny flooding per region, set the repeater's **home region**, and set its **default region** — the scope the repeater uses for its own traffic (clearing it unscopes those packets). Edits are saved to the repeater automatically. Requires repeater firmware 1.12 or later.
+The list above is local to the app. To configure a repeater itself, log in as admin and open Repeater Settings → **Regions** (next to Access control). The screen loads the repeater's regions with their flood permission, and lets you add or remove regions (optionally as a child of another region), allow or deny flooding per region, set the repeater's **home region**, and set its **default region** — the scope the repeater uses for its own traffic (clearing it unscopes those packets). Edits are saved to the repeater automatically. Requires repeater firmware 1.12 or later.
 
 ## Radio default region
 

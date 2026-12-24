@@ -8003,6 +8003,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Длинные последовательности одного символа, например «aaaaaaaaaaaaaaaaaaaa»';
 
   @override
+  String get messageFilter_futureTimestamps => 'Future Message Times';
+
+  @override
+  String get messageFilter_futureTimestampsSubtitle =>
+      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+
+  @override
   String get messageFilter_learning => 'Учиться на жалобах на спам';
 
   @override
@@ -8093,6 +8100,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get messageFilter_reasonCrossSenderDuplicate =>
       'Отфильтровано: одно и то же сообщение от нескольких отправителей';
+
+  @override
+  String get messageFilter_reasonFutureTimestamp =>
+      'Filtered: sent with a time in the future';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8813,6 +8824,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get repeater_regionsAddAction => 'Добавить регион';
 
   @override
+  String repeater_regionsChildOf(String parent) {
+    return 'Child of $parent';
+  }
+
+  @override
   String get repeater_regionsDefault => 'Регион по умолчанию';
 
   @override
@@ -8838,6 +8854,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => 'Запретить Flood';
 
   @override
+  String get repeater_regionsHasChildren =>
+      'it has child regions. Remove them first';
+
+  @override
   String get repeater_regionsHome => 'Домашний регион';
 
   @override
@@ -8852,6 +8872,13 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get repeater_regionsLoadHint =>
       'Нажмите «Обновить», чтобы загрузить регионы из репитера';
+
+  @override
+  String get repeater_regionsParent => 'Parent region';
+
+  @override
+  String get repeater_regionsParentHelper =>
+      'Optional. Places the new region under an existing one';
 
   @override
   String get repeater_regionsRefresh => 'Обновить регионы';

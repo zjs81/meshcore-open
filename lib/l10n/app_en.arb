@@ -4616,6 +4616,14 @@
   "@messageFilter_repeatedCharactersSubtitle": {
     "description": "Message filter: subtitle of the Repeated Characters switch"
   },
+  "messageFilter_futureTimestamps": "Future Message Times",
+  "@messageFilter_futureTimestamps": {
+    "description": "Message filter: switch for hiding messages whose send time is in the future"
+  },
+  "messageFilter_futureTimestampsSubtitle": "Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.",
+  "@messageFilter_futureTimestampsSubtitle": {
+    "description": "Message filter: subtitle of the Future Message Times switch"
+  },
   "messageFilter_learning": "Learn from Spam Reports",
   "@messageFilter_learning": {
     "description": "Message filter: switch that lets the filter learn from the messages the user marks as spam or not spam"
@@ -4720,6 +4728,10 @@
   "messageFilter_reasonCrossSenderDuplicate": "Filtered: same message from several senders",
   "@messageFilter_reasonCrossSenderDuplicate": {
     "description": "Message filter: Filtered: same message from several senders"
+  },
+  "messageFilter_reasonFutureTimestamp": "Filtered: sent with a time in the future",
+  "@messageFilter_reasonFutureTimestamp": {
+    "description": "Message filter: reason shown on a message hidden because its send time is in the future"
   },
   "messageFilter_reasonLearned": "Filtered: looks like messages you marked as spam",
   "@messageFilter_reasonLearned": {
@@ -5304,6 +5316,14 @@
   "repeater_cliResendCommand": "Resend command",
   "repeater_regionsAdd": "Add region",
   "repeater_regionsAddAction": "Add region",
+  "repeater_regionsChildOf": "Child of {parent}",
+  "@repeater_regionsChildOf": {
+    "placeholders": {
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
   "repeater_regionsDefault": "Default region",
   "repeater_regionsDefaultHelper": "Scope used for this repeater's own traffic",
   "repeater_regionsDefaultNone": "None",
@@ -5312,6 +5332,7 @@
   "repeater_regionsFloodAllowTooltip": "Allow flooding",
   "repeater_regionsFloodDenied": "Flood denied",
   "repeater_regionsFloodDenyTooltip": "Deny flooding",
+  "repeater_regionsHasChildren": "it has child regions. Remove them first",
   "repeater_regionsHome": "Home region",
   "repeater_regionsHomeHelper": "Where this repeater sits in the region tree",
   "repeater_regionsLoadFailed": "Could not load regions: {error}",
@@ -5323,6 +5344,8 @@
                          }
     },
   "repeater_regionsLoadHint": "Tap refresh to load regions from the repeater",
+  "repeater_regionsParent": "Parent region",
+  "repeater_regionsParentHelper": "Optional. Places the new region under an existing one",
   "repeater_regionsRefresh": "Refresh regions",
   "repeater_regionsRemoveAction": "Remove {name}",
   "@repeater_regionsRemoveAction":     {
