@@ -4024,5 +4024,16 @@
   "telemetry_visitsNote": "Пунктирная линия отмечает новый сеанс.",
   "telemetry_positions": "{count, plural, one{{count} позиция} few{{count} позиции} many{{count} позиций} other{{count} позиции}}",
   "telemetry_chartDescription": "{label}: ответов: {count}, от {min} до {max}, последнее {latest}",
-  "backupRestore_telemetryHistory": "История телеметрии"
+  "backupRestore_telemetryHistory": "История телеметрии",
+  "settings_rebootToApply": "Радио применит сохранённые изменения после перезагрузки",
+  "settings_blePinSubtitle": "PIN, который нужен телефону для сопряжения с радио",
+  "blePin_info": "Радио начнёт использовать новый PIN после следующей перезагрузки.",
+  "blePin_fixed": "Постоянный PIN",
+  "blePin_fixedOnSubtitle": "Радио всегда запрашивает этот PIN",
+  "blePin_fixedOffSubtitle": "Радио с экраном показывает новый PIN при каждом запуске, остальные используют PIN из прошивки, часто 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 цифр, первая не может быть 0",
+  "blePin_saved": "PIN сохранён. Перезагрузите радио, чтобы он начал действовать.",
+  "blePin_pairingInfo": "Уже сопряжённые телефоны могут подключаться и дальше. Если после смены сопряжение не удаётся, удалите радио в настройках Bluetooth телефона и выполните сопряжение снова с новым PIN.",
+  "blePin_forgottenInfo": "Если вы забудете PIN, радио с экраном его покажет. Для радио без экрана нужен USB-кабель, чтобы задать новый."
 }

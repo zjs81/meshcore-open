@@ -4847,5 +4847,16 @@
   "telemetry_visitsNote": "Una linea tratteggiata indica una nuova visita.",
   "telemetry_positions": "{count, plural, =1{1 posizione} other{{count} posizioni}}",
   "telemetry_chartDescription": "{label}: {count} risposte, da {min} a {max}, ultima {latest}",
-  "backupRestore_telemetryHistory": "Cronologia della telemetria"
+  "backupRestore_telemetryHistory": "Cronologia della telemetria",
+  "settings_rebootToApply": "La radio usa le modifiche salvate dopo un riavvio",
+  "settings_blePinSubtitle": "Il PIN che serve a un telefono per associarsi alla radio",
+  "blePin_info": "La radio usa un nuovo PIN dopo il prossimo riavvio.",
+  "blePin_fixed": "PIN fisso",
+  "blePin_fixedOnSubtitle": "La radio chiede sempre questo PIN",
+  "blePin_fixedOffSubtitle": "Una radio con schermo mostra un nuovo PIN a ogni avvio, le altre usano il PIN del firmware, spesso 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 cifre, la prima non può essere 0",
+  "blePin_saved": "PIN salvato. Riavvia la radio per usarlo.",
+  "blePin_pairingInfo": "I telefoni già associati possono continuare a connettersi. Se l'associazione non riesce dopo la modifica, rimuovi la radio nelle impostazioni Bluetooth del telefono e associala di nuovo con il nuovo PIN.",
+  "blePin_forgottenInfo": "Se dimentichi il PIN, una radio con schermo lo mostra. Per una radio senza schermo serve un cavo USB per impostarne uno nuovo."
 }

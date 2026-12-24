@@ -11351,6 +11351,45 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Histórico de telemetria';
+
+  @override
+  String get settings_rebootToApply =>
+      'O rádio usa as alterações salvas depois de reiniciar';
+
+  @override
+  String get settings_blePinSubtitle =>
+      'O PIN de que um telefone precisa para parear com o rádio';
+
+  @override
+  String get blePin_info =>
+      'O rádio usa um novo PIN depois da próxima reinicialização.';
+
+  @override
+  String get blePin_fixed => 'PIN fixo';
+
+  @override
+  String get blePin_fixedOnSubtitle => 'O rádio sempre pede este PIN';
+
+  @override
+  String get blePin_fixedOffSubtitle =>
+      'Um rádio com tela mostra um novo PIN a cada inicialização, os outros usam o PIN do firmware, geralmente 123456';
+
+  @override
+  String get blePin_field => 'PIN';
+
+  @override
+  String get blePin_rule => '6 dígitos, o primeiro não pode ser 0';
+
+  @override
+  String get blePin_saved => 'PIN salvo. Reinicie o rádio para usá-lo.';
+
+  @override
+  String get blePin_pairingInfo =>
+      'Os telefones já pareados podem continuar se conectando. Se o pareamento falhar depois da alteração, remova o rádio nas configurações de Bluetooth do telefone e pareie de novo com o novo PIN.';
+
+  @override
+  String get blePin_forgottenInfo =>
+      'Se você esquecer o PIN, um rádio com tela o mostra. Um rádio sem tela precisa de um cabo USB para definir um novo.';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -22677,4 +22716,43 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get backupRestore_telemetryHistory => 'Histórico de telemetria';
+
+  @override
+  String get settings_rebootToApply =>
+      'O rádio usa as alterações guardadas depois de reiniciar';
+
+  @override
+  String get settings_blePinSubtitle =>
+      'O PIN de que um telemóvel precisa para emparelhar com o rádio';
+
+  @override
+  String get blePin_info =>
+      'O rádio usa um novo PIN depois do próximo reinício.';
+
+  @override
+  String get blePin_fixed => 'PIN fixo';
+
+  @override
+  String get blePin_fixedOnSubtitle => 'O rádio pede sempre este PIN';
+
+  @override
+  String get blePin_fixedOffSubtitle =>
+      'Um rádio com ecrã mostra um novo PIN em cada arranque, os outros usam o PIN do firmware, muitas vezes 123456';
+
+  @override
+  String get blePin_field => 'PIN';
+
+  @override
+  String get blePin_rule => '6 dígitos, o primeiro não pode ser 0';
+
+  @override
+  String get blePin_saved => 'PIN guardado. Reinicie o rádio para o usar.';
+
+  @override
+  String get blePin_pairingInfo =>
+      'Os telemóveis já emparelhados podem continuar a ligar-se. Se o emparelhamento falhar depois da alteração, remova o rádio nas definições de Bluetooth do telemóvel e emparelhe de novo com o novo PIN.';
+
+  @override
+  String get blePin_forgottenInfo =>
+      'Se se esquecer do PIN, um rádio com ecrã mostra-o. Um rádio sem ecrã precisa de um cabo USB para definir um novo.';
 }

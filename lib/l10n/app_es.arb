@@ -4909,5 +4909,16 @@
   "telemetry_visitsNote": "Una línea discontinua marca una nueva sesión.",
   "telemetry_positions": "{count, plural, =1{1 posición} other{{count} posiciones}}",
   "telemetry_chartDescription": "{label}: {count} respuestas, de {min} a {max}, la última {latest}",
-  "backupRestore_telemetryHistory": "Historial de telemetría"
+  "backupRestore_telemetryHistory": "Historial de telemetría",
+  "settings_rebootToApply": "La radio usa los cambios guardados después de reiniciarse",
+  "settings_blePinSubtitle": "El PIN que necesita un teléfono para emparejarse con la radio",
+  "blePin_info": "La radio usa un PIN nuevo después del próximo reinicio.",
+  "blePin_fixed": "PIN fijo",
+  "blePin_fixedOnSubtitle": "La radio siempre pide este PIN",
+  "blePin_fixedOffSubtitle": "Una radio con pantalla muestra un PIN nuevo en cada arranque; las demás usan el PIN del firmware, a menudo 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 dígitos, el primero no puede ser 0",
+  "blePin_saved": "PIN guardado. Reinicie la radio para usarlo.",
+  "blePin_pairingInfo": "Los teléfonos ya emparejados pueden seguir conectándose. Si el emparejamiento falla después del cambio, quite la radio en los ajustes de Bluetooth del teléfono y emparéjela de nuevo con el PIN nuevo.",
+  "blePin_forgottenInfo": "Si olvida el PIN, una radio con pantalla lo muestra. Una radio sin pantalla necesita un cable USB para establecer uno nuevo."
 }

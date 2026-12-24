@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import '../connector/meshcore_protocol.dart';
@@ -104,6 +106,11 @@ class BleDebugLogService extends ChangeNotifier {
   }) {
     if (frame.isEmpty) return;
     final code = frame[0];
+    final redacted = _withoutSecrets(frame, outgoing: outgoing);
+    if (redacted != null) {
+      frame = redacted;
+      note = 'secret hidden';
+    }
     final description = _describeFrame(code, frame, outgoing, note);
     _entries.add(
       BleDebugLogEntry(
@@ -145,6 +152,37 @@ class BleDebugLogService extends ChangeNotifier {
     }
 
     _notifyListenersSafely();
+  }
+
+  /// Companion CLI commands that carry, or are answered with, a secret.
+  static final RegExp _secretCliCommand = RegExp(r'wifi\.pwd|set pin ');
+  bool _cliReplyIsSecret = false;
+
+  /// [frame] without the Bluetooth PIN or Wi-Fi password it holds, or null
+  /// when it holds none. The log can be copied and shared.
+  Uint8List? _withoutSecrets(Uint8List frame, {required bool outgoing}) {
+    final code = frame[0];
+    if (outgoing && code == cmdSetDevicePin) {
+      return Uint8List.fromList([code]);
+    }
+    if (outgoing && code == cmdRunCliCommand) {
+      _cliReplyIsSecret = _secretCliCommand.hasMatch(
+        utf8.decode(frame.sublist(1), allowMalformed: true),
+      );
+      return _cliReplyIsSecret ? Uint8List.fromList([code]) : null;
+    }
+    if (!outgoing && code == respCodeCliReply && _cliReplyIsSecret) {
+      _cliReplyIsSecret = false;
+      return Uint8List.fromList([code]);
+    }
+    // DEVICE_INFO has the saved PIN in bytes 4..7, 0 when there is none.
+    if (!outgoing &&
+        code == respCodeDeviceInfo &&
+        frame.length >= 8 &&
+        readUint32LE(frame, 4) != 0) {
+      return Uint8List.fromList(frame)..fillRange(4, 8, 0xFF);
+    }
+    return null;
   }
 
   void clear() {
@@ -229,6 +267,8 @@ class BleDebugLogService extends ChangeNotifier {
         return 'CMD_REMOVE_CONTACT';
       case cmdReboot:
         return 'CMD_REBOOT';
+      case cmdSetDevicePin:
+        return 'CMD_SET_DEVICE_PIN';
       case cmdGetBattAndStorage:
         return 'CMD_GET_BATT_AND_STORAGE';
       case cmdSendLogin:

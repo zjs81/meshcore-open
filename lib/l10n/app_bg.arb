@@ -4713,5 +4713,16 @@
   "telemetry_visitsNote": "Пунктирана линия отбелязва нова сесия.",
   "telemetry_positions": "{count, plural, =1{1 позиция} other{{count} позиции}}",
   "telemetry_chartDescription": "{label}: {count} отговора, от {min} до {max}, последно {latest}",
-  "backupRestore_telemetryHistory": "История на телеметрията"
+  "backupRestore_telemetryHistory": "История на телеметрията",
+  "settings_rebootToApply": "Радиото използва запазените промени след рестартиране",
+  "settings_blePinSubtitle": "PIN кодът, нужен на телефон за сдвояване с радиото",
+  "blePin_info": "Радиото използва новия PIN след следващото рестартиране.",
+  "blePin_fixed": "Фиксиран PIN",
+  "blePin_fixedOnSubtitle": "Радиото винаги иска този PIN",
+  "blePin_fixedOffSubtitle": "Радио с екран показва нов PIN при всяко стартиране, другите използват PIN от фърмуера, често 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 цифри, първата не може да е 0",
+  "blePin_saved": "PIN кодът е запазен. Рестартирайте радиото, за да го използвате.",
+  "blePin_pairingInfo": "Вече сдвоените телефони могат да продължат да се свързват. Ако сдвояването след промяната е неуспешно, премахнете радиото от настройките за Bluetooth на телефона и го сдвоете отново с новия PIN.",
+  "blePin_forgottenInfo": "Ако забравите PIN кода, радио с екран го показва. За радио без екран ви трябва USB кабел, за да зададете нов."
 }

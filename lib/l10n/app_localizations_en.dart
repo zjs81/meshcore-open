@@ -11222,4 +11222,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Telemetry History';
+
+  @override
+  String get settings_rebootToApply =>
+      'The radio uses the saved changes after a reboot';
+
+  @override
+  String get settings_blePinSubtitle =>
+      'The PIN a phone needs to pair with the radio';
+
+  @override
+  String get blePin_info => 'The radio uses a new PIN after its next reboot.';
+
+  @override
+  String get blePin_fixed => 'Fixed PIN';
+
+  @override
+  String get blePin_fixedOnSubtitle => 'The radio always asks for this PIN';
+
+  @override
+  String get blePin_fixedOffSubtitle =>
+      'A radio with a screen shows a new PIN after each start, others use the PIN from the firmware, often 123456';
+
+  @override
+  String get blePin_field => 'PIN';
+
+  @override
+  String get blePin_rule => '6 digits, the first one can\'t be 0';
+
+  @override
+  String get blePin_saved => 'PIN saved. Reboot the radio to use it.';
+
+  @override
+  String get blePin_pairingInfo =>
+      'Phones that are already paired can keep connecting. If pairing fails after the change, remove the radio in the phone\'s Bluetooth settings and pair again with the new PIN.';
+
+  @override
+  String get blePin_forgottenInfo =>
+      'If you forget the PIN, a radio with a screen shows it. A radio without a screen needs a USB cable to set a new one.';
 }

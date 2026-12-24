@@ -10681,4 +10681,40 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => '遥测历史记录';
+
+  @override
+  String get settings_rebootToApply => '无线电重启后才会使用已保存的更改';
+
+  @override
+  String get settings_blePinSubtitle => '手机与无线电配对时需要的 PIN';
+
+  @override
+  String get blePin_info => '无线电在下次重启后使用新的 PIN。';
+
+  @override
+  String get blePin_fixed => '固定 PIN';
+
+  @override
+  String get blePin_fixedOnSubtitle => '无线电始终要求输入此 PIN';
+
+  @override
+  String get blePin_fixedOffSubtitle =>
+      '带屏幕的无线电每次启动后显示新的 PIN，其他无线电使用固件中的 PIN，通常是 123456';
+
+  @override
+  String get blePin_field => 'PIN';
+
+  @override
+  String get blePin_rule => '6 位数字，第一位不能是 0';
+
+  @override
+  String get blePin_saved => 'PIN 已保存。重启无线电后生效。';
+
+  @override
+  String get blePin_pairingInfo =>
+      '已配对的手机可以继续连接。如果更改后配对失败，请在手机的蓝牙设置中移除无线电，然后用新的 PIN 重新配对。';
+
+  @override
+  String get blePin_forgottenInfo =>
+      '如果忘记 PIN，带屏幕的无线电会显示它。没有屏幕的无线电需要用 USB 线设置新的 PIN。';
 }

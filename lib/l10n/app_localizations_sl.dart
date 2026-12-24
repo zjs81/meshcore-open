@@ -11397,4 +11397,43 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Zgodovina telemetrije';
+
+  @override
+  String get settings_rebootToApply =>
+      'Radio uporabi shranjene spremembe po ponovnem zagonu';
+
+  @override
+  String get settings_blePinSubtitle =>
+      'PIN, ki ga telefon potrebuje za seznanitev z radiem';
+
+  @override
+  String get blePin_info =>
+      'Radio uporabi nov PIN po naslednjem ponovnem zagonu.';
+
+  @override
+  String get blePin_fixed => 'Fiksen PIN';
+
+  @override
+  String get blePin_fixedOnSubtitle => 'Radio vedno zahteva ta PIN';
+
+  @override
+  String get blePin_fixedOffSubtitle =>
+      'Radio z zaslonom po vsakem zagonu pokaže nov PIN, drugi uporabljajo PIN iz vdelane programske opreme, pogosto 123456';
+
+  @override
+  String get blePin_field => 'PIN';
+
+  @override
+  String get blePin_rule => '6 števk, prva ne sme biti 0';
+
+  @override
+  String get blePin_saved => 'PIN shranjen. Za uporabo ponovno zaženite radio.';
+
+  @override
+  String get blePin_pairingInfo =>
+      'Že seznanjeni telefoni se lahko še naprej povezujejo. Če seznanjanje po spremembi ne uspe, odstranite radio v nastavitvah Bluetooth telefona in ga znova seznanite z novim PIN-om.';
+
+  @override
+  String get blePin_forgottenInfo =>
+      'Če PIN pozabite, ga radio z zaslonom pokaže. Pri radiu brez zaslona za nastavitev novega potrebujete kabel USB.';
 }

@@ -203,6 +203,7 @@ const int cmdGetContactByKey = 30;
 const int cmdGetChannel = 31;
 const int cmdSetChannel = 32;
 const int cmdSendTracePath = 36;
+const int cmdSetDevicePin = 37;
 const int cmdSetOtherParams = 38;
 const int cmdSendTelemetryReq = 39;
 const int cmdGetCustomVar = 40;
@@ -696,6 +697,23 @@ Uint8List buildSetCustomVarFrame(String value) {
 // Format: [cmd]["reboot"]
 Uint8List buildRebootFrame() {
   return Uint8List.fromList([cmdReboot, ...utf8.encode('reboot')]);
+}
+
+// Bluetooth PINs the firmware accepts, besides 0 for "not fixed".
+const int minDevicePin = 100000;
+const int maxDevicePin = 999999;
+
+// Build CMD_SET_DEVICE_PIN frame
+// Format: [cmd][pin uint32 LE], 0 goes back to the firmware's own PIN
+Uint8List buildSetDevicePinFrame(int pin) {
+  if (pin != 0 && (pin < minDevicePin || pin > maxDevicePin)) {
+    // Not the value: error messages can end up in a log.
+    throw ArgumentError('The PIN must be 0 or six digits');
+  }
+  final writer = BufferWriter();
+  writer.writeByte(cmdSetDevicePin);
+  writer.writeUInt32LE(pin);
+  return writer.toBytes();
 }
 
 // Build CMD_SYNC_NEXT_MESSAGE frame

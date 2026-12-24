@@ -11328,4 +11328,44 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Telemetriegeschiedenis';
+
+  @override
+  String get settings_rebootToApply =>
+      'De radio gebruikt de opgeslagen wijzigingen na een herstart';
+
+  @override
+  String get settings_blePinSubtitle =>
+      'De pincode die een telefoon nodig heeft om met de radio te koppelen';
+
+  @override
+  String get blePin_info =>
+      'De radio gebruikt een nieuwe pincode na de volgende herstart.';
+
+  @override
+  String get blePin_fixed => 'Vaste pincode';
+
+  @override
+  String get blePin_fixedOnSubtitle => 'De radio vraagt altijd om deze pincode';
+
+  @override
+  String get blePin_fixedOffSubtitle =>
+      'Een radio met scherm toont na elke start een nieuwe pincode, andere gebruiken de pincode uit de firmware, vaak 123456';
+
+  @override
+  String get blePin_field => 'Pincode';
+
+  @override
+  String get blePin_rule => '6 cijfers, het eerste mag geen 0 zijn';
+
+  @override
+  String get blePin_saved =>
+      'Pincode opgeslagen. Start de radio opnieuw op om hem te gebruiken.';
+
+  @override
+  String get blePin_pairingInfo =>
+      'Telefoons die al gekoppeld zijn, kunnen verbinding blijven maken. Als koppelen na de wijziging mislukt, verwijder de radio dan in de Bluetooth-instellingen van de telefoon en koppel opnieuw met de nieuwe pincode.';
+
+  @override
+  String get blePin_forgottenInfo =>
+      'Als je de pincode vergeet, toont een radio met scherm hem. Voor een radio zonder scherm heb je een USB-kabel nodig om een nieuwe in te stellen.';
 }

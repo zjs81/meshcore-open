@@ -4969,5 +4969,16 @@
   "@telemetry_positions": {"placeholders": {"count": {"type": "int"}}},
   "telemetry_chartDescription": "{label}: število odgovorov {count}, od {min} do {max}, zadnja vrednost {latest}",
   "@telemetry_chartDescription": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}, "min": {"type": "String"}, "max": {"type": "String"}, "latest": {"type": "String"}}},
-  "backupRestore_telemetryHistory": "Zgodovina telemetrije"
+  "backupRestore_telemetryHistory": "Zgodovina telemetrije",
+  "settings_rebootToApply": "Radio uporabi shranjene spremembe po ponovnem zagonu",
+  "settings_blePinSubtitle": "PIN, ki ga telefon potrebuje za seznanitev z radiem",
+  "blePin_info": "Radio uporabi nov PIN po naslednjem ponovnem zagonu.",
+  "blePin_fixed": "Fiksen PIN",
+  "blePin_fixedOnSubtitle": "Radio vedno zahteva ta PIN",
+  "blePin_fixedOffSubtitle": "Radio z zaslonom po vsakem zagonu pokaže nov PIN, drugi uporabljajo PIN iz vdelane programske opreme, pogosto 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 števk, prva ne sme biti 0",
+  "blePin_saved": "PIN shranjen. Za uporabo ponovno zaženite radio.",
+  "blePin_pairingInfo": "Že seznanjeni telefoni se lahko še naprej povezujejo. Če seznanjanje po spremembi ne uspe, odstranite radio v nastavitvah Bluetooth telefona in ga znova seznanite z novim PIN-om.",
+  "blePin_forgottenInfo": "Če PIN pozabite, ga radio z zaslonom pokaže. Pri radiu brez zaslona za nastavitev novega potrebujete kabel USB."
 }

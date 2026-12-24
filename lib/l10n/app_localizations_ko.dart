@@ -10883,4 +10883,40 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => '텔레메트리 기록';
+
+  @override
+  String get settings_rebootToApply => '저장한 변경 사항은 라디오를 재부팅한 후 적용됩니다';
+
+  @override
+  String get settings_blePinSubtitle => '휴대전화를 라디오와 페어링할 때 필요한 PIN';
+
+  @override
+  String get blePin_info => '새 PIN은 라디오를 다음에 재부팅한 후 적용됩니다.';
+
+  @override
+  String get blePin_fixed => '고정 PIN';
+
+  @override
+  String get blePin_fixedOnSubtitle => '라디오가 항상 이 PIN을 요구합니다';
+
+  @override
+  String get blePin_fixedOffSubtitle =>
+      '화면이 있는 라디오는 시작할 때마다 새 PIN을 표시하고, 나머지는 펌웨어의 PIN(보통 123456)을 사용합니다';
+
+  @override
+  String get blePin_field => 'PIN';
+
+  @override
+  String get blePin_rule => '숫자 6자리, 첫 자리는 0일 수 없습니다';
+
+  @override
+  String get blePin_saved => 'PIN을 저장했습니다. 사용하려면 라디오를 재부팅하세요.';
+
+  @override
+  String get blePin_pairingInfo =>
+      '이미 페어링된 휴대전화는 계속 연결할 수 있습니다. 변경 후 페어링에 실패하면 휴대전화의 블루투스 설정에서 라디오를 삭제하고 새 PIN으로 다시 페어링하세요.';
+
+  @override
+  String get blePin_forgottenInfo =>
+      'PIN을 잊어버린 경우 화면이 있는 라디오는 PIN을 표시합니다. 화면이 없는 라디오에 새 PIN을 설정하려면 USB 케이블이 필요합니다.';
 }

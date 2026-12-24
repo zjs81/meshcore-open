@@ -16,6 +16,7 @@ import 'package:meshcore_open/models/companion_radio_stats.dart';
 import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/review_mode/review_radio.dart';
 import 'package:meshcore_open/review_mode/review_script.dart';
+import 'package:meshcore_open/screens/bluetooth_pin_screen.dart';
 import 'package:meshcore_open/screens/channels_screen.dart';
 import 'package:meshcore_open/screens/companion_radio_stats_screen.dart';
 import 'package:meshcore_open/screens/contacts_screen.dart';
@@ -403,7 +404,7 @@ void main() {
     // The Uptime tile already says how long the radio has been on.
     expect(find.text(_l10n.deviceInfo_runningSince), findsNothing);
 
-    await _scrollTo(tester, find.text(_l10n.deviceInfo_blePin));
+    await _scrollTo(tester, find.byTooltip(_l10n.deviceInfo_showPin));
     expect(find.text('2 hours'), findsOneWidget);
     expect(find.text('-64 dBm'), findsOneWidget);
     expect(find.text(_l10n.deviceInfo_signalUpdated), findsOneWidget);
@@ -421,6 +422,14 @@ void main() {
     await _frames(tester);
     expect(find.text('$_pin'), findsNothing);
     expect(find.text('••••••'), findsOneWidget);
+
+    final pinRow = find.widgetWithText(MeshNavTile, _l10n.deviceInfo_blePin);
+    await _scrollTo(tester, pinRow);
+    await tester.tap(pinRow);
+    await tester.pumpAndSettle();
+    expect(find.byType(BluetoothPinScreen), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
 
     await _scrollTo(tester, find.text(_l10n.deviceInfo_viewAsText));
     await tester.tap(find.text(_l10n.deviceInfo_viewAsText));
@@ -554,7 +563,7 @@ void main() {
 
     await tester.pumpWidget(_app(_FakeRadio(pin: 0), const DeviceInfoScreen()));
     await _frames(tester);
-    await _scrollTo(tester, find.text(_l10n.deviceInfo_blePin));
+    await _scrollTo(tester, find.text(_l10n.deviceInfo_pinNotFixed));
     expect(find.text(_l10n.deviceInfo_pinNotFixed), findsOneWidget);
     expect(find.text(_l10n.deviceInfo_pinNotFixedHint), findsOneWidget);
     expect(find.byTooltip(_l10n.deviceInfo_showPin), findsNothing);

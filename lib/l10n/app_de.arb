@@ -4848,5 +4848,16 @@
   "telemetry_visitsNote": "Eine gestrichelte Linie markiert eine neue Sitzung.",
   "telemetry_positions": "{count, plural, =1{1 Position} other{{count} Positionen}}",
   "telemetry_chartDescription": "{label}: {count} Antworten, von {min} bis {max}, zuletzt {latest}",
-  "backupRestore_telemetryHistory": "Telemetrieverlauf"
+  "backupRestore_telemetryHistory": "Telemetrieverlauf",
+  "settings_rebootToApply": "Das Funkgerät übernimmt die gespeicherten Änderungen nach einem Neustart",
+  "settings_blePinSubtitle": "Die PIN, die ein Telefon zum Koppeln mit dem Funkgerät braucht",
+  "blePin_info": "Das Funkgerät verwendet eine neue PIN nach dem nächsten Neustart.",
+  "blePin_fixed": "Feste PIN",
+  "blePin_fixedOnSubtitle": "Das Funkgerät fragt immer nach dieser PIN",
+  "blePin_fixedOffSubtitle": "Ein Funkgerät mit Display zeigt nach jedem Start eine neue PIN, andere verwenden die PIN aus der Firmware, oft 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 Ziffern, die erste darf nicht 0 sein",
+  "blePin_saved": "PIN gespeichert. Starten Sie das Funkgerät neu, um sie zu verwenden.",
+  "blePin_pairingInfo": "Bereits gekoppelte Telefone können sich weiter verbinden. Wenn das Koppeln nach der Änderung fehlschlägt, entfernen Sie das Funkgerät in den Bluetooth-Einstellungen des Telefons und koppeln Sie es mit der neuen PIN neu.",
+  "blePin_forgottenInfo": "Wenn Sie die PIN vergessen, zeigt ein Funkgerät mit Display sie an. Bei einem Funkgerät ohne Display brauchen Sie ein USB-Kabel, um eine neue festzulegen."
 }

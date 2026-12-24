@@ -11335,4 +11335,44 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Telemetria-előzmények';
+
+  @override
+  String get settings_rebootToApply =>
+      'A rádió újraindítás után használja a mentett módosításokat';
+
+  @override
+  String get settings_blePinSubtitle =>
+      'A PIN, amely a telefonnak a rádióval való párosításhoz kell';
+
+  @override
+  String get blePin_info =>
+      'A rádió a következő újraindítás után használja az új PIN-t.';
+
+  @override
+  String get blePin_fixed => 'Rögzített PIN';
+
+  @override
+  String get blePin_fixedOnSubtitle => 'A rádió mindig ezt a PIN-t kéri';
+
+  @override
+  String get blePin_fixedOffSubtitle =>
+      'A kijelzős rádió minden indításkor új PIN-t mutat, a többi a firmware PIN-jét használja, ami gyakran 123456';
+
+  @override
+  String get blePin_field => 'PIN';
+
+  @override
+  String get blePin_rule => '6 számjegy, az első nem lehet 0';
+
+  @override
+  String get blePin_saved =>
+      'PIN mentve. A használatához indítsa újra a rádiót.';
+
+  @override
+  String get blePin_pairingInfo =>
+      'A már párosított telefonok továbbra is csatlakozhatnak. Ha a módosítás után a párosítás nem sikerül, távolítsa el a rádiót a telefon Bluetooth-beállításaiban, és párosítsa újra az új PIN-nel.';
+
+  @override
+  String get blePin_forgottenInfo =>
+      'Ha elfelejti a PIN-t, a kijelzős rádió megmutatja. Kijelző nélküli rádiónál USB-kábel kell az új beállításához.';
 }
