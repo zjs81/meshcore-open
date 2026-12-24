@@ -177,6 +177,10 @@ void main() {
       'Filtered: same message from several senders',
     );
     expect(
+      messageFilterReasonLabel(l10n, 'futureTimestamp', null),
+      'Filtered: sent with a time in the future',
+    );
+    expect(
       messageFilterReasonLabel(l10n, 'unknown-reason', null),
       'Filtered: you marked this as spam',
     );
