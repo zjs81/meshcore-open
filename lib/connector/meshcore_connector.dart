@@ -15,6 +15,7 @@ import '../models/channel_message.dart';
 import '../models/chat_compression_mode.dart';
 import '../models/bookmarked_message.dart';
 import '../models/companion_radio_stats.dart';
+import '../models/heard_repeaters.dart';
 import '../models/contact.dart';
 import '../models/message_filter.dart';
 import '../models/message.dart';
@@ -25,6 +26,7 @@ import '../helpers/radio_name.dart';
 import '../helpers/reaction_helper.dart';
 import '../helpers/channel_resend_coverage.dart';
 import '../helpers/cyr2lat.dart';
+import '../helpers/path_helper.dart';
 import '../helpers/smaz.dart';
 import '../services/app_debug_log_service.dart';
 import '../services/ble_debug_log_service.dart';
@@ -94,74 +96,52 @@ import 'pending_command_replies.dart';
 import 'raw_packet.dart';
 import '../utils/coalesced_writes.dart';
 
+/// A repeater heard in the last 30 minutes, from [HeardRepeaters].
 class DirectRepeater {
-  static const int maxAgeMinutes = 30; // Max age for direct repeater info
-  List<int> pubkeyPrefix;
-  int pathHashWidth;
-  String? contactKeyHex;
-  double snr;
-  DateTime lastUpdated;
+  final List<int> pubkeyPrefix;
+  final String? contactKeyHex;
+
+  /// The average SNR of its packets in [HeardRepeaters.window].
+  final double snr;
+
+  /// The SNR of its latest packet.
+  final double lastSnr;
+  final DateTime lastUpdated;
+
+  /// See [HeardRepeater.shared].
+  final bool shared;
 
   DirectRepeater({
     required List<int> pubkeyPrefix,
-    required this.pathHashWidth,
     this.contactKeyHex,
     required this.snr,
+    double? lastSnr,
     DateTime? lastUpdated,
+    this.shared = false,
   }) : pubkeyPrefix = List.unmodifiable(pubkeyPrefix),
+       lastSnr = lastSnr ?? snr,
        lastUpdated = lastUpdated ?? DateTime.now();
 
   String get pubkeyPrefixHex => pubkeyPrefix
       .map((b) => b.toRadixString(16).padLeft(2, '0').toUpperCase())
       .join();
 
-  bool matchesPrefix(List<int> prefix) {
-    return pubkeyPrefix.length == prefix.length &&
-        listEquals(pubkeyPrefix, prefix);
-  }
-
+  /// Whether the path's first hop is this repeater, at any hash width: one
+  /// ID starts with the other (the full key, when known, matches them all).
   bool matchesPathStart(List<int> pathBytes, int pathHashByteWidth) {
     final width = pathHashByteWidth.clamp(1, 4).toInt();
-    if (pathBytes.length < width || pubkeyPrefix.length != width) {
-      return false;
-    }
-    return listEquals(pubkeyPrefix, pathBytes.sublist(0, width));
+    if (pathBytes.length < width) return false;
+    final hop = PathHelper.formatHopHex(pathBytes.sublist(0, width));
+    final id = contactKeyHex?.toUpperCase() ?? pubkeyPrefixHex;
+    return id.startsWith(hop) || hop.startsWith(id);
   }
 
-  void update(
-    double newSNR, {
-    List<int>? pubkeyPrefix,
-    int? pathHashWidth,
-    String? contactKeyHex,
-  }) {
-    snr = newSNR;
-    if (pubkeyPrefix != null &&
-        pubkeyPrefix.length >= this.pubkeyPrefix.length) {
-      this.pubkeyPrefix = List.unmodifiable(pubkeyPrefix);
-    }
-    if (pathHashWidth != null && pathHashWidth >= this.pathHashWidth) {
-      this.pathHashWidth = pathHashWidth;
-    }
-    this.contactKeyHex ??= contactKeyHex;
-    lastUpdated = DateTime.now();
-  }
-
+  /// Higher SNR first, by hundredths of a dB; recency only breaks ties.
   int get ranking {
-    if (isStale()) {
-      return -1; // Stale repeaters get lowest rank
-    }
-    // Higher SNR gets higher rank and recency within maxAgeMinutes breaks ties.
-    final ageMs =
-        DateTime.now().millisecondsSinceEpoch -
-        lastUpdated.millisecondsSinceEpoch;
-    final maxAgeMs = maxAgeMinutes * 60 * 1000;
-    final recencyScore = (maxAgeMs - ageMs).clamp(0, maxAgeMs);
-    return ((snr - 31.75) * 1000).round() + recencyScore;
-  }
-
-  bool isStale() {
-    return DateTime.now().difference(lastUpdated) >
-        const Duration(minutes: maxAgeMinutes);
+    final windowSecs = HeardRepeaters.window.inSeconds;
+    final ageSecs = DateTime.now().difference(lastUpdated).inSeconds;
+    final recency = (windowSecs - ageSecs).clamp(0, windowSecs);
+    return (snr * 100).round() * (windowSecs + 1) + recency;
   }
 }
 
@@ -224,6 +204,18 @@ class MeshCoreRadioStateSnapshot {
     required this.txPowerDbm,
   });
 }
+
+/// What [MeshCoreConnector.readChannelPacket] reads from a heard channel
+/// packet.
+typedef ChannelPacketRead = ({
+  Channel channel,
+  int? dataType,
+  Uint8List? data,
+  String? sender,
+  String? text,
+  DateTime? sentAt,
+  bool compressed,
+});
 
 class MeshCoreConnector extends ChangeNotifier {
   // Message windowing to limit memory usage
@@ -369,12 +361,10 @@ class MeshCoreConnector extends ChangeNotifier {
   static const int _minPlausibleBatteryMillivolts = 2000;
   double? _selfLatitude;
   double? _selfLongitude;
-  final List<DirectRepeater> _directRepeaters = List.empty(growable: true);
 
   /// Nodes heard with no repeater in between — advertisers heard directly
   /// and the last hop of relayed adverts — for auto routing's [RouteContext].
-  /// Kept longer and wider than [_directRepeaters] (which is capped at the
-  /// five strongest for display).
+  /// Kept longer than [heardRepeaters].
   static const Duration _heardNeighbourWindow = Duration(hours: 2);
   static const int _maxHeardNeighbours = 128;
   final List<({List<int> prefix, DateTime at})> _heardNeighbours = [];
@@ -382,8 +372,15 @@ class MeshCoreConnector extends ChangeNotifier {
   /// When each contact was last heard with no repeater in between.
   final Map<String, DateTime> _heardDirectAt = {};
 
+  /// When each node last answered a nearby node scan, by key. Only for
+  /// naming, not routing.
+  final Map<String, DateTime> _scanHeardAt = {};
+
   /// Radio the heard-neighbour observations above belong to.
   String? _heardNeighboursRadioKey;
+
+  /// Whether this link has had self info yet (see [BleDebugLogService.link]).
+  bool _linkHasRadio = false;
   bool _isLoadingContacts = false;
   DateTime? _contactSyncRequestedAt;
   bool _hasLoadedContacts = false;
@@ -418,6 +415,9 @@ class MeshCoreConnector extends ChangeNotifier {
   /// is deleted and when its chat is cleared.
   Future<void> Function(String channelId)? _onChannelStorageCleared;
   DateTime _lastRadioRxTime = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// Repeaters that passed packets on to the radio (Repeaters Heard).
+  final HeardRepeaters heardRepeaters = HeardRepeaters();
   DateTime _lastContactMsgRxTime = DateTime.fromMillisecondsSinceEpoch(0);
   DateTime _lastChannelMsgRxTime = DateTime.fromMillisecondsSinceEpoch(0);
   DateTime _lastZeroHopAdvertAt = DateTime.fromMillisecondsSinceEpoch(0);
@@ -805,6 +805,27 @@ class MeshCoreConnector extends ChangeNotifier {
   /// When the link with the radio was made; null while disconnected.
   DateTime? get connectedAt => _connectedAt;
 
+  // Tags of the last node scans and traces this app sent, so Packets Heard
+  // can tell the answers and traces it hears back are its own.
+  final Set<int> _sentScanTags = {};
+  final Set<int> _sentTraceTags = {};
+
+  bool isOwnScanTag(int tag) => _sentScanTags.contains(tag);
+  bool isOwnTraceTag(int tag) => _sentTraceTags.contains(tag);
+
+  void _rememberSentTag(Uint8List frame) {
+    final (tags, at) = switch (frame) {
+      [cmdSendControlData, final type, ...]
+          when type >> 4 == controlSubtypeDiscoverReq =>
+        (_sentScanTags, 3),
+      [cmdSendTracePath, ...] => (_sentTraceTags, 1),
+      _ => (null, 0),
+    };
+    if (tags == null || frame.length < at + 4) return;
+    tags.add(ByteData.sublistView(frame).getUint32(at, Endian.little));
+    if (tags.length > 32) tags.remove(tags.first);
+  }
+
   /// Radio boot time from its uptime (core stats); null until requested.
   DateTime? get radioStartedAt => _radioStartedAt;
 
@@ -813,7 +834,34 @@ class MeshCoreConnector extends ChangeNotifier {
 
   double? get selfLatitude => _selfLatitude;
   double? get selfLongitude => _selfLongitude;
-  List<DirectRepeater> get directRepeaters => _directRepeaters;
+
+  /// The repeaters in [heardRepeaters], for the signal icon and path
+  /// quality.
+  List<DirectRepeater> get directRepeaters => [
+    for (final r in heardRepeaters.repeaters(keyIdBytes: _pathHashByteWidth))
+      DirectRepeater(
+        pubkeyPrefix: [
+          for (var i = 0; i < r.idHex.length; i += 2)
+            int.parse(r.idHex.substring(i, i + 2), radix: 16),
+        ],
+        contactKeyHex: r.keyHex?.toLowerCase(),
+        snr: r.averageSnr,
+        lastSnr: r.lastSnr,
+        lastUpdated: r.lastHeard,
+        shared: r.shared,
+      ),
+  ];
+
+  /// Whether [contact]'s own advert reached this radio with no repeater in
+  /// between, or it answered a nearby node scan, in the last 2 hours.
+  bool wasHeardDirectly(Contact contact) {
+    final now = DateTime.now();
+    return [
+      _heardDirectAt[contact.publicKeyHex],
+      _scanHeardAt[contact.publicKeyHex],
+    ].any((at) => at != null && now.difference(at) <= _heardNeighbourWindow);
+  }
+
   int? get currentTxPower => _currentTxPower;
   int? get maxTxPower => _maxTxPower;
 
@@ -4842,6 +4890,7 @@ class MeshCoreConnector extends ChangeNotifier {
       throw const RadioNotConnectedException();
     }
     _bleDebugLogService?.logFrame(data, outgoing: true);
+    _rememberSentTag(data);
 
     final pendingAck = _pendingGenericAckQueue.track(
       data,
@@ -5137,7 +5186,6 @@ class MeshCoreConnector extends ChangeNotifier {
     final nextWidth = clampedMode + 1;
     if (_pathHashByteWidth != nextWidth) {
       _pathHashByteWidth = nextWidth;
-      _directRepeaters.clear();
       _heardNeighbours.clear();
       notifyListeners();
     }
@@ -6347,7 +6395,7 @@ class MeshCoreConnector extends ChangeNotifier {
   /// A GRP_DATA packet from the raw RX log. Other people's images arrive
   /// already decrypted through RESP_CODE_CHANNEL_DATA_RECV; here we only look
   /// for repeaters re-flooding one of our own chunks.
-  void _handleImageEcho(_RawPacket packet) {
+  void _handleImageEcho(RawPacket packet) {
     final self = senderPrefixFromKey(_selfPublicKey);
     if (self == null || packet.payload.length < 2) return;
     final channelHash = packet.payload[0];
@@ -6686,7 +6734,19 @@ class MeshCoreConnector extends ChangeNotifier {
           if (response == null || response.tag != tag) return;
           final keyHex = response.publicKeyHex;
           if (selfKeyHex.isNotEmpty && selfKeyHex.startsWith(keyHex)) return;
+          // Scans ask for full keys.
+          if (response.hasFullKey) _scanHeardAt[keyHex] = DateTime.now();
           if (!seenKeys.add(keyHex)) return;
+          // Heard with no repeater in between, like its own advert.
+          if (response.hasFullKey &&
+              (response.nodeType == advTypeRepeater ||
+                  response.nodeType == advTypeRoom)) {
+            final isNew = heardRepeaters.record(
+              idHex: keyHex.toUpperCase(),
+              snr: response.snr,
+            );
+            if (isNew) notifyListeners();
+          }
           if (!controller.isClosed) controller.add(response);
         });
         try {
@@ -7706,8 +7766,11 @@ class MeshCoreConnector extends ChangeNotifier {
         break;
       case pushCodeLogRxData:
         _lastRadioRxTime = DateTime.now();
-        _handleRxData(frame);
-        _handleLogRxData(frame);
+        if (frame.length < 4) break;
+        final packet = _parseRawPacket(frame.sublist(3));
+        if (packet == null) break;
+        _handleRxData(frame, packet);
+        _handleLogRxData(packet);
         break;
       case respCodeChannelInfo:
         _handleChannelInfo(frame);
@@ -7926,10 +7989,16 @@ class MeshCoreConnector extends ChangeNotifier {
     _bindStorageScope(selfPublicKeyHex);
     // What one radio hears says nothing about another's surroundings.
     if (_heardNeighboursRadioKey != selfPublicKeyHex) {
+      // Another radio answering on a link that already had one: its packets
+      // are a new set. A new link started one when it connected.
+      if (_linkHasRadio) _bleDebugLogService?.startLink();
       _heardNeighbours.clear();
       _heardDirectAt.clear();
+      _scanHeardAt.clear();
       _heardNeighboursRadioKey = selfPublicKeyHex;
+      heardRepeaters.useRadio(selfPublicKeyHex);
     }
+    _linkHasRadio = true;
     unawaited(_notificationService.bindRadio(selfPublicKeyHex));
 
     // Now that we have self info, we can load all the persisted data for this node
@@ -7995,7 +8064,6 @@ class MeshCoreConnector extends ChangeNotifier {
       _pathHashByteWidth = 1;
     }
     if (_pathHashByteWidth != previousPathHashByteWidth) {
-      _directRepeaters.clear();
       _heardNeighbours.clear();
     }
 
@@ -9317,15 +9385,74 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
-  void _handleLogRxData(Uint8List frame) async {
-    if (frame.length < 4) return;
-    try {
-      final reader = BufferReader(frame);
-      reader.skipBytes(3); // Skip header
+  /// The channel of a heard channel packet (GRP_TXT or GRP_DATA payload) on
+  /// one of this radio's channels, with the data type and data for GRP_DATA
+  /// and the sender, text and the sender's clock for GRP_TXT; null when it is
+  /// for another channel. [compressed] says the text was sent SMAZ
+  /// compressed.
+  ChannelPacketRead? readChannelPacket(int payloadType, Uint8List payload) {
+    if (payload.length < 2) return null;
+    final encrypted = Uint8List.fromList(payload.sublist(1));
+    final channels = _channels.isNotEmpty ? _channels : _cachedChannels;
+    for (final channel in channels) {
+      if (channel.isEmpty || _computeChannelHash(channel.psk) != payload[0]) {
+        continue;
+      }
+      final plain = _decryptPayload(channel.psk, encrypted);
+      if (plain == null) continue;
+      if (payloadType == _payloadTypeGroupData) {
+        // Plaintext: data_type (uint16 LE), data_len, data (padded to 16).
+        return (
+          channel: channel,
+          dataType: plain.length < 2 ? null : plain[0] | (plain[1] << 8),
+          data: plain.length < 3
+              ? null
+              : Uint8List.sublistView(
+                  plain,
+                  3,
+                  math.min(plain.length, 3 + plain[2]),
+                ),
+          sender: null,
+          text: null,
+          sentAt: null,
+          compressed: false,
+        );
+      }
+      if (plain.length < 6 || (plain[4] >> 2) != 0) {
+        return (
+          channel: channel,
+          dataType: null,
+          data: null,
+          sender: null,
+          text: null,
+          sentAt: null,
+          compressed: false,
+        );
+      }
+      final reader = BufferReader(plain);
+      final sentAt = DateTime.fromMillisecondsSinceEpoch(
+        reader.readUInt32LE() * 1000,
+      );
+      reader.skipBytes(1);
+      final whole = reader.readCString();
+      final parsed = _splitSenderText(whole);
+      final decoded = Smaz.tryDecodePrefixed(parsed.text);
+      return (
+        channel: channel,
+        dataType: null,
+        data: null,
+        // No "name: " in front: no sender, rather than "Unknown".
+        sender: identical(parsed.text, whole) ? null : parsed.senderName,
+        text: decoded ?? parsed.text,
+        sentAt: sentAt,
+        compressed: decoded != null,
+      );
+    }
+    return null;
+  }
 
-      final raw = reader.readRemainingBytes();
-      final packet = _parseRawPacket(raw);
-      if (packet == null) return;
+  void _handleLogRxData(RawPacket packet) async {
+    try {
       if (packet.payloadType == _payloadTypeGroupData) {
         _handleImageEcho(packet);
         return;
@@ -9394,7 +9521,7 @@ class MeshCoreConnector extends ChangeNotifier {
             pathHashWidth: packet.pathHashWidth,
             pathBytes: packet.pathBytes,
             channelIndex: slot,
-            region: _resolveTransportRegion(packet),
+            region: resolveTransportRegion(packet),
             packetHash: pktHash,
           ));
 
@@ -9997,34 +10124,10 @@ class MeshCoreConnector extends ChangeNotifier {
     return selfName;
   }
 
-  _RawPacket? _parseRawPacket(Uint8List raw) {
-    try {
-      final reader = BufferReader(raw);
-      final header = reader.readByte();
-      final routeType = header & _phRouteMask;
-      final hasTransport =
-          routeType == _routeTransportFlood ||
-          routeType == _routeTransportDirect;
-      final transportCodes = hasTransport ? reader.readBytes(4) : null;
-      final pathLenRaw = reader.readByte();
-      final pathByteLen = decodePathByteLen(pathLenRaw);
-      final pathBytes = reader.readBytes(pathByteLen);
-      final payload = reader.readBytes(reader.remaining);
-
-      return _RawPacket(
-        header: header,
-        routeType: routeType,
-        payloadType: (header >> _phTypeShift) & _phTypeMask,
-        payloadVer: (header >> _phVerShift) & _phVerMask,
-        pathLenRaw: pathLenRaw,
-        transportCodes: transportCodes,
-        pathBytes: pathBytes,
-        payload: payload,
-      );
-    } catch (e) {
-      appLogger.warn('Error parsing raw packet: $e');
-      return null;
-    }
+  RawPacket? _parseRawPacket(Uint8List raw) {
+    final packet = RawPacket.tryParse(raw);
+    if (packet == null) appLogger.warn('Error parsing raw packet');
+    return packet;
   }
 
   int? _slotForChannelId(String channelId) =>
@@ -10035,7 +10138,7 @@ class MeshCoreConnector extends ChangeNotifier {
     return digest[0];
   }
 
-  String? _resolveTransportRegion(_RawPacket packet) {
+  String? resolveTransportRegion(RawPacket packet) {
     if (packet.routeType != _routeTransportFlood ||
         packet.transportCodes == null) {
       return null;
@@ -10842,6 +10945,8 @@ class MeshCoreConnector extends ChangeNotifier {
       _state = newState;
       if (newState == MeshCoreConnectionState.connected) {
         _connectedAt = DateTime.now();
+        _bleDebugLogService?.startLink();
+        _linkHasRadio = false;
         if (_appSettingsService?.settings.notificationsEnabled ?? false) {
           unawaited(_notificationService.requestPermissionsOnce());
         }
@@ -10918,46 +11023,38 @@ class MeshCoreConnector extends ChangeNotifier {
     super.dispose();
   }
 
-  void _handleRxData(Uint8List frame) {
-    final packet = BufferReader(frame);
-    try {
-      packet.skipBytes(1); // Skip frame type byte
-      final snr = packet.readInt8() / 4.0;
-      packet.skipBytes(1); // Skip RSSI byte
-      //final rssi = packet.readByte();
-      final header = packet.readByte();
-      final routeType = header & 0x03;
-      final payloadType = (header >> 2) & 0x0F;
-      if (routeType == _routeTransportFlood ||
-          routeType == _routeTransportDirect) {
-        packet.skipBytes(4); // Skip transport-specific bytes
-      }
-      //final payloadVer = (header >> 6) & 0x03;
-      final pathLenRaw = packet.readByte();
-      final pathByteLen = decodePathByteLen(pathLenRaw);
-      final pathHashWidth = decodePathHashWidth(pathLenRaw);
-      final pathBytes = packet.readBytes(pathByteLen);
-      final payload = packet.readBytes(packet.remaining);
-
-      final rawPacket = frame.sublist(3);
-      switch (payloadType) {
-        case payloadTypeADVERT:
-          unawaited(
-            _verifyThenHandleAdvert(
-              rawPacket,
-              payload,
-              pathBytes,
-              pathHashWidth,
-              routeType,
-              snr,
-            ),
-          );
-          break;
-        default:
-      }
-    } catch (e) {
-      appLogger.warn('Malformed RX frame: $e', tag: 'Connector');
-      return;
+  void _handleRxData(Uint8List frame, RawPacket packet) {
+    final snr = frame[1].toSigned(8) / 4.0;
+    final rawPacket = frame.sublist(3);
+    final pathBytes = packet.pathBytes;
+    final pathHashWidth = packet.pathHashWidth;
+    switch (packet.payloadType) {
+      case payloadTypeADVERT:
+        unawaited(
+          _verifyThenHandleAdvert(
+            rawPacket,
+            packet.payload,
+            pathBytes,
+            pathHashWidth,
+            packet.routeType,
+            snr,
+          ),
+        );
+        break;
+      default:
+    }
+    // In a flood packet the last hop is the repeater we heard it from;
+    // direct packets don't name it (each repeater removes itself).
+    if (_selfPublicKey != null &&
+        packet.isFlood &&
+        pathBytes.length >= pathHashWidth) {
+      final isNew = heardRepeaters.record(
+        idHex: PathHelper.formatHopHex(
+          pathBytes.sublist(pathBytes.length - pathHashWidth),
+        ),
+        snr: snr,
+      );
+      if (isNew) notifyListeners();
     }
   }
 
@@ -11086,12 +11183,7 @@ class MeshCoreConnector extends ChangeNotifier {
           (_autoAddRoomServers && type == advTypeRoom) ||
           (_autoAddSensors && type == advTypeSensor);
       _handleDiscovery(newContact, rawPacket, noNotify: mayAutoAdd);
-      _updateDirectRepeater(
-        newContact,
-        snr,
-        path,
-        pathHashWidth: pathHashWidth,
-      );
+      _noteAdvertHeard(newContact, snr, path, pathHashWidth);
       return;
     }
 
@@ -11138,12 +11230,7 @@ class MeshCoreConnector extends ChangeNotifier {
         );
       }
 
-      _updateDirectRepeater(
-        _contacts[existingIndex],
-        snr,
-        path,
-        pathHashWidth: pathHashWidth,
-      );
+      _noteAdvertHeard(_contacts[existingIndex], snr, path, pathHashWidth);
 
       appLogger.info(
         'After merge: pathOverride=${_contacts[existingIndex].pathOverride}, devicePath=${_contacts[existingIndex].pathLength}',
@@ -11212,149 +11299,23 @@ class MeshCoreConnector extends ChangeNotifier {
     );
   }
 
-  void _updateDirectRepeater(
+  /// Notes who was heard with no repeater in between. A repeater's or
+  /// room's own advert heard with no path is a packet from it (relayed
+  /// adverts count through their last hop, in [_handleRxData]).
+  void _noteAdvertHeard(
     Contact contact,
     double snr,
-    Uint8List path, {
-    required int pathHashWidth,
-  }) {
-    final hashWidth = pathHashWidth.clamp(1, 4).toInt();
-    _noteHeardNeighbour(contact, path, hashWidth);
-    if (path.isNotEmpty && path.length < hashWidth) {
-      return;
-    }
-    final pathStartIndex = path.isNotEmpty ? path.length - hashWidth : 0;
-    final publicKeyPrefixEnd = math
-        .min(hashWidth, contact.publicKey.length)
-        .toInt();
-    final pubkeyPrefix = path.isNotEmpty
-        ? path.sublist(pathStartIndex)
-        : contact.publicKey.sublist(0, publicKeyPrefixEnd);
-    final contactKeyHex = _resolveDirectRepeaterContactKeyHex(
-      contact,
-      pubkeyPrefix,
-      path.isEmpty,
-    );
-    final knownRepeaters = contactKeyHex == null
-        ? _directRepeaters
-              .where(
-                (r) =>
-                    r.contactKeyHex != null &&
-                    _contactKeyMatchesPrefix(r.contactKeyHex!, pubkeyPrefix),
-              )
-              .toList()
-        : const <DirectRepeater>[];
-    final knownRepeater = knownRepeaters.length == 1
-        ? knownRepeaters.first
-        : null;
-    final effectiveContactKeyHex =
-        contactKeyHex ?? knownRepeater?.contactKeyHex;
-
-    _directRepeaters.removeWhere((r) => r.isStale());
-
-    //We can use adverts from chat and sensor nodes, but only if the advert has a path to get the last hop.
-    if ((contact.type == advTypeChat || contact.type == advTypeSensor) &&
-        path.isEmpty) {
-      notifyListeners();
-      return;
-    }
-
-    final isTracked = _directRepeaters.where((r) {
-      if (knownRepeater != null) {
-        return identical(r, knownRepeater);
-      }
-      if (effectiveContactKeyHex != null) {
-        return r.contactKeyHex == effectiveContactKeyHex ||
-            (r.contactKeyHex == null &&
-                _contactKeyMatchesPrefix(
-                  effectiveContactKeyHex,
-                  r.pubkeyPrefix,
-                ));
-      }
-      if (r.contactKeyHex == null &&
-          r.pathHashWidth == hashWidth &&
-          r.matchesPrefix(pubkeyPrefix)) {
-        return true;
-      }
-      return false;
-    }).toList();
-
-    final sortedRepeaters = List<DirectRepeater>.from(_directRepeaters)
-      ..sort((a, b) => b.snr.compareTo(a.snr));
-    final weakestRepeater = sortedRepeaters.isNotEmpty
-        ? sortedRepeaters.last
-        : null;
-
-    if (_directRepeaters.length >= 5 &&
-        weakestRepeater != null &&
-        isTracked.isEmpty) {
-      _directRepeaters.remove(weakestRepeater);
-    }
-
-    if (isTracked.isNotEmpty) {
-      final repeater = isTracked.first;
-      repeater.update(
-        snr,
-        pubkeyPrefix: pubkeyPrefix,
-        pathHashWidth: hashWidth,
-        contactKeyHex: effectiveContactKeyHex,
-      );
-      if (effectiveContactKeyHex != null) {
-        _directRepeaters.removeWhere(
-          (r) =>
-              !identical(r, repeater) &&
-              (r.contactKeyHex == effectiveContactKeyHex ||
-                  (r.contactKeyHex == null &&
-                      _contactKeyMatchesPrefix(
-                        effectiveContactKeyHex,
-                        r.pubkeyPrefix,
-                      ))),
-        );
-      }
-    } else if (_directRepeaters.length < 5) {
-      _directRepeaters.add(
-        DirectRepeater(
-          pubkeyPrefix: pubkeyPrefix,
-          pathHashWidth: hashWidth,
-          contactKeyHex: effectiveContactKeyHex,
-          snr: snr,
-        ),
-      );
+    Uint8List path,
+    int pathHashWidth,
+  ) {
+    _noteHeardNeighbour(contact, path, pathHashWidth.clamp(1, 4).toInt());
+    if (path.isEmpty &&
+        _selfPublicKey != null &&
+        (contact.type == advTypeRepeater || contact.type == advTypeRoom)) {
+      final key = contact.publicKeyHex.toUpperCase();
+      heardRepeaters.record(idHex: key, snr: snr);
     }
     notifyListeners();
-  }
-
-  String? _resolveDirectRepeaterContactKeyHex(
-    Contact contact,
-    List<int> pubkeyPrefix,
-    bool pathIsEmpty,
-  ) {
-    if (pathIsEmpty &&
-        (contact.type == advTypeRepeater || contact.type == advTypeRoom)) {
-      return contact.publicKeyHex;
-    }
-
-    final prefixMatches = allContacts
-        .where(
-          (c) =>
-              (c.type == advTypeRepeater || c.type == advTypeRoom) &&
-              _contactKeyMatchesPrefix(c.publicKeyHex, pubkeyPrefix),
-        )
-        .toList();
-    if (prefixMatches.length == 1) {
-      return prefixMatches.first.publicKeyHex;
-    }
-
-    return null;
-  }
-
-  bool _contactKeyMatchesPrefix(String contactKeyHex, List<int> pubkeyPrefix) {
-    // Normalize both sides to upper-case hex to avoid case-sensitive mismatches.
-    final normalizedPrefixHex = pubkeyPrefix
-        .map((b) => b.toRadixString(16).padLeft(2, '0').toUpperCase())
-        .join();
-    final normalizedContactKeyHex = contactKeyHex.toUpperCase();
-    return normalizedContactKeyHex.startsWith(normalizedPrefixHex);
   }
 
   void _handleAutoAddConfig(Uint8List frame) {
@@ -11493,15 +11454,7 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 }
 
-const int _phRouteMask = 0x03;
-const int _phTypeShift = 2;
-const int _phTypeMask = 0x0F;
-const int _phVerShift = 6;
-const int _phVerMask = 0x03;
-
 const int _routeTransportFlood = 0x00;
-const int _routeFlood = 0x01;
-const int _routeTransportDirect = 0x03;
 
 const int _payloadTypeGroupText = 0x05;
 const int _payloadTypeGroupData = 0x06;
@@ -11529,34 +11482,6 @@ Uint8List _reversePathByHop(Uint8List pathBytes, int pathHashWidth) {
     reversed.addAll(pathBytes.sublist(start, i));
   }
   return Uint8List.fromList(reversed);
-}
-
-class _RawPacket {
-  final int header;
-  final int routeType;
-  final int payloadType;
-  final int payloadVer;
-  final int pathLenRaw;
-  final Uint8List? transportCodes;
-  final Uint8List pathBytes;
-  final Uint8List payload;
-
-  _RawPacket({
-    required this.header,
-    required this.routeType,
-    required this.payloadType,
-    required this.payloadVer,
-    required this.pathLenRaw,
-    required this.transportCodes,
-    required this.pathBytes,
-    required this.payload,
-  });
-
-  bool get isFlood =>
-      routeType == _routeFlood || routeType == _routeTransportFlood;
-
-  int get hopCount => pathLenRaw & 63;
-  int get pathHashWidth => ((pathLenRaw >> 6) & 0x03) + 1;
 }
 
 class _ParsedText {

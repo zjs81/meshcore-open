@@ -804,6 +804,14 @@ class MessageRetryService extends ChangeNotifier {
     }
   }
 
+  /// Whether [ackHash] confirms one of this app's messages, waiting or
+  /// recently delivered.
+  bool isOwnAck(int ackHash) =>
+      _ackHashToMessageId.containsKey(
+        ackHash.toRadixString(16).padLeft(8, '0'),
+      ) ||
+      _checkAckHistory(ackHash);
+
   bool _checkAckHistory(int ackHash) {
     for (final entry in _ackHistory) {
       for (final expectedHash in entry.ackHashes) {

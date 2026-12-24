@@ -6130,14 +6130,7 @@ class AppLocalizationsBg extends AppLocalizations {
       'meshcore-open износ на данни за карта в формат GPX';
 
   @override
-  String get snrIndicator_nearByRepeaters => 'Близки повторители';
-
-  @override
   String get snrIndicator_lastSeen => 'Последно видян';
-
-  @override
-  String get snrIndicator_nearByRepeatersDescription =>
-      'Повторители, чути от вашето радио пряко, първо най-скорошните.';
 
   @override
   String get snrIndicator_unknownRepeater => 'Неизвестен повторител';
@@ -6376,6 +6369,123 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get radioStats_settingsTile => 'Статистически данни за радиостанции';
+
+  @override
+  String get radioStats_noRepeaters => 'Няма през последните 30 минути';
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString пакета',
+      one: '1 пакет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => 'Чути повторители';
+
+  @override
+  String get repeatersHeard_info =>
+      'Повторители, чути от радиото ви през последните 30 минути (обяви, Flood пакети и отговори на сканиране)';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Повторители ($countString)';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return 'Сортиране: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString от $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$countString от $totalString пакета',
+      one: '$countString от 1 пакет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first или $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first или още $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => 'Кой от тях?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return 'Тези контакти имат общ ID $id, затова приложението не знае кой от тях е чуло радиото ви';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => 'Идентифициране на повторители';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      'Моли повторителите в обхват да се идентифицират, за да се покажат и тихите и да се разпознаят общите ID';
+
+  @override
+  String get repeatersHeard_identifySend => 'Изпрати заявка';
+
+  @override
+  String get repeatersHeard_identifySent =>
+      'Заявката е изпратена. Отговорите може да пристигнат след няколко секунди.';
+
+  @override
+  String get repeatersHeard_sortPackets => 'Пакети';
+
+  @override
+  String get repeatersHeard_sortLastHeard => 'Последно чут';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
 
   @override
   String get radioStats_settingsSubtitle =>
@@ -10023,4 +10133,532 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get packetsHeard_title => 'Чути пакети';
+
+  @override
+  String packetsHeard_description(int count) {
+    return 'Най-новите първо. Приложението пази последните $count';
+  }
+
+  @override
+  String get packetsHeard_empty =>
+      'Тук се показват пакетите, които радиото ви чува';
+
+  @override
+  String get packetsHeard_noMatches => 'Няма пакети, отговарящи на филтъра';
+
+  @override
+  String packetsHeard_newPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count нови',
+      one: '1 нов',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_showNewPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Покажи $count нови пакета',
+      one: 'Покажи 1 нов пакет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_packets => 'Пакети';
+
+  @override
+  String packetsHeard_listTitle(int count) {
+    return 'Пакети ($count)';
+  }
+
+  @override
+  String packetsHeard_listTitleFiltered(int shown, int total) {
+    return 'Пакети ($shown от $total)';
+  }
+
+  @override
+  String packetsHeard_inMinutes(int minutes) {
+    return 'за $minutes мин';
+  }
+
+  @override
+  String packetsHeard_inDuration(String duration) {
+    return 'за $duration';
+  }
+
+  @override
+  String get packetsHeard_duplicates => 'Дубликати';
+
+  @override
+  String packetsHeard_duplicateShare(int percent, int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$percent% от $totalString';
+  }
+
+  @override
+  String get packetsHeard_duplicatesHint =>
+      'Покажи само пакети, чути повече от веднъж';
+
+  @override
+  String get packetsHeard_averageHops => 'Ср. скокове';
+
+  @override
+  String packetsHeard_maxHops(int count) {
+    return 'макс. $count';
+  }
+
+  @override
+  String get packetsHeard_perMinute => 'На минута';
+
+  @override
+  String get packetsHeard_average => 'ср.';
+
+  @override
+  String get packetsHeard_types => 'Типове';
+
+  @override
+  String get packetsHeard_tapToFilter => 'Докоснете за филтър';
+
+  @override
+  String packetsHeard_typeCode(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'grp': 'GRP',
+      'dat': 'DAT',
+      'adv': 'ADV',
+      'dm': 'DM',
+      'ack': 'ACK',
+      'multi': 'MULTI',
+      'pth': 'PTH',
+      'req': 'REQ',
+      'rsp': 'RSP',
+      'anon': 'ANON',
+      'trc': 'TRC',
+      'ctl': 'CTL',
+      'raw': 'RAW',
+      'bad': 'BAD',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_typeCodeOther(int number) {
+    return 'T$number';
+  }
+
+  @override
+  String get packetsHeard_clearFilter => 'Изчисти филтъра';
+
+  @override
+  String get packetsHeard_typeAdvert => 'Обява';
+
+  @override
+  String get packetsHeard_typeChannelMessage => 'Съобщение в канал';
+
+  @override
+  String get packetsHeard_typeChannelData => 'Данни в канал';
+
+  @override
+  String get packetsHeard_typeDirectMessage => 'Лично съобщение';
+
+  @override
+  String get packetsHeard_typeAck => 'ACK';
+
+  @override
+  String get packetsHeard_typePath => 'Път';
+
+  @override
+  String get packetsHeard_typeTrace => 'Трасиране';
+
+  @override
+  String get packetsHeard_typeRequest => 'Заявка';
+
+  @override
+  String get packetsHeard_typeResponse => 'Отговор';
+
+  @override
+  String get packetsHeard_typeAnonRequest => 'Анонимна заявка';
+
+  @override
+  String get packetsHeard_typeControl => 'Управление';
+
+  @override
+  String get packetsHeard_typeMultipart => 'Многочастен';
+
+  @override
+  String get packetsHeard_typeRaw => 'Сурови данни';
+
+  @override
+  String packetsHeard_typeOther(int number) {
+    return 'Тип $number';
+  }
+
+  @override
+  String get packetsHeard_typeUnreadable => 'Нечетим';
+
+  @override
+  String packetsHeard_db(String value) {
+    return '${value}dB';
+  }
+
+  @override
+  String packetsHeard_dbm(int value) {
+    return '${value}dBm';
+  }
+
+  @override
+  String packetsHeard_byteCount(int count) {
+    return '${count}B';
+  }
+
+  @override
+  String packetsHeard_ms(int ms) {
+    return '$msмс';
+  }
+
+  @override
+  String packetsHeard_seconds(String seconds) {
+    return '$secondsс';
+  }
+
+  @override
+  String packetsHeard_snrLabel(String value) {
+    return 'SNR $value dB';
+  }
+
+  @override
+  String packetsHeard_rssiLabel(int value) {
+    return 'RSSI $value dBm';
+  }
+
+  @override
+  String packetsHeard_copyMark(int number, int total) {
+    return '$number/$total';
+  }
+
+  @override
+  String packetsHeard_heardOf(int number, int total) {
+    return 'Чут $number от $total';
+  }
+
+  @override
+  String packetsHeard_duplicateNumber(int number) {
+    return 'Дубликат $number';
+  }
+
+  @override
+  String packetsHeard_copyNumber(int number) {
+    return '#$number';
+  }
+
+  @override
+  String packetsHeard_after(String time) {
+    return '+$time';
+  }
+
+  @override
+  String get packetsHeard_via => 'през';
+
+  @override
+  String packetsHeard_moreHops(int count) {
+    return 'още $count';
+  }
+
+  @override
+  String get packetsHeard_markYours => 'Ваш';
+
+  @override
+  String get packetsHeard_markYourScan => 'Ваше сканиране';
+
+  @override
+  String get packetsHeard_markNew => 'Нов';
+
+  @override
+  String get packetsHeard_markBadSignature => 'Грешен подпис';
+
+  @override
+  String get packetsHeard_otherChannel => 'Друг канал';
+
+  @override
+  String packetsHeard_channelHash(String hash) {
+    return 'Канал $hash';
+  }
+
+  @override
+  String get packetsHeard_encrypted => 'шифрован';
+
+  @override
+  String packetsHeard_picturePart(String sender, int part, int total) {
+    return 'Изображение от $sender · част $part от $total';
+  }
+
+  @override
+  String packetsHeard_pictureRepairPart(String sender) {
+    return 'Изображение от $sender · част за възстановяване';
+  }
+
+  @override
+  String get packetsHeard_picture => 'Изображение';
+
+  @override
+  String packetsHeard_dataType(String type) {
+    return 'Тип данни $type';
+  }
+
+  @override
+  String get packetsHeard_confirmsYours => 'Потвърждава ваше съобщение';
+
+  @override
+  String packetsHeard_moreParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'части',
+      one: 'част',
+    );
+    return 'Още $count $_temp0';
+  }
+
+  @override
+  String packetsHeard_traceProgress(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'скока',
+      one: 'скок',
+    );
+    return '$done от $total $_temp0';
+  }
+
+  @override
+  String get packetsHeard_traceDone => 'завършено';
+
+  @override
+  String get packetsHeard_discoverRequest => 'Заявка за откриване';
+
+  @override
+  String get packetsHeard_discoverAnswer => 'Отговор за откриване';
+
+  @override
+  String packetsHeard_tag(String tag) {
+    return 'таг $tag';
+  }
+
+  @override
+  String packetsHeard_heardYouAt(String snr) {
+    return 'чу ви с $snr';
+  }
+
+  @override
+  String get packetsHeard_time => 'Време';
+
+  @override
+  String get packetsHeard_path => 'Път';
+
+  @override
+  String get packetsHeard_pathZeroHop => 'Чут директно от подателя';
+
+  @override
+  String get packetsHeard_route => 'Маршрут';
+
+  @override
+  String packetsHeard_hopsToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'скока',
+      one: 'скок',
+    );
+    return 'Още $count $_temp0';
+  }
+
+  @override
+  String packetsHeard_regionNamed(String name) {
+    return 'регион $name';
+  }
+
+  @override
+  String get packetsHeard_regionUnknown => 'Неизвестен регион';
+
+  @override
+  String get packetsHeard_regionNowhere => 'Не се препраща';
+
+  @override
+  String get packetsHeard_allRegions => 'всички региони';
+
+  @override
+  String get packetsHeard_signal => 'Сигнал';
+
+  @override
+  String packetsHeard_signalValue(String snr, int rssi) {
+    return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String get packetsHeard_firstHeard => 'Първо чут';
+
+  @override
+  String get packetsHeard_sentAt => 'Изпратено в';
+
+  @override
+  String get packetsHeard_compression => 'Компресия';
+
+  @override
+  String get packetsHeard_smaz => 'SMAZ';
+
+  @override
+  String get packetsHeard_hash => 'Хеш';
+
+  @override
+  String get packetsHeard_key => 'Ключ';
+
+  @override
+  String get packetsHeard_name => 'Име';
+
+  @override
+  String get packetsHeard_location => 'Местоположение';
+
+  @override
+  String get packetsHeard_locationNotShared => 'Не е споделено';
+
+  @override
+  String get packetsHeard_signedAt => 'Подписано в';
+
+  @override
+  String get packetsHeard_snrPerHop => 'SNR по скокове';
+
+  @override
+  String get packetsHeard_bytes => 'Байтове';
+
+  @override
+  String packetsHeard_sizeBytes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'байта',
+      one: 'байт',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String packetsHeard_airtimeMs(int ms) {
+    return 'около $ms мс в ефир';
+  }
+
+  @override
+  String packetsHeard_airtimeSeconds(String seconds) {
+    return 'около $seconds с в ефир';
+  }
+
+  @override
+  String packetsHeard_field(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'header': 'Заглавка',
+      'transportCodes': 'Транспортни кодове',
+      'pathLength': 'Дължина на пътя',
+      'path': 'Път',
+      'snrs': 'SNR',
+      'destination': 'Получател',
+      'source': 'Подател',
+      'senderKey': 'Ключ на подателя',
+      'mac': 'MAC',
+      'encrypted': 'Шифровано',
+      'channelHash': 'Хеш на канала',
+      'publicKey': 'Публичен ключ',
+      'timestamp': 'Времеви печат',
+      'signature': 'Подпис',
+      'flags': 'Флагове',
+      'location': 'Местоположение',
+      'features': 'Функции',
+      'name': 'Име',
+      'ackCode': 'ACK код',
+      'multipart': 'Части',
+      'tag': 'Таг',
+      'authCode': 'Код за удостоверяване',
+      'traceFlags': 'Флагове',
+      'traceRoute': 'Маршрут',
+      'controlType': 'Подтип',
+      'typeFilter': 'Филтър по тип',
+      'since': 'От',
+      'snr': 'SNR',
+      'key': 'Ключ',
+      'other': 'Данни',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_routeType(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {
+      'transportFlood': 'Транспортен Flood',
+      'flood': 'Flood',
+      'direct': 'Директен',
+      'other': 'Транспортен директен',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_headerValue(String route, String type, int version) {
+    return '$route · $type · v$version';
+  }
+
+  @override
+  String packetsHeard_pathLengthValue(int count, int width) {
+    String _temp0 = intl.Intl.pluralLogic(
+      width,
+      locale: localeName,
+      other: 'байта',
+      one: 'байт',
+    );
+    return '$count x $width $_temp0';
+  }
+
+  @override
+  String packetsHeard_idBytes(int width) {
+    return '$width-байтови ID';
+  }
+
+  @override
+  String get packetsHeard_decrypted => 'дешифрирано';
+
+  @override
+  String get packetsHeard_signatureValid => 'Съвпада с ключа';
+
+  @override
+  String get packetsHeard_sinceAny => 'По всяко време';
+
+  @override
+  String get packetsHeard_copyAll => 'Копирай всичко';
+
+  @override
+  String packetsHeard_copyValue(String name) {
+    return 'Копирай $name';
+  }
+
+  @override
+  String packetsHeard_valueCopied(String name) {
+    return 'Копирано: $name';
+  }
+
+  @override
+  String get packetsHeard_bytesCopied => 'Байтовете на пакета са копирани';
+
+  @override
+  String get packetsHeard_openContact => 'Отвори контакта';
+
+  @override
+  String get packetsHeard_viewPath => 'Покажи пътя';
 }
