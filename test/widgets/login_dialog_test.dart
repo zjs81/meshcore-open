@@ -27,6 +27,9 @@ class _Connector extends MeshCoreConnector {
   bool sendFails = false;
   int logins = 0;
 
+  /// Holds back the clock sync that follows a login.
+  Completer<void>? clockSync;
+
   void answer(int code) => _frames.add(
     Uint8List.fromList([code, 1, ..._key.sublist(0, 6), 0, 0, 0, 0]),
   );
@@ -62,7 +65,11 @@ class _Connector extends MeshCoreConnector {
     bool waitForGenericAck = false,
   }) async {
     if (sendFails) throw Exception('gone');
-    if (data.first == cmdSendLogin) logins++;
+    if (data.first == cmdSendLogin) {
+      logins++;
+    } else {
+      await clockSync?.future;
+    }
   }
 }
 
@@ -183,6 +190,26 @@ void main() {
         await _settle(tester);
         expect(find.byType(AlertDialog), findsNothing);
       });
+
+      if (!room) {
+        testWidgets('Cancel during the clock sync keeps the form', (
+          tester,
+        ) async {
+          await open(tester, saved: 'secret');
+          await settings.updateSettings(
+            settings.settings.copyWith(clockSyncAfterLogin: true),
+          );
+          final sync = connector.clockSync = Completer<void>();
+          connector.answer(pushCodeLoginSuccess);
+          await _settle(tester);
+          await tester.tap(find.text(_l10n.common_cancel));
+          await _settle(tester);
+          sync.complete();
+          await _settle(tester);
+          expect(loggedIn, 0);
+          expect(find.text(_l10n.login_login), findsOneWidget);
+        });
+      }
 
       testWidgets('a rejected password is named, without routing', (
         tester,
