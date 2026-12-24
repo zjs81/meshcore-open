@@ -15,7 +15,8 @@ import 'conversation.dart';
 
 /// What the Chats search field finds: chats and contacts by name, then
 /// messages from every chat. The history is read on the first query, and again
-/// when the chats change or the user comes back from another page.
+/// when a chat or its latest message changes or the user comes back from
+/// another page.
 class ChatsSearchResults extends StatefulWidget {
   final String query;
 
@@ -60,10 +61,16 @@ class _ChatsSearchResultsState extends State<ChatsSearchResults> {
   bool _onTop = true;
   int _generation = 0;
   late Set<Object?> _chatIds = _idsOf(widget.chats);
+  late Map<String, DateTime?> _latest = _latestOf(widget.chats);
 
   /// A channel by its key too: another one can take over the same slot.
   static Set<Object?> _idsOf(List<Conversation> chats) => {
     for (final chat in chats) (chat.key, chat.channel?.storageId),
+  };
+
+  /// When each chat's last message arrived.
+  static Map<String, DateTime?> _latestOf(List<Conversation> chats) => {
+    for (final chat in chats) chat.key: chat.arrivedAt,
   };
 
   @override
@@ -89,16 +96,21 @@ class _ChatsSearchResultsState extends State<ChatsSearchResults> {
       _scheduleSearch();
     }
     final ids = _idsOf(widget.chats);
+    final latest = _latestOf(widget.chats);
     if (!setEquals(ids, _chatIds)) {
-      _chatIds = ids;
       _scheduleSearch(reload: true);
+    } else if (!mapEquals(latest, _latest)) {
+      _scheduleSearch(reload: true, quiet: true);
     }
+    _chatIds = ids;
+    _latest = latest;
   }
 
-  void _scheduleSearch({bool reload = false}) {
+  /// [quiet] leaves the progress bar and an empty result as they are.
+  void _scheduleSearch({bool reload = false, bool quiet = false}) {
     if (reload) _history = null;
     _generation++;
-    _searching = true;
+    if (!quiet) _searching = true;
     _timer?.cancel();
     _timer = Timer(_debounce, _search);
   }

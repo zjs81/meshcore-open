@@ -595,11 +595,17 @@ void main() {
     await _settle(tester);
     expect(results(), ['new canoe', 'canoe race']);
 
+    // A message arrives in a chat that was already there.
+    connector.post(0, 'Bob', 'canoe found', minutesAgo: -1);
+    await _notify(tester, connector);
+    await _settle(tester);
+    expect(results(), ['canoe found', 'new canoe', 'canoe race']);
+
     // A chat arrives with a sync, and a channel is deleted.
     connector.addContact(0x30, 'Carl', messages: [(1, 'canoe for sale')]);
     connector.slots.clear();
     await _notify(tester, connector);
-    await tester.tap(find.text('Public'));
+    await tester.tap(find.text('Public').first);
     await tester.pump();
     expect(find.byType(ChannelChatScreen, skipOffstage: false), findsNothing);
     await _settle(tester);
