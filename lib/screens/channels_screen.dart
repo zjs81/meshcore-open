@@ -359,11 +359,13 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                                 itemCount: filteredChannels.length,
                                 itemBuilder: (context, index) {
                                   final channel = filteredChannels[index];
-                                  return _buildChannelTile(
-                                    context,
-                                    connector,
-                                    channel,
-                                    listIndex: index,
+                                  return Builder(
+                                    builder: (context) => _buildChannelTile(
+                                      context,
+                                      connector,
+                                      channel,
+                                      listIndex: index,
+                                    ),
                                   );
                                 },
                               ),

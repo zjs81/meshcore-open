@@ -9,6 +9,7 @@ import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/screens/connect_screen.dart';
 import 'package:meshcore_open/screens/usb_screen.dart';
+import 'package:meshcore_open/theme/mesh_theme.dart';
 import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/device_tile.dart';
 
@@ -102,6 +103,7 @@ Widget _buildTestApp({
   return ChangeNotifierProvider<MeshCoreConnector>.value(
     value: connector,
     child: MaterialApp(
+      darkTheme: MeshTheme.dark(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: child,
@@ -289,6 +291,27 @@ void main() {
     // The connector debounces notifications; drain that timer.
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 60));
+  });
+
+  testWidgets('UsbScreen port icons follow a system light/dark switch', (
+    tester,
+  ) async {
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    final connector = _FakeMeshCoreConnector(
+      ports: <String>['COM6 - USB Serial Device (COM6)'],
+    );
+
+    await tester.pumpWidget(
+      _buildTestApp(connector: connector, child: const UsbScreen()),
+    );
+    await tester.pumpAndSettle();
+
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<DeviceTile>(find.byType(DeviceTile)).color,
+      MeshTheme.dark().colorScheme.primary,
+    );
   });
 
   group('Error Handling', () {
