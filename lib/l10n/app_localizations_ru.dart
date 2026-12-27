@@ -2665,7 +2665,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chat_cancelReply => 'Отменить ответ';
 
   @override
-  String get chat_sendImageLora => 'Отправить изображение через MeshCore';
+  String get chat_sendImageLora =>
+      'Отправить изображение низкого качества по радио';
 
   @override
   String get chat_sendImageIpfs => 'Отправить изображение или файл через IPFS';
@@ -4987,94 +4988,94 @@ class AppLocalizationsRu extends AppLocalizations {
   String get telemetry_noData => 'Данные телеметрии недоступны.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'Подписи телеметрии';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return 'Подписи: $name';
   }
 
   @override
   String telemetryProfile_firmware(String version) {
-    return 'Firmware: $version';
+    return 'Прошивка: $version';
   }
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'Прошивка ещё не считана. Она считывается после входа администратора.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => 'Автоматически';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'Подходит к этой прошивке: $name';
   }
 
   @override
   String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+      'Нет профиля для этой прошивки';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'Нет';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => 'Обычные подписи каналов';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'Профилей подписей пока нет: Открыть файл или Вставить JSON';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'Открыть файл';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return 'Не удалось импортировать: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'Сохранить файл';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return 'Сохранено: $file';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return 'Не удалось сохранить: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'Вставить JSON';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'Вставьте профиль подписей телеметрии (JSON)';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return 'Импортировано: $name';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'Копировать JSON';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name: скопировано как JSON';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => 'Импортирован';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => 'Удалить импортированный профиль';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (датчик передал $reported Вт)';
   }
 
   @override
@@ -6058,7 +6059,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notification_sentGif => 'Отправил GIF';
 
   @override
-  String get notification_sentImage => 'Отправил изображение';
+  String get notification_sentImage => 'Отправил(а) изображение';
 
   @override
   String get notification_actionReply => 'Ответить';
@@ -6401,127 +6402,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get radioStats_settingsTile => 'Статистика радиовещания';
 
   @override
-  String get radioStats_noRepeaters => 'Нет за последние 30 минут';
-
-  @override
-  String radioStats_packetCount(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countString пакета',
-      many: '$countString пакетов',
-      few: '$countString пакета',
-      one: '$countString пакет',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get repeatersHeard_title => 'Услышанные ретрансляторы';
-
-  @override
-  String get repeatersHeard_info =>
-      'Ретрансляторы, услышанные радио за последние 30 минут (анонсы, Flood-пакеты и ответы на сканирование)';
-
-  @override
-  String repeatersHeard_listTitle(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    return 'Ретрансляторы ($countString)';
-  }
-
-  @override
-  String repeatersHeard_sortButton(String order) {
-    return 'Сортировка: $order';
-  }
-
-  @override
-  String repeatersHeard_countOfTotal(int count, int total) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    return '$countString из $totalString';
-  }
-
-  @override
-  String repeatersHeard_countOfTotalLabel(int count, int total) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '$countString из $totalString пакета',
-      many: '$countString из $totalString пакетов',
-      few: '$countString из $totalString пакетов',
-      one: '$countString из $totalString пакета',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatersHeard_twoNames(String first, String second) {
-    return '$first или $second';
-  }
-
-  @override
-  String repeatersHeard_moreNames(String first, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$first или ещё $count',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get repeatersHeard_chooserTitle => 'Который из них?';
-
-  @override
-  String repeatersHeard_chooserInfo(String id) {
-    return 'У этих контактов общий ID $id, поэтому приложение не может определить, какой из них услышало радио';
-  }
-
-  @override
-  String get repeatersHeard_identifyTitle => 'Опознать ретрансляторы';
-
-  @override
-  String get repeatersHeard_identifyDescription =>
-      'Просит ретрансляторы в зоне досягаемости представиться, чтобы показать молчащие и различить общие ID';
-
-  @override
-  String get repeatersHeard_identifySend => 'Отправить запрос';
-
-  @override
-  String get repeatersHeard_identifySent =>
-      'Запрос отправлен. Ответы могут прийти через несколько секунд.';
-
-  @override
-  String get repeatersHeard_sortPackets => 'Пакеты';
-
-  @override
-  String get repeatersHeard_sortLastHeard => 'Последний приём';
-
-  @override
-  String repeatersHeard_shareBelow(String percent) {
-    return '<$percent';
-  }
-
-  @override
   String get radioStats_settingsSubtitle =>
       'Уровень шума, RSSI, SNR и время передачи';
 
@@ -6529,11 +6409,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get translation_title => 'Перевод';
 
   @override
-  String get imageMessages_enableTitle => 'Включить изображения в сообщения';
+  String get imageMessages_enableTitle => 'Включить сообщения с изображениями';
 
   @override
   String get imageMessages_enableSubtitle =>
-      'Отправьте изображения через сеть. Требуется однократная загрузка шаблона изображения.';
+      'Отправляйте изображения по mesh-сети. Нужно один раз загрузить модель изображений.';
 
   @override
   String get imageMessages_modelSectionTitle => 'Модель изображения';
@@ -6548,15 +6428,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get imageMessages_removeModel => 'Удалить модель';
 
   @override
-  String get imageMessages_modelReady => 'Готов';
+  String get imageMessages_modelReady => 'Готово';
 
   @override
   String get imageMessages_modelNotPublished =>
-      'Пока не опубликовано — эта сборка не может скачать это.';
+      'Ещё не опубликовано — эта сборка не может её загрузить.';
 
   @override
   String get imageMessages_downloadFailed =>
-      'Модель изображения не удалось скачать.';
+      'Не удалось загрузить модель изображения.';
 
   @override
   String get imageMessages_autoProcessTitle =>
@@ -6564,7 +6444,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get imageMessages_autoProcessSubtitle =>
-      'Примерно каждое изображение реконструируйте сразу после его поступления. Для этого на каждый раз используется около 2 ГБ памяти; отключите реконструкцию касанием.';
+      'Восстанавливать каждое изображение сразу после получения. Каждый раз на секунду занимает около 2 ГБ памяти; выключите, чтобы восстанавливать нажатием.';
 
   @override
   String get translation_enableTitle => 'Включить перевод';
@@ -6856,15 +6736,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pathMap_unfollowPacket => 'Не следить за пакетом';
 
   @override
-  String get imageSend_title => 'Отправьте изображение';
+  String get imageSend_title => 'Отправка изображения';
 
   @override
   String get imageSend_cropNote =>
-      'Меняется размер на 512 × 512 · соотношение сторон не сохраняется';
+      'Размер изменён до 512 × 512 · соотношение сторон не сохраняется';
 
   @override
   String imageSend_lossyNote(int bytes) {
-    return 'Сжато примерно до $bytes байт. Модель на получателе реконструирует изображение, поэтому детали будут отличаться.';
+    return 'Сжато примерно до $bytes байт. Модель у получателя восстанавливает изображение, поэтому детали будут отличаться.';
   }
 
   @override
@@ -6875,7 +6755,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get imageSend_reconstructionUnavailable =>
-      'Это устройство не может показать реконструкцию.';
+      'Это устройство не может показать восстановленное изображение.';
 
   @override
   String receivedImage_packetEchoes(int number, int count) {
@@ -6947,19 +6827,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get imageSend_quality => 'Качество';
 
   @override
-  String get imageSend_qualityStandard => 'Стандарт';
+  String get imageSend_qualityStandard => 'Стандартное';
 
   @override
-  String get imageSend_qualityHigh => 'Высота';
+  String get imageSend_qualityHigh => 'Высокое';
 
   @override
   String get imageSend_packetsLabel => 'Пакеты';
 
   @override
-  String get imageSend_airtimeLabel => 'Время на эфире';
+  String get imageSend_airtimeLabel => 'Время в эфире';
 
   @override
-  String get imageSend_sizeLabel => 'Пакет';
+  String get imageSend_sizeLabel => 'Данные';
 
   @override
   String imageSend_packetsCount(int count) {
@@ -6987,14 +6867,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get imageSend_radioUnknownBody =>
-      'Подключитесь к устройству, чтобы можно было рассчитать время эфирного времени.';
+      'Подключитесь к устройству, чтобы рассчитать время в эфире.';
 
   @override
   String get imageSend_longSendTitle => 'Долгая передача';
 
   @override
   String imageSend_longSendBody(String duration) {
-    return 'Это будет поддерживать канал примерно $duration.';
+    return 'Это займёт канал примерно на $duration.';
   }
 
   @override
@@ -7002,7 +6882,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Flood: каждый ретранслятор в зоне повторяет каждый пакет, поэтому канал занят дольше, чем указано.';
 
   @override
-  String get imageSend_parityTitle => 'Пакет восстановления';
+  String get imageSend_parityTitle => 'Добавить пакет восстановления';
 
   @override
   String get imageSend_paritySubtitle =>
@@ -7040,22 +6920,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get imageSend_tooLarge =>
-      'Изображение было закодировано в больше пакетов, чем позволяет формат сетки.';
+      'Это изображение кодируется в большее число пакетов, чем позволяет формат mesh-сети.';
 
   @override
   String imageSend_sentConfirmation(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'пакетов',
+      other: 'пакета',
+      many: 'пакетов',
+      few: 'пакета',
       one: 'пакет',
     );
-    return 'Изображение отправлено как $count $_temp0.';
+    return 'Изображение отправлено: $count $_temp0.';
   }
 
   @override
   String imageSend_sendFailed(String error) {
-    return 'Изображение не может быть отправлено: $error';
+    return 'Не удалось отправить изображение: $error';
   }
 
   @override
@@ -7074,37 +6956,37 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_queued => 'Ожидание расшифровки';
+  String get receivedImage_queued => 'Ожидает декодирования';
 
   @override
   String get receivedImage_tapToDecode => 'Нажмите для декодирования';
 
   @override
-  String get receivedImage_decoding => 'Реконструкция… примерно за 1 секунду';
+  String get receivedImage_decoding => 'Восстановление… около 1 с';
 
   @override
   String receivedImage_incomplete(int received, int total) {
-    return 'Отсутствует изображение — $received из $total пакетов пришло';
+    return 'Изображение неполное — получено $received из $total пакетов';
   }
 
   @override
-  String get receivedImage_corrupt => 'Изображение не может быть восстановлено';
+  String get receivedImage_corrupt => 'Не удалось восстановить изображение';
 
   @override
   String get receivedImage_decoderMissing =>
-      'Получен изображение — декодирование изображения неправильное';
+      'Изображение получено — декодирование изображений выключено';
 
   @override
-  String get receivedImage_evicted => 'Изображение больше не сохраняется';
+  String get receivedImage_evicted => 'Изображение больше не хранится';
 
   @override
-  String get receivedImage_retry => 'Попробуйте снова';
+  String get receivedImage_retry => 'Повторить';
 
   @override
-  String get receivedImage_decodeAgain => 'Декодируйте снова';
+  String get receivedImage_decodeAgain => 'Декодировать снова';
 
   @override
-  String get receivedImage_openSettings => 'Настройте';
+  String get receivedImage_openSettings => 'Настроить';
 
   @override
   String get receivedImage_tapToProcess => 'Нажмите для обработки';
@@ -7114,11 +6996,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String receivedImage_shareCaption(int bytes) {
-    return 'Реконструировано ИИ по $bytes байтам; мелкие детали генерируются, а не передаются.';
+    return 'Восстановлено ИИ из $bytes байт; мелкие детали созданы моделью, а не переданы.';
   }
 
   @override
-  String get receivedImage_syntheticBadge => 'Реконструировано ИИ';
+  String get receivedImage_syntheticBadge => 'Восстановлено ИИ';
 
   @override
   String get receivedImage_packetInfo => 'Информация о пакете';
@@ -7129,7 +7011,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String receivedImage_decodeTime(int ms) {
-    return 'Реконструировано за $ms мс';
+    return 'Восстановлено за $ms мс';
   }
 
   @override
@@ -7140,7 +7022,9 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       packets,
       locale: localeName,
-      other: 'пакетов',
+      other: 'пакета',
+      many: 'пакетов',
+      few: 'пакета',
       one: 'пакет',
     );
     return '$bytes байт · $packets $_temp0';
@@ -7148,12 +7032,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String imageSend_secondsValue(String seconds) {
-    return '$seconds секунд';
+    return '$seconds с';
   }
 
   @override
   String imageSend_minutesSecondsValue(String minutes, String seconds) {
-    return '$minutes м $seconds с';
+    return '$minutes мин $seconds с';
   }
 
   @override
@@ -7646,7 +7530,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Настройки маршрутизации сброшены к значениям по умолчанию';
 
   @override
-  String get appSettings_imageMessagesSection => 'Сообщения-изображения';
+  String get appSettings_imageMessagesSection => 'Сообщения с изображениями';
 
   @override
   String get appSettings_showApiKey => 'Показать API-ключ';
@@ -8117,11 +8001,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Длинные последовательности одного символа, например «aaaaaaaaaaaaaaaaaaaa»';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => 'Сообщения из будущего';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      'Отправленные со временем более чем на 5 минут вперёд. Скрывает и людей, у чьих радио неверные часы.';
 
   @override
   String get messageFilter_learning => 'Учиться на жалобах на спам';
@@ -8217,7 +8101,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+      'Отфильтровано: время отправки в будущем';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8939,7 +8823,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return 'Подрегион: $parent';
   }
 
   @override
@@ -8969,7 +8853,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+      'у него есть подрегионы. Сначала удалите их';
 
   @override
   String get repeater_regionsHome => 'Домашний регион';
@@ -8988,11 +8872,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Нажмите «Обновить», чтобы загрузить регионы из репитера';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => 'Родительский регион';
 
   @override
   String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+      'Необязательно. Помещает новый регион внутрь существующего';
 
   @override
   String get repeater_regionsRefresh => 'Обновить регионы';
@@ -9366,12 +9250,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'На основе MeshCore $version';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return 'Сборка $id';
   }
 
   @override
@@ -10177,18 +10061,486 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chess_moveConfirmPlay => 'Сделать ход';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'CLI компаньона';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => 'Ответ не получен.';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'Требуется прошивка v1.18+ (код версии 14+)';
 
   @override
-  String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+  String get settings_companionCliSubtitle => 'Выполнять команды на этом радио';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Контакты и конфиденциальность';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Размер текста в чате: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'Можно также менять размер двумя пальцами прямо в чате';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'Так будут выглядеть ваши сообщения.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Вернуть обычный размер';
+
+  @override
+  String get chat_messagePrivately => 'Написать лично';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return 'Анонс от $name ещё не получен, поэтому написать лично нельзя.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Добавить в контакты?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name нет в ваших контактах. Добавить, чтобы отправить личное сообщение?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Какой $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => 'Это имя используют несколько узлов';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Контакты заполнены ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Выберите контакт, который заменить на $name';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'Контакты заполнены, и все они в избранном. Сначала удалите один.';
+
+  @override
+  String get chat_leastRecentlyActive => 'дольше всех неактивен';
+
+  @override
+  String get chat_replaceContactTitle => 'Заменить контакт?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return 'Удалить $oldName из контактов радио и добавить $newName? История чата с $oldName сохранится.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Заменить';
+
+  @override
+  String get shareChannel_title => 'Поделиться каналом';
+
+  @override
+  String get shareChannel_scanHint =>
+      'Отсканируйте этот код, чтобы вступить в канал';
+
+  @override
+  String get shareChannel_warning =>
+      'Любой, у кого есть этот код, может читать и писать в этом канале. Делитесь им только с теми, кому доверяете.';
+
+  @override
+  String get shareChannel_copyLink => 'Копировать ссылку';
+
+  @override
+  String get shareChannel_linkCopied => 'Ссылка на канал скопирована';
+
+  @override
+  String get shareChannel_shareFailed => 'Не удалось поделиться каналом';
+
+  @override
+  String channelSender_options(String name) {
+    return 'Действия для $name';
+  }
+
+  @override
+  String get scanner_noRadiosTitle => 'Радио не найдены';
+
+  @override
+  String get scanner_checkRadioOn => 'Радио включено и находится рядом?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Оно уже подключено к другому телефону или приложению? Сначала отключите его там.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Bluetooth включён, и приложению разрешено его использовать?';
+
+  @override
+  String get scanner_scanFailedTitle => 'Поиск не удался';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Выключите и снова включите Bluetooth, затем нажмите «Сканировать».';
+
+  @override
+  String get scanner_locationOffMessage =>
+      'Этой версии Android для поиска устройств Bluetooth нужно местоположение. Включите «Местоположение», затем нажмите «Сканировать».';
+
+  @override
+  String get scanner_notAllowedTitle => 'Приложению не разрешён Bluetooth';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Откройте настройки устройства, разрешите этому приложению Bluetooth и снова нажмите «Сканировать».';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Откройте настройки Android, затем «Приложения», это приложение и «Разрешения». Разрешите «Устройства рядом» (на Android 11 и старше — «Местоположение») и снова нажмите «Сканировать».';
+
+  @override
+  String get login_passwordRejected =>
+      'Пароль не принят. Проверьте его и попробуйте снова.';
+
+  @override
+  String get login_noAnswer =>
+      'Нет ответа. Возможно, устройство выключено или вне зоны связи либо пароль неверный: на неверный пароль ответ часто не приходит. Проверьте пароль или измените здесь маршрутизацию и попробуйте снова.';
+
+  @override
+  String get login_notSent =>
+      'Не удалось отправить запрос на вход. Проверьте, что радио всё ещё подключено, и попробуйте снова.';
+
+  @override
+  String get login_usingSavedPassword => 'Вход с сохранённым паролем…';
+
+  @override
+  String get snrIndicator_about =>
+      'Этот значок показывает, насколько хорошо ваше радио слышит ближайшие репитеры. Чем больше полосок, тем сильнее сигнал.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Ваше радио пока не слышало ни одного репитера напрямую. Когда услышит, здесь появится сигнал, и по нажатию откроется список.';
+
+  @override
+  String get contacts_showOnMap => 'Показать на карте';
+
+  @override
+  String get contacts_myCode => 'Мой код';
+
+  @override
+  String get nav_chats => 'Чаты';
+
+  @override
+  String get chats_search => 'Поиск по чатам и сообщениям';
+
+  @override
+  String get chats_filterPeople => 'Люди';
+
+  @override
+  String get chats_noUnread => 'Нет непрочитанного';
+
+  @override
+  String get chats_noPeople => 'Сообщений с людьми пока нет';
+
+  @override
+  String get chats_noPeopleHint =>
+      'Выберите контакт, чтобы написать. Ваши переписки появятся здесь.';
+
+  @override
+  String get chats_empty => 'Чатов пока нет';
+
+  @override
+  String get chats_emptyHint =>
+      'Нажмите +, чтобы написать кому-нибудь или добавить канал. Ваши переписки появятся здесь.';
+
+  @override
+  String get chats_new => 'Новый чат или канал';
+
+  @override
+  String get chats_messageContact => 'Написать контакту';
+
+  @override
+  String get chats_noContactsHint =>
+      'Сначала добавьте контакт, потом сможете ему написать.';
+
+  @override
+  String get chats_manageChannels => 'Управление каналами';
+
+  @override
+  String get chats_pin => 'Закрепить вверху';
+
+  @override
+  String get chats_unpin => 'Открепить';
+
+  @override
+  String get chats_pinned => 'Закреплённые';
+
+  @override
+  String get chats_markAllReadConfirm =>
+      'Отметить все чаты и каналы прочитанными? Это нельзя отменить.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'Сообщения';
+
+  @override
+  String get chats_nothingFound => 'Ничего не найдено';
+
+  @override
+  String chats_showAll(int count) {
+    return 'Показать все ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return 'Показаны самые новые сообщения: $count. Введите больше, чтобы сузить поиск.';
+  }
+
+  @override
+  String get radioStats_dotHint =>
+      'Точка на верхней панели мигает, пока рация передаёт или принимает.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Возможно, один из узлов маршрута вне зоны действия или выключен.';
+
+  @override
+  String get settingsSearch_hint => 'Поиск по настройкам';
+
+  @override
+  String get settingsSearch_noResults => 'Подходящих настроек нет';
+
+  @override
+  String get settingsSearch_wordsNodeName =>
+      'моё имя, ник, никнейм, переименовать, позывной';
+
+  @override
+  String get settingsSearch_wordsRadio =>
+      'LoRa, частота, дальность, пресет, диапазон';
+
+  @override
+  String get settingsSearch_wordsTxPower =>
+      'сила сигнала, дальность, передатчик, слабый сигнал, усиление';
+
+  @override
+  String get settingsSearch_wordsLocation =>
+      'местоположение, GPS, координаты, где я, геолокация';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      'поделиться местоположением, скрыть местоположение, геолокация, отслеживание, приватность';
+
+  @override
+  String get settingsSearch_wordsTelemetry =>
+      'датчики, температура, батарея, заряд, влажность';
+
+  @override
+  String get settingsSearch_wordsAutoAdd =>
+      'добавлять людей, новые контакты, автоматически, друзья, сохранять собеседников';
+
+  @override
+  String get settingsSearch_wordsTheme =>
+      'тёмный режим, темная тема, ночной режим, светлая тема, оформление';
+
+  @override
+  String get settingsSearch_wordsColorTheme =>
+      'цвета, цвет, стиль, фон, оформление';
+
+  @override
+  String get settingsSearch_wordsTextSize =>
+      'шрифт, крупный текст, большие буквы, увеличить, масштаб';
+
+  @override
+  String get settingsSearch_wordsLanguage =>
+      'сменить язык, русский, английский, поменять язык';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'оповещения, звуки, без звука, отключить звук, сигналы';
+
+  @override
+  String get settingsSearch_wordsImages =>
+      'картинки, фото, фотографии, камера, снимки';
+
+  @override
+  String get settingsSearch_wordsBattery =>
+      'процент батареи, неверный заряд, уровень заряда, аккумулятор, зарядка';
+
+  @override
+  String get settingsSearch_wordsUnits =>
+      'километры, мили, расстояние, метры, футы';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      'скачать карту, сохранить карту, без интернета, загрузить карту, офлайн';
+
+  @override
+  String get settingsSearch_wordsMapType =>
+      'спутник, стиль карты, тип карты, топографическая, рельеф';
+
+  @override
+  String get settingsSearch_wordsFilter =>
+      'спам, блокировать, скрыть сообщения, мусор, стоп-слова';
+
+  @override
+  String get settingsSearch_wordsTranslation =>
+      'перевести сообщения, иностранный язык, переводчик, английский';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'сохранить данные, перенос, новый телефон, импорт, экспорт';
+
+  @override
+  String get settingsSearch_wordsReboot =>
+      'перезапуск, сброс, зависло, не отвечает, ребут';
+
+  @override
+  String get settingsSearch_wordsDelete =>
+      'убрать, очистить, стереть, сброс, удаление';
+
+  @override
+  String get settingsSearch_wordsClock =>
+      'часы, неправильное время, дата, установить время';
+
+  @override
+  String get settingsSearch_wordsLogs =>
+      'сообщить о проблеме, неполадки, диагностика, ошибки, логи';
+
+  @override
+  String get settingsSearch_wordsAbout =>
+      'версия, лицензии, помощь, информация';
+
+  @override
+  String get radioStats_noRepeaters => 'Нет за последние 30 минут';
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString пакета',
+      many: '$countString пакетов',
+      few: '$countString пакета',
+      one: '$countString пакет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => 'Услышанные ретрансляторы';
+
+  @override
+  String get repeatersHeard_info =>
+      'Ретрансляторы, услышанные радио за последние 30 минут (анонсы, Flood-пакеты и ответы на сканирование)';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Ретрансляторы ($countString)';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return 'Сортировка: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString из $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$countString из $totalString пакета',
+      many: '$countString из $totalString пакетов',
+      few: '$countString из $totalString пакетов',
+      one: '$countString из $totalString пакета',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first или $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first или ещё $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => 'Который из них?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return 'У этих контактов общий ID $id, поэтому приложение не может определить, какой из них услышало радио';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => 'Опознать ретрансляторы';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      'Просит ретрансляторы в зоне досягаемости представиться, чтобы показать молчащие и различить общие ID';
+
+  @override
+  String get repeatersHeard_identifySend => 'Отправить запрос';
+
+  @override
+  String get repeatersHeard_identifySent =>
+      'Запрос отправлен. Ответы могут прийти через несколько секунд.';
+
+  @override
+  String get repeatersHeard_sortPackets => 'Пакеты';
+
+  @override
+  String get repeatersHeard_sortLastHeard => 'Последний приём';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
 
   @override
   String get packetsHeard_title => 'Услышанные пакеты';

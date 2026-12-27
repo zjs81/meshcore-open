@@ -4941,7 +4941,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get telemetry_noData => 'Geen telemetriedata beschikbaar.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'Telemetrielabels';
 
   @override
   String telemetryProfile_activeLabel(String name) {
@@ -4955,80 +4955,80 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'Firmware nog niet uitgelezen. Dat gebeurt na een admin-login.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => 'Automatisch';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'Past bij deze firmware: $name';
   }
 
   @override
   String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+      'Geen profiel past bij deze firmware';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'Geen';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => 'Gewone kanaallabels';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'Nog geen labelprofielen: open een bestand of plak JSON';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'Bestand openen';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return 'Importeren mislukt: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'Bestand opslaan';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return '$file opgeslagen';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return 'Opslaan mislukt: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'JSON plakken';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'Plak een profiel met telemetrielabels (JSON)';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return '$name geïmporteerd';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'JSON kopiëren';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name gekopieerd als JSON';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => 'Geïmporteerd';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => 'Geïmporteerd profiel verwijderen';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (sensor stuurde $reported W)';
   }
 
   @override
@@ -6339,123 +6339,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get radioStats_settingsTile => 'Radiostatistieken';
 
   @override
-  String get radioStats_noRepeaters => 'Geen in de laatste 30 minuten';
-
-  @override
-  String radioStats_packetCount(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countString pakketten',
-      one: '1 pakket',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get repeatersHeard_title => 'Gehoorde repeaters';
-
-  @override
-  String get repeatersHeard_info =>
-      'Repeaters die je radio in de laatste 30 minuten hoorde (adverts, flood-pakketten en zoekantwoorden)';
-
-  @override
-  String repeatersHeard_listTitle(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    return 'Repeaters ($countString)';
-  }
-
-  @override
-  String repeatersHeard_sortButton(String order) {
-    return 'Sorteren: $order';
-  }
-
-  @override
-  String repeatersHeard_countOfTotal(int count, int total) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    return '$countString van $totalString';
-  }
-
-  @override
-  String repeatersHeard_countOfTotalLabel(int count, int total) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '$countString van $totalString pakketten',
-      one: '$countString van 1 pakket',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatersHeard_twoNames(String first, String second) {
-    return '$first of $second';
-  }
-
-  @override
-  String repeatersHeard_moreNames(String first, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$first of $count meer',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get repeatersHeard_chooserTitle => 'Welke?';
-
-  @override
-  String repeatersHeard_chooserInfo(String id) {
-    return 'Deze contacten delen de ID $id, dus de app kan niet zien welke je radio hoorde';
-  }
-
-  @override
-  String get repeatersHeard_identifyTitle => 'Repeaters identificeren';
-
-  @override
-  String get repeatersHeard_identifyDescription =>
-      'Vraagt repeaters binnen bereik zich bekend te maken, zodat stille repeaters in de lijst komen en gedeelde ID\'s een naam krijgen';
-
-  @override
-  String get repeatersHeard_identifySend => 'Verzoek verzenden';
-
-  @override
-  String get repeatersHeard_identifySent =>
-      'Verzoek verzonden. Antwoorden kunnen een paar seconden duren.';
-
-  @override
-  String get repeatersHeard_sortPackets => 'Pakketten';
-
-  @override
-  String get repeatersHeard_sortLastHeard => 'Laatst gehoord';
-
-  @override
-  String repeatersHeard_shareBelow(String percent) {
-    return '<$percent';
-  }
-
-  @override
   String get radioStats_settingsSubtitle => 'Ruisvloer, RSSI, SNR en zendtijd';
 
   @override
@@ -6472,7 +6355,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get imageMessages_modelSectionTitle => 'Afbeeldingsmodel';
 
   @override
-  String get imageMessages_downloadModel => 'Download';
+  String get imageMessages_downloadModel => 'Downloaden';
 
   @override
   String get imageMessages_cancelDownload => 'Annuleren';
@@ -6883,7 +6766,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get imageSend_airtimeLabel => 'Zendtijd';
 
   @override
-  String get imageSend_sizeLabel => 'Payload';
+  String get imageSend_sizeLabel => 'Gegevens';
 
   @override
   String imageSend_packetsCount(int count) {
@@ -6909,7 +6792,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get imageSend_radioUnknownBody =>
-      'Verbinding maken met een apparaat zodat de uitzendtijd kan worden berekend.';
+      'Verbind met een apparaat, zodat de zendtijd kan worden berekend.';
 
   @override
   String get imageSend_longSendTitle => 'Lange transmissie';
@@ -8031,11 +7914,11 @@ class AppLocalizationsNl extends AppLocalizations {
       'Lange reeksen van hetzelfde teken, zoals „aaaaaaaaaaaaaaaaaaaa”';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => 'Tijden in de toekomst';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      'Verzonden met een tijd meer dan 5 minuten vooruit. Verbergt ook mensen bij wie de radioklok verkeerd staat.';
 
   @override
   String get messageFilter_learning => 'Leren van spammeldingen';
@@ -8124,7 +8007,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+      'Gefilterd: verzonden met een tijd in de toekomst';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8847,7 +8730,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return 'Subregio van $parent';
   }
 
   @override
@@ -8877,7 +8760,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+      'er zijn subregio\'s. Verwijder die eerst';
 
   @override
   String get repeater_regionsHome => 'Thuisregio';
@@ -8896,11 +8779,11 @@ class AppLocalizationsNl extends AppLocalizations {
       'Tik op vernieuwen om regio\'s van de repeater te laden';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => 'Bovenliggende regio';
 
   @override
   String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+      'Optioneel. Plaatst de nieuwe regio onder een bestaande';
 
   @override
   String get repeater_regionsRefresh => 'Regio\'s vernieuwen';
@@ -9266,7 +9149,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'Gebaseerd op MeshCore $version';
   }
 
   @override
@@ -10081,18 +9964,482 @@ class AppLocalizationsNl extends AppLocalizations {
   String get chess_moveConfirmPlay => 'Zet spelen';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'Companion-CLI';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => 'Geen antwoord ontvangen.';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'Vereist firmware v1.18+ (ver code 14+)';
 
   @override
   String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+      'Opdrachten uitvoeren op deze companion-radio';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Contacten en privacy';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Tekstgrootte in chats: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'Je kunt ook met twee vingers knijpen in een chat';
+
+  @override
+  String get appSettings_chatTextSizeSample => 'Zo zien je berichten eruit.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Standaardgrootte herstellen';
+
+  @override
+  String get chat_messagePrivately => 'Privé bericht sturen';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return 'Nog geen advert van $name ontvangen, dus je kunt geen privébericht sturen.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Aan contacten toevoegen?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name staat niet in je contacten. Toevoegen om een privébericht te sturen?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Welke $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => 'Meer dan één node gebruikt deze naam';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Contacten vol ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Kies een contact om te vervangen door $name';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'De contacten zijn vol en allemaal favoriet. Verwijder er eerst een.';
+
+  @override
+  String get chat_leastRecentlyActive => 'langst niet actief';
+
+  @override
+  String get chat_replaceContactTitle => 'Contact vervangen?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return '$oldName uit de contacten van de radio verwijderen en $newName toevoegen? De chatgeschiedenis met $oldName blijft bewaard.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Vervangen';
+
+  @override
+  String get shareChannel_title => 'Kanaal delen';
+
+  @override
+  String get shareChannel_scanHint =>
+      'Scan deze code om mee te doen met het kanaal';
+
+  @override
+  String get shareChannel_warning =>
+      'Iedereen met deze code kan in dit kanaal lezen en schrijven. Deel hem alleen met mensen die je vertrouwt.';
+
+  @override
+  String get shareChannel_copyLink => 'Link kopiëren';
+
+  @override
+  String get shareChannel_linkCopied => 'Kanaallink gekopieerd';
+
+  @override
+  String get shareChannel_shareFailed => 'Kanaal delen is niet gelukt';
+
+  @override
+  String channelSender_options(String name) {
+    return 'Opties voor $name';
+  }
+
+  @override
+  String get scanner_noRadiosTitle => 'Geen radio\'s gevonden';
+
+  @override
+  String get scanner_checkRadioOn => 'Staat de radio aan en is hij dichtbij?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Is hij al verbonden met een andere telefoon of app? Verbreek daar eerst de verbinding.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Staat Bluetooth aan en mag deze app het gebruiken?';
+
+  @override
+  String get scanner_scanFailedTitle => 'Het scannen is niet gelukt';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Zet Bluetooth uit en weer aan en tik dan op Scannen.';
+
+  @override
+  String get scanner_locationOffMessage =>
+      'Deze Android-versie heeft Locatie nodig om Bluetooth-apparaten te vinden. Zet Locatie aan en tik dan op Scannen.';
+
+  @override
+  String get scanner_notAllowedTitle => 'Deze app mag Bluetooth niet gebruiken';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Open de instellingen van je apparaat, sta Bluetooth toe voor deze app en tik dan weer op Scannen.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Open de Android-instellingen, dan Apps, deze app en Rechten. Sta Apparaten in de buurt toe (op Android 11 of ouder: Locatie) en tik dan weer op Scannen.';
+
+  @override
+  String get login_passwordRejected =>
+      'Dat wachtwoord is niet geaccepteerd. Controleer het en probeer opnieuw.';
+
+  @override
+  String get login_noAnswer =>
+      'Geen antwoord. Misschien staat het uit of is het buiten bereik, of is het wachtwoord fout: dan komt er vaak geen antwoord. Controleer het wachtwoord of wijzig hier de routering en probeer opnieuw.';
+
+  @override
+  String get login_notSent =>
+      'De login kon niet worden verzonden. Controleer of je radio nog verbonden is en probeer opnieuw.';
+
+  @override
+  String get login_usingSavedPassword =>
+      'Inloggen met je opgeslagen wachtwoord…';
+
+  @override
+  String get snrIndicator_about =>
+      'Dit pictogram laat zien hoe goed je radio repeaters in de buurt hoort. Meer streepjes betekent een sterker signaal.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Je radio heeft nog geen repeater rechtstreeks gehoord. Gebeurt dat, dan zie je hier het signaal en kun je erop tikken voor de lijst.';
+
+  @override
+  String get contacts_showOnMap => 'Op kaart tonen';
+
+  @override
+  String get contacts_myCode => 'Mijn code';
+
+  @override
+  String get nav_chats => 'Chats';
+
+  @override
+  String get chats_search => 'Zoek in chats en berichten';
+
+  @override
+  String get chats_filterPeople => 'Mensen';
+
+  @override
+  String get chats_noUnread => 'Niets ongelezen';
+
+  @override
+  String get chats_noPeople => 'Nog geen berichten met mensen';
+
+  @override
+  String get chats_noPeopleHint =>
+      'Kies een contact om te schrijven. Je gesprekken verschijnen dan hier.';
+
+  @override
+  String get chats_empty => 'Nog geen chats';
+
+  @override
+  String get chats_emptyHint =>
+      'Tik op + om iemand te schrijven of een kanaal toe te voegen. Je gesprekken verschijnen hier.';
+
+  @override
+  String get chats_new => 'Nieuwe chat of kanaal';
+
+  @override
+  String get chats_messageContact => 'Bericht aan een contact';
+
+  @override
+  String get chats_noContactsHint =>
+      'Voeg eerst een contact toe, dan kun je dat schrijven.';
+
+  @override
+  String get chats_manageChannels => 'Kanalen beheren';
+
+  @override
+  String get chats_pin => 'Bovenaan vastzetten';
+
+  @override
+  String get chats_unpin => 'Losmaken';
+
+  @override
+  String get chats_pinned => 'Vastgezet';
+
+  @override
+  String get chats_markAllReadConfirm =>
+      'Alle chats en kanalen als gelezen markeren? Dit kan niet ongedaan worden gemaakt.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'Berichten';
+
+  @override
+  String get chats_nothingFound => 'Niets gevonden';
+
+  @override
+  String chats_showAll(int count) {
+    return 'Alles tonen ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return 'De nieuwste berichten worden getoond: $count. Typ meer om verder te zoeken.';
+  }
+
+  @override
+  String get radioStats_dotHint =>
+      'De stip in de bovenbalk knippert terwijl je radio zendt of ontvangt.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Een knooppunt op de route is mogelijk buiten bereik of uitgeschakeld.';
+
+  @override
+  String get settingsSearch_hint => 'Instellingen zoeken';
+
+  @override
+  String get settingsSearch_noResults => 'Geen overeenkomende instellingen';
+
+  @override
+  String get settingsSearch_wordsNodeName =>
+      'mijn naam, gebruikersnaam, bijnaam, hernoemen, naam wijzigen';
+
+  @override
+  String get settingsSearch_wordsRadio =>
+      'LoRa, frequentie, bereik, voorinstelling, band';
+
+  @override
+  String get settingsSearch_wordsTxPower =>
+      'zendvermogen, signaalsterkte, bereik, zender';
+
+  @override
+  String get settingsSearch_wordsLocation =>
+      'positie, GPS, coördinaten, waar ik ben, plek';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      'mijn locatie delen, mijn locatie verbergen, positie, volgen, tracking';
+
+  @override
+  String get settingsSearch_wordsTelemetry =>
+      'sensoren, temperatuur, batterij, accu, metingen';
+
+  @override
+  String get settingsSearch_wordsAutoAdd =>
+      'mensen toevoegen, nieuwe contacten, personen opslaan, automatisch accepteren';
+
+  @override
+  String get settingsSearch_wordsTheme =>
+      'donkere modus, nachtmodus, lichte modus, uiterlijk, weergave';
+
+  @override
+  String get settingsSearch_wordsColorTheme =>
+      'kleuren, kleur, stijl, achtergrond';
+
+  @override
+  String get settingsSearch_wordsTextSize =>
+      'lettergrootte, grotere tekst, grote letters, vergroten, zoom';
+
+  @override
+  String get settingsSearch_wordsLanguage =>
+      'taal wijzigen, Nederlands, Engels, spraak';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'meldingen, geluiden, geluid, dempen, stil';
+
+  @override
+  String get settingsSearch_wordsImages =>
+      'foto\'s, foto, plaatjes, afbeelding, camera';
+
+  @override
+  String get settingsSearch_wordsBattery =>
+      'batterijpercentage, verkeerd batterijniveau, lading, opladen, accu';
+
+  @override
+  String get settingsSearch_wordsUnits =>
+      'kilometers, mijlen, afstand, meters, voet';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      'kaart downloaden, kaart opslaan, geen internet, zonder bereik';
+
+  @override
+  String get settingsSearch_wordsMapType =>
+      'satelliet, kaartstijl, kaarttype, topografisch, terrein';
+
+  @override
+  String get settingsSearch_wordsFilter =>
+      'spam, blokkeren, berichten verbergen, rommel, reclame, woorden dempen';
+
+  @override
+  String get settingsSearch_wordsTranslation =>
+      'vertalen, vertaler, vreemde taal, berichten vertalen';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'gegevens opslaan, overzetten, nieuwe telefoon, importeren, exporteren, reservekopie';
+
+  @override
+  String get settingsSearch_wordsReboot =>
+      'herstarten, resetten, vastgelopen, bevroren, reageert niet';
+
+  @override
+  String get settingsSearch_wordsDelete =>
+      'verwijderen, wissen, leegmaken, opschonen, resetten';
+
+  @override
+  String get settingsSearch_wordsClock =>
+      'klok, verkeerde tijd, datum, klok gelijkzetten';
+
+  @override
+  String get settingsSearch_wordsLogs =>
+      'probleem melden, problemen oplossen, diagnose, fouten, bug';
+
+  @override
+  String get settingsSearch_wordsAbout => 'appversie, licenties, hulp, info';
+
+  @override
+  String get radioStats_noRepeaters => 'Geen in de laatste 30 minuten';
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString pakketten',
+      one: '1 pakket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => 'Gehoorde repeaters';
+
+  @override
+  String get repeatersHeard_info =>
+      'Repeaters die je radio in de laatste 30 minuten hoorde (adverts, flood-pakketten en zoekantwoorden)';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Repeaters ($countString)';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return 'Sorteren: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString van $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$countString van $totalString pakketten',
+      one: '$countString van 1 pakket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first of $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first of $count meer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => 'Welke?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return 'Deze contacten delen de ID $id, dus de app kan niet zien welke je radio hoorde';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => 'Repeaters identificeren';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      'Vraagt repeaters binnen bereik zich bekend te maken, zodat stille repeaters in de lijst komen en gedeelde ID\'s een naam krijgen';
+
+  @override
+  String get repeatersHeard_identifySend => 'Verzoek verzenden';
+
+  @override
+  String get repeatersHeard_identifySent =>
+      'Verzoek verzonden. Antwoorden kunnen een paar seconden duren.';
+
+  @override
+  String get repeatersHeard_sortPackets => 'Pakketten';
+
+  @override
+  String get repeatersHeard_sortLastHeard => 'Laatst gehoord';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
 
   @override
   String get packetsHeard_title => 'Gehoorde pakketten';

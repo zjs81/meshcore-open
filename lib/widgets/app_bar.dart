@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/widgets/battery_indicator.dart';
@@ -45,8 +47,9 @@ class AppBarTitle extends StatelessWidget {
             : offlineName != null && offlineName.isNotEmpty
             ? context.l10n.appBar_offlineSubtitle(offlineName)
             : context.l10n.appBar_offline;
-        final showBattery = showBatteryIndicator && availableWidth >= 60;
+        final showBattery = showBatteryIndicator && availableWidth >= 80;
         final showSnr = availableWidth >= 110;
+        final showRadioStats = availableWidth >= 220;
         final showIndicators =
             connected && (showBattery || showSnr) && indicators;
         final showConnect = !connected && indicators;
@@ -73,17 +76,21 @@ class AppBarTitle extends StatelessWidget {
             ),
             if (showIndicators) const SizedBox(width: 6),
             if (showIndicators)
-              // The signal text shortens before the title runs out of room.
+              // The signal text shortens first, so the title keeps its room.
               ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: availableWidth * 0.6),
+                constraints: BoxConstraints(
+                  maxWidth: math.min(
+                    availableWidth - 6,
+                    math.max(104, availableWidth * 0.6),
+                  ),
+                ),
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (showBattery) BatteryIndicator(connector: connector),
                     if (showSnr)
                       Flexible(child: SNRIndicator(connector: connector)),
-                    if (connector.supportsCompanionRadioStats)
+                    if (showRadioStats && connector.supportsCompanionRadioStats)
                       const RadioStatsIconButton(compact: true),
                   ],
                 ),

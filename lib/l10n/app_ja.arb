@@ -1217,7 +1217,6 @@
   "repeater_received": "受信済み",
   "repeater_duplicates": "重複",
   "repeater_daysHoursMinsSecs": "{days}日 {hours}時間 {minutes}分 {seconds}秒",
-  "repeater_hoursMinsSecs": "{hours}時間 {minutes}分 {seconds}秒",
   "@repeater_daysHoursMinsSecs": {
     "placeholders": {
       "days": {
@@ -1234,6 +1233,7 @@
       }
     }
   },
+  "repeater_hoursMinsSecs": "{hours}時間 {minutes}分 {seconds}秒",
   "repeater_packetTxTotal": "合計: {total}, フラッド: {flood}, 直接: {direct}",
   "@repeater_packetTxTotal": {
     "placeholders": {
@@ -1761,6 +1761,13 @@
   "channelPath_timeLabel": "時間",
   "channelPath_repeatsLabel": "リピータ",
   "channelPath_pathLabel": "{index} 番目の経路",
+  "@channelPath_pathLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "channelPath_observedLabel": "観察",
   "channelPath_observedPathTitle": "観察された経路 {index} • {hops}",
   "@channelPath_observedPathTitle": {
@@ -1822,13 +1829,6 @@
   "channelPath_noRepeaterLocations": "この経路にリピータの位置情報はありません。",
   "channelPath_primaryPath": "{index}番目の経路（主要経路）",
   "@channelPath_primaryPath": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@channelPath_pathLabel": {
     "placeholders": {
       "index": {
         "type": "int"
@@ -2379,13 +2379,6 @@
   "contact_teleEnvSubtitle": "環境センサーのデータを共有することを許可する",
   "map_showOverlaps": "リピータキーの重複",
   "map_runTraceWithReturnPath": "元の経路に戻る。",
-  "@translation_downloadFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "translation_enableSubtitle": "受信メッセージを翻訳し、送信前に翻訳を適用できるようにする。",
   "translation_title": "翻訳",
   "translation_composerTitle": "送信する前に翻訳する",
@@ -2409,14 +2402,19 @@
   "translation_modelDownloaded": "翻訳モデルのダウンロードが完了しました。",
   "translation_downloadStopped": "ダウンロードが中断されました。",
   "translation_downloadFailed": "ダウンロードに失敗しました：{error}",
-  "translation_enterUrlFirst": "まず、モデルのURLを入力してください。",
-  "@scanner_linuxPairingPinPrompt": {
+  "@translation_downloadFailed": {
     "placeholders": {
-      "deviceName": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "translation_enterUrlFirst": "まず、モデルのURLを入力してください。",
+  "translation_translateBeforeSending": "送信する前に翻訳する",
+  "translation_composerEnabledHint": "メッセージは送信前に翻訳されます。",
+  "translation_messageTranslation": "メッセージの翻訳",
+  "translation_composerDisabledHint": "元のタイプされた言語でメッセージを送信してください。",
+  "translation_translateTo": "{language} への翻訳",
   "@translation_translateTo": {
     "placeholders": {
       "language": {
@@ -2424,27 +2422,29 @@
       }
     }
   },
-  "translation_translateBeforeSending": "送信する前に翻訳する",
-  "translation_composerEnabledHint": "メッセージは送信前に翻訳されます。",
-  "translation_messageTranslation": "メッセージの翻訳",
-  "translation_composerDisabledHint": "元のタイプされた言語でメッセージを送信してください。",
-  "translation_translateTo": "{language} への翻訳",
   "translation_translationOptions": "翻訳の選択肢",
   "translation_systemLanguage": "システム言語",
   "scanner_linuxPairingShowPin": "PINを表示",
   "scanner_linuxPairingHidePin": "PINを非表示",
   "scanner_linuxPairingPinTitle": "Bluetooth ペアリング PIN",
   "scanner_linuxPairingPinPrompt": "{deviceName}のPINを入力してください（なしの場合は空欄のまま）。",
+  "@scanner_linuxPairingPinPrompt": {
+    "placeholders": {
+      "deviceName": {
+        "type": "String"
+      }
+    }
+  },
   "repeater_cliQuickClockSync": "時刻同期",
   "repeater_cliQuickDiscovery": "近隣を発見する",
+  "repeater_clockSyncAfterLogin": "ログイン後に時刻を同期",
   "@repeater_clockSyncAfterLogin": {
     "description": "Repeater setting: auto sync device clock after successful login"
   },
+  "repeater_clockSyncAfterLoginSubtitle": "「既定」はアプリ設定の「リピーターとルーム」に従います。「オン」と「オフ」はこのリピーターだけです。",
   "@repeater_clockSyncAfterLoginSubtitle": {
     "description": "Repeater setting subtitle: describes the clock sync after login behavior"
   },
-  "repeater_clockSyncAfterLogin": "ログイン後に時刻を同期",
-  "repeater_clockSyncAfterLoginSubtitle": "「既定」はアプリ設定の「リピーターとルーム」に従います。「オン」と「オフ」はこのリピーターだけです。",
   "room_guest": "ルームサーバーに関する情報",
   "chat_sendMessage": "メッセージを送信する",
   "repeater_guest": "リピータに関する情報",
@@ -2569,22 +2569,10 @@
   "chat_score": "スコア",
   "settings_multiAck": "マルチ ACK",
   "map_sharedAt": "共有済み",
-  "@losBlockedSpotChip": {
-    "placeholders": {
-      "distance": {
-        "type": "String"
-      },
-      "distanceUnit": {
-        "type": "String"
-      },
-      "obstruction": {
-        "type": "String"
-      },
-      "heightUnit": {
-        "type": "String"
-      }
-    }
-  },
+  "losBlockedSpotsHint": "地図上で、特定された場所を強調するために、該当する場所をタップしてください。",
+  "losSelectedObstructionTitle": "選択された障害",
+  "losBlockedSpotsTitle": "利用できない場所",
+  "losSelectedObstructionDetails": "{obstruction} によって {heightUnit} の高さで、A地点から {distanceFromA}、B地点から {distanceFromB} ({distanceUnit}) の距離で塞がれています。",
   "@losSelectedObstructionDetails": {
     "placeholders": {
       "obstruction": {
@@ -2604,54 +2592,28 @@
       }
     }
   },
-  "losBlockedSpotsHint": "地図上で、特定された場所を強調するために、該当する場所をタップしてください。",
-  "losSelectedObstructionTitle": "選択された障害",
-  "losBlockedSpotsTitle": "利用できない場所",
-  "losSelectedObstructionDetails": "{obstruction} によって {heightUnit} の高さで、A地点から {distanceFromA}、B地点から {distanceFromB} ({distanceUnit}) の距離で塞がれています。",
   "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
+  "@losBlockedSpotChip": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "distanceUnit": {
+        "type": "String"
+      },
+      "obstruction": {
+        "type": "String"
+      },
+      "heightUnit": {
+        "type": "String"
+      }
+    }
+  },
   "settings_companionDebugLogSubtitle": "BLE/TCP/USB 関連のコマンド、応答、および生のデータ",
   "settings_companionDebugLog": "同伴デバッグログ",
   "chat_newMessages": "新しいメッセージ",
   "chat_markAsUnread": "未読としてマークする",
   "repeater_chanUtil": "チャンネルの利用状況",
-  "@routing_lastWorked": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "@routing_deliveryCounts": {
-    "placeholders": {
-      "successes": {
-        "type": "int"
-      },
-      "failures": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_hopCounter": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_invalidTokens": {
-    "placeholders": {
-      "tokens": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_communityShortId": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "contacts_moreOptions": "さらに多くの選択肢",
   "contacts_searchOpen": "連絡先を検索する",
   "contacts_searchClose": "検索を終了",
@@ -2678,10 +2640,24 @@
   "routing_qualityFlood": "フラッドで受信",
   "routing_qualityUntested": "未検証",
   "routing_lastWorked": "{when} に確認",
+  "@routing_lastWorked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "routing_neverWorked": "未確認",
   "routing_floodDelivery": "フラッド配送",
   "pathEditor_title": "経路を作成",
   "pathEditor_hopCounter": "64 ホップ中 {count}",
+  "@pathEditor_hopCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_noHops": "まだホップはありません。下のリピータをタップして順番に追加するか、ホップなしで保存して直接送信します。",
   "pathEditor_addHops": "順番にホップを追加",
   "pathEditor_searchRepeaters": "リピータを検索",
@@ -2689,6 +2665,13 @@
   "pathEditor_hexLabel": "16 進接頭辞",
   "pathEditor_hexHelper": "ホップごとに 16 進数 {count} 文字をカンマ区切りで入力します",
   "pathEditor_invalidTokens": "無効: {tokens}",
+  "@pathEditor_invalidTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "pathEditor_tooManyHops": "最大 64 ホップ",
   "pathEditor_usePath": "この経路を使用",
   "pathEditor_removeHop": "ホップを削除",
@@ -2696,65 +2679,27 @@
   "map_zoomIn": "ズームイン",
   "map_zoomOut": "ズームアウト",
   "routing_deliveryCounts": "{successes} 件配信済み、{failures} 件失敗",
+  "@routing_deliveryCounts": {
+    "placeholders": {
+      "successes": {
+        "type": "int"
+      },
+      "failures": {
+        "type": "int"
+      }
+    }
+  },
   "map_centerMap": "地図を中央に移動",
   "channels_communityShortId": "ID: {id}…",
+  "@channels_communityShortId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "pathTrace_legendGpsConfirmed": "GPSによる確認",
   "pathTrace_legendInferred": "推測される位置",
-  "@pathMap_hopOf": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_observedPaths": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_alternate": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_hopCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_gpsCount": {
-    "placeholders": {
-      "confirmed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_sharedNodeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_partialAnimation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "scanner_bluetoothWebUnsupported": "このブラウザまたはこのデバイスでは Bluetooth を利用できません。代わりに USB で接続してください。",
   "scanner_webNoAnswer": "無線機から応答がありません。電源が入っていて、通信範囲内にあり、他のデバイスに接続されていないことを確認してください。以前にこのデバイスとペアリングしたことがある場合は、システムの Bluetooth 設定から削除してもう一度お試しください。",
   "scanner_webPairingFailed": "ペアリングが完了しませんでした。もう一度お試しください。システムから求められたら、無線機の PIN を入力してください。",
@@ -2781,14 +2726,59 @@
   "pathMap_animationOn": "パケットアニメーションを表示",
   "pathMap_animationOff": "パケットアニメーションを非表示",
   "pathMap_hopOf": "{current}/{total} ホップ目",
+  "@pathMap_hopOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_observedPaths": "観測された経路: {count}",
+  "@pathMap_observedPaths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_primary": "主要",
   "pathMap_alternate": "代替 {index}",
+  "@pathMap_alternate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_hopCount": "{count, plural, =1{1 ホップ} other{{count} ホップ}}",
+  "@pathMap_hopCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_legendShared": "共有セグメント",
   "pathMap_legendEstimated": "概算のセグメント",
   "pathMap_sharedNodeCount": "{count} 経路で使用されています",
+  "@pathMap_sharedNodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_partialAnimation": "{count, plural, =1{1 つのホップに位置情報がありません - 表示中の経路は一部です} other{{count} つのホップに位置情報がありません - 表示中の経路は一部です}}",
+  "@pathMap_partialAnimation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_showAllPaths": "すべて表示",
   "pathMap_hidePath": "経路を非表示",
   "pathMap_showPath": "経路を表示",
@@ -2798,130 +2788,13 @@
   "pathMap_followPacket": "パケットを追跡",
   "pathMap_unfollowPacket": "パケットの追跡を解除",
   "pathMap_gpsCount": "{confirmed}/{total} GPS",
-  "@settings_deleteRegionConfirm": {
+  "@pathMap_gpsCount": {
     "placeholders": {
-      "region": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_regionSetTo": {
-    "placeholders": {
-      "region": {
-        "type": "String",
-        "example": "de-mitte"
-      }
-    }
-  },
-  "@chat_imagePickFailed": {
-    "description": "Shown when picking or reading a photo to send fails"
-  },
-  "@repeater_pubKeyPrefixHelper": {
-    "placeholders": {
-      "tries": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_packetsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_range": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_longSendBody": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sentConfirmation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_sendFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sendingProgress": {
-    "placeholders": {
-      "sent": {
+      "confirmed": {
         "type": "int"
       },
       "total": {
         "type": "int"
-      }
-    }
-  },
-  "@receivedImage_senderPrefix": {
-    "placeholders": {
-      "prefix": {
-        "type": "String"
-      }
-    }
-  },
-  "@receivedImage_incoming": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_incomplete": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_awaiting": {
-    "placeholders": {
-      "bytes": {
-        "type": "int"
-      },
-      "packets": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_secondsValue": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_minutesSecondsValue": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      },
-      "seconds": {
-        "type": "String"
       }
     }
   },
@@ -2937,6 +2810,13 @@
   "settings_regionDeleted": "地域が削除されました",
   "settings_deleteRegion": "地域を削除",
   "settings_deleteRegionConfirm": "{region} を地域リストから削除しますか？",
+  "@settings_deleteRegionConfirm": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "settings_infoFirmware": "ファームウェア",
   "repeater_pathHashModeOption0": "0 - 1バイト",
   "repeater_pathHashModeOption1": "1〜2バイト",
@@ -2956,11 +2836,22 @@
   "appSettings_batteryFullReferenceClearTitle": "満充電の基準値をクリア",
   "appSettings_batteryFullReferenceClearConfirm": "基準値をクリアしますか？新しい基準値は満充電の直後にしか取得できません。",
   "channels_regionSetTo": "地域：{region}",
+  "@channels_regionSetTo": {
+    "placeholders": {
+      "region": {
+        "type": "String",
+        "example": "de-mitte"
+      }
+    }
+  },
   "channels_regionNotSet": "地域：なし",
   "channels_regionSelect_Title": "地域を選択する",
   "channels_clearRegion": "クリアな地域",
-  "chat_sendImageLora": "MeshCore経由で画像を送信",
+  "chat_sendImageLora": "無線で低解像度画像を送信",
   "chat_imagePickFailed": "その画像を開けませんでした",
+  "@chat_imagePickFailed": {
+    "description": "Shown when picking or reading a photo to send fails"
+  },
   "chat_receivedGif": "GIFを受け取りました",
   "repeater_keySettings": "アイデンティティキーの変更",
   "repeater_keySettingsSubtitle": "公開鍵/秘密鍵を変更する",
@@ -2972,8 +2863,15 @@
   "repeater_pubKeyHelper": "これは生成された秘密鍵に対応する公開鍵です。直接設定することはできません。",
   "repeater_pubKeyPrefix": "希望する接頭辞",
   "repeater_pubKeyPrefixHelper": "これらの16進数で始まる公開鍵を見つけてください。予想される試行回数: {tries}。",
+  "@repeater_pubKeyPrefixHelper": {
+    "placeholders": {
+      "tries": {
+        "type": "int"
+      }
+    }
+  },
   "imageMessages_enableTitle": "画像メッセージを有効にする",
-  "imageMessages_enableSubtitle": "メッシュ経由で画像を送信してください。画像モデルを一度限りのダウンロードが必要です。",
+  "imageMessages_enableSubtitle": "メッシュ経由で画像を送信します。画像モデルを一度だけダウンロードする必要があります。",
   "imageMessages_modelSectionTitle": "画像モデル",
   "imageMessages_downloadModel": "ダウンロード",
   "imageMessages_cancelDownload": "キャンセル",
@@ -2982,57 +2880,166 @@
   "imageMessages_modelNotPublished": "まだ公開されていません — このビルドではダウンロードできません。",
   "imageMessages_downloadFailed": "画像モデルがダウンロードできませんでした。",
   "imageMessages_autoProcessTitle": "画像を自動的に処理する",
-  "imageMessages_autoProcessSubtitle": "画像が届き次第、すぐに再構築してください。1回あたり約2GBのメモリを使用します。タップで再構築を解除できます。",
+  "imageMessages_autoProcessSubtitle": "画像が届き次第すぐに復元します。毎回1秒ほど約2GBのメモリを使います。オフにすると、タップしたときに復元します。",
   "imageSend_title": "画像を送信",
-  "imageSend_cropNote": "512 × 512にリサイズされました。アスペクト比は保持されませんでした。",
+  "imageSend_cropNote": "512 × 512にリサイズ · 縦横比は保持されません",
   "imageSend_originalSize": "オリジナル",
-  "imageSend_onAirSize": "放送中",
+  "imageSend_onAirSize": "送信サイズ",
   "imageSend_quality": "品質",
   "imageSend_qualityStandard": "標準",
-  "imageSend_qualityHigh": "ハイ",
+  "imageSend_qualityHigh": "高",
   "imageSend_packetsLabel": "パケット",
-  "imageSend_airtimeLabel": "放送時間",
+  "imageSend_airtimeLabel": "送信時間",
   "imageSend_sizeLabel": "ペイロード",
   "imageSend_packetsCount": "{count} {count, plural, =1{パケット} other{パケット}}",
+  "@imageSend_packetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_range": "{min}–{max}",
+  "@imageSend_range": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_unknownValue": "—",
   "imageSend_radioUnknownTitle": "ラジオの設定が不明です",
-  "imageSend_radioUnknownBody": "放送時間の計算ができるように、デバイスに接続してください。",
-  "imageSend_longSendTitle": "長距離伝送",
-  "imageSend_longSendBody": "このチャンネルは約 {duration} 間保持されます。",
-  "imageSend_floodNote": "フラッドルーティング：範囲内の各リピーターが各パケットを再送信するため、チャネルはこれよりも長く占有されたままになります。",
-  "imageSend_parityTitle": "回復パケット",
-  "imageSend_paritySubtitle": "追加のパケットが1つあります。グループメッセージは確認されないため、1つのパケットが失われても受信者が画像を再構築できます。",
-  "imageSend_send": "送る",
+  "imageSend_radioUnknownBody": "送信時間を計算できるように、デバイスに接続してください。",
+  "imageSend_longSendTitle": "長時間の送信",
+  "imageSend_longSendBody": "約{duration}の間、チャンネルを占有します。",
+  "@imageSend_longSendBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSend_floodNote": "フラッドルーティング：範囲内のすべてのリピータが各パケットを再送信するため、チャンネルはこれより長く使用中になります。",
+  "imageSend_parityTitle": "復元パケットを追加",
+  "imageSend_paritySubtitle": "パケットを1つ追加します。グループメッセージは受信確認がないため、パケットが1つ失われても受信側で画像を復元できます。",
+  "imageSend_send": "送信",
   "imageSend_cancel": "キャンセル",
   "imageSend_encodeFailed": "この画像はエンコードできませんでした。",
   "imageSend_codecDownloading": "画像モデルはまだダウンロード中です。",
   "imageSend_codecUnavailable": "このデバイスでは画像送信が利用できません。",
   "imageSend_codecDisabled": "設定で画像メッセージはオフになっています。",
   "imageSend_deviceUnsupported": "このラジオは画像パケットを送信できません。コンパニオン ファームウェア 13 以降を実行しているデバイスを接続してください。",
-  "imageSend_directMessagesUnsupported": "画像はグループデータとして送信されるため、ダイレクトメッセージではなくチャンネルに送ることができます。",
+  "imageSend_directMessagesUnsupported": "画像はグループデータとして送られるため、ダイレクトメッセージではなく、チャンネルにのみ送信できます。",
   "imageSend_tooLarge": "その画像は、メッシュ形式が許容するよりも多くのパケットにエンコードされています。",
   "imageSend_sentConfirmation": "{count} {count, plural, =1{パケット} other{パケット}}として画像を送信しました。",
+  "@imageSend_sentConfirmation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_sendFailed": "画像を送信できませんでした：{error}",
-  "imageSend_sendingProgress": "画像送信 — パケット {sent} 件、合計 {total} 件",
+  "@imageSend_sendFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSend_sendingProgress": "画像を送信中 — パケット {sent}/{total}",
+  "@imageSend_sendingProgress": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_senderPrefix": "ノード {prefix}",
+  "@receivedImage_senderPrefix": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
   "receivedImage_incoming": "{total} パケット中 {received} パケット",
-  "receivedImage_queued": "復号を待っている",
-  "receivedImage_tapToDecode": "デコードするにはタップしてください。",
-  "receivedImage_decoding": "再構築… 約1秒",
+  "@receivedImage_incoming": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receivedImage_queued": "デコード待ち",
+  "receivedImage_tapToDecode": "タップしてデコード",
+  "receivedImage_decoding": "復元中… 約1秒",
   "receivedImage_incomplete": "画像が不完全です — {total} パケット中 {received} パケットが到着しました",
-  "receivedImage_corrupt": "画像を再構成することはできませんでした",
-  "receivedImage_decoderMissing": "画像を受信しました — 画像のデコードが失敗しました",
+  "@receivedImage_incomplete": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receivedImage_corrupt": "画像を復元できませんでした",
+  "receivedImage_decoderMissing": "画像を受信しました — 画像のデコードはオフです",
   "receivedImage_evicted": "画像はもう保存されていません",
-  "receivedImage_retry": "もう一度試してください",
-  "receivedImage_decodeAgain": "もう一度デコードしてください",
+  "receivedImage_retry": "再試行",
+  "receivedImage_decodeAgain": "再デコード",
   "receivedImage_openSettings": "設定する",
   "receivedImage_tapToProcess": "処理するにはタップしてください",
   "receivedImage_awaiting": "{bytes} バイト・{packets} {packets, plural, =1{パケット} other{パケット}}",
+  "@receivedImage_awaiting": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      },
+      "packets": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_secondsValue": "{seconds}秒",
+  "@imageSend_secondsValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_minutesSecondsValue": "{minutes}分 {seconds}秒",
+  "@imageSend_minutesSecondsValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "channels_noFreeSlots": "すべてのチャンネルスロットが使用中です",
   "chat_longMessageRetryNote": "158バイトを超える場合：最大 {count} 回まで送信されます",
+  "@chat_longMessageRetryNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reaction_report": "絵文字リアクション",
   "repeater_bridgeNote": "RS232またはESP-NOWのブリッジ機能を備えたファームウェアでのみ利用可能です。",
   "repeater_cliHelpGetFloodMaxAdvert": "フラッドアドバートの最大ホップ数を表示します。",
@@ -3057,13 +3064,6 @@
   "settings_radioSettingsNotApplied": "ラジオがこれらの設定を適用しませんでした",
   "urlImage_enable": "URL画像を有効にする",
   "urlImage_possible": "URL画像の可能性があります。設定で有効にしてください。",
-  "@chat_longMessageRetryNote": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "messageStatus_failedChannel": "ラジオはこのメッセージを送信できませんでした。",
   "messageStatus_resending": "まだ十分に多くのリピータから確認できていません。{maxResends} 回中 {resends} 回再送信しました。",
   "@messageStatus_resending": {
@@ -3220,25 +3220,6 @@
   "notification_replyAppNotRunning": "MeshCore Open が起動していません。起動してから、もう一度返信を送信してください。",
   "radioStats_sectionSignal": "信号",
   "radioStats_sectionAirtime": "放送時間",
-  "radioStats_noRepeaters": "直近30分間はなし",
-  "radioStats_packetCount": "{count, plural, other{{count}パケット}}",
-  "repeatersHeard_title": "受信したリピータ",
-  "repeatersHeard_info": "直近30分間にラジオが受信したリピータ（アドバート、フラッドパケット、スキャン応答）",
-  "repeatersHeard_listTitle": "リピータ（{count}）",
-  "repeatersHeard_sortButton": "並び替え: {order}",
-  "repeatersHeard_countOfTotal": "{count} / {total}",
-  "repeatersHeard_countOfTotalLabel": "{total, plural, other{{total}パケット中{count}}}",
-  "repeatersHeard_twoNames": "{first} または {second}",
-  "repeatersHeard_moreNames": "{count, plural, other{{first} または他{count}件}}",
-  "repeatersHeard_chooserTitle": "どれですか?",
-  "repeatersHeard_chooserInfo": "これらの連絡先は ID {id} を共有しているため、ラジオがどれを受信したかアプリでは判別できません",
-  "repeatersHeard_identifyTitle": "リピータを識別",
-  "repeatersHeard_identifyDescription": "範囲内のリピータに名乗るよう要求します。静かなリピータも一覧に表示され、共有 ID の名前も特定できます",
-  "repeatersHeard_identifySend": "要求を送信",
-  "repeatersHeard_identifySent": "要求を送信しました。応答が届くまで数秒かかることがあります。",
-  "repeatersHeard_sortPackets": "パケット",
-  "repeatersHeard_sortLastHeard": "最終受信",
-  "repeatersHeard_shareBelow": "<{percent}",
   "imageSend_lossyNote": "約 {bytes} バイトに圧縮されます。受信側のモデルが復元するため、細部は異なります。",
   "@imageSend_lossyNote": {
     "placeholders": {
@@ -3261,8 +3242,8 @@
     }
   },
   "receivedImage_packetInfo": "パケット情報",
-  "receivedImage_parityRecovered": "1 つのパケットを回復パケットから再構築しました。",
-  "receivedImage_decodeTime": "{ms} ミリ秒で再構築",
+  "receivedImage_parityRecovered": "復元パケットからパケットを1つ復元しました。",
+  "receivedImage_decodeTime": "{ms} ミリ秒で復元",
   "@receivedImage_decodeTime": {
     "placeholders": {
       "ms": {
@@ -4108,7 +4089,6 @@
   "manualTrace_errorMixedWidths": "すべてのハッシュは同じ長さにしてください",
   "manualTrace_errorUnsupportedWidth": "ハッシュは1、2、3バイト(16進数で2、4、6文字)にしてください",
   "manualTrace_errorTooManyHops": "経路が長すぎます(最大 {max} バイト)",
-  "manualTrace_errorTraceTooLong": "1回のリクエストでトレースできるホップ数を超えています。ホップを減らすか、「入力どおり」を選んでください。",
   "@manualTrace_errorTooManyHops": {
     "placeholders": {
       "max": {
@@ -4116,6 +4096,7 @@
       }
     }
   },
+  "manualTrace_errorTraceTooLong": "1回のリクエストでトレースできるホップ数を超えています。ホップを減らすか、「入力どおり」を選んでください。",
   "chatSearch_jumpFailed": "チャット内でそのメッセージが見つかりませんでした",
   "chat_clearSelection": "選択を解除",
   "chat_deleteSelectedConfirm": "{count, plural, other{この端末からメッセージ {count} 件を削除しますか？}}",
@@ -4219,7 +4200,7 @@
   "backupRestore_confirmRestoreTitle": "選択した項目を復元しますか？",
   "backupRestore_confirmRestoreMessage": "選択した項目で、アプリと無線機の現在の内容が置き換えられます。この操作は元に戻せません。",
   "appSettings_languagePtPt": "ポルトガル語（ポルトガル）",
-  "receivedImage_syntheticBadge": "AI再構築",
+  "receivedImage_syntheticBadge": "AIで復元",
   "appBar_offlineSubtitle": "オフライン · {name}",
   "appBar_offline": "オフライン",
   "appBar_reconnecting": "再接続中…",
@@ -4632,7 +4613,7 @@
   "mcoimg_sendTitle": "MCOimg を送信",
   "mcoimg_formatLabel": "MCOimg {version}",
   "mcoimg_bytesUsed": "{bytes} / {budget} バイト",
-  "mcoimg_airtime": "放送時間",
+  "mcoimg_airtime": "送信時間",
   "mcoimg_airtimeUnknown": "不明",
   "mcoimg_conversionWarning": "この形式では絵が変換されます。色や編集の可否が変わることがあります。",
   "mcoimg_doesNotFit": "収まりません",
@@ -4656,7 +4637,7 @@
   "mcoimg_toolEllipse": "楕円",
   "mcoimg_redo": "やり直し",
   "mcoimg_bytesOver": "{bytes} バイト超過",
-  "mcoimg_airtimeOnePacket": "推定放送時間（1パケット、この無線機）",
+  "mcoimg_airtimeOnePacket": "推定送信時間（1パケット、この無線機）",
   "mcoimg_encoding": "エンコード中…",
   "mcoimg_compressingFurther": "より小さいエンコードを探しています。今すぐ送信することもできます。",
   "mcoimg_senderNameUnknown": "無線機の名前が分かると送信できます。",
@@ -4813,6 +4794,154 @@
   "chess_moveConfirmTitle": "この手を指しますか？",
   "chess_moveConfirmBody": "{move} を指してよろしいですか？",
   "chess_moveConfirmPlay": "指す",
+  "telemetryProfile_title": "テレメトリーのラベル",
+  "telemetryProfile_activeLabel": "ラベル: {name}",
+  "telemetryProfile_firmware": "ファームウェア: {version}",
+  "telemetryProfile_firmwareUnknown": "ファームウェアはまだ読み取られていません。管理者ログイン後に読み取ります。",
+  "telemetryProfile_automatic": "自動",
+  "telemetryProfile_automaticMatched": "このファームウェアに一致: {name}",
+  "telemetryProfile_automaticNoMatch": "このファームウェアに一致するプロファイルはありません",
+  "telemetryProfile_none": "なし",
+  "telemetryProfile_noneSubtitle": "通常のチャンネルラベル",
+  "telemetryProfile_empty": "ラベルのプロファイルはまだありません。ファイルを開くか JSON を貼り付けてください",
+  "telemetryProfile_importFile": "ファイルを開く",
+  "telemetryProfile_importFailed": "読み込めませんでした: {error}",
+  "telemetryProfile_exportFile": "ファイルを保存",
+  "telemetryProfile_saved": "{file} を保存しました",
+  "telemetryProfile_saveFailed": "保存できませんでした: {error}",
+  "telemetryProfile_import": "JSON を貼り付け",
+  "telemetryProfile_importHint": "テレメトリーのラベルプロファイル (JSON) を貼り付けてください",
+  "telemetryProfile_imported": "{name} を読み込みました",
+  "telemetryProfile_export": "JSON をコピー",
+  "telemetryProfile_exported": "{name} を JSON としてコピーしました",
+  "telemetryProfile_importedTag": "読み込み済み",
+  "telemetryProfile_remove": "読み込んだプロファイルを削除",
+  "telemetry_powerReportedDiffers": "{power}（センサーの送信値 {reported} W）",
+  "messageFilter_futureTimestamps": "未来の日時のメッセージ",
+  "messageFilter_futureTimestampsSubtitle": "5分以上先の時刻で送られたものです。無線機の時計がずれている人も非表示になります。",
+  "messageFilter_reasonFutureTimestamp": "非表示: 未来の時刻で送信されました",
+  "repeater_regionsChildOf": "{parent} の下位リージョン",
+  "repeater_regionsHasChildren": "下位リージョンがあります。先にそれらを削除してください",
+  "repeater_regionsParent": "親リージョン",
+  "repeater_regionsParentHelper": "省略可。新しいリージョンを既存のリージョンの下に置きます",
+  "repeaterInfo_basedOn": "MeshCore {version} がベース",
+  "repeaterInfo_buildId": "ビルド {id}",
+  "companionCli_title": "コンパニオン CLI",
+  "companionCli_noReply": "応答がありません。",
+  "companionCli_requiresFirmware": "ファームウェア v1.18+ (ver code 14+) が必要です",
+  "settings_companionCliSubtitle": "このコンパニオン無線機でコマンドを実行します",
+  "settings_contactsAndPrivacy": "連絡先とプライバシー",
+  "appSettings_chatTextSize": "チャットの文字サイズ: {percent}%",
+  "appSettings_chatTextSizeSubtitle": "チャット画面で2本指でピンチしても変えられます",
+  "appSettings_chatTextSizeSample": "メッセージはこのように表示されます。",
+  "appSettings_chatTextSizeReset": "標準のサイズに戻す",
+  "chat_messagePrivately": "個別にメッセージ",
+  "chat_senderNotHeard": "{name} のアドバートをまだ受信していないため、個別メッセージを送れません。",
+  "chat_addSenderTitle": "連絡先に追加しますか？",
+  "chat_addSenderToMessage": "{name} は連絡先にありません。追加して個別メッセージを送りますか？",
+  "chat_pickSenderTitle": "どの {name} ですか？",
+  "chat_pickSenderSubtitle": "この名前のノードが複数あります",
+  "chat_contactsFullTitle": "連絡先がいっぱいです ({count}/{max})",
+  "chat_contactsFullSubtitle": "{name} と入れ替える連絡先を選んでください",
+  "chat_contactsFullNoRoom": "連絡先がいっぱいで、すべてお気に入りです。先にどれかを削除してください。",
+  "chat_leastRecentlyActive": "最も長く使われていない",
+  "chat_replaceContactTitle": "連絡先を入れ替えますか？",
+  "chat_replaceContactMessage": "無線機の連絡先から {oldName} を削除して {newName} を追加しますか？{oldName} とのチャット履歴は残ります。",
+  "chat_replaceContactConfirm": "入れ替える",
+  "shareChannel_title": "チャンネルを共有",
+  "shareChannel_scanHint": "このコードをスキャンしてチャンネルに参加",
+  "shareChannel_warning": "このコードを持つ人は誰でもこのチャンネルを読み書きできます。信頼できる人にだけ共有してください。",
+  "shareChannel_copyLink": "リンクをコピー",
+  "shareChannel_linkCopied": "チャンネルのリンクをコピーしました",
+  "shareChannel_shareFailed": "チャンネルを共有できませんでした",
+  "channelSender_options": "{name} の操作",
+  "scanner_noRadiosTitle": "無線機が見つかりません",
+  "scanner_checkRadioOn": "無線機の電源は入っていて、近くにありますか？",
+  "scanner_checkNotInUse": "別の電話やアプリに接続されていませんか？先にそちらで切断してください。",
+  "scanner_checkBluetoothAllowed": "Bluetooth はオンで、このアプリの使用は許可されていますか？",
+  "scanner_scanFailedTitle": "スキャンできませんでした",
+  "scanner_scanFailedMessage": "Bluetooth をいったんオフにしてからオンにし、「スキャン」をタップしてください。",
+  "scanner_locationOffMessage": "このバージョンの Android では、Bluetooth デバイスを見つけるために位置情報が必要です。位置情報をオンにしてから、「スキャン」をタップしてください。",
+  "scanner_notAllowedTitle": "このアプリは Bluetooth の使用を許可されていません",
+  "scanner_notAllowedMessage": "端末の設定を開き、このアプリに Bluetooth を許可してから、もう一度「スキャン」をタップしてください。",
+  "scanner_notAllowedAndroidMessage": "Android の設定を開き、「アプリ」→このアプリ→「権限」の順に進みます。「付近のデバイス」を許可し（Android 11 以前は「位置情報」を許可）、もう一度「スキャン」をタップしてください。",
+  "login_passwordRejected": "パスワードが受け付けられませんでした。確認してもう一度お試しください。",
+  "login_noAnswer": "応答がありません。電源が切れているか圏外、またはパスワードが違う可能性があります（違うと応答がないことがよくあります）。パスワードを確認するか、ここで経路設定を変えてもう一度お試しください。",
+  "login_notSent": "ログインを送信できませんでした。無線機が接続されたままか確認して、もう一度お試しください。",
+  "login_usingSavedPassword": "保存したパスワードでログインしています…",
+  "snrIndicator_about": "このアイコンは、無線機が近くのリピータをどれだけよく受信できるかを示します。バーが多いほど信号が強いです。",
+  "snrIndicator_noneHeard": "無線機はまだリピータを直接受信していません。受信すると、ここに信号が表示され、タップして一覧を見られます。",
+  "contacts_showOnMap": "地図で表示",
+  "contacts_myCode": "自分のコード",
+  "nav_chats": "チャット",
+  "chats_search": "チャットとメッセージを検索",
+  "chats_filterPeople": "個人",
+  "chats_noUnread": "未読はありません",
+  "chats_noPeople": "個人とのメッセージはまだありません",
+  "chats_noPeopleHint": "連絡先を選んでメッセージを送ってください。会話はここに表示されます。",
+  "chats_empty": "チャットはまだありません",
+  "chats_emptyHint": "「+」をタップしてメッセージを送るか、チャンネルを追加してください。会話はここに表示されます。",
+  "chats_new": "新しいチャット・チャンネル",
+  "chats_messageContact": "連絡先にメッセージ",
+  "chats_noContactsHint": "先に連絡先を追加すると、メッセージを送れます。",
+  "chats_manageChannels": "チャンネル管理",
+  "chats_pin": "上に固定",
+  "chats_unpin": "固定を解除",
+  "chats_pinned": "固定",
+  "chats_markAllReadConfirm": "すべてのチャットとチャンネルを既読にしますか？元に戻せません。",
+  "chats_previewFrom": "{name}: {message}",
+  "chats_messages": "メッセージ",
+  "chats_nothingFound": "見つかりません",
+  "chats_showAll": "すべて表示 ({count})",
+  "chats_moreMatches": "最新の {count} 件を表示しています。さらに入力して絞り込んでください。",
+  "radioStats_dotHint": "上部バーの点は、無線機が送受信している間、点滅します。",
+  "pathTrace_notAvailableHint": "経路上のノードが通信圏外か、電源が切れている可能性があります。",
+  "settingsSearch_hint": "設定を検索",
+  "settingsSearch_noResults": "一致する設定はありません",
+  "settingsSearch_wordsNodeName": "自分の名前, ユーザー名, ニックネーム, 名前変更, 表示名",
+  "settingsSearch_wordsRadio": "LoRa, 周波数, 通信距離, プリセット, 電波",
+  "settingsSearch_wordsTxPower": "送信出力, 電波の強さ, 通信距離, 送信強度",
+  "settingsSearch_wordsLocation": "現在地, GPS, 座標, 自分の居場所, ロケーション",
+  "settingsSearch_wordsShareLocation": "現在地を共有, 位置を隠す, 居場所, 追跡, GPS",
+  "settingsSearch_wordsTelemetry": "センサー, 温度, 気温, 電池, バッテリー",
+  "settingsSearch_wordsAutoAdd": "友達追加, 新しい連絡先, 自動登録, 人を追加",
+  "settingsSearch_wordsTheme": "ダークモード, 夜間モード, ライトモード, 外観, 見た目",
+  "settingsSearch_wordsColorTheme": "色, 配色, スタイル, 背景, デザイン",
+  "settingsSearch_wordsTextSize": "フォントサイズ, 文字を大きく, 大きい文字, 拡大, ズーム",
+  "settingsSearch_wordsLanguage": "言語変更, 日本語, 英語, 切り替え",
+  "settingsSearch_wordsNotifications": "お知らせ, アラート, 音, サウンド, ミュート, 消音",
+  "settingsSearch_wordsImages": "写真, 画像, 絵, カメラ, フォト",
+  "settingsSearch_wordsBattery": "電池残量, バッテリー残量がおかしい, パーセント, 充電",
+  "settingsSearch_wordsUnits": "キロメートル, マイル, 距離, メートル, フィート",
+  "settingsSearch_wordsOfflineMap": "地図をダウンロード, 地図を保存, ネットなし, 圏外, オフラインマップ",
+  "settingsSearch_wordsMapType": "衛星写真, 航空写真, 地図の種類, 地図のスタイル, 地形図",
+  "settingsSearch_wordsFilter": "スパム, ブロック, 非表示, 迷惑メッセージ, NGワード",
+  "settingsSearch_wordsTranslation": "訳す, 通訳, 外国語, 英語を日本語に",
+  "settingsSearch_wordsBackup": "データ保存, 引き継ぎ, 機種変更, インポート, エクスポート, 移行",
+  "settingsSearch_wordsReboot": "再起動, リセット, フリーズ, 反応しない, 固まった",
+  "settingsSearch_wordsDelete": "消去, 消す, クリア, 初期化, リセット",
+  "settingsSearch_wordsClock": "時計, 時間がずれている, 日付, 時間合わせ",
+  "settingsSearch_wordsLogs": "不具合の報告, トラブル, 診断, エラー, バグ",
+  "settingsSearch_wordsAbout": "バージョン, ライセンス, ヘルプ, 情報",
+  "radioStats_noRepeaters": "直近30分間はなし",
+  "radioStats_packetCount": "{count, plural, other{{count}パケット}}",
+  "repeatersHeard_title": "受信したリピータ",
+  "repeatersHeard_info": "直近30分間にラジオが受信したリピータ（アドバート、フラッドパケット、スキャン応答）",
+  "repeatersHeard_listTitle": "リピータ（{count}）",
+  "repeatersHeard_sortButton": "並び替え: {order}",
+  "repeatersHeard_countOfTotal": "{count} / {total}",
+  "repeatersHeard_countOfTotalLabel": "{total, plural, other{{total}パケット中{count}}}",
+  "repeatersHeard_twoNames": "{first} または {second}",
+  "repeatersHeard_moreNames": "{count, plural, other{{first} または他{count}件}}",
+  "repeatersHeard_chooserTitle": "どれですか?",
+  "repeatersHeard_chooserInfo": "これらの連絡先は ID {id} を共有しているため、ラジオがどれを受信したかアプリでは判別できません",
+  "repeatersHeard_identifyTitle": "リピータを識別",
+  "repeatersHeard_identifyDescription": "範囲内のリピータに名乗るよう要求します。静かなリピータも一覧に表示され、共有 ID の名前も特定できます",
+  "repeatersHeard_identifySend": "要求を送信",
+  "repeatersHeard_identifySent": "要求を送信しました。応答が届くまで数秒かかることがあります。",
+  "repeatersHeard_sortPackets": "パケット",
+  "repeatersHeard_sortLastHeard": "最終受信",
+  "repeatersHeard_shareBelow": "<{percent}",
   "packetsHeard_title": "受信パケット",
   "packetsHeard_description": "新しい順。アプリは最新{count}件を保持します",
   "packetsHeard_empty": "ラジオが受信したパケットがここに表示されます",

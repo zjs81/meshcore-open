@@ -1025,7 +1025,6 @@
   "repeater_received": "Mottaget",
   "repeater_duplicates": "Dubbletter",
   "repeater_daysHoursMinsSecs": "{days} dagar {hours} timmar {minutes} minuter {seconds} sekunder",
-  "repeater_hoursMinsSecs": "{hours} timmar {minutes} minuter {seconds} sekunder",
   "@repeater_daysHoursMinsSecs": {
     "placeholders": {
       "days": {
@@ -1042,6 +1041,7 @@
       }
     }
   },
+  "repeater_hoursMinsSecs": "{hours} timmar {minutes} minuter {seconds} sekunder",
   "repeater_packetTxTotal": "Totalt: {total}, Flood: {flood}, Direkt: {direct}",
   "@repeater_packetTxTotal": {
     "placeholders": {
@@ -1464,6 +1464,13 @@
   "channelPath_timeLabel": "Tid",
   "channelPath_repeatsLabel": "Upprepa",
   "channelPath_pathLabel": "Rutt {index}",
+  "@channelPath_pathLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "channelPath_observedLabel": "Observerat",
   "channelPath_observedPathTitle": "Observerad rutt {index} • {hops}",
   "@channelPath_observedPathTitle": {
@@ -1531,13 +1538,6 @@
       }
     }
   },
-  "@channelPath_pathLabel": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
   "channelPath_pathLabelTitle": "Rutt",
   "channelPath_observedPathHeader": "Observerad rutt",
   "channelPath_selectedPathLabel": "{label} • {prefixes}",
@@ -1565,6 +1565,11 @@
   "listFilter_roomServers": "Rumsservrar",
   "listFilter_unreadOnly": "Endast oinlästa",
   "listFilter_newGroup": "Ny grupp",
+  "repeater_neighbors": "Grannar",
+  "repeater_neighborsSubtitle": "Visa nollhoppsgrannar.",
+  "neighbors_receivedData": "Mottagna grannars data",
+  "neighbors_requestTimedOut": "Tidsgränsen för grannförfrågan överskreds.",
+  "neighbors_errorLoading": "Fel vid inläsning av grannar: {error}",
   "@neighbors_errorLoading": {
     "placeholders": {
       "error": {
@@ -1572,11 +1577,6 @@
       }
     }
   },
-  "repeater_neighbors": "Grannar",
-  "repeater_neighborsSubtitle": "Visa nollhoppsgrannar.",
-  "neighbors_receivedData": "Mottagna grannars data",
-  "neighbors_requestTimedOut": "Tidsgränsen för grannförfrågan överskreds.",
-  "neighbors_errorLoading": "Fel vid inläsning av grannar: {error}",
   "neighbors_repeatersNeighbors": "Repeatergrannar",
   "neighbors_noData": "Inga grannuppgifter finns tillgängliga.",
   "channels_createPrivateChannel": "Skapa en privat kanal",
@@ -1591,13 +1591,7 @@
   "channels_scanQrCodeComingSoon": "Kommer snart",
   "channels_enterHashtag": "Ange hashtag",
   "channels_hashtagHint": "t.ex. #team",
-  "@neighbors_unknownContact": {
-    "placeholders": {
-      "pubkey": {
-        "type": "String"
-      }
-    }
-  },
+  "neighbors_heardAgo": "Hördes: {time} sedan",
   "@neighbors_heardAgo": {
     "placeholders": {
       "time": {
@@ -1605,8 +1599,14 @@
       }
     }
   },
-  "neighbors_heardAgo": "Hördes: {time} sedan",
   "neighbors_unknownContact": "Okänd {pubkey}",
+  "@neighbors_unknownContact": {
+    "placeholders": {
+      "pubkey": {
+        "type": "String"
+      }
+    }
+  },
   "settings_locationGPSEnable": "Aktivera GPS",
   "settings_locationGPSEnableSubtitle": "Håller platsen uppdaterad från radions GPS.",
   "settings_locationIntervalSec": "Uppdateringsintervall (sekunder)",
@@ -1614,62 +1614,6 @@
   "settings_locationIntervalInvalid": "Intervalet måste vara minst 60 sekunder och mindre än 86400 sekunder.",
   "contacts_manageRoom": "Hantera rumsserver",
   "room_management": "Rumsserverhantering",
-  "@community_joinConfirmation": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_created": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_joined": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_qrInstructions": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_alreadyMemberMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_deleteConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_deleted": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_forCommunity": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "community_create": "Skapa Gemenskap",
   "community_createDesc": "Skapa en ny gemenskap och dela via QR-kod.",
   "common_ok": "OK",
@@ -1677,6 +1621,13 @@
   "community_join": "Gå med",
   "community_joinTitle": "Gå med i gemenskapen",
   "community_joinConfirmation": "Vill du gå med i communityn \"{name}\"?",
+  "@community_joinConfirmation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_scanQr": "Skanna Gemenskapens QR",
   "community_scanInstructions": "Rikta kameran mot en QR-kod i communityn",
   "community_showQr": "Visa QR-kod",
@@ -1684,14 +1635,42 @@
   "community_name": "Gemenskapens namn",
   "community_enterName": "Ange communityns namn",
   "community_created": "Community \"{name}\" har skapats",
+  "@community_created": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_joined": "Medlem i communityn \"{name}\"",
+  "@community_joined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_qrTitle": "Dela Gemenskap",
   "community_qrInstructions": "Skanna denna QR-kod för att gå med i \"{name}\"",
+  "@community_qrInstructions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_hashtagPrivacyHint": "Community-hashtagkanaler kan endast nås av medlemmar i communityn",
   "community_hashtagChannel": "Hashtag för gemenskapen",
   "community_invalidQrCode": "Ogiltig community QR-kod",
   "community_alreadyMember": "Är redan medlem",
   "community_alreadyMemberMessage": "Du är redan medlem av \"{name}\".",
+  "@community_alreadyMemberMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_addPublicChannel": "Lägg till publik communitykanal",
   "community_addPublicChannelHint": "Lägg automatiskt till den publika kanalen för den här communityn",
   "community_noCommunities": "Inga gemenskaper har anslutats ännu",
@@ -1699,6 +1678,13 @@
   "community_manageCommunities": "Hantera Gemenskaper",
   "community_delete": "Lämna Gemenskap",
   "community_deleteConfirm": "Lämna \"{name}\"?",
+  "@community_deleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_deleteChannelsWarning": "Detta kommer också att radera {count} kanal/kanaler och deras meddelanden.",
   "@community_deleteChannelsWarning": {
     "placeholders": {
@@ -1708,6 +1694,13 @@
     }
   },
   "community_deleted": "Lämnade community \"{name}\"",
+  "@community_deleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_addHashtagChannel": "Lägg till Gemenskapens Hashtag",
   "community_addHashtagChannelDesc": "Lägg till en hashtag-kanal för denna community",
   "community_selectCommunity": "Välj Gemenskap",
@@ -1715,7 +1708,16 @@
   "community_regularHashtagDesc": "Offentlig hashtag (alla kan gå med)",
   "community_communityHashtagDesc": "Endast för medlemmar",
   "community_forCommunity": "För {name}",
+  "@community_forCommunity": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_communityHashtag": "Gemenskaps-hashtag",
+  "community_regenerate": "Regenerera",
+  "community_regenerateSecretConfirm": "Regenerera den hemliga nyckeln för \"{name}\"? Alla medlemmar måste scanna den nya QR-koden för att fortsätta kommunicera.",
   "@community_regenerateSecretConfirm": {
     "placeholders": {
       "name": {
@@ -1723,6 +1725,7 @@
       }
     }
   },
+  "community_secretRegenerated": "Hemligheten har genererats om för “{name}”",
   "@community_secretRegenerated": {
     "placeholders": {
       "name": {
@@ -1730,13 +1733,8 @@
       }
     }
   },
-  "@community_secretUpdated": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "community_regenerateSecret": "Regenerera hemlig kod",
+  "community_scanToUpdateSecret": "Skanna den nya QR-koden för att uppdatera hemligheten för \"{name}\"",
   "@community_scanToUpdateSecret": {
     "placeholders": {
       "name": {
@@ -1744,20 +1742,15 @@
       }
     }
   },
-  "community_regenerate": "Regenerera",
-  "community_regenerateSecretConfirm": "Regenerera den hemliga nyckeln för \"{name}\"? Alla medlemmar måste scanna den nya QR-koden för att fortsätta kommunicera.",
-  "community_secretRegenerated": "Hemligheten har genererats om för “{name}”",
-  "community_regenerateSecret": "Regenerera hemlig kod",
-  "community_scanToUpdateSecret": "Skanna den nya QR-koden för att uppdatera hemligheten för \"{name}\"",
   "community_secretUpdated": "Hemlighet uppdaterad för \"{name}\"",
-  "community_updateSecret": "Uppdatera hemlighet",
-  "@contacts_pathTraceTo": {
+  "@community_secretUpdated": {
     "placeholders": {
       "name": {
         "type": "String"
       }
     }
   },
+  "community_updateSecret": "Uppdatera hemlighet",
   "pathTrace_you": "Du",
   "pathTrace_failed": "Ruttspårningen misslyckades.",
   "pathTrace_notAvailable": "Ruttspårning är inte tillgänglig.",
@@ -1770,6 +1763,13 @@
   "contacts_roomPing": "Pinga rumsserver",
   "contacts_chatTraceRoute": "Spåra rutt",
   "contacts_pathTraceTo": "Spåra rutt till {name}",
+  "@contacts_pathTraceTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_clipboardEmpty": "Urklipp är tomt.",
   "contacts_clipboardReadFailed": "Kunde inte läsa Urklipp. Tillåt åtkomst till Urklipp i webbläsaren och försök igen.",
   "appSettings_languageRu": "Ryska",
@@ -1976,26 +1976,9 @@
   "listFilter_removeFromFavorites": "Ta bort från favoriter",
   "listFilter_addToFavorites": "Lägg till i favoriter",
   "listFilter_favorites": "Favoriter",
-  "@contacts_searchFavorites": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
-  "@contacts_searchUsers": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
+  "contacts_unread": "Oläst",
+  "contacts_searchContactsNoNumber": "Sök kontakter...",
+  "contacts_searchRepeaters": "Sök {number}{str} repeaters…",
   "@contacts_searchRepeaters": {
     "placeholders": {
       "number": {
@@ -2006,6 +1989,29 @@
       }
     }
   },
+  "contacts_searchFavorites": "Sök {number}{str} Favoriter...",
+  "@contacts_searchFavorites": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts_searchUsers": "Sök {number}{str} användare...",
+  "@contacts_searchUsers": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts_searchRoomServers": "Sök {number}{str} rumsservrar…",
   "@contacts_searchRoomServers": {
     "placeholders": {
       "number": {
@@ -2016,12 +2022,6 @@
       }
     }
   },
-  "contacts_unread": "Oläst",
-  "contacts_searchContactsNoNumber": "Sök kontakter...",
-  "contacts_searchRepeaters": "Sök {number}{str} repeaters…",
-  "contacts_searchFavorites": "Sök {number}{str} Favoriter...",
-  "contacts_searchUsers": "Sök {number}{str} användare...",
-  "contacts_searchRoomServers": "Sök {number}{str} rumsservrar…",
   "settings_contactSettingsSubtitle": "Inställningar för hur kontakter läggs till",
   "settings_contactSettings": "Kontaktinställningar",
   "contactsSettings_autoAddTitle": "Lägg till kontakter automatiskt",
@@ -2084,6 +2084,13 @@
   "contactsSettings_hopLimitSubtitle": "Radion lägger bara till kontakter automatiskt om de har färre hopp än detta värde. Alla sparas ändå i Upptäckta kontakter.",
   "contactsSettings_evictDiscoveredContactsTitle": "Begränsa upptäckta kontakter",
   "contactsSettings_evictDiscoveredContactsSubtitle": "Appen begränsar listan ”Upptäckta kontakter” till {limit} poster. När gränsen nås tas äldre kontakter bort. Stäng av för att ta bort gränsen.",
+  "@contactsSettings_evictDiscoveredContactsSubtitle": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
   "common_deleteAll": "Ta bort alla",
   "discoveredContacts_deleteContactAllContent": "Är du säker på att du vill ta bort alla upptäckta kontakter?",
   "discoveredContacts_deleteContactAll": "Ta bort alla upptäckta kontakter",
@@ -2108,6 +2115,7 @@
   "usbErrorNoDeviceSelected": "Ingen USB-enhet valdes.",
   "usbErrorPortClosed": "USB-anslutningen är inte aktiv.",
   "usbFallbackDeviceName": "Web Serial-enhet",
+  "usbConnectionFailed": "Fel vid USB-anslutning: {error}",
   "@usbConnectionFailed": {
     "placeholders": {
       "error": {
@@ -2115,16 +2123,8 @@
       }
     }
   },
-  "usbConnectionFailed": "Fel vid USB-anslutning: {error}",
   "usbStatus_searching": "Söker efter USB-enheter...",
   "usbErrorConnectTimedOut": "Anslutningen tog för lång tid. Kontrollera att enheten har USB Companion-firmware.",
-  "@tcpConnectionFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "tcpHostHint": "192.168.40.10",
   "tcpHostLabel": "IP-adress",
   "connectionChoiceTcpLabel": "TCP",
@@ -2135,18 +2135,15 @@
   "tcpErrorUnsupported": "TCP-transport fungerar inte på denna plattform.",
   "tcpErrorTimedOut": "Tidsgränsen för TCP-anslutningen överskreds.",
   "tcpConnectionFailed": "Fel vid TCP-anslutning: {error}",
-  "map_showDiscoveryContacts": "Visa Discovery-kontakter",
-  "map_setAsMyLocation": "Ange som min plats",
-  "@path_routeWeight": {
+  "@tcpConnectionFailed": {
     "placeholders": {
-      "weight": {
-        "type": "String"
-      },
-      "max": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "map_showDiscoveryContacts": "Visa Discovery-kontakter",
+  "map_setAsMyLocation": "Ange som min plats",
   "settings_privacy": "Inställningar för sekretess",
   "settings_allowAll": "Tillåt alla",
   "settings_privacySubtitle": "Kontrollera vilken information som delas",
@@ -2172,52 +2169,20 @@
   "appSettings_maxMessageRetries": "Maximalt antal försök",
   "appSettings_maxMessageRetriesSubtitle": "Antal försök att skicka om ett meddelande innan det markeras som misslyckat.",
   "path_routeWeight": "{weight}/{max}",
-  "settings_telemetryModeUpdated": "Telemetri-läge uppdaterat",
-  "settings_multiAck": "Flera bekräftelser",
-  "map_showOverlaps": "Repeater-nyckelöverlappningar",
-  "map_runTraceWithReturnPath": "Återvänd längs samma rutt.",
-  "@radioStats_noiseFloor": {
+  "@path_routeWeight": {
     "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
+      "weight": {
+        "type": "String"
+      },
+      "max": {
         "type": "String"
       }
     }
   },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_stripNoise": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
+  "settings_telemetryModeUpdated": "Telemetri-läge uppdaterat",
+  "settings_multiAck": "Flera bekräftelser",
+  "map_showOverlaps": "Repeater-nyckelöverlappningar",
+  "map_runTraceWithReturnPath": "Återvänd längs samma rutt.",
   "appSettings_jumpToOldestUnreadSubtitle": "När du öppnar en chatt med oinlästa meddelanden, scrolla till det första oinlästa meddelandet istället för det senaste.",
   "appSettings_autoFetchRepeaterSettings": "Hämta repeaterinställningar automatiskt",
   "appSettings_autoFetchRepeaterSettingsSubtitle": "Begär alla inställningar när en repeaters inställningar öppnas. Varje inställning är en separat begäran över LoRa, så det är långsamt och använder sändningstid. När det är av, tryck på Uppdatera alla eller uppdatera enskilda sektioner.",
@@ -2232,22 +2197,57 @@
   "radioStats_firmwareTooOld": "Radiostatistik kräver Companion-firmware v8 eller senare.",
   "radioStats_waiting": "Väntar på data…",
   "radioStats_noiseFloor": "Bakgrundsnivå: {noiseDbm} dBm",
-  "radioStats_lastRssi": "Senaste RSSI-värde: {rssiDbm} dBm",
-  "radioStats_lastSnr": "Senaste SNR: {snr} dB",
-  "radioStats_txAir": "TX-tid (total): {seconds} sekunder",
-  "radioStats_rxAir": "RX-tid (total): {seconds} s",
-  "radioStats_chartCaption": "Brusgolv (dBm) för de senaste mätningarna.",
-  "radioStats_stripNoise": "Bakgrundsnivå: {noiseDbm} dBm",
-  "radioStats_stripWaiting": "Hämtar radiostatistik…",
-  "radioStats_settingsTile": "Radiostatistik",
-  "radioStats_settingsSubtitle": "Brusgolv, RSSI, SNR och sändningstid",
-  "@translation_downloadFailed": {
+  "@radioStats_noiseFloor": {
     "placeholders": {
-      "error": {
+      "noiseDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_lastRssi": "Senaste RSSI-värde: {rssiDbm} dBm",
+  "@radioStats_lastRssi": {
+    "placeholders": {
+      "rssiDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_lastSnr": "Senaste SNR: {snr} dB",
+  "@radioStats_lastSnr": {
+    "placeholders": {
+      "snr": {
         "type": "String"
       }
     }
   },
+  "radioStats_txAir": "TX-tid (total): {seconds} sekunder",
+  "@radioStats_txAir": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_rxAir": "RX-tid (total): {seconds} s",
+  "@radioStats_rxAir": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_chartCaption": "Brusgolv (dBm) för de senaste mätningarna.",
+  "radioStats_stripNoise": "Bakgrundsnivå: {noiseDbm} dBm",
+  "@radioStats_stripNoise": {
+    "placeholders": {
+      "noiseDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_stripWaiting": "Hämtar radiostatistik…",
+  "radioStats_settingsTile": "Radiostatistik",
+  "radioStats_settingsSubtitle": "Brusgolv, RSSI, SNR och sändningstid",
   "translation_enableSubtitle": "Översätt inkommande meddelanden och möjliggör översättning före avsändning.",
   "translation_enableTitle": "Aktivera översättning",
   "translation_title": "Översättning",
@@ -2271,14 +2271,19 @@
   "translation_modelDownloaded": "Översättningsmodellen har laddats ner.",
   "translation_downloadStopped": "Nedladdningen avbruten.",
   "translation_downloadFailed": "Nedladdning misslyckades: {error}",
-  "translation_enterUrlFirst": "Ange först en URL för en specifik modell.",
-  "@scanner_linuxPairingPinPrompt": {
+  "@translation_downloadFailed": {
     "placeholders": {
-      "deviceName": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "translation_enterUrlFirst": "Ange först en URL för en specifik modell.",
+  "translation_composerDisabledHint": "Skicka meddelanden på det ursprungliga, stavade språket.",
+  "translation_translateBeforeSending": "Översätt innan du skickar",
+  "translation_composerEnabledHint": "Meddelandena kommer att översättas innan de skickas.",
+  "translation_messageTranslation": "Meddelandets översättning",
+  "translation_translateTo": "Översätt till {language}",
   "@translation_translateTo": {
     "placeholders": {
       "language": {
@@ -2286,16 +2291,18 @@
       }
     }
   },
-  "translation_composerDisabledHint": "Skicka meddelanden på det ursprungliga, stavade språket.",
-  "translation_translateBeforeSending": "Översätt innan du skickar",
-  "translation_composerEnabledHint": "Meddelandena kommer att översättas innan de skickas.",
-  "translation_messageTranslation": "Meddelandets översättning",
-  "translation_translateTo": "Översätt till {language}",
   "translation_translationOptions": "Översättningsalternativ",
   "translation_systemLanguage": "Språk för systemet",
   "scanner_linuxPairingShowPin": "Visa PIN",
   "scanner_linuxPairingPinTitle": "Bluetooth‑parnings‑PIN",
   "scanner_linuxPairingPinPrompt": "Ange PIN för {deviceName} (lämna tomt om ingen).",
+  "@scanner_linuxPairingPinPrompt": {
+    "placeholders": {
+      "deviceName": {
+        "type": "String"
+      }
+    }
+  },
   "scanner_linuxPairingHidePin": "Dölj PIN",
   "repeater_cliQuickDiscovery": "Upptäck grannar",
   "repeater_cliQuickClockSync": "Synkronisera klocka",
@@ -2417,6 +2424,7 @@
   "channels_via": "via {path}",
   "chat_score": "Poäng",
   "map_sharedAt": "Delad",
+  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
   "@losBlockedSpotChip": {
     "placeholders": {
       "distance": {
@@ -2433,6 +2441,10 @@
       }
     }
   },
+  "losBlockedSpotsTitle": "Blockerade punkter",
+  "losSelectedObstructionTitle": "Valt hinder",
+  "losBlockedSpotsHint": "Klicka på en markerad plats för att framhäva den på kartan.",
+  "losSelectedObstructionDetails": "Blockerad av {obstruction} {heightUnit}, {distanceFromA} från A och {distanceFromB} från B ({distanceUnit}).",
   "@losSelectedObstructionDetails": {
     "placeholders": {
       "obstruction": {
@@ -2452,54 +2464,11 @@
       }
     }
   },
-  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
-  "losBlockedSpotsTitle": "Blockerade punkter",
-  "losSelectedObstructionTitle": "Valt hinder",
-  "losBlockedSpotsHint": "Klicka på en markerad plats för att framhäva den på kartan.",
-  "losSelectedObstructionDetails": "Blockerad av {obstruction} {heightUnit}, {distanceFromA} från A och {distanceFromB} från B ({distanceUnit}).",
   "chat_markAsUnread": "Markera som oläst",
   "settings_companionDebugLog": "Companion-felsökningslogg",
   "chat_newMessages": "Nya meddelanden",
   "settings_companionDebugLogSubtitle": "BLE/TCP/USB-kommandon, svar och rådata",
   "repeater_chanUtil": "Användning av kanal",
-  "@routing_lastWorked": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "@routing_deliveryCounts": {
-    "placeholders": {
-      "successes": {
-        "type": "int"
-      },
-      "failures": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_hopCounter": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_invalidTokens": {
-    "placeholders": {
-      "tokens": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_communityShortId": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "messageStatus_sent": "Skickat",
   "messageStatus_delivered": "Levererat",
   "common_undo": "Ångra",
@@ -2532,10 +2501,24 @@
   "routing_qualityFlood": "Hörd via flood",
   "routing_qualityUntested": "Ej testat",
   "routing_lastWorked": "fungerade {when}",
+  "@routing_lastWorked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "routing_neverWorked": "aldrig bekräftat",
   "routing_floodDelivery": "Flood-leverans",
   "pathEditor_title": "Skapa rutt",
   "pathEditor_hopCounter": "{count} av 64 hopp",
+  "@pathEditor_hopCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_noHops": "Inga hopp ännu. Tryck på repeaters nedan för att lägga till dem i ordning, eller spara utan hopp för att skicka direkt.",
   "pathEditor_addHops": "Lägg till hopp i ordning",
   "pathEditor_searchRepeaters": "Sök repeaters",
@@ -2543,72 +2526,41 @@
   "pathEditor_hexLabel": "Hex-prefikser",
   "pathEditor_hexHelper": "{count} hextecken per hopp, separerade med kommatecken",
   "pathEditor_invalidTokens": "Ogiltigt: {tokens}",
+  "@pathEditor_invalidTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "pathEditor_tooManyHops": "Maximalt 64 hopp",
   "pathEditor_usePath": "Använd den här rutten",
   "pathEditor_removeHop": "Ta bort hopp",
   "pathEditor_unknownHop": "Okänd repeater",
   "map_zoomIn": "Zooma in",
   "routing_deliveryCounts": "{successes} levererade, {failures} misslyckade",
+  "@routing_deliveryCounts": {
+    "placeholders": {
+      "successes": {
+        "type": "int"
+      },
+      "failures": {
+        "type": "int"
+      }
+    }
+  },
   "map_zoomOut": "Zooma ut",
   "map_centerMap": "Centrera kartan",
   "channels_communityShortId": "ID: {id}...",
+  "@channels_communityShortId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "pathTrace_legendGpsConfirmed": "GPS-verifierat",
   "pathTrace_legendInferred": "Antagen position",
-  "@pathMap_hopOf": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_observedPaths": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_alternate": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_hopCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_gpsCount": {
-    "placeholders": {
-      "confirmed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_sharedNodeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_partialAnimation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "map_online": "Online",
   "scanner_bluetoothWebUnsupported": "Bluetooth är inte tillgängligt i den här webbläsaren eller på den här enheten. Anslut via USB i stället.",
   "scanner_webNoAnswer": "Inget svar från radion. Kontrollera att den är påslagen, inom räckhåll och inte ansluten till en annan enhet. Om den har parkopplats med den här enheten tidigare, ta bort den i systemets Bluetooth-inställningar och försök igen.",
@@ -2635,14 +2587,59 @@
   "pathMap_animationOn": "Visa paketanimering",
   "pathMap_animationOff": "Dölj paketanimering",
   "pathMap_hopOf": "Hopp {current} av {total}",
+  "@pathMap_hopOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_observedPaths": "Observerade rutter: {count}",
+  "@pathMap_observedPaths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_primary": "Primär",
   "pathMap_alternate": "Alternativ {index}",
+  "@pathMap_alternate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_hopCount": "{count, plural, =1{1 hopp} other{{count} hopp}}",
+  "@pathMap_hopCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_legendShared": "Delat segment",
   "pathMap_legendEstimated": "Uppskattat segment",
   "pathMap_sharedNodeCount": "Används av {count} rutter",
+  "@pathMap_sharedNodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_partialAnimation": "{count, plural, =1{1 hopp saknar position — den visade rutten är ofullständig} other{{count} hopp saknar position — den visade rutten är ofullständig}}",
+  "@pathMap_partialAnimation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_showAllPaths": "Visa allt",
   "pathMap_hidePath": "Dölj rutt",
   "pathMap_showPath": "Visa rutt",
@@ -2652,130 +2649,13 @@
   "pathMap_unfollowPacket": "Lås upp vy från paket",
   "pathMap_followPacket": "Lås vy till paket",
   "pathMap_gpsCount": "{confirmed}/{total} GPS",
-  "@settings_deleteRegionConfirm": {
+  "@pathMap_gpsCount": {
     "placeholders": {
-      "region": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_regionSetTo": {
-    "placeholders": {
-      "region": {
-        "type": "String",
-        "example": "de-mitte"
-      }
-    }
-  },
-  "@chat_imagePickFailed": {
-    "description": "Shown when picking or reading a photo to send fails"
-  },
-  "@repeater_pubKeyPrefixHelper": {
-    "placeholders": {
-      "tries": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_packetsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_range": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_longSendBody": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sentConfirmation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_sendFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sendingProgress": {
-    "placeholders": {
-      "sent": {
+      "confirmed": {
         "type": "int"
       },
       "total": {
         "type": "int"
-      }
-    }
-  },
-  "@receivedImage_senderPrefix": {
-    "placeholders": {
-      "prefix": {
-        "type": "String"
-      }
-    }
-  },
-  "@receivedImage_incoming": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_incomplete": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_awaiting": {
-    "placeholders": {
-      "bytes": {
-        "type": "int"
-      },
-      "packets": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_secondsValue": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_minutesSecondsValue": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      },
-      "seconds": {
-        "type": "String"
       }
     }
   },
@@ -2791,6 +2671,13 @@
   "settings_regionDeleted": "Regionen har tagits bort",
   "settings_deleteRegion": "Radera region",
   "settings_deleteRegionConfirm": "Ta bort “{region}” från regionlistan?",
+  "@settings_deleteRegionConfirm": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "settings_infoFirmware": "Firmware",
   "repeater_pathHashModeOption0": "0 - 1 byte",
   "repeater_pathHashModeOption1": "1 - 2 byte",
@@ -2810,11 +2697,22 @@
   "appSettings_batteryFullReferenceClearTitle": "Rensa referens för full laddning",
   "appSettings_batteryFullReferenceClearConfirm": "Rensa referensen? En ny kan bara tas direkt efter en full laddning.",
   "channels_regionSetTo": "Region: {region}",
+  "@channels_regionSetTo": {
+    "placeholders": {
+      "region": {
+        "type": "String",
+        "example": "de-mitte"
+      }
+    }
+  },
   "channels_regionNotSet": "Region: ingen",
   "channels_regionSelect_Title": "Välj en region",
   "channels_clearRegion": "Rensa region",
-  "chat_sendImageLora": "Skicka bild via MeshCore",
+  "chat_sendImageLora": "Skicka lågupplöst bild via radio",
   "chat_imagePickFailed": "Kunde inte öppna bilden",
+  "@chat_imagePickFailed": {
+    "description": "Shown when picking or reading a photo to send fails"
+  },
   "chat_receivedGif": "Mottagit en GIF",
   "repeater_keySettings": "Ändra identitetsnyckel",
   "repeater_keySettingsSubtitle": "Ändra det publika/privata nyckelparet",
@@ -2826,6 +2724,13 @@
   "repeater_pubKeyHelper": "Det här är den publika nyckeln som hör till den genererade privata nyckeln. Den kan inte anges direkt.",
   "repeater_pubKeyPrefix": "Önskad prefix",
   "repeater_pubKeyPrefixHelper": "Hitta en publik nyckel som börjar med dessa hexsiffror. Förväntat antal försök: {tries}.",
+  "@repeater_pubKeyPrefixHelper": {
+    "placeholders": {
+      "tries": {
+        "type": "int"
+      }
+    }
+  },
   "imageMessages_enableTitle": "Aktivera bildmeddelanden",
   "imageMessages_enableSubtitle": "Skicka bilder över meshnätet. Kräver en engångsnedladdning av bildmodellen.",
   "imageMessages_modelSectionTitle": "Bildmodell",
@@ -2848,16 +2753,40 @@
   "imageSend_airtimeLabel": "Sändningstid",
   "imageSend_sizeLabel": "Nyttolast",
   "imageSend_packetsCount": "{count} {count, plural, =1{paket} other{paket}}",
+  "@imageSend_packetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_range": "{min}–{max}",
+  "@imageSend_range": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_unknownValue": "—",
-  "imageSend_radioUnknownTitle": "Radioindikatorer inte kända",
+  "imageSend_radioUnknownTitle": "Radioinställningarna är okända",
   "imageSend_radioUnknownBody": "Anslut till en enhet så att sändningstiden kan beräknas.",
   "imageSend_longSendTitle": "Lång överföring",
   "imageSend_longSendBody": "Det här kommer att hålla kanalen upptagen i ungefär {duration}.",
+  "@imageSend_longSendBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_floodNote": "Flood-routing: varje repeater inom räckvidd sänder om varje paket, så kanalen hålls upptagen längre än så här.",
   "imageSend_parityTitle": "Lägg till återställningspaket",
   "imageSend_paritySubtitle": "Ett extra paket. Gruppmeddelanden kvitteras inte, så mottagaren kan återskapa bilden om ett enda paket går förlorat.",
-  "imageSend_send": "Sänd",
+  "imageSend_send": "Skicka",
   "imageSend_cancel": "Avbryt",
   "imageSend_encodeFailed": "Denna bild kan inte kodas.",
   "imageSend_codecDownloading": "Bildmodellen laddas fortfarande ned.",
@@ -2865,26 +2794,104 @@
   "imageSend_codecDisabled": "Bildmeddelanden är avstängda i inställningarna.",
   "imageSend_deviceUnsupported": "Den här radion kan inte skicka bildpaket. Anslut en enhet med Companion-firmware 13 eller senare.",
   "imageSend_directMessagesUnsupported": "Bilder skickas som gruppdata och kan därför bara skickas till en kanal — inte som direktmeddelande.",
-  "imageSend_tooLarge": "Bilden kodades till mer paket än meshformaten tillåter.",
+  "imageSend_tooLarge": "Bilden kodades till fler paket än meshformatet tillåter.",
   "imageSend_sentConfirmation": "Bilden skickades som {count} {count, plural, =1{paket} other{paket}}.",
+  "@imageSend_sentConfirmation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_sendFailed": "Bilden kunde inte skickas: {error}",
+  "@imageSend_sendFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_sendingProgress": "Skickar bild — paket {sent} av {total}",
+  "@imageSend_sendingProgress": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_senderPrefix": "Nod {prefix}",
+  "@receivedImage_senderPrefix": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
   "receivedImage_incoming": "{received} av {total} paket",
+  "@receivedImage_incoming": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_queued": "Väntar på avkodning",
   "receivedImage_tapToDecode": "Tryck för att avkoda",
-  "receivedImage_decoding": "Rekonstruktion… om 1 sekund",
+  "receivedImage_decoding": "Rekonstruerar… cirka 1 s",
   "receivedImage_incomplete": "Bilden är ofullständig — {received} av {total} paket kom fram",
+  "@receivedImage_incomplete": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_corrupt": "Bilden kunde inte rekonstrueras",
   "receivedImage_decoderMissing": "Bild mottagen — bildavkodning är avstängd",
-  "receivedImage_evicted": "Bild inte lagrad längre",
+  "receivedImage_evicted": "Bilden lagras inte längre",
   "receivedImage_retry": "Försök igen",
   "receivedImage_decodeAgain": "Avkoda igen",
   "receivedImage_openSettings": "Konfigurera",
   "receivedImage_tapToProcess": "Tryck för att bearbeta",
   "receivedImage_awaiting": "{bytes} byte · {packets} {packets, plural, =1{paket} other{paket}}",
-  "imageSend_secondsValue": "{seconds} sekunder",
+  "@receivedImage_awaiting": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      },
+      "packets": {
+        "type": "int"
+      }
+    }
+  },
+  "imageSend_secondsValue": "{seconds} s",
+  "@imageSend_secondsValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_minutesSecondsValue": "{minutes} min {seconds} s",
+  "@imageSend_minutesSecondsValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "channels_noFreeSlots": "Alla kanalplatser är upptagna",
   "chat_longMessageRetryNote": "Över 158 byte: skickas högst {count} gånger",
   "@chat_longMessageRetryNote": {
@@ -2931,13 +2938,6 @@
     }
   },
   "messageStatus_hopsNotReached": "Skickat, men endast hört tillbaka via {hops} av {required} repeatrar. Det kan ha kommit längre än din radio kan höra.",
-  "@contactsSettings_evictDiscoveredContactsSubtitle": {
-    "placeholders": {
-      "limit": {
-        "type": "int"
-      }
-    }
-  },
   "@messageStatus_hopsNotReached": {
     "placeholders": {
       "hops": {
@@ -3081,136 +3081,6 @@
   "notification_replyAppNotRunning": "MeshCore Open är inte igång. Öppna appen och skicka ditt svar igen.",
   "radioStats_sectionSignal": "Signal",
   "radioStats_sectionAirtime": "Sändningstid",
-  "radioStats_noRepeaters": "Inga de senaste 30 minuterna",
-  "radioStats_packetCount": "{count, plural, =1{1 paket} other{{count} paket}}",
-  "repeatersHeard_title": "Hörda repeatrar",
-  "repeatersHeard_info": "Repeatrar som din radio hört de senaste 30 minuterna (annonser, flood-paket och skanningssvar)",
-  "repeatersHeard_listTitle": "Repeatrar ({count})",
-  "repeatersHeard_sortButton": "Sortera: {order}",
-  "repeatersHeard_countOfTotal": "{count} av {total}",
-  "repeatersHeard_countOfTotalLabel": "{total, plural, =1{{count} av 1 paket} other{{count} av {total} paket}}",
-  "repeatersHeard_twoNames": "{first} eller {second}",
-  "repeatersHeard_moreNames": "{count, plural, other{{first} eller {count} till}}",
-  "repeatersHeard_chooserTitle": "Vilken?",
-  "repeatersHeard_chooserInfo": "Dessa kontakter delar ID {id}, så appen kan inte avgöra vilken din radio hörde",
-  "repeatersHeard_identifyTitle": "Identifiera repeatrar",
-  "repeatersHeard_identifyDescription": "Ber repeatrar inom räckvidd att identifiera sig, så att tysta repeatrar listas och delade ID:n kan få namn",
-  "repeatersHeard_identifySend": "Skicka förfrågan",
-  "repeatersHeard_identifySent": "Förfrågan skickad. Svar kan ta några sekunder att komma fram.",
-  "repeatersHeard_sortPackets": "Paket",
-  "repeatersHeard_sortLastHeard": "Senast hörd",
-  "repeatersHeard_shareBelow": "<{percent}",
-  "packetsHeard_title": "Hörda paket",
-  "packetsHeard_description": "Nyaste först. Appen sparar de senaste {count}",
-  "packetsHeard_empty": "Paket som din radio hör visas här",
-  "packetsHeard_noMatches": "Inga paket matchar filtret",
-  "packetsHeard_newPackets": "{count, plural, =1{1 nytt} other{{count} nya}}",
-  "packetsHeard_showNewPackets": "{count, plural, =1{Visa 1 nytt paket} other{Visa {count} nya paket}}",
-  "packetsHeard_packets": "Paket",
-  "packetsHeard_listTitle": "Paket ({count})",
-  "packetsHeard_listTitleFiltered": "Paket ({shown} av {total})",
-  "packetsHeard_inMinutes": "på {minutes} min",
-  "packetsHeard_inDuration": "på {duration}",
-  "packetsHeard_duplicates": "Dubbletter",
-  "packetsHeard_duplicateShare": "{percent}% av {total}",
-  "packetsHeard_duplicatesHint": "Visa bara paket som hörts mer än en gång",
-  "packetsHeard_averageHops": "Snitt hopp",
-  "packetsHeard_maxHops": "max {count}",
-  "packetsHeard_perMinute": "Per minut",
-  "packetsHeard_average": "snitt",
-  "packetsHeard_types": "Typer",
-  "packetsHeard_tapToFilter": "Tryck för att filtrera",
-  "packetsHeard_typeCode": "{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}",
-  "packetsHeard_typeCodeOther": "T{number}",
-  "packetsHeard_clearFilter": "Rensa filter",
-  "packetsHeard_typeAdvert": "Annons",
-  "packetsHeard_typeChannelMessage": "Kanalmeddelande",
-  "packetsHeard_typeChannelData": "Kanaldata",
-  "packetsHeard_typeDirectMessage": "Direktmeddelande",
-  "packetsHeard_typeAck": "ACK",
-  "packetsHeard_typePath": "Rutt",
-  "packetsHeard_typeTrace": "Spårning",
-  "packetsHeard_typeRequest": "Förfrågan",
-  "packetsHeard_typeResponse": "Svar",
-  "packetsHeard_typeAnonRequest": "Anonym förfrågan",
-  "packetsHeard_typeControl": "Kontroll",
-  "packetsHeard_typeMultipart": "Flerdelad",
-  "packetsHeard_typeRaw": "Rådata",
-  "packetsHeard_typeOther": "Typ {number}",
-  "packetsHeard_typeUnreadable": "Oläsligt",
-  "packetsHeard_db": "{value}dB",
-  "packetsHeard_dbm": "{value}dBm",
-  "packetsHeard_byteCount": "{count}B",
-  "packetsHeard_ms": "{ms}ms",
-  "packetsHeard_seconds": "{seconds}s",
-  "packetsHeard_snrLabel": "SNR {value} dB",
-  "packetsHeard_rssiLabel": "RSSI {value} dBm",
-  "packetsHeard_copyMark": "{number}/{total}",
-  "packetsHeard_heardOf": "Hörd {number} av {total}",
-  "packetsHeard_duplicateNumber": "Dubblett {number}",
-  "packetsHeard_copyNumber": "#{number}",
-  "packetsHeard_after": "+{time}",
-  "packetsHeard_via": "via",
-  "packetsHeard_moreHops": "{count} till",
-  "packetsHeard_markYours": "Ditt",
-  "packetsHeard_markYourScan": "Din skanning",
-  "packetsHeard_markNew": "Ny",
-  "packetsHeard_markBadSignature": "Ogiltig signatur",
-  "packetsHeard_otherChannel": "Annan kanal",
-  "packetsHeard_channelHash": "Kanal {hash}",
-  "packetsHeard_encrypted": "krypterat",
-  "packetsHeard_picturePart": "Bild från {sender} · del {part} av {total}",
-  "packetsHeard_pictureRepairPart": "Bild från {sender} · reparationsdel",
-  "packetsHeard_picture": "Bild",
-  "packetsHeard_dataType": "Datatyp {type}",
-  "packetsHeard_confirmsYours": "Bekräftar ditt meddelande",
-  "packetsHeard_moreParts": "{count} {count, plural, =1{del} other{delar}} till",
-  "packetsHeard_traceProgress": "{done} av {total} {total, plural, =1{hopp} other{hopp}}",
-  "packetsHeard_traceDone": "klar",
-  "packetsHeard_discoverRequest": "Upptäcktsförfrågan",
-  "packetsHeard_discoverAnswer": "Upptäcktssvar",
-  "packetsHeard_tag": "tagg {tag}",
-  "packetsHeard_heardYouAt": "hörde dig på {snr}",
-  "packetsHeard_time": "Tid",
-  "packetsHeard_path": "Rutt",
-  "packetsHeard_pathZeroHop": "Hört direkt från avsändaren",
-  "packetsHeard_route": "Routning",
-  "packetsHeard_hopsToGo": "{count} {count, plural, =1{hopp} other{hopp}} kvar",
-  "packetsHeard_regionNamed": "region {name}",
-  "packetsHeard_regionUnknown": "Okänd region",
-  "packetsHeard_regionNowhere": "Vidarebefordras inte",
-  "packetsHeard_allRegions": "alla regioner",
-  "packetsHeard_signal": "Signal",
-  "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
-  "packetsHeard_firstHeard": "Först hörd",
-  "packetsHeard_sentAt": "Skickad",
-  "packetsHeard_compression": "Komprimering",
-  "packetsHeard_smaz": "SMAZ",
-  "packetsHeard_hash": "Hash",
-  "packetsHeard_key": "Nyckel",
-  "packetsHeard_name": "Namn",
-  "packetsHeard_location": "Plats",
-  "packetsHeard_locationNotShared": "Inte delad",
-  "packetsHeard_signedAt": "Signerad",
-  "packetsHeard_snrPerHop": "SNR per hopp",
-  "packetsHeard_bytes": "Byte",
-  "packetsHeard_sizeBytes": "{count} {count, plural, =1{byte} other{byte}}",
-  "packetsHeard_airtimeMs": "cirka {ms} ms i etern",
-  "packetsHeard_airtimeSeconds": "cirka {seconds} s i etern",
-  "packetsHeard_field": "{field, select, header{Huvud} transportCodes{Transportkoder} pathLength{Ruttlängd} path{Rutt} snrs{SNR-värden} destination{Mål} source{Källa} senderKey{Avsändarnyckel} mac{MAC} encrypted{Krypterat} channelHash{Kanalhash} publicKey{Publik nyckel} timestamp{Tidsstämpel} signature{Signatur} flags{Flaggor} location{Plats} features{Funktioner} name{Namn} ackCode{ACK-kod} multipart{Delar} tag{Tagg} authCode{Auth-kod} traceFlags{Flaggor} traceRoute{Rutt} controlType{Undertyp} typeFilter{Typfilter} since{Sedan} snr{SNR} key{Nyckel} other{Data}}",
-  "packetsHeard_routeType": "{route, select, transportFlood{Transport-flood} flood{Flood} direct{Direkt} other{Transport-direkt}}",
-  "packetsHeard_headerValue": "{route} · {type} · v{version}",
-  "packetsHeard_pathLengthValue": "{count} x {width} {width, plural, =1{byte} other{byte}}",
-  "packetsHeard_idBytes": "ID:n på {width} byte",
-  "packetsHeard_decrypted": "dekrypterat",
-  "packetsHeard_signatureValid": "Matchar nyckeln",
-  "packetsHeard_sinceAny": "När som helst",
-  "packetsHeard_copyAll": "Kopiera allt",
-  "packetsHeard_copyValue": "Kopiera {name}",
-  "packetsHeard_valueCopied": "{name} kopierades",
-  "packetsHeard_bytesCopied": "Paketets byte kopierades",
-  "packetsHeard_openContact": "Öppna kontakt",
-  "packetsHeard_viewPath": "Visa rutt",
   "imageSend_lossyNote": "Komprimerat till ungefär {bytes} byte. Mottagarens modell rekonstruerar bilden, så detaljerna skiljer sig.",
   "@imageSend_lossyNote": {
     "placeholders": {
@@ -3224,7 +3094,7 @@
   "imageSend_reconstructionUnavailable": "Enheten kan inte förhandsgranska rekonstruktionen.",
   "imageSend_modelNotDownloaded": "Bildmodellen har ännu inte laddats ner. Ladda ner den i Inställningar för att skicka bilder.",
   "receivedImage_save": "Spara bild",
-  "receivedImage_shareCaption": "AI-rekonstruerad från {bytes} byte; finstyrkan genereras och överförs inte.",
+  "receivedImage_shareCaption": "AI-rekonstruerad från {bytes} byte; fina detaljer skapas av modellen och överförs inte.",
   "@receivedImage_shareCaption": {
     "placeholders": {
       "bytes": {
@@ -3904,7 +3774,6 @@
   "manualTrace_errorMixedWidths": "Alla hashar måste ha samma längd",
   "manualTrace_errorUnsupportedWidth": "Hashar måste vara 1, 2 eller 3 byte (2, 4 eller 6 hex-tecken)",
   "manualTrace_errorTooManyHops": "Rutten är för lång (högst {max} byte)",
-  "manualTrace_errorTraceTooLong": "För många hopp för att spåra i en enda förfrågan. Ta bort några hopp eller välj ”Som inmatat”.",
   "@manualTrace_errorTooManyHops": {
     "placeholders": {
       "max": {
@@ -3912,6 +3781,7 @@
       }
     }
   },
+  "manualTrace_errorTraceTooLong": "För många hopp för att spåra i en enda förfrågan. Ta bort några hopp eller välj ”Som inmatat”.",
   "chatSearch_jumpFailed": "Det gick inte att hitta meddelandet i chatten",
   "chat_clearSelection": "Rensa markering",
   "chat_deleteSelectedConfirm": "{count, plural, =1{Radera 1 meddelande från den här enheten?} other{Radera {count} meddelanden från den här enheten?}}",
@@ -4608,5 +4478,264 @@
   "channels_gameNoticesDefault": "Enligt appens inställning",
   "chess_moveConfirmTitle": "Spela detta drag?",
   "chess_moveConfirmBody": "Är du säker på att du vill spela {move}?",
-  "chess_moveConfirmPlay": "Spela draget"
+  "chess_moveConfirmPlay": "Spela draget",
+  "telemetryProfile_title": "Telemetrietiketter",
+  "telemetryProfile_activeLabel": "Etiketter: {name}",
+  "telemetryProfile_firmware": "Firmware: {version}",
+  "telemetryProfile_firmwareUnknown": "Firmware har inte lästs än. Den läses efter en administratörsinloggning.",
+  "telemetryProfile_automatic": "Automatiskt",
+  "telemetryProfile_automaticMatched": "Passar denna firmware: {name}",
+  "telemetryProfile_automaticNoMatch": "Ingen profil passar denna firmware",
+  "telemetryProfile_none": "Ingen",
+  "telemetryProfile_noneSubtitle": "Vanliga kanaletiketter",
+  "telemetryProfile_empty": "Inga etikettprofiler än: Öppna fil eller Klistra in JSON",
+  "telemetryProfile_importFile": "Öppna fil",
+  "telemetryProfile_importFailed": "Kunde inte importera: {error}",
+  "telemetryProfile_exportFile": "Spara fil",
+  "telemetryProfile_saved": "Sparade {file}",
+  "telemetryProfile_saveFailed": "Kunde inte spara: {error}",
+  "telemetryProfile_import": "Klistra in JSON",
+  "telemetryProfile_importHint": "Klistra in en telemetrietikettprofil (JSON)",
+  "telemetryProfile_imported": "Importerade {name}",
+  "telemetryProfile_export": "Kopiera JSON",
+  "telemetryProfile_exported": "{name} kopierades som JSON",
+  "telemetryProfile_importedTag": "Importerad",
+  "telemetryProfile_remove": "Ta bort importerad profil",
+  "telemetry_powerReportedDiffers": "{power} (sensorn skickade {reported} W)",
+  "messageFilter_futureTimestamps": "Meddelanden från framtiden",
+  "messageFilter_futureTimestampsSubtitle": "Skickade med en tid mer än 5 minuter framåt. Döljer även personer vars radio har fel klocka.",
+  "messageFilter_reasonFutureTimestamp": "Filtrerat: skickat med en tid i framtiden",
+  "repeater_regionsChildOf": "Underregion till {parent}",
+  "repeater_regionsHasChildren": "den har underregioner. Ta bort dem först",
+  "repeater_regionsParent": "Överordnad region",
+  "repeater_regionsParentHelper": "Valfritt. Placerar den nya regionen under en befintlig",
+  "repeaterInfo_basedOn": "Bygger på MeshCore {version}",
+  "repeaterInfo_buildId": "Bygge {id}",
+  "companionCli_title": "Companion-CLI",
+  "companionCli_noReply": "Inget svar mottaget.",
+  "companionCli_requiresFirmware": "Kräver firmware v1.18+ (versionskod 14+)",
+  "settings_companionCliSubtitle": "Kör kommandon på den här radion",
+  "settings_contactsAndPrivacy": "Kontakter och sekretess",
+  "appSettings_chatTextSize": "Textstorlek i chatten: {percent}%",
+  "appSettings_chatTextSizeSubtitle": "Du kan också nypa med två fingrar i en chatt",
+  "appSettings_chatTextSizeSample": "Så här kommer dina meddelanden att se ut.",
+  "appSettings_chatTextSizeReset": "Återställ standardstorlek",
+  "chat_messagePrivately": "Skriv privat",
+  "chat_senderNotHeard": "Ingen annons har hörts från {name} än, så det går inte att skriva privat.",
+  "chat_addSenderTitle": "Lägg till i kontakter?",
+  "chat_addSenderToMessage": "{name} finns inte bland dina kontakter. Lägga till för att skicka ett privat meddelande?",
+  "chat_pickSenderTitle": "Vilken {name}?",
+  "chat_pickSenderSubtitle": "Flera noder använder det här namnet",
+  "chat_contactsFullTitle": "Kontakterna är fulla ({count}/{max})",
+  "chat_contactsFullSubtitle": "Välj en kontakt att ersätta med {name}",
+  "chat_contactsFullNoRoom": "Kontakterna är fulla och alla är favoriter. Ta bort en först.",
+  "chat_leastRecentlyActive": "minst nyligen aktiv",
+  "chat_replaceContactTitle": "Ersätta kontakt?",
+  "chat_replaceContactMessage": "Ta bort {oldName} från radions kontakter och lägga till {newName}? Chatthistoriken med {oldName} sparas.",
+  "chat_replaceContactConfirm": "Ersätt",
+  "shareChannel_title": "Dela kanal",
+  "shareChannel_scanHint": "Skanna koden för att gå med i kanalen",
+  "shareChannel_warning": "Alla med den här koden kan läsa och skriva i kanalen. Dela den bara med personer du litar på.",
+  "shareChannel_copyLink": "Kopiera länk",
+  "shareChannel_linkCopied": "Kanallänken kopierad",
+  "shareChannel_shareFailed": "Det gick inte att dela kanalen",
+  "channelSender_options": "Alternativ för {name}",
+  "scanner_noRadiosTitle": "Inga radior hittades",
+  "scanner_checkRadioOn": "Är radion påslagen och i närheten?",
+  "scanner_checkNotInUse": "Är den redan ansluten till en annan telefon eller app? Koppla från den där först.",
+  "scanner_checkBluetoothAllowed": "Är Bluetooth på, och får den här appen använda det?",
+  "scanner_scanFailedTitle": "Sökningen fungerade inte",
+  "scanner_scanFailedMessage": "Stäng av Bluetooth och slå på det igen, tryck sedan på Skanna.",
+  "scanner_locationOffMessage": "Den här Android-versionen behöver Plats för att hitta Bluetooth-enheter. Slå på Plats och tryck sedan på Skanna.",
+  "scanner_notAllowedTitle": "Den här appen får inte använda Bluetooth",
+  "scanner_notAllowedMessage": "Öppna enhetens inställningar, tillåt Bluetooth för appen och tryck på Skanna igen.",
+  "scanner_notAllowedAndroidMessage": "Öppna Androids inställningar, sedan Appar, den här appen och Behörigheter. Tillåt Enheter i närheten (på Android 11 eller äldre, tillåt Plats) och tryck på Skanna igen.",
+  "login_passwordRejected": "Lösenordet godkändes inte. Kontrollera det och försök igen.",
+  "login_noAnswer": "Inget svar. Den kan vara avstängd eller utom räckhåll, eller så är lösenordet fel: ett fel lösenord får ofta inget svar. Kontrollera lösenordet, eller ändra ruttningen här, och försök igen.",
+  "login_notSent": "Inloggningen kunde inte skickas. Kontrollera att radion fortfarande är ansluten och försök igen.",
+  "login_usingSavedPassword": "Loggar in med ditt sparade lösenord…",
+  "snrIndicator_about": "Ikonen visar hur bra din radio hör repeatrar i närheten. Fler staplar betyder starkare signal.",
+  "snrIndicator_noneHeard": "Din radio har inte hört någon repeater direkt än. När den gör det visas signalen här, och du kan trycka på den för att se listan.",
+  "contacts_showOnMap": "Visa på kartan",
+  "contacts_myCode": "Min kod",
+  "nav_chats": "Chattar",
+  "chats_search": "Sök chattar och meddelanden",
+  "chats_filterPeople": "Personer",
+  "chats_noUnread": "Inget oläst",
+  "chats_noPeople": "Inga meddelanden med personer än",
+  "chats_noPeopleHint": "Välj en kontakt att skriva till. Dina konversationer visas sedan här.",
+  "chats_empty": "Inga chattar än",
+  "chats_emptyHint": "Tryck på + för att skriva till någon eller lägga till en kanal. Dina konversationer visas här.",
+  "chats_new": "Ny chatt eller kanal",
+  "chats_messageContact": "Skriv till en kontakt",
+  "chats_noContactsHint": "Lägg först till en kontakt, sedan kan du skriva till den.",
+  "chats_manageChannels": "Hantera kanaler",
+  "chats_pin": "Fäst överst",
+  "chats_unpin": "Lossa",
+  "chats_pinned": "Fästa",
+  "chats_markAllReadConfirm": "Markera alla chattar och kanaler som lästa? Det går inte att ångra.",
+  "chats_previewFrom": "{name}: {message}",
+  "chats_messages": "Meddelanden",
+  "chats_nothingFound": "Inget hittades",
+  "chats_showAll": "Visa alla ({count})",
+  "chats_moreMatches": "Visar de {count} nyaste meddelandena. Skriv mer för att begränsa sökningen.",
+  "radioStats_dotHint": "Pricken i det övre fältet blinkar medan din radio sänder eller tar emot.",
+  "pathTrace_notAvailableHint": "En nod längs vägen kan vara utom räckhåll eller avstängd.",
+  "settingsSearch_hint": "Sök i inställningar",
+  "settingsSearch_noResults": "Inga matchande inställningar",
+  "settingsSearch_wordsNodeName": "mitt namn, användarnamn, smeknamn, byt namn, döp om",
+  "settingsSearch_wordsRadio": "LoRa, frekvens, räckvidd, förval, band",
+  "settingsSearch_wordsTxPower": "signalstyrka, sändning, sändare, räckvidd, svag signal",
+  "settingsSearch_wordsLocation": "position, GPS, koordinater, var jag är",
+  "settingsSearch_wordsShareLocation": "dela min plats, dölj min plats, position, spårning, integritet",
+  "settingsSearch_wordsTelemetry": "sensorer, temperatur, batteri, mätvärden, luftfuktighet",
+  "settingsSearch_wordsAutoAdd": "lägg till personer, nya kontakter, automatiskt, vänner, spara folk",
+  "settingsSearch_wordsTheme": "mörkt läge, nattläge, ljust läge, utseende, svart bakgrund",
+  "settingsSearch_wordsColorTheme": "färger, färg, stil, bakgrund, utseende",
+  "settingsSearch_wordsTextSize": "teckenstorlek, större text, stora bokstäver, förstora, zoom",
+  "settingsSearch_wordsLanguage": "byt språk, svenska, engelska, ändra språk",
+  "settingsSearch_wordsNotifications": "aviseringar, ljud, tysta, ljudlös, varningar",
+  "settingsSearch_wordsImages": "bilder, foton, kamera, fotografier, bild",
+  "settingsSearch_wordsBattery": "batteriprocent, fel batterinivå, laddning, ackumulator, battericell",
+  "settingsSearch_wordsUnits": "kilometer, engelska mil, avstånd, meter, fot",
+  "settingsSearch_wordsOfflineMap": "ladda ner karta, spara karta, utan internet, utan täckning",
+  "settingsSearch_wordsMapType": "satellit, kartstil, karttyp, topografisk, terräng",
+  "settingsSearch_wordsFilter": "skräppost, spam, blockera, dölj meddelanden, tysta ord",
+  "settingsSearch_wordsTranslation": "översätt meddelanden, främmande språk, översättare, engelska",
+  "settingsSearch_wordsBackup": "spara mina data, överföra, ny telefon, importera, exportera",
+  "settingsSearch_wordsReboot": "omstart, återställ, hängt sig, svarar inte, fryst",
+  "settingsSearch_wordsDelete": "ta bort, rensa, sudda, nollställ, återställ",
+  "settingsSearch_wordsClock": "klocka, fel tid, datum, ställa klockan",
+  "settingsSearch_wordsLogs": "rapportera problem, felsökning, diagnostik, fel, loggar",
+  "settingsSearch_wordsAbout": "appversion, licenser, hjälp, information",
+  "radioStats_noRepeaters": "Inga de senaste 30 minuterna",
+  "radioStats_packetCount": "{count, plural, =1{1 paket} other{{count} paket}}",
+  "repeatersHeard_title": "Hörda repeatrar",
+  "repeatersHeard_info": "Repeatrar som din radio hört de senaste 30 minuterna (annonser, flood-paket och skanningssvar)",
+  "repeatersHeard_listTitle": "Repeatrar ({count})",
+  "repeatersHeard_sortButton": "Sortera: {order}",
+  "repeatersHeard_countOfTotal": "{count} av {total}",
+  "repeatersHeard_countOfTotalLabel": "{total, plural, =1{{count} av 1 paket} other{{count} av {total} paket}}",
+  "repeatersHeard_twoNames": "{first} eller {second}",
+  "repeatersHeard_moreNames": "{count, plural, other{{first} eller {count} till}}",
+  "repeatersHeard_chooserTitle": "Vilken?",
+  "repeatersHeard_chooserInfo": "Dessa kontakter delar ID {id}, så appen kan inte avgöra vilken din radio hörde",
+  "repeatersHeard_identifyTitle": "Identifiera repeatrar",
+  "repeatersHeard_identifyDescription": "Ber repeatrar inom räckvidd att identifiera sig, så att tysta repeatrar listas och delade ID:n kan få namn",
+  "repeatersHeard_identifySend": "Skicka förfrågan",
+  "repeatersHeard_identifySent": "Förfrågan skickad. Svar kan ta några sekunder att komma fram.",
+  "repeatersHeard_sortPackets": "Paket",
+  "repeatersHeard_sortLastHeard": "Senast hörd",
+  "repeatersHeard_shareBelow": "<{percent}",
+  "packetsHeard_title": "Hörda paket",
+  "packetsHeard_description": "Nyaste först. Appen sparar de senaste {count}",
+  "packetsHeard_empty": "Paket som din radio hör visas här",
+  "packetsHeard_noMatches": "Inga paket matchar filtret",
+  "packetsHeard_newPackets": "{count, plural, =1{1 nytt} other{{count} nya}}",
+  "packetsHeard_showNewPackets": "{count, plural, =1{Visa 1 nytt paket} other{Visa {count} nya paket}}",
+  "packetsHeard_packets": "Paket",
+  "packetsHeard_listTitle": "Paket ({count})",
+  "packetsHeard_listTitleFiltered": "Paket ({shown} av {total})",
+  "packetsHeard_inMinutes": "på {minutes} min",
+  "packetsHeard_inDuration": "på {duration}",
+  "packetsHeard_duplicates": "Dubbletter",
+  "packetsHeard_duplicateShare": "{percent}% av {total}",
+  "packetsHeard_duplicatesHint": "Visa bara paket som hörts mer än en gång",
+  "packetsHeard_averageHops": "Snitt hopp",
+  "packetsHeard_maxHops": "max {count}",
+  "packetsHeard_perMinute": "Per minut",
+  "packetsHeard_average": "snitt",
+  "packetsHeard_types": "Typer",
+  "packetsHeard_tapToFilter": "Tryck för att filtrera",
+  "packetsHeard_typeCode": "{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}",
+  "packetsHeard_typeCodeOther": "T{number}",
+  "packetsHeard_clearFilter": "Rensa filter",
+  "packetsHeard_typeAdvert": "Annons",
+  "packetsHeard_typeChannelMessage": "Kanalmeddelande",
+  "packetsHeard_typeChannelData": "Kanaldata",
+  "packetsHeard_typeDirectMessage": "Direktmeddelande",
+  "packetsHeard_typeAck": "ACK",
+  "packetsHeard_typePath": "Rutt",
+  "packetsHeard_typeTrace": "Spårning",
+  "packetsHeard_typeRequest": "Förfrågan",
+  "packetsHeard_typeResponse": "Svar",
+  "packetsHeard_typeAnonRequest": "Anonym förfrågan",
+  "packetsHeard_typeControl": "Kontroll",
+  "packetsHeard_typeMultipart": "Flerdelad",
+  "packetsHeard_typeRaw": "Rådata",
+  "packetsHeard_typeOther": "Typ {number}",
+  "packetsHeard_typeUnreadable": "Oläsligt",
+  "packetsHeard_db": "{value}dB",
+  "packetsHeard_dbm": "{value}dBm",
+  "packetsHeard_byteCount": "{count}B",
+  "packetsHeard_ms": "{ms}ms",
+  "packetsHeard_seconds": "{seconds}s",
+  "packetsHeard_snrLabel": "SNR {value} dB",
+  "packetsHeard_rssiLabel": "RSSI {value} dBm",
+  "packetsHeard_copyMark": "{number}/{total}",
+  "packetsHeard_heardOf": "Hörd {number} av {total}",
+  "packetsHeard_duplicateNumber": "Dubblett {number}",
+  "packetsHeard_copyNumber": "#{number}",
+  "packetsHeard_after": "+{time}",
+  "packetsHeard_via": "via",
+  "packetsHeard_moreHops": "{count} till",
+  "packetsHeard_markYours": "Ditt",
+  "packetsHeard_markYourScan": "Din skanning",
+  "packetsHeard_markNew": "Ny",
+  "packetsHeard_markBadSignature": "Ogiltig signatur",
+  "packetsHeard_otherChannel": "Annan kanal",
+  "packetsHeard_channelHash": "Kanal {hash}",
+  "packetsHeard_encrypted": "krypterat",
+  "packetsHeard_picturePart": "Bild från {sender} · del {part} av {total}",
+  "packetsHeard_pictureRepairPart": "Bild från {sender} · reparationsdel",
+  "packetsHeard_picture": "Bild",
+  "packetsHeard_dataType": "Datatyp {type}",
+  "packetsHeard_confirmsYours": "Bekräftar ditt meddelande",
+  "packetsHeard_moreParts": "{count} {count, plural, =1{del} other{delar}} till",
+  "packetsHeard_traceProgress": "{done} av {total} {total, plural, =1{hopp} other{hopp}}",
+  "packetsHeard_traceDone": "klar",
+  "packetsHeard_discoverRequest": "Upptäcktsförfrågan",
+  "packetsHeard_discoverAnswer": "Upptäcktssvar",
+  "packetsHeard_tag": "tagg {tag}",
+  "packetsHeard_heardYouAt": "hörde dig på {snr}",
+  "packetsHeard_time": "Tid",
+  "packetsHeard_path": "Rutt",
+  "packetsHeard_pathZeroHop": "Hört direkt från avsändaren",
+  "packetsHeard_route": "Routning",
+  "packetsHeard_hopsToGo": "{count} {count, plural, =1{hopp} other{hopp}} kvar",
+  "packetsHeard_regionNamed": "region {name}",
+  "packetsHeard_regionUnknown": "Okänd region",
+  "packetsHeard_regionNowhere": "Vidarebefordras inte",
+  "packetsHeard_allRegions": "alla regioner",
+  "packetsHeard_signal": "Signal",
+  "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_firstHeard": "Först hörd",
+  "packetsHeard_sentAt": "Skickad",
+  "packetsHeard_compression": "Komprimering",
+  "packetsHeard_smaz": "SMAZ",
+  "packetsHeard_hash": "Hash",
+  "packetsHeard_key": "Nyckel",
+  "packetsHeard_name": "Namn",
+  "packetsHeard_location": "Plats",
+  "packetsHeard_locationNotShared": "Inte delad",
+  "packetsHeard_signedAt": "Signerad",
+  "packetsHeard_snrPerHop": "SNR per hopp",
+  "packetsHeard_bytes": "Byte",
+  "packetsHeard_sizeBytes": "{count} {count, plural, =1{byte} other{byte}}",
+  "packetsHeard_airtimeMs": "cirka {ms} ms i etern",
+  "packetsHeard_airtimeSeconds": "cirka {seconds} s i etern",
+  "packetsHeard_field": "{field, select, header{Huvud} transportCodes{Transportkoder} pathLength{Ruttlängd} path{Rutt} snrs{SNR-värden} destination{Mål} source{Källa} senderKey{Avsändarnyckel} mac{MAC} encrypted{Krypterat} channelHash{Kanalhash} publicKey{Publik nyckel} timestamp{Tidsstämpel} signature{Signatur} flags{Flaggor} location{Plats} features{Funktioner} name{Namn} ackCode{ACK-kod} multipart{Delar} tag{Tagg} authCode{Auth-kod} traceFlags{Flaggor} traceRoute{Rutt} controlType{Undertyp} typeFilter{Typfilter} since{Sedan} snr{SNR} key{Nyckel} other{Data}}",
+  "packetsHeard_routeType": "{route, select, transportFlood{Transport-flood} flood{Flood} direct{Direkt} other{Transport-direkt}}",
+  "packetsHeard_headerValue": "{route} · {type} · v{version}",
+  "packetsHeard_pathLengthValue": "{count} x {width} {width, plural, =1{byte} other{byte}}",
+  "packetsHeard_idBytes": "ID:n på {width} byte",
+  "packetsHeard_decrypted": "dekrypterat",
+  "packetsHeard_signatureValid": "Matchar nyckeln",
+  "packetsHeard_sinceAny": "När som helst",
+  "packetsHeard_copyAll": "Kopiera allt",
+  "packetsHeard_copyValue": "Kopiera {name}",
+  "packetsHeard_valueCopied": "{name} kopierades",
+  "packetsHeard_bytesCopied": "Paketets byte kopierades",
+  "packetsHeard_openContact": "Öppna kontakt",
+  "packetsHeard_viewPath": "Visa rutt"
 }

@@ -2524,7 +2524,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chat_cancelReply => '답장 취소';
 
   @override
-  String get chat_sendImageLora => 'MeshCore를 통해 이미지 보내기';
+  String get chat_sendImageLora => '무선으로 저해상도 이미지 보내기';
 
   @override
   String get chat_sendImageIpfs => 'IPFS로 이미지 또는 파일 보내기';
@@ -2564,7 +2564,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '이미지 링크를 추가했지만 메시지가 너무 깁니다. 보내기 전에 줄이세요.';
 
   @override
-  String get chat_imagePickFailed => '그 이미지를 열 수 없었어요.';
+  String get chat_imagePickFailed => '이미지를 열 수 없습니다';
 
   @override
   String get chat_receivedGif => 'GIF를 받았습니다';
@@ -4715,94 +4715,91 @@ class AppLocalizationsKo extends AppLocalizations {
   String get telemetry_noData => '텔레메트리 데이터는 제공되지 않습니다.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => '텔레메트리 라벨';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return '라벨: $name';
   }
 
   @override
   String telemetryProfile_firmware(String version) {
-    return 'Firmware: $version';
+    return '펌웨어: $version';
   }
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      '펌웨어를 아직 읽지 않았습니다. 관리자 로그인 후에 읽습니다.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => '자동';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return '이 펌웨어에 맞음: $name';
   }
 
   @override
-  String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+  String get telemetryProfile_automaticNoMatch => '이 펌웨어에 맞는 프로필이 없습니다';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => '없음';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => '기본 채널 라벨';
 
   @override
-  String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+  String get telemetryProfile_empty => '라벨 프로필이 없습니다. 파일을 열거나 JSON을 붙여넣으세요';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => '파일 열기';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return '가져올 수 없습니다: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => '파일 저장';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return '$file 저장됨';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return '저장할 수 없습니다: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'JSON 붙여넣기';
 
   @override
-  String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+  String get telemetryProfile_importHint => '텔레메트리 라벨 프로필(JSON)을 붙여넣으세요';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return '$name 가져옴';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'JSON 복사';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name을(를) JSON으로 복사함';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => '가져옴';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => '가져온 프로필 제거';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (센서 전송값 $reported W)';
   }
 
   @override
@@ -6071,121 +6068,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get radioStats_settingsTile => '라디오 통계';
 
   @override
-  String get radioStats_noRepeaters => '최근 30분 동안 없음';
-
-  @override
-  String radioStats_packetCount(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '패킷 $countString개',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get repeatersHeard_title => '수신한 리피터';
-
-  @override
-  String get repeatersHeard_info =>
-      '최근 30분 동안 라디오가 수신한 리피터 (어드버트, 플러딩 패킷, 스캔 응답)';
-
-  @override
-  String repeatersHeard_listTitle(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    return '리피터 ($countString)';
-  }
-
-  @override
-  String repeatersHeard_sortButton(String order) {
-    return '정렬: $order';
-  }
-
-  @override
-  String repeatersHeard_countOfTotal(int count, int total) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    return '$countString / $totalString';
-  }
-
-  @override
-  String repeatersHeard_countOfTotalLabel(int count, int total) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '패킷 $totalString개 중 $countString개',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatersHeard_twoNames(String first, String second) {
-    return '$first 또는 $second';
-  }
-
-  @override
-  String repeatersHeard_moreNames(String first, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$first 외 $count개',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get repeatersHeard_chooserTitle => '어느 것인가요?';
-
-  @override
-  String repeatersHeard_chooserInfo(String id) {
-    return '이 연락처들은 같은 ID($id)를 공유하므로 라디오가 어느 것을 수신했는지 앱에서 알 수 없습니다';
-  }
-
-  @override
-  String get repeatersHeard_identifyTitle => '리피터 식별';
-
-  @override
-  String get repeatersHeard_identifyDescription =>
-      '범위 안의 리피터에게 자신을 알리도록 요청합니다. 조용한 리피터도 목록에 표시되고 공유 ID의 이름을 확인할 수 있습니다';
-
-  @override
-  String get repeatersHeard_identifySend => '요청 보내기';
-
-  @override
-  String get repeatersHeard_identifySent =>
-      '요청을 보냈습니다. 응답이 도착하기까지 몇 초 걸릴 수 있습니다.';
-
-  @override
-  String get repeatersHeard_sortPackets => '패킷';
-
-  @override
-  String get repeatersHeard_sortLastHeard => '마지막 수신';
-
-  @override
-  String repeatersHeard_shareBelow(String percent) {
-    return '<$percent';
-  }
-
-  @override
   String get radioStats_settingsSubtitle => '잡음 수준, RSSI, 신호 대 잡음비, 통신 시간';
 
   @override
@@ -6196,7 +6078,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get imageMessages_enableSubtitle =>
-      '메시를 통해 이미지를 전송하세요. 일회성 이미지 모델 다운로드가 필요합니다.';
+      '메시를 통해 이미지를 보냅니다. 이미지 모델을 한 번 다운로드해야 합니다.';
 
   @override
   String get imageMessages_modelSectionTitle => '이미지 모델';
@@ -6215,17 +6097,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get imageMessages_modelNotPublished =>
-      '아직 출판되지 않았습니다 — 이 빌드로는 다운로드할 수 없습니다.';
+      '아직 게시되지 않았습니다 — 이 빌드에서는 다운로드할 수 없습니다.';
 
   @override
   String get imageMessages_downloadFailed => '이미지 모델을 다운로드할 수 없었습니다.';
 
   @override
-  String get imageMessages_autoProcessTitle => '자동으로 프로세스 이미지를 처리합니다.';
+  String get imageMessages_autoProcessTitle => '이미지 자동 처리';
 
   @override
   String get imageMessages_autoProcessSubtitle =>
-      '이미지가 도착하는 즉시 재구성하세요. 매번 2GB의 메모리를 사용하며, 탭으로 재구성을 원할 경우 해제하세요.';
+      '이미지가 도착하는 즉시 복원합니다. 매번 1초 동안 약 2GB의 메모리를 사용합니다. 끄면 탭해서 복원합니다.';
 
   @override
   String get translation_enableTitle => '번역 기능 활성화';
@@ -6506,10 +6388,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pathMap_unfollowPacket => '패킷 고정 해제';
 
   @override
-  String get imageSend_title => '이미지를 보내세요';
+  String get imageSend_title => '이미지 보내기';
 
   @override
-  String get imageSend_cropNote => '512 × 512로 크기가 조정되었으며, 종횡비는 유지되지 않았습니다.';
+  String get imageSend_cropNote => '512 × 512로 크기 조정 · 가로세로 비율 유지 안 됨';
 
   @override
   String imageSend_lossyNote(int bytes) {
@@ -6533,7 +6415,7 @@ class AppLocalizationsKo extends AppLocalizations {
       locale: localeName,
       other: '$count회 재전송',
       one: '1회 재전송',
-      zero: '수신한 반복기 없음',
+      zero: '수신한 리피터 없음',
     );
     return '패킷 $number: $_temp0';
   }
@@ -6545,7 +6427,7 @@ class AppLocalizationsKo extends AppLocalizations {
       locale: localeName,
       other: '$count회 재전송',
       one: '1회 재전송',
-      zero: '수신한 반복기 없음',
+      zero: '수신한 리피터 없음',
     );
     return '복구 패킷: $_temp0';
   }
@@ -6584,7 +6466,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get imageSend_originalSize => '원본';
 
   @override
-  String get imageSend_onAirSize => '방송 중';
+  String get imageSend_onAirSize => '전송 크기';
 
   @override
   String get imageSend_quality => '품질';
@@ -6593,13 +6475,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get imageSend_qualityStandard => '표준';
 
   @override
-  String get imageSend_qualityHigh => '높다';
+  String get imageSend_qualityHigh => '높음';
 
   @override
   String get imageSend_packetsLabel => '패킷';
 
   @override
-  String get imageSend_airtimeLabel => '방송 시간';
+  String get imageSend_airtimeLabel => '에어타임';
 
   @override
   String get imageSend_sizeLabel => '페이로드';
@@ -6627,14 +6509,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get imageSend_radioUnknownTitle => '라디오 설정 정보 없음';
 
   @override
-  String get imageSend_radioUnknownBody => '방송 시간을 계산할 수 있도록 기기와 연결하세요.';
+  String get imageSend_radioUnknownBody => '에어타임을 계산할 수 있도록 기기를 연결하세요.';
 
   @override
-  String get imageSend_longSendTitle => '장거리 송신';
+  String get imageSend_longSendTitle => '긴 전송';
 
   @override
   String imageSend_longSendBody(String duration) {
-    return '이것은 약 $duration 동안 채널을 유지할 것입니다.';
+    return '약 $duration 동안 채널을 점유합니다.';
   }
 
   @override
@@ -6642,14 +6524,14 @@ class AppLocalizationsKo extends AppLocalizations {
       '플러딩 라우팅: 범위 내의 모든 리피터가 각 패킷을 재전송하므로, 채널이 이보다 더 오래 점유 상태를 유지합니다.';
 
   @override
-  String get imageSend_parityTitle => '회복 패킷';
+  String get imageSend_parityTitle => '복구 패킷 추가';
 
   @override
   String get imageSend_paritySubtitle =>
-      '추가 한 개의 패킷입니다. 그룹 메시지는 확인되지 않으므로, 하나의 패킷이 손실되었을 경우 수신자가 이미지를 다시 구성할 수 있습니다.';
+      '패킷을 하나 더 보냅니다. 그룹 메시지는 수신 확인이 없으므로, 패킷 하나가 손실되어도 받는 쪽에서 이미지를 복원할 수 있습니다.';
 
   @override
-  String get imageSend_send => '보내다';
+  String get imageSend_send => '보내기';
 
   @override
   String get imageSend_cancel => '취소';
@@ -6695,7 +6577,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String imageSend_sendingProgress(int sent, int total) {
-    return '이미지 전송 — $sent개의 $total 패킷';
+    return '이미지 보내는 중 — 패킷 $sent/$total';
   }
 
   @override
@@ -6709,13 +6591,13 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_queued => '해독을 기다리는 중입니다.';
+  String get receivedImage_queued => '디코딩 대기 중';
 
   @override
-  String get receivedImage_tapToDecode => '해독하려면 탭을 누르세요.';
+  String get receivedImage_tapToDecode => '탭하여 디코딩';
 
   @override
-  String get receivedImage_decoding => '재구성하는… 약 1초 정도';
+  String get receivedImage_decoding => '복원 중… 약 1초';
 
   @override
   String receivedImage_incomplete(int received, int total) {
@@ -6723,25 +6605,25 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_corrupt => '이미지는 재구성될 수 없습니다.';
+  String get receivedImage_corrupt => '이미지를 복원할 수 없습니다';
 
   @override
-  String get receivedImage_decoderMissing => '수신된 이미지 — 이미지 해독이 되지 않았습니다';
+  String get receivedImage_decoderMissing => '이미지 수신됨 — 이미지 디코딩이 꺼져 있습니다';
 
   @override
-  String get receivedImage_evicted => '이미지는 더 이상 저장되지 않았습니다.';
+  String get receivedImage_evicted => '이미지가 더 이상 저장되어 있지 않습니다';
 
   @override
-  String get receivedImage_retry => '다시 시도해 보세요';
+  String get receivedImage_retry => '다시 시도';
 
   @override
-  String get receivedImage_decodeAgain => '다시 해독하다';
+  String get receivedImage_decodeAgain => '다시 디코딩';
 
   @override
-  String get receivedImage_openSettings => '설정하다';
+  String get receivedImage_openSettings => '설정하기';
 
   @override
-  String get receivedImage_tapToProcess => '처리하려면 탭을 누르세요.';
+  String get receivedImage_tapToProcess => '탭하여 처리';
 
   @override
   String get receivedImage_save => '이미지 저장';
@@ -6752,17 +6634,17 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_syntheticBadge => 'AI 재구성';
+  String get receivedImage_syntheticBadge => 'AI 복원';
 
   @override
   String get receivedImage_packetInfo => '패킷 정보';
 
   @override
-  String get receivedImage_parityRecovered => '패킷 1개를 복구 패킷에서 재구성했습니다.';
+  String get receivedImage_parityRecovered => '복구 패킷으로 패킷 1개를 복원했습니다.';
 
   @override
   String receivedImage_decodeTime(int ms) {
-    return '$ms밀리초에 재구성됨';
+    return '$ms밀리초 만에 복원됨';
   }
 
   @override
@@ -7711,11 +7593,11 @@ class AppLocalizationsKo extends AppLocalizations {
       '같은 문자가 길게 반복되는 경우, 예: \"aaaaaaaaaaaaaaaaaaaa\"';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => '미래 시각 메시지';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      '5분 넘게 앞선 시각으로 보낸 메시지입니다. 라디오 시계가 틀린 사람도 숨겨집니다.';
 
   @override
   String get messageFilter_learning => '스팸 신고에서 학습';
@@ -7797,8 +7679,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get messageFilter_reasonCrossSenderDuplicate => '필터링됨: 여러 발신자의 같은 메시지';
 
   @override
-  String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+  String get messageFilter_reasonFutureTimestamp => '필터링됨: 미래 시각으로 보냄';
 
   @override
   String get messageFilter_reasonLearned => '필터링됨: 스팸으로 표시한 메시지와 비슷함';
@@ -8501,7 +8382,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return '$parent의 하위 지역';
   }
 
   @override
@@ -8529,8 +8410,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => '플러딩 거부';
 
   @override
-  String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+  String get repeater_regionsHasChildren => '하위 지역이 있습니다. 먼저 삭제하세요';
 
   @override
   String get repeater_regionsHome => '홈 지역';
@@ -8547,11 +8427,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get repeater_regionsLoadHint => '새로고침을 눌러 리피터에서 지역을 불러오세요';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => '상위 지역';
 
   @override
-  String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+  String get repeater_regionsParentHelper => '선택 사항. 새 지역을 기존 지역 아래에 둡니다';
 
   @override
   String get repeater_regionsRefresh => '지역 새로고침';
@@ -8906,12 +8785,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'MeshCore $version 기반';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return '빌드 $id';
   }
 
   @override
@@ -9076,7 +8955,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mcoimg_transportChannelText => '채널 텍스트';
 
   @override
-  String get mcoimg_transportDirectMessage => '다이렉트 메시지';
+  String get mcoimg_transportDirectMessage => '직접 메시지';
 
   @override
   String get mcoimg_sendTitle => 'MCOimg 보내기';
@@ -9092,7 +8971,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get mcoimg_airtime => '방송 시간';
+  String get mcoimg_airtime => '에어타임';
 
   @override
   String get mcoimg_airtimeUnknown => '알 수 없음';
@@ -9167,7 +9046,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get mcoimg_airtimeOnePacket => '예상 방송 시간(패킷 1개, 이 무전기)';
+  String get mcoimg_airtimeOnePacket => '예상 에어타임(패킷 1개, 이 무전기)';
 
   @override
   String get mcoimg_encoding => '인코딩 중…';
@@ -9698,18 +9577,443 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chess_moveConfirmPlay => '두기';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => '컴패니언 CLI';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => '응답이 없습니다.';
 
   @override
-  String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+  String get companionCli_requiresFirmware => '펌웨어 v1.18+ 필요 (ver code 14+)';
 
   @override
-  String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+  String get settings_companionCliSubtitle => '이 컴패니언 라디오에서 명령 실행';
+
+  @override
+  String get settings_contactsAndPrivacy => '연락처 및 개인 정보';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return '채팅 글자 크기: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle => '채팅에서 두 손가락으로 벌리거나 오므려도 됩니다';
+
+  @override
+  String get appSettings_chatTextSizeSample => '메시지가 이렇게 보입니다.';
+
+  @override
+  String get appSettings_chatTextSizeReset => '기본 크기로 되돌리기';
+
+  @override
+  String get chat_messagePrivately => '개인 메시지';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return '아직 $name의 어드버트를 받지 못해 개인 메시지를 보낼 수 없습니다.';
+  }
+
+  @override
+  String get chat_addSenderTitle => '연락처에 추가할까요?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name은(는) 연락처에 없습니다. 추가해서 개인 메시지를 보낼까요?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return '어느 $name인가요?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => '이 이름을 쓰는 노드가 여러 개입니다';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return '연락처 가득 참 ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return '$name(으)로 바꿀 연락처를 고르세요';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom => '연락처가 가득 찼고 모두 즐겨찾기입니다. 먼저 하나를 제거하세요.';
+
+  @override
+  String get chat_leastRecentlyActive => '가장 오래 활동 없음';
+
+  @override
+  String get chat_replaceContactTitle => '연락처를 바꿀까요?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return '라디오의 연락처에서 $oldName을(를) 제거하고 $newName을(를) 추가할까요? $oldName과의 채팅 기록은 유지됩니다.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => '바꾸기';
+
+  @override
+  String get shareChannel_title => '채널 공유';
+
+  @override
+  String get shareChannel_scanHint => '이 코드를 스캔해 채널에 참여하세요';
+
+  @override
+  String get shareChannel_warning =>
+      '이 코드가 있으면 누구나 이 채널을 읽고 쓸 수 있습니다. 믿는 사람에게만 공유하세요.';
+
+  @override
+  String get shareChannel_copyLink => '링크 복사';
+
+  @override
+  String get shareChannel_linkCopied => '채널 링크를 복사했습니다';
+
+  @override
+  String get shareChannel_shareFailed => '채널을 공유할 수 없습니다';
+
+  @override
+  String channelSender_options(String name) {
+    return '$name 옵션';
+  }
+
+  @override
+  String get scanner_noRadiosTitle => '라디오를 찾지 못했습니다';
+
+  @override
+  String get scanner_checkRadioOn => '라디오가 켜져 있고 가까이에 있나요?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      '다른 휴대전화나 앱에 이미 연결되어 있나요? 먼저 거기서 연결을 해제하세요.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Bluetooth가 켜져 있고 이 앱의 사용이 허용되어 있나요?';
+
+  @override
+  String get scanner_scanFailedTitle => '스캔하지 못했습니다';
+
+  @override
+  String get scanner_scanFailedMessage => 'Bluetooth를 껐다가 다시 켠 다음 스캔을 누르세요.';
+
+  @override
+  String get scanner_locationOffMessage =>
+      '이 Android 버전에서는 Bluetooth 기기를 찾으려면 위치가 필요합니다. 위치를 켠 다음 스캔을 누르세요.';
+
+  @override
+  String get scanner_notAllowedTitle => '이 앱에 Bluetooth 사용 권한이 없습니다';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      '기기 설정을 열어 이 앱에 Bluetooth를 허용한 다음 스캔을 다시 누르세요.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Android 설정에서 애플리케이션, 이 앱, 권한 순으로 여세요. 근처 기기를 허용하고(Android 11 이하는 위치 허용) 스캔을 다시 누르세요.';
+
+  @override
+  String get login_passwordRejected => '비밀번호가 맞지 않아 거부되었습니다. 확인하고 다시 시도하세요.';
+
+  @override
+  String get login_noAnswer =>
+      '응답이 없습니다. 꺼져 있거나 범위를 벗어났거나 비밀번호가 틀렸을 수 있습니다. 비밀번호가 틀리면 응답이 없는 경우가 많습니다. 비밀번호를 확인하거나 여기서 라우팅을 바꾼 뒤 다시 시도하세요.';
+
+  @override
+  String get login_notSent => '로그인을 보내지 못했습니다. 라디오가 아직 연결되어 있는지 확인하고 다시 시도하세요.';
+
+  @override
+  String get login_usingSavedPassword => '저장한 비밀번호로 로그인하는 중…';
+
+  @override
+  String get snrIndicator_about =>
+      '이 아이콘은 라디오가 근처 리피터를 얼마나 잘 수신하는지 보여줍니다. 막대가 많을수록 신호가 강합니다.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      '라디오가 아직 리피터를 직접 수신하지 못했습니다. 수신하면 여기에 신호가 표시되고, 눌러서 목록을 볼 수 있습니다.';
+
+  @override
+  String get contacts_showOnMap => '지도에서 보기';
+
+  @override
+  String get contacts_myCode => '내 코드';
+
+  @override
+  String get nav_chats => '채팅';
+
+  @override
+  String get chats_search => '채팅과 메시지 검색';
+
+  @override
+  String get chats_filterPeople => '사람';
+
+  @override
+  String get chats_noUnread => '읽지 않은 항목 없음';
+
+  @override
+  String get chats_noPeople => '아직 사람과 주고받은 메시지가 없습니다';
+
+  @override
+  String get chats_noPeopleHint => '메시지를 보낼 연락처를 고르세요. 대화가 여기에 표시됩니다.';
+
+  @override
+  String get chats_empty => '아직 채팅이 없습니다';
+
+  @override
+  String get chats_emptyHint =>
+      '+를 눌러 누군가에게 메시지를 보내거나 채널을 추가하세요. 대화가 여기에 표시됩니다.';
+
+  @override
+  String get chats_new => '새 채팅 또는 채널';
+
+  @override
+  String get chats_messageContact => '연락처에 메시지 보내기';
+
+  @override
+  String get chats_noContactsHint => '먼저 연락처를 추가하면 메시지를 보낼 수 있습니다.';
+
+  @override
+  String get chats_manageChannels => '채널 관리';
+
+  @override
+  String get chats_pin => '맨 위에 고정';
+
+  @override
+  String get chats_unpin => '고정 해제';
+
+  @override
+  String get chats_pinned => '고정됨';
+
+  @override
+  String get chats_markAllReadConfirm => '모든 채팅과 채널을 읽음으로 표시할까요? 되돌릴 수 없습니다.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => '메시지';
+
+  @override
+  String get chats_nothingFound => '결과 없음';
+
+  @override
+  String chats_showAll(int count) {
+    return '모두 보기 ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return '최신 메시지 $count개를 표시합니다. 더 입력해 검색을 좁히세요.';
+  }
+
+  @override
+  String get radioStats_dotHint => '상단 바의 점은 무전기가 송신하거나 수신하는 동안 깜박입니다.';
+
+  @override
+  String get pathTrace_notAvailableHint => '경로의 노드가 통신 범위를 벗어났거나 꺼져 있을 수 있습니다.';
+
+  @override
+  String get settingsSearch_hint => '설정 검색';
+
+  @override
+  String get settingsSearch_noResults => '일치하는 설정이 없습니다';
+
+  @override
+  String get settingsSearch_wordsNodeName => '내 이름, 사용자 이름, 닉네임, 별명, 이름 바꾸기';
+
+  @override
+  String get settingsSearch_wordsRadio => 'LoRa, 주파수, 통신 거리, 프리셋, 전파';
+
+  @override
+  String get settingsSearch_wordsTxPower => '송신 출력, 신호 세기, 통신 거리, 전파 세기';
+
+  @override
+  String get settingsSearch_wordsLocation => '현재 위치, GPS, 좌표, 내가 어디, 장소';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      '내 위치 공유, 위치 숨기기, 위치 추적, 내 위치';
+
+  @override
+  String get settingsSearch_wordsTelemetry => '센서, 온도, 기온, 배터리, 측정값';
+
+  @override
+  String get settingsSearch_wordsAutoAdd => '사람 추가, 새 연락처, 자동 저장, 친구 추가';
+
+  @override
+  String get settingsSearch_wordsTheme => '다크 모드, 야간 모드, 라이트 모드, 화면 모드, 외관';
+
+  @override
+  String get settingsSearch_wordsColorTheme => '색깔, 색상, 스타일, 배경, 꾸미기';
+
+  @override
+  String get settingsSearch_wordsTextSize => '글꼴 크기, 큰 글씨, 글씨 키우기, 확대, 줌';
+
+  @override
+  String get settingsSearch_wordsLanguage => '언어 변경, 한국어, 영어, 말';
+
+  @override
+  String get settingsSearch_wordsNotifications => '알람, 소리, 음소거, 무음, 진동';
+
+  @override
+  String get settingsSearch_wordsImages => '사진, 그림, 이미지, 카메라';
+
+  @override
+  String get settingsSearch_wordsBattery => '배터리 퍼센트, 배터리 잔량 오류, 충전, 잔량';
+
+  @override
+  String get settingsSearch_wordsUnits => '킬로미터, 마일, 거리, 미터, 피트';
+
+  @override
+  String get settingsSearch_wordsOfflineMap => '지도 다운로드, 지도 저장, 인터넷 없이, 데이터 없이';
+
+  @override
+  String get settingsSearch_wordsMapType => '위성, 위성 지도, 지도 스타일, 지도 종류, 지형도';
+
+  @override
+  String get settingsSearch_wordsFilter => '스팸, 차단, 메시지 숨기기, 광고, 금지어';
+
+  @override
+  String get settingsSearch_wordsTranslation => '번역하기, 번역기, 외국어, 메시지 번역';
+
+  @override
+  String get settingsSearch_wordsBackup => '데이터 저장, 옮기기, 새 휴대폰, 가져오기, 내보내기';
+
+  @override
+  String get settingsSearch_wordsReboot => '다시 시작, 리셋, 멈춤, 먹통, 응답 없음';
+
+  @override
+  String get settingsSearch_wordsDelete => '지우기, 제거, 비우기, 초기화';
+
+  @override
+  String get settingsSearch_wordsClock => '시계, 시간이 틀림, 날짜, 시간 맞추기';
+
+  @override
+  String get settingsSearch_wordsLogs => '문제 신고, 문제 해결, 진단, 오류, 버그';
+
+  @override
+  String get settingsSearch_wordsAbout => '앱 버전, 라이선스, 도움말, 정보';
+
+  @override
+  String get radioStats_noRepeaters => '최근 30분 동안 없음';
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '패킷 $countString개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => '수신한 리피터';
+
+  @override
+  String get repeatersHeard_info =>
+      '최근 30분 동안 라디오가 수신한 리피터 (어드버트, 플러딩 패킷, 스캔 응답)';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '리피터 ($countString)';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return '정렬: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString / $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '패킷 $totalString개 중 $countString개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first 또는 $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first 외 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => '어느 것인가요?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return '이 연락처들은 같은 ID($id)를 공유하므로 라디오가 어느 것을 수신했는지 앱에서 알 수 없습니다';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => '리피터 식별';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      '범위 안의 리피터에게 자신을 알리도록 요청합니다. 조용한 리피터도 목록에 표시되고 공유 ID의 이름을 확인할 수 있습니다';
+
+  @override
+  String get repeatersHeard_identifySend => '요청 보내기';
+
+  @override
+  String get repeatersHeard_identifySent =>
+      '요청을 보냈습니다. 응답이 도착하기까지 몇 초 걸릴 수 있습니다.';
+
+  @override
+  String get repeatersHeard_sortPackets => '패킷';
+
+  @override
+  String get repeatersHeard_sortLastHeard => '마지막 수신';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
 
   @override
   String get packetsHeard_title => '수신한 패킷';

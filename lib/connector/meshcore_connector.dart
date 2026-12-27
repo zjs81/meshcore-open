@@ -19,6 +19,7 @@ import '../models/heard_repeaters.dart';
 import '../models/contact.dart';
 import '../models/message_filter.dart';
 import '../models/message.dart';
+import '../models/message_reply.dart';
 import '../models/path_selection.dart';
 import '../models/send_attempt_plan.dart';
 import '../models/translation_support.dart';
@@ -71,6 +72,7 @@ import 'meshcore_connector_tcp.dart';
 import '../storage/bookmark_store.dart';
 import '../storage/channel_message_store.dart';
 import '../storage/history_archive.dart';
+import '../chats/channel_pin_store.dart';
 import '../storage/channel_order_store.dart';
 import '../storage/channel_settings_store.dart';
 import '../storage/channel_region_store.dart';
@@ -265,6 +267,10 @@ class MeshCoreConnector extends ChangeNotifier {
   final List<ScanResult> _scanResults = [];
   final List<ScanResult> _linuxSystemScanResults = [];
   final List<Contact> _contacts = [];
+
+  /// The contacts known when a full contact sync cleared [_contacts], kept
+  /// until one finishes.
+  List<Contact> _contactsBeforeSync = const [];
   final List<Contact> _discoveredContacts = [];
   final List<Channel> _channels = [];
   final Map<String, List<Message>> _conversations = {};
@@ -295,6 +301,7 @@ class MeshCoreConnector extends ChangeNotifier {
       {}; // contactPubKeyHex -> Set of "targetHash_emoji"
 
   StreamSubscription<List<ScanResult>>? _scanSubscription;
+  Object? _lastScanError;
   StreamSubscription<bool>? _isScanningSubscription;
   StreamSubscription<BluetoothConnectionState>? _connectionSubscription;
   StreamSubscription<List<int>>? _notifySubscription;
@@ -690,6 +697,18 @@ class MeshCoreConnector extends ChangeNotifier {
     );
   }
 
+  /// [contacts], plus those a running full sync has not sent again yet.
+  List<Contact> get contactsDuringSync {
+    final received = contacts;
+    if (_contactsBeforeSync.isEmpty) return received;
+    final keys = {for (final c in received) c.publicKeyHex};
+    return List.unmodifiable([
+      ...received,
+      for (final c in _contactsBeforeSync)
+        if (!keys.contains(c.publicKeyHex)) c,
+    ]);
+  }
+
   /// Public key hex that per-radio stores are scoped to: the connected radio,
   /// else the remembered radio whose saved data is shown offline.
   String get storageKeyHex =>
@@ -768,6 +787,22 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   List<Channel> get channels => List.unmodifiable(_channels);
+
+  /// [channels], plus those in slots a running sync has not read again yet.
+  List<Channel> get channelsDuringSync {
+    final received = channels;
+    if (!_isSyncingChannels || _previousChannelsCache.isEmpty) return received;
+    final slots = {for (final c in received) c.index};
+    return List.unmodifiable([
+      ...received,
+      for (final c in _previousChannelsCache)
+        if (c.index >= _nextChannelIndexToRequest && !slots.contains(c.index))
+          c,
+    ]);
+  }
+
+  /// Why the system ended the last scan after it started, or null.
+  Object? get lastScanError => _lastScanError;
   bool get isConnected => _state == MeshCoreConnectionState.connected;
   bool get isLoadingContacts => _isLoadingContacts;
   bool get hasLoadedContacts => _hasLoadedContacts;
@@ -1211,6 +1246,7 @@ class MeshCoreConnector extends ChangeNotifier {
     await sendMessage(
       contact,
       message.text,
+      replyTo: message.replyTo,
       originalText: message.originalText,
       translatedLanguageCode: message.translatedLanguageCode,
       translationModelId: message.translationModelId,
@@ -2074,6 +2110,61 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
+  /// Marks every direct, room and channel chat as read, including contacts
+  /// that are not in the contact list.
+  void markAllRead() {
+    final contactKeys = [
+      for (final entry in _contactUnreadCount.entries)
+        if (entry.value > 0) entry.key,
+    ];
+    final channelSlots = <int>{};
+    for (final channel in [..._channels, ..._cachedChannels]) {
+      if (channel.unreadCount == 0) continue;
+      channel.unreadCount = 0;
+      channelSlots.add(channel.index);
+    }
+    if (contactKeys.isEmpty && channelSlots.isEmpty) return;
+    for (final key in contactKeys) {
+      _contactUnreadCount[key] = 0;
+    }
+    _recalculateCachedUnreadTotals();
+    if (contactKeys.isNotEmpty) {
+      _unreadStore.saveContactUnreadCount(
+        Map<String, int>.from(_contactUnreadCount),
+      );
+    }
+    if (channelSlots.isNotEmpty) _scheduleChannelListSave();
+    for (final key in contactKeys) {
+      _notificationService.clearContactNotification(key, getTotalUnreadCount());
+    }
+    for (final slot in channelSlots) {
+      _notificationService.clearChannelNotification(
+        slot,
+        getTotalUnreadCount(),
+      );
+    }
+    notifyListeners();
+  }
+
+  void _dropContactFromLists(String contactKeyHex) {
+    _contacts.removeWhere((c) => c.publicKeyHex == contactKeyHex);
+    _contactsBeforeSync = [
+      for (final c in _contactsBeforeSync)
+        if (c.publicKeyHex != contactKeyHex) c,
+    ];
+  }
+
+  /// Forgets the unread count of a contact that was removed.
+  void _dropContactUnreadCount(String contactKeyHex) {
+    final removedCount = _contactUnreadCount.remove(contactKeyHex);
+    if (removedCount == null) return;
+    _cachedContactsUnreadTotal = (_cachedContactsUnreadTotal - removedCount)
+        .clamp(0, _cachedContactsUnreadTotal);
+    _unreadStore.saveContactUnreadCount(
+      Map<String, int>.from(_contactUnreadCount),
+    );
+  }
+
   void setContactUnreadCount(String contactKeyHex, int count) {
     final previousCount = _contactUnreadCount[contactKeyHex] ?? 0;
     _contactUnreadCount[contactKeyHex] = count;
@@ -2882,12 +2973,12 @@ class MeshCoreConnector extends ChangeNotifier {
       if (service == null ||
           !(manualTranslation
               ? service.canTranslateIncoming(
-                  text: message.text,
+                  text: message.bodyText,
                   isCli: message.isCli,
                   isOutgoing: message.isOutgoing,
                 )
               : service.shouldAutoTranslateIncoming(
-                  text: message.text,
+                  text: message.bodyText,
                   isCli: message.isCli,
                   isOutgoing: message.isOutgoing,
                 ))) {
@@ -2897,7 +2988,7 @@ class MeshCoreConnector extends ChangeNotifier {
         _appSettingsService?.settings.languageOverride,
       );
       final result = await service.translateIncomingText(
-        text: message.text,
+        text: message.bodyText,
         targetLanguageCode: targetLanguageCode,
       );
       if (result == null) {
@@ -3171,6 +3262,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
     _scanResults.clear();
     _linuxSystemScanResults.clear();
+    _lastScanError = null;
     _setState(MeshCoreConnectionState.scanning);
 
     // Ensure any previous scan is fully stopped. Guard with isScanningNow to
@@ -3249,13 +3341,19 @@ class MeshCoreConnector extends ChangeNotifier {
       await _loadLinuxSystemDevicesForScan();
     }
 
-    _scanSubscription = FlutterBluePlus.scanResults.listen((results) {
-      _scanResults
-        ..clear()
-        ..addAll(results);
-      _mergeLinuxSystemScanResults();
-      notifyListeners();
-    });
+    _scanSubscription = FlutterBluePlus.scanResults.listen(
+      (results) {
+        _scanResults
+          ..clear()
+          ..addAll(results);
+        _mergeLinuxSystemScanResults();
+        notifyListeners();
+      },
+      onError: (Object error) {
+        _lastScanError = error;
+        _appDebugLogService?.warn('Scan failure: $error', tag: 'BLE Scan');
+      },
+    );
 
     try {
       // Filter by the Nordic UART Service UUID rather than by advertised
@@ -4549,6 +4647,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _contactSyncUsesSinceFilter = false;
     _isLoadingContacts = false;
     _hasLoadedContacts = false;
+    _contactsBeforeSync = const [];
     _isLoadingChannels = false;
     _hasLoadedChannels = false;
     _isSyncingQueuedMessages = false;
@@ -5374,6 +5473,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _contactSyncUsesSinceFilter = since != null;
     if (!preserveExisting) {
       _hasLoadedContacts = false;
+      _contactsBeforeSync = contactsDuringSync;
       _stashTelemetryFixes();
       _contacts.clear();
     }
@@ -5528,9 +5628,12 @@ class MeshCoreConnector extends ChangeNotifier {
     await sendFrame(buildGetContactByKeyFrame(pubKey));
   }
 
+  /// [replyTo] is stored with the message; [text] must already start with its
+  /// [MessageReply.wirePrefix].
   Future<void> sendMessage(
     Contact contact,
     String text, {
+    MessageReply? replyTo,
     String? originalText,
     String? translatedLanguageCode,
     String? translationModelId,
@@ -5584,6 +5687,7 @@ class MeshCoreConnector extends ChangeNotifier {
       await _retryService!.sendMessageWithRetry(
         contact: contact,
         text: text,
+        replyTo: replyTo,
         originalText: originalText,
         translatedLanguageCode: translatedLanguageCode,
         translationModelId: translationModelId,
@@ -5595,6 +5699,7 @@ class MeshCoreConnector extends ChangeNotifier {
       final message = Message.outgoing(
         contact.publicKey,
         text,
+        replyTo: replyTo,
         pathLength: resolved.useFlood ? -1 : resolved.hopCount,
         pathBytes: Uint8List.fromList(resolved.pathBytes),
         originalText: originalText,
@@ -6593,7 +6698,7 @@ class MeshCoreConnector extends ChangeNotifier {
       noNotify: true,
     );
     _contactsStorageFull = false;
-    _contacts.removeWhere((c) => c.publicKeyHex == contact.publicKeyHex);
+    _dropContactFromLists(contact.publicKeyHex);
     _knownContactKeys.remove(contact.publicKeyHex);
     if (_contactAddedAt.remove(contact.publicKeyHex) != null) {
       unawaited(_contactAddedAtStore.save(_contactAddedAt));
@@ -6603,13 +6708,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _conversations.remove(contact.publicKeyHex);
     _loadedConversationKeys.remove(contact.publicKeyHex);
     _messageStore.forgetArchive(contact.publicKeyHex);
-    final removedCount = _contactUnreadCount[contact.publicKeyHex] ?? 0;
-    _cachedContactsUnreadTotal = (_cachedContactsUnreadTotal - removedCount)
-        .clamp(0, _cachedContactsUnreadTotal);
-    _contactUnreadCount.remove(contact.publicKeyHex);
-    _unreadStore.saveContactUnreadCount(
-      Map<String, int>.from(_contactUnreadCount),
-    );
+    _dropContactUnreadCount(contact.publicKeyHex);
     if (!keepMessages) _messageStore.clearMessages(contact.publicKeyHex);
     notifyListeners();
   }
@@ -7346,6 +7445,9 @@ class MeshCoreConnector extends ChangeNotifier {
             'Channel slot $slot: ${before ?? 'empty'} -> ${after ?? 'empty'}',
           );
           orderChanged |= _carryChannelOrder(before, after, next);
+          if (before != null && after != null && !next.containsValue(before)) {
+            await ChannelPinStore(selfPublicKeyHex).replace(before, after);
+          }
         }
         _dropChannelSlotState(slot, before);
         await _loadChannelSlotSettings(slot);
@@ -7577,6 +7679,7 @@ class MeshCoreConnector extends ChangeNotifier {
     await _channelRegionStore.clearRegion(channelId);
     await _receivedImageStore?.deleteImagesForChannelId(channelId);
     await _onChannelStorageCleared?.call(channelId);
+    await ChannelPinStore(storageKeyHex).setPinned(channelId, false);
     if (_channelOrder.remove(channelId)) {
       await _channelOrderStore.saveChannelOrder(_channelOrder);
     }
@@ -7686,6 +7789,7 @@ class MeshCoreConnector extends ChangeNotifier {
         }
         _hasLoadedContacts = true;
         if (!_preserveContactsOnRefresh && !_contactSyncUsesSinceFilter) {
+          _contactsBeforeSync = const [];
           // A full sync replaced _contacts; drop keys the radio no longer
           // holds so removed nodes reappear in discovery.
           _knownContactKeys
@@ -7967,6 +8071,7 @@ class MeshCoreConnector extends ChangeNotifier {
         _messageStateOwnerKey != selfPublicKeyHex) {
       _clearSessionMessageState();
       _channels.clear();
+      _previousChannelsCache.clear();
       _cachedChannels = [];
     }
     _messageStateOwnerKey = selfPublicKeyHex;
@@ -8430,7 +8535,9 @@ class MeshCoreConnector extends ChangeNotifier {
       'Firmware deleted contact ${keyHex.substring(0, 8)} to make room',
       tag: 'Connector',
     );
-    _contacts.removeWhere((c) => c.publicKeyHex == keyHex);
+    _dropContactFromLists(keyHex);
+    _dropContactUnreadCount(keyHex);
+    syncAppBadge();
     _knownContactKeys.remove(keyHex);
     if (_contactAddedAt.remove(keyHex) != null) {
       unawaited(_contactAddedAtStore.save(_contactAddedAt));
@@ -8814,6 +8921,7 @@ class MeshCoreConnector extends ChangeNotifier {
           }
         }
       }
+      message = _withReplyTarget(message, contact);
       _addMessage(message.senderKeyHex, message);
       _maybeIncrementContactUnread(message);
       notifyListeners();
@@ -8838,7 +8946,7 @@ class MeshCoreConnector extends ChangeNotifier {
                           MessageTranslationStatus.completed &&
                       translationResult.translatedText.trim().isNotEmpty)
                   ? translationResult.translatedText.trim()
-                  : msg.text.trim();
+                  : msg.bodyText.trim();
               await _notificationService.showMessageNotification(
                 contactName: c?.name ?? 'Unknown',
                 message: resolvedText,
@@ -8854,7 +8962,7 @@ class MeshCoreConnector extends ChangeNotifier {
                           MessageTranslationStatus.completed &&
                       translationResult.translatedText.trim().isNotEmpty)
                   ? translationResult.translatedText.trim()
-                  : msg.text.trim();
+                  : msg.bodyText.trim();
               await _notificationService.showMessageNotification(
                 contactName: c?.name ?? 'Unknown Room',
                 message: resolvedText,
@@ -8868,6 +8976,39 @@ class MeshCoreConnector extends ChangeNotifier {
         }
       }
     }
+  }
+
+  /// Links an incoming `@[name] ` message to the message it answers. The wire
+  /// only names the sender, so as in channels that is their latest message,
+  /// ours included; without one the text stays as it came.
+  Message _withReplyTarget(Message message, Contact? contact) {
+    if (contact == null || message.isOutgoing || message.isCli) return message;
+    final name = ChannelMessage.parseReplyMention(message.text)?.mentionedNode;
+    final messages = _conversations[message.senderKeyHex];
+    if (name == null || messages == null) return message;
+    // Room posts name their author by key prefix.
+    final isRoom = contact.type == advTypeRoom;
+    final authors = isRoom
+        ? allContactsUnfiltered.where((c) => c.name == name).toList()
+        : const <Contact>[];
+    bool isFromNamed(Message m) => m.isOutgoing
+        ? selfName == name
+        : isRoom && m.fourByteRoomContactKey.isNotEmpty
+        ? authors.any(
+            (c) => _matchesPrefix(c.publicKey, m.fourByteRoomContactKey),
+          )
+        : contact.name == name;
+    for (final m in messages.reversed) {
+      if (m.isCli || !isFromNamed(m)) continue;
+      return message.copyWith(
+        replyTo: MessageReply(
+          messageId: m.messageId,
+          senderName: name,
+          text: m.bodyText,
+        ),
+      );
+    }
+    return message;
   }
 
   Message? _parseContactMessage(Uint8List frame) {

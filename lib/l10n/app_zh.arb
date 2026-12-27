@@ -1055,7 +1055,6 @@
   "repeater_received": "接收",
   "repeater_duplicates": "重复",
   "repeater_daysHoursMinsSecs": "{days}天 {hours}小时 {minutes}分 {seconds}秒",
-  "repeater_hoursMinsSecs": "{hours}小时 {minutes}分 {seconds}秒",
   "@repeater_daysHoursMinsSecs": {
     "placeholders": {
       "days": {
@@ -1072,6 +1071,7 @@
       }
     }
   },
+  "repeater_hoursMinsSecs": "{hours}小时 {minutes}分 {seconds}秒",
   "repeater_packetTxTotal": "总计：{total}，泛洪：{flood}，直连：{direct}",
   "@repeater_packetTxTotal": {
     "placeholders": {
@@ -1522,6 +1522,13 @@
   "channelPath_timeLabel": "时间",
   "channelPath_repeatsLabel": "重复",
   "channelPath_pathLabel": "路径 {index}",
+  "@channelPath_pathLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "channelPath_observedLabel": "观察到的",
   "channelPath_observedPathTitle": "观察到的路径 {index} • {hops}",
   "@channelPath_observedPathTitle": {
@@ -1583,13 +1590,6 @@
   "channelPath_noRepeaterLocations": "此路径上没有可用的转发节点位置信息",
   "channelPath_primaryPath": "路径 {index}（主要）",
   "@channelPath_primaryPath": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@channelPath_pathLabel": {
     "placeholders": {
       "index": {
         "type": "int"
@@ -1980,16 +1980,7 @@
   "listFilter_favorites": "收藏",
   "listFilter_addToFavorites": "添加到收藏",
   "listFilter_removeFromFavorites": "从收藏中移除",
-  "@contacts_searchFavorites": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
+  "contacts_searchUsers": "搜索 {number}{str} 位用户...",
   "@contacts_searchUsers": {
     "placeholders": {
       "number": {
@@ -2000,6 +1991,8 @@
       }
     }
   },
+  "contacts_unread": "未读",
+  "contacts_searchRepeaters": "搜索 {number}{str} 重复器...",
   "@contacts_searchRepeaters": {
     "placeholders": {
       "number": {
@@ -2010,6 +2003,8 @@
       }
     }
   },
+  "contacts_searchContactsNoNumber": "搜索联系人...",
+  "contacts_searchRoomServers": "搜索 {number}{str} 房间服务器...",
   "@contacts_searchRoomServers": {
     "placeholders": {
       "number": {
@@ -2020,12 +2015,17 @@
       }
     }
   },
-  "contacts_searchUsers": "搜索 {number}{str} 位用户...",
-  "contacts_unread": "未读",
-  "contacts_searchRepeaters": "搜索 {number}{str} 重复器...",
-  "contacts_searchContactsNoNumber": "搜索联系人...",
-  "contacts_searchRoomServers": "搜索 {number}{str} 房间服务器...",
   "contacts_searchFavorites": "搜索 {number}{str} 收藏...",
+  "@contacts_searchFavorites": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
   "settings_contactSettings": "联系人设置",
   "contactsSettings_title": "联系人设置",
   "contactsSettings_autoAddUsersTitle": "用户",
@@ -2088,6 +2088,13 @@
   "contactsSettings_hopLimitSubtitle": "无线电只会自动添加跳数少于此值的联系人。“已发现的联系人”中仍会保存全部。",
   "contactsSettings_evictDiscoveredContactsTitle": "限制已发现的联系人",
   "contactsSettings_evictDiscoveredContactsSubtitle": "应用将“已发现的联系人”列表限制为 {limit} 条。达到上限时会移除较旧的联系人。关闭后不限数量。",
+  "@contactsSettings_evictDiscoveredContactsSubtitle": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
   "common_deleteAll": "删除全部",
   "discoveredContacts_deleteContactAllContent": "您确定要删除所有发现的联系人吗？",
   "discoveredContacts_deleteContactAll": "删除所有发现的联系人",
@@ -2112,6 +2119,8 @@
   "usbErrorNoDeviceSelected": "未选择任何 USB 设备。",
   "usbErrorPortClosed": "USB 连接未建立。",
   "usbFallbackDeviceName": "Web 串流设备",
+  "usbStatus_searching": "正在搜索 USB 设备...",
+  "usbConnectionFailed": "USB 连接失败：{error}",
   "@usbConnectionFailed": {
     "placeholders": {
       "error": {
@@ -2119,16 +2128,7 @@
       }
     }
   },
-  "usbStatus_searching": "正在搜索 USB 设备...",
-  "usbConnectionFailed": "USB 连接失败：{error}",
   "usbErrorConnectTimedOut": "连接超时。请确保设备已安装 USB 伴侣固件。",
-  "@tcpConnectionFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "tcpHostLabel": "IP地址",
   "tcpHostHint": "192.168.40.10",
   "connectionChoiceTcpLabel": "TCP",
@@ -2139,18 +2139,15 @@
   "tcpErrorUnsupported": "此平台不支持 TCP 传输。",
   "tcpErrorTimedOut": "TCP 连接超时。",
   "tcpConnectionFailed": "TCP 连接失败：{error}",
-  "map_showDiscoveryContacts": "显示发现联系人",
-  "map_setAsMyLocation": "设置为我的位置",
-  "@path_routeWeight": {
+  "@tcpConnectionFailed": {
     "placeholders": {
-      "weight": {
-        "type": "String"
-      },
-      "max": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "map_showDiscoveryContacts": "显示发现联系人",
+  "map_setAsMyLocation": "设置为我的位置",
   "settings_privacySubtitle": "控制要共享的信息",
   "settings_privacySettingsDescription": "选择您的设备与他人共享的信息。",
   "settings_telemetryBaseMode": "遥测基础模式",
@@ -2176,52 +2173,20 @@
   "appSettings_maxMessageRetries": "最大消息重试次数",
   "appSettings_maxMessageRetriesSubtitle": "在将消息标记为失败之前，允许尝试的次数",
   "path_routeWeight": "{weight}/{max}",
-  "settings_multiAck": "多重ACK",
-  "settings_telemetryModeUpdated": "遥测模式已更新",
-  "map_showOverlaps": "重复键重叠",
-  "map_runTraceWithReturnPath": "沿着相同的路径返回",
-  "@radioStats_noiseFloor": {
+  "@path_routeWeight": {
     "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
+      "weight": {
+        "type": "String"
+      },
+      "max": {
         "type": "String"
       }
     }
   },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_stripNoise": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
+  "settings_multiAck": "多重ACK",
+  "settings_telemetryModeUpdated": "遥测模式已更新",
+  "map_showOverlaps": "重复键重叠",
+  "map_runTraceWithReturnPath": "沿着相同的路径返回",
   "chat_sendCooldown": "请稍等片刻后再尝试发送。",
   "appSettings_jumpToOldestUnreadSubtitle": "在打开包含未读消息的聊天时，请滚动到第一个未读消息，而不是最新的消息。",
   "appSettings_autoFetchRepeaterSettings": "自动获取转发节点设置",
@@ -2236,22 +2201,57 @@
   "radioStats_firmwareTooOld": "使用无线电统计功能需要配合使用 v8 或更高版本的固件。",
   "radioStats_waiting": "正在等待数据…",
   "radioStats_noiseFloor": "噪声水平：{noiseDbm} dBm",
-  "radioStats_lastRssi": "上次 RSSI 值：{rssiDbm} dBm",
-  "radioStats_lastSnr": "上次 SNR：{snr} dB",
-  "radioStats_txAir": "TX 频道播出时间（总时长）：{seconds} 秒",
-  "radioStats_rxAir": "RX 使用时长（总时长）：{seconds} 秒",
-  "radioStats_chartCaption": "近期的噪声水平（dBm）。",
-  "radioStats_stripNoise": "噪声水平：{noiseDbm} dBm",
-  "radioStats_stripWaiting": "正在获取收音机数据…",
-  "radioStats_settingsTile": "广播统计数据",
-  "radioStats_settingsSubtitle": "噪声水平、RSSI、信噪比和空中时间",
-  "@translation_downloadFailed": {
+  "@radioStats_noiseFloor": {
     "placeholders": {
-      "error": {
+      "noiseDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_lastRssi": "上次 RSSI 值：{rssiDbm} dBm",
+  "@radioStats_lastRssi": {
+    "placeholders": {
+      "rssiDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_lastSnr": "上次 SNR：{snr} dB",
+  "@radioStats_lastSnr": {
+    "placeholders": {
+      "snr": {
         "type": "String"
       }
     }
   },
+  "radioStats_txAir": "TX 频道播出时间（总时长）：{seconds} 秒",
+  "@radioStats_txAir": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_rxAir": "RX 使用时长（总时长）：{seconds} 秒",
+  "@radioStats_rxAir": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_chartCaption": "近期的噪声水平（dBm）。",
+  "radioStats_stripNoise": "噪声水平：{noiseDbm} dBm",
+  "@radioStats_stripNoise": {
+    "placeholders": {
+      "noiseDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_stripWaiting": "正在获取收音机数据…",
+  "radioStats_settingsTile": "广播统计数据",
+  "radioStats_settingsSubtitle": "噪声水平、RSSI、信噪比和空中时间",
   "translation_title": "翻译",
   "translation_enableSubtitle": "翻译收到的消息，并允许在发送前进行翻译。",
   "translation_composerTitle": "在发送之前进行翻译",
@@ -2275,7 +2275,16 @@
   "translation_modelDownloaded": "翻译模型已下载。",
   "translation_downloadStopped": "下载已停止。",
   "translation_downloadFailed": "下载失败：{error}",
+  "@translation_downloadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "translation_enterUrlFirst": "首先，请输入模型的 URL。",
+  "scanner_linuxPairingPinTitle": "蓝牙配对 PIN",
+  "scanner_linuxPairingPinPrompt": "输入 {deviceName} 的 PIN 码（如果为空，则留空）。",
   "@scanner_linuxPairingPinPrompt": {
     "placeholders": {
       "deviceName": {
@@ -2283,10 +2292,13 @@
       }
     }
   },
-  "scanner_linuxPairingPinTitle": "蓝牙配对 PIN",
-  "scanner_linuxPairingPinPrompt": "输入 {deviceName} 的 PIN 码（如果为空，则留空）。",
   "scanner_linuxPairingHidePin": "隐藏 PIN",
   "scanner_linuxPairingShowPin": "显示PIN码",
+  "translation_composerDisabledHint": "使用原始的打字方式发送消息。",
+  "translation_messageTranslation": "消息翻译",
+  "translation_composerEnabledHint": "消息将在发送前进行翻译。",
+  "translation_translateBeforeSending": "在发送前进行翻译",
+  "translation_translateTo": "翻译成 {language}",
   "@translation_translateTo": {
     "placeholders": {
       "language": {
@@ -2294,23 +2306,18 @@
       }
     }
   },
-  "translation_composerDisabledHint": "使用原始的打字方式发送消息。",
-  "translation_messageTranslation": "消息翻译",
-  "translation_composerEnabledHint": "消息将在发送前进行翻译。",
-  "translation_translateBeforeSending": "在发送前进行翻译",
-  "translation_translateTo": "翻译成 {language}",
   "translation_translationOptions": "翻译选项",
   "translation_systemLanguage": "系统语言",
   "repeater_cliQuickDiscovery": "发现邻居",
   "repeater_cliQuickClockSync": "同步时钟",
+  "repeater_clockSyncAfterLogin": "登录后，自动同步时钟",
   "@repeater_clockSyncAfterLogin": {
     "description": "Repeater setting: auto sync device clock after successful login"
   },
+  "repeater_clockSyncAfterLoginSubtitle": "默认跟随应用设置里的“中继和房间”。开和关只作用于这个中继。",
   "@repeater_clockSyncAfterLoginSubtitle": {
     "description": "Repeater setting subtitle: describes the clock sync after login behavior"
   },
-  "repeater_clockSyncAfterLogin": "登录后，自动同步时钟",
-  "repeater_clockSyncAfterLoginSubtitle": "默认跟随应用设置里的“中继和房间”。开和关只作用于这个中继。",
   "repeater_guestTools": "访客工具",
   "repeater_guest": "重复器信息",
   "chat_sendMessage": "发送消息",
@@ -2427,6 +2434,10 @@
   "channels_via": "via {path}",
   "chat_score": "Score",
   "map_sharedAt": "已分享",
+  "losBlockedSpotsTitle": "被占用区域",
+  "losBlockedSpotsHint": "点击地图上的某个被遮盖的区域，以突出显示该区域。",
+  "losSelectedObstructionTitle": "选择性阻碍",
+  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
   "@losBlockedSpotChip": {
     "placeholders": {
       "distance": {
@@ -2443,6 +2454,7 @@
       }
     }
   },
+  "losSelectedObstructionDetails": "Blocked by {obstruction} {heightUnit}, {distanceFromA} from A and {distanceFromB} from B ({distanceUnit}).",
   "@losSelectedObstructionDetails": {
     "placeholders": {
       "obstruction": {
@@ -2462,54 +2474,11 @@
       }
     }
   },
-  "losBlockedSpotsTitle": "被占用区域",
-  "losBlockedSpotsHint": "点击地图上的某个被遮盖的区域，以突出显示该区域。",
-  "losSelectedObstructionTitle": "选择性阻碍",
-  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
-  "losSelectedObstructionDetails": "Blocked by {obstruction} {heightUnit}, {distanceFromA} from A and {distanceFromB} from B ({distanceUnit}).",
   "chat_markAsUnread": "标记为未读",
   "settings_companionDebugLog": "调试日志",
   "chat_newMessages": "新的消息",
   "settings_companionDebugLogSubtitle": "BLE/TCP/USB 协议、响应和原始数据",
   "repeater_chanUtil": "频道利用率",
-  "@routing_lastWorked": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "@routing_deliveryCounts": {
-    "placeholders": {
-      "successes": {
-        "type": "int"
-      },
-      "failures": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_hopCounter": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_invalidTokens": {
-    "placeholders": {
-      "tokens": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_communityShortId": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "messageStatus_sent": "发送",
   "common_undo": "撤销",
   "messageStatus_delivered": "已送达",
@@ -2542,6 +2511,13 @@
   "routing_qualityFlood": "通过泛洪收到",
   "routing_qualityUntested": "未经测试",
   "routing_lastWorked": "工作于 {when}",
+  "@routing_lastWorked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "routing_neverWorked": "从未得到证实",
   "routing_floodDelivery": "泛洪配送",
   "pathEditor_title": "构建路径",
@@ -2552,73 +2528,49 @@
   "pathEditor_hexLabel": "十六进制前缀",
   "pathEditor_hexHelper": "每跳使用{count}个十六进制字符，用逗号分隔。",
   "pathEditor_invalidTokens": "无效：{tokens}",
+  "@pathEditor_invalidTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "pathEditor_tooManyHops": "最多 64 跳",
   "pathEditor_usePath": "请使用此路径",
   "pathEditor_removeHop": "去除跳点",
   "routing_deliveryCounts": "已送达 {successes}，失败 {failures}",
+  "@routing_deliveryCounts": {
+    "placeholders": {
+      "successes": {
+        "type": "int"
+      },
+      "failures": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_hopCounter": "{count} / 64 跳",
+  "@pathEditor_hopCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_unknownHop": "未知的重复器",
   "map_zoomIn": "放大",
   "map_zoomOut": "放大",
   "map_centerMap": "中心地图",
   "channels_communityShortId": "ID：{id}...",
+  "@channels_communityShortId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "pathTrace_legendGpsConfirmed": "通过GPS确认",
   "pathTrace_legendInferred": "推测的位置",
-  "@pathMap_hopOf": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_observedPaths": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_alternate": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_hopCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_gpsCount": {
-    "placeholders": {
-      "confirmed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_sharedNodeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_partialAnimation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "map_online": "在线",
   "scanner_bluetoothWebUnsupported": "此浏览器或此设备上无法使用蓝牙，请改用 USB 连接。",
   "scanner_webNoAnswer": "无线电无响应。请确保其已开机、在通信范围内，且未连接到其他设备。如果它之前曾与此设备配对，请在系统的蓝牙设置中将其移除，然后重试。",
@@ -2645,13 +2597,51 @@
   "pathMap_animationOn": "显示数据包动画",
   "pathMap_animationOff": "隐藏数据包动画",
   "pathMap_hopOf": "第 {current} 跳，共 {total} 跳",
+  "@pathMap_hopOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_observedPaths": "观测到的路径：{count}",
+  "@pathMap_observedPaths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_primary": "主路径",
   "pathMap_alternate": "备用 {index}",
+  "@pathMap_alternate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_hopCount": "{count, plural, =1{1 跳} other{{count} 跳}}",
+  "@pathMap_hopCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_legendShared": "共享路段",
   "pathMap_legendEstimated": "估算路段",
   "pathMap_sharedNodeCount": "已被 {count} 条路径使用",
+  "@pathMap_sharedNodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_showAllPaths": "显示全部",
   "pathMap_hidePath": "隐藏路径",
   "pathMap_showPath": "显示路径",
@@ -2661,131 +2651,21 @@
   "pathMap_followPacket": "锁定视图跟随数据包",
   "pathMap_unfollowPacket": "解锁视图跟随",
   "pathMap_gpsCount": "{confirmed}/{total} GPS",
+  "@pathMap_gpsCount": {
+    "placeholders": {
+      "confirmed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_partialAnimation": "{count, plural, =1{1 跳无位置信息 — 显示的路径不完整} other{{count} 跳无位置信息 — 显示的路径不完整}}",
-  "@settings_deleteRegionConfirm": {
-    "placeholders": {
-      "region": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_regionSetTo": {
-    "placeholders": {
-      "region": {
-        "type": "String",
-        "example": "de-mitte"
-      }
-    }
-  },
-  "@chat_imagePickFailed": {
-    "description": "Shown when picking or reading a photo to send fails"
-  },
-  "@repeater_pubKeyPrefixHelper": {
-    "placeholders": {
-      "tries": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_packetsCount": {
+  "@pathMap_partialAnimation": {
     "placeholders": {
       "count": {
         "type": "int"
-      }
-    }
-  },
-  "@imageSend_range": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_longSendBody": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sentConfirmation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_sendFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sendingProgress": {
-    "placeholders": {
-      "sent": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_senderPrefix": {
-    "placeholders": {
-      "prefix": {
-        "type": "String"
-      }
-    }
-  },
-  "@receivedImage_incoming": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_incomplete": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_awaiting": {
-    "placeholders": {
-      "bytes": {
-        "type": "int"
-      },
-      "packets": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_secondsValue": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_minutesSecondsValue": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      },
-      "seconds": {
-        "type": "String"
       }
     }
   },
@@ -2801,6 +2681,13 @@
   "settings_regionDeleted": "区域已删除",
   "settings_deleteRegion": "删除区域",
   "settings_deleteRegionConfirm": "从 {region} 列表中删除？",
+  "@settings_deleteRegionConfirm": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "settings_infoFirmware": "固件",
   "repeater_pathHashModeOption0": "0 - 1 字节",
   "repeater_pathHashModeOption1": "1 - 2 字节",
@@ -2820,11 +2707,22 @@
   "appSettings_batteryFullReferenceClearTitle": "清除满电参考值",
   "appSettings_batteryFullReferenceClearConfirm": "清除参考值？只有在充满电后才能重新设置。",
   "channels_regionSetTo": "地区：{region}",
+  "@channels_regionSetTo": {
+    "placeholders": {
+      "region": {
+        "type": "String",
+        "example": "de-mitte"
+      }
+    }
+  },
   "channels_regionNotSet": "地区：无",
   "channels_regionSelect_Title": "选择一个地区",
   "channels_clearRegion": "无碍区域",
-  "chat_sendImageLora": "通过 MeshCore 发送图片",
+  "chat_sendImageLora": "通过无线电发送低分辨率图片",
   "chat_imagePickFailed": "无法打开该图片",
+  "@chat_imagePickFailed": {
+    "description": "Shown when picking or reading a photo to send fails"
+  },
   "chat_receivedGif": "收到一个GIF",
   "repeater_keySettings": "更改身份密钥",
   "repeater_keySettingsSubtitle": "更换公钥/私钥对",
@@ -2836,67 +2734,183 @@
   "repeater_pubKeyHelper": "这是与生成的私钥配对的公钥。您不能直接设置此内容。",
   "repeater_pubKeyPrefix": "期望的前缀",
   "repeater_pubKeyPrefixHelper": "找到一组以这些十六进制数字开头的公钥。预计尝试次数：{tries}",
+  "@repeater_pubKeyPrefixHelper": {
+    "placeholders": {
+      "tries": {
+        "type": "int"
+      }
+    }
+  },
   "imageMessages_enableTitle": "启用图片消息",
-  "imageMessages_enableSubtitle": "通过网格发送图像。需要一次性下载图像模型。",
-  "imageMessages_modelSectionTitle": "图像模型",
+  "imageMessages_enableSubtitle": "通过 Mesh 网络发送图片。需要下载一次图片模型。",
+  "imageMessages_modelSectionTitle": "图片模型",
   "imageMessages_downloadModel": "下载",
   "imageMessages_cancelDownload": "取消",
   "imageMessages_removeModel": "移除模型",
   "imageMessages_modelReady": "准备就绪",
-  "imageMessages_modelNotPublished": "尚未发布——此版本无法下载该内容。",
-  "imageMessages_downloadFailed": "图像模型无法下载。",
-  "imageMessages_autoProcessTitle": "自动处理图像",
-  "imageMessages_autoProcessSubtitle": "每次图像到达后立即重建，每次需要约2GB的内存；若想关闭重建功能，可通过点击取消开启。",
+  "imageMessages_modelNotPublished": "尚未发布——此版本无法下载。",
+  "imageMessages_downloadFailed": "无法下载图片模型。",
+  "imageMessages_autoProcessTitle": "自动处理图片",
+  "imageMessages_autoProcessSubtitle": "图片一到达就立即重建。每次约占用 2 GB 内存一秒钟；关闭则改为点击后重建。",
   "imageSend_title": "发送图片",
-  "imageSend_cropNote": "调整大小至512 × 512 · 宽高比未保留",
+  "imageSend_cropNote": "缩放为 512 × 512 · 不保留宽高比",
   "imageSend_originalSize": "原图",
-  "imageSend_onAirSize": "直播中",
+  "imageSend_onAirSize": "发送大小",
   "imageSend_quality": "质量",
   "imageSend_qualityStandard": "标准",
   "imageSend_qualityHigh": "高",
   "imageSend_packetsLabel": "数据包",
-  "imageSend_airtimeLabel": "播出时间",
+  "imageSend_airtimeLabel": "空中时间",
   "imageSend_sizeLabel": "有效载荷",
   "imageSend_packetsCount": "{count} {count, plural, =1{个数据包} other{个数据包}}",
+  "@imageSend_packetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_range": "{min}–{max}",
+  "@imageSend_range": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_unknownValue": "—",
   "imageSend_radioUnknownTitle": "无线电设置未知",
-  "imageSend_radioUnknownBody": "连接设备以计算播出时间。",
-  "imageSend_longSendTitle": "长距离传输",
-  "imageSend_longSendBody": "这将维持频道大约 {duration} 时间。",
-  "imageSend_floodNote": "泛洪路由：每个中继站都会转发每个数据包，因此信道比这段时间更长地处于繁忙状态。",
-  "imageSend_parityTitle": "恢复包",
-  "imageSend_paritySubtitle": "多一个数据包。群发消息不被确认，因此如果某个数据包丢失，接收方可以重新构建图像。",
+  "imageSend_radioUnknownBody": "连接设备后才能计算空中时间。",
+  "imageSend_longSendTitle": "发送时间较长",
+  "imageSend_longSendBody": "这将占用频道约 {duration}。",
+  "@imageSend_longSendBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSend_floodNote": "泛洪路由：范围内的每个中继器都会转发每个数据包，因此频道繁忙的时间会比这更长。",
+  "imageSend_parityTitle": "添加恢复数据包",
+  "imageSend_paritySubtitle": "额外发送一个数据包。群组消息没有送达确认，因此即使丢失一个数据包，接收方也能重建图片。",
   "imageSend_send": "发送",
   "imageSend_cancel": "取消",
-  "imageSend_encodeFailed": "此图像无法编码。",
-  "imageSend_codecDownloading": "图像模型仍在下载中。",
+  "imageSend_encodeFailed": "无法编码此图片。",
+  "imageSend_codecDownloading": "图片模型仍在下载中。",
   "imageSend_codecUnavailable": "此设备无法发送图片。",
   "imageSend_codecDisabled": "图片消息在设置中已关闭。",
-  "imageSend_deviceUnsupported": "此无线电无法发送图像数据包。请连接运行伴侣固件13或更高版本的设备。",
+  "imageSend_deviceUnsupported": "此无线电无法发送图片数据包。请连接运行伴侣固件 13 或更高版本的设备。",
   "imageSend_directMessagesUnsupported": "图片作为群组数据传输，因此只能发送到频道，而不能直接发送给个人。",
-  "imageSend_tooLarge": "该图像编码的数据包数量超过了网格格式所允许的范围。",
-  "imageSend_sentConfirmation": "图像已作为 {count} {count, plural, =1{个数据包} other{个数据包}} 发送。",
+  "imageSend_tooLarge": "该图片编码后的数据包数量超过了 Mesh 格式允许的上限。",
+  "imageSend_sentConfirmation": "图片已作为 {count} {count, plural, =1{个数据包} other{个数据包}}发送。",
+  "@imageSend_sentConfirmation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_sendFailed": "无法发送图片：{error}",
-  "imageSend_sendingProgress": "发送图像 — 已发送 {sent} 包含 {total}",
+  "@imageSend_sendFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSend_sendingProgress": "正在发送图片 — 第 {sent} 个数据包，共 {total} 个",
+  "@imageSend_sendingProgress": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_senderPrefix": "节点 {prefix}",
-  "receivedImage_incoming": "已收到的 {received} 个包含在 {total} 个包裹中",
+  "@receivedImage_senderPrefix": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "receivedImage_incoming": "{received}/{total} 个数据包",
+  "@receivedImage_incoming": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_queued": "等待解码",
-  "receivedImage_tapToDecode": "点击解锁",
-  "receivedImage_decoding": "重建……大约1秒",
-  "receivedImage_incomplete": "图片不完整 — {received} 已收到 {total} 个数据包",
-  "receivedImage_corrupt": "图像无法重建",
-  "receivedImage_decoderMissing": "收到图片 — 图像解码失败",
+  "receivedImage_tapToDecode": "点击解码",
+  "receivedImage_decoding": "正在重建… 约 1 秒",
+  "receivedImage_incomplete": "图片不完整 — 已收到 {received}/{total} 个数据包",
+  "@receivedImage_incomplete": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receivedImage_corrupt": "无法重建图片",
+  "receivedImage_decoderMissing": "收到图片 — 图片解码已关闭",
   "receivedImage_evicted": "图片已不再存储",
   "receivedImage_retry": "再试一次",
   "receivedImage_decodeAgain": "重新解码",
-  "receivedImage_openSettings": "建立",
+  "receivedImage_openSettings": "去设置",
   "receivedImage_tapToProcess": "点击处理",
   "receivedImage_awaiting": "{bytes} 字节 · {packets} {packets, plural, =1{个数据包} other{个数据包}}",
+  "@receivedImage_awaiting": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      },
+      "packets": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_secondsValue": "{seconds} 秒",
+  "@imageSend_secondsValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_minutesSecondsValue": "{minutes} 分 {seconds} 秒",
+  "@imageSend_minutesSecondsValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "channels_noFreeSlots": "所有频道插槽都已被占用",
   "chat_longMessageRetryNote": "超过158字节：最多发送 {count} 次",
+  "@chat_longMessageRetryNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reaction_report": "表情反应",
   "repeater_bridgeNote": "仅支持带有桥接功能（RS232 或 ESP-NOW）的固件。",
   "repeater_cliHelpGetFloodMaxAdvert": "显示泛洪广播包的最大跳数。",
@@ -2921,13 +2935,6 @@
   "settings_radioSettingsNotApplied": "收音机未应用这些设置",
   "urlImage_enable": "启用URL图片",
   "urlImage_possible": "可能是URL图片，请在设置中启用。",
-  "@chat_longMessageRetryNote": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "messageStatus_failedChannel": "此无线电无法发送这条消息。",
   "messageStatus_resending": "还没有从足够多的中继器听到。已重发 {resends} 次，共 {maxResends} 次。",
   "@messageStatus_resending": {
@@ -2941,13 +2948,6 @@
     }
   },
   "messageStatus_hopsNotReached": "已发送，但只有 {hops} 个中继器（共 {required} 个）回传。它可能已经到达你的无线电收不到的范围之外。",
-  "@contactsSettings_evictDiscoveredContactsSubtitle": {
-    "placeholders": {
-      "limit": {
-        "type": "int"
-      }
-    }
-  },
   "@messageStatus_hopsNotReached": {
     "placeholders": {
       "hops": {
@@ -3091,136 +3091,6 @@
   "notification_replyAppNotRunning": "MeshCore Open 未在运行。请打开它并再次发送回复。",
   "radioStats_sectionSignal": "信号",
   "radioStats_sectionAirtime": "空中时间",
-  "radioStats_noRepeaters": "最近 30 分钟内没有",
-  "radioStats_packetCount": "{count, plural, other{{count} 个数据包}}",
-  "repeatersHeard_title": "听到的中继器",
-  "repeatersHeard_info": "最近 30 分钟内无线电听到的中继器（广播、泛洪数据包和扫描应答）",
-  "repeatersHeard_listTitle": "中继器（{count}）",
-  "repeatersHeard_sortButton": "排序：{order}",
-  "repeatersHeard_countOfTotal": "{count} / {total}",
-  "repeatersHeard_countOfTotalLabel": "{total, plural, other{共 {total} 个数据包中的 {count} 个}}",
-  "repeatersHeard_twoNames": "{first} 或 {second}",
-  "repeatersHeard_moreNames": "{count, plural, other{{first} 或另外 {count} 个}}",
-  "repeatersHeard_chooserTitle": "哪一个？",
-  "repeatersHeard_chooserInfo": "这些联系人共用 ID {id}，应用无法判断无线电听到的是哪一个",
-  "repeatersHeard_identifyTitle": "识别中继器",
-  "repeatersHeard_identifyDescription": "请求范围内的中继器自报身份，以列出安静的中继器并区分共用的 ID",
-  "repeatersHeard_identifySend": "发送请求",
-  "repeatersHeard_identifySent": "请求已发送。应答可能需要几秒钟才能到达。",
-  "repeatersHeard_sortPackets": "数据包",
-  "repeatersHeard_sortLastHeard": "最后听到",
-  "repeatersHeard_shareBelow": "<{percent}",
-  "packetsHeard_title": "听到的数据包",
-  "packetsHeard_description": "最新的在前。应用保留最近 {count} 个",
-  "packetsHeard_empty": "无线电听到的数据包会显示在这里",
-  "packetsHeard_noMatches": "没有符合筛选条件的数据包",
-  "packetsHeard_newPackets": "{count, plural, other{新增 {count}}}",
-  "packetsHeard_showNewPackets": "{count, plural, other{显示 {count} 个新数据包}}",
-  "packetsHeard_packets": "数据包",
-  "packetsHeard_listTitle": "数据包（{count}）",
-  "packetsHeard_listTitleFiltered": "数据包（{shown}/{total}）",
-  "packetsHeard_inMinutes": "{minutes} 分钟内",
-  "packetsHeard_inDuration": "{duration}内",
-  "packetsHeard_duplicates": "重复",
-  "packetsHeard_duplicateShare": "占 {total} 的 {percent}%",
-  "packetsHeard_duplicatesHint": "只显示听到多次的数据包",
-  "packetsHeard_averageHops": "平均跳数",
-  "packetsHeard_maxHops": "最多 {count}",
-  "packetsHeard_perMinute": "每分钟",
-  "packetsHeard_average": "平均",
-  "packetsHeard_types": "类型",
-  "packetsHeard_tapToFilter": "点按筛选",
-  "packetsHeard_typeCode": "{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}",
-  "packetsHeard_typeCodeOther": "T{number}",
-  "packetsHeard_clearFilter": "清除筛选",
-  "packetsHeard_typeAdvert": "广播",
-  "packetsHeard_typeChannelMessage": "频道消息",
-  "packetsHeard_typeChannelData": "频道数据",
-  "packetsHeard_typeDirectMessage": "私信",
-  "packetsHeard_typeAck": "ACK",
-  "packetsHeard_typePath": "路径",
-  "packetsHeard_typeTrace": "追踪",
-  "packetsHeard_typeRequest": "请求",
-  "packetsHeard_typeResponse": "响应",
-  "packetsHeard_typeAnonRequest": "匿名请求",
-  "packetsHeard_typeControl": "控制",
-  "packetsHeard_typeMultipart": "多段",
-  "packetsHeard_typeRaw": "原始",
-  "packetsHeard_typeOther": "类型 {number}",
-  "packetsHeard_typeUnreadable": "无法读取",
-  "packetsHeard_db": "{value}dB",
-  "packetsHeard_dbm": "{value}dBm",
-  "packetsHeard_byteCount": "{count}B",
-  "packetsHeard_ms": "{ms}ms",
-  "packetsHeard_seconds": "{seconds}秒",
-  "packetsHeard_snrLabel": "SNR {value} dB",
-  "packetsHeard_rssiLabel": "RSSI {value} dBm",
-  "packetsHeard_copyMark": "{number}/{total}",
-  "packetsHeard_heardOf": "第 {number} 次听到，共 {total} 次",
-  "packetsHeard_duplicateNumber": "重复 {number}",
-  "packetsHeard_copyNumber": "#{number}",
-  "packetsHeard_after": "+{time}",
-  "packetsHeard_via": "经",
-  "packetsHeard_moreHops": "还有 {count} 个",
-  "packetsHeard_markYours": "你的",
-  "packetsHeard_markYourScan": "你的扫描",
-  "packetsHeard_markNew": "新",
-  "packetsHeard_markBadSignature": "签名无效",
-  "packetsHeard_otherChannel": "其他频道",
-  "packetsHeard_channelHash": "频道 {hash}",
-  "packetsHeard_encrypted": "已加密",
-  "packetsHeard_picturePart": "来自 {sender} 的图片 · 第 {part}/{total} 部分",
-  "packetsHeard_pictureRepairPart": "来自 {sender} 的图片 · 修复部分",
-  "packetsHeard_picture": "图片",
-  "packetsHeard_dataType": "数据类型 {type}",
-  "packetsHeard_confirmsYours": "确认你的消息",
-  "packetsHeard_moreParts": "还有 {count, plural, other{{count} 部分}}",
-  "packetsHeard_traceProgress": "{done}/{total} {total, plural, other{跳}}",
-  "packetsHeard_traceDone": "完成",
-  "packetsHeard_discoverRequest": "发现请求",
-  "packetsHeard_discoverAnswer": "发现应答",
-  "packetsHeard_tag": "标签 {tag}",
-  "packetsHeard_heardYouAt": "以 {snr} 听到你",
-  "packetsHeard_time": "时间",
-  "packetsHeard_path": "路径",
-  "packetsHeard_pathZeroHop": "直接从发送方听到",
-  "packetsHeard_route": "路由",
-  "packetsHeard_hopsToGo": "还剩 {count} {count, plural, other{跳}}",
-  "packetsHeard_regionNamed": "地区 {name}",
-  "packetsHeard_regionUnknown": "未知地区",
-  "packetsHeard_regionNowhere": "不转发",
-  "packetsHeard_allRegions": "所有地区",
-  "packetsHeard_signal": "信号",
-  "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
-  "packetsHeard_firstHeard": "首次听到",
-  "packetsHeard_sentAt": "发送时间",
-  "packetsHeard_compression": "压缩",
-  "packetsHeard_smaz": "SMAZ",
-  "packetsHeard_hash": "哈希",
-  "packetsHeard_key": "密钥",
-  "packetsHeard_name": "名称",
-  "packetsHeard_location": "位置",
-  "packetsHeard_locationNotShared": "未分享",
-  "packetsHeard_signedAt": "签名时间",
-  "packetsHeard_snrPerHop": "每跳 SNR",
-  "packetsHeard_bytes": "字节",
-  "packetsHeard_sizeBytes": "{count} {count, plural, other{字节}}",
-  "packetsHeard_airtimeMs": "空中时间约 {ms} 毫秒",
-  "packetsHeard_airtimeSeconds": "空中时间约 {seconds} 秒",
-  "packetsHeard_field": "{field, select, header{头部} transportCodes{传输代码} pathLength{路径长度} path{路径} snrs{SNR} destination{目标} source{来源} senderKey{发送方密钥} mac{MAC} encrypted{加密数据} channelHash{频道哈希} publicKey{公钥} timestamp{时间戳} signature{签名} flags{标志} location{位置} features{功能} name{名称} ackCode{ACK 代码} multipart{分段} tag{标签} authCode{认证代码} traceFlags{标志} traceRoute{路由} controlType{子类型} typeFilter{类型筛选} since{起始时间} snr{SNR} key{密钥} other{数据}}",
-  "packetsHeard_routeType": "{route, select, transportFlood{传输泛洪} flood{泛洪} direct{直连} other{传输直连}}",
-  "packetsHeard_headerValue": "{route} · {type} · v{version}",
-  "packetsHeard_pathLengthValue": "{count} x {width} {width, plural, other{字节}}",
-  "packetsHeard_idBytes": "{width} 字节 ID",
-  "packetsHeard_decrypted": "已解密",
-  "packetsHeard_signatureValid": "与密钥匹配",
-  "packetsHeard_sinceAny": "任何时间",
-  "packetsHeard_copyAll": "全部复制",
-  "packetsHeard_copyValue": "复制{name}",
-  "packetsHeard_valueCopied": "{name}已复制",
-  "packetsHeard_bytesCopied": "数据包字节已复制",
-  "packetsHeard_openContact": "打开联系人",
-  "packetsHeard_viewPath": "查看路径",
   "imageSend_lossyNote": "压缩到约 {bytes} 字节。接收方的模型会重建它，因此细节会有所不同。",
   "@imageSend_lossyNote": {
     "placeholders": {
@@ -3230,9 +3100,9 @@
     }
   },
   "imageSend_viewOriginal": "原图",
-  "imageSend_viewReconstruction": "收件人看到的",
+  "imageSend_viewReconstruction": "接收方看到的",
   "imageSend_reconstructionUnavailable": "此设备无法预览重建结果。",
-  "imageSend_modelNotDownloaded": "图像模型尚未下载。在设置中下载后才能发送图像。",
+  "imageSend_modelNotDownloaded": "图片模型尚未下载。在设置中下载后才能发送图片。",
   "receivedImage_save": "保存图片",
   "receivedImage_shareCaption": "由 {bytes} 字节经 AI 重建；细节为生成内容，并非传输而来。",
   "@receivedImage_shareCaption": {
@@ -3243,7 +3113,7 @@
     }
   },
   "receivedImage_packetInfo": "数据包信息",
-  "receivedImage_parityRecovered": "已从恢复包重建了一个数据包。",
+  "receivedImage_parityRecovered": "已通过恢复数据包重建了一个数据包。",
   "receivedImage_decodeTime": "在 {ms} 毫秒内重建",
   "@receivedImage_decodeTime": {
     "placeholders": {
@@ -3332,7 +3202,7 @@
   "qr_cameraStartFailed": "无法启动相机。\n{details}",
   "qr_flash": "闪光灯",
   "qr_switchCamera": "切换相机",
-  "imageMessages_downloadFailedWithError": "无法下载图像模型：{error}",
+  "imageMessages_downloadFailedWithError": "无法下载图片模型：{error}",
   "map_nodeId": "ID",
   "map_markerHideHint": "隐藏:离开地图前保持隐藏。",
   "map_markerRemoveHint": "移除:在从筛选菜单中恢复之前保持隐藏。",
@@ -3914,7 +3784,6 @@
   "manualTrace_errorMixedWidths": "所有哈希长度必须相同",
   "manualTrace_errorUnsupportedWidth": "哈希必须为 1、2 或 3 字节（2、4 或 6 个十六进制字符）",
   "manualTrace_errorTooManyHops": "路径过长（最多 {max} 字节）",
-  "manualTrace_errorTraceTooLong": "跳数过多，无法在一次请求中追踪。请减少一些跳，或选择“按输入顺序”。",
   "@manualTrace_errorTooManyHops": {
     "placeholders": {
       "max": {
@@ -3922,6 +3791,7 @@
       }
     }
   },
+  "manualTrace_errorTraceTooLong": "跳数过多，无法在一次请求中追踪。请减少一些跳，或选择“按输入顺序”。",
   "chatSearch_jumpFailed": "在聊天中找不到该消息",
   "chat_clearSelection": "取消选择",
   "chat_deleteSelectedConfirm": "{count, plural, other{要从此设备删除 {count} 条消息吗？}}",
@@ -4197,8 +4067,8 @@
   "settings_exportBookmarksSubtitle": "将已加书签的消息分享或保存为 Markdown 文件。",
   "settings_exportBookmarksSuccess": "书签已导出。",
   "settings_exportBookmarksNoBookmarks": "没有可导出的书签。",
-  "receivedImage_packetEchoes": "数据包 {number}：{count, plural, =0{未听到转发节点} =1{已转发 1 次} other{已转发 {count} 次}}",
-  "receivedImage_recoveryPacketEchoes": "恢复数据包：{count, plural, =0{未听到转发节点} =1{已转发 1 次} other{已转发 {count} 次}}",
+  "receivedImage_packetEchoes": "数据包 {number}：{count, plural, =0{未听到中继器} =1{已转发 1 次} other{已转发 {count} 次}}",
+  "receivedImage_recoveryPacketEchoes": "恢复数据包：{count, plural, =0{未听到中继器} =1{已转发 1 次} other{已转发 {count} 次}}",
   "imageSend_preparingPreview": "正在准备预览…",
   "imageSend_tryAnother": "试试其他版本",
   "imageSend_versionsHint": "每个版本的还原方式略有不同。请选择最接近原照片的一个。",
@@ -4438,7 +4308,7 @@
   "mcoimg_sendTitle": "发送 MCOimg",
   "mcoimg_formatLabel": "MCOimg {version}",
   "mcoimg_bytesUsed": "{bytes} / {budget} 字节",
-  "mcoimg_airtime": "播出时间",
+  "mcoimg_airtime": "空中时间",
   "mcoimg_airtimeUnknown": "未知",
   "mcoimg_conversionWarning": "此编码会转换绘图，颜色或可编辑性可能改变。",
   "mcoimg_doesNotFit": "放不下",
@@ -4462,7 +4332,7 @@
   "mcoimg_toolEllipse": "椭圆",
   "mcoimg_redo": "重做",
   "mcoimg_bytesOver": "超出 {bytes} 字节",
-  "mcoimg_airtimeOnePacket": "预计播出时间（1 个数据包，此电台）",
+  "mcoimg_airtimeOnePacket": "预计空中时间（1 个数据包，此电台）",
   "mcoimg_encoding": "正在编码…",
   "mcoimg_compressingFurther": "正在寻找更小的编码。你现在也可以发送。",
   "mcoimg_senderNameUnknown": "获知电台名称后才能发送。",
@@ -4594,7 +4464,7 @@
   "mcoimg_tryingHarder": "正在深入尝试…",
   "mcoimg_tooBigTitle": "太大，无法直接发送",
   "mcoimg_tooBigBody": "超出单个数据包上限 {over} 字节。你仍可在编辑器中打开并简化，或选择更小的尺寸或调色板。",
-  "mcoimg_sendAsPhoto": "改为作为照片发送",
+  "mcoimg_sendAsPhoto": "改为以照片发送",
   "mcoimg_optimizeToFit": "优化以放入",
   "mcoimg_optimizeToFitHelp": "此绘图无法放入单个数据包。请选择一个能放下的版本。在你选择之前不会有任何改变。",
   "mcoimg_optimizeToFitCurrent": "当前",
@@ -4618,5 +4488,264 @@
   "channels_gameNoticesDefault": "使用应用默认设置",
   "chess_moveConfirmTitle": "走这一步？",
   "chess_moveConfirmBody": "确定要走 {move} 吗？",
-  "chess_moveConfirmPlay": "走棋"
+  "chess_moveConfirmPlay": "走棋",
+  "telemetryProfile_title": "遥测标签",
+  "telemetryProfile_activeLabel": "标签：{name}",
+  "telemetryProfile_firmware": "固件：{version}",
+  "telemetryProfile_firmwareUnknown": "尚未读取固件版本。管理员登录后会读取。",
+  "telemetryProfile_automatic": "自动",
+  "telemetryProfile_automaticMatched": "与此固件匹配：{name}",
+  "telemetryProfile_automaticNoMatch": "没有与此固件匹配的配置",
+  "telemetryProfile_none": "无",
+  "telemetryProfile_noneSubtitle": "普通通道标签",
+  "telemetryProfile_empty": "还没有标签配置：请打开文件或粘贴 JSON",
+  "telemetryProfile_importFile": "打开文件",
+  "telemetryProfile_importFailed": "无法导入：{error}",
+  "telemetryProfile_exportFile": "保存文件",
+  "telemetryProfile_saved": "已保存 {file}",
+  "telemetryProfile_saveFailed": "无法保存：{error}",
+  "telemetryProfile_import": "粘贴 JSON",
+  "telemetryProfile_importHint": "粘贴遥测标签配置（JSON）",
+  "telemetryProfile_imported": "已导入 {name}",
+  "telemetryProfile_export": "复制 JSON",
+  "telemetryProfile_exported": "已将 {name} 复制为 JSON",
+  "telemetryProfile_importedTag": "已导入",
+  "telemetryProfile_remove": "删除导入的配置",
+  "telemetry_powerReportedDiffers": "{power}（传感器发送 {reported} W）",
+  "messageFilter_futureTimestamps": "未来时间的消息",
+  "messageFilter_futureTimestampsSubtitle": "发送时间超前 5 分钟以上的消息。无线电时钟不准的人也会被隐藏。",
+  "messageFilter_reasonFutureTimestamp": "已过滤：发送时间在未来",
+  "repeater_regionsChildOf": "{parent} 的子区域",
+  "repeater_regionsHasChildren": "它有子区域。请先删除子区域",
+  "repeater_regionsParent": "上级区域",
+  "repeater_regionsParentHelper": "可选。将新区域放在现有区域之下",
+  "repeaterInfo_basedOn": "基于 MeshCore {version}",
+  "repeaterInfo_buildId": "构建 {id}",
+  "companionCli_title": "Companion 命令行",
+  "companionCli_noReply": "未收到回复。",
+  "companionCli_requiresFirmware": "需要固件 v1.18+（版本代码 14+）",
+  "settings_companionCliSubtitle": "在此无线电上运行命令",
+  "settings_contactsAndPrivacy": "联系人与隐私",
+  "appSettings_chatTextSize": "聊天文字大小：{percent}%",
+  "appSettings_chatTextSizeSubtitle": "也可以在聊天中用两指缩放",
+  "appSettings_chatTextSizeSample": "您的消息将显示成这样。",
+  "appSettings_chatTextSizeReset": "恢复默认大小",
+  "chat_messagePrivately": "私信",
+  "chat_senderNotHeard": "尚未收到 {name} 的广播，暂时无法私信。",
+  "chat_addSenderTitle": "添加到联系人？",
+  "chat_addSenderToMessage": "{name} 不在您的联系人中。要添加并发送私信吗？",
+  "chat_pickSenderTitle": "哪一个 {name}？",
+  "chat_pickSenderSubtitle": "有多个节点使用此名称",
+  "chat_contactsFullTitle": "联系人已满（{count}/{max}）",
+  "chat_contactsFullSubtitle": "选择一个联系人，用 {name} 替换",
+  "chat_contactsFullNoRoom": "联系人已满，且全部是收藏。请先删除一个。",
+  "chat_leastRecentlyActive": "最久未活动",
+  "chat_replaceContactTitle": "替换联系人？",
+  "chat_replaceContactMessage": "从无线电联系人中删除 {oldName} 并添加 {newName}？与 {oldName} 的聊天记录会保留。",
+  "chat_replaceContactConfirm": "替换",
+  "shareChannel_title": "分享频道",
+  "shareChannel_scanHint": "扫描此二维码加入频道",
+  "shareChannel_warning": "任何拿到此二维码的人都能在此频道中阅读和发言。请只分享给您信任的人。",
+  "shareChannel_copyLink": "复制链接",
+  "shareChannel_linkCopied": "频道链接已复制",
+  "shareChannel_shareFailed": "无法分享频道",
+  "channelSender_options": "{name} 的选项",
+  "scanner_noRadiosTitle": "未找到无线电",
+  "scanner_checkRadioOn": "无线电开机了吗？在附近吗？",
+  "scanner_checkNotInUse": "它是否已连接到其他手机或应用？请先在那里断开。",
+  "scanner_checkBluetoothAllowed": "蓝牙是否已开启，并允许此应用使用？",
+  "scanner_scanFailedTitle": "扫描失败",
+  "scanner_scanFailedMessage": "请关闭蓝牙再重新打开，然后点按“扫描”。",
+  "scanner_locationOffMessage": "此版本的 Android 需要借助位置信息才能查找蓝牙设备。请开启“位置信息”，然后点按“扫描”。",
+  "scanner_notAllowedTitle": "此应用无权使用蓝牙",
+  "scanner_notAllowedMessage": "打开设备设置，允许此应用使用蓝牙，然后再次点按“扫描”。",
+  "scanner_notAllowedAndroidMessage": "打开 Android 设置，依次进入“应用”、本应用、“权限”。允许“附近的设备”（Android 11 及更早版本请允许“位置信息”），然后再次点按“扫描”。",
+  "login_passwordRejected": "密码不正确，请检查后重试。",
+  "login_noAnswer": "没有回应。对方可能已关机或超出范围，也可能是密码错误：密码错误时常常没有回复。请检查密码，或在此更改路由后重试。",
+  "login_notSent": "无法发送登录请求。请确认无线电仍已连接，然后重试。",
+  "login_usingSavedPassword": "正在使用已保存的密码登录…",
+  "snrIndicator_about": "此图标显示您的无线电接收附近转发节点的情况。格数越多，信号越强。",
+  "snrIndicator_noneHeard": "您的无线电还没有直接收到任何转发节点。收到后，这里会显示信号，点按即可查看列表。",
+  "contacts_showOnMap": "在地图上显示",
+  "contacts_myCode": "我的二维码",
+  "nav_chats": "聊天",
+  "chats_search": "搜索聊天和消息",
+  "chats_filterPeople": "个人",
+  "chats_noUnread": "没有未读内容",
+  "chats_noPeople": "还没有与个人的消息",
+  "chats_noPeopleHint": "选择一个联系人发消息，对话会显示在这里。",
+  "chats_empty": "还没有聊天",
+  "chats_emptyHint": "点按 + 给别人发消息或添加频道。对话会显示在这里。",
+  "chats_new": "新建聊天或频道",
+  "chats_messageContact": "给联系人发消息",
+  "chats_noContactsHint": "请先添加联系人，然后就能给对方发消息。",
+  "chats_manageChannels": "管理频道",
+  "chats_pin": "置顶",
+  "chats_unpin": "取消置顶",
+  "chats_pinned": "已置顶",
+  "chats_markAllReadConfirm": "将所有聊天和频道标为已读？此操作无法撤销。",
+  "chats_previewFrom": "{name}：{message}",
+  "chats_messages": "消息",
+  "chats_nothingFound": "未找到任何内容",
+  "chats_showAll": "显示全部（{count}）",
+  "chats_moreMatches": "显示最新的 {count} 条消息。输入更多内容以缩小搜索范围。",
+  "radioStats_dotHint": "顶栏中的圆点会在电台发送或接收时闪烁。",
+  "pathTrace_notAvailableHint": "路径上的某个节点可能超出范围或已关机。",
+  "settingsSearch_hint": "搜索设置",
+  "settingsSearch_noResults": "没有匹配的设置",
+  "settingsSearch_wordsNodeName": "我的名字, 用户名, 昵称, 改名, 名称",
+  "settingsSearch_wordsRadio": "LoRa, 预设, 通信距离, 频率, 频段",
+  "settingsSearch_wordsTxPower": "发射功率, 信号强度, 传输距离, 信号弱, 发送功率",
+  "settingsSearch_wordsLocation": "定位, GPS, 坐标, 我在哪, 经纬度",
+  "settingsSearch_wordsShareLocation": "分享我的位置, 隐藏位置, 定位, 追踪, 隐私",
+  "settingsSearch_wordsTelemetry": "传感器, 温度, 电池, 电量, 湿度",
+  "settingsSearch_wordsAutoAdd": "自动加人, 新联系人, 加好友, 自动保存, 好友",
+  "settingsSearch_wordsTheme": "深色模式, 夜间模式, 浅色模式, 外观, 黑色背景",
+  "settingsSearch_wordsColorTheme": "颜色, 色彩, 风格, 背景, 外观",
+  "settingsSearch_wordsTextSize": "字体大小, 字号, 放大字体, 大字, 缩放",
+  "settingsSearch_wordsLanguage": "切换语言, 中文, 英文, 修改语言",
+  "settingsSearch_wordsNotifications": "提醒, 声音, 静音, 消息提示, 免打扰",
+  "settingsSearch_wordsImages": "图片, 照片, 相机, 拍照, 发图",
+  "settingsSearch_wordsBattery": "电量百分比, 电量不准, 充电, 剩余电量, 电芯",
+  "settingsSearch_wordsUnits": "公里, 英里, 距离, 米, 英尺",
+  "settingsSearch_wordsOfflineMap": "下载地图, 保存地图, 没有网络, 断网, 无网",
+  "settingsSearch_wordsMapType": "卫星图, 地图样式, 地图类型, 地形图, 图层",
+  "settingsSearch_wordsFilter": "垃圾信息, 屏蔽, 拉黑, 隐藏消息, 屏蔽词",
+  "settingsSearch_wordsTranslation": "翻译消息, 外语, 译文, 英文",
+  "settingsSearch_wordsBackup": "保存数据, 换手机, 数据迁移, 导入, 导出",
+  "settingsSearch_wordsReboot": "重新启动, 复位, 死机, 卡住, 没反应",
+  "settingsSearch_wordsDelete": "移除, 清空, 清除, 抹掉, 重置",
+  "settingsSearch_wordsClock": "时钟, 时间不对, 日期, 校时, 对时",
+  "settingsSearch_wordsLogs": "报告问题, 故障排除, 诊断, 错误, 反馈",
+  "settingsSearch_wordsAbout": "版本号, 许可证, 帮助, 软件信息",
+  "radioStats_noRepeaters": "最近 30 分钟内没有",
+  "radioStats_packetCount": "{count, plural, other{{count} 个数据包}}",
+  "repeatersHeard_title": "听到的中继器",
+  "repeatersHeard_info": "最近 30 分钟内无线电听到的中继器（广播、泛洪数据包和扫描应答）",
+  "repeatersHeard_listTitle": "中继器（{count}）",
+  "repeatersHeard_sortButton": "排序：{order}",
+  "repeatersHeard_countOfTotal": "{count} / {total}",
+  "repeatersHeard_countOfTotalLabel": "{total, plural, other{共 {total} 个数据包中的 {count} 个}}",
+  "repeatersHeard_twoNames": "{first} 或 {second}",
+  "repeatersHeard_moreNames": "{count, plural, other{{first} 或另外 {count} 个}}",
+  "repeatersHeard_chooserTitle": "哪一个？",
+  "repeatersHeard_chooserInfo": "这些联系人共用 ID {id}，应用无法判断无线电听到的是哪一个",
+  "repeatersHeard_identifyTitle": "识别中继器",
+  "repeatersHeard_identifyDescription": "请求范围内的中继器自报身份，以列出安静的中继器并区分共用的 ID",
+  "repeatersHeard_identifySend": "发送请求",
+  "repeatersHeard_identifySent": "请求已发送。应答可能需要几秒钟才能到达。",
+  "repeatersHeard_sortPackets": "数据包",
+  "repeatersHeard_sortLastHeard": "最后听到",
+  "repeatersHeard_shareBelow": "<{percent}",
+  "packetsHeard_title": "听到的数据包",
+  "packetsHeard_description": "最新的在前。应用保留最近 {count} 个",
+  "packetsHeard_empty": "无线电听到的数据包会显示在这里",
+  "packetsHeard_noMatches": "没有符合筛选条件的数据包",
+  "packetsHeard_newPackets": "{count, plural, other{新增 {count}}}",
+  "packetsHeard_showNewPackets": "{count, plural, other{显示 {count} 个新数据包}}",
+  "packetsHeard_packets": "数据包",
+  "packetsHeard_listTitle": "数据包（{count}）",
+  "packetsHeard_listTitleFiltered": "数据包（{shown}/{total}）",
+  "packetsHeard_inMinutes": "{minutes} 分钟内",
+  "packetsHeard_inDuration": "{duration}内",
+  "packetsHeard_duplicates": "重复",
+  "packetsHeard_duplicateShare": "占 {total} 的 {percent}%",
+  "packetsHeard_duplicatesHint": "只显示听到多次的数据包",
+  "packetsHeard_averageHops": "平均跳数",
+  "packetsHeard_maxHops": "最多 {count}",
+  "packetsHeard_perMinute": "每分钟",
+  "packetsHeard_average": "平均",
+  "packetsHeard_types": "类型",
+  "packetsHeard_tapToFilter": "点按筛选",
+  "packetsHeard_typeCode": "{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}",
+  "packetsHeard_typeCodeOther": "T{number}",
+  "packetsHeard_clearFilter": "清除筛选",
+  "packetsHeard_typeAdvert": "广播",
+  "packetsHeard_typeChannelMessage": "频道消息",
+  "packetsHeard_typeChannelData": "频道数据",
+  "packetsHeard_typeDirectMessage": "私信",
+  "packetsHeard_typeAck": "ACK",
+  "packetsHeard_typePath": "路径",
+  "packetsHeard_typeTrace": "追踪",
+  "packetsHeard_typeRequest": "请求",
+  "packetsHeard_typeResponse": "响应",
+  "packetsHeard_typeAnonRequest": "匿名请求",
+  "packetsHeard_typeControl": "控制",
+  "packetsHeard_typeMultipart": "多段",
+  "packetsHeard_typeRaw": "原始",
+  "packetsHeard_typeOther": "类型 {number}",
+  "packetsHeard_typeUnreadable": "无法读取",
+  "packetsHeard_db": "{value}dB",
+  "packetsHeard_dbm": "{value}dBm",
+  "packetsHeard_byteCount": "{count}B",
+  "packetsHeard_ms": "{ms}ms",
+  "packetsHeard_seconds": "{seconds}秒",
+  "packetsHeard_snrLabel": "SNR {value} dB",
+  "packetsHeard_rssiLabel": "RSSI {value} dBm",
+  "packetsHeard_copyMark": "{number}/{total}",
+  "packetsHeard_heardOf": "第 {number} 次听到，共 {total} 次",
+  "packetsHeard_duplicateNumber": "重复 {number}",
+  "packetsHeard_copyNumber": "#{number}",
+  "packetsHeard_after": "+{time}",
+  "packetsHeard_via": "经",
+  "packetsHeard_moreHops": "还有 {count} 个",
+  "packetsHeard_markYours": "你的",
+  "packetsHeard_markYourScan": "你的扫描",
+  "packetsHeard_markNew": "新",
+  "packetsHeard_markBadSignature": "签名无效",
+  "packetsHeard_otherChannel": "其他频道",
+  "packetsHeard_channelHash": "频道 {hash}",
+  "packetsHeard_encrypted": "已加密",
+  "packetsHeard_picturePart": "来自 {sender} 的图片 · 第 {part}/{total} 部分",
+  "packetsHeard_pictureRepairPart": "来自 {sender} 的图片 · 修复部分",
+  "packetsHeard_picture": "图片",
+  "packetsHeard_dataType": "数据类型 {type}",
+  "packetsHeard_confirmsYours": "确认你的消息",
+  "packetsHeard_moreParts": "还有 {count, plural, other{{count} 部分}}",
+  "packetsHeard_traceProgress": "{done}/{total} {total, plural, other{跳}}",
+  "packetsHeard_traceDone": "完成",
+  "packetsHeard_discoverRequest": "发现请求",
+  "packetsHeard_discoverAnswer": "发现应答",
+  "packetsHeard_tag": "标签 {tag}",
+  "packetsHeard_heardYouAt": "以 {snr} 听到你",
+  "packetsHeard_time": "时间",
+  "packetsHeard_path": "路径",
+  "packetsHeard_pathZeroHop": "直接从发送方听到",
+  "packetsHeard_route": "路由",
+  "packetsHeard_hopsToGo": "还剩 {count} {count, plural, other{跳}}",
+  "packetsHeard_regionNamed": "地区 {name}",
+  "packetsHeard_regionUnknown": "未知地区",
+  "packetsHeard_regionNowhere": "不转发",
+  "packetsHeard_allRegions": "所有地区",
+  "packetsHeard_signal": "信号",
+  "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_firstHeard": "首次听到",
+  "packetsHeard_sentAt": "发送时间",
+  "packetsHeard_compression": "压缩",
+  "packetsHeard_smaz": "SMAZ",
+  "packetsHeard_hash": "哈希",
+  "packetsHeard_key": "密钥",
+  "packetsHeard_name": "名称",
+  "packetsHeard_location": "位置",
+  "packetsHeard_locationNotShared": "未分享",
+  "packetsHeard_signedAt": "签名时间",
+  "packetsHeard_snrPerHop": "每跳 SNR",
+  "packetsHeard_bytes": "字节",
+  "packetsHeard_sizeBytes": "{count} {count, plural, other{字节}}",
+  "packetsHeard_airtimeMs": "空中时间约 {ms} 毫秒",
+  "packetsHeard_airtimeSeconds": "空中时间约 {seconds} 秒",
+  "packetsHeard_field": "{field, select, header{头部} transportCodes{传输代码} pathLength{路径长度} path{路径} snrs{SNR} destination{目标} source{来源} senderKey{发送方密钥} mac{MAC} encrypted{加密数据} channelHash{频道哈希} publicKey{公钥} timestamp{时间戳} signature{签名} flags{标志} location{位置} features{功能} name{名称} ackCode{ACK 代码} multipart{分段} tag{标签} authCode{认证代码} traceFlags{标志} traceRoute{路由} controlType{子类型} typeFilter{类型筛选} since{起始时间} snr{SNR} key{密钥} other{数据}}",
+  "packetsHeard_routeType": "{route, select, transportFlood{传输泛洪} flood{泛洪} direct{直连} other{传输直连}}",
+  "packetsHeard_headerValue": "{route} · {type} · v{version}",
+  "packetsHeard_pathLengthValue": "{count} x {width} {width, plural, other{字节}}",
+  "packetsHeard_idBytes": "{width} 字节 ID",
+  "packetsHeard_decrypted": "已解密",
+  "packetsHeard_signatureValid": "与密钥匹配",
+  "packetsHeard_sinceAny": "任何时间",
+  "packetsHeard_copyAll": "全部复制",
+  "packetsHeard_copyValue": "复制{name}",
+  "packetsHeard_valueCopied": "{name}已复制",
+  "packetsHeard_bytesCopied": "数据包字节已复制",
+  "packetsHeard_openContact": "打开联系人",
+  "packetsHeard_viewPath": "查看路径"
 }

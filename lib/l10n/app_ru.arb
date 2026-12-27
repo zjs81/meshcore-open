@@ -38,6 +38,13 @@
   "common_loading": "Загрузка...",
   "common_notAvailable": "—",
   "common_percentValue": "{percent}%",
+  "@common_percentValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "common_autoRefresh": "Автообновление",
   "common_interval": "Интервал",
   "scanner_scanning": "Поиск устройств...",
@@ -817,6 +824,16 @@
   "telemetry_voltageValue": "{volts}В",
   "telemetry_currentValue": "{amps}А",
   "telemetry_temperatureValue": "{celsius}°C / {fahrenheit}°F",
+  "@telemetry_temperatureValue": {
+    "placeholders": {
+      "celsius": {
+        "type": "String"
+      },
+      "fahrenheit": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_digitalInputLabel": "Цифровой вход",
   "telemetry_digitalOutputLabel": "Цифровой выход",
   "telemetry_analogInputLabel": "Аналоговый вход",
@@ -875,7 +892,27 @@
   "channelPath_observedPathTitle": "Наблюдаемый путь {index} • {hops}",
   "channelPath_noLocationData": "Нет данных о местоположении",
   "channelPath_timeWithDate": "{day}/{month} {time}",
+  "@channelPath_timeWithDate": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "channelPath_timeOnly": "{time}",
+  "@channelPath_timeOnly": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "channelPath_unknownPath": "Неизвестный",
   "channelPath_floodPath": "Flood",
   "channelPath_directPath": "Прямой",
@@ -887,6 +924,16 @@
   "channelPath_pathLabelTitle": "Путь",
   "channelPath_observedPathHeader": "Наблюдаемый путь",
   "channelPath_selectedPathLabel": "{label} • {prefixes}",
+  "@channelPath_selectedPathLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "prefixes": {
+        "type": "String"
+      }
+    }
+  },
   "channelPath_noHopDetailsAvailable": "Детали хопов для этого пакета недоступны.",
   "channelPath_unknownRepeater": "Неизвестный репитер",
   "community_title": "Сообщество",
@@ -946,6 +993,8 @@
   "listFilter_roomServers": "Серверы комнат",
   "listFilter_unreadOnly": "Только непрочитанные",
   "listFilter_newGroup": "Новая группа",
+  "chat_open": "Открыть",
+  "chat_couldNotOpenLink": "Не удалось открыть ссылку: {url}",
   "@chat_couldNotOpenLink": {
     "placeholders": {
       "url": {
@@ -953,6 +1002,9 @@
       }
     }
   },
+  "chat_openLink": "Открыть ссылку?",
+  "chat_openLinkConfirmation": "Хотите открыть эту ссылку в вашем браузере?",
+  "neighbors_heardAgo": "Слушал(а): {time} назад",
   "@neighbors_heardAgo": {
     "placeholders": {
       "time": {
@@ -960,19 +1012,7 @@
       }
     }
   },
-  "chat_open": "Открыть",
-  "chat_couldNotOpenLink": "Не удалось открыть ссылку: {url}",
-  "chat_openLink": "Открыть ссылку?",
-  "chat_openLinkConfirmation": "Хотите открыть эту ссылку в вашем браузере?",
-  "neighbors_heardAgo": "Слушал(а): {time} назад",
   "chat_invalidLink": "Неправильный формат ссылки",
-  "@contacts_pathTraceTo": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "pathTrace_you": "Вы",
   "pathTrace_failed": "Путь трассировки не выполнен.",
   "pathTrace_notAvailable": "Трассировка пути недоступна.",
@@ -985,6 +1025,13 @@
   "contacts_roomPing": "Пинговать сервер комнаты",
   "contacts_chatTraceRoute": "Трассировка маршрута",
   "contacts_pathTraceTo": "Показать маршрут к {name}",
+  "@contacts_pathTraceTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_contactImported": "Контакт был импортирован",
   "contacts_contactImportFailed": "Контакт не удалось импортировать",
   "contacts_invalidAdvertFormat": "Недействительные контактные данные",
@@ -1043,7 +1090,7 @@
     }
   },
   "notification_sentGif": "Отправил GIF",
-  "notification_sentImage": "Отправил изображение",
+  "notification_sentImage": "Отправил(а) изображение",
   "export_messagesTitle": "Сообщения",
   "export_messagesDescription": "Сообщения в закладках, сохранённые как файл Markdown.",
   "export_locationsTitle": "Местоположения контактов",
@@ -1231,26 +1278,7 @@
   "listFilter_addToFavorites": "Добавить в избранное",
   "listFilter_favorites": "Избранное",
   "listFilter_removeFromFavorites": "Удалить из избранного",
-  "@contacts_searchFavorites": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
-  "@contacts_searchUsers": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
+  "contacts_searchRepeaters": "Поиск {number}{str} ретрансляторов...",
   "@contacts_searchRepeaters": {
     "placeholders": {
       "number": {
@@ -1261,6 +1289,9 @@
       }
     }
   },
+  "contacts_searchContactsNoNumber": "Поиск контактов...",
+  "contacts_unread": "Непрочитанное",
+  "contacts_searchRoomServers": "Поиск {number}{str} серверов комнат...",
   "@contacts_searchRoomServers": {
     "placeholders": {
       "number": {
@@ -1271,12 +1302,28 @@
       }
     }
   },
-  "contacts_searchRepeaters": "Поиск {number}{str} ретрансляторов...",
-  "contacts_searchContactsNoNumber": "Поиск контактов...",
-  "contacts_unread": "Непрочитанное",
-  "contacts_searchRoomServers": "Поиск {number}{str} серверов комнат...",
   "contacts_searchFavorites": "Поиск {number}{str} избранного...",
+  "@contacts_searchFavorites": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_searchUsers": "Поиск {number}{str} пользователей...",
+  "@contacts_searchUsers": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
   "settings_contactSettings": "Настройки контактов",
   "settings_contactSettingsSubtitle": "Настройки добавления контактов",
   "contactsSettings_autoAddTitle": "Автодобавление контактов",
@@ -1370,6 +1417,8 @@
   "usbErrorNoDeviceSelected": "Не было выбрано ни одно устройство USB.",
   "usbErrorPortClosed": "USB-соединение не установлено.",
   "usbFallbackDeviceName": "Устройство для последовательного подключения к сети",
+  "usbStatus_searching": "Поиск USB-устройств...",
+  "usbConnectionFailed": "Не удалось установить соединение через USB: {error}",
   "@usbConnectionFailed": {
     "placeholders": {
       "error": {
@@ -1377,16 +1426,7 @@
       }
     }
   },
-  "usbStatus_searching": "Поиск USB-устройств...",
-  "usbConnectionFailed": "Не удалось установить соединение через USB: {error}",
   "usbErrorConnectTimedOut": "Соединение не установлено. Убедитесь, что устройство имеет установленное программное обеспечение USB Companion.",
-  "@tcpConnectionFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "tcpHostHint": "192.168.40.10",
   "connectionChoiceTcpLabel": "TCP",
   "tcpHostLabel": "IP-адрес",
@@ -1397,18 +1437,15 @@
   "tcpErrorUnsupported": "Протокол TCP не поддерживается на этой платформе.",
   "tcpErrorTimedOut": "Соединение TCP не удалось установить.",
   "tcpConnectionFailed": "Не удалось установить соединение TCP: {error}",
-  "map_showDiscoveryContacts": "Показать контакты Discovery",
-  "map_setAsMyLocation": "Установить мое местоположение",
-  "@path_routeWeight": {
+  "@tcpConnectionFailed": {
     "placeholders": {
-      "weight": {
-        "type": "String"
-      },
-      "max": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "map_showDiscoveryContacts": "Показать контакты Discovery",
+  "map_setAsMyLocation": "Установить мое местоположение",
   "settings_privacy": "Настройки конфиденциальности",
   "settings_privacySubtitle": "Контролируйте, какую информацию делиться",
   "settings_telemetryLocationMode": "Режим местоположения телеметрии",
@@ -1450,51 +1487,19 @@
   "appSettings_uploadIpfsApiKey": "API-ключ загрузки",
   "appSettings_ipfsImageLinksDescription": "Публичный шлюз скачивает изображения в формате ipfs:. Шлюз загрузки используется для создания ссылок на загруженные изображения или файлы.",
   "path_routeWeight": "{weight}/{max}",
-  "settings_telemetryModeUpdated": "Режим телеметрии обновлен",
-  "map_showOverlaps": "Перекрытия ключа повтора",
-  "map_runTraceWithReturnPath": "Вернуться обратно по тому же пути",
-  "@radioStats_noiseFloor": {
+  "@path_routeWeight": {
     "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
+      "weight": {
+        "type": "String"
+      },
+      "max": {
         "type": "String"
       }
     }
   },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_stripNoise": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
+  "settings_telemetryModeUpdated": "Режим телеметрии обновлен",
+  "map_showOverlaps": "Перекрытия ключа повтора",
+  "map_runTraceWithReturnPath": "Вернуться обратно по тому же пути",
   "chat_sendCooldown": "Пожалуйста, подождите немного, прежде чем отправлять сообщение снова.",
   "appSettings_jumpToOldestUnread": "Перейти к самому старому непрочитанному сообщению",
   "appSettings_languageHu": "Венгерский",
@@ -1509,22 +1514,57 @@
   "radioStats_firmwareTooOld": "Для работы радиостатистики требуется установленная версия прошивки v8 или более новая.",
   "radioStats_waiting": "Ожидаем данных…",
   "radioStats_noiseFloor": "Уровень шума: {noiseDbm} дБм",
-  "radioStats_lastRssi": "Последнее значение RSSI: {rssiDbm} дБм",
-  "radioStats_lastSnr": "Последнее значение SNR: {snr} дБ",
-  "radioStats_txAir": "Время эфира на телеканале TX (общее): {seconds} секунд",
-  "radioStats_rxAir": "Общее время использования RX (в секундах): {seconds} с",
-  "radioStats_chartCaption": "Уровень шума (дБм) на основе последних измерений.",
-  "radioStats_stripNoise": "Уровень шума: {noiseDbm} дБм",
-  "radioStats_stripWaiting": "Получение данных о радио…",
-  "radioStats_settingsTile": "Статистика радиовещания",
-  "radioStats_settingsSubtitle": "Уровень шума, RSSI, SNR и время передачи",
-  "@translation_downloadFailed": {
+  "@radioStats_noiseFloor": {
     "placeholders": {
-      "error": {
+      "noiseDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_lastRssi": "Последнее значение RSSI: {rssiDbm} дБм",
+  "@radioStats_lastRssi": {
+    "placeholders": {
+      "rssiDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_lastSnr": "Последнее значение SNR: {snr} дБ",
+  "@radioStats_lastSnr": {
+    "placeholders": {
+      "snr": {
         "type": "String"
       }
     }
   },
+  "radioStats_txAir": "Время эфира на телеканале TX (общее): {seconds} секунд",
+  "@radioStats_txAir": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_rxAir": "Общее время использования RX (в секундах): {seconds} с",
+  "@radioStats_rxAir": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_chartCaption": "Уровень шума (дБм) на основе последних измерений.",
+  "radioStats_stripNoise": "Уровень шума: {noiseDbm} дБм",
+  "@radioStats_stripNoise": {
+    "placeholders": {
+      "noiseDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_stripWaiting": "Получение данных о радио…",
+  "radioStats_settingsTile": "Статистика радиовещания",
+  "radioStats_settingsSubtitle": "Уровень шума, RSSI, SNR и время передачи",
   "translation_enableSubtitle": "Переводить входящие сообщения и позволять предварительный перевод перед отправкой.",
   "translation_composerTitle": "Переводить перед отправкой",
   "translation_title": "Перевод",
@@ -1548,14 +1588,19 @@
   "translation_modelDownloaded": "Модель перевода загружена.",
   "translation_downloadStopped": "Процесс загрузки был прерван.",
   "translation_downloadFailed": "Не удалось скачать: {error}",
-  "translation_enterUrlFirst": "Сначала введите URL модели.",
-  "@scanner_linuxPairingPinPrompt": {
+  "@translation_downloadFailed": {
     "placeholders": {
-      "deviceName": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "translation_enterUrlFirst": "Сначала введите URL модели.",
+  "translation_translateBeforeSending": "Перевести перед отправкой",
+  "translation_composerEnabledHint": "Сообщения будут переведены перед отправкой.",
+  "translation_messageTranslation": "Перевод сообщения",
+  "translation_composerDisabledHint": "Отправляйте сообщения на языке, в котором они были изначально набраны.",
+  "translation_translateTo": "Перевести на {language}",
   "@translation_translateTo": {
     "placeholders": {
       "language": {
@@ -1563,15 +1608,17 @@
       }
     }
   },
-  "translation_translateBeforeSending": "Перевести перед отправкой",
-  "translation_composerEnabledHint": "Сообщения будут переведены перед отправкой.",
-  "translation_messageTranslation": "Перевод сообщения",
-  "translation_composerDisabledHint": "Отправляйте сообщения на языке, в котором они были изначально набраны.",
-  "translation_translateTo": "Перевести на {language}",
   "translation_translationOptions": "Варианты перевода",
   "translation_systemLanguage": "Язык системы",
   "scanner_linuxPairingShowPin": "Показать PIN",
   "scanner_linuxPairingPinPrompt": "Введите PIN‑код для {deviceName} (оставьте пустым, если нет).",
+  "@scanner_linuxPairingPinPrompt": {
+    "placeholders": {
+      "deviceName": {
+        "type": "String"
+      }
+    }
+  },
   "scanner_linuxPairingHidePin": "Скрыть PIN",
   "scanner_linuxPairingPinTitle": "PIN‑код сопряжения Bluetooth",
   "repeater_cliQuickDiscovery": "Обнаружить Соседей",
@@ -1623,7 +1670,18 @@
   "channels_via": "через {path}",
   "chat_score": "Оценка",
   "settings_multiAck": "Несколько подтверждений",
+  "@settings_multiAck": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "map_sharedAt": "Поделено",
+  "losBlockedSpotsHint": "Щелкните по заблокированной области, чтобы выделить ее на карте.",
+  "losBlockedSpotsTitle": "Зарезервированные места",
+  "losSelectedObstructionTitle": "Выбранный объект, препятствующий движению",
+  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
   "@losBlockedSpotChip": {
     "placeholders": {
       "distance": {
@@ -1640,6 +1698,7 @@
       }
     }
   },
+  "losSelectedObstructionDetails": "Blocked by {obstruction} {heightUnit}, {distanceFromA} from A and {distanceFromB} from B ({distanceUnit}).",
   "@losSelectedObstructionDetails": {
     "placeholders": {
       "obstruction": {
@@ -1659,11 +1718,6 @@
       }
     }
   },
-  "losBlockedSpotsHint": "Щелкните по заблокированной области, чтобы выделить ее на карте.",
-  "losBlockedSpotsTitle": "Зарезервированные места",
-  "losSelectedObstructionTitle": "Выбранный объект, препятствующий движению",
-  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
-  "losSelectedObstructionDetails": "Blocked by {obstruction} {heightUnit}, {distanceFromA} from A and {distanceFromB} from B ({distanceUnit}).",
   "repeater_rxGain": "Увеличенная эффективность RX",
   "repeater_rxGainHelper": "Более высокая чувствительность, больший ток потребления (только для SX1262/SX1268)",
   "repeater_multiAcks": "Несколько подтверждений",
@@ -1732,60 +1786,6 @@
   "@repeater_settingsPartialFailure": {
     "placeholders": {
       "failures": {
-        "type": "String"
-      }
-    }
-  },
-  "@settings_multiAck": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
-  "@common_percentValue": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "@telemetry_temperatureValue": {
-    "placeholders": {
-      "celsius": {
-        "type": "String"
-      },
-      "fahrenheit": {
-        "type": "String"
-      }
-    }
-  },
-  "@channelPath_timeWithDate": {
-    "placeholders": {
-      "day": {
-        "type": "int"
-      },
-      "month": {
-        "type": "int"
-      },
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "@channelPath_timeOnly": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "@channelPath_selectedPathLabel": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "prefixes": {
         "type": "String"
       }
     }
@@ -1864,44 +1864,6 @@
   "settings_companionDebugLogSubtitle": "Команды, ответы и необработанные данные, используемые для протоколов BLE, TCP и USB",
   "repeater_chanUtil": "Использование канала",
   "settings_companionDebugLog": "Журнал отладки (для сопутствующего приложения)",
-  "@routing_lastWorked": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "@routing_deliveryCounts": {
-    "placeholders": {
-      "successes": {
-        "type": "int"
-      },
-      "failures": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_hopCounter": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_invalidTokens": {
-    "placeholders": {
-      "tokens": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_communityShortId": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "messageStatus_pending": "Отправка",
   "common_undo": "Отменить",
   "messageStatus_delivered": "Доставлено",
@@ -1937,6 +1899,13 @@
   "routing_floodDelivery": "Доставка Flood",
   "pathEditor_title": "Создать маршрут",
   "pathEditor_hopCounter": "{count} из 64 хопов",
+  "@pathEditor_hopCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_noHops": "Пока не добавлено ни одного хопа. Нажимайте на репитеры ниже, чтобы добавлять их по порядку, или сохраните маршрут без хопов, чтобы отправить напрямую.",
   "pathEditor_addHops": "Добавляйте хопы по порядку",
   "pathEditor_searchRepeaters": "Поиск повторителей",
@@ -1944,8 +1913,32 @@
   "pathEditor_hexLabel": "Префиксы шестнадцатеричной системы",
   "pathEditor_hexHelper": "{count} шестнадцатеричных символа на каждом шаге, разделенные запятыми.",
   "pathEditor_invalidTokens": "Неверно: {tokens}",
+  "@pathEditor_invalidTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "routing_lastWorked": "работал {when}",
+  "@routing_lastWorked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "routing_deliveryCounts": "{successes} доставлено, {failures} не доставлено",
+  "@routing_deliveryCounts": {
+    "placeholders": {
+      "successes": {
+        "type": "int"
+      },
+      "failures": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_tooManyHops": "Максимальное количество ингредиентов – 64",
   "pathEditor_usePath": "Используйте этот путь",
   "pathEditor_removeHop": "Удалить хоп",
@@ -1954,63 +1947,15 @@
   "map_zoomOut": "Увеличить масштаб",
   "map_centerMap": "Карта центра",
   "channels_communityShortId": "Идентификатор: {id}...",
+  "@channels_communityShortId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "pathTrace_legendGpsConfirmed": "GPS подтверждено",
   "pathTrace_legendInferred": "Выведенная позиция",
-  "@pathMap_hopOf": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_observedPaths": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_alternate": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_hopCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_gpsCount": {
-    "placeholders": {
-      "confirmed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_sharedNodeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_partialAnimation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "map_searchHint": "Поиск по имени или ID узла",
   "map_online": "Онлайн",
   "scanner_bluetoothWebUnsupported": "Bluetooth недоступен в этом браузере или на этом устройстве. Подключитесь через USB.",
@@ -2037,14 +1982,59 @@
   "pathMap_animationOn": "Показать анимацию пакета",
   "pathMap_animationOff": "Скрыть анимацию пакета",
   "pathMap_hopOf": "Хоп {current} из {total}",
+  "@pathMap_hopOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_observedPaths": "Наблюдаемые маршруты: {count}",
+  "@pathMap_observedPaths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_primary": "Основной",
   "pathMap_alternate": "Альт {index}",
+  "@pathMap_alternate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_hopCount": "{count, plural, one{{count} хоп} few{{count} хопа} many{{count} хопов} other{{count} хопов}}",
+  "@pathMap_hopCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_legendShared": "Общий сегмент",
   "pathMap_legendEstimated": "Расчётный сегмент",
   "pathMap_sharedNodeCount": "Используется в {count} маршрутах",
+  "@pathMap_sharedNodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_partialAnimation": "{count, plural, one{{count} хоп не имеет координат — показанный путь неполный} few{{count} хопа не имеют координат — показанный путь неполный} many{{count} хопов не имеют координат — показанный путь неполный} other{{count} хопов не имеют координат — показанный путь неполный}}",
+  "@pathMap_partialAnimation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_showAllPaths": "Показать всё",
   "pathMap_hidePath": "Скрыть путь",
   "pathMap_collapsePanel": "Скрыть панель",
@@ -2054,130 +2044,13 @@
   "pathMap_followPacket": "Следить за пакетом",
   "pathMap_unfollowPacket": "Не следить за пакетом",
   "pathMap_gpsCount": "{confirmed}/{total} GPS",
-  "@settings_deleteRegionConfirm": {
+  "@pathMap_gpsCount": {
     "placeholders": {
-      "region": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_regionSetTo": {
-    "placeholders": {
-      "region": {
-        "type": "String",
-        "example": "de-mitte"
-      }
-    }
-  },
-  "@chat_imagePickFailed": {
-    "description": "Shown when picking or reading a photo to send fails"
-  },
-  "@repeater_pubKeyPrefixHelper": {
-    "placeholders": {
-      "tries": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_packetsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_range": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_longSendBody": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sentConfirmation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_sendFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sendingProgress": {
-    "placeholders": {
-      "sent": {
+      "confirmed": {
         "type": "int"
       },
       "total": {
         "type": "int"
-      }
-    }
-  },
-  "@receivedImage_senderPrefix": {
-    "placeholders": {
-      "prefix": {
-        "type": "String"
-      }
-    }
-  },
-  "@receivedImage_incoming": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_incomplete": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_awaiting": {
-    "placeholders": {
-      "bytes": {
-        "type": "int"
-      },
-      "packets": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_secondsValue": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_minutesSecondsValue": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      },
-      "seconds": {
-        "type": "String"
       }
     }
   },
@@ -2193,6 +2066,13 @@
   "settings_regionDeleted": "Регион удалён",
   "settings_deleteRegion": "Удалить регион",
   "settings_deleteRegionConfirm": "Удалить \"{region}\" из списка регионов?",
+  "@settings_deleteRegionConfirm": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "settings_infoFirmware": "Прошивка",
   "repeater_pathHashModeOption0": "0 - 1 байт",
   "repeater_pathHashModeOption1": "1 - 2 байта",
@@ -2212,10 +2092,18 @@
   "appSettings_batteryFullReferenceClearTitle": "Сбросить опорное значение полного заряда",
   "appSettings_batteryFullReferenceClearConfirm": "Сбросить опорное значение? Новое можно задать только сразу после полной зарядки.",
   "channels_regionSetTo": "Регион: {region}",
+  "@channels_regionSetTo": {
+    "placeholders": {
+      "region": {
+        "type": "String",
+        "example": "de-mitte"
+      }
+    }
+  },
   "channels_regionNotSet": "Регион: отсутствует",
   "channels_regionSelect_Title": "Выберите регион",
   "channels_clearRegion": "Чистый регион",
-  "chat_sendImageLora": "Отправить изображение через MeshCore",
+  "chat_sendImageLora": "Отправить изображение низкого качества по радио",
   "chat_sendImageIpfs": "Отправить изображение или файл через IPFS",
   "chat_ipfsUploadFailed": "Не удалось загрузить в IPFS: {error}",
   "@chat_ipfsUploadFailed": {
@@ -2240,6 +2128,9 @@
     "description": "Shown after an IPFS upload when the link plus the draft no longer fits the message size limit"
   },
   "chat_imagePickFailed": "Не удалось открыть это изображение",
+  "@chat_imagePickFailed": {
+    "description": "Shown when picking or reading a photo to send fails"
+  },
   "chat_receivedGif": "Получен GIF",
   "repeater_keySettings": "Изменить ключи идентичности",
   "repeater_keySettingsSubtitle": "Измените пару публичных/частных ключей",
@@ -2251,36 +2142,67 @@
   "repeater_pubKeyHelper": "Это публичный ключ, который соответствует сгенерированному приватному ключу. Вы не можете установить его напрямую.",
   "repeater_pubKeyPrefix": "Желаемый префикс",
   "repeater_pubKeyPrefixHelper": "Найдите публичный ключ, начинающийся этими шестнадцатеричными цифрами. Ожидаемое количество попыток: {tries}.",
-  "imageMessages_enableTitle": "Включить изображения в сообщения",
-  "imageMessages_enableSubtitle": "Отправьте изображения через сеть. Требуется однократная загрузка шаблона изображения.",
+  "@repeater_pubKeyPrefixHelper": {
+    "placeholders": {
+      "tries": {
+        "type": "int"
+      }
+    }
+  },
+  "imageMessages_enableTitle": "Включить сообщения с изображениями",
+  "imageMessages_enableSubtitle": "Отправляйте изображения по mesh-сети. Нужно один раз загрузить модель изображений.",
   "imageMessages_modelSectionTitle": "Модель изображения",
   "imageMessages_downloadModel": "Скачать",
   "imageMessages_cancelDownload": "Отмена",
   "imageMessages_removeModel": "Удалить модель",
-  "imageMessages_modelReady": "Готов",
-  "imageMessages_modelNotPublished": "Пока не опубликовано — эта сборка не может скачать это.",
-  "imageMessages_downloadFailed": "Модель изображения не удалось скачать.",
+  "imageMessages_modelReady": "Готово",
+  "imageMessages_modelNotPublished": "Ещё не опубликовано — эта сборка не может её загрузить.",
+  "imageMessages_downloadFailed": "Не удалось загрузить модель изображения.",
   "imageMessages_autoProcessTitle": "Автоматически обрабатывать изображения",
-  "imageMessages_autoProcessSubtitle": "Примерно каждое изображение реконструируйте сразу после его поступления. Для этого на каждый раз используется около 2 ГБ памяти; отключите реконструкцию касанием.",
-  "imageSend_title": "Отправьте изображение",
-  "imageSend_cropNote": "Меняется размер на 512 × 512 · соотношение сторон не сохраняется",
+  "imageMessages_autoProcessSubtitle": "Восстанавливать каждое изображение сразу после получения. Каждый раз на секунду занимает около 2 ГБ памяти; выключите, чтобы восстанавливать нажатием.",
+  "imageSend_title": "Отправка изображения",
+  "imageSend_cropNote": "Размер изменён до 512 × 512 · соотношение сторон не сохраняется",
   "imageSend_originalSize": "Оригинал",
   "imageSend_onAirSize": "В эфире",
   "imageSend_quality": "Качество",
-  "imageSend_qualityStandard": "Стандарт",
-  "imageSend_qualityHigh": "Высота",
+  "imageSend_qualityStandard": "Стандартное",
+  "imageSend_qualityHigh": "Высокое",
   "imageSend_packetsLabel": "Пакеты",
-  "imageSend_airtimeLabel": "Время на эфире",
-  "imageSend_sizeLabel": "Пакет",
+  "imageSend_airtimeLabel": "Время в эфире",
+  "imageSend_sizeLabel": "Данные",
   "imageSend_packetsCount": "{count} {count, plural, one{пакет} few{пакета} many{пакетов} other{пакета}}",
+  "@imageSend_packetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_range": "{min}–{max}",
+  "@imageSend_range": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_unknownValue": "—",
   "imageSend_radioUnknownTitle": "Настройки радио неизвестны",
-  "imageSend_radioUnknownBody": "Подключитесь к устройству, чтобы можно было рассчитать время эфирного времени.",
+  "imageSend_radioUnknownBody": "Подключитесь к устройству, чтобы рассчитать время в эфире.",
   "imageSend_longSendTitle": "Долгая передача",
-  "imageSend_longSendBody": "Это будет поддерживать канал примерно {duration}.",
+  "imageSend_longSendBody": "Это займёт канал примерно на {duration}.",
+  "@imageSend_longSendBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_floodNote": "Flood: каждый ретранслятор в зоне повторяет каждый пакет, поэтому канал занят дольше, чем указано.",
-  "imageSend_parityTitle": "Пакет восстановления",
+  "imageSend_parityTitle": "Добавить пакет восстановления",
   "imageSend_paritySubtitle": "Один дополнительный пакет. Групповые сообщения не подтверждаются, поэтому это позволяет получателю восстановить изображение, если один пакет потерян.",
   "imageSend_send": "Отправить",
   "imageSend_cancel": "Отмена",
@@ -2290,28 +2212,113 @@
   "imageSend_codecDisabled": "В настройках отключены сообщения с изображениями.",
   "imageSend_deviceUnsupported": "Это радио не может отправлять пакеты изображений. Подключите устройство, работающее на прошивке-компаньоне версии 13 или выше.",
   "imageSend_directMessagesUnsupported": "Изображения передаются как групповые данные, поэтому их можно отправлять только в канал, а не в личное сообщение.",
-  "imageSend_tooLarge": "Изображение было закодировано в больше пакетов, чем позволяет формат сетки.",
-  "imageSend_sentConfirmation": "Изображение отправлено как {count} {count, plural, =1{пакет} other{пакетов}}.",
-  "imageSend_sendFailed": "Изображение не может быть отправлено: {error}",
+  "imageSend_tooLarge": "Это изображение кодируется в большее число пакетов, чем позволяет формат mesh-сети.",
+  "imageSend_sentConfirmation": "Изображение отправлено: {count} {count, plural, one{пакет} few{пакета} many{пакетов} other{пакета}}.",
+  "@imageSend_sentConfirmation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "imageSend_sendFailed": "Не удалось отправить изображение: {error}",
+  "@imageSend_sendFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_sendingProgress": "Отправка изображения — пакет {sent} из {total}",
+  "@imageSend_sendingProgress": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_senderPrefix": "Узел {prefix}",
+  "@receivedImage_senderPrefix": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
   "receivedImage_incoming": "{received} из {total} пакетов",
-  "receivedImage_queued": "Ожидание расшифровки",
+  "@receivedImage_incoming": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receivedImage_queued": "Ожидает декодирования",
   "receivedImage_tapToDecode": "Нажмите для декодирования",
-  "receivedImage_decoding": "Реконструкция… примерно за 1 секунду",
-  "receivedImage_incomplete": "Отсутствует изображение — {received} из {total} пакетов пришло",
-  "receivedImage_corrupt": "Изображение не может быть восстановлено",
-  "receivedImage_decoderMissing": "Получен изображение — декодирование изображения неправильное",
-  "receivedImage_evicted": "Изображение больше не сохраняется",
-  "receivedImage_retry": "Попробуйте снова",
-  "receivedImage_decodeAgain": "Декодируйте снова",
-  "receivedImage_openSettings": "Настройте",
+  "receivedImage_decoding": "Восстановление… около 1 с",
+  "receivedImage_incomplete": "Изображение неполное — получено {received} из {total} пакетов",
+  "@receivedImage_incomplete": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receivedImage_corrupt": "Не удалось восстановить изображение",
+  "receivedImage_decoderMissing": "Изображение получено — декодирование изображений выключено",
+  "receivedImage_evicted": "Изображение больше не хранится",
+  "receivedImage_retry": "Повторить",
+  "receivedImage_decodeAgain": "Декодировать снова",
+  "receivedImage_openSettings": "Настроить",
   "receivedImage_tapToProcess": "Нажмите для обработки",
-  "receivedImage_awaiting": "{bytes} байт · {packets} {packets, plural, =1{пакет} other{пакетов}}",
-  "imageSend_secondsValue": "{seconds} секунд",
-  "imageSend_minutesSecondsValue": "{minutes} м {seconds} с",
+  "receivedImage_awaiting": "{bytes} байт · {packets} {packets, plural, one{пакет} few{пакета} many{пакетов} other{пакета}}",
+  "@receivedImage_awaiting": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      },
+      "packets": {
+        "type": "int"
+      }
+    }
+  },
+  "imageSend_secondsValue": "{seconds} с",
+  "@imageSend_secondsValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSend_minutesSecondsValue": "{minutes} мин {seconds} с",
+  "@imageSend_minutesSecondsValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "channels_noFreeSlots": "Нет свободных слотов для каналов",
   "chat_longMessageRetryNote": "Более 158 байт: отправляется не более {count} раз",
+  "@chat_longMessageRetryNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reaction_report": "Реакции",
   "repeater_bridgeNote": "Доступно только на прошивке, собранной с мостом (RS232 или ESP-NOW).",
   "repeater_cliHelpGetFloodMaxAdvert": "Показывает максимальное число хопов для Flood-анонсов.",
@@ -2338,13 +2345,6 @@
   "urlImage_enable": "Показывать изображения по URL",
   "urlImage_possible": "Возможно изображение по URL; включите это в настройках.",
   "urlImage_disabledInAppSettings": "Отключено в настройках приложения",
-  "@chat_longMessageRetryNote": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "messageStatus_failedChannel": "Ваше радио не смогло отправить это сообщение.",
   "messageStatus_resending": "Пока не услышано через достаточное число ретрансляторов. Повторно отправлено {resends} из {maxResends} раз.",
   "@messageStatus_resending": {
@@ -2505,137 +2505,7 @@
   "snrIndicator_unknownRepeaterHint": "Этого репитера ещё нет в ваших контактах. Его имя, местоположение и параметры появятся, когда радио получит его анонс.",
   "radioStats_sectionSignal": "Сигнал",
   "radioStats_sectionAirtime": "Время в эфире",
-  "radioStats_noRepeaters": "Нет за последние 30 минут",
-  "radioStats_packetCount": "{count, plural, one{{count} пакет} few{{count} пакета} many{{count} пакетов} other{{count} пакета}}",
-  "repeatersHeard_title": "Услышанные ретрансляторы",
-  "repeatersHeard_info": "Ретрансляторы, услышанные радио за последние 30 минут (анонсы, Flood-пакеты и ответы на сканирование)",
-  "repeatersHeard_listTitle": "Ретрансляторы ({count})",
-  "repeatersHeard_sortButton": "Сортировка: {order}",
-  "repeatersHeard_countOfTotal": "{count} из {total}",
-  "repeatersHeard_countOfTotalLabel": "{total, plural, one{{count} из {total} пакета} few{{count} из {total} пакетов} many{{count} из {total} пакетов} other{{count} из {total} пакета}}",
-  "repeatersHeard_twoNames": "{first} или {second}",
-  "repeatersHeard_moreNames": "{count, plural, other{{first} или ещё {count}}}",
-  "repeatersHeard_chooserTitle": "Который из них?",
-  "repeatersHeard_chooserInfo": "У этих контактов общий ID {id}, поэтому приложение не может определить, какой из них услышало радио",
-  "repeatersHeard_identifyTitle": "Опознать ретрансляторы",
-  "repeatersHeard_identifyDescription": "Просит ретрансляторы в зоне досягаемости представиться, чтобы показать молчащие и различить общие ID",
-  "repeatersHeard_identifySend": "Отправить запрос",
-  "repeatersHeard_identifySent": "Запрос отправлен. Ответы могут прийти через несколько секунд.",
-  "repeatersHeard_sortPackets": "Пакеты",
-  "repeatersHeard_sortLastHeard": "Последний приём",
-  "repeatersHeard_shareBelow": "<{percent}",
-  "packetsHeard_title": "Услышанные пакеты",
-  "packetsHeard_description": "Сначала новые. Приложение хранит последние {count}",
-  "packetsHeard_empty": "Здесь появятся пакеты, которые слышит ваше радио",
-  "packetsHeard_noMatches": "Нет пакетов, подходящих под фильтр",
-  "packetsHeard_newPackets": "{count, plural, one{{count} новый} few{{count} новых} many{{count} новых} other{{count} новых}}",
-  "packetsHeard_showNewPackets": "{count, plural, one{Показать {count} новый пакет} few{Показать {count} новых пакета} many{Показать {count} новых пакетов} other{Показать {count} новых пакета}}",
-  "packetsHeard_packets": "Пакеты",
-  "packetsHeard_listTitle": "Пакеты ({count})",
-  "packetsHeard_listTitleFiltered": "Пакеты ({shown} из {total})",
-  "packetsHeard_inMinutes": "за {minutes} мин",
-  "packetsHeard_inDuration": "за {duration}",
-  "packetsHeard_duplicates": "Дубликаты",
-  "packetsHeard_duplicateShare": "{percent}% из {total}",
-  "packetsHeard_duplicatesHint": "Показать только пакеты, услышанные более одного раза",
-  "packetsHeard_averageHops": "Сред. хопов",
-  "packetsHeard_maxHops": "макс. {count}",
-  "packetsHeard_perMinute": "В минуту",
-  "packetsHeard_average": "сред.",
-  "packetsHeard_types": "Типы",
-  "packetsHeard_tapToFilter": "Нажмите для фильтра",
-  "packetsHeard_typeCode": "{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}",
-  "packetsHeard_typeCodeOther": "T{number}",
-  "packetsHeard_clearFilter": "Сбросить фильтр",
-  "packetsHeard_typeAdvert": "Анонс",
-  "packetsHeard_typeChannelMessage": "Сообщение канала",
-  "packetsHeard_typeChannelData": "Данные канала",
-  "packetsHeard_typeDirectMessage": "Личное сообщение",
-  "packetsHeard_typeAck": "ACK",
-  "packetsHeard_typePath": "Путь",
-  "packetsHeard_typeTrace": "Трассировка",
-  "packetsHeard_typeRequest": "Запрос",
-  "packetsHeard_typeResponse": "Ответ",
-  "packetsHeard_typeAnonRequest": "Анонимный запрос",
-  "packetsHeard_typeControl": "Управление",
-  "packetsHeard_typeMultipart": "Составной",
-  "packetsHeard_typeRaw": "Сырые данные",
-  "packetsHeard_typeOther": "Тип {number}",
-  "packetsHeard_typeUnreadable": "Нечитаемый",
-  "packetsHeard_db": "{value}дБ",
-  "packetsHeard_dbm": "{value}дБм",
-  "packetsHeard_byteCount": "{count}Б",
-  "packetsHeard_ms": "{ms}мс",
-  "packetsHeard_seconds": "{seconds}с",
-  "packetsHeard_snrLabel": "SNR {value} дБ",
-  "packetsHeard_rssiLabel": "RSSI {value} дБм",
-  "packetsHeard_copyMark": "{number}/{total}",
-  "packetsHeard_heardOf": "Услышано: {number} из {total}",
-  "packetsHeard_duplicateNumber": "Дубликат {number}",
-  "packetsHeard_copyNumber": "#{number}",
-  "packetsHeard_after": "+{time}",
-  "packetsHeard_via": "через",
-  "packetsHeard_moreHops": "ещё {count}",
-  "packetsHeard_markYours": "Ваш",
-  "packetsHeard_markYourScan": "Ваше сканирование",
-  "packetsHeard_markNew": "Новый",
-  "packetsHeard_markBadSignature": "Неверная подпись",
-  "packetsHeard_otherChannel": "Другой канал",
-  "packetsHeard_channelHash": "Канал {hash}",
-  "packetsHeard_encrypted": "зашифровано",
-  "packetsHeard_picturePart": "Картинка от {sender} · часть {part} из {total}",
-  "packetsHeard_pictureRepairPart": "Картинка от {sender} · часть для восстановления",
-  "packetsHeard_picture": "Картинка",
-  "packetsHeard_dataType": "Тип данных {type}",
-  "packetsHeard_confirmsYours": "Подтверждает ваше сообщение",
-  "packetsHeard_moreParts": "{count, plural, one{ещё {count} часть} few{ещё {count} части} many{ещё {count} частей} other{ещё {count} части}}",
-  "packetsHeard_traceProgress": "{done} из {total} {total, plural, one{хопа} few{хопов} many{хопов} other{хопа}}",
-  "packetsHeard_traceDone": "завершена",
-  "packetsHeard_discoverRequest": "Запрос обнаружения",
-  "packetsHeard_discoverAnswer": "Ответ на обнаружение",
-  "packetsHeard_tag": "метка {tag}",
-  "packetsHeard_heardYouAt": "услышал вас с {snr}",
-  "packetsHeard_time": "Время",
-  "packetsHeard_path": "Путь",
-  "packetsHeard_pathZeroHop": "Услышан напрямую от отправителя",
-  "packetsHeard_route": "Маршрут",
-  "packetsHeard_hopsToGo": "{count, plural, one{остался {count} хоп} few{осталось {count} хопа} many{осталось {count} хопов} other{осталось {count} хопа}}",
-  "packetsHeard_regionNamed": "регион {name}",
-  "packetsHeard_regionUnknown": "Неизвестный регион",
-  "packetsHeard_regionNowhere": "Не пересылается",
-  "packetsHeard_allRegions": "все регионы",
-  "packetsHeard_signal": "Сигнал",
-  "packetsHeard_signalValue": "SNR {snr}дБ · RSSI {rssi}дБм",
-  "packetsHeard_firstHeard": "Впервые услышан",
-  "packetsHeard_sentAt": "Отправлено",
-  "packetsHeard_compression": "Сжатие",
-  "packetsHeard_smaz": "SMAZ",
-  "packetsHeard_hash": "Хеш",
-  "packetsHeard_key": "Ключ",
-  "packetsHeard_name": "Имя",
-  "packetsHeard_location": "Местоположение",
-  "packetsHeard_locationNotShared": "Не указано",
-  "packetsHeard_signedAt": "Подписано",
-  "packetsHeard_snrPerHop": "SNR по хопам",
-  "packetsHeard_bytes": "Байты",
-  "packetsHeard_sizeBytes": "{count, plural, one{{count} байт} few{{count} байта} many{{count} байт} other{{count} байта}}",
-  "packetsHeard_airtimeMs": "около {ms} мс в эфире",
-  "packetsHeard_airtimeSeconds": "около {seconds} с в эфире",
-  "packetsHeard_field": "{field, select, header{Заголовок} transportCodes{Транспортные коды} pathLength{Длина пути} path{Путь} snrs{SNR} destination{Получатель} source{Отправитель} senderKey{Ключ отправителя} mac{MAC} encrypted{Зашифровано} channelHash{Хеш канала} publicKey{Публичный ключ} timestamp{Метка времени} signature{Подпись} flags{Флаги} location{Местоположение} features{Функции} name{Имя} ackCode{Код ACK} multipart{Части} tag{Метка} authCode{Код авторизации} traceFlags{Флаги} traceRoute{Маршрут} controlType{Подтип} typeFilter{Фильтр типов} since{С момента} snr{SNR} key{Ключ} other{Данные}}",
-  "packetsHeard_routeType": "{route, select, transportFlood{Транспортный Flood} flood{Flood} direct{Прямой} other{Транспортный прямой}}",
-  "packetsHeard_headerValue": "{route} · {type} · v{version}",
-  "packetsHeard_pathLengthValue": "{count} x {width} {width, plural, one{байт} few{байта} many{байт} other{байта}}",
-  "packetsHeard_idBytes": "{width}-байтовые ID",
-  "packetsHeard_decrypted": "расшифровано",
-  "packetsHeard_signatureValid": "Совпадает с ключом",
-  "packetsHeard_sinceAny": "За всё время",
-  "packetsHeard_copyAll": "Копировать всё",
-  "packetsHeard_copyValue": "Копировать: {name}",
-  "packetsHeard_valueCopied": "Скопировано: {name}",
-  "packetsHeard_bytesCopied": "Байты пакета скопированы",
-  "packetsHeard_openContact": "Открыть контакт",
-  "packetsHeard_viewPath": "Показать путь",
-  "imageSend_lossyNote": "Сжато примерно до {bytes} байт. Модель на получателе реконструирует изображение, поэтому детали будут отличаться.",
+  "imageSend_lossyNote": "Сжато примерно до {bytes} байт. Модель у получателя восстанавливает изображение, поэтому детали будут отличаться.",
   "@imageSend_lossyNote": {
     "placeholders": {
       "bytes": {
@@ -2645,10 +2515,10 @@
   },
   "imageSend_viewOriginal": "Оригинал",
   "imageSend_viewReconstruction": "Что увидят получатели",
-  "imageSend_reconstructionUnavailable": "Это устройство не может показать реконструкцию.",
+  "imageSend_reconstructionUnavailable": "Это устройство не может показать восстановленное изображение.",
   "imageSend_modelNotDownloaded": "Модель изображения ещё не загружена. Загрузите её в настройках, чтобы отправлять изображения.",
   "receivedImage_save": "Сохранить изображение",
-  "receivedImage_shareCaption": "Реконструировано ИИ по {bytes} байтам; мелкие детали генерируются, а не передаются.",
+  "receivedImage_shareCaption": "Восстановлено ИИ из {bytes} байт; мелкие детали созданы моделью, а не переданы.",
   "@receivedImage_shareCaption": {
     "placeholders": {
       "bytes": {
@@ -2658,7 +2528,7 @@
   },
   "receivedImage_packetInfo": "Информация о пакете",
   "receivedImage_parityRecovered": "Один пакет восстановлен из пакета восстановления.",
-  "receivedImage_decodeTime": "Реконструировано за {ms} мс",
+  "receivedImage_decodeTime": "Восстановлено за {ms} мс",
   "@receivedImage_decodeTime": {
     "placeholders": {
       "ms": {
@@ -2817,7 +2687,7 @@
   "appSettings_resetRoutingToDefault": "Сбросить настройки маршрутизации к значениям по умолчанию",
   "appSettings_resetRoutingToDefaultSubtitle": "Вернуть настройки маршрутизации в этом разделе к значениям по умолчанию",
   "appSettings_routingResetToDefault": "Настройки маршрутизации сброшены к значениям по умолчанию",
-  "appSettings_imageMessagesSection": "Сообщения-изображения",
+  "appSettings_imageMessagesSection": "Сообщения с изображениями",
   "appSettings_showApiKey": "Показать API-ключ",
   "appSettings_hideApiKey": "Скрыть API-ключ",
   "translation_defaultModelName": "Модель",
@@ -3151,7 +3021,6 @@
   "manualTrace_errorMixedWidths": "Все хэши должны быть одной длины",
   "manualTrace_errorUnsupportedWidth": "Хэши должны быть длиной 1, 2 или 3 байта (2, 4 или 6 шестнадцатеричных символов)",
   "manualTrace_errorTooManyHops": "Путь слишком длинный (максимум {max} байт)",
-  "manualTrace_errorTraceTooLong": "Слишком много хопов для трассировки за один запрос. Удалите часть хопов или выберите «Как введено».",
   "@manualTrace_errorTooManyHops": {
     "placeholders": {
       "max": {
@@ -3159,6 +3028,7 @@
       }
     }
   },
+  "manualTrace_errorTraceTooLong": "Слишком много хопов для трассировки за один запрос. Удалите часть хопов или выберите «Как введено».",
   "chatSearch_jumpFailed": "Не удалось найти это сообщение в чате",
   "chat_clearSelection": "Снять выделение",
   "chat_deleteSelectedConfirm": "{count, plural, one{Удалить {count} сообщение с этого устройства?} few{Удалить {count} сообщения с этого устройства?} many{Удалить {count} сообщений с этого устройства?} other{Удалить {count} сообщения с этого устройства?}}",
@@ -3262,7 +3132,7 @@
   "backupRestore_confirmRestoreTitle": "Восстановить выбранные элементы?",
   "backupRestore_confirmRestoreMessage": "Выбранные элементы заменят текущие в приложении и на радио. Это действие нельзя отменить.",
   "appSettings_languagePtPt": "Португальский (Португалия)",
-  "receivedImage_syntheticBadge": "Реконструировано ИИ",
+  "receivedImage_syntheticBadge": "Восстановлено ИИ",
   "appBar_offlineSubtitle": "Не в сети · {name}",
   "appBar_offline": "Не в сети",
   "appBar_reconnecting": "Переподключение…",
@@ -3855,5 +3725,264 @@
   "channels_gameNoticesDefault": "Как в настройках приложения",
   "chess_moveConfirmTitle": "Сделать этот ход?",
   "chess_moveConfirmBody": "Вы уверены, что хотите сыграть {move}?",
-  "chess_moveConfirmPlay": "Сделать ход"
+  "chess_moveConfirmPlay": "Сделать ход",
+  "telemetryProfile_title": "Подписи телеметрии",
+  "telemetryProfile_activeLabel": "Подписи: {name}",
+  "telemetryProfile_firmware": "Прошивка: {version}",
+  "telemetryProfile_firmwareUnknown": "Прошивка ещё не считана. Она считывается после входа администратора.",
+  "telemetryProfile_automatic": "Автоматически",
+  "telemetryProfile_automaticMatched": "Подходит к этой прошивке: {name}",
+  "telemetryProfile_automaticNoMatch": "Нет профиля для этой прошивки",
+  "telemetryProfile_none": "Нет",
+  "telemetryProfile_noneSubtitle": "Обычные подписи каналов",
+  "telemetryProfile_empty": "Профилей подписей пока нет: Открыть файл или Вставить JSON",
+  "telemetryProfile_importFile": "Открыть файл",
+  "telemetryProfile_importFailed": "Не удалось импортировать: {error}",
+  "telemetryProfile_exportFile": "Сохранить файл",
+  "telemetryProfile_saved": "Сохранено: {file}",
+  "telemetryProfile_saveFailed": "Не удалось сохранить: {error}",
+  "telemetryProfile_import": "Вставить JSON",
+  "telemetryProfile_importHint": "Вставьте профиль подписей телеметрии (JSON)",
+  "telemetryProfile_imported": "Импортировано: {name}",
+  "telemetryProfile_export": "Копировать JSON",
+  "telemetryProfile_exported": "{name}: скопировано как JSON",
+  "telemetryProfile_importedTag": "Импортирован",
+  "telemetryProfile_remove": "Удалить импортированный профиль",
+  "telemetry_powerReportedDiffers": "{power} (датчик передал {reported} Вт)",
+  "messageFilter_futureTimestamps": "Сообщения из будущего",
+  "messageFilter_futureTimestampsSubtitle": "Отправленные со временем более чем на 5 минут вперёд. Скрывает и людей, у чьих радио неверные часы.",
+  "messageFilter_reasonFutureTimestamp": "Отфильтровано: время отправки в будущем",
+  "repeater_regionsChildOf": "Подрегион: {parent}",
+  "repeater_regionsHasChildren": "у него есть подрегионы. Сначала удалите их",
+  "repeater_regionsParent": "Родительский регион",
+  "repeater_regionsParentHelper": "Необязательно. Помещает новый регион внутрь существующего",
+  "repeaterInfo_basedOn": "На основе MeshCore {version}",
+  "repeaterInfo_buildId": "Сборка {id}",
+  "companionCli_title": "CLI компаньона",
+  "companionCli_noReply": "Ответ не получен.",
+  "companionCli_requiresFirmware": "Требуется прошивка v1.18+ (код версии 14+)",
+  "settings_companionCliSubtitle": "Выполнять команды на этом радио",
+  "settings_contactsAndPrivacy": "Контакты и конфиденциальность",
+  "appSettings_chatTextSize": "Размер текста в чате: {percent}%",
+  "appSettings_chatTextSizeSubtitle": "Можно также менять размер двумя пальцами прямо в чате",
+  "appSettings_chatTextSizeSample": "Так будут выглядеть ваши сообщения.",
+  "appSettings_chatTextSizeReset": "Вернуть обычный размер",
+  "chat_messagePrivately": "Написать лично",
+  "chat_senderNotHeard": "Анонс от {name} ещё не получен, поэтому написать лично нельзя.",
+  "chat_addSenderTitle": "Добавить в контакты?",
+  "chat_addSenderToMessage": "{name} нет в ваших контактах. Добавить, чтобы отправить личное сообщение?",
+  "chat_pickSenderTitle": "Какой {name}?",
+  "chat_pickSenderSubtitle": "Это имя используют несколько узлов",
+  "chat_contactsFullTitle": "Контакты заполнены ({count}/{max})",
+  "chat_contactsFullSubtitle": "Выберите контакт, который заменить на {name}",
+  "chat_contactsFullNoRoom": "Контакты заполнены, и все они в избранном. Сначала удалите один.",
+  "chat_leastRecentlyActive": "дольше всех неактивен",
+  "chat_replaceContactTitle": "Заменить контакт?",
+  "chat_replaceContactMessage": "Удалить {oldName} из контактов радио и добавить {newName}? История чата с {oldName} сохранится.",
+  "chat_replaceContactConfirm": "Заменить",
+  "shareChannel_title": "Поделиться каналом",
+  "shareChannel_scanHint": "Отсканируйте этот код, чтобы вступить в канал",
+  "shareChannel_warning": "Любой, у кого есть этот код, может читать и писать в этом канале. Делитесь им только с теми, кому доверяете.",
+  "shareChannel_copyLink": "Копировать ссылку",
+  "shareChannel_linkCopied": "Ссылка на канал скопирована",
+  "shareChannel_shareFailed": "Не удалось поделиться каналом",
+  "channelSender_options": "Действия для {name}",
+  "scanner_noRadiosTitle": "Радио не найдены",
+  "scanner_checkRadioOn": "Радио включено и находится рядом?",
+  "scanner_checkNotInUse": "Оно уже подключено к другому телефону или приложению? Сначала отключите его там.",
+  "scanner_checkBluetoothAllowed": "Bluetooth включён, и приложению разрешено его использовать?",
+  "scanner_scanFailedTitle": "Поиск не удался",
+  "scanner_scanFailedMessage": "Выключите и снова включите Bluetooth, затем нажмите «Сканировать».",
+  "scanner_locationOffMessage": "Этой версии Android для поиска устройств Bluetooth нужно местоположение. Включите «Местоположение», затем нажмите «Сканировать».",
+  "scanner_notAllowedTitle": "Приложению не разрешён Bluetooth",
+  "scanner_notAllowedMessage": "Откройте настройки устройства, разрешите этому приложению Bluetooth и снова нажмите «Сканировать».",
+  "scanner_notAllowedAndroidMessage": "Откройте настройки Android, затем «Приложения», это приложение и «Разрешения». Разрешите «Устройства рядом» (на Android 11 и старше — «Местоположение») и снова нажмите «Сканировать».",
+  "login_passwordRejected": "Пароль не принят. Проверьте его и попробуйте снова.",
+  "login_noAnswer": "Нет ответа. Возможно, устройство выключено или вне зоны связи либо пароль неверный: на неверный пароль ответ часто не приходит. Проверьте пароль или измените здесь маршрутизацию и попробуйте снова.",
+  "login_notSent": "Не удалось отправить запрос на вход. Проверьте, что радио всё ещё подключено, и попробуйте снова.",
+  "login_usingSavedPassword": "Вход с сохранённым паролем…",
+  "snrIndicator_about": "Этот значок показывает, насколько хорошо ваше радио слышит ближайшие репитеры. Чем больше полосок, тем сильнее сигнал.",
+  "snrIndicator_noneHeard": "Ваше радио пока не слышало ни одного репитера напрямую. Когда услышит, здесь появится сигнал, и по нажатию откроется список.",
+  "contacts_showOnMap": "Показать на карте",
+  "contacts_myCode": "Мой код",
+  "nav_chats": "Чаты",
+  "chats_search": "Поиск по чатам и сообщениям",
+  "chats_filterPeople": "Люди",
+  "chats_noUnread": "Нет непрочитанного",
+  "chats_noPeople": "Сообщений с людьми пока нет",
+  "chats_noPeopleHint": "Выберите контакт, чтобы написать. Ваши переписки появятся здесь.",
+  "chats_empty": "Чатов пока нет",
+  "chats_emptyHint": "Нажмите +, чтобы написать кому-нибудь или добавить канал. Ваши переписки появятся здесь.",
+  "chats_new": "Новый чат или канал",
+  "chats_messageContact": "Написать контакту",
+  "chats_noContactsHint": "Сначала добавьте контакт, потом сможете ему написать.",
+  "chats_manageChannels": "Управление каналами",
+  "chats_pin": "Закрепить вверху",
+  "chats_unpin": "Открепить",
+  "chats_pinned": "Закреплённые",
+  "chats_markAllReadConfirm": "Отметить все чаты и каналы прочитанными? Это нельзя отменить.",
+  "chats_previewFrom": "{name}: {message}",
+  "chats_messages": "Сообщения",
+  "chats_nothingFound": "Ничего не найдено",
+  "chats_showAll": "Показать все ({count})",
+  "chats_moreMatches": "Показаны самые новые сообщения: {count}. Введите больше, чтобы сузить поиск.",
+  "radioStats_dotHint": "Точка на верхней панели мигает, пока рация передаёт или принимает.",
+  "pathTrace_notAvailableHint": "Возможно, один из узлов маршрута вне зоны действия или выключен.",
+  "settingsSearch_hint": "Поиск по настройкам",
+  "settingsSearch_noResults": "Подходящих настроек нет",
+  "settingsSearch_wordsNodeName": "моё имя, ник, никнейм, переименовать, позывной",
+  "settingsSearch_wordsRadio": "LoRa, частота, дальность, пресет, диапазон",
+  "settingsSearch_wordsTxPower": "сила сигнала, дальность, передатчик, слабый сигнал, усиление",
+  "settingsSearch_wordsLocation": "местоположение, GPS, координаты, где я, геолокация",
+  "settingsSearch_wordsShareLocation": "поделиться местоположением, скрыть местоположение, геолокация, отслеживание, приватность",
+  "settingsSearch_wordsTelemetry": "датчики, температура, батарея, заряд, влажность",
+  "settingsSearch_wordsAutoAdd": "добавлять людей, новые контакты, автоматически, друзья, сохранять собеседников",
+  "settingsSearch_wordsTheme": "тёмный режим, темная тема, ночной режим, светлая тема, оформление",
+  "settingsSearch_wordsColorTheme": "цвета, цвет, стиль, фон, оформление",
+  "settingsSearch_wordsTextSize": "шрифт, крупный текст, большие буквы, увеличить, масштаб",
+  "settingsSearch_wordsLanguage": "сменить язык, русский, английский, поменять язык",
+  "settingsSearch_wordsNotifications": "оповещения, звуки, без звука, отключить звук, сигналы",
+  "settingsSearch_wordsImages": "картинки, фото, фотографии, камера, снимки",
+  "settingsSearch_wordsBattery": "процент батареи, неверный заряд, уровень заряда, аккумулятор, зарядка",
+  "settingsSearch_wordsUnits": "километры, мили, расстояние, метры, футы",
+  "settingsSearch_wordsOfflineMap": "скачать карту, сохранить карту, без интернета, загрузить карту, офлайн",
+  "settingsSearch_wordsMapType": "спутник, стиль карты, тип карты, топографическая, рельеф",
+  "settingsSearch_wordsFilter": "спам, блокировать, скрыть сообщения, мусор, стоп-слова",
+  "settingsSearch_wordsTranslation": "перевести сообщения, иностранный язык, переводчик, английский",
+  "settingsSearch_wordsBackup": "сохранить данные, перенос, новый телефон, импорт, экспорт",
+  "settingsSearch_wordsReboot": "перезапуск, сброс, зависло, не отвечает, ребут",
+  "settingsSearch_wordsDelete": "убрать, очистить, стереть, сброс, удаление",
+  "settingsSearch_wordsClock": "часы, неправильное время, дата, установить время",
+  "settingsSearch_wordsLogs": "сообщить о проблеме, неполадки, диагностика, ошибки, логи",
+  "settingsSearch_wordsAbout": "версия, лицензии, помощь, информация",
+  "radioStats_noRepeaters": "Нет за последние 30 минут",
+  "radioStats_packetCount": "{count, plural, one{{count} пакет} few{{count} пакета} many{{count} пакетов} other{{count} пакета}}",
+  "repeatersHeard_title": "Услышанные ретрансляторы",
+  "repeatersHeard_info": "Ретрансляторы, услышанные радио за последние 30 минут (анонсы, Flood-пакеты и ответы на сканирование)",
+  "repeatersHeard_listTitle": "Ретрансляторы ({count})",
+  "repeatersHeard_sortButton": "Сортировка: {order}",
+  "repeatersHeard_countOfTotal": "{count} из {total}",
+  "repeatersHeard_countOfTotalLabel": "{total, plural, one{{count} из {total} пакета} few{{count} из {total} пакетов} many{{count} из {total} пакетов} other{{count} из {total} пакета}}",
+  "repeatersHeard_twoNames": "{first} или {second}",
+  "repeatersHeard_moreNames": "{count, plural, other{{first} или ещё {count}}}",
+  "repeatersHeard_chooserTitle": "Который из них?",
+  "repeatersHeard_chooserInfo": "У этих контактов общий ID {id}, поэтому приложение не может определить, какой из них услышало радио",
+  "repeatersHeard_identifyTitle": "Опознать ретрансляторы",
+  "repeatersHeard_identifyDescription": "Просит ретрансляторы в зоне досягаемости представиться, чтобы показать молчащие и различить общие ID",
+  "repeatersHeard_identifySend": "Отправить запрос",
+  "repeatersHeard_identifySent": "Запрос отправлен. Ответы могут прийти через несколько секунд.",
+  "repeatersHeard_sortPackets": "Пакеты",
+  "repeatersHeard_sortLastHeard": "Последний приём",
+  "repeatersHeard_shareBelow": "<{percent}",
+  "packetsHeard_title": "Услышанные пакеты",
+  "packetsHeard_description": "Сначала новые. Приложение хранит последние {count}",
+  "packetsHeard_empty": "Здесь появятся пакеты, которые слышит ваше радио",
+  "packetsHeard_noMatches": "Нет пакетов, подходящих под фильтр",
+  "packetsHeard_newPackets": "{count, plural, one{{count} новый} few{{count} новых} many{{count} новых} other{{count} новых}}",
+  "packetsHeard_showNewPackets": "{count, plural, one{Показать {count} новый пакет} few{Показать {count} новых пакета} many{Показать {count} новых пакетов} other{Показать {count} новых пакета}}",
+  "packetsHeard_packets": "Пакеты",
+  "packetsHeard_listTitle": "Пакеты ({count})",
+  "packetsHeard_listTitleFiltered": "Пакеты ({shown} из {total})",
+  "packetsHeard_inMinutes": "за {minutes} мин",
+  "packetsHeard_inDuration": "за {duration}",
+  "packetsHeard_duplicates": "Дубликаты",
+  "packetsHeard_duplicateShare": "{percent}% из {total}",
+  "packetsHeard_duplicatesHint": "Показать только пакеты, услышанные более одного раза",
+  "packetsHeard_averageHops": "Сред. хопов",
+  "packetsHeard_maxHops": "макс. {count}",
+  "packetsHeard_perMinute": "В минуту",
+  "packetsHeard_average": "сред.",
+  "packetsHeard_types": "Типы",
+  "packetsHeard_tapToFilter": "Нажмите для фильтра",
+  "packetsHeard_typeCode": "{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}",
+  "packetsHeard_typeCodeOther": "T{number}",
+  "packetsHeard_clearFilter": "Сбросить фильтр",
+  "packetsHeard_typeAdvert": "Анонс",
+  "packetsHeard_typeChannelMessage": "Сообщение канала",
+  "packetsHeard_typeChannelData": "Данные канала",
+  "packetsHeard_typeDirectMessage": "Личное сообщение",
+  "packetsHeard_typeAck": "ACK",
+  "packetsHeard_typePath": "Путь",
+  "packetsHeard_typeTrace": "Трассировка",
+  "packetsHeard_typeRequest": "Запрос",
+  "packetsHeard_typeResponse": "Ответ",
+  "packetsHeard_typeAnonRequest": "Анонимный запрос",
+  "packetsHeard_typeControl": "Управление",
+  "packetsHeard_typeMultipart": "Составной",
+  "packetsHeard_typeRaw": "Сырые данные",
+  "packetsHeard_typeOther": "Тип {number}",
+  "packetsHeard_typeUnreadable": "Нечитаемый",
+  "packetsHeard_db": "{value}дБ",
+  "packetsHeard_dbm": "{value}дБм",
+  "packetsHeard_byteCount": "{count}Б",
+  "packetsHeard_ms": "{ms}мс",
+  "packetsHeard_seconds": "{seconds}с",
+  "packetsHeard_snrLabel": "SNR {value} дБ",
+  "packetsHeard_rssiLabel": "RSSI {value} дБм",
+  "packetsHeard_copyMark": "{number}/{total}",
+  "packetsHeard_heardOf": "Услышано: {number} из {total}",
+  "packetsHeard_duplicateNumber": "Дубликат {number}",
+  "packetsHeard_copyNumber": "#{number}",
+  "packetsHeard_after": "+{time}",
+  "packetsHeard_via": "через",
+  "packetsHeard_moreHops": "ещё {count}",
+  "packetsHeard_markYours": "Ваш",
+  "packetsHeard_markYourScan": "Ваше сканирование",
+  "packetsHeard_markNew": "Новый",
+  "packetsHeard_markBadSignature": "Неверная подпись",
+  "packetsHeard_otherChannel": "Другой канал",
+  "packetsHeard_channelHash": "Канал {hash}",
+  "packetsHeard_encrypted": "зашифровано",
+  "packetsHeard_picturePart": "Картинка от {sender} · часть {part} из {total}",
+  "packetsHeard_pictureRepairPart": "Картинка от {sender} · часть для восстановления",
+  "packetsHeard_picture": "Картинка",
+  "packetsHeard_dataType": "Тип данных {type}",
+  "packetsHeard_confirmsYours": "Подтверждает ваше сообщение",
+  "packetsHeard_moreParts": "{count, plural, one{ещё {count} часть} few{ещё {count} части} many{ещё {count} частей} other{ещё {count} части}}",
+  "packetsHeard_traceProgress": "{done} из {total} {total, plural, one{хопа} few{хопов} many{хопов} other{хопа}}",
+  "packetsHeard_traceDone": "завершена",
+  "packetsHeard_discoverRequest": "Запрос обнаружения",
+  "packetsHeard_discoverAnswer": "Ответ на обнаружение",
+  "packetsHeard_tag": "метка {tag}",
+  "packetsHeard_heardYouAt": "услышал вас с {snr}",
+  "packetsHeard_time": "Время",
+  "packetsHeard_path": "Путь",
+  "packetsHeard_pathZeroHop": "Услышан напрямую от отправителя",
+  "packetsHeard_route": "Маршрут",
+  "packetsHeard_hopsToGo": "{count, plural, one{остался {count} хоп} few{осталось {count} хопа} many{осталось {count} хопов} other{осталось {count} хопа}}",
+  "packetsHeard_regionNamed": "регион {name}",
+  "packetsHeard_regionUnknown": "Неизвестный регион",
+  "packetsHeard_regionNowhere": "Не пересылается",
+  "packetsHeard_allRegions": "все регионы",
+  "packetsHeard_signal": "Сигнал",
+  "packetsHeard_signalValue": "SNR {snr}дБ · RSSI {rssi}дБм",
+  "packetsHeard_firstHeard": "Впервые услышан",
+  "packetsHeard_sentAt": "Отправлено",
+  "packetsHeard_compression": "Сжатие",
+  "packetsHeard_smaz": "SMAZ",
+  "packetsHeard_hash": "Хеш",
+  "packetsHeard_key": "Ключ",
+  "packetsHeard_name": "Имя",
+  "packetsHeard_location": "Местоположение",
+  "packetsHeard_locationNotShared": "Не указано",
+  "packetsHeard_signedAt": "Подписано",
+  "packetsHeard_snrPerHop": "SNR по хопам",
+  "packetsHeard_bytes": "Байты",
+  "packetsHeard_sizeBytes": "{count, plural, one{{count} байт} few{{count} байта} many{{count} байт} other{{count} байта}}",
+  "packetsHeard_airtimeMs": "около {ms} мс в эфире",
+  "packetsHeard_airtimeSeconds": "около {seconds} с в эфире",
+  "packetsHeard_field": "{field, select, header{Заголовок} transportCodes{Транспортные коды} pathLength{Длина пути} path{Путь} snrs{SNR} destination{Получатель} source{Отправитель} senderKey{Ключ отправителя} mac{MAC} encrypted{Зашифровано} channelHash{Хеш канала} publicKey{Публичный ключ} timestamp{Метка времени} signature{Подпись} flags{Флаги} location{Местоположение} features{Функции} name{Имя} ackCode{Код ACK} multipart{Части} tag{Метка} authCode{Код авторизации} traceFlags{Флаги} traceRoute{Маршрут} controlType{Подтип} typeFilter{Фильтр типов} since{С момента} snr{SNR} key{Ключ} other{Данные}}",
+  "packetsHeard_routeType": "{route, select, transportFlood{Транспортный Flood} flood{Flood} direct{Прямой} other{Транспортный прямой}}",
+  "packetsHeard_headerValue": "{route} · {type} · v{version}",
+  "packetsHeard_pathLengthValue": "{count} x {width} {width, plural, one{байт} few{байта} many{байт} other{байта}}",
+  "packetsHeard_idBytes": "{width}-байтовые ID",
+  "packetsHeard_decrypted": "расшифровано",
+  "packetsHeard_signatureValid": "Совпадает с ключом",
+  "packetsHeard_sinceAny": "За всё время",
+  "packetsHeard_copyAll": "Копировать всё",
+  "packetsHeard_copyValue": "Копировать: {name}",
+  "packetsHeard_valueCopied": "Скопировано: {name}",
+  "packetsHeard_bytesCopied": "Байты пакета скопированы",
+  "packetsHeard_openContact": "Открыть контакт",
+  "packetsHeard_viewPath": "Показать путь"
 }

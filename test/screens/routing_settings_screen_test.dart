@@ -13,6 +13,7 @@ import 'package:meshcore_open/models/send_attempt_plan.dart';
 import 'package:meshcore_open/screens/app_settings_screen.dart';
 import 'package:meshcore_open/screens/repeater_settings_screen.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
+import 'package:meshcore_open/services/chat_text_scale_service.dart';
 import 'package:meshcore_open/services/network_map/network_map_upload_service.dart';
 import 'package:meshcore_open/services/storage_service.dart';
 import 'package:meshcore_open/services/translation_service.dart';
@@ -55,6 +56,7 @@ void main() {
             ChangeNotifierProvider.value(value: connector),
             ChangeNotifierProvider.value(value: translation),
             ChangeNotifierProvider.value(value: uploads),
+            ChangeNotifierProvider(create: (_) => ChatTextScaleService()),
           ],
           child: const MaterialApp(
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -159,6 +161,7 @@ void main() {
             ChangeNotifierProvider.value(value: connector),
             ChangeNotifierProvider.value(value: translation),
             ChangeNotifierProvider.value(value: uploads),
+            ChangeNotifierProvider(create: (_) => ChatTextScaleService()),
           ],
           child: MaterialApp(
             theme: MeshTheme.light(),
@@ -352,6 +355,7 @@ void main() {
               ChangeNotifierProvider.value(value: connector),
               ChangeNotifierProvider.value(value: translation),
               ChangeNotifierProvider.value(value: uploads),
+              ChangeNotifierProvider(create: (_) => ChatTextScaleService()),
             ],
             child: MaterialApp(
               theme: MeshTheme.light(),
@@ -497,6 +501,7 @@ void main() {
               ChangeNotifierProvider.value(value: connector),
               ChangeNotifierProvider.value(value: translation),
               ChangeNotifierProvider.value(value: uploads),
+              ChangeNotifierProvider(create: (_) => ChatTextScaleService()),
             ],
             child: MaterialApp(
               theme: entry.$2,

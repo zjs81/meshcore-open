@@ -60,23 +60,11 @@ class _RadioStatsIconButtonState extends State<RadioStatsIconButton> {
             final dot = AirActivityDot(
               active: connector.radioStatsAirActivityPulse,
             );
-            if (widget.compact) {
-              return Semantics(
-                label: context.l10n.radioStats_tooltip,
-                button: true,
-                child: GestureDetector(
-                  onTap: () => pushCompanionRadioStatsScreen(context),
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 4),
-                    child: dot,
-                  ),
-                ),
-              );
-            }
             // The gap after the dot keeps it from crowding the next app bar
-            // action; it is outside the tap target, which stays 48px.
+            // action; it is outside the tap target, which stays 48px. The
+            // compact form sits in the title, which has its own gap.
             return Padding(
-              padding: const EdgeInsetsDirectional.only(end: 8),
+              padding: EdgeInsetsDirectional.only(end: widget.compact ? 0 : 8),
               child: Tooltip(
                 message: context.l10n.radioStats_tooltip,
                 child: InkWell(

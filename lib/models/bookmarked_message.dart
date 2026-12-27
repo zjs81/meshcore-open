@@ -42,7 +42,7 @@ class BookmarkedMessage {
     sourceName: contactName,
     messageId: message.messageId,
     senderName: senderName,
-    text: message.text,
+    text: message.bodyText,
     translatedText: message.translatedText,
     timestamp: message.timestamp,
     receivedAt: message.receivedAt,
