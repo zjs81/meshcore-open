@@ -23,12 +23,6 @@ class _Connector extends MeshCoreConnector {
   bool get supportsCompanionRadioStats => true;
 
   @override
-  void acquireRadioStatsPolling() {}
-
-  @override
-  void releaseRadioStatsPolling() {}
-
-  @override
   void setPollingInterval(int seconds) {}
 
   @override
@@ -96,7 +90,7 @@ void main() {
     await tester.tap(find.byTooltip(_l10n.radioStats_tooltip));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text(_l10n.radioStats_dotHint), findsOneWidget);
+    expect(find.textContaining(_l10n.radioStats_dotHint), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 

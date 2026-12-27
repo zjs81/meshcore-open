@@ -16,6 +16,7 @@ import '../models/chat_compression_mode.dart';
 import '../models/bookmarked_message.dart';
 import '../models/companion_radio_stats.dart';
 import '../models/heard_repeaters.dart';
+import '../models/radio_stats_history.dart';
 import '../models/contact.dart';
 import '../models/message_filter.dart';
 import '../models/message.dart';
@@ -313,7 +314,6 @@ class MeshCoreConnector extends ChangeNotifier {
   Timer? _gpsLocationPollTimer;
   static const _gpsLocationPollInterval = Duration(minutes: 1);
   Timer? _radioStatsPollTimer;
-  int _radioStatsPollRefCount = 0;
   final ValueNotifier<CompanionRadioStats?> radioStatsNotifier =
       ValueNotifier<CompanionRadioStats?>(null);
   int _reconnectAttempts = 0;
@@ -422,6 +422,9 @@ class MeshCoreConnector extends ChangeNotifier {
   /// is deleted and when its chat is cleared.
   Future<void> Function(String channelId)? _onChannelStorageCleared;
   DateTime _lastRadioRxTime = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// Last 30 minutes of stats replies and heard packets (Radio Stats).
+  final RadioStatsHistory radioStatsHistory = RadioStatsHistory();
 
   /// Repeaters that passed packets on to the radio (Repeaters Heard).
   final HeardRepeaters heardRepeaters = HeardRepeaters();
@@ -3576,7 +3579,7 @@ class MeshCoreConnector extends ChangeNotifier {
       );
       await _requestDeviceInfo();
       _startBatteryPolling();
-      if (_radioStatsPollRefCount > 0) _startRadioStatsPolling();
+      _startRadioStatsPolling();
       var gotSelfInfo = await _waitForSelfInfo(
         timeout: const Duration(seconds: 3),
       );
@@ -3704,7 +3707,7 @@ class MeshCoreConnector extends ChangeNotifier {
       _pendingInitialContactsSync = true;
       await _requestDeviceInfo();
       _startBatteryPolling();
-      if (_radioStatsPollRefCount > 0) _startRadioStatsPolling();
+      _startRadioStatsPolling();
 
       var gotSelfInfo = await _waitForSelfInfo(
         timeout: const Duration(seconds: 3),
@@ -3821,7 +3824,7 @@ class MeshCoreConnector extends ChangeNotifier {
       _pendingInitialContactsSync = true;
       await _requestDeviceInfo();
       _startBatteryPolling();
-      if (_radioStatsPollRefCount > 0) _startRadioStatsPolling();
+      _startRadioStatsPolling();
 
       var gotSelfInfo = await _waitForSelfInfo(
         timeout: const Duration(seconds: 3),
@@ -4604,7 +4607,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
     await _requestDeviceInfo();
     _startBatteryPolling();
-    if (_radioStatsPollRefCount > 0) _startRadioStatsPolling();
+    _startRadioStatsPolling();
 
     final gotSelfInfo = await _waitForSelfInfo(
       timeout: const Duration(seconds: 3),
@@ -5131,13 +5134,15 @@ class MeshCoreConnector extends ChangeNotifier {
     _gpsLocationPollTimer = null;
   }
 
+  /// Changes how often the running poll asks; connecting starts it.
   void setPollingInterval(int i) {
     _pollingInterval = i.clamp(1, 60);
-    if (isConnected) {
-      _startRadioStatsPolling();
-    }
+    if (_radioStatsPollTimer != null) _startRadioStatsPolling();
   }
 
+  /// Runs for as long as a radio is connected, every [_pollingInterval]
+  /// seconds (30, or 1 while Radio Stats is on screen), so the Radio Stats
+  /// history fills from any screen.
   void _startRadioStatsPolling() {
     _radioStatsPollTimer?.cancel();
     _radioStatsPollTimer = Timer.periodic(Duration(seconds: _pollingInterval), (
@@ -5156,19 +5161,8 @@ class MeshCoreConnector extends ChangeNotifier {
     _radioStatsPollTimer = null;
   }
 
-  void acquireRadioStatsPolling() {
-    _radioStatsPollRefCount++;
-    if (_radioStatsPollRefCount == 1 && isConnected) {
-      _startRadioStatsPolling();
-    }
-  }
-
-  void releaseRadioStatsPolling() {
-    _radioStatsPollRefCount = (_radioStatsPollRefCount - 1).clamp(0, 999);
-    if (_radioStatsPollRefCount == 0) {
-      _stopRadioStatsPolling();
-    }
-  }
+  @visibleForTesting
+  bool get pollingRadioStatsForTest => _radioStatsPollTimer?.isActive ?? false;
 
   Future<void> requestRadioStats() async {
     if (!isConnected) return;
@@ -7690,7 +7684,19 @@ class MeshCoreConnector extends ChangeNotifier {
 
     final frame = Uint8List.fromList(data);
     _receivedFramesController.add(frame);
-    _bleDebugLogService?.logFrame(frame, outgoing: false);
+    final noise = radioStatsHistory.recentNoise.lastOrNull;
+    _bleDebugLogService?.logFrame(
+      frame,
+      outgoing: false,
+      // A heard packet keeps this radio's reading of the last minute (the
+      // app asks at least every 30 s).
+      noiseFloorDbm:
+          _selfPublicKey != null &&
+              noise != null &&
+              DateTime.now().difference(noise.at) <= const Duration(minutes: 1)
+          ? noise.dbm
+          : null,
+    );
 
     final code = frame[0];
     // debugPrint('RX frame: code=$code len=${frame.length}');
@@ -7871,6 +7877,10 @@ class MeshCoreConnector extends ChangeNotifier {
       case pushCodeLogRxData:
         _lastRadioRxTime = DateTime.now();
         if (frame.length < 4) break;
+        // Every packet heard is channel activity, even one the radio drops.
+        if (_selfPublicKey != null) {
+          radioStatsHistory.recordPacket(rssi: frame[2].toSigned(8));
+        }
         final packet = _parseRawPacket(frame.sublist(3));
         if (packet == null) break;
         _handleRxData(frame, packet);
@@ -8102,6 +8112,7 @@ class MeshCoreConnector extends ChangeNotifier {
       _scanHeardAt.clear();
       _heardNeighboursRadioKey = selfPublicKeyHex;
       heardRepeaters.useRadio(selfPublicKeyHex);
+      radioStatsHistory.useRadio(selfPublicKeyHex);
     }
     _linkHasRadio = true;
     unawaited(_notificationService.bindRadio(selfPublicKeyHex));
@@ -8300,12 +8311,20 @@ class MeshCoreConnector extends ChangeNotifier {
     final stats = CompanionRadioStats.tryParse(frame);
     if (stats == null) return;
     final total = stats.txAirSecs + stats.rxAirSecs;
+    // Totals went down: the radio restarted without the link dropping.
+    if (total < _prevTotalAirSecs && _radioStartedAt != null) {
+      _radioStartedAt = null;
+      unawaited(requestCoreStats());
+    }
     if (total > _prevTotalAirSecs) {
       (_airtimeBumpStopwatch ??= Stopwatch()).reset();
       _airtimeBumpStopwatch!.start();
     }
     _prevTotalAirSecs = total;
     _latestRadioStats = stats;
+    if (_selfPublicKey != null) {
+      radioStatsHistory.recordStats(stats);
+    }
     radioStatsNotifier.value = stats;
   }
 

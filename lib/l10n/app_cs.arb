@@ -3044,50 +3044,8 @@
   "radioStats_screenTitle": "Statistiky rádia",
   "radioStats_sectionSignal": "Signál",
   "radioStats_sectionAirtime": "Airtime",
-  "radioStats_notConnected": "Pro zobrazení statistik rádia se připojte k zařízení.",
-  "radioStats_firmwareTooOld": "Statistiky rádia vyžadují firmware companionu verze 8 nebo novější.",
+  "radioStats_firmwareTooOld": "Statistiky rádia vyžadují firmware companionu verze 1.11 nebo novější.",
   "radioStats_waiting": "Čekání na data…",
-  "radioStats_noiseFloor": "Úroveň šumu: {noiseDbm} dBm",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastRssi": "Poslední RSSI: {rssiDbm} dBm",
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastSnr": "Poslední SNR: {snr} dB",
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "radioStats_txAir": "Airtime TX (celkem): {seconds} s",
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_rxAir": "Airtime RX (celkem): {seconds} s",
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_chartCaption": "Úroveň šumu (dBm) v posledních vzorcích.",
   "radioStats_stripNoise": "Úroveň šumu: {noiseDbm} dBm",
   "@radioStats_stripNoise": {
     "placeholders": {
@@ -3098,7 +3056,6 @@
   },
   "radioStats_stripWaiting": "Načítání statistik rádia…",
   "radioStats_settingsTile": "Statistiky rádia",
-  "radioStats_settingsSubtitle": "Úroveň šumu, RSSI, SNR a airtime",
   "translation_title": "Překlad",
   "imageMessages_enableTitle": "Povolit obrázkové zprávy",
   "imageMessages_enableSubtitle": "Odesílejte obrázky přes mesh. Vyžaduje jednorázové stažení modelu obrázků.",
@@ -5301,5 +5258,43 @@
   "packetsHeard_valueCopied": "Zkopírováno: {name}",
   "packetsHeard_bytesCopied": "Bajty paketu zkopírovány",
   "packetsHeard_openContact": "Otevřít kontakt",
-  "packetsHeard_viewPath": "Zobrazit cestu"
+  "packetsHeard_viewPath": "Zobrazit cestu",
+  "radioStats_sectionRepeaters": "Viděné opakovače",
+  "radioStats_settingsSummary": "Signál, pakety, opakovače a vysílací čas",
+  "radioStats_noReply": "Rádio zatím neodpovídá. Statistiky rádia vyžadují firmware companionu v1.11 nebo novější",
+  "radioStats_signalDescription": "Úroveň šumu a pakety, které rádio slyšelo, {span}",
+  "radioStats_signalChart": "Úroveň šumu a RSSI paketů, {span}",
+  "radioStats_noiseRange": "Úroveň šumu {min} až {max} dBm",
+  "radioStats_rssiRange": "RSSI paketů {min} až {max} dBm",
+  "radioStats_legendNoise": "Úroveň šumu",
+  "radioStats_legendPackets": "RSSI paketů",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "teď",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "pakety za minutu",
+  "radioStats_axisSecondsPerMinute": "sekundy v éteru za minutu",
+  "radioStats_sectionPackets": "Poslední pakety",
+  "radioStats_packetsDescription": "Pakety, které rádio slyšelo, {span}",
+  "radioStats_lastPacket": "Poslední paket",
+  "radioStats_secondsAgo": "před {seconds} s",
+  "radioStats_heard": "Slyšeno",
+  "radioStats_perMinutes": "/ {minutes} min",
+  "radioStats_packetsChart": "Pakety slyšené každou minutu, {span}",
+  "radioStats_mostInMinute": "Nejvíce za minutu: {count}",
+  "radioStats_noRepeatersIn": "Žádné za posledních {minutes} min",
+  "radioStats_repeatersDescription": "Opakovače, které rádio slyšelo, {span}",
+  "radioStats_moreRepeaters": "+{count} další",
+  "radioStats_timeOnAir": "Čas v éteru",
+  "radioStats_averageOver": "průměr za {minutes} min",
+  "radioStats_averageSinceStart": "průměr od spuštění",
+  "radioStats_airtimeDescription": "Čas, který rádio strávilo vysíláním a příjmem, {span}",
+  "radioStats_sectionSinceStart": "Airtime od spuštění",
+  "radioStats_sinceStartDescription": "Součty od spuštění rádia před {duration}",
+  "radioStats_lastMinutes": "posledních {minutes} min",
+  "radioStats_lastSeconds": "posledních {seconds} s",
+  "radioStats_accuracyNote": "Data jsou nejpodrobnější, když je toto okno otevřené (čtení každou 1 s místo 30 s na pozadí)",
+  "radioStats_airtimeChart": "Sekundy v éteru za minutu, {span}",
+  "radioStats_airtimeTotals": "Vysílání {tx} s, příjem {rx} s",
+  "packetsHeard_noiseFloor": "úroveň šumu {dbm}dBm"
 }

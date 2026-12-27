@@ -2193,50 +2193,8 @@
   "appSettings_languageKo": "Koreanska",
   "radioStats_tooltip": "Radio- och mesh-statistik",
   "radioStats_screenTitle": "Radiostatistik",
-  "radioStats_notConnected": "Anslut till en enhet för att visa radiostatistik.",
-  "radioStats_firmwareTooOld": "Radiostatistik kräver Companion-firmware v8 eller senare.",
+  "radioStats_firmwareTooOld": "Radiostatistik kräver Companion-firmware v1.11 eller senare.",
   "radioStats_waiting": "Väntar på data…",
-  "radioStats_noiseFloor": "Bakgrundsnivå: {noiseDbm} dBm",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastRssi": "Senaste RSSI-värde: {rssiDbm} dBm",
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastSnr": "Senaste SNR: {snr} dB",
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "radioStats_txAir": "TX-tid (total): {seconds} sekunder",
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_rxAir": "RX-tid (total): {seconds} s",
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_chartCaption": "Brusgolv (dBm) för de senaste mätningarna.",
   "radioStats_stripNoise": "Bakgrundsnivå: {noiseDbm} dBm",
   "@radioStats_stripNoise": {
     "placeholders": {
@@ -2247,7 +2205,6 @@
   },
   "radioStats_stripWaiting": "Hämtar radiostatistik…",
   "radioStats_settingsTile": "Radiostatistik",
-  "radioStats_settingsSubtitle": "Brusgolv, RSSI, SNR och sändningstid",
   "translation_enableSubtitle": "Översätt inkommande meddelanden och möjliggör översättning före avsändning.",
   "translation_enableTitle": "Aktivera översättning",
   "translation_title": "Översättning",
@@ -4737,5 +4694,43 @@
   "packetsHeard_valueCopied": "{name} kopierades",
   "packetsHeard_bytesCopied": "Paketets byte kopierades",
   "packetsHeard_openContact": "Öppna kontakt",
-  "packetsHeard_viewPath": "Visa rutt"
+  "packetsHeard_viewPath": "Visa rutt",
+  "radioStats_sectionRepeaters": "Sedda repeatrar",
+  "radioStats_settingsSummary": "Signal, paket, repeatrar och sändningstid",
+  "radioStats_noReply": "Inget svar från radion ännu. Radiostatistik kräver Companion-firmware v1.11 eller senare",
+  "radioStats_signalDescription": "Brusgolv och paket som din radio hört, {span}",
+  "radioStats_signalChart": "Brusgolv och paket-RSSI, {span}",
+  "radioStats_noiseRange": "Brusgolv {min} till {max} dBm",
+  "radioStats_rssiRange": "Paket-RSSI {min} till {max} dBm",
+  "radioStats_legendNoise": "Brusgolv",
+  "radioStats_legendPackets": "Paket-RSSI",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "nu",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "paket per minut",
+  "radioStats_axisSecondsPerMinute": "sekunder i etern per minut",
+  "radioStats_sectionPackets": "Senaste paketen",
+  "radioStats_packetsDescription": "Paket som din radio hört, {span}",
+  "radioStats_lastPacket": "Senaste paketet",
+  "radioStats_secondsAgo": "{seconds}s sedan",
+  "radioStats_heard": "Hörda",
+  "radioStats_perMinutes": "/ {minutes} min",
+  "radioStats_packetsChart": "Hörda paket per minut, {span}",
+  "radioStats_mostInMinute": "Flest på en minut: {count}",
+  "radioStats_noRepeatersIn": "Inga de senaste {minutes} min",
+  "radioStats_repeatersDescription": "Repeatrar som din radio hört, {span}",
+  "radioStats_moreRepeaters": "+{count} till",
+  "radioStats_timeOnAir": "Tid i etern",
+  "radioStats_averageOver": "snitt över {minutes} min",
+  "radioStats_averageSinceStart": "snitt sedan start",
+  "radioStats_airtimeDescription": "Tid din radio har sänt och tagit emot, {span}",
+  "radioStats_sectionSinceStart": "Sändningstid sedan start",
+  "radioStats_sinceStartDescription": "Totalt sedan din radio startade för {duration} sedan",
+  "radioStats_lastMinutes": "senaste {minutes} min",
+  "radioStats_lastSeconds": "senaste {seconds} s",
+  "radioStats_accuracyNote": "Data är mest detaljerad när det här fönstret är öppet (läses varje sekund i stället för var 30:e sekund i bakgrunden)",
+  "radioStats_airtimeChart": "Sekunder i etern per minut, {span}",
+  "radioStats_airtimeTotals": "Sändning {tx} s, mottagning {rx} s",
+  "packetsHeard_noiseFloor": "brusgolv {dbm}dBm"
 }

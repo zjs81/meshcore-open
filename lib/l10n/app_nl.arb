@@ -2322,50 +2322,8 @@
   "radioStats_screenTitle": "Radiostatistieken",
   "radioStats_sectionSignal": "Signaal",
   "radioStats_sectionAirtime": "Zendtijd",
-  "radioStats_notConnected": "Verbind met een apparaat om radio-statistieken te bekijken.",
-  "radioStats_firmwareTooOld": "Radiostatistieken vereisen companion-firmware v8 of nieuwer.",
+  "radioStats_firmwareTooOld": "Radiostatistieken vereisen companion-firmware v1.11 of nieuwer.",
   "radioStats_waiting": "Wachten op gegevens…",
-  "radioStats_noiseFloor": "Ruisvloer: {noiseDbm} dBm",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastRssi": "Laatste RSSI-waarde: {rssiDbm} dBm",
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastSnr": "Laatste SNR: {snr} dB",
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "radioStats_txAir": "TX-zendtijd (totaal): {seconds} s",
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_rxAir": "RX-tijd (totaal): {seconds} s",
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_chartCaption": "Ruisvloer (dBm) over recente metingen.",
   "radioStats_stripNoise": "Ruisvloer: {noiseDbm} dBm",
   "@radioStats_stripNoise": {
     "placeholders": {
@@ -2376,7 +2334,6 @@
   },
   "radioStats_stripWaiting": "Radio-statistieken ophalen…",
   "radioStats_settingsTile": "Radiostatistieken",
-  "radioStats_settingsSubtitle": "Ruisvloer, RSSI, SNR en zendtijd",
   "translation_enableSubtitle": "Vertaal inkomende berichten en maak het mogelijk om berichten vooraf te vertalen.",
   "translation_enableTitle": "Activeer vertaling",
   "translation_title": "Vertaling",
@@ -4581,5 +4538,43 @@
   "packetsHeard_valueCopied": "{name} gekopieerd",
   "packetsHeard_bytesCopied": "Pakketbytes gekopieerd",
   "packetsHeard_openContact": "Contact openen",
-  "packetsHeard_viewPath": "Pad bekijken"
+  "packetsHeard_viewPath": "Pad bekijken",
+  "radioStats_sectionRepeaters": "Geziene repeaters",
+  "radioStats_settingsSummary": "Signaal, pakketten, repeaters en zendtijd",
+  "radioStats_noReply": "Nog geen antwoord van de radio. Radiostatistieken vereisen companion-firmware v1.11 of nieuwer",
+  "radioStats_signalDescription": "Ruisvloer en de pakketten die je radio hoorde, {span}",
+  "radioStats_signalChart": "Ruisvloer en pakket-RSSI, {span}",
+  "radioStats_noiseRange": "Ruisvloer {min} tot {max} dBm",
+  "radioStats_rssiRange": "Pakket-RSSI {min} tot {max} dBm",
+  "radioStats_legendNoise": "Ruisvloer",
+  "radioStats_legendPackets": "Pakket-RSSI",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "nu",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "pakketten per minuut",
+  "radioStats_axisSecondsPerMinute": "seconden zendtijd per minuut",
+  "radioStats_sectionPackets": "Recente pakketten",
+  "radioStats_packetsDescription": "Pakketten die je radio hoorde, {span}",
+  "radioStats_lastPacket": "Laatste pakket",
+  "radioStats_secondsAgo": "{seconds}s geleden",
+  "radioStats_heard": "Gehoord",
+  "radioStats_perMinutes": "/ {minutes} min",
+  "radioStats_packetsChart": "Gehoorde pakketten per minuut, {span}",
+  "radioStats_mostInMinute": "Meeste in één minuut: {count}",
+  "radioStats_noRepeatersIn": "Geen in de laatste {minutes} min",
+  "radioStats_repeatersDescription": "Repeaters die je radio hoorde, {span}",
+  "radioStats_moreRepeaters": "+{count} meer",
+  "radioStats_timeOnAir": "Time on Air",
+  "radioStats_averageOver": "gemiddeld over {minutes} min",
+  "radioStats_averageSinceStart": "gemiddeld, sinds start",
+  "radioStats_airtimeDescription": "Tijd die je radio zond en ontving, {span}",
+  "radioStats_sectionSinceStart": "Zendtijd sinds start",
+  "radioStats_sinceStartDescription": "Totalen sinds je radio {duration} geleden startte",
+  "radioStats_lastMinutes": "laatste {minutes} min",
+  "radioStats_lastSeconds": "laatste {seconds} s",
+  "radioStats_accuracyNote": "Gegevens zijn het meest gedetailleerd als dit venster open is (elke 1s uitgelezen in plaats van elke 30s op de achtergrond)",
+  "radioStats_airtimeChart": "Seconden zendtijd per minuut, {span}",
+  "radioStats_airtimeTotals": "Zenden {tx} s, ontvangen {rx} s",
+  "packetsHeard_noiseFloor": "ruisvloer {dbm}dBm"
 }

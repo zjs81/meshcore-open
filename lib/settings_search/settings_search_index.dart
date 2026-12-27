@@ -221,13 +221,13 @@ List<SettingsSearchEntry> settingsSearchEntries(BuildContext context) {
       Icons.sensors_outlined,
       l10n.radioStats_settingsTile,
       node,
-      description: l10n.radioStats_settingsSubtitle,
+      description: l10n.radioStats_settingsSummary,
       open: pushCompanionRadioStatsScreen,
       unavailable:
           offline ??
           (connector.supportsCompanionRadioStats
               ? null
-              : l10n.settings_requiresFirmware('v1.10')),
+              : l10n.settings_requiresFirmware('v1.11')),
     ),
     link(
       Icons.terminal,

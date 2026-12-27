@@ -298,7 +298,10 @@ class ReviewRadio {
               : statsType == statsTypeCore
               ? ReviewFrames.coreStats(
                   millivolts: 3980,
-                  uptimeSecs: _uptime.elapsed.inSeconds,
+                  // 3 days in, so the airtime totals stay below the uptime.
+                  uptimeSecs:
+                      const Duration(days: 3).inSeconds +
+                      _uptime.elapsed.inSeconds,
                 )
               : ReviewFrames.err(),
         ]);

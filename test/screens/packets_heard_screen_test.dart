@@ -205,9 +205,11 @@ BleRawLogRxEntry _entry(
   int copy = 1,
   int link = 0,
   DateTime? at,
+  int? noise,
 }) => BleRawLogRxEntry(
   timestamp: at ?? DateTime(2026, 12, 10, 12, minute, second),
   link: link,
+  noiseFloorDbm: noise,
   payload: Uint8List.fromList([
     (type << 2) | route,
     ...transport,
@@ -1280,6 +1282,33 @@ void main() {
     );
     await tester.pump();
     expect(find.text(DateFormat.jms('en').format(now)), findsOneWidget);
+  });
+
+  testWidgets('the signal shows the noise floor the packet was heard with', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        _FakeRadio(),
+        _Log([
+          _entry(
+            41,
+            1,
+            type: payloadTypeACK,
+            route: 2,
+            payload: [1, 2, 3, 4],
+            noise: -112,
+          ),
+        ]),
+      ),
+    );
+    await tester.pump();
+    await tester.tap(find.text(_t(41, 1)));
+    await tester.pump();
+    expect(
+      find.text('SNR 4.0dB · RSSI -101dBm · noise floor -112dBm'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Duplicates rounds its share; Avg Hops counts floods', (
