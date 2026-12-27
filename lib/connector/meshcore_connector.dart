@@ -5153,9 +5153,14 @@ class MeshCoreConnector extends ChangeNotifier {
 
   void _startBatteryPolling() {
     _batteryPollTimer?.cancel();
+    if (_disposed) {
+      _batteryPollTimer = null;
+      return;
+    }
     _batteryPollTimer = Timer.periodic(_batteryPollInterval, (timer) {
-      if (!isConnected) {
+      if (_disposed || !isConnected) {
         timer.cancel();
+        _batteryPollTimer = null;
         return;
       }
       unawaited(
@@ -5197,9 +5202,9 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Start polling the radio's GPS-backed self-info every minute.
   /// No-op if already running. Triggered when the radio reports `gps=1`.
   void _startGpsLocationPolling() {
-    if (_gpsLocationPollTimer != null) return;
+    if (_disposed || _gpsLocationPollTimer != null) return;
     _gpsLocationPollTimer = Timer.periodic(_gpsLocationPollInterval, (timer) {
-      if (!isConnected) {
+      if (_disposed || !isConnected) {
         timer.cancel();
         _gpsLocationPollTimer = null;
         return;
@@ -5227,10 +5232,14 @@ class MeshCoreConnector extends ChangeNotifier {
   /// history fills from any screen.
   void _startRadioStatsPolling() {
     _radioStatsPollTimer?.cancel();
+    if (_disposed) {
+      _radioStatsPollTimer = null;
+      return;
+    }
     _radioStatsPollTimer = Timer.periodic(Duration(seconds: _pollingInterval), (
       _,
     ) {
-      if (!isConnected) {
+      if (_disposed || !isConnected) {
         _stopRadioStatsPolling();
         return;
       }
@@ -5478,6 +5487,10 @@ class MeshCoreConnector extends ChangeNotifier {
 
   void _scheduleSelfInfoRetry() {
     _selfInfoRetryTimer?.cancel();
+    if (_disposed) {
+      _selfInfoRetryTimer = null;
+      return;
+    }
     if (PlatformInfo.isWeb &&
         _activeTransport == MeshCoreTransportType.bluetooth) {
       var attempts = 0;
@@ -5485,8 +5498,9 @@ class MeshCoreConnector extends ChangeNotifier {
       _selfInfoRetryTimer = Timer.periodic(const Duration(seconds: 10), (
         timer,
       ) {
-        if (!isConnected || !_awaitingSelfInfo) {
+        if (_disposed || !isConnected || !_awaitingSelfInfo) {
           timer.cancel();
+          _selfInfoRetryTimer = null;
           return;
         }
         if (_isLoadingContacts || _isSyncingChannels || _channelSyncInFlight) {
@@ -5496,6 +5510,7 @@ class MeshCoreConnector extends ChangeNotifier {
         unawaited(_sendAppStart().catchError(_logTimerSendError));
         if (attempts >= maxAttempts) {
           timer.cancel();
+          _selfInfoRetryTimer = null;
         }
       });
       return;
@@ -5503,12 +5518,9 @@ class MeshCoreConnector extends ChangeNotifier {
     _selfInfoRetryTimer = Timer.periodic(const Duration(milliseconds: 3500), (
       timer,
     ) {
-      if (!isConnected) {
+      if (_disposed || !isConnected || !_awaitingSelfInfo) {
         timer.cancel();
-        return;
-      }
-      if (!_awaitingSelfInfo) {
-        timer.cancel();
+        _selfInfoRetryTimer = null;
         return;
       }
       unawaited(_sendAppStart().catchError(_logTimerSendError));
@@ -5568,6 +5580,10 @@ class MeshCoreConnector extends ChangeNotifier {
 
   void _armContactSyncWatchdog() {
     _contactSyncWatchdog?.cancel();
+    if (_disposed) {
+      _contactSyncWatchdog = null;
+      return;
+    }
     _contactSyncWatchdog = Timer(
       _contactSyncStallTimeout,
       _handleContactSyncStalled,
@@ -5576,7 +5592,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
   void _handleContactSyncStalled() {
     _contactSyncWatchdog = null;
-    if (!_isLoadingContacts || !isConnected) return;
+    if (_disposed || !_isLoadingContacts || !isConnected) return;
     _appDebugLogService?.warn(
       'Contact sync stalled (no END_OF_CONTACTS); ending it after '
       '$_contactSyncReceived contacts',
@@ -7145,7 +7161,7 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   Future<void> _requestNextQueuedMessage() async {
-    if (!isConnected) {
+    if (_disposed || !isConnected) {
       _isSyncingQueuedMessages = false;
       _queuedMessageSyncInFlight = false;
       _queueSyncRetries = 0;
@@ -7157,6 +7173,7 @@ class MeshCoreConnector extends ChangeNotifier {
       // map is in place. _finishChannelSync resumes the queue.
       debugPrint('[QueueSync] Paused for channel sync');
       _queueSyncTimeout?.cancel();
+      _queueSyncTimeout = null;
       _isSyncingQueuedMessages = false;
       _queueSyncRetries = 0;
       _pendingQueueSync = true;
@@ -7184,6 +7201,7 @@ class MeshCoreConnector extends ChangeNotifier {
       _queuedMessageSyncInFlight = false;
       _isSyncingQueuedMessages = false;
       _queueSyncTimeout?.cancel();
+      _queueSyncTimeout = null;
       _queueSyncRetries = 0;
       notifyListeners();
       _continueAfterQueuedMessageSync();
@@ -7191,6 +7209,8 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   void _handleQueueSyncTimeout() {
+    _queueSyncTimeout = null;
+    if (_disposed) return;
     debugPrint(
       '[QueueSync] Timeout waiting for message (retry: $_queueSyncRetries/$_maxQueueSyncRetries)',
     );
@@ -7323,7 +7343,7 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Syncs every channel slot from the radio. Completes once the sync has
   /// applied its slot map, so callers can persist under the new channel IDs.
   Future<void> getChannels({int? maxChannels, bool force = false}) async {
-    if (!isConnected) return;
+    if (_disposed || !isConnected) return;
     while (_channelSyncCompleter != null) {
       final running = _channelSyncCompleter!.future;
       if (!force) {
@@ -7333,7 +7353,7 @@ class MeshCoreConnector extends ChangeNotifier {
       // A forced refresh follows a SET_CHANNEL the running sync may have
       // read past, so run a fresh sync once it ends.
       await running;
-      if (!isConnected) return;
+      if (_disposed || !isConnected) return;
     }
 
     // Skip fetching if already loaded and not forced
@@ -7387,7 +7407,7 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   Future<void> _requestNextChannel() async {
-    if (!isConnected) {
+    if (_disposed || !isConnected) {
       _cleanupChannelSync(completed: false);
       return;
     }
@@ -7426,6 +7446,8 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   void _handleChannelSyncTimeout(int channelIndex) {
+    _channelSyncTimeout = null;
+    if (_disposed) return;
     debugPrint(
       '[ChannelSync] Timeout waiting for channel $channelIndex (retry: $_channelSyncRetries/$_maxChannelSyncRetries)',
     );
@@ -7707,6 +7729,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _channelSyncInFlight = false;
     _isLoadingChannels = false;
     _channelSyncTimeout?.cancel();
+    _channelSyncTimeout = null;
     _channelSyncRetries = 0;
     _nextChannelIndexToRequest = 0;
     _totalChannelsToRequest = 0;
@@ -7724,7 +7747,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
     // Keep cache on failure/disconnection for future attempts
     if (!completed) {
-      if (isConnected) {
+      if (!_disposed && isConnected) {
         unawaited(_releaseChannelMapWithoutSync());
       } else {
         final completer = _channelSyncCompleter;
@@ -10090,6 +10113,10 @@ class MeshCoreConnector extends ChangeNotifier {
     if (entry == null) return false;
 
     entry.timeout?.cancel();
+    if (_disposed) {
+      _pendingRepeaterAcks.remove(ackHashHex);
+      return false;
+    }
     final effectiveTimeoutMs = timeoutMs > 0
         ? timeoutMs
         : calculateTimeout(
@@ -10097,6 +10124,7 @@ class MeshCoreConnector extends ChangeNotifier {
             messageBytes: entry.messageBytes,
           );
     entry.timeout = Timer(Duration(milliseconds: effectiveTimeoutMs), () {
+      if (_disposed) return;
       _recordPathResult(entry.contactKeyHex, entry.selection, false, null);
       _pendingRepeaterAcks.remove(ackHashHex);
     });
@@ -11348,14 +11376,14 @@ class MeshCoreConnector extends ChangeNotifier {
 
   void _flushBatchedNotify() {
     _notifyListenersTimer = null;
-    if (!_notifyListenersDirty) {
+    if (_disposed || !_notifyListenersDirty) {
       return;
     }
 
     _notifyListenersDirty = false;
     super.notifyListeners();
 
-    if (_notifyListenersDirty && _notifyListenersTimer == null) {
+    if (!_disposed && _notifyListenersDirty && _notifyListenersTimer == null) {
       _notifyListenersTimer = Timer(
         _notifyListenersDebounce,
         _flushBatchedNotify,
@@ -11382,11 +11410,34 @@ class MeshCoreConnector extends ChangeNotifier {
     _notificationReplySubscription?.cancel();
     _notificationService.releaseReplyPort();
     _notifyListenersTimer?.cancel();
+    _notifyListenersTimer = null;
+    _notifyListenersDirty = false;
     unawaited(_coalescedWrites.flush());
+    _selfInfoRetryTimer?.cancel();
+    _selfInfoRetryTimer = null;
     _reconnectTimer?.cancel();
+    _reconnectTimer = null;
     _batteryPollTimer?.cancel();
+    _batteryPollTimer = null;
     _gpsLocationPollTimer?.cancel();
+    _gpsLocationPollTimer = null;
     _radioStatsPollTimer?.cancel();
+    _radioStatsPollTimer = null;
+    _contactSyncWatchdog?.cancel();
+    _contactSyncWatchdog = null;
+    _queueSyncTimeout?.cancel();
+    _queueSyncTimeout = null;
+    _channelSyncTimeout?.cancel();
+    _channelSyncTimeout = null;
+    for (final entry in _pendingRepeaterAcks.values) {
+      entry.timeout?.cancel();
+    }
+    _pendingRepeaterAcks.clear();
+    final channelSync = _channelSyncCompleter;
+    _channelSyncCompleter = null;
+    if (channelSync != null && !channelSync.isCompleted) {
+      channelSync.complete();
+    }
     radioStatsNotifier.dispose();
     _receivedFramesController.close();
     _contactsFullController.close();
