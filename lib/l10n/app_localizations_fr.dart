@@ -10161,6 +10161,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Désactivez puis réactivez le Bluetooth, puis touchez Scanner.';
 
   @override
+  String get scanner_locationOffMessage =>
+      'Cette version d\'Android a besoin de la localisation pour trouver les appareils Bluetooth. Activez la localisation, puis touchez Scanner.';
+
+  @override
   String get scanner_notAllowedTitle =>
       'Cette application n\'a pas le droit d\'utiliser le Bluetooth';
 

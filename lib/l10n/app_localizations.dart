@@ -16742,6 +16742,12 @@ abstract class AppLocalizations {
   /// **'Turn Bluetooth off and on again, then tap Scan.'**
   String get scanner_scanFailedMessage;
 
+  /// No description provided for @scanner_locationOffMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This version of Android needs Location to find Bluetooth devices. Turn on Location, then tap Scan.'**
+  String get scanner_locationOffMessage;
+
   /// No description provided for @scanner_notAllowedTitle.
   ///
   /// In en, this message translates to:

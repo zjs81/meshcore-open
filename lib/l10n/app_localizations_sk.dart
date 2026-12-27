@@ -10142,6 +10142,10 @@ class AppLocalizationsSk extends AppLocalizations {
       'Vypnite a znova zapnite Bluetooth a potom ťuknite na Skenovať.';
 
   @override
+  String get scanner_locationOffMessage =>
+      'Táto verzia Androidu potrebuje na vyhľadanie zariadení Bluetooth Polohu. Zapnite Polohu a potom ťuknite na Skenovať.';
+
+  @override
   String get scanner_notAllowedTitle =>
       'Táto aplikácia nemá povolený Bluetooth';
 

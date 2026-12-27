@@ -4863,6 +4863,7 @@
   "scanner_checkBluetoothAllowed": "Bluetooth はオンで、このアプリの使用は許可されていますか？",
   "scanner_scanFailedTitle": "スキャンできませんでした",
   "scanner_scanFailedMessage": "Bluetooth をいったんオフにしてからオンにし、「スキャン」をタップしてください。",
+  "scanner_locationOffMessage": "このバージョンの Android では、Bluetooth デバイスを見つけるために位置情報が必要です。位置情報をオンにしてから、「スキャン」をタップしてください。",
   "scanner_notAllowedTitle": "このアプリは Bluetooth の使用を許可されていません",
   "scanner_notAllowedMessage": "端末の設定を開き、このアプリに Bluetooth を許可してから、もう一度「スキャン」をタップしてください。",
   "scanner_notAllowedAndroidMessage": "Android の設定を開き、「アプリ」→このアプリ→「権限」の順に進みます。「付近のデバイス」を許可し（Android 11 以前は「位置情報」を許可）、もう一度「スキャン」をタップしてください。",

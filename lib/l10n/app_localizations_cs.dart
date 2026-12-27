@@ -10132,6 +10132,10 @@ class AppLocalizationsCs extends AppLocalizations {
       'Vypněte a znovu zapněte Bluetooth a potom klepněte na Skenovat.';
 
   @override
+  String get scanner_locationOffMessage =>
+      'Tato verze Androidu potřebuje k vyhledávání zařízení Bluetooth Polohu. Zapněte Polohu a potom klepněte na Skenovat.';
+
+  @override
   String get scanner_notAllowedTitle =>
       'Aplikace nemá povolení používat Bluetooth';
 

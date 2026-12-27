@@ -4730,6 +4730,7 @@
   "scanner_checkBluetoothAllowed": "Je Bluetooth vklopljen in ga ta aplikacija sme uporabljati?",
   "scanner_scanFailedTitle": "Iskanje ni uspelo",
   "scanner_scanFailedMessage": "Izklopite in znova vklopite Bluetooth, nato tapnite Skeniraj.",
+  "scanner_locationOffMessage": "Ta različica Androida za iskanje naprav Bluetooth potrebuje Lokacijo. Vklopite Lokacijo, nato tapnite Skeniraj.",
   "scanner_notAllowedTitle": "Ta aplikacija ne sme uporabljati Bluetootha",
   "scanner_notAllowedMessage": "Odprite nastavitve naprave, dovolite Bluetooth tej aplikaciji in znova tapnite Skeniraj.",
   "scanner_notAllowedAndroidMessage": "Odprite nastavitve Androida, nato Aplikacije, to aplikacijo in Dovoljenja. Dovolite Naprave v bližini (v Androidu 11 ali starejšem dovolite Lokacijo) in znova tapnite Skeniraj.",

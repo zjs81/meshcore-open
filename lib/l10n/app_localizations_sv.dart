@@ -10058,6 +10058,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'Stäng av Bluetooth och slå på det igen, tryck sedan på Skanna.';
 
   @override
+  String get scanner_locationOffMessage =>
+      'Den här Android-versionen behöver Plats för att hitta Bluetooth-enheter. Slå på Plats och tryck sedan på Skanna.';
+
+  @override
   String get scanner_notAllowedTitle =>
       'Den här appen får inte använda Bluetooth';
 

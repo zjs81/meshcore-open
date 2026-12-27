@@ -10149,6 +10149,10 @@ class AppLocalizationsSl extends AppLocalizations {
       'Izklopite in znova vklopite Bluetooth, nato tapnite Skeniraj.';
 
   @override
+  String get scanner_locationOffMessage =>
+      'Ta različica Androida za iskanje naprav Bluetooth potrebuje Lokacijo. Vklopite Lokacijo, nato tapnite Skeniraj.';
+
+  @override
   String get scanner_notAllowedTitle =>
       'Ta aplikacija ne sme uporabljati Bluetootha';
 

@@ -4558,6 +4558,7 @@
   "scanner_checkBluetoothAllowed": "蓝牙是否已开启，并允许此应用使用？",
   "scanner_scanFailedTitle": "扫描失败",
   "scanner_scanFailedMessage": "请关闭蓝牙再重新打开，然后点按“扫描”。",
+  "scanner_locationOffMessage": "此版本的 Android 需要借助位置信息才能查找蓝牙设备。请开启“位置信息”，然后点按“扫描”。",
   "scanner_notAllowedTitle": "此应用无权使用蓝牙",
   "scanner_notAllowedMessage": "打开设备设置，允许此应用使用蓝牙，然后再次点按“扫描”。",
   "scanner_notAllowedAndroidMessage": "打开 Android 设置，依次进入“应用”、本应用、“权限”。允许“附近的设备”（Android 11 及更早版本请允许“位置信息”），然后再次点按“扫描”。",

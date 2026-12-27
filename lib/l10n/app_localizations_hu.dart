@@ -10114,6 +10114,10 @@ class AppLocalizationsHu extends AppLocalizations {
       'Kapcsolja ki, majd be a Bluetooth-t, aztán koppintson a Keresés gombra.';
 
   @override
+  String get scanner_locationOffMessage =>
+      'Az Android ezen verziójának a Helyadatokra van szüksége a Bluetooth-eszközök megkereséséhez. Kapcsolja be a Helyadatokat, majd koppintson a Keresés gombra.';
+
+  @override
   String get scanner_notAllowedTitle =>
       'Az alkalmazás nem használhatja a Bluetooth-t';
 

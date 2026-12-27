@@ -10148,6 +10148,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Spegni e riaccendi il Bluetooth, poi tocca Scansiona.';
 
   @override
+  String get scanner_locationOffMessage =>
+      'Questa versione di Android richiede la Geolocalizzazione per trovare i dispositivi Bluetooth. Attiva la Geolocalizzazione, poi tocca Scansiona.';
+
+  @override
   String get scanner_notAllowedTitle => 'Questa app non può usare il Bluetooth';
 
   @override

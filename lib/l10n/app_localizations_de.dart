@@ -10157,6 +10157,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Schalten Sie Bluetooth aus und wieder ein und tippen Sie dann auf Scannen.';
 
   @override
+  String get scanner_locationOffMessage =>
+      'Diese Android-Version benötigt den Standort, um Bluetooth-Geräte zu finden. Schalten Sie den Standort ein und tippen Sie dann auf Scannen.';
+
+  @override
   String get scanner_notAllowedTitle => 'Diese App darf Bluetooth nicht nutzen';
 
   @override

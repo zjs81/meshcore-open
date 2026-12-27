@@ -4592,6 +4592,7 @@
   "scanner_checkBluetoothAllowed": "Be van kapcsolva a Bluetooth, és használhatja ez az alkalmazás?",
   "scanner_scanFailedTitle": "A keresés nem sikerült",
   "scanner_scanFailedMessage": "Kapcsolja ki, majd be a Bluetooth-t, aztán koppintson a Keresés gombra.",
+  "scanner_locationOffMessage": "Az Android ezen verziójának a Helyadatokra van szüksége a Bluetooth-eszközök megkereséséhez. Kapcsolja be a Helyadatokat, majd koppintson a Keresés gombra.",
   "scanner_notAllowedTitle": "Az alkalmazás nem használhatja a Bluetooth-t",
   "scanner_notAllowedMessage": "Nyissa meg az eszköz beállításait, engedélyezze a Bluetooth-t ennek az alkalmazásnak, majd koppintson újra a Keresés gombra.",
   "scanner_notAllowedAndroidMessage": "Nyissa meg az Android beállításait, majd az Alkalmazások, ez az alkalmazás, Engedélyek menüt. Engedélyezze a Közeli eszközöket (Android 11 vagy régebbi esetén a Helyet), majd koppintson újra a Keresés gombra.",

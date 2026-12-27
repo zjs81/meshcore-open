@@ -10208,6 +10208,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Вимкніть і знову ввімкніть Bluetooth, потім натисніть «Сканувати».';
 
   @override
+  String get scanner_locationOffMessage =>
+      'Цій версії Android для пошуку пристроїв Bluetooth потрібне місцезнаходження. Увімкніть «Місцезнаходження», потім натисніть «Сканувати».';
+
+  @override
   String get scanner_notAllowedTitle => 'Застосунку не дозволено Bluetooth';
 
   @override

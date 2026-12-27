@@ -9698,6 +9698,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'Bluetooth をいったんオフにしてからオンにし、「スキャン」をタップしてください。';
 
   @override
+  String get scanner_locationOffMessage =>
+      'このバージョンの Android では、Bluetooth デバイスを見つけるために位置情報が必要です。位置情報をオンにしてから、「スキャン」をタップしてください。';
+
+  @override
   String get scanner_notAllowedTitle => 'このアプリは Bluetooth の使用を許可されていません';
 
   @override

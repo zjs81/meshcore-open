@@ -4548,6 +4548,7 @@
   "scanner_checkBluetoothAllowed": "Är Bluetooth på, och får den här appen använda det?",
   "scanner_scanFailedTitle": "Sökningen fungerade inte",
   "scanner_scanFailedMessage": "Stäng av Bluetooth och slå på det igen, tryck sedan på Skanna.",
+  "scanner_locationOffMessage": "Den här Android-versionen behöver Plats för att hitta Bluetooth-enheter. Slå på Plats och tryck sedan på Skanna.",
   "scanner_notAllowedTitle": "Den här appen får inte använda Bluetooth",
   "scanner_notAllowedMessage": "Öppna enhetens inställningar, tillåt Bluetooth för appen och tryck på Skanna igen.",
   "scanner_notAllowedAndroidMessage": "Öppna Androids inställningar, sedan Appar, den här appen och Behörigheter. Tillåt Enheter i närheten (på Android 11 eller äldre, tillåt Plats) och tryck på Skanna igen.",

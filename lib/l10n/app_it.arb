@@ -4625,6 +4625,7 @@
   "scanner_checkBluetoothAllowed": "Il Bluetooth è attivo e questa app può usarlo?",
   "scanner_scanFailedTitle": "La scansione non è riuscita",
   "scanner_scanFailedMessage": "Spegni e riaccendi il Bluetooth, poi tocca Scansiona.",
+  "scanner_locationOffMessage": "Questa versione di Android richiede la Geolocalizzazione per trovare i dispositivi Bluetooth. Attiva la Geolocalizzazione, poi tocca Scansiona.",
   "scanner_notAllowedTitle": "Questa app non può usare il Bluetooth",
   "scanner_notAllowedMessage": "Apri le impostazioni del dispositivo, consenti il Bluetooth a questa app, poi tocca di nuovo Scansiona.",
   "scanner_notAllowedAndroidMessage": "Apri le impostazioni di Android, poi App, questa app e Autorizzazioni. Consenti Dispositivi nelle vicinanze (su Android 11 o precedente, consenti Posizione), poi tocca di nuovo Scansiona.",

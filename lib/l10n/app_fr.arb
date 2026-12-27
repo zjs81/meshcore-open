@@ -4625,6 +4625,7 @@
   "scanner_checkBluetoothAllowed": "Le Bluetooth est-il activé, et cette application a-t-elle le droit de l'utiliser ?",
   "scanner_scanFailedTitle": "La recherche a échoué",
   "scanner_scanFailedMessage": "Désactivez puis réactivez le Bluetooth, puis touchez Scanner.",
+  "scanner_locationOffMessage": "Cette version d'Android a besoin de la localisation pour trouver les appareils Bluetooth. Activez la localisation, puis touchez Scanner.",
   "scanner_notAllowedTitle": "Cette application n'a pas le droit d'utiliser le Bluetooth",
   "scanner_notAllowedMessage": "Ouvrez les réglages de l'appareil, autorisez le Bluetooth pour cette application, puis touchez à nouveau Scanner.",
   "scanner_notAllowedAndroidMessage": "Ouvrez les paramètres Android, puis Applications, cette application et Autorisations. Autorisez Appareils à proximité (sur Android 11 ou antérieur, autorisez Position), puis touchez à nouveau Scanner.",
