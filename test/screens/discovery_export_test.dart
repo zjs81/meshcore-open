@@ -7,8 +7,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
 import 'package:meshcore_open/connector/meshcore_connector.dart';
+import 'package:meshcore_open/connector/meshcore_protocol.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
+import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/screens/discovery_screen.dart';
+import 'package:meshcore_open/theme/mesh_theme.dart';
 import 'package:meshcore_open/utils/platform_info.dart';
 
 const _json = '[{"name":"Hilltop"}]';
@@ -19,6 +22,20 @@ class _Radio extends MeshCoreConnector {
   @override
   String exportDiscoveredContactsJson() => _json;
 }
+
+class _RadioWithContact extends _Radio {
+  @override
+  List<Contact> get discoveredContacts => [_hilltop];
+}
+
+final _hilltop = Contact(
+  publicKey: Uint8List.fromList(List<int>.generate(32, (i) => i)),
+  name: 'Hilltop',
+  type: advTypeRepeater,
+  pathLength: 1,
+  path: Uint8List.fromList([1]),
+  lastSeen: DateTime(2026),
+);
 
 void main() {
   final l10n = lookupAppLocalizations(const Locale('en'));
@@ -84,5 +101,34 @@ void main() {
       tester.element(find.byType(DiscoveryScreen)),
     ).removeCurrentSnackBar();
     await tester.pump();
+  });
+
+  testWidgets('discovered contact rows follow a system light/dark switch', (
+    tester,
+  ) async {
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    await tester.pumpWidget(
+      ChangeNotifierProvider<MeshCoreConnector>.value(
+        value: _RadioWithContact(),
+        child: MaterialApp(
+          theme: MeshTheme.light(),
+          darkTheme: MeshTheme.dark(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const DiscoveryScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<Text>(find.textContaining(_hilltop.shortPubKeyHex))
+          .style
+          ?.color,
+      MeshTheme.dark().colorScheme.onSurfaceVariant,
+    );
   });
 }
