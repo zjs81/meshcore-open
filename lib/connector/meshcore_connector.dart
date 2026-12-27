@@ -8718,13 +8718,7 @@ class MeshCoreConnector extends ChangeNotifier {
       _handleDiscovery(contact, frame, noNotify: true, addActive: true);
 
       if (contact.type == advTypeRepeater) {
-        final removedCount = _contactUnreadCount[contact.publicKeyHex] ?? 0;
-        _cachedContactsUnreadTotal = (_cachedContactsUnreadTotal - removedCount)
-            .clamp(0, _cachedContactsUnreadTotal);
-        _contactUnreadCount.remove(contact.publicKeyHex);
-        _unreadStore.saveContactUnreadCount(
-          Map<String, int>.from(_contactUnreadCount),
-        );
+        _dropContactUnreadCount(contact.publicKeyHex);
       }
       // Check if this is a new contact
       final isNewContact = !_knownContactKeys.contains(contact.publicKeyHex);
@@ -8801,13 +8795,7 @@ class MeshCoreConnector extends ChangeNotifier {
     }
 
     if (contact.type == advTypeRepeater) {
-      final removedCount = _contactUnreadCount[contact.publicKeyHex] ?? 0;
-      _cachedContactsUnreadTotal = (_cachedContactsUnreadTotal - removedCount)
-          .clamp(0, _cachedContactsUnreadTotal);
-      _contactUnreadCount.remove(contact.publicKeyHex);
-      _unreadStore.saveContactUnreadCount(
-        Map<String, int>.from(_contactUnreadCount),
-      );
+      _dropContactUnreadCount(contact.publicKeyHex);
     }
     // Check if this is a new contact
     final isNewContact = !_knownContactKeys.contains(contact.publicKeyHex);
