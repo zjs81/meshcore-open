@@ -89,6 +89,12 @@ void main() {
       expect(matches.isSaved(heard), isFalse);
     });
 
+    test('a message without a sender name has no sender', () {
+      expect(hasChannelSender('Ana'), isTrue);
+      expect(hasChannelSender('Unknown'), isFalse);
+      expect(hasChannelSender('  '), isFalse);
+    });
+
     test('blank sender matches nothing', () {
       final matches = matchChannelSender(
         senderName: '  ',

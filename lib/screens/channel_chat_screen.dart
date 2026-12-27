@@ -1583,7 +1583,8 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
 
     const maxSwipeOffset = 64.0;
     const replySwipeThreshold = 64.0;
-    final onSenderTap = isOutgoing || _selecting
+    final onSenderTap =
+        isOutgoing || _selecting || !hasChannelSender(message.senderName)
         ? null
         : () => showChannelSenderSheet(context, message.senderName);
     final messageRow = LayoutBuilder(
@@ -2854,7 +2855,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
         senderName: message.senderName,
         avatarSize: _avatarSize(textScale),
         alignBottom: true,
-        onTap: isOutgoing || _selecting
+        onTap: isOutgoing || _selecting || !hasChannelSender(message.senderName)
             ? null
             : () => showChannelSenderSheet(context, message.senderName),
         child: Row(
@@ -2892,7 +2893,9 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                           bottom: 4,
                         ),
                         child: ChannelSenderName(
-                          onTap: _selecting
+                          onTap:
+                              _selecting ||
+                                  !hasChannelSender(message.senderName)
                               ? null
                               : () => showChannelSenderSheet(
                                   context,
@@ -3681,7 +3684,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     final connector = context.read<MeshCoreConnector>();
     final readOnly = isRadioReadOnly(connector);
     final hasSender =
-        !message.isOutgoing && message.senderName.trim().isNotEmpty;
+        !message.isOutgoing && hasChannelSender(message.senderName);
     final canAddSender =
         hasSender && canAddChannelSender(connector, message.senderName);
     final translationService = context.read<TranslationService>();

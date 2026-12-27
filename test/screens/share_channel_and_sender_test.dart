@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
+import 'package:meshcore_open/helpers/channel_sender_contact.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/models/channel.dart';
 import 'package:meshcore_open/models/channel_message.dart';
@@ -143,6 +145,42 @@ class _HeardBobConnector extends MeshCoreConnector {
       lastSeen: _at,
     ),
   ];
+}
+
+/// Connected, with a full contact table holding Alice. Adding Bob fails.
+class _FullTableConnector extends _HeardBobConnector {
+  final calls = <String>[];
+
+  @override
+  bool get isConnected => true;
+
+  @override
+  int get maxContacts => 1;
+
+  @override
+  List<Contact> get contacts => [
+    Contact(
+      publicKey: _aliceKey,
+      name: 'Alice',
+      type: advTypeChat,
+      pathLength: 1,
+      path: Uint8List.fromList([0x22]),
+      lastSeen: _at,
+    ),
+  ];
+
+  @override
+  Future<void> removeContact(
+    Contact contact, {
+    bool keepMessages = false,
+  }) async => calls.add('remove ${contact.name}');
+
+  @override
+  Future<bool> importDiscoveredContact(Contact contact) async {
+    calls.add('add ${contact.name}');
+    if (contact.name == 'Bob') throw TimeoutException('no reply');
+    return true;
+  }
 }
 
 Future<void> _pump(
@@ -374,6 +412,33 @@ void main() {
       matching: find.byType(ListTile),
     );
     expect(tester.widget<ListTile>(row).enabled, isFalse);
+    await _clear(tester);
+  });
+
+  testWidgets('a failed add on a full radio puts the replaced contact back', (
+    tester,
+  ) async {
+    final connector = _FullTableConnector();
+    await _pump(
+      tester,
+      (_) => Scaffold(
+        body: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => addChannelSenderToContacts(context, 'Bob'),
+            child: const Text('add'),
+          ),
+        ),
+      ),
+      connector: connector,
+    );
+    await tester.tap(find.text('add'));
+    await _settle(tester);
+    await tester.tap(find.text('Alice'));
+    await _settle(tester);
+    await tester.tap(find.text(_l10n.chat_replaceContactConfirm));
+    await _settle(tester);
+    expect(connector.calls, ['remove Alice', 'add Bob', 'add Alice']);
+    expect(find.text(_l10n.contacts_contactImportFailed), findsOneWidget);
     await _clear(tester);
   });
 

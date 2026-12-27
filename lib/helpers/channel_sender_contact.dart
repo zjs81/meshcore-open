@@ -8,6 +8,7 @@ import '../l10n/contact_localization.dart';
 import '../l10n/l10n.dart';
 import '../models/contact.dart';
 import '../screens/chat_screen.dart';
+import '../utils/app_logger.dart';
 import '../utils/radio_guard.dart';
 import '../widgets/confirm_clear_dialog.dart';
 import '../widgets/contact_visuals.dart';
@@ -17,6 +18,13 @@ import 'snack_bar_builder.dart';
 
 /// ERR_CODE_TABLE_FULL from the companion firmware.
 const int _errCodeTableFull = 3;
+
+/// Whether a channel message names its sender. The connector uses `Unknown`
+/// when the text has no "name: " prefix.
+bool hasChannelSender(String senderName) {
+  final name = senderName.trim();
+  return name.isNotEmpty && name != 'Unknown';
+}
 
 /// Chat nodes that could have sent a channel message as [senderName].
 ///
@@ -45,7 +53,9 @@ SenderMatches matchChannelSender({
   String? selfKeyHex,
 }) {
   final name = senderName.trim().toLowerCase();
-  if (name.isEmpty) return const SenderMatches(saved: [], heard: []);
+  if (!hasChannelSender(senderName)) {
+    return const SenderMatches(saved: [], heard: []);
+  }
   bool matches(Contact c) =>
       c.type == advTypeChat &&
       c.publicKeyHex != selfKeyHex &&
@@ -109,6 +119,8 @@ Future<void> startPrivateMessageWithSender(
     return;
   }
 
+  // Adding needs the radio, so say so before asking to confirm.
+  if (!ensureRadioConnected(context)) return;
   final confirmed = await showConfirmClearDialog(
     context,
     title: l10n.chat_addSenderTitle,
@@ -155,41 +167,74 @@ Future<Contact?> addChannelSenderToContacts(
       : await _pickSender(context, senderName, heard);
   if (contact == null || !context.mounted) return null;
 
-  final full =
+  var full =
       connector.contactsStorageFull ||
       connector.contacts.length >= connector.maxContacts;
-  if (full && !await _makeRoom(context, connector, contact)) return null;
-  if (!context.mounted) return null;
-
-  try {
-    final imported = await connector.importDiscoveredContact(contact);
-    if (!context.mounted) return null;
-    if (!imported) {
-      _showImportFailed(context);
-      return null;
+  while (true) {
+    Contact? victim;
+    if (full) {
+      victim = await _pickReplacement(context, connector, contact);
+      if (victim == null || !context.mounted) return null;
+      try {
+        await connector.removeContact(victim, keepMessages: true);
+      } catch (_) {
+        if (context.mounted) {
+          showDismissibleSnackBar(
+            context,
+            content: Text(l10n.contacts_removeFailed),
+          );
+        }
+        return null;
+      }
     }
-    showDismissibleSnackBar(
-      context,
-      content: Text(l10n.discoveredContacts_contactAdded),
-    );
-    return connector.getContactByPubKeyHex(contact.publicKeyHex) ?? contact;
-  } on FirmwareCommandException catch (e) {
+
+    var imported = false;
+    Object? error;
+    try {
+      imported = await connector.importDiscoveredContact(contact);
+    } catch (e) {
+      error = e;
+    }
+    // A full radio has no room to add first, so put the old contact back.
+    if (!imported && victim != null) await _restoreContact(connector, victim);
     if (!context.mounted) return null;
-    if (e.errCode != _errCodeTableFull) {
-      _showImportFailed(context);
-      return null;
+
+    if (imported) {
+      showDismissibleSnackBar(
+        context,
+        content: Text(l10n.discoveredContacts_contactAdded),
+      );
+      return connector.getContactByPubKeyHex(contact.publicKeyHex) ?? contact;
     }
     // The app's count was behind the radio's; offer the same choice now.
-    if (!await _makeRoom(context, connector, contact)) return null;
-    if (!context.mounted) return null;
-    return addChannelSenderToContacts(
-      context,
-      senderName,
-      candidates: [contact],
-    );
-  } catch (_) {
-    if (context.mounted) _showImportFailed(context);
+    if (victim == null &&
+        error is FirmwareCommandException &&
+        error.errCode == _errCodeTableFull) {
+      full = true;
+      continue;
+    }
+    _showImportFailed(context);
     return null;
+  }
+}
+
+/// Puts a contact removed to make room back on the radio. When that fails too
+/// it is still listed under Discovered Contacts.
+Future<void> _restoreContact(
+  MeshCoreConnector connector,
+  Contact contact,
+) async {
+  try {
+    if (!await connector.importDiscoveredContact(contact)) return;
+    if (contact.pathOverride != null) {
+      await connector.setPathOverride(
+        contact,
+        pathLen: contact.pathOverride,
+        pathBytes: contact.pathOverrideBytes,
+      );
+    }
+  } catch (e) {
+    appLogger.warn('Could not restore ${contact.name}: $e', tag: 'Contacts');
   }
 }
 
@@ -259,9 +304,8 @@ Future<Contact?> _pickSender(
 }
 
 /// The contact table is full: lets the user pick a contact to replace with
-/// [incoming], confirms, and removes it (keeping its chat history). Returns
-/// whether room was made.
-Future<bool> _makeRoom(
+/// [incoming] and confirm it. Returns null when nothing is to be removed.
+Future<Contact?> _pickReplacement(
   BuildContext context,
   MeshCoreConnector connector,
   Contact incoming,
@@ -276,7 +320,7 @@ Future<bool> _makeRoom(
       context,
       content: Text(l10n.chat_contactsFullNoRoom),
     );
-    return false;
+    return null;
   }
 
   final victim = await showMeshSheet<Contact>(
@@ -323,7 +367,7 @@ Future<bool> _makeRoom(
       ),
     ),
   );
-  if (victim == null || !context.mounted) return false;
+  if (victim == null || !context.mounted) return null;
 
   final confirmed = await showConfirmClearDialog(
     context,
@@ -331,19 +375,6 @@ Future<bool> _makeRoom(
     message: l10n.chat_replaceContactMessage(victim.name, incoming.name),
     confirmLabel: l10n.chat_replaceContactConfirm,
   );
-  if (!confirmed || !context.mounted) return false;
-  if (!ensureRadioConnected(context)) return false;
-
-  try {
-    await connector.removeContact(victim, keepMessages: true);
-    return true;
-  } catch (_) {
-    if (context.mounted) {
-      showDismissibleSnackBar(
-        context,
-        content: Text(l10n.contacts_removeFailed),
-      );
-    }
-    return false;
-  }
+  if (!confirmed || !context.mounted) return null;
+  return ensureRadioConnected(context) ? victim : null;
 }
