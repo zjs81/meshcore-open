@@ -118,6 +118,7 @@ class ChatComposer extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
   final int maxBytes;
+  final int? packetBytes;
   final int? softLimitBytes;
   final String? softLimitNote;
   final String Function(String)? encoder;
@@ -152,6 +153,7 @@ class ChatComposer extends StatelessWidget {
     required this.sendTooltip,
     required this.actionsBuilder,
     required this.onAction,
+    this.packetBytes,
     this.softLimitBytes,
     this.softLimitNote,
     this.encoder,
@@ -357,6 +359,7 @@ class ChatComposer extends StatelessWidget {
     );
     return ByteCountedTextField(
       maxBytes: maxBytes,
+      packetBytes: packetBytes,
       softLimitBytes: softLimitBytes,
       softLimitNote: softLimitNote,
       controller: controller,

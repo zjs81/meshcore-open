@@ -4737,5 +4737,6 @@
   "radioStats_airtimeChart": "Sekundy v éteri za minútu, {span}",
   "radioStats_airtimeTotals": "Vysielanie {tx} s, príjem {rx} s",
   "radioStats_sectionRepeaters": "Videné opakovače",
-  "packetsHeard_noiseFloor": "úroveň šumu {dbm}dBm"
+  "packetsHeard_noiseFloor": "úroveň šumu {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 paket} few{{packets} pakety} other{{packets} paketov}}"
 }

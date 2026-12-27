@@ -18061,6 +18061,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'noise floor {dbm}dBm'**
   String packetsHeard_noiseFloor(int dbm);
+
+  /// Counter under the message field when compression is on: bytes used, most bytes allowed, and the radio packets the message takes (1 or 2)
+  ///
+  /// In en, this message translates to:
+  /// **'{used} / {max} · {packets, plural, =1{1 packet} other{{packets} packets}}'**
+  String chat_byteCountPackets(int used, int max, int packets);
 }
 
 class _AppLocalizationsDelegate

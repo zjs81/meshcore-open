@@ -4871,5 +4871,6 @@
   "radioStats_accuracyNote": "Los datos son más detallados con esta ventana abierta (lectura cada 1s en vez de 30s en segundo plano)",
   "radioStats_airtimeChart": "Segundos en el aire por minuto, {span}",
   "radioStats_airtimeTotals": "Transmisión {tx} s, recepción {rx} s",
-  "packetsHeard_noiseFloor": "nivel de ruido {dbm}dBm"
+  "packetsHeard_noiseFloor": "nivel de ruido {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 paquete} other{{packets} paquetes}}"
 }

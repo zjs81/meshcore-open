@@ -11098,4 +11098,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String packetsHeard_noiseFloor(int dbm) {
     return 'ruisvloer ${dbm}dBm';
   }
+
+  @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets pakketten',
+      one: '1 pakket',
+    );
+    return '$used / $max · $_temp0';
+  }
 }

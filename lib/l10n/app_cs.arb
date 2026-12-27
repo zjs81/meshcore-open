@@ -5296,5 +5296,6 @@
   "radioStats_accuracyNote": "Data jsou nejpodrobnější, když je toto okno otevřené (čtení každou 1 s místo 30 s na pozadí)",
   "radioStats_airtimeChart": "Sekundy v éteru za minutu, {span}",
   "radioStats_airtimeTotals": "Vysílání {tx} s, příjem {rx} s",
-  "packetsHeard_noiseFloor": "úroveň šumu {dbm}dBm"
+  "packetsHeard_noiseFloor": "úroveň šumu {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 paket} few{{packets} pakety} other{{packets} paketů}}"
 }

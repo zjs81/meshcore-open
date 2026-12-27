@@ -3979,5 +3979,6 @@
   "radioStats_accuracyNote": "Данные подробнее всего, пока это окно открыто (опрос каждую 1 с, в фоне каждые 30 с)",
   "radioStats_airtimeChart": "Секунды в эфире за каждую минуту, {span}",
   "radioStats_airtimeTotals": "Передача {tx} с, приём {rx} с",
-  "packetsHeard_noiseFloor": "уровень шума {dbm}дБм"
+  "packetsHeard_noiseFloor": "уровень шума {dbm}дБм",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, one{{packets} пакет} few{{packets} пакета} many{{packets} пакетов} other{{packets} пакета}}"
 }

@@ -5047,5 +5047,6 @@
   "radioStats_accuracyNote": "この画面を開いている間はデータが最も詳細になります（バックグラウンドの30秒ごとではなく1秒ごとに読み取り）",
   "radioStats_airtimeChart": "1分ごとの放送秒数（{span}）",
   "radioStats_airtimeTotals": "送信 {tx}秒、受信 {rx}秒",
-  "packetsHeard_noiseFloor": "ノイズレベル {dbm}dBm"
+  "packetsHeard_noiseFloor": "ノイズレベル {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, other{{packets}パケット}}"
 }

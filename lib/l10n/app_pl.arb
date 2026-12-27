@@ -4946,5 +4946,6 @@
   "radioStats_airtimeChart": "Sekundy w eterze w każdej minucie, {span}",
   "radioStats_airtimeTotals": "Nadawanie {tx} s, odbiór {rx} s",
   "radioStats_sectionRepeaters": "Widziane przekaźniki",
-  "packetsHeard_noiseFloor": "poziom szumów {dbm}dBm"
+  "packetsHeard_noiseFloor": "poziom szumów {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 pakiet} few{{packets} pakiety} many{{packets} pakietów} other{{packets} pakietu}}"
 }

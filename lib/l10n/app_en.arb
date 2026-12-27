@@ -6352,5 +6352,20 @@
   "radioStats_airtimeTotals": "Transmit {tx} s, receive {rx} s",
   "@radioStats_airtimeTotals": {"placeholders": {"tx": {"type": "int"}, "rx": {"type": "int"}}},
   "packetsHeard_noiseFloor": "noise floor {dbm}dBm",
-  "@packetsHeard_noiseFloor": {"description": "The noise floor when the packet was heard", "placeholders": {"dbm": {"type": "int"}}}
+  "@packetsHeard_noiseFloor": {"description": "The noise floor when the packet was heard", "placeholders": {"dbm": {"type": "int"}}},
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 packet} other{{packets} packets}}",
+  "@chat_byteCountPackets": {
+    "description": "Counter under the message field when compression is on: bytes used, most bytes allowed, and the radio packets the message takes (1 or 2)",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "packets": {
+        "type": "int"
+      }
+    }
+  }
 }

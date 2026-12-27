@@ -75,6 +75,7 @@ Sends your text exactly as typed. Every app can read it.
 - "Compress only if smaller": a message is sent compressed only when the encoded result is shorter. Otherwise the original text is sent, so turning SMAZ on does not compress every message
 - Compressed messages are sent as `s:` followed by base64 data. MeshCore Open decodes them back to exactly the original text. **Apps that do not understand SMAZ** show the `s:...` text instead
 - The codec works on ASCII. Non-English text rarely benefits and may grow
+- A message that is still too long for one packet can go out in two; see [Two-packet messages](chat-and-messaging.md#two-packet-messages). This also works with Cyr2Lat
 
 ### Cyr2Lat (character substitution)
 - Replaces some Cyrillic letters with lookalike Latin ones (for example `А→A`, `З→3`, `Ь→b`). Many Cyrillic letters take two bytes in UTF-8 and Latin ones take one, so some Cyrillic messages get shorter

@@ -4732,5 +4732,6 @@
   "radioStats_accuracyNote": "Data är mest detaljerad när det här fönstret är öppet (läses varje sekund i stället för var 30:e sekund i bakgrunden)",
   "radioStats_airtimeChart": "Sekunder i etern per minut, {span}",
   "radioStats_airtimeTotals": "Sändning {tx} s, mottagning {rx} s",
-  "packetsHeard_noiseFloor": "brusgolv {dbm}dBm"
+  "packetsHeard_noiseFloor": "brusgolv {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 paket} other{{packets} paket}}"
 }

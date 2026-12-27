@@ -59,6 +59,7 @@ import '../services/mcoimg/mcoimg_transport.dart'
 import '../services/image_codec_service.dart';
 import '../services/received_image_store.dart';
 import '../services/message_filter/message_filter_service.dart';
+import '../services/message_fragments.dart';
 import '../services/message_retry_service.dart';
 import '../services/path_history_service.dart';
 import '../services/app_settings_service.dart'
@@ -207,6 +208,15 @@ class MeshCoreRadioStateSnapshot {
     required this.txPowerDbm,
   });
 }
+
+/// One packet of a two-packet direct message. [bubbleId] is null for the first
+/// packet, whose own message is the bubble; [next] is the packet after it.
+typedef _DmFragment = ({
+  String? bubbleId,
+  String bubbleText,
+  String packet,
+  String? next,
+});
 
 /// What [MeshCoreConnector.readChannelPacket] reads from a heard channel
 /// packet.
@@ -586,6 +596,11 @@ class MeshCoreConnector extends ChangeNotifier {
   final CoalescedWrites _coalescedWrites = CoalescedWrites();
   final MessageStore _messageStore = MessageStore();
   final BookmarkStore _bookmarkStore = BookmarkStore();
+  final MessageFragments _fragments = MessageFragments();
+  // Two-packet direct messages being sent, by retry service message id.
+  final Map<String, _DmFragment> _dmFragments = {};
+  _DmFragment? _startingDmFragment;
+  static const int _maxDmFragments = 32;
   final ChannelOrderStore _channelOrderStore = ChannelOrderStore();
   final ChannelSettingsStore _channelSettingsStore = ChannelSettingsStore();
   final ChannelRegionStore _channelRegionStore = ChannelRegionStore();
@@ -1238,6 +1253,13 @@ class MeshCoreConnector extends ChangeNotifier {
     final removed = messages.remove(message);
     if (!removed) return;
     _retryService?.untrack(message.messageId);
+    _dmFragments.remove(message.messageId);
+    for (final MapEntry(key: id, value: fragment)
+        in _dmFragments.entries.toList()) {
+      if (fragment.bubbleId != message.messageId) continue;
+      _dmFragments.remove(id);
+      _retryService?.untrack(id);
+    }
     await _messageStore.saveMessages(contactKeyHex, messages);
     notifyListeners();
   }
@@ -2697,7 +2719,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _retryService?.initialize(
       RetryServiceConfig(
         sendMessage: _sendMessageDirect,
-        addMessage: _addMessage,
+        addMessage: _addRetryServiceMessage,
         updateMessage: _updateMessage,
         clearContactPath: clearContactPath,
         setContactPath: setContactPath,
@@ -2932,7 +2954,67 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
+  void _addRetryServiceMessage(String contactKeyHex, Message message) {
+    final fragment = _startingDmFragment;
+    if (fragment == null) {
+      _addMessage(contactKeyHex, message);
+      return;
+    }
+    _startingDmFragment = null;
+    _dmFragments[message.messageId] = fragment;
+    if (_dmFragments.length > _maxDmFragments) {
+      _dmFragments.remove(_dmFragments.keys.first);
+    }
+    // The first fragment's message doubles as the bubble of the whole text.
+    if (fragment.bubbleId == null) {
+      _addMessage(contactKeyHex, message.copyWith(text: fragment.bubbleText));
+    }
+  }
+
+  /// Shows a fragment's progress on the one bubble, and sends the second
+  /// packet once the first has arrived.
+  void _updateDmFragment(Message packet, _DmFragment fragment) {
+    final contactKeyHex = packet.senderKeyHex;
+    final bubbleId = fragment.bubbleId ?? packet.messageId;
+    final messages = _conversations[contactKeyHex];
+    final index = messages?.indexWhere((m) => m.messageId == bubbleId) ?? -1;
+    if (index == -1) return;
+    final next = fragment.next;
+    final delivered = packet.status == MessageStatus.delivered;
+    messages![index] = messages[index].copyWith(
+      status: delivered && next != null ? MessageStatus.sent : packet.status,
+      retryCount: packet.retryCount,
+      estimatedTimeoutMs: packet.estimatedTimeoutMs,
+      sentAt: packet.sentAt,
+      deliveredAt: packet.deliveredAt,
+      tripTimeMs: packet.tripTimeMs,
+      pathLength: packet.pathLength,
+      pathBytes: packet.pathBytes,
+    );
+    _messageStore.saveMessages(contactKeyHex, messages);
+    notifyListeners();
+    if (!delivered) return;
+
+    _dmFragments.remove(packet.messageId);
+    final contact = getContactByPubKeyHex(contactKeyHex);
+    if (next == null || contact == null) return;
+    _startingDmFragment = (
+      bubbleId: bubbleId,
+      bubbleText: fragment.bubbleText,
+      packet: next,
+      next: null,
+    );
+    unawaited(
+      _retryService!.sendMessageWithRetry(contact: contact, text: next),
+    );
+  }
+
   void _updateMessage(Message message) {
+    final fragment = _dmFragments[message.messageId];
+    if (fragment != null) {
+      _updateDmFragment(message, fragment);
+      return;
+    }
     final contactKey = pubKeyToHex(message.senderKey);
     final messages = _conversations[contactKey];
     if (messages != null) {
@@ -5636,13 +5718,20 @@ class MeshCoreConnector extends ChangeNotifier {
 
     final prepared = prepareContactOutbound(contact, text);
     final outboundBytes = utf8.encode(prepared.text);
-    if (outboundBytes.length > maxTextPayloadBytes) {
+    final maySplit = maxContactPayloadBytes(contact) > maxContactMessageBytes();
+    final maxBytes = maySplit
+        ? maxContactPayloadBytes(contact)
+        : maxTextPayloadBytes;
+    if (outboundBytes.length > maxBytes) {
       debugPrint(
         'sendMessage: dropping overlong message '
-        '(${outboundBytes.length} > $maxTextPayloadBytes bytes)',
+        '(${outboundBytes.length} > $maxBytes bytes)',
       );
       return;
     }
+    final packets = maySplit
+        ? MessageFragments.split(prepared.text, maxContactMessageBytes())!
+        : [prepared.text];
 
     // Check if this is a reaction - apply locally with pending status and route through retry service
     final reactionInfo = ReactionHelper.parseReaction(text);
@@ -5678,9 +5767,17 @@ class MeshCoreConnector extends ChangeNotifier {
     }
 
     if (_retryService != null) {
+      if (packets.length > 1) {
+        _startingDmFragment = (
+          bubbleId: null,
+          bubbleText: text,
+          packet: packets.first,
+          next: packets.last,
+        );
+      }
       await _retryService!.sendMessageWithRetry(
         contact: contact,
-        text: text,
+        text: packets.length > 1 ? packets.first : text,
         replyTo: replyTo,
         originalText: originalText,
         translatedLanguageCode: translatedLanguageCode,
@@ -5703,7 +5800,9 @@ class MeshCoreConnector extends ChangeNotifier {
       );
       _addMessage(contact.publicKeyHex, message); // recipient as "sender"
       notifyListeners();
-      await sendFrame(buildSendTextMsgFrame(contact.publicKey, prepared.text));
+      for (final packet in packets) {
+        await sendFrame(buildSendTextMsgFrame(contact.publicKey, packet));
+      }
     }
   }
 
@@ -6153,6 +6252,14 @@ class MeshCoreConnector extends ChangeNotifier {
     }
 
     final prepared = prepareChannelOutbound(channel.index, text);
+    final packetBytes = maxChannelMessageBytes(selfName);
+    final packets = maxChannelPayloadBytes(channel.index) > packetBytes
+        ? MessageFragments.split(prepared.text, packetBytes)
+        : [prepared.text];
+    if (packets == null) {
+      debugPrint('sendChannelMessage: dropping message over two packets');
+      return;
+    }
     final message = ChannelMessage.outgoing(
       text,
       _selfName ?? 'Me',
@@ -6168,20 +6275,32 @@ class MeshCoreConnector extends ChangeNotifier {
     _pendingChannelSentQueue.add(message.messageId);
     notifyListeners();
 
-    final outboundText = prepared.text;
+    if (packets.length > 1) {
+      _fragments.rememberSent(
+        conversation: _messageFilterChannelIdForSlot(channel.index),
+        sender: message.senderName,
+        packets: packets,
+        timestamp: message.timestamp,
+      );
+    }
     // Resends reuse the timestamp, so they are the same packet: repeaters
     // that already forwarded it drop the copy and recipients see it once.
     Future<void> transmit({bool isResend = false}) =>
         _runScopedChannelSend(() async {
-          await _waitForRadioQuiet(lastInboundRxTime: _lastChannelMsgRxTime);
-          await _sendFrameAndWaitForCommandAck(
-            buildSendChannelTextMsgFrame(
-              channel.index,
-              outboundText,
-              timestamp: message.timestamp.millisecondsSinceEpoch ~/ 1000,
-            ),
-            channelSendQueueId: isResend ? null : message.messageId,
-          );
+          for (final packet in packets) {
+            await _waitForRadioQuiet(lastInboundRxTime: _lastChannelMsgRxTime);
+            await _sendFrameAndWaitForCommandAck(
+              buildSendChannelTextMsgFrame(
+                channel.index,
+                packet,
+                timestamp: message.timestamp.millisecondsSinceEpoch ~/ 1000,
+              ),
+              // The last packet's OK marks the message sent.
+              channelSendQueueId: isResend || packet != packets.last
+                  ? null
+                  : message.messageId,
+            );
+          }
         }, region: sendScope);
     try {
       await transmit();
@@ -6195,7 +6314,10 @@ class MeshCoreConnector extends ChangeNotifier {
     }
 
     final settings = _appSettingsService?.settings;
-    if (settings != null && settings.channelMinHopsEnabled) {
+    // Two-packet messages are sent once, to keep them off the air.
+    if (settings != null &&
+        settings.channelMinHopsEnabled &&
+        packets.length == 1) {
       unawaited(
         _resendUntilMinHops(
           message.messageId,
@@ -8928,6 +9050,39 @@ class MeshCoreConnector extends ChangeNotifier {
       if (contact != null) {
         _updateContactLastMessageAt(contact.publicKeyHex, message.timestamp);
       }
+      var replaced = const <Message>[];
+      if (contact?.type == advTypeChat &&
+          !message.isCli &&
+          !message.isSmazCompressed) {
+        final joined = _fragments.accept(
+          conversation: message.senderKeyHex,
+          sender: message.senderKeyHex,
+          text: message.text,
+          timestamp: message.timestamp,
+          messageId: message.messageId,
+        );
+        if (joined != null) {
+          if (joined.isRepeat) return;
+          final messages = _conversations[message.senderKeyHex] ?? [];
+          replaced = [
+            for (final m in messages)
+              if (joined.replaces.contains(m.messageId)) m,
+          ];
+          messages.removeWhere(replaced.contains);
+          final decoded = Smaz.tryDecodePrefixed(joined.payload);
+          message = Message(
+            senderKey: message.senderKey,
+            text: decoded ?? joined.payload,
+            timestamp: joined.timestamp,
+            receivedAt: message.receivedAt,
+            isOutgoing: false,
+            isSmazCompressed: decoded != null,
+            status: message.status,
+            pathLength: message.pathLength,
+            pathBytes: message.pathBytes,
+          );
+        }
+      }
       if (!message.isOutgoing) {
         final existing = _conversations[message.senderKeyHex];
         final incomingTimestamp = message.timestamp.millisecondsSinceEpoch;
@@ -8942,12 +9097,15 @@ class MeshCoreConnector extends ChangeNotifier {
       }
       message = _withReplyTarget(message, contact);
       _addMessage(message.senderKeyHex, message);
-      _maybeIncrementContactUnread(message);
+      if (replaced.isEmpty) _maybeIncrementContactUnread(message);
       notifyListeners();
 
       // Show notification for new incoming message (run async with translation)
+      // An unreadable compressed start waits for the whole message to notify.
       if (!message.isOutgoing &&
           !message.isCli &&
+          !MessageFragments.isCompressedStart(message.text) &&
+          replaced.every((m) => MessageFragments.isCompressedStart(m.text)) &&
           _appSettingsService != null) {
         final settings = _appSettingsService!.settings;
         if (settings.notificationsEnabled && settings.notifyOnNewMessage) {
@@ -9242,6 +9400,24 @@ class MeshCoreConnector extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Most bytes a message to [contact] may take once prepared: two packets in
+  /// a chat with compression on, else one. Rooms cut posts shorter than a full
+  /// packet and drop a second post sent within a second, so never two there.
+  int maxContactPayloadBytes(Contact contact) =>
+      contact.type == advTypeChat &&
+          contactCompressionMode(contact.publicKeyHex) !=
+              ChatCompressionMode.off
+      ? MessageFragments.maxPayloadBytes(maxContactMessageBytes())
+      : maxContactMessageBytes();
+
+  /// Like [maxContactPayloadBytes], for a channel.
+  int maxChannelPayloadBytes(int channelIndex) {
+    final packetBytes = maxChannelMessageBytes(selfName);
+    return channelCompressionMode(channelIndex) == ChatCompressionMode.off
+        ? packetBytes
+        : MessageFragments.maxPayloadBytes(packetBytes);
+  }
+
   /// Prepares contact outbound text by applying SMAZ encoding if enabled.
   /// This should be used to transform text before computing ACK hashes.
   String prepareContactOutboundText(Contact contact, String text) =>
@@ -9251,6 +9427,11 @@ class MeshCoreConnector extends ChangeNotifier {
     Contact contact,
     String text,
   ) {
+    // Fragments are cut from text that is already prepared.
+    if (_startingDmFragment?.packet == text ||
+        _dmFragments.values.any((f) => f.packet == text)) {
+      return (text: text, isSmazCompressed: false);
+    }
     final trimmed = text.trim();
     final isStructuredPayload =
         trimmed.startsWith('g:') ||
@@ -9516,32 +9697,89 @@ class MeshCoreConnector extends ChangeNotifier {
         pathBytes: incoming.pathBytes,
         pathHashWidth: incoming.pathHashWidth,
       );
-      // Filtered after dedup, so mesh repeats of one message are evaluated
-      // (and counted by the duplicate tracker) once.
-      final stored = _addChannelMessage(
-        incoming.channelIndex!,
-        incoming,
-        filterIfNew: (m) => _applyMessageFilter(filterChannelId, m),
-      );
-      final isNew = stored != null;
-      final message = _withFilterOf(incoming, stored);
-      _recordCleanChannelMessage(message, isNew: isNew);
-      // Filtered messages are stored but never count as unread, notify or
-      // get auto-translated.
-      if (!message.isFiltered) {
-        _maybeIncrementChannelUnread(message, isNew: isNew);
-      }
-      notifyListeners();
-      if (isNew && !message.isOutgoing && !message.isFiltered) {
-        final msg = message; // capture for closure
-        unawaited(() async {
-          final translationResult = await translateChannelMessage(
-            msg.channelIndex!,
-            msg,
+      _ingestChannelMessage(incoming, filterChannelId: filterChannelId);
+    }
+  }
+
+  /// Stores a channel message or fragment heard from the mesh, then counts,
+  /// translates and notifies it when it is new.
+  void _ingestChannelMessage(
+    ChannelMessage incoming, {
+    required String filterChannelId,
+    String? channelName,
+  }) {
+    final slot = incoming.channelIndex!;
+    final joined = incoming.isSmazCompressed
+        ? null
+        : _fragments.accept(
+            conversation: filterChannelId,
+            sender: incoming.senderName,
+            text: incoming.text,
+            timestamp: incoming.timestamp,
+            messageId: incoming.messageId,
           );
-          _maybeNotifyChannelMessage(msg, translationResult: translationResult);
-        }());
-      }
+    var replaced = const <ChannelMessage>[];
+    if (joined != null) {
+      final messages = _channelMessages[_canonicalSlot(slot)] ?? [];
+      replaced = [
+        for (final m in messages)
+          if (joined.replaces.contains(m.messageId)) m,
+      ];
+      messages.removeWhere(replaced.contains);
+      final decoded = Smaz.tryDecodePrefixed(joined.payload);
+      // No packet hash: it is one packet's, and the message came in two.
+      incoming = ChannelMessage(
+        senderName: incoming.senderName,
+        text: decoded ?? joined.payload,
+        timestamp: joined.timestamp,
+        receivedAt: incoming.receivedAt,
+        isOutgoing: false,
+        isSmazCompressed: decoded != null,
+        status: incoming.status,
+        pathLength: incoming.pathLength,
+        pathHashWidth: incoming.pathHashWidth,
+        pathBytes: incoming.pathBytes,
+        channelIndex: slot,
+        region: incoming.region,
+      );
+    }
+    final wasCounted = replaced.any((m) => !m.isFiltered);
+    final wasNotified = replaced.any(
+      (m) => !m.isFiltered && !MessageFragments.isCompressedStart(m.text),
+    );
+
+    // Filtered after dedup, so mesh repeats of one message are evaluated
+    // (and counted by the duplicate tracker) once.
+    final stored = _addChannelMessage(
+      slot,
+      incoming,
+      filterIfNew: (m) => _applyMessageFilter(filterChannelId, m),
+    );
+    final isNew = stored != null;
+    final message = _withFilterOf(incoming, stored);
+    // Unreadable until its second packet arrives, so nothing to learn from,
+    // translate or notify.
+    final isReadable = !MessageFragments.isCompressedStart(message.text);
+    if (isReadable) _recordCleanChannelMessage(message, isNew: isNew);
+    // Filtered messages are stored but never count as unread, notify or
+    // get auto-translated.
+    if (!message.isFiltered) {
+      if (!wasCounted) _maybeIncrementChannelUnread(message, isNew: isNew);
+    } else if (wasCounted) {
+      final unread = _findChannelByIndex(slot)?.unreadCount ?? 0;
+      if (unread > 0) setChannelUnreadCount(slot, unread - 1);
+    }
+    notifyListeners();
+    if (isNew && isReadable && !wasNotified && !message.isFiltered) {
+      // Run translation + notification asynchronously to avoid blocking
+      unawaited(() async {
+        final translationResult = await translateChannelMessage(slot, message);
+        _maybeNotifyChannelMessage(
+          message,
+          channelName: channelName,
+          translationResult: translationResult,
+        );
+      }());
     }
   }
 
@@ -9692,36 +9930,11 @@ class MeshCoreConnector extends ChangeNotifier {
             pathHashWidth: incoming.pathHashWidth,
           );
           final filterChannelId = messageFilterChannelId(channel);
-          // Filtered after dedup, so mesh repeats of one message are
-          // evaluated (and counted by the duplicate tracker) once.
-          final stored = _addChannelMessage(
-            slot,
+          _ingestChannelMessage(
             incoming,
-            filterIfNew: (m) => _applyMessageFilter(filterChannelId, m),
+            filterChannelId: filterChannelId,
+            channelName: channel.muteKey,
           );
-          final isNew = stored != null;
-          final message = _withFilterOf(incoming, stored);
-          _recordCleanChannelMessage(message, isNew: isNew);
-          // Filtered messages are stored but never count as unread, notify
-          // or get auto-translated.
-          if (!message.isFiltered) {
-            _maybeIncrementChannelUnread(message, isNew: isNew);
-          }
-          notifyListeners();
-          if (isNew && !message.isFiltered) {
-            // Run translation + notification asynchronously to avoid blocking
-            unawaited(() async {
-              final translationResult = await translateChannelMessage(
-                slot,
-                message,
-              );
-              _maybeNotifyChannelMessage(
-                message,
-                channelName: channel.muteKey,
-                translationResult: translationResult,
-              );
-            }());
-          }
           return;
         } catch (e) {
           appLogger.warn('Decryption failed for channel ${channel.index}: $e');
@@ -10813,6 +11026,8 @@ class MeshCoreConnector extends ChangeNotifier {
     // store keys before both change below.
     unawaited(_coalescedWrites.flush());
     _conversations.clear();
+    _fragments.clear();
+    _dmFragments.clear();
     _loadedConversationKeys.clear();
     _channelMessages.clear();
     _processedChannelReactions.clear();

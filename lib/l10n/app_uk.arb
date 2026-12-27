@@ -4655,5 +4655,6 @@
   "radioStats_accuracyNote": "Дані найдетальніші, поки це вікно відкрите (читання кожну 1с замість 30с у фоні)",
   "radioStats_airtimeChart": "Секунди в ефірі щохвилини, {span}",
   "radioStats_airtimeTotals": "Передача {tx} с, прийом {rx} с",
-  "packetsHeard_noiseFloor": "рівень шуму {dbm}дБм"
+  "packetsHeard_noiseFloor": "рівень шуму {dbm}дБм",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, one{{packets} пакет} few{{packets} пакети} many{{packets} пакетів} other{{packets} пакета}}"
 }

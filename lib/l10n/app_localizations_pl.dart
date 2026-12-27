@@ -11229,4 +11229,17 @@ class AppLocalizationsPl extends AppLocalizations {
   String packetsHeard_noiseFloor(int dbm) {
     return 'poziom szumów ${dbm}dBm';
   }
+
+  @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets pakietu',
+      many: '$packets pakietów',
+      few: '$packets pakiety',
+      one: '1 pakiet',
+    );
+    return '$used / $max · $_temp0';
+  }
 }

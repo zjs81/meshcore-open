@@ -4914,5 +4914,6 @@
   "radioStats_airtimeChart": "Sekunde v etru na minuto, {span}",
   "radioStats_airtimeTotals": "Oddajanje {tx} s, sprejem {rx} s",
   "radioStats_sectionRepeaters": "Zaznani ponovitelji",
-  "packetsHeard_noiseFloor": "raven šuma {dbm}dBm"
+  "packetsHeard_noiseFloor": "raven šuma {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, one{{packets} paket} two{{packets} paketa} few{{packets} paketi} other{{packets} paketov}}"
 }

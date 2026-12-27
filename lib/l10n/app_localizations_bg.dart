@@ -11141,4 +11141,15 @@ class AppLocalizationsBg extends AppLocalizations {
   String packetsHeard_noiseFloor(int dbm) {
     return 'ниво на шума ${dbm}dBm';
   }
+
+  @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets пакета',
+      one: '1 пакет',
+    );
+    return '$used / $max · $_temp0';
+  }
 }

@@ -4776,5 +4776,6 @@
   "radioStats_airtimeChart": "Percenként adásban töltött másodpercek, {span}",
   "radioStats_airtimeTotals": "Adás {tx} s, vétel {rx} s",
   "radioStats_sectionRepeaters": "Látott átjátszók",
-  "packetsHeard_noiseFloor": "zajszint {dbm}dBm"
+  "packetsHeard_noiseFloor": "zajszint {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 csomag} other{{packets} csomag}}"
 }

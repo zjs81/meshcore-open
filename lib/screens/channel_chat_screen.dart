@@ -2359,7 +2359,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       context: context,
       controller: _textController,
       focusNode: _textFieldFocusNode,
-      maxBytes: maxChannelMessageBytes(connector.selfName),
+      maxBytes: connector.maxChannelPayloadBytes(widget.channel.index),
       encodeOutbound: (text) {
         final replyTo = _replyingToMessage;
         return connector.prepareChannelOutboundText(
@@ -3464,22 +3464,26 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       (s) => s.settings.uploadIpfsEndpoint.trim().isNotEmpty,
     );
     final replyTo = _replyingToMessage;
-    final replyPrefixBytes = replyTo == null
-        ? 0
-        : utf8.encode(_replyPrefix(replyTo)).length;
-    final maxBytes = math.max(
-      0,
-      maxChannelMessageBytes(selfName) - replyPrefixBytes,
-    );
+    final replyPrefix = replyTo == null ? '' : _replyPrefix(replyTo);
+    final packetBytes = maxChannelMessageBytes(selfName);
+    // The encoder counts the reply prefix, as it is compressed with the text.
+    final maxBytes = useEncoder
+        ? context.read<MeshCoreConnector>().maxChannelPayloadBytes(
+            widget.channel.index,
+          )
+        : math.max(0, packetBytes - utf8.encode(replyPrefix).length);
     final scheme = Theme.of(context).colorScheme;
     return ChatComposer(
       controller: _textController,
       focusNode: _textFieldFocusNode,
       maxBytes: maxBytes,
+      packetBytes: packetBytes,
       encoder: useEncoder
-          ? (text) => context
-                .read<MeshCoreConnector>()
-                .prepareChannelOutboundText(widget.channel.index, text)
+          ? (text) =>
+                context.read<MeshCoreConnector>().prepareChannelOutboundText(
+                  widget.channel.index,
+                  '$replyPrefix$text',
+                )
           : null,
       onSend: _sendMessage,
       sendTooltip: context.l10n.chat_sendMessage,
@@ -3609,7 +3613,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       messageText = '${_replyPrefix(replyTo)}$messageText';
     }
 
-    final maxBytes = maxChannelMessageBytes(connector.selfName);
+    final maxBytes = connector.maxChannelPayloadBytes(widget.channel.index);
     final outboundText = connector.prepareChannelOutboundText(
       widget.channel.index,
       messageText,

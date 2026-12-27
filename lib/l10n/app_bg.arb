@@ -4675,5 +4675,6 @@
   "radioStats_accuracyNote": "Данните са най-подробни, докато този прозорец е отворен (четене на всяка 1с вместо на 30с във фонов режим)",
   "radioStats_airtimeChart": "Секунди в ефир всяка минута, {span}",
   "radioStats_airtimeTotals": "Предаване {tx} с, приемане {rx} с",
-  "packetsHeard_noiseFloor": "ниво на шума {dbm}dBm"
+  "packetsHeard_noiseFloor": "ниво на шума {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 пакет} other{{packets} пакета}}"
 }

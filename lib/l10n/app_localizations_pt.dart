@@ -11126,6 +11126,17 @@ class AppLocalizationsPt extends AppLocalizations {
   String packetsHeard_noiseFloor(int dbm) {
     return 'nível de ruído ${dbm}dBm';
   }
+
+  @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets pacotes',
+      one: '1 pacote',
+    );
+    return '$used / $max · $_temp0';
+  }
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -22225,5 +22236,16 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String packetsHeard_noiseFloor(int dbm) {
     return 'ruído de fundo ${dbm}dBm';
+  }
+
+  @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets pacotes',
+      one: '1 pacote',
+    );
+    return '$used / $max · $_temp0';
   }
 }

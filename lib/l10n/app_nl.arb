@@ -4576,5 +4576,6 @@
   "radioStats_accuracyNote": "Gegevens zijn het meest gedetailleerd als dit venster open is (elke 1s uitgelezen in plaats van elke 30s op de achtergrond)",
   "radioStats_airtimeChart": "Seconden zendtijd per minuut, {span}",
   "radioStats_airtimeTotals": "Zenden {tx} s, ontvangen {rx} s",
-  "packetsHeard_noiseFloor": "ruisvloer {dbm}dBm"
+  "packetsHeard_noiseFloor": "ruisvloer {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 pakket} other{{packets} pakketten}}"
 }

@@ -4810,5 +4810,6 @@
   "radioStats_accuracyNote": "Die Daten sind am genauesten, solange dieses Fenster offen ist (Abfrage jede 1s statt alle 30s im Hintergrund)",
   "radioStats_airtimeChart": "Sekunden Sendezeit pro Minute, {span}",
   "radioStats_airtimeTotals": "Senden {tx} s, Empfangen {rx} s",
-  "packetsHeard_noiseFloor": "Rauschpegel {dbm}dBm"
+  "packetsHeard_noiseFloor": "Rauschpegel {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 Paket} other{{packets} Pakete}}"
 }

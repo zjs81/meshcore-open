@@ -2989,5 +2989,6 @@
   "radioStats_accuracyNote": "Os dados são mais detalhados com esta janela aberta (lidos a cada 1s em vez de 30s em segundo plano)",
   "radioStats_airtimeChart": "Segundos no ar por minuto, {span}",
   "radioStats_airtimeTotals": "Transmissão {tx} s, receção {rx} s",
-  "packetsHeard_noiseFloor": "ruído de fundo {dbm}dBm"
+  "packetsHeard_noiseFloor": "ruído de fundo {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 pacote} other{{packets} pacotes}}"
 }

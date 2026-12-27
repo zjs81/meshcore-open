@@ -4742,5 +4742,6 @@
   "radioStats_accuracyNote": "此页面打开时数据最详细（每 1 秒读取一次，后台为每 30 秒）",
   "radioStats_airtimeChart": "{span}每分钟的空中时间（秒）",
   "radioStats_airtimeTotals": "发送 {tx} 秒，接收 {rx} 秒",
-  "packetsHeard_noiseFloor": "底噪 {dbm}dBm"
+  "packetsHeard_noiseFloor": "底噪 {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, other{{packets} 个数据包}}"
 }

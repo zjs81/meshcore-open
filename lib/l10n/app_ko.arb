@@ -5047,5 +5047,6 @@
   "radioStats_accuracyNote": "이 화면이 열려 있을 때 데이터가 가장 자세합니다 (백그라운드의 30초 대신 1초마다 읽음)",
   "radioStats_airtimeChart": "분당 방송 시간(초), {span}",
   "radioStats_airtimeTotals": "송신 {tx}초, 수신 {rx}초",
-  "packetsHeard_noiseFloor": "잡음 수준 {dbm}dBm"
+  "packetsHeard_noiseFloor": "잡음 수준 {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, other{패킷 {packets}개}}"
 }

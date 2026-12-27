@@ -961,7 +961,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       controller: _textController,
       focusNode: _textFieldFocusNode,
       replyPreview: replyTo == null ? null : _buildComposerQuote(replyTo),
-      maxBytes: maxContactMessageBytes(),
+      maxBytes: connector.maxContactPayloadBytes(widget.contact),
+      packetBytes: maxContactMessageBytes(),
       softLimitBytes: maxTextPayloadBytesAfterFullLengthAttempts,
       softLimitNote: context.l10n.chat_longMessageRetryNote(
         maxFullLengthTextAttempt + 1,
@@ -1043,7 +1044,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       context: context,
       controller: _textController,
       focusNode: _textFieldFocusNode,
-      maxBytes: maxContactMessageBytes(),
+      maxBytes: connector.maxContactPayloadBytes(contact),
       encodeOutbound: (text) => connector.prepareContactOutboundText(
         contact,
         '${_replyingTo?.wirePrefix ?? ''}$text',
@@ -1094,7 +1095,9 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     if (!ensureRadioConnected(context)) return;
     var outgoingText = '${replyTo?.wirePrefix ?? ''}${translation.text}';
 
-    final maxBytes = maxContactMessageBytes();
+    final maxBytes = connector.maxContactPayloadBytes(
+      _resolveContact(connector),
+    );
     final outboundText = connector.prepareContactOutboundText(
       _resolveContact(connector),
       outgoingText,

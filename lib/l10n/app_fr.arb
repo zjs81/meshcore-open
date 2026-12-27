@@ -4809,5 +4809,6 @@
   "radioStats_airtimeChart": "Secondes d'antenne par minute, {span}",
   "radioStats_airtimeTotals": "Émission {tx} s, réception {rx} s",
   "radioStats_sectionRepeaters": "Répéteurs vus",
-  "packetsHeard_noiseFloor": "niveau de bruit {dbm}dBm"
+  "packetsHeard_noiseFloor": "niveau de bruit {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 paquet} other{{packets} paquets}}"
 }

@@ -146,7 +146,7 @@ Direct and room chats have replies too; see [Replies](chat-and-messaging.md#repl
 
 ### Channel Auto-Resend
 
-With **Resend channel messages until they travel far enough** on (App Settings → Routing), the app waits after each channel send and checks how far the message was heard repeated. If no repeat reached the required hop count, it sends the message again, up to the configured number of times.
+With **Resend channel messages until they travel far enough** on (App Settings → Routing), the app waits after each channel send and checks how far the message was heard repeated. If no repeat reached the required hop count, it sends the message again, up to the configured number of times. A message sent in [two packets](chat-and-messaging.md#two-packet-messages) is never resent this way.
 
 Where your radio only hears nearby repeaters, turn on **Also count different nearby repeaters**: the message then also counts as sent once the required number of *different* first-hop repeaters have repeated it, across all attempts. Your own radio's echo and zero-hop echoes don't count.
 

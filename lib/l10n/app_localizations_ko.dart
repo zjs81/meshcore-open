@@ -10663,4 +10663,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String packetsHeard_noiseFloor(int dbm) {
     return '잡음 수준 ${dbm}dBm';
   }
+
+  @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '패킷 $packets개',
+    );
+    return '$used / $max · $_temp0';
+  }
 }

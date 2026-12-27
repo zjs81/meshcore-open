@@ -11220,4 +11220,17 @@ class AppLocalizationsUk extends AppLocalizations {
   String packetsHeard_noiseFloor(int dbm) {
     return 'рівень шуму $dbmдБм';
   }
+
+  @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets пакета',
+      many: '$packets пакетів',
+      few: '$packets пакети',
+      one: '$packets пакет',
+    );
+    return '$used / $max · $_temp0';
+  }
 }
