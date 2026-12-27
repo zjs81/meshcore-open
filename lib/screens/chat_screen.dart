@@ -448,9 +448,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
           .map((b) => b.toRadixString(16).padLeft(2, '0'))
           .join()
           .toUpperCase();
-      final author = key.isEmpty
-          ? null
-          : _resolveContactFrom4Bytes(connector, key);
+      final author = _roomAuthorOf(connector, m);
       return author != null ? '${author.name} [$hex]' : '[$hex]';
     }
 
@@ -1198,26 +1196,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
 
   /// The known author of a room-server post, or null when unknown.
   Contact? _roomAuthorOf(MeshCoreConnector connector, Message message) =>
-      _resolveContactFrom4Bytes(
-        connector,
-        message.fourByteRoomContactKey.isEmpty
-            ? Uint8List.fromList([0, 0, 0, 0])
-            : message.fourByteRoomContactKey,
-      );
-
-  Contact? _resolveContactFrom4Bytes(
-    MeshCoreConnector connector,
-    Uint8List key4Bytes,
-  ) {
-    // Match against saved contacts first, then nodes only seen via discovery —
-    // a room poster you haven't saved may still be in the discovered list.
-    return connector.allContactsUnfiltered.cast<Contact?>().firstWhere(
-      (c) =>
-          c != null &&
-          listEquals(c.publicKey.sublist(0, 4), key4Bytes.sublist(0, 4)),
-      orElse: () => null,
-    );
-  }
+      connector.findContactBy4BytePrefix(message.fourByteRoomContactKey);
 
   String _currentPathLabel(Contact contact) {
     final connector = context.read<MeshCoreConnector>();

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -277,12 +278,17 @@ class MeshCoreConnector extends ChangeNotifier {
 
   final List<ScanResult> _scanResults = [];
   final List<ScanResult> _linuxSystemScanResults = [];
-  final List<Contact> _contacts = [];
+  late final List<Contact> _contacts = _TrackedList(
+    _invalidateContact4BytePrefixIndex,
+  );
 
   /// The contacts known when a full contact sync cleared [_contacts], kept
   /// until one finishes.
   List<Contact> _contactsBeforeSync = const [];
-  final List<Contact> _discoveredContacts = [];
+  late final List<Contact> _discoveredContacts = _TrackedList(
+    _invalidateContact4BytePrefixIndex,
+  );
+  Map<int, Contact>? _contact4BytePrefixIndex;
   final List<Channel> _channels = [];
   final Map<String, List<Message>> _conversations = {};
   final Map<int, List<ChannelMessage>> _channelMessages = {};
@@ -754,6 +760,38 @@ class MeshCoreConnector extends ChangeNotifier {
       (c) => c?.publicKeyHex == contactPubKeyHex,
       orElse: () => null,
     );
+  }
+
+  void _invalidateContact4BytePrefixIndex() {
+    _contact4BytePrefixIndex = null;
+  }
+
+  static int _pack4BytePrefix(Uint8List bytes) =>
+      (bytes[0] << 24) | (bytes[1] << 16) | (bytes[2] << 8) | bytes[3];
+
+  Map<int, Contact> _ensureContact4BytePrefixIndex() {
+    final existing = _contact4BytePrefixIndex;
+    if (existing != null) return existing;
+    final index = <int, Contact>{};
+    // Saved contacts win over discovery-only contacts on prefix match.
+    for (final contact in _contacts) {
+      if (contact.publicKey.length < 4) continue;
+      index.putIfAbsent(_pack4BytePrefix(contact.publicKey), () => contact);
+    }
+    for (final contact in _discoveredContacts) {
+      if (contact.publicKey.length < 4) continue;
+      index.putIfAbsent(_pack4BytePrefix(contact.publicKey), () => contact);
+    }
+    _contact4BytePrefixIndex = index;
+    return index;
+  }
+
+  /// Looks up a contact by the first 4 bytes of its public key, preferring
+  /// saved contacts over discovery-only contacts. Returns `null` when
+  /// [prefix] has fewer than 4 bytes or no contact matches.
+  Contact? findContactBy4BytePrefix(Uint8List prefix) {
+    if (prefix.length < 4) return null;
+    return _ensureContact4BytePrefixIndex()[_pack4BytePrefix(prefix)];
   }
 
   List<Contact> get allContacts => List.unmodifiable([
@@ -10489,13 +10527,7 @@ class MeshCoreConnector extends ChangeNotifier {
     if (!msg.isOutgoing) {
       // Saved contacts first, then discovery-only nodes, so reaction matching
       // resolves the author's name even when they haven't been saved.
-      final senderContact = allContactsUnfiltered.cast<Contact?>().firstWhere(
-        (c) =>
-            c != null &&
-            _matchesPrefix(c.publicKey, msg.fourByteRoomContactKey),
-        orElse: () => null,
-      );
-      return senderContact?.name;
+      return findContactBy4BytePrefix(msg.fourByteRoomContactKey)?.name;
     }
     return selfName;
   }
@@ -11882,4 +11914,74 @@ class _RepeaterAckContext {
     required this.pathLength,
     required this.messageBytes,
   });
+}
+
+class _TrackedList<E> extends ListBase<E> {
+  final List<E> _items = [];
+  final VoidCallback _onMutate;
+
+  _TrackedList(this._onMutate);
+
+  @override
+  int get length => _items.length;
+
+  @override
+  set length(int newLength) {
+    _items.length = newLength;
+    _onMutate();
+  }
+
+  @override
+  E operator [](int index) => _items[index];
+
+  @override
+  void operator []=(int index, E value) {
+    _items[index] = value;
+    _onMutate();
+  }
+
+  @override
+  void add(E element) {
+    _items.add(element);
+    _onMutate();
+  }
+
+  @override
+  void addAll(Iterable<E> iterable) {
+    _items.addAll(iterable);
+    _onMutate();
+  }
+
+  @override
+  void clear() {
+    if (_items.isEmpty) return;
+    _items.clear();
+    _onMutate();
+  }
+
+  @override
+  E removeAt(int index) {
+    final removed = _items.removeAt(index);
+    _onMutate();
+    return removed;
+  }
+
+  @override
+  void removeWhere(bool Function(E element) test) {
+    final before = _items.length;
+    _items.removeWhere(test);
+    if (_items.length != before) _onMutate();
+  }
+
+  @override
+  void removeRange(int start, int end) {
+    _items.removeRange(start, end);
+    _onMutate();
+  }
+
+  @override
+  void sort([int Function(E a, E b)? compare]) {
+    _items.sort(compare);
+    _onMutate();
+  }
 }
