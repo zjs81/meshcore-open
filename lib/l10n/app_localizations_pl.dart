@@ -5366,6 +5366,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Szczegóły dotyczące tego pakietu nie zostały podane.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'Ta wiadomość była zbyt długa, aby radio mogło przekazać jej ścieżkę.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Wczytywanie lokalizacji repeaterów z mapy online...';
 

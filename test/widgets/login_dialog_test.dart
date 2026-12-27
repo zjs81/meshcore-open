@@ -11,9 +11,11 @@ import 'package:meshcore_open/connector/meshcore_protocol.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/models/path_selection.dart';
+import 'package:meshcore_open/services/app_debug_log_service.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/services/storage_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
+import 'package:meshcore_open/utils/app_logger.dart';
 import 'package:meshcore_open/widgets/login_dialog_parts.dart';
 import 'package:meshcore_open/widgets/repeater_login_dialog.dart';
 import 'package:meshcore_open/widgets/room_login_dialog.dart';
@@ -229,6 +231,23 @@ void main() {
           expect(find.text(_l10n.login_login), findsOneWidget);
         });
       }
+
+      testWidgets('closing the dialog stops the retries quietly', (
+        tester,
+      ) async {
+        final log = AppDebugLogService();
+        appLogger.initialize(log, enabled: true);
+        addTearDown(() => appLogger.setEnabled(false));
+        await open(tester, attempts: 3);
+        await tester.tap(find.text(_l10n.login_login));
+        await _settle(tester);
+        await tester.tap(find.text(_l10n.common_cancel));
+        await _settle(tester);
+        await tester.pump(const Duration(minutes: 5));
+        await _settle(tester);
+        expect(connector.logins, 1);
+        expect(log.entries.where((e) => e.message.contains('error')), isEmpty);
+      });
 
       testWidgets('a rejected password is named, without routing', (
         tester,

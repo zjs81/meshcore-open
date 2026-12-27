@@ -5346,6 +5346,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Детали хопов для этого пакета не предоставлены.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'Это сообщение было слишком длинным, чтобы радио смогло передать его путь.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Загрузка расположения репитеров с онлайн-карты...';
 

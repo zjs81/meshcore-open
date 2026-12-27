@@ -5271,6 +5271,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'Hoppdetaljer anges inte för det här paketet.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'Det här meddelandet var för långt för att radion skulle kunna rapportera dess rutt.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Laddar repeaterplatser från onlinekartan...';
 

@@ -1517,6 +1517,7 @@
   "channelPath_otherObservedPaths": "其他观察到的路径",
   "channelPath_repeaterHops": "转发节点跳数",
   "channelPath_noHopDetails": "此数据包未提供详细信息",
+  "channelPath_tooLongForRoute": "这条消息太长，无线电无法报告其路径。",
   "channelPath_messageDetails": "消息详情",
   "channelPath_senderLabel": "发送者",
   "channelPath_timeLabel": "时间",

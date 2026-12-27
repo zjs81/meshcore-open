@@ -1557,6 +1557,7 @@
   "channelPath_otherObservedPaths": "Otras rutas observadas",
   "channelPath_repeaterHops": "Saltos del repetidor",
   "channelPath_noHopDetails": "Los detalles del paquete no están disponibles.",
+  "channelPath_tooLongForRoute": "Este mensaje era demasiado largo para que la radio informara de su ruta.",
   "channelPath_messageDetails": "Detalles del mensaje",
   "channelPath_senderLabel": "Remitente",
   "channelPath_timeLabel": "Hora",

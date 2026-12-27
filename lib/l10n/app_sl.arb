@@ -1458,6 +1458,7 @@
   "channelPath_otherObservedPaths": "Drugi opazovani poti",
   "channelPath_repeaterHops": "Skoki ponovitelja",
   "channelPath_noHopDetails": "Podrobnosti o paketu za dostavo niso navedene.",
+  "channelPath_tooLongForRoute": "To sporočilo je bilo predolgo, da bi radio lahko sporočil njegovo pot.",
   "channelPath_messageDetails": "Podrobnosti sporočila",
   "channelPath_senderLabel": "Pošiljatelj",
   "channelPath_timeLabel": "Ura",

@@ -5342,6 +5342,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Деталі відправки не надані для цього пакету.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'Це повідомлення було задовгим, щоб радіо могло передати його шлях.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Завантаження розташування ретрансляторів з онлайн-карти...';
 

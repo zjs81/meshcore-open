@@ -1459,6 +1459,7 @@
   "channelPath_otherObservedPaths": "Andra observerade rutter",
   "channelPath_repeaterHops": "Repeaterhopp",
   "channelPath_noHopDetails": "Hoppdetaljer anges inte för det här paketet.",
+  "channelPath_tooLongForRoute": "Det här meddelandet var för långt för att radion skulle kunna rapportera dess rutt.",
   "channelPath_messageDetails": "Meddelandets detaljer",
   "channelPath_senderLabel": "Avsändare",
   "channelPath_timeLabel": "Tid",

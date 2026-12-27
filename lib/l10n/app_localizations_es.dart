@@ -5317,6 +5317,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los detalles del paquete no están disponibles.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'Este mensaje era demasiado largo para que la radio informara de su ruta.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Cargando la ubicación de los repetidores desde el mapa en línea...';
 

@@ -1712,6 +1712,7 @@
   "channelPath_otherObservedPaths": "Egyéb megfigyelt utak",
   "channelPath_repeaterHops": "Átjátszó ugrások",
   "channelPath_noHopDetails": "Ennél a csomagnál az ugrásrészletek nincsenek megadva.",
+  "channelPath_tooLongForRoute": "Ez az üzenet túl hosszú volt ahhoz, hogy a rádió jelenteni tudja az útvonalát.",
   "channelPath_messageDetails": "Üzenet részletei",
   "channelPath_senderLabel": "Feladó",
   "channelPath_timeLabel": "Idő",

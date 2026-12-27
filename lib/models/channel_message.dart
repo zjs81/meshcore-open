@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import '../connector/meshcore_protocol.dart';
@@ -121,6 +122,22 @@ class ChannelMessage {
       return '@[$replyToSenderName] $text';
     }
     return text;
+  }
+
+  /// True when this message came in a packet too big for the radio to pass on
+  /// whole (`PUSH_CODE_LOG_RX_DATA` adds 3 bytes to it), which is the only
+  /// place its hops are listed. False when the packet size is not known:
+  /// compressed messages, and messages that came in two packets.
+  bool get isTooLongForRoute {
+    final hops = pathLength ?? 0;
+    if (isOutgoing || isSmazCompressed || hops <= 0) return false;
+    final textBytes = utf8.encode('$senderName: $fullText').length;
+    if (textBytes > maxTextPayloadBytes) return false;
+    // Timestamp and type, then the text, encrypted in 16-byte blocks.
+    final encrypted = ((5 + textBytes) / 16).ceil() * 16;
+    // Header, path length, path, channel hash and MAC come before it.
+    final packet = 1 + 1 + hops * (pathHashWidth ?? 1) + 1 + 2 + encrypted;
+    return packet + 3 > maxRxFrameSize;
   }
 
   String? get senderKeyHex =>

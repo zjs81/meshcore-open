@@ -2361,6 +2361,7 @@
   "channelPath_otherObservedPaths": "Další pozorované cesty",
   "channelPath_repeaterHops": "Skoky přes opakovače",
   "channelPath_noHopDetails": "Podrobnosti o skocích nejsou pro tento paket k dispozici.",
+  "channelPath_tooLongForRoute": "Tato zpráva byla příliš dlouhá na to, aby rádio mohlo nahlásit její cestu.",
   "channelPath_messageDetails": "Podrobnosti zprávy",
   "channelPath_senderLabel": "Odesílatel",
   "channelPath_timeLabel": "Čas",

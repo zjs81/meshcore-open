@@ -5322,6 +5322,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'I dettagli relativi a questo pacchetto non sono forniti.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'Questo messaggio era troppo lungo perché la radio potesse comunicarne il percorso.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Caricamento della posizione dei ripetitori dalla mappa online...';
 

@@ -5328,6 +5328,10 @@ class AppLocalizationsBg extends AppLocalizations {
       'Детайлите за пакета не са предоставени.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'Това съобщение беше твърде дълго, за да може радиото да предаде пътя му.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Зареждане на местоположенията на повторителите от онлайн картата...';
 

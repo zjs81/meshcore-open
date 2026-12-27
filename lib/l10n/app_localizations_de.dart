@@ -5330,6 +5330,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Detailangaben für dieses Paket sind nicht verfügbar.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'Diese Nachricht war zu lang, als dass das Funkgerät ihren Pfad hätte melden können.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Repeater-Standorte werden aus der Online-Karte geladen...';
 

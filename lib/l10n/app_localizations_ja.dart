@@ -5060,6 +5060,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get channelPath_noHopDetails => 'このパッケージに関する詳細な情報は提供されていません。';
 
   @override
+  String get channelPath_tooLongForRoute => 'このメッセージは長すぎたため、無線機は経路を報告できませんでした。';
+
+  @override
   String get channelPath_loadingOnlineMap => 'オンラインマップからリピータの位置を読み込み中...';
 
   @override

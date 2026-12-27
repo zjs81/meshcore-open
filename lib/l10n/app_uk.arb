@@ -1477,6 +1477,7 @@
   "channelPath_otherObservedPaths": "Інші спостережувані шляхи",
   "channelPath_repeaterHops": "Переходи через ретранслятори",
   "channelPath_noHopDetails": "Деталі відправки не надані для цього пакету.",
+  "channelPath_tooLongForRoute": "Це повідомлення було задовгим, щоб радіо могло передати його шлях.",
   "channelPath_messageDetails": "Деталі повідомлення",
   "channelPath_senderLabel": "Відправник",
   "channelPath_timeLabel": "Час",
