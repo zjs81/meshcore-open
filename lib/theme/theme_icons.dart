@@ -14,7 +14,9 @@ import '../utils/platform_info.dart';
 /// never change once released.
 enum ThemeIconSlot {
   contacts('contacts', Icons.people_outline, Icons.people),
-  channels('channels', Icons.tag, Icons.tag),
+
+  /// The Chats tab. Keeps the key it had as the Channels tab.
+  channels('channels', Icons.forum_outlined, Icons.forum),
   map('map', Icons.map_outlined, Icons.map),
   send('send', Icons.send, Icons.send),
   settings('settings', Icons.settings, Icons.settings),

@@ -1,7 +1,37 @@
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/utils/channel_qr.dart';
 
 void main() {
+  group('buildChannelQrLink', () {
+    final psk = Uint8List.fromList(List<int>.generate(16, (i) => i * 17));
+
+    for (final name in [
+      'Base',
+      'Base Camp',
+      'Salt & Pepper=1',
+      '#ops',
+      'a+b 50%?',
+      'Crew 🏔️🚲',
+      'Горы',
+    ]) {
+      test('"$name" reads back', () {
+        final result = parseChannelQr(buildChannelQrLink(name: name, psk: psk));
+        expect(result?.name, name);
+        expect(result?.psk, psk);
+      });
+    }
+
+    test('is the official link', () {
+      expect(
+        buildChannelQrLink(name: '#ipnet test', psk: psk),
+        'meshcore://channel/add?name=%23ipnet%20test'
+        '&secret=00112233445566778899aabbccddeeff',
+      );
+    });
+  });
+
   group('parseChannelQr', () {
     test('parses the official channel link', () {
       final result = parseChannelQr(

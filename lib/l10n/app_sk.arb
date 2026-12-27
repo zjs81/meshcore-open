@@ -730,7 +730,7 @@
   "map_pointOfInterest": "Bod záujmu",
   "map_sendToContact": "Pošleť na kontakt",
   "map_sendToChannel": "Poslať do kanálu",
-  "map_noChannelsAvailable": "Неexistujú žiadne kanály.",
+  "map_noChannelsAvailable": "Žiadne dostupné kanály",
   "map_publicLocationShare": "Zdieľiť verejnú lokalitu",
   "map_publicLocationShareConfirm": "Čoskoro budete zdieľať polohu v {channelLabel}. Tento kanál je verejný a môže ho vidieť každý s PSK.",
   "@map_publicLocationShareConfirm": {
@@ -1041,7 +1041,6 @@
   "repeater_received": "Prijaté",
   "repeater_duplicates": "Duplikáty",
   "repeater_daysHoursMinsSecs": "{days} dní {hours}h {minutes}m {seconds}s",
-  "repeater_hoursMinsSecs": "{hours}h {minutes}m {seconds}s",
   "@repeater_daysHoursMinsSecs": {
     "placeholders": {
       "days": {
@@ -1058,6 +1057,7 @@
       }
     }
   },
+  "repeater_hoursMinsSecs": "{hours}h {minutes}m {seconds}s",
   "repeater_packetTxTotal": "Celkom: {total}, Flood: {flood}, Priame: {direct}",
   "@repeater_packetTxTotal": {
     "placeholders": {
@@ -1480,6 +1480,13 @@
   "channelPath_timeLabel": "Čas",
   "channelPath_repeatsLabel": "Opakovanie",
   "channelPath_pathLabel": "Cesta {index}",
+  "@channelPath_pathLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "channelPath_observedLabel": "Pozorované",
   "channelPath_observedPathTitle": "Sledovaný postup {index} • {hops}",
   "@channelPath_observedPathTitle": {
@@ -1547,13 +1554,6 @@
       }
     }
   },
-  "@channelPath_pathLabel": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
   "channelPath_pathLabelTitle": "Cesta",
   "channelPath_observedPathHeader": "Sledovaná cesta",
   "channelPath_selectedPathLabel": "{label} • {prefixes}",
@@ -1581,6 +1581,11 @@
   "listFilter_roomServers": "Servéry miestnosti",
   "listFilter_unreadOnly": "Nezaregistrované len",
   "listFilter_newGroup": "Nová skupina",
+  "repeater_neighborsSubtitle": "Zobraziť susedov bez medziskokov (zero-hop).",
+  "neighbors_requestTimedOut": "Súďia žiadajú o časové ukončenie.",
+  "neighbors_receivedData": "Obdielo dáta suseda",
+  "repeater_neighbors": "Susedia",
+  "neighbors_errorLoading": "Chyba pri načítaní susedov: {error}",
   "@neighbors_errorLoading": {
     "placeholders": {
       "error": {
@@ -1588,11 +1593,6 @@
       }
     }
   },
-  "repeater_neighborsSubtitle": "Zobraziť susedov bez medziskokov (zero-hop).",
-  "neighbors_requestTimedOut": "Súďia žiadajú o časové ukončenie.",
-  "neighbors_receivedData": "Obdielo dáta suseda",
-  "repeater_neighbors": "Susedia",
-  "neighbors_errorLoading": "Chyba pri načítaní susedov: {error}",
   "neighbors_repeatersNeighbors": "Opakovadlá Súsezná",
   "neighbors_noData": "Nie je dostupná žiadna informácia o susedoch.",
   "channels_createPrivateChannel": "Vytvorte súkromný kanál",
@@ -1628,13 +1628,7 @@
   },
   "channels_enterHashtag": "Zadajte hashtag",
   "channels_hashtagHint": "napr. #tím",
-  "@neighbors_unknownContact": {
-    "placeholders": {
-      "pubkey": {
-        "type": "String"
-      }
-    }
-  },
+  "neighbors_heardAgo": "Počuli sme to: {time} dozadu",
   "@neighbors_heardAgo": {
     "placeholders": {
       "time": {
@@ -1642,8 +1636,14 @@
       }
     }
   },
-  "neighbors_heardAgo": "Počuli sme to: {time} dozadu",
   "neighbors_unknownContact": "Neznáma {pubkey}",
+  "@neighbors_unknownContact": {
+    "placeholders": {
+      "pubkey": {
+        "type": "String"
+      }
+    }
+  },
   "settings_locationGPSEnable": "Povoliť GPS",
   "settings_locationGPSEnableSubtitle": "Priebežne aktualizuje polohu z GPS rádia.",
   "settings_locationIntervalSec": "Interval aktualizácie (sekundy)",
@@ -1651,6 +1651,12 @@
   "settings_locationIntervalInvalid": "Interval musí byť aspoň 60 sekúnd a menej ako 86400 sekúnd.",
   "contacts_manageRoom": "Spravovať server miestnosti",
   "room_management": "Správa servera miestnosti",
+  "community_create": "Vytvoriť komunitu",
+  "community_title": "Komunita",
+  "community_createDesc": "Vytvorte novú komunitu a zdieľajte cez QR kód.",
+  "community_join": "Pripojiť",
+  "community_joinTitle": "Pripojiť sa k spoločenstvu",
+  "community_joinConfirmation": "Chceš sa pridať do komunity \"{name}\"?",
   "@community_joinConfirmation": {
     "placeholders": {
       "name": {
@@ -1658,61 +1664,6 @@
       }
     }
   },
-  "@community_created": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_joined": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_qrInstructions": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_alreadyMemberMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_deleteConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_deleted": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_forCommunity": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "community_create": "Vytvoriť komunitu",
-  "community_title": "Komunita",
-  "community_createDesc": "Vytvorte novú komunitu a zdieľajte cez QR kód.",
-  "community_join": "Pripojiť",
-  "community_joinTitle": "Pripojiť sa k spoločenstvu",
-  "community_joinConfirmation": "Chceš sa pridať do komunity \"{name}\"?",
   "community_scanQr": "Skenovať QR komunity",
   "community_scanInstructions": "Zamerte kameru na komunitný QR kód.",
   "community_showQr": "Zobraziť QR kód",
@@ -1722,13 +1673,41 @@
   "community_name": "Komunita",
   "community_enterName": "Zadajte názov komunity",
   "community_created": "Komunita \"{name}\" vytvorená",
+  "@community_created": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_joined": "Pripojená komunita \"{name}\"",
+  "@community_joined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_qrTitle": "Zdieľať komunitu",
   "community_qrInstructions": "Naskenujte tento QR kód a pripojte sa k {name}.",
+  "@community_qrInstructions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_hashtagPrivacyHint": "Hashtagové kanály komunity sú prístupné len členom komunity",
   "community_invalidQrCode": "Neplatná QR kód komunity.",
   "community_alreadyMember": "Už ste členom.",
   "community_alreadyMemberMessage": "Vy ste už členom \"{name}\".",
+  "@community_alreadyMemberMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_addPublicChannel": "Pridať verejný komunikačný kanál",
   "community_addPublicChannelHint": "Automaticky prida verejný kanál pre túto komunitu.",
   "community_noCommunities": "Zatiaľ ste sa nepripojili k žiadnej komunite",
@@ -1736,6 +1715,13 @@
   "community_manageCommunities": "Spravovať komunity",
   "community_delete": "Nechajte komunitu",
   "community_deleteConfirm": "Opustiť \"{name}\"?",
+  "@community_deleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_deleteChannelsWarning": "Tým sa tiež vymaže {count} kanál/kanálov a ich správy.",
   "@community_deleteChannelsWarning": {
     "placeholders": {
@@ -1745,6 +1731,13 @@
     }
   },
   "community_deleted": "Opustená komunita \"{name}\"",
+  "@community_deleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_addHashtagChannel": "Pridať komunitný hashtag",
   "community_addHashtagChannelDesc": "Pridajte hashtagový kanál pre túto komunitu.",
   "community_selectCommunity": "Vyberte komunitu",
@@ -1753,28 +1746,7 @@
   "community_communityHashtag": "Komunitný Hashtag",
   "community_communityHashtagDesc": "Špecifické pre členov komunity",
   "community_forCommunity": "Pre {name}",
-  "@community_regenerateSecretConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_secretRegenerated": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_secretUpdated": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_scanToUpdateSecret": {
+  "@community_forCommunity": {
     "placeholders": {
       "name": {
         "type": "String"
@@ -1782,13 +1754,34 @@
     }
   },
   "community_secretRegenerated": "Záznam pre \"{name}\" bol regenerovaný tajne",
+  "@community_secretRegenerated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_regenerateSecretConfirm": "Znovu vygenerovať tajný kľúč pre \"{name}\"? Všetci členovia budú musieť skanovať nový QR kód, aby mohli nadviazať komunikáciu.",
+  "@community_regenerateSecretConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_regenerate": "Znovu vygenerovať",
   "community_regenerateSecret": "Zobraziť nový tajný kód",
   "community_scanToUpdateSecret": "Naskenujte nový QR kód a aktualizujte tajný kľúč pre \"{name}\"",
+  "@community_scanToUpdateSecret": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_updateSecret": "Aktualizovať tajné heslo",
   "community_secretUpdated": "Zmena tajnej slova pre \"{name}\"",
-  "@contacts_pathTraceTo": {
+  "@community_secretUpdated": {
     "placeholders": {
       "name": {
         "type": "String"
@@ -1807,6 +1800,13 @@
   "contacts_roomPing": "Ping server miestnosti",
   "contacts_chatTraceRoute": "Sledovať trasu lúča",
   "contacts_pathTraceTo": "Sledovať trasu k {name}",
+  "@contacts_pathTraceTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_clipboardEmpty": "Schránka je prázdna.",
   "contacts_clipboardReadFailed": "Schránku sa nepodarilo prečítať. Povoľte v prehliadači prístup k schránke a skúste to znova.",
   "appSettings_languageUk": "Ukrajinčina",
@@ -1866,7 +1866,7 @@
     }
   },
   "notification_sentGif": "Odoslal(a) GIF",
-  "notification_sentImage": "Odoslal(a) obrázok",
+  "notification_sentImage": "Poslal(a) obrázok",
   "settings_gpxExportContacts": "Používatelia / Companiony",
   "settings_gpxExportSuccess": "Úspešne exportovaný súbor GPX.",
   "settings_gpxExportNoContacts": "Žiadne kontakty na export.",
@@ -1896,7 +1896,6 @@
   "scanner_bluetoothOff": "Bluetooth je vypnutý",
   "scanner_enableBluetooth": "Povolte Bluetooth",
   "snrIndicator_lastSeen": "Naposledy videný",
-  "snrIndicator_nearByRepeaters": "Miestne opakovače",
   "chat_ShowAllPaths": "Zobraziť všetky cesty",
   "settings_clientRepeat": "Režim off-grid opakovania",
   "settings_clientRepeatDescription": "Umožňuje tomuto zariadeniu preposielať pakety. Je určený na miesta bez pokrytia opakovačmi.\n\nTento režim používa obmedzenú sadu frekvencií. Jeho ZAPNUTIE vás pravdepodobne odpojí od širšej siete mesh. Všetky uzly, s ktorými komunikujete, musia používať rovnakú frekvenciu, šírku pásma a rozptyľovací faktor (SF). Líšiť sa môže len rýchlosť kódovania (CR).",
@@ -2051,36 +2050,7 @@
   "listFilter_removeFromFavorites": "Odstrániť z označení",
   "listFilter_addToFavorites": "Pridaj do obľúbených",
   "listFilter_favorites": "Obľúbené",
-  "@contacts_searchFavorites": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
-  "@contacts_searchUsers": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
-  "@contacts_searchRepeaters": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
+  "contacts_searchRoomServers": "Hľadaj {number}{str} serverov miestností...",
   "@contacts_searchRoomServers": {
     "placeholders": {
       "number": {
@@ -2091,10 +2061,39 @@
       }
     }
   },
-  "contacts_searchRoomServers": "Hľadaj {number}{str} serverov miestností...",
   "contacts_searchFavorites": "Hľadať {number}{str} obľúbené...",
+  "@contacts_searchFavorites": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_searchRepeaters": "Hľadať {number}{str} opakovače...",
+  "@contacts_searchRepeaters": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_searchUsers": "Hľadať {number}{str} používateľov...",
+  "@contacts_searchUsers": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_searchContactsNoNumber": "Hľadať kontakty...",
   "contacts_unread": "Neprečítané",
   "settings_contactSettingsSubtitle": "Nastavenia pre pridávanie kontaktov",
@@ -2190,6 +2189,8 @@
   "usbErrorNoDeviceSelected": "Nebolo vybrané žiadne USB zariadenie.",
   "usbErrorPortClosed": "Pripojenie cez USB nie je aktivované.",
   "usbFallbackDeviceName": "Webový sériový zariadenie",
+  "usbStatus_searching": "Hľadanie USB zariadení...",
+  "usbConnectionFailed": "Neúspešné pripojenie cez USB: {error}",
   "@usbConnectionFailed": {
     "placeholders": {
       "error": {
@@ -2197,16 +2198,7 @@
       }
     }
   },
-  "usbStatus_searching": "Hľadanie USB zariadení...",
-  "usbConnectionFailed": "Neúspešné pripojenie cez USB: {error}",
   "usbErrorConnectTimedOut": "Pripojenie nebolo úspešné. Uistite sa, že zariadenie má nainštalovaný firmware USB Companion.",
-  "@tcpConnectionFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "tcpHostHint": "192.168.40.10",
   "tcpHostLabel": "IP adresa",
   "connectionChoiceTcpLabel": "TCP",
@@ -2217,18 +2209,15 @@
   "tcpErrorUnsupported": "Prevoz prostredníctvom protokolu TCP nie je na tejto platforme podporovaný.",
   "tcpErrorTimedOut": "Pripojenie TCP vypršalo.",
   "tcpConnectionFailed": "Neúspešné vytvorenie TCP spojenia: {error}",
-  "map_showDiscoveryContacts": "Zobraziť kontakty objavov",
-  "map_setAsMyLocation": "Nastavte ako moju polohu",
-  "@path_routeWeight": {
+  "@tcpConnectionFailed": {
     "placeholders": {
-      "weight": {
-        "type": "String"
-      },
-      "max": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "map_showDiscoveryContacts": "Zobraziť kontakty objavov",
+  "map_setAsMyLocation": "Nastavte ako moju polohu",
   "settings_privacy": "Nastavenia súkromia",
   "settings_privacySubtitle": "Ovládni, aké informácie sa zdieľajú",
   "settings_telemetryLocationMode": "Režim umiestnenia telemetrie",
@@ -2254,7 +2243,7 @@
   "appSettings_maxMessageRetries": "Maximálny počet pokusov o odoslanie správy",
   "appSettings_maxMessageRetriesSubtitle": "Počet opakovaných pokusov pred označením správy ako neúspešnej",
   "appSettings_ipfsImageLinks": "Konfigurácia poskytovateľa IPFS",
-  "appSettings_ipfsImageLinksSubtitle": "Nahrávanie obrázkov (alebo súborov) cez URL pomocou poskytovateľa IPFS a predvolenej brány na príjem",
+  "appSettings_ipfsImageLinksSubtitle": "Nahrávanie obrázkov (alebo súborov) ako URL cez poskytovateľa IPFS a predvolená brána na príjem",
   "appSettings_loadLinkImages": "Načítať obrázky z odkazov",
   "appSettings_loadLinkImagesSubtitle": "Zobrazovať obrázky z odkazov v správach. Načítaním obrázka sa vaša IP adresa zdieľa so stránkou, ktorá ho hostuje.",
   "appSettings_showLinkImagesByDefault": "Predvolene zobrazovať obrázky z odkazov vo všetkých chatoch",
@@ -2270,52 +2259,20 @@
   "appSettings_uploadIpfsApiKey": "API kľúč nahrávania",
   "appSettings_ipfsImageLinksDescription": "Verejná brána sťahuje obrázky vo formáte ipfs:. Brána nahrávania sa používa na vytváranie odkazov na zdieľanie nahraných obrázkov alebo súborov.",
   "path_routeWeight": "{weight}/{max}",
-  "settings_telemetryModeUpdated": "Režim telemetrie bol aktualizovaný",
-  "settings_multiAck": "Viaceré ACK",
-  "map_showOverlaps": "Prekrývanie opakovača kľúča",
-  "map_runTraceWithReturnPath": "Vráťte sa späť po tej istej ceste.",
-  "@radioStats_noiseFloor": {
+  "@path_routeWeight": {
     "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
+      "weight": {
+        "type": "String"
+      },
+      "max": {
         "type": "String"
       }
     }
   },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_stripNoise": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
+  "settings_telemetryModeUpdated": "Režim telemetrie bol aktualizovaný",
+  "settings_multiAck": "Viaceré ACK",
+  "map_showOverlaps": "Prekrývanie opakovača kľúča",
+  "map_runTraceWithReturnPath": "Vráťte sa späť po tej istej ceste.",
   "chat_sendCooldown": "Prosím, počkajte chvíľu, než zašlete znova.",
   "appSettings_jumpToOldestUnread": "Prejsť na najstaršiu neprečítanú",
   "appSettings_jumpToOldestUnreadSubtitle": "Pri otvorení chatu s neprečítanými správami prejsť na prvú neprečítanú namiesto poslednej.",
@@ -2330,22 +2287,57 @@
   "radioStats_firmwareTooOld": "Statistické údaje z rádia vyžadujú sprievodný softvér verzie v8 alebo novšej.",
   "radioStats_waiting": "Čakám na údaje…",
   "radioStats_noiseFloor": "Úroveň hluku: {noiseDbm} dBm",
-  "radioStats_lastRssi": "Posledný údaj RSSI: {rssiDbm} dBm",
-  "radioStats_lastSnr": "Posledná hodnota SNR: {snr} dB",
-  "radioStats_txAir": "Čas vysielania na TX (celkový): {seconds} s",
-  "radioStats_rxAir": "Čas RX (celkový): {seconds} s",
-  "radioStats_chartCaption": "Úroveň šumu (dBm) pre posledné vzorky.",
-  "radioStats_stripNoise": "Úroveň hluku: {noiseDbm} dBm",
-  "radioStats_stripWaiting": "Získavanie údajov o rádiu…",
-  "radioStats_settingsTile": "Štatistiky rádiových vysielaní",
-  "radioStats_settingsSubtitle": "Úroveň hluku, RSSI, SNR a časové rozloženie",
-  "@translation_downloadFailed": {
+  "@radioStats_noiseFloor": {
     "placeholders": {
-      "error": {
+      "noiseDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_lastRssi": "Posledný údaj RSSI: {rssiDbm} dBm",
+  "@radioStats_lastRssi": {
+    "placeholders": {
+      "rssiDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_lastSnr": "Posledná hodnota SNR: {snr} dB",
+  "@radioStats_lastSnr": {
+    "placeholders": {
+      "snr": {
         "type": "String"
       }
     }
   },
+  "radioStats_txAir": "Čas vysielania na TX (celkový): {seconds} s",
+  "@radioStats_txAir": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_rxAir": "Čas RX (celkový): {seconds} s",
+  "@radioStats_rxAir": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_chartCaption": "Úroveň šumu (dBm) pre posledné vzorky.",
+  "radioStats_stripNoise": "Úroveň hluku: {noiseDbm} dBm",
+  "@radioStats_stripNoise": {
+    "placeholders": {
+      "noiseDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_stripWaiting": "Získavanie údajov o rádiu…",
+  "radioStats_settingsTile": "Štatistiky rádiových vysielaní",
+  "radioStats_settingsSubtitle": "Úroveň hluku, RSSI, SNR a časové rozloženie",
   "translation_enableSubtitle": "Prekladajte prichádzajúce správy a umožnite ich preklad pred odoslaním.",
   "translation_enableTitle": "Aktivovať preklad",
   "translation_composerTitle": "Preložte pred odeslaním",
@@ -2369,21 +2361,21 @@
   "translation_modelDownloaded": "Model pre preklad bol stiahnutý.",
   "translation_downloadStopped": "Stiahnutie bolo prerušené.",
   "translation_downloadFailed": "Neúspešné stiahnutie: {error}",
-  "translation_enterUrlFirst": "Najprv zadajte URL pre konkrétny model.",
-  "@scanner_linuxPairingPinPrompt": {
+  "@translation_downloadFailed": {
     "placeholders": {
-      "deviceName": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "translation_enterUrlFirst": "Najprv zadajte URL pre konkrétny model.",
   "scanner_linuxPairingHidePin": "Skryť PIN",
   "scanner_linuxPairingShowPin": "Zobraziť PIN",
   "scanner_linuxPairingPinTitle": "PIN pre párovanie cez Bluetooth",
   "scanner_linuxPairingPinPrompt": "Zadajte PIN pre {deviceName} (ak neexistuje, nechajte prázdne).",
-  "@translation_translateTo": {
+  "@scanner_linuxPairingPinPrompt": {
     "placeholders": {
-      "language": {
+      "deviceName": {
         "type": "String"
       }
     }
@@ -2393,18 +2385,25 @@
   "translation_translateBeforeSending": "Preložte pred odeslaním",
   "translation_messageTranslation": "Preklad textu",
   "translation_translateTo": "Preložte do {language}",
+  "@translation_translateTo": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
   "translation_translationOptions": "Možnosti prekladania",
   "translation_systemLanguage": "Jazyk systému",
   "repeater_cliQuickClockSync": "Synchronizácia hodín",
   "repeater_cliQuickDiscovery": "Objaviť susedov",
+  "repeater_clockSyncAfterLogin": "Synchronizácia hodín po prihlásení",
   "@repeater_clockSyncAfterLogin": {
     "description": "Repeater setting: auto sync device clock after successful login"
   },
+  "repeater_clockSyncAfterLoginSubtitle": "Predvolené sleduje Opakovače a miestnosti v nastaveniach. Zapnuté a Vypnuté platia len pre tento opakovač.",
   "@repeater_clockSyncAfterLoginSubtitle": {
     "description": "Repeater setting subtitle: describes the clock sync after login behavior"
   },
-  "repeater_clockSyncAfterLogin": "Synchronizácia hodín po prihlásení",
-  "repeater_clockSyncAfterLoginSubtitle": "Predvolené sleduje Opakovače a miestnosti v nastaveniach. Zapnuté a Vypnuté platia len pre tento opakovač.",
   "chat_sendMessage": "Odoslať správu",
   "repeater_guest": "Informácie o opakovači",
   "room_guest": "Informácie o serveri",
@@ -2521,6 +2520,10 @@
   "channels_via": "via {path}",
   "chat_score": "Score",
   "map_sharedAt": "Zdieľané",
+  "losBlockedSpotsTitle": "Zablokované miesta",
+  "losBlockedSpotsHint": "Kliknite na zablokované miesto, aby ste ho zvýraznili na mape.",
+  "losSelectedObstructionTitle": "Vybraná prekážka",
+  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
   "@losBlockedSpotChip": {
     "placeholders": {
       "distance": {
@@ -2537,6 +2540,7 @@
       }
     }
   },
+  "losSelectedObstructionDetails": "Blocked by {obstruction} {heightUnit}, {distanceFromA} from A and {distanceFromB} from B ({distanceUnit}).",
   "@losSelectedObstructionDetails": {
     "placeholders": {
       "obstruction": {
@@ -2556,54 +2560,11 @@
       }
     }
   },
-  "losBlockedSpotsTitle": "Zablokované miesta",
-  "losBlockedSpotsHint": "Kliknite na zablokované miesto, aby ste ho zvýraznili na mape.",
-  "losSelectedObstructionTitle": "Vybraná prekážka",
-  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
-  "losSelectedObstructionDetails": "Blocked by {obstruction} {heightUnit}, {distanceFromA} from A and {distanceFromB} from B ({distanceUnit}).",
   "chat_markAsUnread": "Označenie ako neprečítané",
   "settings_companionDebugLogSubtitle": "Príkazy, odpovede a surové dáta pre protokoly BLE/TCP/USB",
   "settings_companionDebugLog": "Logovanie pre ladenie (sprievodný log)",
   "chat_newMessages": "Nové správy",
   "repeater_chanUtil": "Využitie kanálu",
-  "@routing_lastWorked": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "@routing_deliveryCounts": {
-    "placeholders": {
-      "successes": {
-        "type": "int"
-      },
-      "failures": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_hopCounter": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_invalidTokens": {
-    "placeholders": {
-      "tokens": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_communityShortId": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "messageStatus_sent": "Odoslané",
   "messageStatus_delivered": "Doručené",
   "messageStatus_pending": "Odoslanie",
@@ -2639,6 +2600,13 @@
   "routing_floodDelivery": "Doručenie cez flood",
   "pathEditor_title": "Vytvorenie cesty",
   "pathEditor_hopCounter": "{count} z 64 skokov",
+  "@pathEditor_hopCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_noHops": "Zatiaľ žiadne skoky. Kliknite na opakovače nižšie, aby ste ich pridali postupne, alebo uložte bez skokov, aby ste správu mohli poslať priamo.",
   "pathEditor_addHops": "Pridávajte skoky podľa zadaného poriadku.",
   "pathEditor_searchRepeaters": "Hľadať opakované",
@@ -2646,8 +2614,32 @@
   "pathEditor_hexLabel": "Prefiksy pre hexadecimálne čísla",
   "pathEditor_hexHelper": "{count} hexové čísla na každý krok, oddelené čiarkami",
   "routing_lastWorked": "fungovala {when}",
+  "@routing_lastWorked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "pathEditor_invalidTokens": "Neplatné: {tokens}",
+  "@pathEditor_invalidTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "routing_deliveryCounts": "{successes} doručených, {failures} neúspešných",
+  "@routing_deliveryCounts": {
+    "placeholders": {
+      "successes": {
+        "type": "int"
+      },
+      "failures": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_tooManyHops": "Maximálne 64 krokov",
   "pathEditor_usePath": "Použite túto cestu",
   "pathEditor_removeHop": "Odstráňte skok",
@@ -2656,63 +2648,15 @@
   "map_zoomOut": "Zmenť zamer zblízka",
   "map_centerMap": "Mapa centra",
   "channels_communityShortId": "ID: {id}...",
+  "@channels_communityShortId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "pathTrace_legendGpsConfirmed": "GPS potvrdilo",
   "pathTrace_legendInferred": "Odvodená poloha",
-  "@pathMap_hopOf": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_observedPaths": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_alternate": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_hopCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_gpsCount": {
-    "placeholders": {
-      "confirmed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_sharedNodeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_partialAnimation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "map_online": "Online",
   "scanner_bluetoothWebUnsupported": "Bluetooth nie je dostupný v tomto prehliadači ani na tomto zariadení. Pripojte sa cez USB.",
   "scanner_webNoAnswer": "Rádio neodpovedá. Uistite sa, že je zapnuté, v dosahu a nie je pripojené k inému zariadeniu. Ak bolo predtým spárované s týmto zariadením, odstráňte ho v systémových nastaveniach Bluetooth a skúste to znova.",
@@ -2739,14 +2683,59 @@
   "pathMap_animationOn": "Zobraziť animáciu paketu",
   "pathMap_animationOff": "Skryť animáciu paketu",
   "pathMap_hopOf": "Skok {current} z {total}",
+  "@pathMap_hopOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_observedPaths": "Pozorované cesty: {count}",
+  "@pathMap_observedPaths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_primary": "Primárna",
   "pathMap_alternate": "Alternatívny {index}",
+  "@pathMap_alternate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_hopCount": "{count, plural, =1{1 skok} few{{count} skoky} other{{count} skokov}}",
+  "@pathMap_hopCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_legendShared": "Spoločný segment",
   "pathMap_legendEstimated": "Odhadovaný segment",
   "pathMap_sharedNodeCount": "Používané {count} cestami",
+  "@pathMap_sharedNodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_partialAnimation": "{count, plural, =1{1 skok nemá polohu — zobrazená trasa je neúplná} few{{count} skoky nemajú polohu — zobrazená trasa je neúplná} other{{count} skokov nemá polohu — zobrazená trasa je neúplná}}",
+  "@pathMap_partialAnimation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_showAllPaths": "Zobraziť všetky",
   "pathMap_hidePath": "Skryť cestu",
   "pathMap_showPath": "Zobraziť trasu",
@@ -2756,130 +2745,13 @@
   "pathMap_followPacket": "Uzamknúť pohľad na paket",
   "pathMap_unfollowPacket": "Odomknúť pohľad od paketu",
   "pathMap_gpsCount": "{confirmed}/{total} GPS",
-  "@settings_deleteRegionConfirm": {
+  "@pathMap_gpsCount": {
     "placeholders": {
-      "region": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_regionSetTo": {
-    "placeholders": {
-      "region": {
-        "type": "String",
-        "example": "de-mitte"
-      }
-    }
-  },
-  "@chat_imagePickFailed": {
-    "description": "Shown when picking or reading a photo to send fails"
-  },
-  "@repeater_pubKeyPrefixHelper": {
-    "placeholders": {
-      "tries": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_packetsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_range": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_longSendBody": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sentConfirmation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_sendFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sendingProgress": {
-    "placeholders": {
-      "sent": {
+      "confirmed": {
         "type": "int"
       },
       "total": {
         "type": "int"
-      }
-    }
-  },
-  "@receivedImage_senderPrefix": {
-    "placeholders": {
-      "prefix": {
-        "type": "String"
-      }
-    }
-  },
-  "@receivedImage_incoming": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_incomplete": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_awaiting": {
-    "placeholders": {
-      "bytes": {
-        "type": "int"
-      },
-      "packets": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_secondsValue": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_minutesSecondsValue": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      },
-      "seconds": {
-        "type": "String"
       }
     }
   },
@@ -2895,6 +2767,13 @@
   "settings_regionDeleted": "Regionu zníteno",
   "settings_deleteRegion": "Vyniknúcia regionu",
   "settings_deleteRegionConfirm": "Odstraniť {region} z listy regionov?",
+  "@settings_deleteRegionConfirm": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "settings_infoFirmware": "Firmware",
   "repeater_pathHashModeOption0": "0 - 1 byt",
   "repeater_pathHashModeOption1": "1 - 2 bity",
@@ -2914,10 +2793,18 @@
   "appSettings_batteryFullReferenceClearTitle": "Vymazať referenčnú hodnotu plného nabitia",
   "appSettings_batteryFullReferenceClearConfirm": "Vymazať referenčnú hodnotu? Novú možno získať len hneď po plnom nabití.",
   "channels_regionSetTo": "Region: {region}",
+  "@channels_regionSetTo": {
+    "placeholders": {
+      "region": {
+        "type": "String",
+        "example": "de-mitte"
+      }
+    }
+  },
   "channels_regionNotSet": "Region: žiadné",
   "channels_regionSelect_Title": "Vyberte region",
   "channels_clearRegion": "Jasný údajný oblasť",
-  "chat_sendImageLora": "Odoslať obrázok cez MeshCore",
+  "chat_sendImageLora": "Odoslať obrázok v nízkom rozlíšení cez rádio",
   "chat_sendImageIpfs": "Odoslať obrázok alebo súbor cez IPFS",
   "chat_ipfsUploadFailed": "Nahrávanie do IPFS zlyhalo: {error}",
   "@chat_ipfsUploadFailed": {
@@ -2941,7 +2828,10 @@
   "@chat_ipfsLinkOverLimit": {
     "description": "Shown after an IPFS upload when the link plus the draft no longer fits the message size limit"
   },
-  "chat_imagePickFailed": "Nesmiela jsem otvoriť tento obrázok",
+  "chat_imagePickFailed": "Obrázok sa nepodarilo otvoriť",
+  "@chat_imagePickFailed": {
+    "description": "Shown when picking or reading a photo to send fails"
+  },
   "chat_receivedGif": "Odeslaný GIF",
   "repeater_keySettings": "Zmeniť kľúče identity",
   "repeater_keySettingsSubtitle": "Zmeniť pár verejného/súkromného kľúča",
@@ -2953,67 +2843,184 @@
   "repeater_pubKeyHelper": "Toto je verejný kľúč patriaci k vygenerovanému súkromnému kľúču. Nie je možné ho nastaviť priamo.",
   "repeater_pubKeyPrefix": "Požadovaný prefiks",
   "repeater_pubKeyPrefixHelper": "Nájsť verejný kľúč, ktorý začína týmito hexadecimálnymi číslicami. Očakávaný počet pokusov: {tries}.",
-  "imageMessages_enableTitle": "Zabezpečte zobrazi",
-  "imageMessages_enableSubtitle": "Odeslanie obrazov pre mšťanie. Potrebujete jednorazové stáhnutie modelu obrazov.",
-  "imageMessages_modelSectionTitle": "Model v kínajme",
-  "imageMessages_downloadModel": "Stáhnie",
-  "imageMessages_cancelDownload": "Zastavenie",
-  "imageMessages_removeModel": "Vyhniť model",
-  "imageMessages_modelReady": "Čiačný",
-  "imageMessages_modelNotPublished": "Nesprávne vypisáné — tento prechovka nie môže jej stáhnuť.",
-  "imageMessages_downloadFailed": "Model s obrázkom nemôžno sťažovať.",
-  "imageMessages_autoProcessTitle": "Automaticky prepojiť slučaje.",
-  "imageMessages_autoProcessSubtitle": "Rekonstruujte každý obraz tak, ako pridá. Používajete okolo 2 GB pamäti pre drugú hodinu; odložte rekonstrukciu tým kliknutím.",
-  "imageSend_title": "Vyslat obraz",
-  "imageSend_cropNote": "Zmeneno na 512 × 512 · vzorýst nie byl zachovan",
+  "@repeater_pubKeyPrefixHelper": {
+    "placeholders": {
+      "tries": {
+        "type": "int"
+      }
+    }
+  },
+  "imageMessages_enableTitle": "Povoliť obrázkové správy",
+  "imageMessages_enableSubtitle": "Posielajte obrázky cez mesh sieť. Vyžaduje jednorazové stiahnutie modelu obrázkov.",
+  "imageMessages_modelSectionTitle": "Model obrázkov",
+  "imageMessages_downloadModel": "Stiahnuť",
+  "imageMessages_cancelDownload": "Zrušiť",
+  "imageMessages_removeModel": "Odstrániť model",
+  "imageMessages_modelReady": "Pripravený",
+  "imageMessages_modelNotPublished": "Zatiaľ nezverejnený — táto verzia aplikácie ho nemôže stiahnuť.",
+  "imageMessages_downloadFailed": "Model obrázkov sa nepodarilo stiahnuť.",
+  "imageMessages_autoProcessTitle": "Spracovať obrázky automaticky",
+  "imageMessages_autoProcessSubtitle": "Zrekonštruovať každý obrázok hneď po prijatí. Zakaždým použije na sekundu asi 2 GB pamäte; ak necháte vypnuté, obrázok zrekonštruujete ťuknutím.",
+  "imageSend_title": "Odoslať obrázok",
+  "imageSend_cropNote": "Zmenená veľkosť na 512 × 512 · pomer strán nie je zachovaný",
   "imageSend_originalSize": "Originál",
-  "imageSend_onAirSize": "V prúce",
+  "imageSend_onAirSize": "Vo vysielaní",
   "imageSend_quality": "Kvalita",
-  "imageSend_qualityStandard": "Stándard",
+  "imageSend_qualityStandard": "Štandardná",
   "imageSend_qualityHigh": "Vysoká",
   "imageSend_packetsLabel": "Pakety",
-  "imageSend_airtimeLabel": "Čas na anteni",
-  "imageSend_sizeLabel": "Základ",
-  "imageSend_packetsCount": "{count} {count, plural, =1{paket} other{paketov}}",
+  "imageSend_airtimeLabel": "Čas vysielania",
+  "imageSend_sizeLabel": "Veľkosť dát",
+  "imageSend_packetsCount": "{count} {count, plural, =1{paket} few{pakety} other{paketov}}",
+  "@imageSend_packetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_range": "{min}–{max}",
+  "@imageSend_range": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_unknownValue": "—",
-  "imageSend_radioUnknownTitle": "Nastavenia radio nezná",
-  "imageSend_radioUnknownBody": "Zkonečte s určým prijemcem, aby sa mohlo výpočet času, ktorý je v prúbežu.",
-  "imageSend_longSendTitle": "Dlouhá transmisia",
-  "imageSend_longSendBody": "Tento dôvod udrží kanál priamo na {duration}.",
+  "imageSend_radioUnknownTitle": "Neznáme nastavenia rádia",
+  "imageSend_radioUnknownBody": "Pripojte sa k zariadeniu, aby sa dal vypočítať čas vysielania.",
+  "imageSend_longSendTitle": "Dlhé vysielanie",
+  "imageSend_longSendBody": "Toto obsadí kanál približne na {duration}.",
+  "@imageSend_longSendBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_floodNote": "Flood routing: každý opakovač v dosahu znova vysiela každý paket, takže kanál zostane obsadený dlhšie, než je uvedené.",
-  "imageSend_parityTitle": "Poučný paket pre očudenie",
-  "imageSend_paritySubtitle": "Jedný dodatný paket. Skúsené súhlasy nie sa uznávaú, takže to umožňuje prechovávaču opraviť obraz, pokiaľ sa jedný paket niebyl ztrácený.",
-  "imageSend_send": "Odeslať",
-  "imageSend_cancel": "Zastavenie",
-  "imageSend_encodeFailed": "Tento obráz nie byla byla schována.",
-  "imageSend_codecDownloading": "Model prehľadovania prebeža stále stále stále prechádza.",
-  "imageSend_codecUnavailable": "Zobrazenie nie je dostupný na tomto zariadení.",
-  "imageSend_codecDisabled": "Zobrazy s prešteľkami sú v nastavení vypnené.",
-  "imageSend_deviceUnsupported": "Tento radiok nie môže odeslať obrazové pakety. Podeďte správne určité zařízení s oprogramovaním spolupráce 13 alebo novším.",
-  "imageSend_directMessagesUnsupported": "Obrazy sa prechádzajú jako skupinové údaje, preto sa ich môžu odeslať len na kanál — nie v príbeh sa.",
-  "imageSend_tooLarge": "Tento obraz byl skodyrovany do viac paketov, ako umožňuje si sítka format.",
-  "imageSend_sentConfirmation": "Obrázok odoslaný ako {count} {count, plural, =1{paket} other{paketov}}.",
-  "imageSend_sendFailed": "Obraz nemôžlo odeslať: {error}",
-  "imageSend_sendingProgress": "Vysyťanie obrazu — pakét {sent} z {total}",
-  "receivedImage_senderPrefix": "Vęzlo {prefix}",
-  "receivedImage_incoming": "Otrzymané {received} z {total} pakotí",
-  "receivedImage_queued": "Čekanie na dekódovanie",
-  "receivedImage_tapToDecode": "Kliknite, aby dekódovať",
-  "receivedImage_decoding": "Rekonstrukcia… o čoľve 1 s",
-  "receivedImage_incomplete": "Obraz nieješťajný — {received} z {total} paciek príšlo",
-  "receivedImage_corrupt": "Obraz nemôžu byť prepojený",
-  "receivedImage_decoderMissing": "Otrzymaná slúba — dekódovanie slúby je vypadejce",
-  "receivedImage_evicted": "Obraz nemá uložený",
-  "receivedImage_retry": "Zkôr to opítajte",
-  "receivedImage_decodeAgain": "Zdeľte sa znovu",
-  "receivedImage_openSettings": "Založte",
-  "receivedImage_tapToProcess": "Ukliknite, aby sa príjomili",
-  "receivedImage_awaiting": "{bytes} bajtov · {packets} {packets, plural, =1{paket} other{paketov}}",
+  "imageSend_parityTitle": "Pridať paket na obnovu",
+  "imageSend_paritySubtitle": "Jeden paket navyše. Skupinové správy sa nepotvrdzujú, takže vďaka nemu môže príjemca obnoviť obrázok, ak sa stratí jeden paket.",
+  "imageSend_send": "Odoslať",
+  "imageSend_cancel": "Zrušiť",
+  "imageSend_encodeFailed": "Tento obrázok sa nepodarilo zakódovať.",
+  "imageSend_codecDownloading": "Model obrázkov sa ešte sťahuje.",
+  "imageSend_codecUnavailable": "Posielanie obrázkov nie je na tomto zariadení dostupné.",
+  "imageSend_codecDisabled": "Obrázkové správy sú v nastaveniach vypnuté.",
+  "imageSend_deviceUnsupported": "Toto rádio nedokáže posielať obrazové pakety. Pripojte zariadenie s firmvérom companion 13 alebo novším.",
+  "imageSend_directMessagesUnsupported": "Obrázky sa prenášajú ako skupinové dáta, preto ich možno poslať len do kanála — nie v priamej správe.",
+  "imageSend_tooLarge": "Po zakódovaní má tento obrázok viac paketov, ako umožňuje formát mesh siete.",
+  "imageSend_sentConfirmation": "Obrázok odoslaný ako {count} {count, plural, =1{paket} few{pakety} other{paketov}}.",
+  "@imageSend_sentConfirmation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "imageSend_sendFailed": "Obrázok sa nepodarilo odoslať: {error}",
+  "@imageSend_sendFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSend_sendingProgress": "Odosiela sa obrázok — paket {sent} z {total}",
+  "@imageSend_sendingProgress": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receivedImage_senderPrefix": "Uzol {prefix}",
+  "@receivedImage_senderPrefix": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "receivedImage_incoming": "{received} z {total} paketov",
+  "@receivedImage_incoming": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receivedImage_queued": "Čaká na dekódovanie",
+  "receivedImage_tapToDecode": "Ťuknutím dekódujete",
+  "receivedImage_decoding": "Rekonštruuje sa… asi 1 s",
+  "receivedImage_incomplete": "Neúplný obrázok — prišlo {received} z {total} paketov",
+  "@receivedImage_incomplete": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receivedImage_corrupt": "Obrázok sa nepodarilo zrekonštruovať",
+  "receivedImage_decoderMissing": "Prijatý obrázok — dekódovanie obrázkov je vypnuté",
+  "receivedImage_evicted": "Obrázok už nie je uložený",
+  "receivedImage_retry": "Skúsiť znova",
+  "receivedImage_decodeAgain": "Dekódovať znova",
+  "receivedImage_openSettings": "Nastaviť",
+  "receivedImage_tapToProcess": "Ťuknutím spracujete",
+  "receivedImage_awaiting": "{bytes} bajtov · {packets} {packets, plural, =1{paket} few{pakety} other{paketov}}",
+  "@receivedImage_awaiting": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      },
+      "packets": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_secondsValue": "{seconds} s",
+  "@imageSend_secondsValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_minutesSecondsValue": "{minutes} min {seconds} s",
+  "@imageSend_minutesSecondsValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "channels_noFreeSlots": "Všetky miesta pre kanály sú obsadené",
   "chat_longMessageRetryNote": "Nad 158 bajtov: odoslané najviac {count}-krát",
+  "@chat_longMessageRetryNote": {
+    "description": "Shown under the DM composer when the message is too long for the firmware's later retry attempts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reaction_report": "Emoji reakcie",
   "repeater_bridgeNote": "Dostupné len vo firmvéri zostavenom s mostom (RS232 alebo ESP-NOW).",
   "repeater_cliHelpGetFloodMaxAdvert": "Zobrazuje maximálny počet skokov pre flood inzeráty.",
@@ -3040,14 +3047,6 @@
   "urlImage_enable": "Povoliť obrázky z URL",
   "urlImage_possible": "Možný obrázok z URL; povoľte ho v Nastaveniach.",
   "urlImage_disabledInAppSettings": "Vypnuté v nastaveniach aplikácie",
-  "@chat_longMessageRetryNote": {
-    "description": "Shown under the DM composer when the message is too long for the firmware's later retry attempts",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "messageStatus_failedChannel": "Toto rádio nedokázalo odoslať túto správu.",
   "messageStatus_resending": "Zatiaľ nebolo počuť cez dostatok opakovačov. Odoslané {resends} z {maxResends} krát.",
   "@messageStatus_resending": {
@@ -3211,7 +3210,6 @@
   "settings_exportBookmarks": "Záložky",
   "settings_exportBookmarksSuccess": "Záložky boli exportované.",
   "settings_exportBookmarksNoBookmarks": "Nie sú žiadne záložky na export.",
-  "snrIndicator_nearByRepeatersDescription": "Opakovače, ktoré vaše rádio počulo priamo, najskôr tie naposledy počuté.",
   "snrIndicator_unknownRepeater": "Neznámy opakovač",
   "snrIndicator_unknownRepeaterHint": "Tento opakovač zatiaľ nie je vo vašich kontaktoch. Jeho názov, poloha a možnosti sa zobrazia, keď rádio prijme jeho inzerát.",
   "radioStats_sectionSignal": "Signál",
@@ -3234,7 +3232,7 @@
   "imageSend_versionsHint": "Každá verzia je zrekonštruovaná trochu inak. Vyberte tú, ktorá sa najviac podobá na vašu fotku.",
   "imageSend_versionLabel": "Verzia {number}",
   "imageSend_versionPackets": "{count, plural, =1{1 paket} few{{count} pakety} other{{count} paketov}}",
-  "imageSend_modelNotDownloaded": "Model obrazu ešte nie je stiahnutý. Stiahnite ho v Nastaveniach, aby ste mohli posielať obrázky.",
+  "imageSend_modelNotDownloaded": "Model obrázkov ešte nie je stiahnutý. Ak chcete posielať obrázky, stiahnite ho v Nastaveniach.",
   "receivedImage_save": "Uložiť obrázok",
   "receivedImage_shareCaption": "Zrekonštruované umelou inteligenciou z {bytes} bajtov; jemné detaily sú generované, nie prenášané.",
   "@receivedImage_shareCaption": {
@@ -3407,7 +3405,7 @@
   "appSettings_resetRoutingToDefault": "Obnoviť nastavenia smerovania na predvolené",
   "appSettings_resetRoutingToDefaultSubtitle": "Obnoviť nastavenia smerovania v tejto časti na predvolené hodnoty",
   "appSettings_routingResetToDefault": "Nastavenia smerovania obnovené na predvolené",
-  "appSettings_imageMessagesSection": "Obrazové správy",
+  "appSettings_imageMessagesSection": "Obrázkové správy",
   "appSettings_showApiKey": "Zobraziť API kľúč",
   "appSettings_hideApiKey": "Skryť API kľúč",
   "translation_defaultModelName": "Model",
@@ -3803,7 +3801,6 @@
   "manualTrace_errorMixedWidths": "Všetky hashe musia mať rovnakú dĺžku",
   "manualTrace_errorUnsupportedWidth": "Hashe musia mať 1, 2 alebo 3 bajty (2, 4 alebo 6 hexadecimálnych znakov)",
   "manualTrace_errorTooManyHops": "Cesta je príliš dlhá (maximum {max} bajtov)",
-  "manualTrace_errorTraceTooLong": "Príliš veľa skokov na sledovanie v jednej požiadavke. Odstráňte niektoré skoky alebo zvoľte „Podľa zadania“.",
   "@manualTrace_errorTooManyHops": {
     "placeholders": {
       "max": {
@@ -3811,6 +3808,7 @@
       }
     }
   },
+  "manualTrace_errorTraceTooLong": "Príliš veľa skokov na sledovanie v jednej požiadavke. Odstráňte niektoré skoky alebo zvoľte „Podľa zadania“.",
   "chatSearch_jumpFailed": "Túto správu sa v chate nepodarilo nájsť",
   "chat_clearSelection": "Zrušiť výber",
   "chat_deleteSelectedConfirm": "{count, plural, one{Odstrániť {count} správu z tohto zariadenia?} few{Odstrániť {count} správy z tohto zariadenia?} many{Odstrániť {count} správy z tohto zariadenia?} other{Odstrániť {count} správ z tohto zariadenia?}}",
@@ -4485,5 +4483,264 @@
   "channels_gameNoticesDefault": "Podľa nastavenia aplikácie",
   "chess_moveConfirmTitle": "Zahrať tento ťah?",
   "chess_moveConfirmBody": "Naozaj chcete zahrať {move}?",
-  "chess_moveConfirmPlay": "Zahrať ťah"
+  "chess_moveConfirmPlay": "Zahrať ťah",
+  "telemetryProfile_title": "Popisy telemetrie",
+  "telemetryProfile_activeLabel": "Popisy: {name}",
+  "telemetryProfile_firmware": "Firmware: {version}",
+  "telemetryProfile_firmwareUnknown": "Firmware ešte nebol načítaný. Načíta sa po prihlásení správcu.",
+  "telemetryProfile_automatic": "Automaticky",
+  "telemetryProfile_automaticMatched": "Zodpovedá tomuto firmvéru: {name}",
+  "telemetryProfile_automaticNoMatch": "Žiadny profil nezodpovedá tomuto firmvéru",
+  "telemetryProfile_none": "Žiadny",
+  "telemetryProfile_noneSubtitle": "Obyčajné popisy kanálov",
+  "telemetryProfile_empty": "Zatiaľ žiadne profily popisov: Otvoriť súbor alebo Prilepiť JSON",
+  "telemetryProfile_importFile": "Otvoriť súbor",
+  "telemetryProfile_importFailed": "Import zlyhal: {error}",
+  "telemetryProfile_exportFile": "Uložiť súbor",
+  "telemetryProfile_saved": "Uložené: {file}",
+  "telemetryProfile_saveFailed": "Uloženie zlyhalo: {error}",
+  "telemetryProfile_import": "Prilepiť JSON",
+  "telemetryProfile_importHint": "Prilepte profil popisov telemetrie (JSON)",
+  "telemetryProfile_imported": "Importované: {name}",
+  "telemetryProfile_export": "Kopírovať JSON",
+  "telemetryProfile_exported": "{name}: skopírované ako JSON",
+  "telemetryProfile_importedTag": "Importovaný",
+  "telemetryProfile_remove": "Odstrániť importovaný profil",
+  "telemetry_powerReportedDiffers": "{power} (senzor poslal {reported} W)",
+  "messageFilter_futureTimestamps": "Správy z budúcnosti",
+  "messageFilter_futureTimestampsSubtitle": "Odoslané s časom o viac ako 5 minút dopredu. Skryje aj ľudí, ktorých rádio má zlý čas.",
+  "messageFilter_reasonFutureTimestamp": "Odfiltrované: odoslané s časom v budúcnosti",
+  "repeater_regionsChildOf": "Podregión regiónu {parent}",
+  "repeater_regionsHasChildren": "má podregióny. Najprv ich odstráňte",
+  "repeater_regionsParent": "Nadradený región",
+  "repeater_regionsParentHelper": "Voliteľné. Zaradí nový región pod existujúci",
+  "repeaterInfo_basedOn": "Založené na MeshCore {version}",
+  "repeaterInfo_buildId": "Zostavenie {id}",
+  "companionCli_title": "CLI Companion",
+  "companionCli_noReply": "Neprišla žiadna odpoveď.",
+  "companionCli_requiresFirmware": "Vyžaduje firmware v1.18+ (kód verzie 14+)",
+  "settings_companionCliSubtitle": "Spúšťať príkazy na tomto rádiu",
+  "settings_contactsAndPrivacy": "Kontakty a súkromie",
+  "appSettings_chatTextSize": "Veľkosť textu v čete: {percent}%",
+  "appSettings_chatTextSizeSubtitle": "V čete môžete veľkosť meniť aj dvoma prstami",
+  "appSettings_chatTextSizeSample": "Takto budú vyzerať vaše správy.",
+  "appSettings_chatTextSizeReset": "Obnoviť predvolenú veľkosť",
+  "chat_messagePrivately": "Napísať súkromne",
+  "chat_senderNotHeard": "Od {name} zatiaľ neprišiel žiadny inzerát, preto sa mu nedá písať súkromne.",
+  "chat_addSenderTitle": "Pridať do kontaktov?",
+  "chat_addSenderToMessage": "{name} nie je vo vašich kontaktoch. Pridať a poslať súkromnú správu?",
+  "chat_pickSenderTitle": "Ktorý {name}?",
+  "chat_pickSenderSubtitle": "Toto meno používa viac uzlov",
+  "chat_contactsFullTitle": "Kontakty sú plné ({count}/{max})",
+  "chat_contactsFullSubtitle": "Vyberte kontakt, ktorý nahradí {name}",
+  "chat_contactsFullNoRoom": "Kontakty sú plné a všetky sú obľúbené. Najprv niektorý odstráňte.",
+  "chat_leastRecentlyActive": "najdlhšie neaktívny",
+  "chat_replaceContactTitle": "Nahradiť kontakt?",
+  "chat_replaceContactMessage": "Odstrániť {oldName} z kontaktov rádia a pridať {newName}? História četu s {oldName} zostane.",
+  "chat_replaceContactConfirm": "Nahradiť",
+  "shareChannel_title": "Zdieľať kanál",
+  "shareChannel_scanHint": "Naskenujte tento kód a pripojte sa ku kanálu",
+  "shareChannel_warning": "Ktokoľvek s týmto kódom môže v tomto kanáli čítať a písať. Zdieľajte ho len s ľuďmi, ktorým dôverujete.",
+  "shareChannel_copyLink": "Kopírovať odkaz",
+  "shareChannel_linkCopied": "Odkaz na kanál skopírovaný",
+  "shareChannel_shareFailed": "Kanál sa nepodarilo zdieľať",
+  "channelSender_options": "Možnosti pre {name}",
+  "scanner_noRadiosTitle": "Nenašli sa žiadne rádiá",
+  "scanner_checkRadioOn": "Je rádio zapnuté a blízko?",
+  "scanner_checkNotInUse": "Nie je už pripojené k inému telefónu alebo aplikácii? Najprv ho tam odpojte.",
+  "scanner_checkBluetoothAllowed": "Je Bluetooth zapnutý a má ho táto aplikácia povolený?",
+  "scanner_scanFailedTitle": "Vyhľadávanie zlyhalo",
+  "scanner_scanFailedMessage": "Vypnite a znova zapnite Bluetooth a potom ťuknite na Skenovať.",
+  "scanner_locationOffMessage": "Táto verzia Androidu potrebuje na vyhľadanie zariadení Bluetooth Polohu. Zapnite Polohu a potom ťuknite na Skenovať.",
+  "scanner_notAllowedTitle": "Táto aplikácia nemá povolený Bluetooth",
+  "scanner_notAllowedMessage": "Otvorte nastavenia zariadenia, povoľte tejto aplikácii Bluetooth a znova ťuknite na Skenovať.",
+  "scanner_notAllowedAndroidMessage": "Otvorte nastavenia Androidu, potom Aplikácie, túto aplikáciu a Povolenia. Povoľte Zariadenia v okolí (v Androide 11 alebo staršom povoľte Polohu) a znova ťuknite na Skenovať.",
+  "login_passwordRejected": "Heslo nebolo prijaté. Skontrolujte ho a skúste znova.",
+  "login_noAnswer": "Bez odpovede. Zariadenie môže byť vypnuté alebo mimo dosahu, alebo je heslo nesprávne: na nesprávne heslo často nepríde odpoveď. Skontrolujte heslo alebo tu zmeňte smerovanie a skúste znova.",
+  "login_notSent": "Prihlásenie sa nepodarilo odoslať. Skontrolujte, či je rádio stále pripojené, a skúste znova.",
+  "login_usingSavedPassword": "Prihlasovanie s uloženým heslom…",
+  "snrIndicator_about": "Táto ikona ukazuje, ako dobre vaše rádio počuje blízke opakovače. Viac čiarok znamená silnejší signál.",
+  "snrIndicator_noneHeard": "Vaše rádio zatiaľ priamo nepočulo žiadny opakovač. Keď ho počuje, zobrazí sa tu signál a ťuknutím naň uvidíte zoznam.",
+  "contacts_showOnMap": "Zobraziť na mape",
+  "contacts_myCode": "Môj kód",
+  "nav_chats": "Čety",
+  "chats_search": "Hľadať v četoch a správach",
+  "chats_filterPeople": "Ľudia",
+  "chats_noUnread": "Nič neprečítané",
+  "chats_noPeople": "Zatiaľ žiadne správy s ľuďmi",
+  "chats_noPeopleHint": "Vyberte kontakt, ktorému chcete napísať. Vaše konverzácie sa potom zobrazia tu.",
+  "chats_empty": "Zatiaľ žiadne čety",
+  "chats_emptyHint": "Ťuknite na + a niekomu napíšte alebo pridajte kanál. Vaše konverzácie sa zobrazia tu.",
+  "chats_new": "Nový čet alebo kanál",
+  "chats_messageContact": "Napísať kontaktu",
+  "chats_noContactsHint": "Najprv pridajte kontakt, potom mu môžete napísať.",
+  "chats_manageChannels": "Spravovať kanály",
+  "chats_pin": "Pripnúť navrch",
+  "chats_unpin": "Odopnúť",
+  "chats_pinned": "Pripnuté",
+  "chats_markAllReadConfirm": "Označiť všetky čety a kanály ako prečítané? Nedá sa to vrátiť späť.",
+  "chats_previewFrom": "{name}: {message}",
+  "chats_messages": "Správy",
+  "chats_nothingFound": "Nič sa nenašlo",
+  "chats_showAll": "Zobraziť všetko ({count})",
+  "chats_moreMatches": "Zobrazujú sa najnovšie správy: {count}. Zadajte viac textu a zúžte hľadanie.",
+  "radioStats_dotHint": "Bodka v hornej lište bliká, keď vaše rádio vysiela alebo prijíma.",
+  "pathTrace_notAvailableHint": "Niektorý uzol na trase môže byť mimo dosahu alebo vypnutý.",
+  "settingsSearch_hint": "Hľadať v nastaveniach",
+  "settingsSearch_noResults": "Žiadne zodpovedajúce nastavenia",
+  "settingsSearch_wordsNodeName": "moje meno, prezývka, nick, premenovať, zmeniť meno",
+  "settingsSearch_wordsRadio": "LoRa, frekvencia, dosah, predvoľba, pásmo",
+  "settingsSearch_wordsTxPower": "sila signálu, vysielanie, vysielač, dosah, slabý signál",
+  "settingsSearch_wordsLocation": "poloha, GPS, súradnice, kde som, pozícia",
+  "settingsSearch_wordsShareLocation": "zdieľať polohu, skryť polohu, pozícia, sledovanie, súkromie",
+  "settingsSearch_wordsTelemetry": "senzory, teplota, batéria, merania, vlhkosť",
+  "settingsSearch_wordsAutoAdd": "pridávať ľudí, nové kontakty, priatelia, samo, ukladať ľudí",
+  "settingsSearch_wordsTheme": "tmavý režim, nočný režim, svetlý režim, vzhľad, čierne pozadie",
+  "settingsSearch_wordsColorTheme": "farby, farba, štýl, pozadie, vzhľad",
+  "settingsSearch_wordsTextSize": "písmo, väčší text, veľké písmená, priblíženie, zoom",
+  "settingsSearch_wordsLanguage": "zmeniť jazyk, slovenčina, angličtina, reč",
+  "settingsSearch_wordsNotifications": "notifikácie, zvuky, stlmiť, ticho, oznámenia",
+  "settingsSearch_wordsImages": "obrázky, fotky, fotografie, fotoaparát, kamera",
+  "settingsSearch_wordsBattery": "percentá batérie, zlá úroveň batérie, nabitie, akumulátor, článok",
+  "settingsSearch_wordsUnits": "kilometre, míle, vzdialenosť, metre, stopy",
+  "settingsSearch_wordsOfflineMap": "stiahnuť mapu, uložiť mapu, bez internetu, mapa bez signálu",
+  "settingsSearch_wordsMapType": "satelit, štýl mapy, typ mapy, topografická, letecká",
+  "settingsSearch_wordsFilter": "spam, blokovať, skryť správy, nevyžiadané, stlmiť slová",
+  "settingsSearch_wordsTranslation": "preložiť správy, cudzí jazyk, prekladač, angličtina",
+  "settingsSearch_wordsBackup": "uložiť dáta, prenos, nový telefón, import, export",
+  "settingsSearch_wordsReboot": "reštart, reset, zamrznuté, nereaguje, reštartovanie",
+  "settingsSearch_wordsDelete": "vymazať, zmazať, vyčistiť, reset, mazanie",
+  "settingsSearch_wordsClock": "hodiny, zlý čas, dátum, nastaviť čas",
+  "settingsSearch_wordsLogs": "nahlásiť problém, riešenie problémov, diagnostika, chyby, logy",
+  "settingsSearch_wordsAbout": "verzia, licencie, pomoc, informácie",
+  "radioStats_noRepeaters": "Žiadne za posledných 30 minút",
+  "radioStats_packetCount": "{count, plural, =1{1 paket} few{{count} pakety} many{{count} paketu} other{{count} paketov}}",
+  "repeatersHeard_title": "Počuté opakovače",
+  "repeatersHeard_info": "Opakovače, ktoré rádio počulo za posledných 30 minút (inzeráty, flood pakety a odpovede na skenovanie)",
+  "repeatersHeard_listTitle": "Opakovače ({count})",
+  "repeatersHeard_sortButton": "Triediť: {order}",
+  "repeatersHeard_countOfTotal": "{count} z {total}",
+  "repeatersHeard_countOfTotalLabel": "{total, plural, =1{{count} z 1 paketu} few{{count} z {total} paketov} many{{count} z {total} paketu} other{{count} z {total} paketov}}",
+  "repeatersHeard_twoNames": "{first} alebo {second}",
+  "repeatersHeard_moreNames": "{count, plural, one{{first} alebo {count} ďalší} few{{first} alebo {count} ďalšie} many{{first} alebo {count} ďalších} other{{first} alebo {count} ďalších}}",
+  "repeatersHeard_chooserTitle": "Ktorý z nich?",
+  "repeatersHeard_chooserInfo": "Tieto kontakty majú rovnaké ID {id}, takže aplikácia nevie určiť, ktorý z nich rádio počulo",
+  "repeatersHeard_identifyTitle": "Identifikovať opakovače",
+  "repeatersHeard_identifyDescription": "Požiada opakovače v dosahu, aby sa identifikovali, takže sa zobrazia aj tiché a zdieľané ID sa dajú pomenovať",
+  "repeatersHeard_identifySend": "Odoslať požiadavku",
+  "repeatersHeard_identifySent": "Požiadavka odoslaná. Odpovede môžu prísť až o niekoľko sekúnd.",
+  "repeatersHeard_sortPackets": "Pakety",
+  "repeatersHeard_sortLastHeard": "Naposledy počutý",
+  "repeatersHeard_shareBelow": "<{percent}",
+  "packetsHeard_title": "Počuté pakety",
+  "packetsHeard_description": "Najnovšie hore. Aplikácia uchováva posledných {count}",
+  "packetsHeard_empty": "Tu sa zobrazia pakety, ktoré rádio počuje",
+  "packetsHeard_noMatches": "Filtru nezodpovedajú žiadne pakety",
+  "packetsHeard_newPackets": "{count, plural, =1{1 nový} few{{count} nové} many{{count} nového} other{{count} nových}}",
+  "packetsHeard_showNewPackets": "{count, plural, =1{Zobraziť 1 nový paket} few{Zobraziť {count} nové pakety} many{Zobraziť {count} nového paketu} other{Zobraziť {count} nových paketov}}",
+  "packetsHeard_packets": "Pakety",
+  "packetsHeard_listTitle": "Pakety ({count})",
+  "packetsHeard_listTitleFiltered": "Pakety ({shown} z {total})",
+  "packetsHeard_inMinutes": "za {minutes} min",
+  "packetsHeard_inDuration": "za {duration}",
+  "packetsHeard_duplicates": "Duplikáty",
+  "packetsHeard_duplicateShare": "{percent} % z {total}",
+  "packetsHeard_duplicatesHint": "Zobraziť len pakety počuté viackrát",
+  "packetsHeard_averageHops": "Priem. skoky",
+  "packetsHeard_maxHops": "max. {count}",
+  "packetsHeard_perMinute": "Za minútu",
+  "packetsHeard_average": "priem.",
+  "packetsHeard_types": "Typy",
+  "packetsHeard_tapToFilter": "Klepnutím filtrujte",
+  "packetsHeard_typeCode": "{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}",
+  "packetsHeard_typeCodeOther": "T{number}",
+  "packetsHeard_clearFilter": "Zrušiť filter",
+  "packetsHeard_typeAdvert": "Inzerát",
+  "packetsHeard_typeChannelMessage": "Správa v kanáli",
+  "packetsHeard_typeChannelData": "Dáta kanála",
+  "packetsHeard_typeDirectMessage": "Priama správa",
+  "packetsHeard_typeAck": "ACK",
+  "packetsHeard_typePath": "Cesta",
+  "packetsHeard_typeTrace": "Sledovanie",
+  "packetsHeard_typeRequest": "Požiadavka",
+  "packetsHeard_typeResponse": "Odpoveď",
+  "packetsHeard_typeAnonRequest": "Anonymná požiadavka",
+  "packetsHeard_typeControl": "Riadenie",
+  "packetsHeard_typeMultipart": "Viacdielny",
+  "packetsHeard_typeRaw": "Surové dáta",
+  "packetsHeard_typeOther": "Typ {number}",
+  "packetsHeard_typeUnreadable": "Nečitateľný",
+  "packetsHeard_db": "{value}dB",
+  "packetsHeard_dbm": "{value}dBm",
+  "packetsHeard_byteCount": "{count}B",
+  "packetsHeard_ms": "{ms}ms",
+  "packetsHeard_seconds": "{seconds}s",
+  "packetsHeard_snrLabel": "SNR {value} dB",
+  "packetsHeard_rssiLabel": "RSSI {value} dBm",
+  "packetsHeard_copyMark": "{number}/{total}",
+  "packetsHeard_heardOf": "Počuté {number} z {total}",
+  "packetsHeard_duplicateNumber": "Duplikát {number}",
+  "packetsHeard_copyNumber": "#{number}",
+  "packetsHeard_after": "+{time}",
+  "packetsHeard_via": "cez",
+  "packetsHeard_moreHops": "ešte {count}",
+  "packetsHeard_markYours": "Váš",
+  "packetsHeard_markYourScan": "Váš sken",
+  "packetsHeard_markNew": "Nový",
+  "packetsHeard_markBadSignature": "Chybný podpis",
+  "packetsHeard_otherChannel": "Iný kanál",
+  "packetsHeard_channelHash": "Kanál {hash}",
+  "packetsHeard_encrypted": "šifrované",
+  "packetsHeard_picturePart": "Obrázok od {sender} · časť {part} z {total}",
+  "packetsHeard_pictureRepairPart": "Obrázok od {sender} · opravná časť",
+  "packetsHeard_picture": "Obrázok",
+  "packetsHeard_dataType": "Typ dát {type}",
+  "packetsHeard_confirmsYours": "Potvrdzuje vašu správu",
+  "packetsHeard_moreParts": "{count} {count, plural, =1{ďalšia časť} few{ďalšie časti} many{ďalšej časti} other{ďalších častí}}",
+  "packetsHeard_traceProgress": "{done} z {total} {total, plural, =1{skoku} few{skokov} many{skoku} other{skokov}}",
+  "packetsHeard_traceDone": "hotovo",
+  "packetsHeard_discoverRequest": "Požiadavka na objavenie",
+  "packetsHeard_discoverAnswer": "Odpoveď na objavenie",
+  "packetsHeard_tag": "tag {tag}",
+  "packetsHeard_heardYouAt": "počul vás s {snr}",
+  "packetsHeard_time": "Čas",
+  "packetsHeard_path": "Cesta",
+  "packetsHeard_pathZeroHop": "Počuté priamo od odosielateľa",
+  "packetsHeard_route": "Trasa",
+  "packetsHeard_hopsToGo": "ešte {count} {count, plural, =1{skok} few{skoky} many{skoku} other{skokov}}",
+  "packetsHeard_regionNamed": "región {name}",
+  "packetsHeard_regionUnknown": "Neznámy región",
+  "packetsHeard_regionNowhere": "Neposiela sa ďalej",
+  "packetsHeard_allRegions": "všetky regióny",
+  "packetsHeard_signal": "Signál",
+  "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_firstHeard": "Prvýkrát počuté",
+  "packetsHeard_sentAt": "Odoslané",
+  "packetsHeard_compression": "Kompresia",
+  "packetsHeard_smaz": "SMAZ",
+  "packetsHeard_hash": "Hash",
+  "packetsHeard_key": "Kľúč",
+  "packetsHeard_name": "Názov",
+  "packetsHeard_location": "Poloha",
+  "packetsHeard_locationNotShared": "Nezdieľaná",
+  "packetsHeard_signedAt": "Podpísané",
+  "packetsHeard_snrPerHop": "SNR na skok",
+  "packetsHeard_bytes": "Bajty",
+  "packetsHeard_sizeBytes": "{count} {count, plural, =1{bajt} few{bajty} many{bajtu} other{bajtov}}",
+  "packetsHeard_airtimeMs": "asi {ms} ms v éteri",
+  "packetsHeard_airtimeSeconds": "asi {seconds} s v éteri",
+  "packetsHeard_field": "{field, select, header{Hlavička} transportCodes{Transportné kódy} pathLength{Dĺžka cesty} path{Cesta} snrs{SNR} destination{Cieľ} source{Zdroj} senderKey{Kľúč odosielateľa} mac{MAC} encrypted{Šifrované} channelHash{Hash kanála} publicKey{Verejný kľúč} timestamp{Časová pečiatka} signature{Podpis} flags{Príznaky} location{Poloha} features{Funkcie} name{Názov} ackCode{Kód ACK} multipart{Časti} tag{Tag} authCode{Overovací kód} traceFlags{Príznaky} traceRoute{Trasa} controlType{Podtyp} typeFilter{Filter typov} since{Od} snr{SNR} key{Kľúč} other{Dáta}}",
+  "packetsHeard_routeType": "{route, select, transportFlood{Transportný flood} flood{Flood} direct{Priama} other{Transportná priama}}",
+  "packetsHeard_headerValue": "{route} · {type} · v{version}",
+  "packetsHeard_pathLengthValue": "{count} x {width} {width, plural, =1{bajt} few{bajty} many{bajtu} other{bajtov}}",
+  "packetsHeard_idBytes": "{width}-bajtové ID",
+  "packetsHeard_decrypted": "dešifrované",
+  "packetsHeard_signatureValid": "Zodpovedá kľúču",
+  "packetsHeard_sinceAny": "Kedykoľvek",
+  "packetsHeard_copyAll": "Kopírovať všetko",
+  "packetsHeard_copyValue": "Kopírovať: {name}",
+  "packetsHeard_valueCopied": "Skopírované: {name}",
+  "packetsHeard_bytesCopied": "Bajty paketu skopírované",
+  "packetsHeard_openContact": "Otvoriť kontakt",
+  "packetsHeard_viewPath": "Zobraziť cestu"
 }

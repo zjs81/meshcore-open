@@ -2390,17 +2390,6 @@ class AppLocalizationsJa extends AppLocalizations {
       'このメッセージの時刻は未来です。送信者の時計がずれている可能性があります。届いた順に表示しています。';
 
   @override
-  String chat_byteCountPackets(int used, int max, int packets) {
-    String _temp0 = intl.Intl.pluralLogic(
-      packets,
-      locale: localeName,
-      other: '$packets packets',
-      one: '1 packet',
-    );
-    return '$used / $max · $_temp0';
-  }
-
-  @override
   String chat_messageTooLong(int maxBytes) {
     return 'メッセージが長すぎます（$maxBytes バイトを超えています）';
   }
@@ -2533,7 +2522,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chat_cancelReply => '返信を取り消す';
 
   @override
-  String get chat_sendImageLora => 'MeshCore経由で画像を送信';
+  String get chat_sendImageLora => '無線で低解像度画像を送信';
 
   @override
   String get chat_sendImageIpfs => 'IPFSで画像またはファイルを送信';
@@ -4718,94 +4707,93 @@ class AppLocalizationsJa extends AppLocalizations {
   String get telemetry_noData => 'テレメトリデータは利用できません。';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'テレメトリーのラベル';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return 'ラベル: $name';
   }
 
   @override
   String telemetryProfile_firmware(String version) {
-    return 'Firmware: $version';
+    return 'ファームウェア: $version';
   }
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'ファームウェアはまだ読み取られていません。管理者ログイン後に読み取ります。';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => '自動';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'このファームウェアに一致: $name';
   }
 
   @override
-  String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+  String get telemetryProfile_automaticNoMatch => 'このファームウェアに一致するプロファイルはありません';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'なし';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => '通常のチャンネルラベル';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'ラベルのプロファイルはまだありません。ファイルを開くか JSON を貼り付けてください';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'ファイルを開く';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return '読み込めませんでした: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'ファイルを保存';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return '$file を保存しました';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return '保存できませんでした: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'JSON を貼り付け';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'テレメトリーのラベルプロファイル (JSON) を貼り付けてください';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return '$name を読み込みました';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'JSON をコピー';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name を JSON としてコピーしました';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => '読み込み済み';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => '読み込んだプロファイルを削除';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power（センサーの送信値 $reported W）';
   }
 
   @override
@@ -5843,14 +5831,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'meshcore-open GPX形式の地図データのエクスポート';
 
   @override
-  String get snrIndicator_nearByRepeaters => '近くのリピータ';
-
-  @override
   String get snrIndicator_lastSeen => '最後に確認された場所';
-
-  @override
-  String get snrIndicator_nearByRepeatersDescription =>
-      'ラジオが直接受信したリピータ（最近受信した順）';
 
   @override
   String get snrIndicator_unknownRepeater => '不明なリピータ';
@@ -6089,7 +6070,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get imageMessages_enableSubtitle =>
-      'メッシュ経由で画像を送信してください。画像モデルを一度限りのダウンロードが必要です。';
+      'メッシュ経由で画像を送信します。画像モデルを一度だけダウンロードする必要があります。';
 
   @override
   String get imageMessages_modelSectionTitle => '画像モデル';
@@ -6118,7 +6099,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get imageMessages_autoProcessSubtitle =>
-      '画像が届き次第、すぐに再構築してください。1回あたり約2GBのメモリを使用します。タップで再構築を解除できます。';
+      '画像が届き次第すぐに復元します。毎回1秒ほど約2GBのメモリを使います。オフにすると、タップしたときに復元します。';
 
   @override
   String get translation_enableTitle => '翻訳機能を有効にする';
@@ -6402,7 +6383,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageSend_title => '画像を送信';
 
   @override
-  String get imageSend_cropNote => '512 × 512にリサイズされました。アスペクト比は保持されませんでした。';
+  String get imageSend_cropNote => '512 × 512にリサイズ · 縦横比は保持されません';
 
   @override
   String imageSend_lossyNote(int bytes) {
@@ -6476,7 +6457,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageSend_originalSize => 'オリジナル';
 
   @override
-  String get imageSend_onAirSize => '放送中';
+  String get imageSend_onAirSize => '送信サイズ';
 
   @override
   String get imageSend_quality => '品質';
@@ -6485,13 +6466,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageSend_qualityStandard => '標準';
 
   @override
-  String get imageSend_qualityHigh => 'ハイ';
+  String get imageSend_qualityHigh => '高';
 
   @override
   String get imageSend_packetsLabel => 'パケット';
 
   @override
-  String get imageSend_airtimeLabel => '放送時間';
+  String get imageSend_airtimeLabel => '送信時間';
 
   @override
   String get imageSend_sizeLabel => 'ペイロード';
@@ -6519,29 +6500,29 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageSend_radioUnknownTitle => 'ラジオの設定が不明です';
 
   @override
-  String get imageSend_radioUnknownBody => '放送時間の計算ができるように、デバイスに接続してください。';
+  String get imageSend_radioUnknownBody => '送信時間を計算できるように、デバイスに接続してください。';
 
   @override
-  String get imageSend_longSendTitle => '長距離伝送';
+  String get imageSend_longSendTitle => '長時間の送信';
 
   @override
   String imageSend_longSendBody(String duration) {
-    return 'このチャンネルは約 $duration 間保持されます。';
+    return '約$durationの間、チャンネルを占有します。';
   }
 
   @override
   String get imageSend_floodNote =>
-      'フラッドルーティング：範囲内の各リピーターが各パケットを再送信するため、チャネルはこれよりも長く占有されたままになります。';
+      'フラッドルーティング：範囲内のすべてのリピータが各パケットを再送信するため、チャンネルはこれより長く使用中になります。';
 
   @override
-  String get imageSend_parityTitle => '回復パケット';
+  String get imageSend_parityTitle => '復元パケットを追加';
 
   @override
   String get imageSend_paritySubtitle =>
-      '追加のパケットが1つあります。グループメッセージは確認されないため、1つのパケットが失われても受信者が画像を再構築できます。';
+      'パケットを1つ追加します。グループメッセージは受信確認がないため、パケットが1つ失われても受信側で画像を復元できます。';
 
   @override
-  String get imageSend_send => '送る';
+  String get imageSend_send => '送信';
 
   @override
   String get imageSend_cancel => 'キャンセル';
@@ -6564,7 +6545,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get imageSend_directMessagesUnsupported =>
-      '画像はグループデータとして送信されるため、ダイレクトメッセージではなくチャンネルに送ることができます。';
+      '画像はグループデータとして送られるため、ダイレクトメッセージではなく、チャンネルにのみ送信できます。';
 
   @override
   String get imageSend_tooLarge => 'その画像は、メッシュ形式が許容するよりも多くのパケットにエンコードされています。';
@@ -6587,7 +6568,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String imageSend_sendingProgress(int sent, int total) {
-    return '画像送信 — パケット $sent 件、合計 $total 件';
+    return '画像を送信中 — パケット $sent/$total';
   }
 
   @override
@@ -6601,13 +6582,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_queued => '復号を待っている';
+  String get receivedImage_queued => 'デコード待ち';
 
   @override
-  String get receivedImage_tapToDecode => 'デコードするにはタップしてください。';
+  String get receivedImage_tapToDecode => 'タップしてデコード';
 
   @override
-  String get receivedImage_decoding => '再構築… 約1秒';
+  String get receivedImage_decoding => '復元中… 約1秒';
 
   @override
   String receivedImage_incomplete(int received, int total) {
@@ -6615,19 +6596,19 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_corrupt => '画像を再構成することはできませんでした';
+  String get receivedImage_corrupt => '画像を復元できませんでした';
 
   @override
-  String get receivedImage_decoderMissing => '画像を受信しました — 画像のデコードが失敗しました';
+  String get receivedImage_decoderMissing => '画像を受信しました — 画像のデコードはオフです';
 
   @override
   String get receivedImage_evicted => '画像はもう保存されていません';
 
   @override
-  String get receivedImage_retry => 'もう一度試してください';
+  String get receivedImage_retry => '再試行';
 
   @override
-  String get receivedImage_decodeAgain => 'もう一度デコードしてください';
+  String get receivedImage_decodeAgain => '再デコード';
 
   @override
   String get receivedImage_openSettings => '設定する';
@@ -6644,17 +6625,17 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_syntheticBadge => 'AI再構築';
+  String get receivedImage_syntheticBadge => 'AIで復元';
 
   @override
   String get receivedImage_packetInfo => 'パケット情報';
 
   @override
-  String get receivedImage_parityRecovered => '1 つのパケットを回復パケットから再構築しました。';
+  String get receivedImage_parityRecovered => '復元パケットからパケットを1つ復元しました。';
 
   @override
   String receivedImage_decodeTime(int ms) {
-    return '$ms ミリ秒で再構築';
+    return '$ms ミリ秒で復元';
   }
 
   @override
@@ -7603,11 +7584,11 @@ class AppLocalizationsJa extends AppLocalizations {
       '同じ文字の長い連続（例：「aaaaaaaaaaaaaaaaaaaa」）';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => '未来の日時のメッセージ';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      '5分以上先の時刻で送られたものです。無線機の時計がずれている人も非表示になります。';
 
   @override
   String get messageFilter_learning => 'スパム報告から学習';
@@ -7690,8 +7671,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'フィルター: 複数の送信者から同じメッセージ';
 
   @override
-  String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+  String get messageFilter_reasonFutureTimestamp => '非表示: 未来の時刻で送信されました';
 
   @override
   String get messageFilter_reasonLearned => 'フィルター: スパムにしたメッセージに似ています';
@@ -8394,7 +8374,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return '$parent の下位リージョン';
   }
 
   @override
@@ -8422,8 +8402,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => 'フラッディングを拒否';
 
   @override
-  String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+  String get repeater_regionsHasChildren => '下位リージョンがあります。先にそれらを削除してください';
 
   @override
   String get repeater_regionsHome => 'ホーム地域';
@@ -8440,11 +8419,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get repeater_regionsLoadHint => '更新をタップして、リピータから地域を読み込みます';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => '親リージョン';
 
   @override
-  String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+  String get repeater_regionsParentHelper => '省略可。新しいリージョンを既存のリージョンの下に置きます';
 
   @override
   String get repeater_regionsRefresh => '地域を更新';
@@ -8799,12 +8777,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'MeshCore $version がベース';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return 'ビルド $id';
   }
 
   @override
@@ -8985,7 +8963,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get mcoimg_airtime => '放送時間';
+  String get mcoimg_airtime => '送信時間';
 
   @override
   String get mcoimg_airtimeUnknown => '不明';
@@ -9059,7 +9037,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get mcoimg_airtimeOnePacket => '推定放送時間（1パケット、この無線機）';
+  String get mcoimg_airtimeOnePacket => '推定送信時間（1パケット、この無線機）';
 
   @override
   String get mcoimg_encoding => 'エンコード中…';
@@ -9588,16 +9566,973 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chess_moveConfirmPlay => '指す';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'コンパニオン CLI';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => '応答がありません。';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'ファームウェア v1.18+ (ver code 14+) が必要です';
 
   @override
-  String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+  String get settings_companionCliSubtitle => 'このコンパニオン無線機でコマンドを実行します';
+
+  @override
+  String get settings_contactsAndPrivacy => '連絡先とプライバシー';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'チャットの文字サイズ: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle => 'チャット画面で2本指でピンチしても変えられます';
+
+  @override
+  String get appSettings_chatTextSizeSample => 'メッセージはこのように表示されます。';
+
+  @override
+  String get appSettings_chatTextSizeReset => '標準のサイズに戻す';
+
+  @override
+  String get chat_messagePrivately => '個別にメッセージ';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return '$name のアドバートをまだ受信していないため、個別メッセージを送れません。';
+  }
+
+  @override
+  String get chat_addSenderTitle => '連絡先に追加しますか？';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name は連絡先にありません。追加して個別メッセージを送りますか？';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'どの $name ですか？';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => 'この名前のノードが複数あります';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return '連絡先がいっぱいです ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return '$name と入れ替える連絡先を選んでください';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom => '連絡先がいっぱいで、すべてお気に入りです。先にどれかを削除してください。';
+
+  @override
+  String get chat_leastRecentlyActive => '最も長く使われていない';
+
+  @override
+  String get chat_replaceContactTitle => '連絡先を入れ替えますか？';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return '無線機の連絡先から $oldName を削除して $newName を追加しますか？$oldName とのチャット履歴は残ります。';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => '入れ替える';
+
+  @override
+  String get shareChannel_title => 'チャンネルを共有';
+
+  @override
+  String get shareChannel_scanHint => 'このコードをスキャンしてチャンネルに参加';
+
+  @override
+  String get shareChannel_warning =>
+      'このコードを持つ人は誰でもこのチャンネルを読み書きできます。信頼できる人にだけ共有してください。';
+
+  @override
+  String get shareChannel_copyLink => 'リンクをコピー';
+
+  @override
+  String get shareChannel_linkCopied => 'チャンネルのリンクをコピーしました';
+
+  @override
+  String get shareChannel_shareFailed => 'チャンネルを共有できませんでした';
+
+  @override
+  String channelSender_options(String name) {
+    return '$name の操作';
+  }
+
+  @override
+  String get scanner_noRadiosTitle => '無線機が見つかりません';
+
+  @override
+  String get scanner_checkRadioOn => '無線機の電源は入っていて、近くにありますか？';
+
+  @override
+  String get scanner_checkNotInUse => '別の電話やアプリに接続されていませんか？先にそちらで切断してください。';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Bluetooth はオンで、このアプリの使用は許可されていますか？';
+
+  @override
+  String get scanner_scanFailedTitle => 'スキャンできませんでした';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Bluetooth をいったんオフにしてからオンにし、「スキャン」をタップしてください。';
+
+  @override
+  String get scanner_locationOffMessage =>
+      'このバージョンの Android では、Bluetooth デバイスを見つけるために位置情報が必要です。位置情報をオンにしてから、「スキャン」をタップしてください。';
+
+  @override
+  String get scanner_notAllowedTitle => 'このアプリは Bluetooth の使用を許可されていません';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      '端末の設定を開き、このアプリに Bluetooth を許可してから、もう一度「スキャン」をタップしてください。';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Android の設定を開き、「アプリ」→このアプリ→「権限」の順に進みます。「付近のデバイス」を許可し（Android 11 以前は「位置情報」を許可）、もう一度「スキャン」をタップしてください。';
+
+  @override
+  String get login_passwordRejected => 'パスワードが受け付けられませんでした。確認してもう一度お試しください。';
+
+  @override
+  String get login_noAnswer =>
+      '応答がありません。電源が切れているか圏外、またはパスワードが違う可能性があります（違うと応答がないことがよくあります）。パスワードを確認するか、ここで経路設定を変えてもう一度お試しください。';
+
+  @override
+  String get login_notSent => 'ログインを送信できませんでした。無線機が接続されたままか確認して、もう一度お試しください。';
+
+  @override
+  String get login_usingSavedPassword => '保存したパスワードでログインしています…';
+
+  @override
+  String get snrIndicator_about =>
+      'このアイコンは、無線機が近くのリピータをどれだけよく受信できるかを示します。バーが多いほど信号が強いです。';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      '無線機はまだリピータを直接受信していません。受信すると、ここに信号が表示され、タップして一覧を見られます。';
+
+  @override
+  String get contacts_showOnMap => '地図で表示';
+
+  @override
+  String get contacts_myCode => '自分のコード';
+
+  @override
+  String get nav_chats => 'チャット';
+
+  @override
+  String get chats_search => 'チャットとメッセージを検索';
+
+  @override
+  String get chats_filterPeople => '個人';
+
+  @override
+  String get chats_noUnread => '未読はありません';
+
+  @override
+  String get chats_noPeople => '個人とのメッセージはまだありません';
+
+  @override
+  String get chats_noPeopleHint => '連絡先を選んでメッセージを送ってください。会話はここに表示されます。';
+
+  @override
+  String get chats_empty => 'チャットはまだありません';
+
+  @override
+  String get chats_emptyHint =>
+      '「+」をタップしてメッセージを送るか、チャンネルを追加してください。会話はここに表示されます。';
+
+  @override
+  String get chats_new => '新しいチャット・チャンネル';
+
+  @override
+  String get chats_messageContact => '連絡先にメッセージ';
+
+  @override
+  String get chats_noContactsHint => '先に連絡先を追加すると、メッセージを送れます。';
+
+  @override
+  String get chats_manageChannels => 'チャンネル管理';
+
+  @override
+  String get chats_pin => '上に固定';
+
+  @override
+  String get chats_unpin => '固定を解除';
+
+  @override
+  String get chats_pinned => '固定';
+
+  @override
+  String get chats_markAllReadConfirm => 'すべてのチャットとチャンネルを既読にしますか？元に戻せません。';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'メッセージ';
+
+  @override
+  String get chats_nothingFound => '見つかりません';
+
+  @override
+  String chats_showAll(int count) {
+    return 'すべて表示 ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return '最新の $count 件を表示しています。さらに入力して絞り込んでください。';
+  }
+
+  @override
+  String get radioStats_dotHint => '上部バーの点は、無線機が送受信している間、点滅します。';
+
+  @override
+  String get pathTrace_notAvailableHint => '経路上のノードが通信圏外か、電源が切れている可能性があります。';
+
+  @override
+  String get settingsSearch_hint => '設定を検索';
+
+  @override
+  String get settingsSearch_noResults => '一致する設定はありません';
+
+  @override
+  String get settingsSearch_wordsNodeName => '自分の名前, ユーザー名, ニックネーム, 名前変更, 表示名';
+
+  @override
+  String get settingsSearch_wordsRadio => 'LoRa, 周波数, 通信距離, プリセット, 電波';
+
+  @override
+  String get settingsSearch_wordsTxPower => '送信出力, 電波の強さ, 通信距離, 送信強度';
+
+  @override
+  String get settingsSearch_wordsLocation => '現在地, GPS, 座標, 自分の居場所, ロケーション';
+
+  @override
+  String get settingsSearch_wordsShareLocation => '現在地を共有, 位置を隠す, 居場所, 追跡, GPS';
+
+  @override
+  String get settingsSearch_wordsTelemetry => 'センサー, 温度, 気温, 電池, バッテリー';
+
+  @override
+  String get settingsSearch_wordsAutoAdd => '友達追加, 新しい連絡先, 自動登録, 人を追加';
+
+  @override
+  String get settingsSearch_wordsTheme => 'ダークモード, 夜間モード, ライトモード, 外観, 見た目';
+
+  @override
+  String get settingsSearch_wordsColorTheme => '色, 配色, スタイル, 背景, デザイン';
+
+  @override
+  String get settingsSearch_wordsTextSize => 'フォントサイズ, 文字を大きく, 大きい文字, 拡大, ズーム';
+
+  @override
+  String get settingsSearch_wordsLanguage => '言語変更, 日本語, 英語, 切り替え';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'お知らせ, アラート, 音, サウンド, ミュート, 消音';
+
+  @override
+  String get settingsSearch_wordsImages => '写真, 画像, 絵, カメラ, フォト';
+
+  @override
+  String get settingsSearch_wordsBattery => '電池残量, バッテリー残量がおかしい, パーセント, 充電';
+
+  @override
+  String get settingsSearch_wordsUnits => 'キロメートル, マイル, 距離, メートル, フィート';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      '地図をダウンロード, 地図を保存, ネットなし, 圏外, オフラインマップ';
+
+  @override
+  String get settingsSearch_wordsMapType => '衛星写真, 航空写真, 地図の種類, 地図のスタイル, 地形図';
+
+  @override
+  String get settingsSearch_wordsFilter => 'スパム, ブロック, 非表示, 迷惑メッセージ, NGワード';
+
+  @override
+  String get settingsSearch_wordsTranslation => '訳す, 通訳, 外国語, 英語を日本語に';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'データ保存, 引き継ぎ, 機種変更, インポート, エクスポート, 移行';
+
+  @override
+  String get settingsSearch_wordsReboot => '再起動, リセット, フリーズ, 反応しない, 固まった';
+
+  @override
+  String get settingsSearch_wordsDelete => '消去, 消す, クリア, 初期化, リセット';
+
+  @override
+  String get settingsSearch_wordsClock => '時計, 時間がずれている, 日付, 時間合わせ';
+
+  @override
+  String get settingsSearch_wordsLogs => '不具合の報告, トラブル, 診断, エラー, バグ';
+
+  @override
+  String get settingsSearch_wordsAbout => 'バージョン, ライセンス, ヘルプ, 情報';
+
+  @override
+  String get radioStats_noRepeaters => '直近30分間はなし';
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countStringパケット',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => '受信したリピータ';
+
+  @override
+  String get repeatersHeard_info =>
+      '直近30分間にラジオが受信したリピータ（アドバート、フラッドパケット、スキャン応答）';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'リピータ（$countString）';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return '並び替え: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString / $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$totalStringパケット中$countString',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first または $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first または他$count件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => 'どれですか?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return 'これらの連絡先は ID $id を共有しているため、ラジオがどれを受信したかアプリでは判別できません';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => 'リピータを識別';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      '範囲内のリピータに名乗るよう要求します。静かなリピータも一覧に表示され、共有 ID の名前も特定できます';
+
+  @override
+  String get repeatersHeard_identifySend => '要求を送信';
+
+  @override
+  String get repeatersHeard_identifySent => '要求を送信しました。応答が届くまで数秒かかることがあります。';
+
+  @override
+  String get repeatersHeard_sortPackets => 'パケット';
+
+  @override
+  String get repeatersHeard_sortLastHeard => '最終受信';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
+
+  @override
+  String get packetsHeard_title => '受信パケット';
+
+  @override
+  String packetsHeard_description(int count) {
+    return '新しい順。アプリは最新$count件を保持します';
+  }
+
+  @override
+  String get packetsHeard_empty => 'ラジオが受信したパケットがここに表示されます';
+
+  @override
+  String get packetsHeard_noMatches => 'フィルターに一致するパケットはありません';
+
+  @override
+  String packetsHeard_newPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '新着$count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_showNewPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '新しいパケット$count件を表示',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_packets => 'パケット';
+
+  @override
+  String packetsHeard_listTitle(int count) {
+    return 'パケット（$count）';
+  }
+
+  @override
+  String packetsHeard_listTitleFiltered(int shown, int total) {
+    return 'パケット（$shown/$total）';
+  }
+
+  @override
+  String packetsHeard_inMinutes(int minutes) {
+    return '$minutes分間';
+  }
+
+  @override
+  String packetsHeard_inDuration(String duration) {
+    return '$duration間';
+  }
+
+  @override
+  String get packetsHeard_duplicates => '重複';
+
+  @override
+  String packetsHeard_duplicateShare(int percent, int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$totalString件中$percent%';
+  }
+
+  @override
+  String get packetsHeard_duplicatesHint => '複数回受信したパケットのみ表示';
+
+  @override
+  String get packetsHeard_averageHops => '平均ホップ数';
+
+  @override
+  String packetsHeard_maxHops(int count) {
+    return '最大 $count';
+  }
+
+  @override
+  String get packetsHeard_perMinute => '1分あたり';
+
+  @override
+  String get packetsHeard_average => '平均';
+
+  @override
+  String get packetsHeard_types => '種類';
+
+  @override
+  String get packetsHeard_tapToFilter => 'タップで絞り込み';
+
+  @override
+  String packetsHeard_typeCode(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'grp': 'GRP',
+      'dat': 'DAT',
+      'adv': 'ADV',
+      'dm': 'DM',
+      'ack': 'ACK',
+      'multi': 'MULTI',
+      'pth': 'PTH',
+      'req': 'REQ',
+      'rsp': 'RSP',
+      'anon': 'ANON',
+      'trc': 'TRC',
+      'ctl': 'CTL',
+      'raw': 'RAW',
+      'bad': 'BAD',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_typeCodeOther(int number) {
+    return 'T$number';
+  }
+
+  @override
+  String get packetsHeard_clearFilter => 'フィルターを解除';
+
+  @override
+  String get packetsHeard_typeAdvert => 'アドバート';
+
+  @override
+  String get packetsHeard_typeChannelMessage => 'チャンネルメッセージ';
+
+  @override
+  String get packetsHeard_typeChannelData => 'チャンネルデータ';
+
+  @override
+  String get packetsHeard_typeDirectMessage => 'ダイレクトメッセージ';
+
+  @override
+  String get packetsHeard_typeAck => 'ACK';
+
+  @override
+  String get packetsHeard_typePath => '経路';
+
+  @override
+  String get packetsHeard_typeTrace => 'トレース';
+
+  @override
+  String get packetsHeard_typeRequest => '要求';
+
+  @override
+  String get packetsHeard_typeResponse => '応答';
+
+  @override
+  String get packetsHeard_typeAnonRequest => '匿名要求';
+
+  @override
+  String get packetsHeard_typeControl => '制御';
+
+  @override
+  String get packetsHeard_typeMultipart => 'マルチパート';
+
+  @override
+  String get packetsHeard_typeRaw => '生データ';
+
+  @override
+  String packetsHeard_typeOther(int number) {
+    return 'タイプ $number';
+  }
+
+  @override
+  String get packetsHeard_typeUnreadable => '読み取り不可';
+
+  @override
+  String packetsHeard_db(String value) {
+    return '${value}dB';
+  }
+
+  @override
+  String packetsHeard_dbm(int value) {
+    return '${value}dBm';
+  }
+
+  @override
+  String packetsHeard_byteCount(int count) {
+    return '${count}B';
+  }
+
+  @override
+  String packetsHeard_ms(int ms) {
+    return '${ms}ms';
+  }
+
+  @override
+  String packetsHeard_seconds(String seconds) {
+    return '$seconds秒';
+  }
+
+  @override
+  String packetsHeard_snrLabel(String value) {
+    return 'SNR $value dB';
+  }
+
+  @override
+  String packetsHeard_rssiLabel(int value) {
+    return 'RSSI $value dBm';
+  }
+
+  @override
+  String packetsHeard_copyMark(int number, int total) {
+    return '$number/$total';
+  }
+
+  @override
+  String packetsHeard_heardOf(int number, int total) {
+    return '$total回中$number回目の受信';
+  }
+
+  @override
+  String packetsHeard_duplicateNumber(int number) {
+    return '重複 $number';
+  }
+
+  @override
+  String packetsHeard_copyNumber(int number) {
+    return '#$number';
+  }
+
+  @override
+  String packetsHeard_after(String time) {
+    return '+$time';
+  }
+
+  @override
+  String get packetsHeard_via => '経由';
+
+  @override
+  String packetsHeard_moreHops(int count) {
+    return '他$count個';
+  }
+
+  @override
+  String get packetsHeard_markYours => '自分';
+
+  @override
+  String get packetsHeard_markYourScan => '自分のスキャン';
+
+  @override
+  String get packetsHeard_markNew => '新規';
+
+  @override
+  String get packetsHeard_markBadSignature => '署名不正';
+
+  @override
+  String get packetsHeard_otherChannel => '他のチャンネル';
+
+  @override
+  String packetsHeard_channelHash(String hash) {
+    return 'チャンネル $hash';
+  }
+
+  @override
+  String get packetsHeard_encrypted => '暗号化';
+
+  @override
+  String packetsHeard_picturePart(String sender, int part, int total) {
+    return '$sender からの画像 · パート $part/$total';
+  }
+
+  @override
+  String packetsHeard_pictureRepairPart(String sender) {
+    return '$sender からの画像 · 修復パート';
+  }
+
+  @override
+  String get packetsHeard_picture => '画像';
+
+  @override
+  String packetsHeard_dataType(String type) {
+    return 'データ種別 $type';
+  }
+
+  @override
+  String get packetsHeard_confirmsYours => '自分のメッセージの確認';
+
+  @override
+  String packetsHeard_moreParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '残り$countパート',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_traceProgress(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done/$totalホップ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_traceDone => '完了';
+
+  @override
+  String get packetsHeard_discoverRequest => '探索要求';
+
+  @override
+  String get packetsHeard_discoverAnswer => '探索応答';
+
+  @override
+  String packetsHeard_tag(String tag) {
+    return 'タグ $tag';
+  }
+
+  @override
+  String packetsHeard_heardYouAt(String snr) {
+    return '$snr で自分を受信';
+  }
+
+  @override
+  String get packetsHeard_time => '時刻';
+
+  @override
+  String get packetsHeard_path => '経路';
+
+  @override
+  String get packetsHeard_pathZeroHop => '送信者から直接受信';
+
+  @override
+  String get packetsHeard_route => 'ルート';
+
+  @override
+  String packetsHeard_hopsToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '残り$countホップ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_regionNamed(String name) {
+    return '地域 $name';
+  }
+
+  @override
+  String get packetsHeard_regionUnknown => '不明な地域';
+
+  @override
+  String get packetsHeard_regionNowhere => '転送されない';
+
+  @override
+  String get packetsHeard_allRegions => '全地域';
+
+  @override
+  String get packetsHeard_signal => '信号';
+
+  @override
+  String packetsHeard_signalValue(String snr, int rssi) {
+    return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String get packetsHeard_firstHeard => '初回受信';
+
+  @override
+  String get packetsHeard_sentAt => '送信時刻';
+
+  @override
+  String get packetsHeard_compression => '圧縮';
+
+  @override
+  String get packetsHeard_smaz => 'SMAZ';
+
+  @override
+  String get packetsHeard_hash => 'ハッシュ';
+
+  @override
+  String get packetsHeard_key => '鍵';
+
+  @override
+  String get packetsHeard_name => '名前';
+
+  @override
+  String get packetsHeard_location => '位置';
+
+  @override
+  String get packetsHeard_locationNotShared => '共有なし';
+
+  @override
+  String get packetsHeard_signedAt => '署名時刻';
+
+  @override
+  String get packetsHeard_snrPerHop => 'ホップごとの SNR';
+
+  @override
+  String get packetsHeard_bytes => 'バイト';
+
+  @override
+  String packetsHeard_sizeBytes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countバイト',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_airtimeMs(int ms) {
+    return '放送時間 約 $ms ms';
+  }
+
+  @override
+  String packetsHeard_airtimeSeconds(String seconds) {
+    return '放送時間 約 $seconds 秒';
+  }
+
+  @override
+  String packetsHeard_field(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'header': 'ヘッダー',
+      'transportCodes': 'トランスポートコード',
+      'pathLength': '経路長',
+      'path': '経路',
+      'snrs': 'SNR',
+      'destination': '宛先',
+      'source': '送信元',
+      'senderKey': '送信者の鍵',
+      'mac': 'MAC',
+      'encrypted': '暗号化データ',
+      'channelHash': 'チャンネルハッシュ',
+      'publicKey': '公開鍵',
+      'timestamp': 'タイムスタンプ',
+      'signature': '署名',
+      'flags': 'フラグ',
+      'location': '位置',
+      'features': '機能',
+      'name': '名前',
+      'ackCode': 'ACK コード',
+      'multipart': 'パート',
+      'tag': 'タグ',
+      'authCode': '認証コード',
+      'traceFlags': 'フラグ',
+      'traceRoute': 'ルート',
+      'controlType': 'サブタイプ',
+      'typeFilter': '種類フィルター',
+      'since': '以降',
+      'snr': 'SNR',
+      'key': '鍵',
+      'other': 'データ',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_routeType(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {
+      'transportFlood': 'トランスポートフラッド',
+      'flood': 'フラッド',
+      'direct': '直接',
+      'other': 'トランスポート直接',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_headerValue(String route, String type, int version) {
+    return '$route · $type · v$version';
+  }
+
+  @override
+  String packetsHeard_pathLengthValue(int count, int width) {
+    String _temp0 = intl.Intl.pluralLogic(
+      width,
+      locale: localeName,
+      other: '$count x $widthバイト',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_idBytes(int width) {
+    return '$widthバイト ID';
+  }
+
+  @override
+  String get packetsHeard_decrypted => '復号済み';
+
+  @override
+  String get packetsHeard_signatureValid => '鍵と一致';
+
+  @override
+  String get packetsHeard_sinceAny => '全期間';
+
+  @override
+  String get packetsHeard_copyAll => 'すべてコピー';
+
+  @override
+  String packetsHeard_copyValue(String name) {
+    return '$nameをコピー';
+  }
+
+  @override
+  String packetsHeard_valueCopied(String name) {
+    return '$nameをコピーしました';
+  }
+
+  @override
+  String get packetsHeard_bytesCopied => 'パケットのバイトをコピーしました';
+
+  @override
+  String get packetsHeard_openContact => '連絡先を開く';
+
+  @override
+  String get packetsHeard_viewPath => '経路を表示';
+
+  @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets packets',
+      one: '1 packet',
+    );
+    return '$used / $max · $_temp0';
+  }
 }

@@ -20,6 +20,7 @@ import 'package:meshcore_open/services/map_tile_cache_service.dart';
 import 'package:meshcore_open/services/path_history_service.dart';
 import 'package:meshcore_open/utils/app_logger.dart';
 import 'package:meshcore_open/helpers/snack_bar_builder.dart';
+import 'package:meshcore_open/widgets/mesh_ui.dart';
 import 'package:meshcore_open/widgets/path_map_scaffold.dart';
 import 'package:meshcore_open/widgets/path_map_ui.dart';
 import 'package:meshcore_open/widgets/right_click_menu_area.dart';
@@ -1242,19 +1243,17 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
               children: [
                 if (!_hasData)
                   Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (_isLoading)
-                          CircularProgressIndicator(color: scheme.primary),
-                        const SizedBox(height: 16),
-                        if (!_isLoading && _failed2Loaded)
-                          Text(
-                            context.l10n.pathTrace_notAvailable,
-                            style: TextStyle(color: scheme.onSurfaceVariant),
-                          ),
-                      ],
-                    ),
+                    child: _isLoading
+                        ? CircularProgressIndicator(color: scheme.primary)
+                        : _failed2Loaded
+                        ? ErrorRetryCard(
+                            message:
+                                '${context.l10n.pathTrace_notAvailable}\n'
+                                '${context.l10n.pathTrace_notAvailableHint}',
+                            onRetry: _doPathTrace,
+                            retryLabel: context.l10n.common_retry,
+                          )
+                        : const SizedBox.shrink(),
                   ),
                 if (_hasData)
                   _buildMapPathTrace(context, tileCache, _targetContact),

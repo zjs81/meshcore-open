@@ -122,6 +122,7 @@ class _CompanionRadioStatsScreenState extends State<CompanionRadioStatsScreen> {
               return ListView(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 children: [
+                  MeshInfoCard(l10n.radioStats_dotHint),
                   if (stats != null) ...[
                     SectionHeader(
                       l10n.radioStats_sectionSignal,

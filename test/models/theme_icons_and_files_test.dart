@@ -70,7 +70,7 @@ void main() {
       );
       await tester.pumpWidget(host(MeshTheme.fromCustom(theme)));
       expect(find.byIcon(Icons.park), findsOneWidget);
-      expect(find.byIcon(Icons.tag), findsOneWidget);
+      expect(find.byIcon(Icons.forum_outlined), findsOneWidget);
 
       await tester.pumpWidget(host(MeshTheme.dark()));
       await tester.pumpAndSettle(); // theme change animates

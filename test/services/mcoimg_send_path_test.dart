@@ -13,6 +13,7 @@ import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/models/channel.dart';
 import 'package:meshcore_open/models/channel_message.dart';
 import 'package:meshcore_open/models/contact.dart';
+import 'package:meshcore_open/models/message_reply.dart';
 import 'package:meshcore_open/models/mcoimg/mcoimg_editor_document.dart';
 import 'package:meshcore_open/models/mcoimg/mcoimg_encoding_candidate.dart';
 import 'package:meshcore_open/models/mcoimg/mcoimg_message.dart';
@@ -73,6 +74,7 @@ class _CapturingConnector extends MeshCoreConnector {
   Future<void> sendMessage(
     Contact contact,
     String text, {
+    MessageReply? replyTo,
     String? originalText,
     String? translatedLanguageCode,
     String? translationModelId,

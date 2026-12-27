@@ -31,21 +31,20 @@ import '../storage/prefs_manager.dart';
 import '../utils/contact_search.dart';
 import '../utils/radio_guard.dart';
 import '../utils/battery_utils.dart';
-import '../utils/route_transitions.dart';
 import '../widgets/chat_send_pipeline.dart';
 import '../widgets/connect_sheet.dart';
 import '../widgets/map_poi_cluster.dart';
 import '../widgets/marker_label_dialog.dart';
 import '../widgets/network_map_online_layer.dart';
+import '../utils/main_navigation.dart';
 import '../widgets/quick_switch_bar.dart';
 import '../widgets/sync_progress_overlay.dart';
 import '../icons/los_icon.dart';
-import 'channels_screen.dart';
 import 'manual_path_trace_screen.dart';
 import 'chat_screen.dart';
-import 'contacts_screen.dart';
 import '../theme/mesh_theme.dart';
 import '../widgets/mesh_ui.dart';
+import '../widgets/contact_actions.dart';
 import '../widgets/node_info_sheet.dart';
 import '../widgets/set_my_location_dialog.dart';
 import '../widgets/right_click_menu_area.dart';
@@ -293,18 +292,30 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
       context,
       connector,
       contact,
-      onRemoved: () {
-        if (!mounted) return;
-        setState(() {
-          _dismissedContactKeys.add(contact.publicKeyHex);
-          _selectedKey = null;
-          _selectedGuessPos = null;
-        });
-        showDismissibleSnackBar(
-          context,
-          content: Text(context.l10n.map_contactRemoved(contact.name)),
-        );
-      },
+      onRemoved: () => _onContactRemoved(contact),
+    );
+  }
+
+  void _onContactRemoved(Contact contact) {
+    if (!mounted) return;
+    setState(() {
+      _dismissedContactKeys.add(contact.publicKeyHex);
+      _selectedKey = null;
+      _selectedGuessPos = null;
+    });
+    showDismissibleSnackBar(
+      context,
+      content: Text(context.l10n.map_contactRemoved(contact.name)),
+    );
+  }
+
+  void _showNodeDetails(Contact contact, {LatLng? guessedPosition}) {
+    showNodeInfoSheet(
+      context,
+      contact,
+      guessedPosition: guessedPosition,
+      omit: const {ContactActionId.showOnMap},
+      onRemoved: () => _onContactRemoved(contact),
     );
   }
 
@@ -1169,17 +1180,13 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
             ),
             bottomNavigationBar: SafeArea(
               top: false,
-              child: Selector<MeshCoreConnector, (int, int)>(
-                selector: (_, connector) => (
-                  connector.getTotalContactsUnreadCount(),
-                  connector.getTotalChannelsUnreadCount(),
-                ),
+              child: Selector<MeshCoreConnector, int>(
+                selector: (_, connector) => connector.getTotalUnreadCount(),
                 builder: (context, unread, child) => QuickSwitchBar(
-                  selectedIndex: 2,
+                  selectedIndex: mainTabMap,
                   onDestinationSelected: (index) =>
-                      _handleQuickSwitch(index, context),
-                  contactsUnreadCount: unread.$1,
-                  channelsUnreadCount: unread.$2,
+                      switchMainTab(context, index, from: mainTabMap),
+                  chatsUnreadCount: unread,
                   highContrast: _usePaletteOverlay,
                 ),
               ),
@@ -1425,10 +1432,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         height: 48,
         child: GestureDetector(
           onLongPress: () {
-            if (_isBuildingPathTrace) showNodeInfoSheet(context, guess.contact);
+            if (_isBuildingPathTrace) _showNodeDetails(guess.contact);
           },
           onSecondaryTap: () {
-            if (_isBuildingPathTrace) showNodeInfoSheet(context, guess.contact);
+            if (_isBuildingPathTrace) _showNodeDetails(guess.contact);
           },
           onTap: () => _isBuildingPathTrace
               ? _addToPath(context, guess.contact, position: guess.position)
@@ -1697,10 +1704,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onLongPress: () {
-            if (_isBuildingPathTrace) showNodeInfoSheet(context, contact);
+            if (_isBuildingPathTrace) _showNodeDetails(contact);
           },
           onSecondaryTap: () {
-            if (_isBuildingPathTrace) showNodeInfoSheet(context, contact);
+            if (_isBuildingPathTrace) _showNodeDetails(contact);
           },
           onTap: () => _isBuildingPathTrace
               ? _addToPath(context, contact)
@@ -2466,7 +2473,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         _searchController.clear();
         _searchFocus.unfocus();
       });
-      showNodeInfoSheet(context, contact);
+      _showNodeDetails(contact);
     }
   }
 
@@ -2793,8 +2800,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                         style: TextButton.styleFrom(
                           foregroundColor: MeshMapTheme.of(context).accent,
                         ),
-                        onPressed: () => showNodeInfoSheet(
-                          context,
+                        onPressed: () => _showNodeDetails(
                           contact,
                           guessedPosition: contact.hasLocation
                               ? null
@@ -2934,7 +2940,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         ];
       case advTypeRepeater:
         return [
-          action(context.l10n.map_manageRepeater, Icons.cell_tower, () {
+          action(context.l10n.contacts_manageRepeater, Icons.cell_tower, () {
             if (!contact.isActive) {
               connector.importDiscoveredContact(contact);
             }
@@ -2949,7 +2955,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
             }
             showRoomLoginDialog(context, contact);
           }),
-          action(context.l10n.map_manageServer, Icons.room_preferences, () {
+          action(context.l10n.room_management, Icons.room_preferences, () {
             if (!contact.isActive) {
               connector.importDiscoveredContact(contact);
             }
@@ -3319,25 +3325,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         );
       },
     );
-  }
-
-  void _handleQuickSwitch(int index, BuildContext context) {
-    FocusManager.instance.primaryFocus?.unfocus();
-    if (index == 2) return;
-    switch (index) {
-      case 0:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const ContactsScreen(hideBackButton: true)),
-        );
-        break;
-      case 1:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const ChannelsScreen(hideBackButton: true)),
-        );
-        break;
-    }
   }
 
   void _showMarkerInfo(_SharedMarker marker) {

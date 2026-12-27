@@ -5,6 +5,7 @@ import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/models/image_codec_support.dart';
 import 'package:meshcore_open/screens/app_settings_screen.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
+import 'package:meshcore_open/services/chat_text_scale_service.dart';
 import 'package:meshcore_open/services/image_codec_service.dart';
 import 'package:meshcore_open/services/image_codec_settings_store.dart';
 import 'package:meshcore_open/services/network_map/network_map_upload_service.dart';
@@ -150,6 +151,7 @@ void main() {
             ChangeNotifierProvider.value(value: translation),
             ChangeNotifierProvider.value(value: codec),
             ChangeNotifierProvider.value(value: uploads),
+            ChangeNotifierProvider(create: (_) => ChatTextScaleService()),
           ],
           child: MaterialApp(
             theme: MeshTheme.dark(),
@@ -247,6 +249,7 @@ void main() {
           ChangeNotifierProvider.value(value: translation),
           ChangeNotifierProvider.value(value: codec),
           ChangeNotifierProvider.value(value: uploads),
+          ChangeNotifierProvider(create: (_) => ChatTextScaleService()),
         ],
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -319,6 +322,7 @@ void main() {
               ChangeNotifierProvider.value(value: translation),
               ChangeNotifierProvider.value(value: codec),
               ChangeNotifierProvider.value(value: uploads),
+              ChangeNotifierProvider(create: (_) => ChatTextScaleService()),
             ],
             child: MaterialApp(
               theme: MeshTheme.light(),
