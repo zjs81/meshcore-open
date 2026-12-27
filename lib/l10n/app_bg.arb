@@ -2277,50 +2277,8 @@
   "appSettings_languageKo": "Корейски",
   "radioStats_tooltip": "Статистика за радио и мрежа",
   "radioStats_screenTitle": "Статистически данни за радиопредаванията",
-  "radioStats_notConnected": "Свържете се с устройство, за да видите статистически данни за радиопредаване.",
-  "radioStats_firmwareTooOld": "Статистиката на радиостанцията изисква съвместимо софтуерно решение версия 8 или по-нова.",
+  "radioStats_firmwareTooOld": "Статистиката на радиостанцията изисква съвместимо софтуерно решение версия 1.11 или по-нова.",
   "radioStats_waiting": "Изчакване на данни…",
-  "radioStats_noiseFloor": "Ниво на шума: {noiseDbm} dBm",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastRssi": "Последен RSSI: {rssiDbm} dBm",
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastSnr": "Последна стойност на SNR: {snr} dB",
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "radioStats_txAir": "Време на въздух (общо): {seconds} секунди",
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_rxAir": "Общо време на използване на RX (в секунди): {seconds} с",
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_chartCaption": "Ниво на шума (dBm) за последните измервания.",
   "radioStats_stripNoise": "Ниво на шума: {noiseDbm} dBm",
   "@radioStats_stripNoise": {
     "placeholders": {
@@ -2331,7 +2289,6 @@
   },
   "radioStats_stripWaiting": "Извличане на данни за радиото…",
   "radioStats_settingsTile": "Статистически данни за радиостанции",
-  "radioStats_settingsSubtitle": "Ниво на шума, RSSI, SNR и време на пренос",
   "translation_enableTitle": "Активирайте превода",
   "translation_title": "Превод",
   "translation_composerTitle": "Преведете преди да изпратите",
@@ -4680,5 +4637,44 @@
   "packetsHeard_valueCopied": "Копирано: {name}",
   "packetsHeard_bytesCopied": "Байтовете на пакета са копирани",
   "packetsHeard_openContact": "Отвори контакта",
-  "packetsHeard_viewPath": "Покажи пътя"
+  "packetsHeard_viewPath": "Покажи пътя",
+  "radioStats_sectionRepeaters": "Видени повторители",
+  "radioStats_settingsSummary": "Сигнал, пакети, повторители и ефирно време",
+  "radioStats_noReply": "Още няма отговор от радиото. Статистиката изисква companion фърмуер v1.11 или по-нов",
+  "radioStats_signalDescription": "Ниво на шума и пакетите, чути от радиото ви, {span}",
+  "radioStats_signalChart": "Ниво на шума и RSSI на пакетите, {span}",
+  "radioStats_noiseRange": "Ниво на шума от {min} до {max} dBm",
+  "radioStats_rssiRange": "RSSI на пакетите от {min} до {max} dBm",
+  "radioStats_legendNoise": "Ниво на шума",
+  "radioStats_legendPackets": "RSSI на пакетите",
+  "radioStats_axisMinutes": "{minutes}мин",
+  "radioStats_axisSeconds": "{seconds}с",
+  "radioStats_axisNow": "сега",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "пакети в минута",
+  "radioStats_axisSecondsPerMinute": "секунди в ефир в минута",
+  "radioStats_sectionPackets": "Последни пакети",
+  "radioStats_packetsDescription": "Пакети, чути от радиото ви, {span}",
+  "radioStats_lastPacket": "Последен пакет",
+  "radioStats_secondsAgo": "преди {seconds}с",
+  "radioStats_heard": "Чути",
+  "radioStats_perMinutes": "/ {minutes} мин",
+  "radioStats_packetsChart": "Чути пакети всяка минута, {span}",
+  "radioStats_mostInMinute": "Най-много за минута: {count}",
+  "radioStats_noRepeatersIn": "Няма през последните {minutes} мин",
+  "radioStats_repeatersDescription": "Повторители, чути от радиото ви, {span}",
+  "radioStats_moreRepeaters": "+{count} още",
+  "radioStats_timeOnAir": "Време в ефир",
+  "radioStats_averageOver": "средно за {minutes} мин",
+  "radioStats_averageSinceStart": "средно, от старта",
+  "radioStats_airtimeDescription": "Време, в което радиото ви предава и приема, {span}",
+  "radioStats_sectionSinceStart": "Ефирно време от старта",
+  "radioStats_sinceStartDescription": "Общо от старта на радиото ви преди {duration}",
+  "radioStats_lastMinutes": "последните {minutes} мин",
+  "radioStats_lastSeconds": "последните {seconds} с",
+  "radioStats_accuracyNote": "Данните са най-подробни, докато този прозорец е отворен (четене на всяка 1с вместо на 30с във фонов режим)",
+  "radioStats_airtimeChart": "Секунди в ефир всяка минута, {span}",
+  "radioStats_airtimeTotals": "Предаване {tx} с, приемане {rx} с",
+  "packetsHeard_noiseFloor": "ниво на шума {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 пакет} other{{packets} пакета}}"
 }

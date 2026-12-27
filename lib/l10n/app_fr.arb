@@ -2318,50 +2318,8 @@
   "appSettings_languageKo": "Coréen",
   "radioStats_tooltip": "Statistiques des radios et des réseaux sans fil",
   "radioStats_screenTitle": "Statistiques de radio",
-  "radioStats_notConnected": "Connectez-vous à un appareil pour visualiser les statistiques de la radio.",
-  "radioStats_firmwareTooOld": "Les statistiques radio nécessitent un firmware compatible v8 ou une version ultérieure.",
+  "radioStats_firmwareTooOld": "Les statistiques radio nécessitent un firmware compatible v1.11 ou une version ultérieure.",
   "radioStats_waiting": "En attente des données…",
-  "radioStats_noiseFloor": "Niveau de bruit : {noiseDbm} dBm",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastRssi": "Dernier RSSI : {rssiDbm} dBm",
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastSnr": "Dernier SNR : {snr} dB",
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "radioStats_txAir": "Temps d'antenne TX (total) : {seconds} s",
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_rxAir": "Temps d'antenne RX (total) : {seconds} s",
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_chartCaption": "Niveau de bruit (dBm) sur les échantillons récents.",
   "radioStats_stripNoise": "Niveau de bruit : {noiseDbm} dBm",
   "@radioStats_stripNoise": {
     "placeholders": {
@@ -2372,7 +2330,6 @@
   },
   "radioStats_stripWaiting": "Récupération des statistiques de la radio…",
   "radioStats_settingsTile": "Statistiques de radio",
-  "radioStats_settingsSubtitle": "Niveau de bruit, RSSI, rapport signal/bruit (SNR) et temps d'antenne",
   "translation_composerTitle": "Traduire avant d'envoyer",
   "translation_enableTitle": "Activer la traduction",
   "translation_title": "Traduction",
@@ -4814,5 +4771,44 @@
   "packetsHeard_valueCopied": "Copié : {name}",
   "packetsHeard_bytesCopied": "Octets du paquet copiés",
   "packetsHeard_openContact": "Ouvrir le contact",
-  "packetsHeard_viewPath": "Voir le chemin"
+  "packetsHeard_viewPath": "Voir le chemin",
+  "radioStats_settingsSummary": "Signal, paquets, répéteurs et temps d'antenne",
+  "radioStats_noReply": "Pas encore de réponse de la radio. Les statistiques de radio nécessitent le firmware companion v1.11 ou plus récent",
+  "radioStats_signalDescription": "Niveau de bruit et paquets reçus par votre radio, {span}",
+  "radioStats_signalChart": "Niveau de bruit et RSSI des paquets, {span}",
+  "radioStats_noiseRange": "Niveau de bruit de {min} à {max} dBm",
+  "radioStats_rssiRange": "RSSI des paquets de {min} à {max} dBm",
+  "radioStats_legendNoise": "Niveau de bruit",
+  "radioStats_legendPackets": "RSSI des paquets",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "maint.",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "paquets par minute",
+  "radioStats_axisSecondsPerMinute": "secondes d'antenne par minute",
+  "radioStats_sectionPackets": "Paquets récents",
+  "radioStats_packetsDescription": "Paquets reçus par votre radio, {span}",
+  "radioStats_lastPacket": "Dernier paquet",
+  "radioStats_secondsAgo": "il y a {seconds}s",
+  "radioStats_heard": "Reçus",
+  "radioStats_perMinutes": "/ {minutes} min",
+  "radioStats_packetsChart": "Paquets reçus par minute, {span}",
+  "radioStats_mostInMinute": "Maximum en une minute : {count}",
+  "radioStats_noRepeatersIn": "Aucun dans les {minutes} dernières min",
+  "radioStats_repeatersDescription": "Répéteurs entendus par votre radio, {span}",
+  "radioStats_moreRepeaters": "+{count} autres",
+  "radioStats_timeOnAir": "Temps d'antenne",
+  "radioStats_averageOver": "moyenne sur {minutes} min",
+  "radioStats_averageSinceStart": "moyenne depuis le démarrage",
+  "radioStats_airtimeDescription": "Temps passé par votre radio à émettre et recevoir, {span}",
+  "radioStats_sectionSinceStart": "Temps d'antenne depuis le démarrage",
+  "radioStats_sinceStartDescription": "Totaux depuis le démarrage de votre radio il y a {duration}",
+  "radioStats_lastMinutes": "{minutes} dernières min",
+  "radioStats_lastSeconds": "{seconds} dernières s",
+  "radioStats_accuracyNote": "Les données sont plus détaillées quand cette fenêtre est ouverte (lecture chaque seconde au lieu de toutes les 30 s en arrière-plan)",
+  "radioStats_airtimeChart": "Secondes d'antenne par minute, {span}",
+  "radioStats_airtimeTotals": "Émission {tx} s, réception {rx} s",
+  "radioStats_sectionRepeaters": "Répéteurs vus",
+  "packetsHeard_noiseFloor": "niveau de bruit {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 paquet} other{{packets} paquets}}"
 }

@@ -2325,50 +2325,8 @@
   "appSettings_languageKo": "Coreano",
   "radioStats_tooltip": "Statistiche per radio e reti",
   "radioStats_screenTitle": "Statistiche radio",
-  "radioStats_notConnected": "Connettiti a un dispositivo per visualizzare le statistiche radio.",
-  "radioStats_firmwareTooOld": "Le statistiche radio richiedono il firmware versione 8 o successiva.",
-  "radioStats_noiseFloor": "Livello di rumore: {noiseDbm} dBm",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
+  "radioStats_firmwareTooOld": "Le statistiche radio richiedono il firmware versione 1.11 o successiva.",
   "radioStats_waiting": "In attesa dei dati…",
-  "radioStats_lastRssi": "Ultimo valore RSSI: {rssiDbm} dBm",
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastSnr": "Ultimo SNR: {snr} dB",
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "radioStats_txAir": "Tempo di trasmissione in diretta (totale): {seconds} s",
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_rxAir": "Tempo di trasmissione RX (totale): {seconds} s",
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_chartCaption": "Livello di rumore (dBm) misurato su campioni recenti.",
   "radioStats_stripNoise": "Livello di rumore: {noiseDbm} dBm",
   "@radioStats_stripNoise": {
     "placeholders": {
@@ -2379,7 +2337,6 @@
   },
   "radioStats_stripWaiting": "Recupero delle statistiche radio…",
   "radioStats_settingsTile": "Statistiche radio",
-  "radioStats_settingsSubtitle": "Livello di rumore, RSSI, rapporto segnale/rumore (SNR) e tempo di trasmissione",
   "translation_composerTitle": "Tradurre prima di inviare",
   "translation_enableSubtitle": "Tradurre i messaggi in arrivo e consentire la traduzione preventiva prima dell'invio.",
   "translation_enableTitle": "Abilitare la traduzione",
@@ -4814,5 +4771,44 @@
   "packetsHeard_valueCopied": "Copiato: {name}",
   "packetsHeard_bytesCopied": "Byte del pacchetto copiati",
   "packetsHeard_openContact": "Apri contatto",
-  "packetsHeard_viewPath": "Mostra percorso"
+  "packetsHeard_viewPath": "Mostra percorso",
+  "radioStats_sectionRepeaters": "Ripetitori visti",
+  "radioStats_settingsSummary": "Segnale, pacchetti, ripetitori e airtime",
+  "radioStats_noReply": "Ancora nessuna risposta dalla radio. Le statistiche radio richiedono il firmware companion v1.11 o successivo",
+  "radioStats_signalDescription": "Rumore di fondo e pacchetti sentiti dalla tua radio, {span}",
+  "radioStats_signalChart": "Rumore di fondo e RSSI dei pacchetti, {span}",
+  "radioStats_noiseRange": "Rumore di fondo da {min} a {max} dBm",
+  "radioStats_rssiRange": "RSSI dei pacchetti da {min} a {max} dBm",
+  "radioStats_legendNoise": "Rumore di fondo",
+  "radioStats_legendPackets": "RSSI pacchetti",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "ora",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "pacchetti al minuto",
+  "radioStats_axisSecondsPerMinute": "secondi in aria al minuto",
+  "radioStats_sectionPackets": "Pacchetti recenti",
+  "radioStats_packetsDescription": "Pacchetti sentiti dalla tua radio, {span}",
+  "radioStats_lastPacket": "Ultimo pacchetto",
+  "radioStats_secondsAgo": "{seconds}s fa",
+  "radioStats_heard": "Sentiti",
+  "radioStats_perMinutes": "/ {minutes}\u00a0min",
+  "radioStats_packetsChart": "Pacchetti sentiti al minuto, {span}",
+  "radioStats_mostInMinute": "Massimo in un minuto: {count}",
+  "radioStats_noRepeatersIn": "Nessuno negli ultimi {minutes}\u00a0min",
+  "radioStats_repeatersDescription": "Ripetitori sentiti dalla tua radio, {span}",
+  "radioStats_moreRepeaters": "+{count} altri",
+  "radioStats_timeOnAir": "Tempo in aria",
+  "radioStats_averageOver": "media su {minutes}\u00a0min",
+  "radioStats_averageSinceStart": "media dall'avvio",
+  "radioStats_airtimeDescription": "Tempo che la tua radio ha passato a trasmettere e ricevere, {span}",
+  "radioStats_sectionSinceStart": "Airtime dall'avvio",
+  "radioStats_sinceStartDescription": "Totali da quando la radio si è avviata {duration} fa",
+  "radioStats_lastMinutes": "ultimi {minutes}\u00a0min",
+  "radioStats_lastSeconds": "ultimi {seconds}\u00a0s",
+  "radioStats_accuracyNote": "I dati sono più dettagliati con questa finestra aperta (lettura ogni 1s invece di 30s in background)",
+  "radioStats_airtimeChart": "Secondi in aria al minuto, {span}",
+  "radioStats_airtimeTotals": "Trasmissione {tx} s, ricezione {rx} s",
+  "packetsHeard_noiseFloor": "rumore di fondo {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 pacchetto} other{{packets} pacchetti}}"
 }

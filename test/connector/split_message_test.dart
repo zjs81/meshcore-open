@@ -13,6 +13,7 @@ import 'package:meshcore_open/models/chat_compression_mode.dart';
 import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/models/message.dart';
 import 'package:meshcore_open/models/message_filter.dart';
+import 'package:meshcore_open/models/message_reply.dart';
 import 'package:meshcore_open/review_mode/review_frames.dart';
 import 'package:meshcore_open/review_mode/review_radio.dart';
 import 'package:meshcore_open/review_mode/review_script.dart';
@@ -311,6 +312,41 @@ void main() {
       final saved = (await store.loadMessages(maya.publicKeyHex)).last;
       expect(saved.text, text);
       expect(saved.status, MessageStatus.delivered);
+    });
+
+    test('a long reply keeps what it answers, sent and received', () async {
+      final sam = contact('Sam');
+      await connector.setContactCompressionMode(
+        sam.publicKeyHex,
+        ChatCompressionMode.smaz,
+      );
+      const answered = MessageReply(
+        messageId: 'answered',
+        senderName: 'Sam',
+        text: 'Which path?',
+      );
+      final sent = _long('Going now.');
+      await connector.sendMessage(
+        sam,
+        '${answered.wirePrefix}$sent',
+        replyTo: answered,
+      );
+      await _waitFor(
+        () => connector.getMessages(sam).last.status == MessageStatus.delivered,
+      );
+      final mine = connector.getMessages(sam).last;
+      expect(radio.direct, hasLength(2));
+      expect(mine.replyTo?.messageId, 'answered');
+      expect(mine.bodyText, sent);
+
+      final answer = _long('Fine by me.');
+      for (final packet in packetsFor('@[${connector.selfName}] $answer')) {
+        hearDirect(packet, clock);
+      }
+      final theirs = connector.getMessages(sam).last;
+      expect(theirs.isOutgoing, isFalse);
+      expect(theirs.replyTo?.messageId, mine.messageId);
+      expect(theirs.bodyText, answer);
     });
 
     test('it fails when the second packet does, and a failed first packet '

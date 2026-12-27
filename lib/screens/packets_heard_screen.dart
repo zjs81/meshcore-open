@@ -1859,12 +1859,16 @@ class _Details extends StatelessWidget {
       );
     }
 
+    final noise = p.entry.noiseFloorDbm;
     kv(
       l10n.packetsHeard_signal,
-      l10n.packetsHeard_signalValue(
-        p.entry.snr.toStringAsFixed(1),
-        p.entry.rssi,
-      ),
+      [
+        l10n.packetsHeard_signalValue(
+          p.entry.snr.toStringAsFixed(1),
+          p.entry.rssi,
+        ),
+        if (noise != null) l10n.packetsHeard_noiseFloor(noise),
+      ].join(' · '),
     );
 
     final lead = info.lead;

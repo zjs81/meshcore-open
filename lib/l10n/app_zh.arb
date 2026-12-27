@@ -2197,50 +2197,8 @@
   "appSettings_languageKo": "韩语",
   "radioStats_tooltip": "无线电和网状结构统计数据",
   "radioStats_screenTitle": "广播统计数据",
-  "radioStats_notConnected": "连接到设备以查看收音机统计信息。",
-  "radioStats_firmwareTooOld": "使用无线电统计功能需要配合使用 v8 或更高版本的固件。",
+  "radioStats_firmwareTooOld": "使用无线电统计功能需要配合使用 v1.11 或更高版本的固件。",
   "radioStats_waiting": "正在等待数据…",
-  "radioStats_noiseFloor": "噪声水平：{noiseDbm} dBm",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastRssi": "上次 RSSI 值：{rssiDbm} dBm",
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastSnr": "上次 SNR：{snr} dB",
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "radioStats_txAir": "TX 频道播出时间（总时长）：{seconds} 秒",
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_rxAir": "RX 使用时长（总时长）：{seconds} 秒",
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_chartCaption": "近期的噪声水平（dBm）。",
   "radioStats_stripNoise": "噪声水平：{noiseDbm} dBm",
   "@radioStats_stripNoise": {
     "placeholders": {
@@ -2251,7 +2209,6 @@
   },
   "radioStats_stripWaiting": "正在获取收音机数据…",
   "radioStats_settingsTile": "广播统计数据",
-  "radioStats_settingsSubtitle": "噪声水平、RSSI、信噪比和空中时间",
   "translation_title": "翻译",
   "translation_enableSubtitle": "翻译收到的消息，并允许在发送前进行翻译。",
   "translation_composerTitle": "在发送之前进行翻译",
@@ -4747,5 +4704,44 @@
   "packetsHeard_valueCopied": "{name}已复制",
   "packetsHeard_bytesCopied": "数据包字节已复制",
   "packetsHeard_openContact": "打开联系人",
-  "packetsHeard_viewPath": "查看路径"
+  "packetsHeard_viewPath": "查看路径",
+  "radioStats_sectionRepeaters": "收到的中继器",
+  "radioStats_settingsSummary": "信号、数据包、中继器和空中时间",
+  "radioStats_noReply": "尚未收到无线电的回复。无线电统计需要 v1.11 或更高版本的伴侣固件",
+  "radioStats_signalDescription": "{span}的底噪和无线电听到的数据包",
+  "radioStats_signalChart": "{span}的底噪和数据包 RSSI",
+  "radioStats_noiseRange": "底噪 {min} 至 {max} dBm",
+  "radioStats_rssiRange": "数据包 RSSI {min} 至 {max} dBm",
+  "radioStats_legendNoise": "底噪",
+  "radioStats_legendPackets": "数据包 RSSI",
+  "radioStats_axisMinutes": "{minutes}分",
+  "radioStats_axisSeconds": "{seconds}秒",
+  "radioStats_axisNow": "现在",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "每分钟数据包数",
+  "radioStats_axisSecondsPerMinute": "每分钟空中时间（秒）",
+  "radioStats_sectionPackets": "最近的数据包",
+  "radioStats_packetsDescription": "{span}无线电听到的数据包",
+  "radioStats_lastPacket": "上个数据包",
+  "radioStats_secondsAgo": "{seconds}秒前",
+  "radioStats_heard": "听到",
+  "radioStats_perMinutes": "/ {minutes} 分钟",
+  "radioStats_packetsChart": "{span}每分钟听到的数据包",
+  "radioStats_mostInMinute": "单分钟最多：{count}",
+  "radioStats_noRepeatersIn": "最近 {minutes} 分钟内没有",
+  "radioStats_repeatersDescription": "{span}无线电听到的中继器",
+  "radioStats_moreRepeaters": "还有 {count} 个",
+  "radioStats_timeOnAir": "空中时间",
+  "radioStats_averageOver": "{minutes} 分钟平均值",
+  "radioStats_averageSinceStart": "启动以来平均值",
+  "radioStats_airtimeDescription": "{span}无线电发送和接收所用的时间",
+  "radioStats_sectionSinceStart": "启动以来的空中时间",
+  "radioStats_sinceStartDescription": "无线电 {duration}前启动以来的总计",
+  "radioStats_lastMinutes": "最近 {minutes} 分钟",
+  "radioStats_lastSeconds": "最近 {seconds} 秒",
+  "radioStats_accuracyNote": "此页面打开时数据最详细（每 1 秒读取一次，后台为每 30 秒）",
+  "radioStats_airtimeChart": "{span}每分钟的空中时间（秒）",
+  "radioStats_airtimeTotals": "发送 {tx} 秒，接收 {rx} 秒",
+  "packetsHeard_noiseFloor": "底噪 {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, other{{packets} 个数据包}}"
 }

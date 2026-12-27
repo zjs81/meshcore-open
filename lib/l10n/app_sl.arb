@@ -2190,51 +2190,9 @@
   "appSettings_languageJa": "Japonski",
   "appSettings_languageKo": "Korejski",
   "radioStats_tooltip": "Statistike za radio in mrežo",
-  "radioStats_notConnected": "Povežite se z napravo, da si ogledate statistiko o radiju.",
   "radioStats_screenTitle": "Radijske statistike",
-  "radioStats_firmwareTooOld": "Statistika za radio zahteva združljivo programsko opremo v8 ali kasnejše.",
+  "radioStats_firmwareTooOld": "Statistika za radio zahteva združljivo programsko opremo v1.11 ali kasnejše.",
   "radioStats_waiting": "Čakam na podatke…",
-  "radioStats_noiseFloor": "Število šuma: {noiseDbm} dBm",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastRssi": "Najkasnejše vrednost RSSI: {rssiDbm} dBm",
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastSnr": "Najkasnejše vrednost SNR: {snr} dB",
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "radioStats_txAir": "Čas na TX (skupno): {seconds} s",
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_rxAir": "Čas, namenjen RX-ju (skupno): {seconds} s",
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_chartCaption": "Ravnovredna raven šuma (dBm) za nedavne vzorce.",
   "radioStats_stripNoise": "Število šuma: {noiseDbm} dBm",
   "@radioStats_stripNoise": {
     "placeholders": {
@@ -2245,7 +2203,6 @@
   },
   "radioStats_stripWaiting": "Prejemanje statistike o radiju…",
   "radioStats_settingsTile": "Radijske statistike",
-  "radioStats_settingsSubtitle": "Število šumov, RSSI, SNR in čas, ki ga je napolnila oprema",
   "translation_composerTitle": "Preprištejte, preden pošljete",
   "translation_title": "Prevod",
   "translation_enableSubtitle": "Prevedite vstopne sporočila in omogočite predhodno prevajanje.",
@@ -4919,5 +4876,44 @@
   "packetsHeard_valueCopied": "Kopirano: {name}",
   "packetsHeard_bytesCopied": "Bajti paketa kopirani",
   "packetsHeard_openContact": "Odpri stik",
-  "packetsHeard_viewPath": "Pokaži pot"
+  "packetsHeard_viewPath": "Pokaži pot",
+  "radioStats_settingsSummary": "Signal, paketi, ponovitelji in čas v etru",
+  "radioStats_noReply": "Radio še ni odgovoril. Radijske statistike potrebujejo companion vdelano programsko opremo v1.11 ali novejšo",
+  "radioStats_signalDescription": "Raven šuma in paketi, ki jih je slišal vaš radio, {span}",
+  "radioStats_signalChart": "Raven šuma in RSSI paketov, {span}",
+  "radioStats_noiseRange": "Raven šuma od {min} do {max} dBm",
+  "radioStats_rssiRange": "RSSI paketov od {min} do {max} dBm",
+  "radioStats_legendNoise": "Raven šuma",
+  "radioStats_legendPackets": "RSSI paketov",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "zdaj",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "paketi na minuto",
+  "radioStats_axisSecondsPerMinute": "sekunde v etru na minuto",
+  "radioStats_sectionPackets": "Nedavni paketi",
+  "radioStats_packetsDescription": "Paketi, ki jih je slišal vaš radio, {span}",
+  "radioStats_lastPacket": "Zadnji paket",
+  "radioStats_secondsAgo": "pred {seconds}s",
+  "radioStats_heard": "Slišano",
+  "radioStats_perMinutes": "/ {minutes} min",
+  "radioStats_packetsChart": "Slišani paketi na minuto, {span}",
+  "radioStats_mostInMinute": "Največ v eni minuti: {count}",
+  "radioStats_noRepeatersIn": "Nobenega v zadnjih {minutes} min",
+  "radioStats_repeatersDescription": "Ponovitelji, ki jih je slišal vaš radio, {span}",
+  "radioStats_moreRepeaters": "+{count} več",
+  "radioStats_timeOnAir": "Čas v etru",
+  "radioStats_averageOver": "povprečje za {minutes} min",
+  "radioStats_averageSinceStart": "povprečje od zagona",
+  "radioStats_airtimeDescription": "Čas, ko je vaš radio oddajal in sprejemal, {span}",
+  "radioStats_sectionSinceStart": "Čas v etru od zagona",
+  "radioStats_sinceStartDescription": "Skupaj od zagona radia pred {duration}",
+  "radioStats_lastMinutes": "zadnjih {minutes} min",
+  "radioStats_lastSeconds": "zadnjih {seconds} s",
+  "radioStats_accuracyNote": "Podatki so najbolj podrobni, ko je to okno odprto (branje vsako 1 s namesto 30 s v ozadju)",
+  "radioStats_airtimeChart": "Sekunde v etru na minuto, {span}",
+  "radioStats_airtimeTotals": "Oddajanje {tx} s, sprejem {rx} s",
+  "radioStats_sectionRepeaters": "Zaznani ponovitelji",
+  "packetsHeard_noiseFloor": "raven šuma {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, one{{packets} paket} two{{packets} paketa} few{{packets} paketi} other{{packets} paketov}}"
 }
