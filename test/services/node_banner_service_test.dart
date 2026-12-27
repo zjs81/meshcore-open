@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -17,6 +18,32 @@ String _doh(String data, {int status = 0, int ttl = 300}) => jsonEncode({
     {'name': '_banner.meshcoreopen.org', 'type': 16, 'TTL': ttl, 'data': data},
   ],
 });
+
+class _TrackingClient extends http.BaseClient {
+  final Future<http.StreamedResponse> Function(http.BaseRequest request)
+  _onSend;
+  int sendCount = 0;
+  int closeCount = 0;
+
+  _TrackingClient(this._onSend);
+
+  factory _TrackingClient.fromMock(MockClientHandler handler) {
+    final mock = MockClient(handler);
+    return _TrackingClient(mock.send);
+  }
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) {
+    sendCount++;
+    return _onSend(request);
+  }
+
+  @override
+  void close() {
+    closeCount++;
+    super.close();
+  }
+}
 
 void main() {
   setUp(() async {
@@ -103,5 +130,159 @@ void main() {
       client: MockClient((_) async => http.Response('', 503)),
     );
     expect(await serverError.load(), isNull);
+  });
+
+  group('http.Client lifecycle', () {
+    test('cache hit does not create an internal client', () async {
+      final now = DateTime(2026, 1, 1);
+      final prefs = PrefsManager.instance;
+      await prefs.setString('node_banner_txt', _record);
+      await prefs.setInt(
+        'node_banner_expires_ms',
+        now.add(const Duration(minutes: 5)).millisecondsSinceEpoch,
+      );
+
+      var createdCount = 0;
+      final service = NodeBannerService(
+        now: () => now,
+        clientFactory: () {
+          createdCount++;
+          return _TrackingClient.fromMock(
+            (_) async => http.Response(_doh('"$_record"'), 200),
+          );
+        },
+      );
+
+      expect(createdCount, 0);
+      final config = await service.load();
+      expect(config?.title, 'Need a node?');
+      expect(createdCount, 0);
+    });
+
+    test(
+      'internally created client is closed after success and re-created on expiry',
+      () async {
+        var now = DateTime(2026, 1, 1);
+        final created = <_TrackingClient>[];
+        final service = NodeBannerService(
+          now: () => now,
+          clientFactory: () {
+            final client = _TrackingClient.fromMock(
+              (_) async => http.Response(_doh('"$_record"'), 200),
+            );
+            created.add(client);
+            return client;
+          },
+        );
+
+        expect(created, isEmpty);
+
+        expect((await service.load())?.title, 'Need a node?');
+        expect(created, hasLength(1));
+        expect(created[0].sendCount, 1);
+        expect(created[0].closeCount, 1);
+
+        // Cached hit reuses PrefsManager without instantiating another client.
+        expect((await service.load())?.title, 'Need a node?');
+        expect(created, hasLength(1));
+
+        // Expired cache creates and closes a new internal client.
+        now = now.add(const Duration(minutes: 6));
+        expect((await service.load())?.title, 'Need a node?');
+        expect(created, hasLength(2));
+        expect(created[1].sendCount, 1);
+        expect(created[1].closeCount, 1);
+      },
+    );
+
+    test(
+      'internally created client is closed on exception, HTTP error, and timeout',
+      () async {
+        final errorClients = <_TrackingClient>[];
+        final failingService = NodeBannerService(
+          clientFactory: () {
+            final client = _TrackingClient.fromMock(
+              (_) async => throw http.ClientException('offline'),
+            );
+            errorClients.add(client);
+            return client;
+          },
+        );
+        expect(await failingService.load(), isNull);
+        expect(errorClients, hasLength(1));
+        expect(errorClients[0].closeCount, 1);
+
+        final httpErrorClients = <_TrackingClient>[];
+        final httpErrorService = NodeBannerService(
+          clientFactory: () {
+            final client = _TrackingClient.fromMock(
+              (_) async => http.Response('', 503),
+            );
+            httpErrorClients.add(client);
+            return client;
+          },
+        );
+        expect(await httpErrorService.load(), isNull);
+        expect(httpErrorClients, hasLength(1));
+        expect(httpErrorClients[0].closeCount, 1);
+
+        final timeoutClients = <_TrackingClient>[];
+        final timeoutService = NodeBannerService(
+          timeout: const Duration(milliseconds: 10),
+          clientFactory: () {
+            final client = _TrackingClient(
+              (_) => Completer<http.StreamedResponse>().future,
+            );
+            timeoutClients.add(client);
+            return client;
+          },
+        );
+        expect(await timeoutService.load(), isNull);
+        expect(timeoutClients, hasLength(1));
+        expect(timeoutClients[0].closeCount, 1);
+      },
+    );
+
+    test(
+      'injected client is not closed by load() on success or failure',
+      () async {
+        var now = DateTime(2026, 1, 1);
+        final okClient = _TrackingClient.fromMock(
+          (_) async => http.Response(_doh('"$_record"'), 200),
+        );
+        final okService = NodeBannerService(client: okClient, now: () => now);
+
+        expect((await okService.load())?.title, 'Need a node?');
+        expect(okClient.sendCount, 1);
+        expect(okClient.closeCount, 0);
+
+        now = now.add(const Duration(minutes: 6));
+        expect((await okService.load())?.title, 'Need a node?');
+        expect(okClient.sendCount, 2);
+        expect(okClient.closeCount, 0);
+
+        final failingClient = _TrackingClient.fromMock(
+          (_) async => throw http.ClientException('offline'),
+        );
+        SharedPreferences.setMockInitialValues({});
+        PrefsManager.reset();
+        await PrefsManager.initialize();
+        final failingService = NodeBannerService(client: failingClient);
+        expect(await failingService.load(), isNull);
+        expect(failingClient.sendCount, 1);
+        expect(failingClient.closeCount, 0);
+
+        final timeoutClient = _TrackingClient(
+          (_) => Completer<http.StreamedResponse>().future,
+        );
+        final timeoutService = NodeBannerService(
+          client: timeoutClient,
+          timeout: const Duration(milliseconds: 10),
+        );
+        expect(await timeoutService.load(), isNull);
+        expect(timeoutClient.sendCount, 1);
+        expect(timeoutClient.closeCount, 0);
+      },
+    );
   });
 }
