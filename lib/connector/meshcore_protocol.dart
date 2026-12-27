@@ -1282,10 +1282,20 @@ Uint8List buildSetDefaultFloodScopeFrame(String region) {
   );
 }
 
+const int _maxFloodScopeKeyCacheEntries = 256;
+final Map<String, Uint8List> _floodScopeKeyCache = <String, Uint8List>{};
+
 Uint8List floodScopeKeyForRegion(String region) {
   final name = region.startsWith('#') ? region : '#$region';
+  final cached = _floodScopeKeyCache[name];
+  if (cached != null) return cached;
+  if (_floodScopeKeyCache.length >= _maxFloodScopeKeyCacheEntries) {
+    _floodScopeKeyCache.clear();
+  }
   final hash = crypto.sha256.convert(utf8.encode(name)).bytes;
-  return Uint8List.fromList(hash.sublist(0, 16));
+  final key = Uint8List.fromList(hash.sublist(0, 16)).asUnmodifiableView();
+  _floodScopeKeyCache[name] = key;
+  return key;
 }
 
 Uint8List floodTransportCode({

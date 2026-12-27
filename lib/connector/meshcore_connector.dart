@@ -6624,7 +6624,7 @@ class MeshCoreConnector extends ChangeNotifier {
     final channels = _channels.isNotEmpty ? _channels : _cachedChannels;
     for (final channel in channels) {
       if (channel.isEmpty) continue;
-      if (_computeChannelHash(channel.psk) != channelHash) continue;
+      if (channel.channelHash != channelHash) continue;
       // Null unless the MAC matches this channel's key.
       final plain = _decryptPayload(channel.psk, encrypted);
       if (plain == null || plain.length < 3) continue;
@@ -9796,7 +9796,7 @@ class MeshCoreConnector extends ChangeNotifier {
     final encrypted = Uint8List.fromList(payload.sublist(1));
     final channels = _channels.isNotEmpty ? _channels : _cachedChannels;
     for (final channel in channels) {
-      if (channel.isEmpty || _computeChannelHash(channel.psk) != payload[0]) {
+      if (channel.isEmpty || channel.channelHash != payload[0]) {
         continue;
       }
       final plain = _decryptPayload(channel.psk, encrypted);
@@ -9870,8 +9870,7 @@ class MeshCoreConnector extends ChangeNotifier {
           : _cachedChannels;
       for (final channel in channelsToSearch) {
         if (channel.isEmpty) continue;
-        final hash = _computeChannelHash(channel.psk);
-        if (hash != channelHash) continue;
+        if (channel.channelHash != channelHash) continue;
         try {
           final decryptedBytes = _decryptPayload(channel.psk, encrypted);
           if (decryptedBytes == null || decryptedBytes.length < 6) continue;
@@ -10509,14 +10508,11 @@ class MeshCoreConnector extends ChangeNotifier {
   int? _slotForChannelId(String channelId) =>
       _lowestSlotFor(_slotChannelIds, channelId);
 
-  int _computeChannelHash(Uint8List psk) {
-    final digest = crypto.sha256.convert(psk).bytes;
-    return digest[0];
-  }
-
   String? resolveTransportRegion(RawPacket packet) {
+    final transportCodes = packet.transportCodes;
     if (packet.routeType != _routeTransportFlood ||
-        packet.transportCodes == null) {
+        transportCodes == null ||
+        transportCodes.length < 2) {
       return null;
     }
 
@@ -10546,17 +10542,18 @@ class MeshCoreConnector extends ChangeNotifier {
         keys[name] = radioDefaultKey;
       }
     }
-    final candidates = keys.keys.toList()..sort();
+    final code0 = transportCodes[0];
+    final code1 = transportCodes[1];
     String? match;
-    for (final region in candidates) {
+    for (final entry in keys.entries) {
       final code = floodTransportCode(
-        scopeKey: keys[region]!,
+        scopeKey: entry.value,
         payloadType: packet.payloadType,
         payload: packet.payload,
       );
-      if (!_pathsEqual(code, packet.transportCodes!.sublist(0, 2))) continue;
+      if (code[0] != code0 || code[1] != code1) continue;
       if (match != null) return null;
-      match = region;
+      match = entry.key;
     }
     return match;
   }

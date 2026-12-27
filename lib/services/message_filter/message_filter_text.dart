@@ -193,7 +193,9 @@ class MessageFilterText {
     return regExp;
   }
 
-  static bool _matchesNormalized(
+  /// Whether an already-normalized [normalizedPattern] matches an
+  /// already-normalized [normalizedTarget] under [match].
+  static bool matchesNormalized(
     String normalizedPattern,
     FilterRuleMatch match,
     String normalizedTarget,
@@ -212,15 +214,11 @@ class MessageFilterText {
 
   /// Whether [rule]'s pattern matches [sender] (ignores the rule's field).
   static bool matchesSender(FilterRule rule, String sender) =>
-      _matchesNormalized(
-        normalize(rule.pattern),
-        rule.match,
-        normalize(sender),
-      );
+      matchesNormalized(normalize(rule.pattern), rule.match, normalize(sender));
 
   /// Whether [rule]'s pattern matches [text] (ignores the rule's field).
   static bool matchesText(FilterRule rule, String text) =>
-      _matchesNormalized(normalize(rule.pattern), rule.match, normalize(text));
+      matchesNormalized(normalize(rule.pattern), rule.match, normalize(text));
 
   /// Whether [rule] matches the message, honouring the rule's field.
   ///
