@@ -106,11 +106,7 @@ void main() {
           '${heard ? 'a' : 'no'} repeater heard', (tester) async {
         if (heard) {
           connector.repeaters = [
-            DirectRepeater(
-              pubkeyPrefix: [0xAB, 0xCD, 0xEF],
-              pathHashWidth: 3,
-              snr: -12.5,
-            ),
+            DirectRepeater(pubkeyPrefix: [0xAB, 0xCD, 0xEF], snr: -12.5),
           ];
         }
         for (final width in [60, 80, 109, 110, 160, 219, 220, 240, 280, 400]) {

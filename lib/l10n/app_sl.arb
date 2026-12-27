@@ -1024,7 +1024,6 @@
   "repeater_received": "Prejeto",
   "repeater_duplicates": "Duplikati",
   "repeater_daysHoursMinsSecs": "{days} dni {hours}h {minutes}m {seconds}s",
-  "repeater_hoursMinsSecs": "{hours}h {minutes}m {seconds}s",
   "@repeater_daysHoursMinsSecs": {
     "placeholders": {
       "days": {
@@ -1041,6 +1040,7 @@
       }
     }
   },
+  "repeater_hoursMinsSecs": "{hours}h {minutes}m {seconds}s",
   "repeater_packetTxTotal": "Skupno: {total}, Flood: {flood}, Neposredno: {direct}",
   "@repeater_packetTxTotal": {
     "placeholders": {
@@ -1463,6 +1463,13 @@
   "channelPath_timeLabel": "Ura",
   "channelPath_repeatsLabel": "Ponovitve",
   "channelPath_pathLabel": "Pot {index}",
+  "@channelPath_pathLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "channelPath_observedLabel": "Opazovani",
   "channelPath_observedPathTitle": "Opazovana pot {index} • {hops}",
   "@channelPath_observedPathTitle": {
@@ -1530,13 +1537,6 @@
       }
     }
   },
-  "@channelPath_pathLabel": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
   "channelPath_pathLabelTitle": "Pot",
   "channelPath_observedPathHeader": "Opazovana pot",
   "channelPath_selectedPathLabel": "{label} • {prefixes}",
@@ -1564,6 +1564,11 @@
   "listFilter_roomServers": "Smeti za prostore",
   "listFilter_unreadOnly": "Nezbrani samo",
   "listFilter_newGroup": "Nova skupina",
+  "repeater_neighborsSubtitle": "Poglej sosede brez vmesnih skokov.",
+  "repeater_neighbors": "Sosedi",
+  "neighbors_receivedData": "Prejeto podatke o sosedih",
+  "neighbors_requestTimedOut": "Sosedi zahtevajo izklop po dogovoru.",
+  "neighbors_errorLoading": "Napaka pri obnašanju sosedov: {error}",
   "@neighbors_errorLoading": {
     "placeholders": {
       "error": {
@@ -1571,11 +1576,6 @@
       }
     }
   },
-  "repeater_neighborsSubtitle": "Poglej sosede brez vmesnih skokov.",
-  "repeater_neighbors": "Sosedi",
-  "neighbors_receivedData": "Prejeto podatke o sosedih",
-  "neighbors_requestTimedOut": "Sosedi zahtevajo izklop po dogovoru.",
-  "neighbors_errorLoading": "Napaka pri obnašanju sosedov: {error}",
   "neighbors_repeatersNeighbors": "Ponovitve Sosedi",
   "neighbors_noData": "Niso na voljo podatki o sosedih.",
   "channels_joinPrivateChannel": "Pridružite se zasebni skupini",
@@ -1590,6 +1590,7 @@
   "channels_scanQrCodeComingSoon": "Kmalu",
   "channels_enterHashtag": "Vnesite hashtag",
   "channels_hashtagHint": "npr. #ekipa",
+  "neighbors_unknownContact": "Nepoznano {pubkey}",
   "@neighbors_unknownContact": {
     "placeholders": {
       "pubkey": {
@@ -1597,6 +1598,7 @@
       }
     }
   },
+  "neighbors_heardAgo": "Udeleženec je prejel sporočilo {time} nazaj.",
   "@neighbors_heardAgo": {
     "placeholders": {
       "time": {
@@ -1604,8 +1606,6 @@
       }
     }
   },
-  "neighbors_unknownContact": "Nepoznano {pubkey}",
-  "neighbors_heardAgo": "Udeleženec je prejel sporočilo {time} nazaj.",
   "settings_locationGPSEnable": "Omogoči GPS",
   "settings_locationGPSEnableSubtitle": "Sproti posodablja lokacijo iz GPS-a radia.",
   "settings_locationIntervalSec": "Interval posodabljanja (sekunde)",
@@ -1613,6 +1613,12 @@
   "settings_locationIntervalInvalid": "Intervallo mora biti vsaj 60 sekund in manj kot 86400 sekund.",
   "contacts_manageRoom": "Upravljajte strežnik sobe",
   "room_management": "Upravljanje stremlišča",
+  "community_createDesc": "Ustvari novo skupnost in jo deli preko QR kode.",
+  "community_title": "Skupnost",
+  "common_ok": "V redu",
+  "community_create": "Ustvari skupnost",
+  "community_joinTitle": "Pridružite se skupnosti",
+  "community_joinConfirmation": "Želiš se pridružiti skupnosti \"{name}\"?",
   "@community_joinConfirmation": {
     "placeholders": {
       "name": {
@@ -1620,61 +1626,6 @@
       }
     }
   },
-  "@community_created": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_joined": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_qrInstructions": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_alreadyMemberMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_deleteConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_deleted": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_forCommunity": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "community_createDesc": "Ustvari novo skupnost in jo deli preko QR kode.",
-  "community_title": "Skupnost",
-  "common_ok": "V redu",
-  "community_create": "Ustvari skupnost",
-  "community_joinTitle": "Pridružite se skupnosti",
-  "community_joinConfirmation": "Želiš se pridružiti skupnosti \"{name}\"?",
   "community_scanQr": "Skeniraj QR kode skupnosti",
   "community_scanInstructions": "Nasmerite kamero s skupnostnim QR kodom.",
   "community_showQr": "Pokaži QR kodo",
@@ -1684,13 +1635,41 @@
   "community_enterName": "Vnesite ime skupnosti",
   "community_join": "Pridružiti se",
   "community_created": "Skupnost \"{name}\" je bila ustvarila.",
+  "@community_created": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_joined": "Prilojen k skupnosti \"{name}\"",
+  "@community_joined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_qrTitle": "Delite skupnost",
   "community_qrInstructions": "Skenirajte to QR kodo za vključitev {name}.",
+  "@community_qrInstructions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_hashtagPrivacyHint": "Hashtag kanali skupnosti so dostopni samo članom skupnosti",
   "community_invalidQrCode": "Neveljaven QR koden skupnosti",
   "community_alreadyMember": "Že član",
   "community_alreadyMemberMessage": "Kljub temu ste že član/ka {name}.",
+  "@community_alreadyMemberMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_addPublicChannel": "Dodaj Objavni Kanal Komunitarja",
   "community_addPublicChannelHint": "Samodejno dodaj javni kanal za to skupnost.",
   "community_noCommunities": "Še nobena skupnost se ni pridružila.",
@@ -1698,6 +1677,13 @@
   "community_manageCommunities": "Upravljanje skupnosti",
   "community_delete": "Opusti skupnost",
   "community_deleteConfirm": "Zapusti \"{name}\"?",
+  "@community_deleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_deleteChannelsWarning": "To bo izbrisalo tudi {count} kanal/kanalov in njihova sporočila.",
   "@community_deleteChannelsWarning": {
     "placeholders": {
@@ -1707,6 +1693,13 @@
     }
   },
   "community_deleted": "Zapustil skupnost \"{name}\"",
+  "@community_deleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_addHashtagChannel": "Dodaj hashtag kanal",
   "community_addHashtagChannelDesc": "Dodajte hashtag kanal za to skupnost.",
   "community_selectCommunity": "Izberi skupnost",
@@ -1715,28 +1708,7 @@
   "community_communityHashtag": "Skupnostni hashtag",
   "community_communityHashtagDesc": "Izključeno za uporabnike skupnosti",
   "community_forCommunity": "Za {name}",
-  "@community_regenerateSecretConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_secretRegenerated": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_secretUpdated": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_scanToUpdateSecret": {
+  "@community_forCommunity": {
     "placeholders": {
       "name": {
         "type": "String"
@@ -1744,13 +1716,34 @@
     }
   },
   "community_secretRegenerated": "Geslo za \"{name}\" ponovno ustvarjeno",
+  "@community_secretRegenerated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_regenerateSecret": "Ponovno ustvari geslo",
   "community_regenerateSecretConfirm": "Preberite novo tajno geslo za \"{name}\"? Vsi članici morajo prebrati novo QR kodo, da lahko nadaljujejo s komunikacijo.",
+  "@community_regenerateSecretConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_regenerate": "Preberi znova",
   "community_scanToUpdateSecret": "Skeniraj novo QR kodo za posodabljanje ključa za {name}",
+  "@community_scanToUpdateSecret": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_updateSecret": "Ažuriraj ključ",
   "community_secretUpdated": "Skrivnostno spremembo za \"{name}\"",
-  "@contacts_pathTraceTo": {
+  "@community_secretUpdated": {
     "placeholders": {
       "name": {
         "type": "String"
@@ -1769,6 +1762,13 @@
   "contacts_roomPing": "Ping strežnik sobe",
   "contacts_chatTraceRoute": "Slediti poti žarkov",
   "contacts_pathTraceTo": "Sledi poti do {name}",
+  "@contacts_pathTraceTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "appSettings_languageRu": "Ruščina",
   "appSettings_languageUk": "Ukrajinščina",
   "appSettings_enableMessageTracing": "Pokaži celotno pot prek repetitorjev v sporočilih",
@@ -1821,7 +1821,6 @@
   "scanner_browserCannotConnectMessage": "Odprite to stran prek HTTPS v brskalniku Chrome ali Edge na računalniku ali v brskalniku Chrome v sistemu Android. Lahko pa uporabite aplikacijo MeshCore Open.",
   "scanner_bluetoothOff": "Bluetooth je izklopljen",
   "snrIndicator_lastSeen": "Zadnjič videno",
-  "snrIndicator_nearByRepeaters": "Bližnji ponovitelji",
   "chat_ShowAllPaths": "Prikaži vse poti",
   "settings_clientRepeatFreqWarning": "Za ponovni prenos na brezžični način so potrebne frekvence 433, 869 ali 918 MHz.",
   "settings_clientRepeat": "Način ponavljanja brez omrežja",
@@ -1976,6 +1975,8 @@
   "listFilter_favorites": "Priljubljene",
   "listFilter_removeFromFavorites": "Odstrani iz priljubljenih",
   "listFilter_addToFavorites": "Dodaj v priljubljene",
+  "contacts_unread": "Neprebrano",
+  "contacts_searchFavorites": "Iskanje {number}{str} priljubljenih...",
   "@contacts_searchFavorites": {
     "placeholders": {
       "number": {
@@ -1986,26 +1987,7 @@
       }
     }
   },
-  "@contacts_searchUsers": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
-  "@contacts_searchRepeaters": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
+  "contacts_searchRoomServers": "Išči {number}{str} strežnikov sob...",
   "@contacts_searchRoomServers": {
     "placeholders": {
       "number": {
@@ -2016,12 +1998,29 @@
       }
     }
   },
-  "contacts_unread": "Neprebrano",
-  "contacts_searchFavorites": "Iskanje {number}{str} priljubljenih...",
-  "contacts_searchRoomServers": "Išči {number}{str} strežnikov sob...",
   "contacts_searchContactsNoNumber": "Iskanje stikov...",
   "contacts_searchRepeaters": "Išči {number}{str} ponavljalnike...",
+  "@contacts_searchRepeaters": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_searchUsers": "Išči {number}{str} uporabnikov...",
+  "@contacts_searchUsers": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
   "settings_contactSettings": "Nastavitve stika",
   "contactsSettings_autoAddTitle": "Avtomatsko dodajanje stikov",
   "contactsSettings_autoAddDescription": "Na novo slišana vozlišča teh vrst se dodajo med stike radia. Druge lahko dodate pozneje na zaslonu »Odkriti stiki«.",
@@ -2084,6 +2083,13 @@
   "contactsSettings_hopLimitSubtitle": "Radio avtomatsko doda le stike z manj skoki od te vrednosti. Seznam »Odkriti stiki« še vedno shrani vse.",
   "contactsSettings_evictDiscoveredContactsTitle": "Omeji odkrite stike",
   "contactsSettings_evictDiscoveredContactsSubtitle": "Aplikacija omeji seznam »Odkriti stiki« na {limit} vnosov. Ko je omejitev dosežena, se starejši stiki odstranijo. Izklopite za odpravo omejitve.",
+  "@contactsSettings_evictDiscoveredContactsSubtitle": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
   "common_deleteAll": "Izbriši vse",
   "discoveredContacts_deleteContactAllContent": "Ste prepričani, da želite izbrisati vse odkrite kontakte?",
   "discoveredContacts_deleteContactAll": "Izbriši vse odkrite kontakte",
@@ -2108,6 +2114,8 @@
   "usbErrorNoDeviceSelected": "Ni bilo izbranega USB naprave.",
   "usbErrorPortClosed": "USB povezava ni aktivirana.",
   "usbFallbackDeviceName": "Naprave za serijsko komunikacijo preko spleta",
+  "usbStatus_searching": "Iskanje USB naprav...",
+  "usbConnectionFailed": "Napaka pri povezavi preko USB: {error}",
   "@usbConnectionFailed": {
     "placeholders": {
       "error": {
@@ -2115,16 +2123,7 @@
       }
     }
   },
-  "usbStatus_searching": "Iskanje USB naprav...",
-  "usbConnectionFailed": "Napaka pri povezavi preko USB: {error}",
   "usbErrorConnectTimedOut": "Vzpostavitve ni bilo mogo. Prosimo, da se prepričate, da ima naprave trenutno nameštan firmware USB Companion.",
-  "@tcpConnectionFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "connectionChoiceTcpLabel": "TCP",
   "tcpHostLabel": "IP naslov",
   "tcpHostHint": "192.168.40.10",
@@ -2135,18 +2134,15 @@
   "tcpErrorUnsupported": "Transport preko protokola TCP ni podprt na tej platformi.",
   "tcpErrorTimedOut": "Povezava TCP je presegla časovno obdobje.",
   "tcpConnectionFailed": "Napaka pri povezavi TCP: {error}",
-  "map_showDiscoveryContacts": "Prikaži odkritja kontaktov",
-  "map_setAsMyLocation": "Nastavite to kot mojo lokacijo",
-  "@path_routeWeight": {
+  "@tcpConnectionFailed": {
     "placeholders": {
-      "weight": {
-        "type": "String"
-      },
-      "max": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "map_showDiscoveryContacts": "Prikaži odkritja kontaktov",
+  "map_setAsMyLocation": "Nastavite to kot mojo lokacijo",
   "settings_privacy": "Nastavitve zasebnosti",
   "settings_privacySettingsDescription": "Izberite, katere informacije vaš naprava deli z drugimi.",
   "settings_telemetryBaseMode": "Osnovni način telemetrije",
@@ -2172,51 +2168,19 @@
   "appSettings_maxMessageRetries": "Največ poskusov pošiljanja sporočila",
   "appSettings_maxMessageRetriesSubtitle": "Število poskusov ponovnega poslanja, preden se sporočilo označuje kot neuspešno",
   "path_routeWeight": "{weight}/{max}",
-  "settings_telemetryModeUpdated": "Način telemetrije posodobljen",
-  "map_showOverlaps": "Prekrivanje ključa ponovnega predvajanja",
-  "map_runTraceWithReturnPath": "Vrni se nazaj po isti poti.",
-  "@radioStats_noiseFloor": {
+  "@path_routeWeight": {
     "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
+      "weight": {
+        "type": "String"
+      },
+      "max": {
         "type": "String"
       }
     }
   },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_stripNoise": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
+  "settings_telemetryModeUpdated": "Način telemetrije posodobljen",
+  "map_showOverlaps": "Prekrivanje ključa ponovnega predvajanja",
+  "map_runTraceWithReturnPath": "Vrni se nazaj po isti poti.",
   "appSettings_languageHu": "Madžarski",
   "appSettings_jumpToOldestUnreadSubtitle": "Ko odpirate klepet z neprebranimi sporočili, se premaknite na prvo neprebrano sporočilo, namesto najnovejšega.",
   "appSettings_autoFetchRepeaterSettings": "Samodejno pridobi nastavitve repetitorja",
@@ -2231,22 +2195,57 @@
   "radioStats_firmwareTooOld": "Statistika za radio zahteva združljivo programsko opremo v8 ali kasnejše.",
   "radioStats_waiting": "Čakam na podatke…",
   "radioStats_noiseFloor": "Število šuma: {noiseDbm} dBm",
-  "radioStats_lastRssi": "Najkasnejše vrednost RSSI: {rssiDbm} dBm",
-  "radioStats_lastSnr": "Najkasnejše vrednost SNR: {snr} dB",
-  "radioStats_txAir": "Čas na TX (skupno): {seconds} s",
-  "radioStats_rxAir": "Čas, namenjen RX-ju (skupno): {seconds} s",
-  "radioStats_chartCaption": "Ravnovredna raven šuma (dBm) za nedavne vzorce.",
-  "radioStats_stripNoise": "Število šuma: {noiseDbm} dBm",
-  "radioStats_stripWaiting": "Prejemanje statistike o radiju…",
-  "radioStats_settingsTile": "Radijske statistike",
-  "radioStats_settingsSubtitle": "Število šumov, RSSI, SNR in čas, ki ga je napolnila oprema",
-  "@translation_downloadFailed": {
+  "@radioStats_noiseFloor": {
     "placeholders": {
-      "error": {
+      "noiseDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_lastRssi": "Najkasnejše vrednost RSSI: {rssiDbm} dBm",
+  "@radioStats_lastRssi": {
+    "placeholders": {
+      "rssiDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_lastSnr": "Najkasnejše vrednost SNR: {snr} dB",
+  "@radioStats_lastSnr": {
+    "placeholders": {
+      "snr": {
         "type": "String"
       }
     }
   },
+  "radioStats_txAir": "Čas na TX (skupno): {seconds} s",
+  "@radioStats_txAir": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_rxAir": "Čas, namenjen RX-ju (skupno): {seconds} s",
+  "@radioStats_rxAir": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_chartCaption": "Ravnovredna raven šuma (dBm) za nedavne vzorce.",
+  "radioStats_stripNoise": "Število šuma: {noiseDbm} dBm",
+  "@radioStats_stripNoise": {
+    "placeholders": {
+      "noiseDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_stripWaiting": "Prejemanje statistike o radiju…",
+  "radioStats_settingsTile": "Radijske statistike",
+  "radioStats_settingsSubtitle": "Število šumov, RSSI, SNR in čas, ki ga je napolnila oprema",
   "translation_composerTitle": "Preprištejte, preden pošljete",
   "translation_title": "Prevod",
   "translation_enableSubtitle": "Prevedite vstopne sporočila in omogočite predhodno prevajanje.",
@@ -2270,14 +2269,19 @@
   "translation_modelDownloaded": "Model za prevajanje je bil naložen.",
   "translation_downloadStopped": "Prenos je bil prekinjen.",
   "translation_downloadFailed": "Izgovoritev ni bila uspešna: {error}",
-  "translation_enterUrlFirst": "Najprej vnesite URL model.",
-  "@scanner_linuxPairingPinPrompt": {
+  "@translation_downloadFailed": {
     "placeholders": {
-      "deviceName": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "translation_enterUrlFirst": "Najprej vnesite URL model.",
+  "translation_translateBeforeSending": "Preprištejte, preden pošljete",
+  "translation_composerDisabledHint": "Pošljite sporočila v originalnem tipkanem jeziku.",
+  "translation_composerEnabledHint": "Vsebina sporočil bo prevedena, preden jih pošljemo.",
+  "translation_messageTranslation": "Prevod sporočila",
+  "translation_translateTo": "Prevesti v {language}",
   "@translation_translateTo": {
     "placeholders": {
       "language": {
@@ -2285,27 +2289,29 @@
       }
     }
   },
-  "translation_translateBeforeSending": "Preprištejte, preden pošljete",
-  "translation_composerDisabledHint": "Pošljite sporočila v originalnem tipkanem jeziku.",
-  "translation_composerEnabledHint": "Vsebina sporočil bo prevedena, preden jih pošljemo.",
-  "translation_messageTranslation": "Prevod sporočila",
-  "translation_translateTo": "Prevesti v {language}",
   "translation_translationOptions": "Možnosti prevoda",
   "translation_systemLanguage": "Jezik sistema",
   "scanner_linuxPairingShowPin": "Prikaži PIN",
   "scanner_linuxPairingHidePin": "Skrij PIN",
   "scanner_linuxPairingPinPrompt": "Vnesite PIN za {deviceName} (pustite prazno, če ga ni).",
+  "@scanner_linuxPairingPinPrompt": {
+    "placeholders": {
+      "deviceName": {
+        "type": "String"
+      }
+    }
+  },
   "scanner_linuxPairingPinTitle": "Bluetooth PIN za seznanjanje",
   "repeater_cliQuickDiscovery": "Odkrijte sosede",
   "repeater_cliQuickClockSync": "Usklajevanje ure",
-  "@repeater_clockSyncAfterLogin": {
-    "description": "Repeater setting: auto sync device clock after successful login"
-  },
+  "repeater_clockSyncAfterLoginSubtitle": "Privzeto sledi Repetitorjem in sobam v nastavitvah. Vklop in Izklop veljata samo za ta repetitor.",
   "@repeater_clockSyncAfterLoginSubtitle": {
     "description": "Repeater setting subtitle: describes the clock sync after login behavior"
   },
-  "repeater_clockSyncAfterLoginSubtitle": "Privzeto sledi Repetitorjem in sobam v nastavitvah. Vklop in Izklop veljata samo za ta repetitor.",
   "repeater_clockSyncAfterLogin": "Sinhronizacija ure po prijavi",
+  "@repeater_clockSyncAfterLogin": {
+    "description": "Repeater setting: auto sync device clock after successful login"
+  },
   "repeater_guest": "Informacije o repetitorju",
   "chat_sendMessage": "Pošlji sporočilo",
   "room_guest": "Informacije o strežniku",
@@ -2423,6 +2429,10 @@
   "chat_score": "Score",
   "settings_multiAck": "Več potrdil",
   "map_sharedAt": "Deljeno",
+  "losBlockedSpotsHint": "Dotaknite blokirano točko, da jo označite na zemljeplati.",
+  "losSelectedObstructionTitle": "Izbrano ovire",
+  "losBlockedSpotsTitle": "Zasedena parkirišča",
+  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
   "@losBlockedSpotChip": {
     "placeholders": {
       "distance": {
@@ -2439,6 +2449,7 @@
       }
     }
   },
+  "losSelectedObstructionDetails": "Blocked by {obstruction} {heightUnit}, {distanceFromA} from A and {distanceFromB} from B ({distanceUnit}).",
   "@losSelectedObstructionDetails": {
     "placeholders": {
       "obstruction": {
@@ -2458,54 +2469,11 @@
       }
     }
   },
-  "losBlockedSpotsHint": "Dotaknite blokirano točko, da jo označite na zemljeplati.",
-  "losSelectedObstructionTitle": "Izbrano ovire",
-  "losBlockedSpotsTitle": "Zasedena parkirišča",
-  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
-  "losSelectedObstructionDetails": "Blocked by {obstruction} {heightUnit}, {distanceFromA} from A and {distanceFromB} from B ({distanceUnit}).",
   "settings_companionDebugLog": "Log zapis za odpravljanje napak",
   "chat_markAsUnread": "Označiti kot neneobdelano",
   "chat_newMessages": "Nove novice",
   "settings_companionDebugLogSubtitle": "Navodila, odgovori in surova podatka za BLE/TCP/USB",
   "repeater_chanUtil": "Uporaba kanala",
-  "@routing_lastWorked": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "@routing_deliveryCounts": {
-    "placeholders": {
-      "successes": {
-        "type": "int"
-      },
-      "failures": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_hopCounter": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_invalidTokens": {
-    "placeholders": {
-      "tokens": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_communityShortId": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "common_undo": "Preobrn",
   "messageStatus_delivered": "Dostavljeno",
   "messageStatus_sent": "Pošljeno",
@@ -2538,10 +2506,24 @@
   "routing_qualityFlood": "Slišano prek flooda",
   "routing_qualityUntested": "Ne preizkušen",
   "routing_lastWorked": "delal/a {when}",
+  "@routing_lastWorked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "routing_neverWorked": "nikoli ni bilo potrjeno",
   "routing_floodDelivery": "Dostava prek flooda",
   "pathEditor_title": "Izgradnja poti",
   "pathEditor_hopCounter": "{count} od 64 skokov",
+  "@pathEditor_hopCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_noHops": "Še niso dodani skoki. Za dodajanje skokov v vrstnem redu kliknite na ponovitelje spodaj, ali pa shranite brez dodanih skokov, da ga lahko posredujete neposredno.",
   "pathEditor_addHops": "Dodajte skoke v vrstnem redu.",
   "pathEditor_searchRepeaters": "Iskanje ponovitev",
@@ -2549,72 +2531,41 @@
   "pathEditor_hexLabel": "Predfiks za heksadecimalno šifro",
   "pathEditor_hexHelper": "{count} šestnajstiških znakov na vsak skok, ločenih z vejico",
   "pathEditor_invalidTokens": "Neveljaven: {tokens}",
+  "@pathEditor_invalidTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "pathEditor_tooManyHops": "Največ 64 hopov",
   "pathEditor_usePath": "Uporabite to poto",
   "pathEditor_removeHop": "Odstranite skok",
   "pathEditor_unknownHop": "Neznani ponovitelj",
   "map_zoomIn": "Povečaj",
   "routing_deliveryCounts": "{successes} dostavljenih, {failures} neuspelih",
+  "@routing_deliveryCounts": {
+    "placeholders": {
+      "successes": {
+        "type": "int"
+      },
+      "failures": {
+        "type": "int"
+      }
+    }
+  },
   "map_zoomOut": "Povečajte pogled",
   "map_centerMap": "Krajšarska karta",
   "channels_communityShortId": "ID: {id}...",
+  "@channels_communityShortId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "pathTrace_legendGpsConfirmed": "GPS potrdilo",
   "pathTrace_legendInferred": "Izpeljana lokacija",
-  "@pathMap_hopOf": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_observedPaths": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_alternate": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_hopCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_gpsCount": {
-    "placeholders": {
-      "confirmed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_sharedNodeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_partialAnimation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "scanner_bluetoothWebUnsupported": "Funkcija Bluetooth v tem brskalniku ali na tej napravi ni na voljo. Povežite se prek USB-ja.",
   "scanner_webNoAnswer": "Ni odgovora radia. Preverite, ali je vklopljen, v dosegu in ni povezan z drugo napravo. Če je bil prej seznanjen s to napravo, ga odstranite v sistemskih nastavitvah Bluetooth in poskusite znova.",
   "scanner_webPairingFailed": "Seznanjanje se ni dokončalo. Poskusite znova in vnesite PIN radia, ko ga sistem zahteva.",
@@ -2641,14 +2592,59 @@
   "pathMap_animationOn": "Prikaži animacijo paketa",
   "pathMap_animationOff": "Skrij animacijo paketa",
   "pathMap_hopOf": "Skok {current} od {total}",
+  "@pathMap_hopOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_observedPaths": "Opazovane poti: {count}",
+  "@pathMap_observedPaths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_primary": "Primarna",
   "pathMap_alternate": "Alternativa {index}",
+  "@pathMap_alternate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_legendShared": "Deljen segment",
   "pathMap_legendEstimated": "Ocenjen segment",
   "pathMap_sharedNodeCount": "Uporablja {count} poti",
+  "@pathMap_sharedNodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_partialAnimation": "{count, plural, =1{1 skok nima lokacije — prikazana pot je delna} =2{2 skoka nimata lokacije — prikazana pot je delna} few{{count} skoki nimajo lokacije — prikazana pot je delna} other{{count} skokov nima lokacije — prikazana pot je delna}}",
+  "@pathMap_partialAnimation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_hopCount": "{count, plural, =1{1 skok} =2{2 skoka} few{{count} skoki} other{{count} skokov}}",
+  "@pathMap_hopCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_showAllPaths": "Pokaži vse",
   "pathMap_hidePath": "Skrij pot",
   "pathMap_showPath": "Pokaži pot",
@@ -2658,130 +2654,13 @@
   "pathMap_followPacket": "Zakleni pogled na paket",
   "pathMap_unfollowPacket": "Odkleni pogled od paketa",
   "pathMap_gpsCount": "{confirmed}/{total} GPS",
-  "@settings_deleteRegionConfirm": {
+  "@pathMap_gpsCount": {
     "placeholders": {
-      "region": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_regionSetTo": {
-    "placeholders": {
-      "region": {
-        "type": "String",
-        "example": "de-mitte"
-      }
-    }
-  },
-  "@chat_imagePickFailed": {
-    "description": "Shown when picking or reading a photo to send fails"
-  },
-  "@repeater_pubKeyPrefixHelper": {
-    "placeholders": {
-      "tries": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_packetsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_range": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_longSendBody": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sentConfirmation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_sendFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sendingProgress": {
-    "placeholders": {
-      "sent": {
+      "confirmed": {
         "type": "int"
       },
       "total": {
         "type": "int"
-      }
-    }
-  },
-  "@receivedImage_senderPrefix": {
-    "placeholders": {
-      "prefix": {
-        "type": "String"
-      }
-    }
-  },
-  "@receivedImage_incoming": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_incomplete": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_awaiting": {
-    "placeholders": {
-      "bytes": {
-        "type": "int"
-      },
-      "packets": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_secondsValue": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_minutesSecondsValue": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      },
-      "seconds": {
-        "type": "String"
       }
     }
   },
@@ -2797,6 +2676,13 @@
   "settings_regionDeleted": "Oblikačena regija",
   "settings_deleteRegion": "Prihoda Region",
   "settings_deleteRegionConfirm": "Ostani {region} iz listy regionov?",
+  "@settings_deleteRegionConfirm": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "settings_infoFirmware": "Pravilnik",
   "repeater_pathHashModeOption0": "0 - 1 bajt",
   "repeater_pathHashModeOption1": "1 - 2 bite",
@@ -2816,11 +2702,22 @@
   "appSettings_batteryFullReferenceClearTitle": "Počisti referenco polne napolnjenosti",
   "appSettings_batteryFullReferenceClearConfirm": "Počistim referenco? Novo je mogoče zajeti le takoj po polnem polnjenju.",
   "channels_regionSetTo": "Regija: {region}",
+  "@channels_regionSetTo": {
+    "placeholders": {
+      "region": {
+        "type": "String",
+        "example": "de-mitte"
+      }
+    }
+  },
   "channels_regionNotSet": "Region: brak",
   "channels_regionSelect_Title": "Vablajte region",
   "channels_clearRegion": "Jasna regija",
   "chat_sendImageLora": "Pošlji sliko nizke ločljivosti prek radia",
   "chat_imagePickFailed": "Te slike ni bilo mogoče odpreti",
+  "@chat_imagePickFailed": {
+    "description": "Shown when picking or reading a photo to send fails"
+  },
   "chat_receivedGif": "Otrvljen GIF",
   "repeater_keySettings": "Zamenjaj ključe identitete",
   "repeater_keySettingsSubtitle": "Zamenjaj javni/zasebni par ključev",
@@ -2832,6 +2729,13 @@
   "repeater_pubKeyHelper": "To je javni ključ, ki pripada ustvarjenemu zasebnemu ključu. Nastavite ga ne morete neposredno.",
   "repeater_pubKeyPrefix": "Želena predpona",
   "repeater_pubKeyPrefixHelper": "Poišči javni ključ, ki se začne s temi šestnajstiškimi števkami. Pričakovano število poskusov: {tries}.",
+  "@repeater_pubKeyPrefixHelper": {
+    "placeholders": {
+      "tries": {
+        "type": "int"
+      }
+    }
+  },
   "imageMessages_enableTitle": "Omogoči sporočila s slikami",
   "imageMessages_enableSubtitle": "Pošiljajte slike po omrežju mesh. Potreben je enkraten prenos slikovnega modela.",
   "imageMessages_modelSectionTitle": "Slikovni model",
@@ -2854,12 +2758,36 @@
   "imageSend_airtimeLabel": "Čas v eteru",
   "imageSend_sizeLabel": "Velikost podatkov",
   "imageSend_packetsCount": "{count} {count, plural, one{paket} two{paketa} few{paketi} other{paketov}}",
+  "@imageSend_packetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_range": "{min}–{max}",
+  "@imageSend_range": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_unknownValue": "—",
   "imageSend_radioUnknownTitle": "Nastavitve radia niso znane",
   "imageSend_radioUnknownBody": "Povežite se z napravo, da bo mogoče izračunati čas v etru.",
   "imageSend_longSendTitle": "Dolg prenos",
   "imageSend_longSendBody": "To bo zasedlo kanal za približno {duration}.",
+  "@imageSend_longSendBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_floodNote": "Poplavno usmerjanje: vsak repetitor v dosegu znova odda vsak paket, zato je kanal zaseden dlje od tega.",
   "imageSend_parityTitle": "Dodaj obnovitveni paket",
   "imageSend_paritySubtitle": "En dodaten paket. Skupinska sporočila se ne potrjujejo, zato lahko prejemnik z njim obnovi sliko, če se izgubi en paket.",
@@ -2873,14 +2801,65 @@
   "imageSend_directMessagesUnsupported": "Slike potujejo kot skupinski podatki, zato jih je mogoče poslati le v kanal — ne v neposrednem sporočilu.",
   "imageSend_tooLarge": "Kodirana slika zahteva več paketov, kot jih dovoljuje oblika omrežja mesh.",
   "imageSend_sentConfirmation": "Slika poslana kot {count} {count, plural, one{paket} two{paketa} few{paketi} other{paketov}}.",
+  "@imageSend_sentConfirmation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_sendFailed": "Slike ni bilo mogoče poslati: {error}",
+  "@imageSend_sendFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_sendingProgress": "Pošiljanje slike — paket {sent} od {total}",
+  "@imageSend_sendingProgress": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_senderPrefix": "Vozlišče {prefix}",
+  "@receivedImage_senderPrefix": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
   "receivedImage_incoming": "{received} od {total} paketov",
+  "@receivedImage_incoming": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_queued": "Čaka na dekodiranje",
   "receivedImage_tapToDecode": "Tapnite za dekodiranje",
   "receivedImage_decoding": "Rekonstruiranje… približno 1 s",
   "receivedImage_incomplete": "Nepopolna slika — prispelo je {received} od {total} paketov",
+  "@receivedImage_incomplete": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_corrupt": "Slike ni bilo mogoče rekonstruirati",
   "receivedImage_decoderMissing": "Slika prejeta — dekodiranje slik je izklopljeno",
   "receivedImage_evicted": "Slika ni več shranjena",
@@ -2889,10 +2868,45 @@
   "receivedImage_openSettings": "Nastavi",
   "receivedImage_tapToProcess": "Tapnite za obdelavo",
   "receivedImage_awaiting": "{bytes} bajtov · {packets} {packets, plural, one{paket} two{paketa} few{paketi} other{paketov}}",
+  "@receivedImage_awaiting": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      },
+      "packets": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_secondsValue": "{seconds} s",
+  "@imageSend_secondsValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_minutesSecondsValue": "{minutes} m {seconds} s",
+  "@imageSend_minutesSecondsValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "channels_noFreeSlots": "Vsa mesta za kanale so zasedena",
   "chat_longMessageRetryNote": "Nad 158 bajtov: poslano največ {count}-krat",
+  "@chat_longMessageRetryNote": {
+    "description": "Shown under the DM composer when the message is too long for the firmware's later retry attempts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reaction_report": "Emoji reakcije",
   "repeater_bridgeNote": "Na voljo samo v vdelani programski opremi, zgrajeni z mostom (RS232 ali ESP-NOW).",
   "repeater_cliHelpGetFloodMaxAdvert": "Prikaže največje število skokov za flood oglase.",
@@ -2917,14 +2931,6 @@
   "settings_radioSettingsNotApplied": "Radio teh nastavitev ni uveljavil",
   "urlImage_enable": "Omogoči slike iz URL",
   "urlImage_possible": "Mogoča slika iz URL; omogočite jo v Nastavitvah.",
-  "@chat_longMessageRetryNote": {
-    "description": "Shown under the DM composer when the message is too long for the firmware's later retry attempts",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "messageStatus_failedChannel": "Vaše radio ni moglo poslati tega sporočila.",
   "messageStatus_resending": "Še ni slišano skozi dovolj ponoviteljev. Poslano {resends} od {maxResends}-krat.",
   "@messageStatus_resending": {
@@ -2938,13 +2944,6 @@
     }
   },
   "messageStatus_hopsNotReached": "Poslano, a nazaj slišano le skozi {hops} od {required} ponoviteljev. Morda je odšlo še dlje, kot vaše radio sliši.",
-  "@contactsSettings_evictDiscoveredContactsSubtitle": {
-    "placeholders": {
-      "limit": {
-        "type": "int"
-      }
-    }
-  },
   "@messageStatus_hopsNotReached": {
     "placeholders": {
       "hops": {
@@ -3086,7 +3085,6 @@
   "notification_replyUnavailable": "Ta pogovor ni več na povezanem radiu.",
   "notification_replySendFailed": "Vaš odgovor morda ni bil poslan. Preverite v MeshCore Open in poskusite znova.",
   "notification_replyAppNotRunning": "MeshCore Open ne teče. Odprite ga in ponovno pošite odgovor.",
-  "snrIndicator_nearByRepeatersDescription": "Ponovitelji, ki jih je vaše radio slišalo neposredno, najprej nazadnje slišani.",
   "radioStats_sectionSignal": "Signal",
   "radioStats_sectionAirtime": "Čas v etru",
   "imageSend_lossyNote": "Stisnjeno na približno {bytes} bajtov. Model prejemnika sliko rekonstruira, zato bodo podrobnosti različne.",
@@ -3958,7 +3956,6 @@
   "manualTrace_errorMixedWidths": "Vse zgoščene vrednosti morajo biti enake dolžine",
   "manualTrace_errorUnsupportedWidth": "Zgoščene vrednosti morajo imeti 1, 2 ali 3 bajte (2, 4 ali 6 šestnajstiških znakov)",
   "manualTrace_errorTooManyHops": "Pot je predolga (največ {max} bajtov)",
-  "manualTrace_errorTraceTooLong": "Preveč skokov za sledenje v eni zahtevi. Odstranite nekaj skokov ali izberite »Kot vneseno«.",
   "@manualTrace_errorTooManyHops": {
     "placeholders": {
       "max": {
@@ -3966,6 +3963,7 @@
       }
     }
   },
+  "manualTrace_errorTraceTooLong": "Preveč skokov za sledenje v eni zahtevi. Odstranite nekaj skokov ali izberite »Kot vneseno«.",
   "chatSearch_jumpFailed": "Sporočila ni bilo mogoče najti v klepetu",
   "chat_clearSelection": "Počisti izbiro",
   "chat_deleteSelectedConfirm": "{count, plural, one{Želite izbrisati {count} sporočilo iz te naprave?} two{Želite izbrisati {count} sporočili iz te naprave?} few{Želite izbrisati {count} sporočila iz te naprave?} other{Želite izbrisati {count} sporočil iz te naprave?}}",
@@ -4791,5 +4789,135 @@
   "settingsSearch_wordsDelete": "odstrani, počisti, pobriši, ponastavi, brisanje",
   "settingsSearch_wordsClock": "ura, napačen čas, datum, nastavi čas",
   "settingsSearch_wordsLogs": "prijavi težavo, odpravljanje težav, diagnostika, napake, dnevniki",
-  "settingsSearch_wordsAbout": "različica, licence, pomoč, informacije"
+  "settingsSearch_wordsAbout": "različica, licence, pomoč, informacije",
+  "radioStats_noRepeaters": "Nobenega v zadnjih 30 minutah",
+  "radioStats_packetCount": "{count, plural, one{{count} paket} two{{count} paketa} few{{count} paketi} other{{count} paketov}}",
+  "repeatersHeard_title": "Slišani ponovitelji",
+  "repeatersHeard_info": "Ponovitelji, ki jih je vaš radio slišal v zadnjih 30 minutah (oglasi, flood paketi in odgovori na iskanje)",
+  "repeatersHeard_listTitle": "Ponovitelji ({count})",
+  "repeatersHeard_sortButton": "Razvrsti: {order}",
+  "repeatersHeard_countOfTotal": "{count} od {total}",
+  "repeatersHeard_countOfTotalLabel": "{total, plural, one{{count} od {total} paketa} other{{count} od {total} paketov}}",
+  "repeatersHeard_twoNames": "{first} ali {second}",
+  "repeatersHeard_moreNames": "{count, plural, other{{first} ali še {count}}}",
+  "repeatersHeard_chooserTitle": "Kateri?",
+  "repeatersHeard_chooserInfo": "Ti stiki si delijo ID {id}, zato aplikacija ne more vedeti, katerega je slišal vaš radio",
+  "repeatersHeard_identifyTitle": "Prepoznaj ponovitelje",
+  "repeatersHeard_identifyDescription": "Ponovitelje v dosegu prosi, naj se predstavijo, da so navedeni tudi tihi in da je mogoče poimenovati deljene ID-je",
+  "repeatersHeard_identifySend": "Pošlji zahtevo",
+  "repeatersHeard_identifySent": "Zahteva poslana. Odgovori lahko prispejo v nekaj sekundah.",
+  "repeatersHeard_sortPackets": "Paketi",
+  "repeatersHeard_sortLastHeard": "Zadnjič slišan",
+  "repeatersHeard_shareBelow": "<{percent}",
+  "packetsHeard_title": "Slišani paketi",
+  "packetsHeard_description": "Najnovejši najprej. Aplikacija hrani zadnjih {count}",
+  "packetsHeard_empty": "Tukaj se prikažejo paketi, ki jih sliši vaš radio",
+  "packetsHeard_noMatches": "Noben paket se ne ujema s filtrom",
+  "packetsHeard_newPackets": "{count, plural, one{{count} nov} two{{count} nova} few{{count} novi} other{{count} novih}}",
+  "packetsHeard_showNewPackets": "{count, plural, one{Pokaži {count} nov paket} two{Pokaži {count} nova paketa} few{Pokaži {count} nove pakete} other{Pokaži {count} novih paketov}}",
+  "packetsHeard_packets": "Paketi",
+  "packetsHeard_listTitle": "Paketi ({count})",
+  "packetsHeard_listTitleFiltered": "Paketi ({shown} od {total})",
+  "packetsHeard_inMinutes": "v {minutes} min",
+  "packetsHeard_inDuration": "v {duration}",
+  "packetsHeard_duplicates": "Duplikati",
+  "packetsHeard_duplicateShare": "{percent} % od {total}",
+  "packetsHeard_duplicatesHint": "Pokaži samo pakete, slišane večkrat",
+  "packetsHeard_averageHops": "Povp. skoki",
+  "packetsHeard_maxHops": "največ {count}",
+  "packetsHeard_perMinute": "Na minuto",
+  "packetsHeard_average": "povp.",
+  "packetsHeard_types": "Vrste",
+  "packetsHeard_tapToFilter": "Tapnite za filter",
+  "packetsHeard_typeCode": "{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}",
+  "packetsHeard_typeCodeOther": "T{number}",
+  "packetsHeard_clearFilter": "Počisti filter",
+  "packetsHeard_typeAdvert": "Oglas",
+  "packetsHeard_typeChannelMessage": "Sporočilo kanala",
+  "packetsHeard_typeChannelData": "Podatki kanala",
+  "packetsHeard_typeDirectMessage": "Neposredno sporočilo",
+  "packetsHeard_typeAck": "ACK",
+  "packetsHeard_typePath": "Pot",
+  "packetsHeard_typeTrace": "Sledenje",
+  "packetsHeard_typeRequest": "Zahteva",
+  "packetsHeard_typeResponse": "Odgovor",
+  "packetsHeard_typeAnonRequest": "Anonimna zahteva",
+  "packetsHeard_typeControl": "Nadzor",
+  "packetsHeard_typeMultipart": "Večdelni",
+  "packetsHeard_typeRaw": "Surovo",
+  "packetsHeard_typeOther": "Vrsta {number}",
+  "packetsHeard_typeUnreadable": "Neberljivo",
+  "packetsHeard_db": "{value}dB",
+  "packetsHeard_dbm": "{value}dBm",
+  "packetsHeard_byteCount": "{count}B",
+  "packetsHeard_ms": "{ms}ms",
+  "packetsHeard_seconds": "{seconds}s",
+  "packetsHeard_snrLabel": "SNR {value} dB",
+  "packetsHeard_rssiLabel": "RSSI {value} dBm",
+  "packetsHeard_copyMark": "{number}/{total}",
+  "packetsHeard_heardOf": "Prejem {number} od {total}",
+  "packetsHeard_duplicateNumber": "Duplikat {number}",
+  "packetsHeard_copyNumber": "#{number}",
+  "packetsHeard_after": "+{time}",
+  "packetsHeard_via": "prek",
+  "packetsHeard_moreHops": "še {count}",
+  "packetsHeard_markYours": "Vaš",
+  "packetsHeard_markYourScan": "Vaše iskanje",
+  "packetsHeard_markNew": "Nov",
+  "packetsHeard_markBadSignature": "Neveljaven podpis",
+  "packetsHeard_otherChannel": "Drug kanal",
+  "packetsHeard_channelHash": "Kanal {hash}",
+  "packetsHeard_encrypted": "šifrirano",
+  "packetsHeard_picturePart": "Slika od {sender} · del {part} od {total}",
+  "packetsHeard_pictureRepairPart": "Slika od {sender} · popravni del",
+  "packetsHeard_picture": "Slika",
+  "packetsHeard_dataType": "Vrsta podatkov {type}",
+  "packetsHeard_confirmsYours": "Potrjuje vaše sporočilo",
+  "packetsHeard_moreParts": "še {count} {count, plural, one{del} two{dela} few{deli} other{delov}}",
+  "packetsHeard_traceProgress": "{done} od {total} {total, plural, one{skoka} other{skokov}}",
+  "packetsHeard_traceDone": "končano",
+  "packetsHeard_discoverRequest": "Zahteva za odkrivanje",
+  "packetsHeard_discoverAnswer": "Odgovor na odkrivanje",
+  "packetsHeard_tag": "oznaka {tag}",
+  "packetsHeard_heardYouAt": "vas je slišal pri {snr}",
+  "packetsHeard_time": "Čas",
+  "packetsHeard_path": "Pot",
+  "packetsHeard_pathZeroHop": "Slišano neposredno od pošiljatelja",
+  "packetsHeard_route": "Usmerjanje",
+  "packetsHeard_hopsToGo": "še {count} {count, plural, one{skok} two{skoka} few{skoki} other{skokov}}",
+  "packetsHeard_regionNamed": "regija {name}",
+  "packetsHeard_regionUnknown": "Neznana regija",
+  "packetsHeard_regionNowhere": "Ni posredovano",
+  "packetsHeard_allRegions": "vse regije",
+  "packetsHeard_signal": "Signal",
+  "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_firstHeard": "Prvič slišano",
+  "packetsHeard_sentAt": "Poslano ob",
+  "packetsHeard_compression": "Stiskanje",
+  "packetsHeard_smaz": "SMAZ",
+  "packetsHeard_hash": "Hash",
+  "packetsHeard_key": "Ključ",
+  "packetsHeard_name": "Ime",
+  "packetsHeard_location": "Lokacija",
+  "packetsHeard_locationNotShared": "Ni deljena",
+  "packetsHeard_signedAt": "Podpisano ob",
+  "packetsHeard_snrPerHop": "SNR po skokih",
+  "packetsHeard_bytes": "Bajti",
+  "packetsHeard_sizeBytes": "{count} {count, plural, one{bajt} two{bajta} few{bajti} other{bajtov}}",
+  "packetsHeard_airtimeMs": "približno {ms} ms v etru",
+  "packetsHeard_airtimeSeconds": "približno {seconds} s v etru",
+  "packetsHeard_field": "{field, select, header{Glava} transportCodes{Transportne kode} pathLength{Dolžina poti} path{Pot} snrs{SNR-ji} destination{Cilj} source{Vir} senderKey{Ključ pošiljatelja} mac{MAC} encrypted{Šifrirano} channelHash{Hash kanala} publicKey{Javni ključ} timestamp{Časovni žig} signature{Podpis} flags{Zastavice} location{Lokacija} features{Funkcije} name{Ime} ackCode{Koda ACK} multipart{Deli} tag{Oznaka} authCode{Koda avt.} traceFlags{Zastavice} traceRoute{Pot} controlType{Podvrsta} typeFilter{Filter vrst} since{Od} snr{SNR} key{Ključ} other{Podatki}}",
+  "packetsHeard_routeType": "{route, select, transportFlood{Transport Flood} flood{Flood} direct{Neposredno} other{Transport neposredno}}",
+  "packetsHeard_headerValue": "{route} · {type} · v{version}",
+  "packetsHeard_pathLengthValue": "{count} x {width} {width, plural, one{bajt} two{bajta} few{bajti} other{bajtov}}",
+  "packetsHeard_idBytes": "{width}-bajtni ID-ji",
+  "packetsHeard_decrypted": "dešifrirano",
+  "packetsHeard_signatureValid": "Ujema se s ključem",
+  "packetsHeard_sinceAny": "Kadar koli",
+  "packetsHeard_copyAll": "Kopiraj vse",
+  "packetsHeard_copyValue": "Kopiraj {name}",
+  "packetsHeard_valueCopied": "Kopirano: {name}",
+  "packetsHeard_bytesCopied": "Bajti paketa kopirani",
+  "packetsHeard_openContact": "Odpri stik",
+  "packetsHeard_viewPath": "Pokaži pot"
 }
