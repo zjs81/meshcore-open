@@ -4372,6 +4372,7 @@
   "scanner_checkBluetoothAllowed": "Staat Bluetooth aan en mag deze app het gebruiken?",
   "scanner_scanFailedTitle": "Het scannen is niet gelukt",
   "scanner_scanFailedMessage": "Zet Bluetooth uit en weer aan en tik dan op Scannen.",
+  "scanner_locationOffMessage": "Deze Android-versie heeft Locatie nodig om Bluetooth-apparaten te vinden. Zet Locatie aan en tik dan op Scannen.",
   "scanner_notAllowedTitle": "Deze app mag Bluetooth niet gebruiken",
   "scanner_notAllowedMessage": "Open de instellingen van je apparaat, sta Bluetooth toe voor deze app en tik dan weer op Scannen.",
   "scanner_notAllowedAndroidMessage": "Open de Android-instellingen, dan Apps, deze app en Rechten. Sta Apparaten in de buurt toe (op Android 11 of ouder: Locatie) en tik dan weer op Scannen.",

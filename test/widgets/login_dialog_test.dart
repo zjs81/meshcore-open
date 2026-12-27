@@ -100,6 +100,7 @@ void main() {
         WidgetTester tester, {
         String? saved,
         double textScale = 1,
+        int attempts = 1,
       }) async {
         SharedPreferences.setMockInitialValues({});
         PrefsManager.reset();
@@ -112,7 +113,7 @@ void main() {
         }
         settings = AppSettingsService();
         await settings.updateSettings(
-          settings.settings.copyWith(loginAttempts: 1),
+          settings.settings.copyWith(loginAttempts: attempts),
         );
         loggedIn = 0;
         void onLogin(String password, bool isAdmin) => loggedIn++;
@@ -169,6 +170,24 @@ void main() {
         expect(loggedIn, 1);
         expect(connector.logins, 1);
         expect(find.byType(AlertDialog), findsNothing);
+      });
+
+      testWidgets('the automatic login is sent once, a tapped one retries', (
+        tester,
+      ) async {
+        await open(tester, saved: 'secret', attempts: 3);
+        await tester.pump(const Duration(minutes: 5));
+        await _settle(tester);
+        expect(connector.logins, 1);
+        expect(find.text(_l10n.login_noAnswer), findsOneWidget);
+
+        await tester.tap(find.text(_l10n.login_login));
+        for (var i = 0; i < 3; i++) {
+          await _settle(tester);
+          await tester.pump(const Duration(minutes: 5));
+        }
+        await _settle(tester);
+        expect(connector.logins, 4);
       });
 
       testWidgets('Cancel keeps the form and ignores a late answer', (

@@ -4533,6 +4533,7 @@
   "scanner_checkBluetoothAllowed": "Je Bluetooth zapnutý a má ho táto aplikácia povolený?",
   "scanner_scanFailedTitle": "Vyhľadávanie zlyhalo",
   "scanner_scanFailedMessage": "Vypnite a znova zapnite Bluetooth a potom ťuknite na Skenovať.",
+  "scanner_locationOffMessage": "Táto verzia Androidu potrebuje na vyhľadanie zariadení Bluetooth Polohu. Zapnite Polohu a potom ťuknite na Skenovať.",
   "scanner_notAllowedTitle": "Táto aplikácia nemá povolený Bluetooth",
   "scanner_notAllowedMessage": "Otvorte nastavenia zariadenia, povoľte tejto aplikácii Bluetooth a znova ťuknite na Skenovať.",
   "scanner_notAllowedAndroidMessage": "Otvorte nastavenia Androidu, potom Aplikácie, túto aplikáciu a Povolenia. Povoľte Zariadenia v okolí (v Androide 11 alebo staršom povoľte Polohu) a znova ťuknite na Skenovať.",

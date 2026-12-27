@@ -4742,6 +4742,7 @@
   "scanner_checkBluetoothAllowed": "Czy Bluetooth jest włączony i czy ta aplikacja może z niego korzystać?",
   "scanner_scanFailedTitle": "Skanowanie nie powiodło się",
   "scanner_scanFailedMessage": "Wyłącz i włącz Bluetooth, a potem dotknij Przeskanuj.",
+  "scanner_locationOffMessage": "Ta wersja Androida wymaga Lokalizacji do wyszukiwania urządzeń Bluetooth. Włącz Lokalizację, a potem dotknij Przeskanuj.",
   "scanner_notAllowedTitle": "Ta aplikacja nie ma dostępu do Bluetooth",
   "scanner_notAllowedMessage": "Otwórz ustawienia urządzenia, zezwól tej aplikacji na Bluetooth, a potem ponownie dotknij Przeskanuj.",
   "scanner_notAllowedAndroidMessage": "Otwórz ustawienia Androida, potem Aplikacje, potem tę aplikację i Uprawnienia. Zezwól na Urządzenia w pobliżu (w Androidzie 11 lub starszym zezwól na Lokalizację), a potem ponownie dotknij Przeskanuj.",

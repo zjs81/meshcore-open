@@ -9937,6 +9937,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Turn Bluetooth off and on again, then tap Scan.';
 
   @override
+  String get scanner_locationOffMessage =>
+      'This version of Android needs Location to find Bluetooth devices. Turn on Location, then tap Scan.';
+
+  @override
   String get scanner_notAllowedTitle =>
       'This app isn\'t allowed to use Bluetooth';
 

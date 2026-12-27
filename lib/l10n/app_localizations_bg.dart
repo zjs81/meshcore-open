@@ -10067,6 +10067,10 @@ class AppLocalizationsBg extends AppLocalizations {
       'Изключете и включете Bluetooth, после натиснете Сканирай.';
 
   @override
+  String get scanner_locationOffMessage =>
+      'Тази версия на Android изисква Местоположение, за да открива Bluetooth устройства. Включете Местоположение и натиснете Сканирай.';
+
+  @override
   String get scanner_notAllowedTitle =>
       'Приложението няма разрешение за Bluetooth';
 

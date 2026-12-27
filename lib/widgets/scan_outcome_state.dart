@@ -6,18 +6,22 @@ import '../utils/platform_info.dart';
 import 'empty_state.dart';
 
 /// How the last Bluetooth scan ended without a radio to show.
-enum ScanOutcome { noRadios, failed, notAllowed }
+enum ScanOutcome { noRadios, failed, notAllowed, locationOff }
 
 ScanOutcome scanFailureOutcome(
   Object error,
   BluetoothAdapterState bluetoothState,
-) =>
-    // Apple reports a missing permission as the adapter state, Android in the
-    // scan error.
-    bluetoothState == BluetoothAdapterState.unauthorized ||
-        error.toString().toLowerCase().contains('permission')
-    ? ScanOutcome.notAllowed
-    : ScanOutcome.failed;
+) {
+  final message = error.toString().toLowerCase();
+  // Android 11 and older cannot scan while Location is off.
+  if (message.contains('location services')) return ScanOutcome.locationOff;
+  // Apple reports a missing permission as the adapter state, Android in the
+  // scan error.
+  return bluetoothState == BluetoothAdapterState.unauthorized ||
+          message.contains('permission')
+      ? ScanOutcome.notAllowed
+      : ScanOutcome.failed;
+}
 
 class ScanOutcomeState extends StatelessWidget {
   final ScanOutcome outcome;
@@ -41,6 +45,11 @@ class ScanOutcomeState extends StatelessWidget {
         Icons.error_outline,
         l10n.scanner_scanFailedTitle,
         [(Icons.bluetooth, l10n.scanner_scanFailedMessage)],
+      ),
+      ScanOutcome.locationOff => (
+        Icons.location_off_outlined,
+        l10n.scanner_scanFailedTitle,
+        [(Icons.location_on_outlined, l10n.scanner_locationOffMessage)],
       ),
       ScanOutcome.notAllowed => (
         Icons.lock_outline,

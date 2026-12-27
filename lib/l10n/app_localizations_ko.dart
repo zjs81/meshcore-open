@@ -9633,6 +9633,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanner_scanFailedMessage => 'Bluetooth를 껐다가 다시 켠 다음 스캔을 누르세요.';
 
   @override
+  String get scanner_locationOffMessage =>
+      '이 Android 버전에서는 Bluetooth 기기를 찾으려면 위치가 필요합니다. 위치를 켠 다음 스캔을 누르세요.';
+
+  @override
   String get scanner_notAllowedTitle => '이 앱에 Bluetooth 사용 권한이 없습니다';
 
   @override

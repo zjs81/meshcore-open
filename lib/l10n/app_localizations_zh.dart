@@ -9443,6 +9443,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanner_scanFailedMessage => '请关闭蓝牙再重新打开，然后点按“扫描”。';
 
   @override
+  String get scanner_locationOffMessage =>
+      '此版本的 Android 需要借助位置信息才能查找蓝牙设备。请开启“位置信息”，然后点按“扫描”。';
+
+  @override
   String get scanner_notAllowedTitle => '此应用无权使用蓝牙';
 
   @override

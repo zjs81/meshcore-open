@@ -10056,6 +10056,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Apaga y vuelve a encender el Bluetooth y toca Escanear.';
 
   @override
+  String get scanner_locationOffMessage =>
+      'Esta versión de Android necesita la Ubicación para encontrar dispositivos Bluetooth. Activa la Ubicación y toca Escanear.';
+
+  @override
   String get scanner_notAllowedTitle =>
       'Esta aplicación no puede usar Bluetooth';
 
