@@ -12,6 +12,7 @@ import '../storage/channel_store.dart';
 import '../storage/contact_store.dart';
 import '../storage/prefs_manager.dart';
 import '../storage/history_store.dart';
+import '../storage/region_store.dart';
 
 const int _backupVersion = 1;
 const int _pbkdf2Iterations = 310000;
@@ -1255,7 +1256,9 @@ class BackupService {
               (section == BackupSection.channels &&
                   key.startsWith('message_filter_'));
         }).toList();
+    var regionsTouched = false;
     for (final key in matching) {
+      if (key == RegionStore.key) regionsTouched = true;
       if (HistoryStore.isHistoryKey(key)) {
         await HistoryStore.instance.remove(key);
       } else {
@@ -1272,6 +1275,7 @@ class BackupService {
         sourcePrefix,
         destinationPrefix,
       );
+      if (key == RegionStore.key) regionsTouched = true;
       final value = entry.value;
       if (HistoryStore.isHistoryKey(key)) {
         await HistoryStore.instance.setString(
@@ -1307,6 +1311,9 @@ class BackupService {
       } else {
         throw FormatException('Invalid preference value for $key');
       }
+    }
+    if (regionsTouched) {
+      RegionStore.notifyChanged();
     }
   }
 

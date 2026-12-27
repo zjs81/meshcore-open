@@ -14,6 +14,7 @@ import 'package:meshcore_open/services/translation_service.dart';
 import 'package:meshcore_open/services/backup_service.dart';
 import 'package:meshcore_open/services/ui_view_state_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
+import 'package:meshcore_open/storage/region_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _EmptyTranslationFileStore extends TranslationFileStore {
@@ -545,4 +546,39 @@ void main() {
       expect(PrefsManager.instance.getString(discoveredKey), 'keep discovered');
     },
   );
+
+  test('restoring regions backup bumps RegionStore.revision', () async {
+    SharedPreferences.setMockInitialValues({});
+    PrefsManager.reset();
+    await PrefsManager.initialize();
+    addTearDown(PrefsManager.reset);
+    final connector = MeshCoreConnector();
+    addTearDown(connector.dispose);
+    await connector.connectReview();
+    final settingsService = AppSettingsService();
+    addTearDown(settingsService.dispose);
+
+    RegionStore().saveRegions(['lisboa', 'porto']);
+    final backup = await const BackupService().createBackup(
+      items: {BackupItem.regions},
+      connector: connector,
+      settings: settingsService.settings,
+      password: '',
+    );
+
+    RegionStore().saveRegions(const []);
+    expect(RegionStore().loadRegions(), isEmpty);
+    final revBeforeRestore = RegionStore.revision;
+
+    await const BackupService().restoreBackup(
+      contents: backup,
+      password: '',
+      items: {BackupItem.regions},
+      connector: connector,
+      appSettingsService: settingsService,
+    );
+
+    expect(RegionStore().loadRegions(), ['lisboa', 'porto']);
+    expect(RegionStore.revision, greaterThan(revBeforeRestore));
+  });
 }
