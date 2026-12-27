@@ -31,7 +31,7 @@ RX (device → host):  [0x3E][len_lo][len_hi][payload...]
 
 - Frame start: `0x3C` (`<`) for outgoing, `0x3E` (`>`) for incoming
 - Length: 2-byte little-endian, payload only
-- Max payload: 172 bytes
+- Max payload: 172 bytes TX (outgoing), 176 bytes RX (incoming, accounting for 4-byte region transport codes)
 - TCP: `tcpNoDelay: true` (Nagle disabled), writes serialized to prevent interleaving
 
 ## Connection State Machine
@@ -80,7 +80,8 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 
 | Constant | Value | Description |
 |---|---|---|
-| Max frame size | 172 bytes | BLE/USB/TCP payload limit |
+| Max frame size (TX) | 172 bytes | Outgoing BLE/USB/TCP payload limit (`maxFrameSize`) |
+| Max frame size (RX) | 176 bytes | Incoming payload limit (`maxRxFrameSize`, +4 bytes for region transport codes) |
 | Public key size | 32 bytes | Ed25519 public key |
 | Max path size | 64 bytes | Maximum path data |
 | Max name size | 32 bytes | Maximum node name |
@@ -105,7 +106,7 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 11 | CMD_SET_RADIO_PARAMS | Set radio parameters |
 | 12 | CMD_SET_RADIO_TX_POWER | Set TX power |
 | 13 | CMD_RESET_PATH | Reset contact path |
-| 14 | CMD_SET_ADVERT_LATLON | Set advertised location |
+| 14 | CMD_SET_ADVERT_LATLON | Set advertised location: `[14][lat int32 LE][lon int32 LE]` (× 1e-6 degrees; `cmdSetAdvertLatLon` in the app) |
 | 15 | CMD_REMOVE_CONTACT | Remove a contact |
 | 16 | CMD_SHARE_CONTACT | Share contact to mesh |
 | 17 | CMD_EXPORT_CONTACT | Export contact as bytes |
@@ -113,6 +114,8 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 19 | CMD_REBOOT | Reboot device |
 | 20 | CMD_GET_BATT_AND_STORAGE | Query battery and storage |
 | 22 | CMD_DEVICE_QUERY | Query device info |
+| 23 | CMD_EXPORT_PRIVATE_KEY | Export node private key: `[23]` (replies with `RESP_CODE_PRIVATE_KEY`, or `RESP_CODE_DISABLED` if disabled by firmware) |
+| 24 | CMD_IMPORT_PRIVATE_KEY | Import node private key: `[24][private_key 64]` (replies with `RESP_CODE_OK`, `RESP_CODE_ERR`, or `RESP_CODE_DISABLED`) |
 | 26 | CMD_SEND_LOGIN | Login to repeater/room |
 | 27 | CMD_SEND_STATUS_REQ | Request repeater status |
 | 30 | CMD_GET_CONTACT_BY_KEY | Get contact by public key |
@@ -130,6 +133,7 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 57 | CMD_SEND_ANON_REQ | Send anonymous request |
 | 58 | CMD_SET_AUTO_ADD_CONFIG | Set auto-add configuration |
 | 59 | CMD_GET_AUTO_ADD_CONFIG | Get auto-add configuration |
+| 60 | CMD_GET_ALLOWED_REPEAT_FREQ | Query allowed client-repeat frequency ranges: `[60]` (firmware code 9+; replies with `RESP_CODE_ALLOWED_REPEAT_FREQ`) |
 | 61 | CMD_SET_PATH_HASH_MODE | Set path hash width (bytes per hop) |
 | 62 | CMD_SEND_CHANNEL_DATA | Send GRP_DATA image chunks (firmware code 11+) |
 | 63 | CMD_SET_DEFAULT_FLOOD_SCOPE | Store the radio's default flood scope: `[63][name 31, NUL padded][key 16]`, or `[63]` to clear (firmware code 11+) |
@@ -149,17 +153,20 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 6 | RESP_CODE_SENT | Message transmitted; carries `[1]=is_flood, [2–5]=ack_hash, [6–9]=estimated_timeout_ms` |
 | 7 | RESP_CODE_CONTACT_MSG_RECV | Incoming direct message (v2) |
 | 8 | RESP_CODE_CHANNEL_MSG_RECV | Incoming channel message (v2) |
+| 9 | RESP_CODE_CURR_TIME | Current device time |
 | 10 | RESP_CODE_NO_MORE_MESSAGES | No more queued messages |
 | 11 | RESP_CODE_EXPORT_CONTACT | Exported contact data |
-| 9 | RESP_CODE_CURR_TIME | Current device time |
 | 12 | RESP_CODE_BATT_AND_STORAGE | Battery mV (uint16 LE) + storage used/total (uint32 LE each) |
 | 13 | RESP_CODE_DEVICE_INFO | Firmware info |
+| 14 | RESP_CODE_PRIVATE_KEY | Exported node private key: `[14][private_key 64]` (65 bytes) |
+| 15 | RESP_CODE_DISABLED | Feature disabled by firmware (e.g. private-key export/import) |
 | 16 | RESP_CODE_CONTACT_MSG_RECV_V3 | Incoming direct message (v3) |
 | 17 | RESP_CODE_CHANNEL_MSG_RECV_V3 | Incoming channel message (v3) |
 | 18 | RESP_CODE_CHANNEL_INFO | Channel definition |
 | 21 | RESP_CODE_CUSTOM_VARS | Custom variables |
 | 24 | RESP_CODE_STATS | Companion radio stats |
 | 25 | RESP_CODE_AUTO_ADD_CONFIG | Auto-add flags |
+| 26 | RESP_CODE_ALLOWED_REPEAT_FREQ | Allowed client-repeat frequency ranges: `[26][low_khz uint32 LE][high_khz uint32 LE]...` |
 | 27 | RESP_CODE_CHANNEL_DATA_RECV | Received GRP_DATA image chunk |
 | 28 | RESP_CODE_DEFAULT_FLOOD_SCOPE | `[28][name 31][key 16]`, or `[28]` alone when no default is set |
 | 29 | RESP_CODE_CLI_REPLY | Local CLI output as UTF-8 bytes after the response code (optionally NUL-terminated) |
@@ -176,6 +183,8 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 0x8B | PUSH_CODE_TELEMETRY_RESPONSE | Sensor telemetry data |
 | 0x8C | PUSH_CODE_BINARY_RESPONSE | Binary data response |
 | 0x8E | PUSH_CODE_CONTROL_DATA | Control data push (e.g. zero-hop discovery response) |
+| 0x8F | PUSH_CODE_CONTACT_DELETED | Firmware deleted a contact from radio storage: `[0x8F][pub_key 32]` |
+| 0x90 | PUSH_CODE_CONTACTS_FULL | Radio contact storage is full; new contact not stored: `[0x90]` |
 
 ## Data Models
 
@@ -210,7 +219,7 @@ UUID, name, 32-byte secret, hashtag channel list. Shared via QR code.
 
 ## Persistence
 
-Message/contact metadata and preferences use `SharedPreferences` (JSON-serialized); there is no SQLite database. Model bundles, received image bitstreams/reconstructions, and map caches use files. Region metadata is persisted with channel messages; older records without it load with a null region.
+On native platforms, direct message, channel message, and route histories use indexed SQLite rows (`history_v1.db`; see [local history storage](performance-profiling.md#local-history-storage)); web builds keep them in `SharedPreferences`. Contact metadata and preferences use `SharedPreferences` (JSON-serialized). Model bundles, received image bitstreams/reconstructions, and map caches use files. Region metadata is persisted with channel messages; older records without it load with a null region.
 
 Per-channel data is keyed by a channel ID, not the radio slot: `<channelId>` is the first 8 bytes of SHA-256(`"meshcore-channel:"` + PSK) as 16 hex characters, so a reused slot starts clean and a re-added channel gets its history back. Each channel sync saves the slot-to-ID map (`channel_slot_ids_<pubKey10>`) and reloads any slot whose channel changed since the last connection; queued channel messages are not fetched until that map is confirmed. Older slot-keyed data is moved once per radio (`channel_storage_v2_<pubKey10>`) using the cached channel list; slots with no cached PSK keep their old keys unread.
 

@@ -89,7 +89,7 @@ See the [user documentation](documentation/README.md), [connection guide](docume
 - **Framework**: Flutter, pinned to an exact release in `pubspec.yaml` (`environment.flutter`); Dart SDK constraint `^3.9.2`
 - **State Management**: Provider pattern with ChangeNotifier
 - **BLE Protocol**: Nordic UART Service (NUS) over Bluetooth Low Energy
-- **Storage**: JSON in SharedPreferences for messages and contacts; files for models, images, and map caches
+- **Storage**: Indexed SQLite (`history_v1.db`) for message, channel, and route histories on native platforms (preferences on web); JSON in SharedPreferences for contacts and settings; files for models, images, and map caches
 - **Encryption**: End-to-end encryption for private messages using the MeshCore protocol
 
 ### Platform Support
@@ -375,7 +375,7 @@ lib/
 │   ├── meshcore_protocol.dart   # Protocol definitions & frame parsing
 │   └── meshcore_uuids.dart      # NUS UUIDs; reference name prefixes (not filters)
 ├── screens/
-│   ├── connect_screen.dart      # Connect a radio: Bluetooth, USB and TCP tabs (home screen)
+│   ├── connect_screen.dart      # Connect a radio: Bluetooth, USB and TCP tabs (first-run entry; returning users open Chats)
 │   ├── scanner_screen.dart      # Bluetooth tab: device scanning
 │   ├── contacts_screen.dart     # Contact list
 │   ├── chat_screen.dart         # Direct messaging
