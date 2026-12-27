@@ -52,7 +52,13 @@ class _ChatsSearchResultsState extends State<ChatsSearchResults> {
   /// Names shown before "Show all", so the messages stay within reach.
   static const _namedLimit = 5;
 
+  /// Shortest time between reads caused by new messages.
+  static const _refreshInterval = Duration(seconds: 2);
+
   Timer? _timer;
+  Timer? _refreshTimer;
+  bool _refreshing = false;
+  bool _refreshAgain = false;
   Future<ChatHistorySearch>? _history;
   List<ChatHistoryEntry> _messages = const [];
   String _messagesQuery = '';
@@ -100,7 +106,7 @@ class _ChatsSearchResultsState extends State<ChatsSearchResults> {
     if (!setEquals(ids, _chatIds)) {
       _scheduleSearch(reload: true);
     } else if (!mapEquals(latest, _latest)) {
-      _scheduleSearch(reload: true, quiet: true);
+      _refreshSoon();
     }
     _chatIds = ids;
     _latest = latest;
@@ -115,9 +121,51 @@ class _ChatsSearchResultsState extends State<ChatsSearchResults> {
     _timer = Timer(_debounce, _search);
   }
 
+  /// Reads the history again for new messages, one read at a time. The old
+  /// one stays in use until then, so a busy channel can't hold up a search.
+  void _refreshSoon() {
+    // Coming back to this page reads it again anyway.
+    if (!_onTop) return;
+    if (_refreshing) {
+      _refreshAgain = true;
+      return;
+    }
+    if (_refreshTimer?.isActive ?? false) return;
+    _refreshTimer = Timer(_refreshInterval, _refresh);
+  }
+
+  Future<void> _refresh() async {
+    if (!_onTop) return;
+    final previous = _history;
+    // Without a history the next search reads a fresh one.
+    if (previous == null) return;
+    _refreshing = true;
+    _refreshAgain = false;
+    try {
+      await previous;
+      if (!mounted) return;
+      final fresh = await ChatHistorySearch.load(
+        context.read<MeshCoreConnector>(),
+        context.l10n,
+      );
+      if (!mounted) return;
+      // A full reload that started meanwhile is newer.
+      if (identical(_history, previous)) {
+        _history = Future.value(fresh);
+        _scheduleSearch(quiet: true);
+      }
+    } catch (e) {
+      debugPrint('Reading the chat history again failed: $e');
+    } finally {
+      _refreshing = false;
+    }
+    if (mounted && _refreshAgain) _refreshSoon();
+  }
+
   @override
   void dispose() {
     _timer?.cancel();
+    _refreshTimer?.cancel();
     super.dispose();
   }
 

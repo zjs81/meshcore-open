@@ -598,7 +598,19 @@ void main() {
     // A message arrives in a chat that was already there.
     connector.post(0, 'Bob', 'canoe found', minutesAgo: -1);
     await _notify(tester, connector);
+    await tester.pump(const Duration(seconds: 2));
     await _settle(tester);
+    expect(results(), ['canoe found', 'new canoe', 'canoe race']);
+
+    // A busy channel reads the history once, not once per message.
+    final reads = connector.historyReads;
+    for (var i = 2; i < 12; i++) {
+      connector.post(0, 'Bob', 'paddle $i', minutesAgo: -i);
+      await _notify(tester, connector);
+    }
+    await tester.pump(const Duration(seconds: 2));
+    await _settle(tester);
+    expect(connector.historyReads - reads, lessThanOrEqualTo(4));
     expect(results(), ['canoe found', 'new canoe', 'canoe race']);
 
     // A chat arrives with a sync, and a channel is deleted.

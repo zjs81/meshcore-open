@@ -97,13 +97,18 @@ class _ChatsScreenState extends State<ChatsScreen>
   }
 
   /// A new chat has no message yet, so it sorts to the bottom: open it.
+  /// Saving takes a few seconds, so not over a page opened meanwhile.
   @override
-  void onChannelAdded(Channel channel) => Navigator.push(
-    context,
-    MaterialPageRoute<void>(
-      builder: (_) => ChannelChatScreen(channel: channel),
-    ),
-  );
+  void onChannelAdded(Channel channel) {
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    if (!context.read<MeshCoreConnector>().isConnected) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => ChannelChatScreen(channel: channel),
+      ),
+    );
+  }
 
   void _clearSearch() {
     _searchController.clear();

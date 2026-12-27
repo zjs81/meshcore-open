@@ -241,7 +241,8 @@ Future<void> _restoreContact(
 SenderMatches _matchesFor(MeshCoreConnector connector, String senderName) =>
     matchChannelSender(
       senderName: senderName,
-      contacts: connector.contacts,
+      // A saved contact the running sync has not sent again is not a new one.
+      contacts: connector.contactsDuringSync,
       discovered: connector.discoveredContacts,
       selfKeyHex: connector.storageKeyHex,
     );
