@@ -248,12 +248,16 @@ flutter build linux --debug
 flutter build linux --profile
 ```
 
-The shell does not provide Flutter, because `pubspec.yaml` pins an exact
-release that nixpkgs may not package yet. Put that Flutter SDK on PATH before
-entering the shell; the shell warns when it is missing or the wrong version.
-The Linux shell provides wrapped Clang
-compilers, native headers and libraries, and Sysprof capture development files.
-Android SDK warnings do not prevent Linux builds.
+`flake.nix` reads the pinned Flutter release from `pubspec.yaml` and
+`scripts/appimage-tools.json` (and the JDK and Android NDK versions from
+`android/app/build.gradle.kts`). On Linux it uses an exact-version `nixpkgs`
+Flutter package when available, and otherwise fetches the pinned SDK (the
+verified tarball on x86_64 or `source_revision` on ARM64) into
+`${XDG_CACHE_HOME:-$HOME/.cache}/meshcore-open/flutter/` and runs `flutter`
+and `dart` through a bubblewrap FHS wrapper so upstream binaries work on NixOS
+without `nix-ld`. The Linux shell also provides wrapped Clang compilers, native
+headers and runtime libraries, `shellcheck`, and Sysprof capture development
+files. Android SDK notices do not prevent Linux builds.
 
 Release AppImage builds inside `nix develop` require a usable Podman or Docker
 engine on the host. The install hook automatically rebuilds in a pinned Ubuntu
