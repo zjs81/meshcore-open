@@ -151,6 +151,9 @@ class MessageFilterService extends ChangeNotifier {
   /// Messages addressed to someone ([isReply], or an `@[name]` mention in
   /// [text]) are exempt from duplicate detection and not recorded for it:
   /// asking several people the same thing is conversation, not a repeat.
+  ///
+  /// [hasFutureTimestamp] is `ChannelMessage.hasFutureTimestamp`: the send
+  /// time was clearly ahead of the time this device received the message.
   FilterVerdict? evaluate({
     required String channelId,
     required String sender,
@@ -159,6 +162,7 @@ class MessageFilterService extends ChangeNotifier {
     bool isOutgoing = false,
     bool isReaction = false,
     bool isReply = false,
+    bool hasFutureTimestamp = false,
   }) {
     if (!isChannelFiltered(channelId)) return null;
     if (isOutgoing || isReaction) return null;
@@ -192,6 +196,10 @@ class MessageFilterService extends ChangeNotifier {
 
     if (_settings.duplicates && duplicateReason != null) {
       return FilterVerdict(reason: duplicateReason);
+    }
+
+    if (_settings.futureTimestamps && hasFutureTimestamp) {
+      return const FilterVerdict(reason: FilterReason.futureTimestamp);
     }
 
     if (_settings.learning &&

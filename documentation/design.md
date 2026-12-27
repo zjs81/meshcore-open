@@ -39,6 +39,7 @@ Rules:
 - Status colours (`error`, `tertiary`, `secondary`) are copied from the stock scheme of the same brightness in `fromCustom`, so they keep their meaning in custom themes.
 - A disabled destructive or warning control drops its `error` / `tertiary` colour and shows only the normal disabled look: pass `null` as the colour of `MeshMenuItemRow`, the icon or the `ListTile` text, and leave out `MeshNavTile`'s `titleColor` / `iconColor` while `onTap` is null. Examples: Clear chat and Delete channel while offline, Discovered Contacts Delete all, Reboot and Delete All Contacts in Settings while offline, Reset Learning with nothing learned.
 - `StatusChip` shows how to colour a status: the label keeps `onSurface`, and only the dot or icon carries the colour.
+- List rows read the theme with their own context. In a `ListView.builder`, `ListView.separated` or `GridView.builder` item builder, the builder's `context` belongs to the list: do not pass it to code that reads `Theme.of`, `context.l10n` or `MediaQuery`. Make the row its own widget or wrap it in a `Builder`. Otherwise Flutter can skip the rows after a light/dark or language switch, and they keep the old colours or text.
 
 Custom, preset and holiday themes (colours, icons, map markers, chat backgrounds) are described in [themes.md](themes.md). Use `ThemedIcon(ThemeIconSlot.…)` for the icons a theme can replace (tabs, send, settings, node avatars).
 
@@ -96,6 +97,7 @@ Minimum sizes: no hard-coded `fontSize` below 12 exists in `lib/screens` or `lib
 | Screen side padding | 16 | `MeshCard.margin`, `SectionHeader.padding`, `MeshNavTile.padding` |
 | Card | margin 16 horizontal / 4 vertical, padding 14, radius `MeshRadii.md` (14), 1px `outlineVariant` border, `surfaceContainerLow` fill, no elevation | `MeshCard` |
 | Card holding tiles | `MeshCard(padding: EdgeInsets.zero)`, rows separated by `Divider(height: 1, indent: 16)` | `app_settings_screen.dart`, `settings_screen.dart` |
+| Nested items in a card list | One `MeshCard` per item, child cards indented 16px per level (at most 4 levels) right after their parent, with a "Child of" line in `bodyMedium` `onSurfaceVariant` so the nesting isn't shown by position alone | `repeater_regions_screen.dart` |
 | Section header | padding 16, 20, 16, 8 (LTRB) | `SectionHeader` |
 | Settings row | padding 16 / 12, 24px icon, 16 gap, chevron 24 | `MeshNavTile` |
 | Switch row | `SwitchListTile`, `contentPadding` 16 / 4, `secondary` icon size 24 | `app_settings_screen.dart` |
@@ -149,7 +151,7 @@ Icon sizes in use: 24 for tile and banner icons, 20 for menu icons and small act
 | Popup menu row | **always** `PopupMenuItem(child: MeshMenuItemRow(icon:, label:))` | Relies on `MeshTheme.popupMenuTheme` (`surfaceContainerHigh`, `MeshRadii.md`); `MeshMenuItemRow` gives a 20px icon slot, 12px gap, and 2-line wrap + ellipsis (`leading:` for `ThemedIcon`, no icon keeps the 20px slot). Main views share `mainOverflowTrailingItems` (`widgets/connect_sheet.dart`) |
 | Segmented button label | **always** `ButtonSegment(label: MeshSegmentLabel(text))` | Shrinks to 12 (before system scale), then wraps at word boundaries onto 2 centred lines; never breaks a word |
 | Alternatives on one page | `TabBar` (icon and label per tab) in `AppBar.bottom` with a `TabBarView` | Connect a radio (`connect_screen.dart`). A tab that needs its own FAB is its own `Scaffold` inside its own `ScaffoldMessenger`, so its snackbars lift its FAB. Labels shrink to fit (`FittedBox`) rather than fade. While an action runs that leaving the tab would cancel, lock the tabs: `ExcludeFocus` and `IgnorePointer` at 50 % opacity, and `NeverScrollableScrollPhysics`. When the keyboard leaves under 400 dp, drop the tab bar and the header so a form keeps room |
-| Status | `StatusChip` | Mono label, coloured dot or icon |
+| Status | `StatusChip` | Mono label, coloured dot or icon. `pulse` steps the dot about 10 times a second; don't add an animation that runs on every frame (such as a spinner) to a state that lasts, because each frame redraws the whole window |
 | On-device model | `ModelDownloadList` | Name, size, status, selection and one action. See [Model downloads](#model-downloads). |
 | Metric | `StatTile` | Label wraps to 2 lines; value wraps |
 | Signal | `SignalBars`, `MeshTheme.snrColor` | |
@@ -275,6 +277,8 @@ What the code does:
 | Dialog | `showDialog` + `AlertDialog` | Confirming an action, a short input (one to three fields) outside settings, a short message | Disconnect (`showDisconnectDialog`), clear (`showConfirmClearDialog`), unsaved changes, rename point |
 | Page | `Navigator.push(MaterialPageRoute(...))` | Every settings entry, and anything with sections, many fields, its own save, or that the user stays in | App Settings, Node Name, Radio Settings, Location, Contact Settings, Privacy, About, Repeater Settings, Themes, Theme editor, Message Filter, Region management |
 
+Page transitions come from the theme: iOS slides pages in and lets the user swipe back from the left edge (`CupertinoPageTransitionsBuilder`); every other platform, and the web on any device, uses `FadeForwardsPageTransitionsBuilder`. Push `MaterialPageRoute`, not `PageRouteBuilder`, which has no swipe back. `buildQuickSwitchRoute` (Contacts/Channels/Map) is the exception. `PopScope(canPop: false)` also turns the swipe off. A drawing surface that reaches the left edge claims its touches, as the MCOimg editor canvas does.
+
 Rules for new UI:
 
 1. **Settings → page.** A row in Settings, App Settings or a repeater screen that opens settings opens a page, even for a single field. See [Settings pages](#settings-pages).
@@ -390,7 +394,7 @@ Follow the same pattern for any new remote-value screen. Exception: the read-onl
 - [ ] Top progress bars use the shared widgets (4px, theme colours); see [Progress bars](#progress-bars).
 - [ ] All strings in `app_en.arb`; checked in German or Portuguese at 1.3× and 2.0× on a narrow screen.
 - [ ] Settings row titles in Title Case (English); descriptions without a trailing full stop.
-- [ ] Light, dark and one custom theme checked.
+- [ ] Light, dark and one custom theme checked, including a light/dark switch while the page is open (list rows: see [Colour and theme](#2-colour-and-theme)).
 - [ ] This page updated if you introduced or changed a pattern.
 
 ## 12. Known inconsistencies

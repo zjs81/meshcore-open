@@ -31,6 +31,8 @@ String messageFilterReasonLabel(
       return l10n.messageFilter_reasonDuplicate;
     case FilterReason.crossSenderDuplicate:
       return l10n.messageFilter_reasonCrossSenderDuplicate;
+    case FilterReason.futureTimestamp:
+      return l10n.messageFilter_reasonFutureTimestamp;
     case FilterReason.learned:
       return l10n.messageFilter_reasonLearned;
     case FilterReason.manual:

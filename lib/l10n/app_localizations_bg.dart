@@ -7970,6 +7970,13 @@ class AppLocalizationsBg extends AppLocalizations {
       'Дълги поредици от един и същ знак, като „aaaaaaaaaaaaaaaaaaaa“';
 
   @override
+  String get messageFilter_futureTimestamps => 'Future Message Times';
+
+  @override
+  String get messageFilter_futureTimestampsSubtitle =>
+      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+
+  @override
   String get messageFilter_learning => 'Учи се от сигналите за спам';
 
   @override
@@ -8054,6 +8061,10 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get messageFilter_reasonCrossSenderDuplicate =>
       'Филтрирано: същото съобщение от няколко подателя';
+
+  @override
+  String get messageFilter_reasonFutureTimestamp =>
+      'Filtered: sent with a time in the future';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8774,6 +8785,11 @@ class AppLocalizationsBg extends AppLocalizations {
   String get repeater_regionsAddAction => 'Добави регион';
 
   @override
+  String repeater_regionsChildOf(String parent) {
+    return 'Child of $parent';
+  }
+
+  @override
   String get repeater_regionsDefault => 'Регион по подразбиране';
 
   @override
@@ -8799,6 +8815,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => 'Забрани Flood';
 
   @override
+  String get repeater_regionsHasChildren =>
+      'it has child regions. Remove them first';
+
+  @override
   String get repeater_regionsHome => 'Домашен регион';
 
   @override
@@ -8813,6 +8833,13 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get repeater_regionsLoadHint =>
       'Натиснете «Обнови», за да заредите регионите от повторителя';
+
+  @override
+  String get repeater_regionsParent => 'Parent region';
+
+  @override
+  String get repeater_regionsParentHelper =>
+      'Optional. Places the new region under an existing one';
 
   @override
   String get repeater_regionsRefresh => 'Обнови регионите';

@@ -248,4 +248,13 @@ Most settings are declared once in `repeaterSettingSpecs` (`lib/models/repeater_
 
 ## Region configuration and companion statistics
 
+Repeater Settings → **Regions** lists the regions on the repeater. Child regions are indented below their parent and show "Child of" with its name. The nesting comes from the `region` command, whose reply the firmware cuts at about 160 characters; on a repeater with many regions, those past the cut are listed without their parent.
+
+**Add region** takes a name and an optional **Parent region**, picked from the regions already on the repeater:
+
+- With no parent (the default), the app sends `region put <name>` and the region goes at the top level.
+- With a parent, it sends `region put <name> <parent>`, for example `region put us-tx us`.
+
+Flooding is allowed for a new region. Adding a name that already exists moves that region to the chosen parent and allows flooding for it. A region that has child regions can't be removed until they are removed; the app says so if you try.
+
 Repeater region commands configure the relay’s forwarding policy. The app’s [region list and channel selector](regions.md) choose scopes for outgoing channel floods; adding a name locally does not configure a repeater. [Companion radio statistics](radio-statistics.md) describe your paired radio rather than the remote repeater shown here.

@@ -20,6 +20,7 @@ enum FilterReason {
   repeatedCharacters,
   duplicate,
   crossSenderDuplicate,
+  futureTimestamp,
   learned,
   manual,
 }
@@ -148,6 +149,10 @@ class MessageFilterSettings {
   /// as a repeat (2 = the first re-send).
   final int repeatSends;
   final bool repeatedCharacters;
+
+  /// Hide messages sent with a time in the future. Off by default: ordinary
+  /// radios with a wrong clock do this too.
+  final bool futureTimestamps;
   final bool learning;
   final Set<String> excludedChannelIds;
 
@@ -157,6 +162,7 @@ class MessageFilterSettings {
     this.duplicates = true,
     this.repeatSends = defaultRepeatSends,
     this.repeatedCharacters = true,
+    this.futureTimestamps = false,
     this.learning = true,
     this.excludedChannelIds = const <String>{},
   });
@@ -173,6 +179,7 @@ class MessageFilterSettings {
     bool? duplicates,
     int? repeatSends,
     bool? repeatedCharacters,
+    bool? futureTimestamps,
     bool? learning,
     Set<String>? excludedChannelIds,
   }) {
@@ -182,6 +189,7 @@ class MessageFilterSettings {
       duplicates: duplicates ?? this.duplicates,
       repeatSends: repeatSends ?? this.repeatSends,
       repeatedCharacters: repeatedCharacters ?? this.repeatedCharacters,
+      futureTimestamps: futureTimestamps ?? this.futureTimestamps,
       learning: learning ?? this.learning,
       excludedChannelIds: excludedChannelIds ?? this.excludedChannelIds,
     );
@@ -193,6 +201,7 @@ class MessageFilterSettings {
     'duplicates': duplicates,
     'repeatSends': repeatSends,
     'repeatedCharacters': repeatedCharacters,
+    'futureTimestamps': futureTimestamps,
     'learning': learning,
     'excludedChannelIds': excludedChannelIds.toList()..sort(),
   };
@@ -213,6 +222,7 @@ class MessageFilterSettings {
             maxRepeatSends,
           ),
       repeatedCharacters: json['repeatedCharacters'] as bool? ?? true,
+      futureTimestamps: json['futureTimestamps'] as bool? ?? false,
       learning: json['learning'] as bool? ?? true,
       excludedChannelIds: excluded is List
           ? excluded.whereType<String>().toSet()

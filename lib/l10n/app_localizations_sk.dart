@@ -7963,6 +7963,13 @@ class AppLocalizationsSk extends AppLocalizations {
       'Dlhé rady jedného znaku, napríklad „aaaaaaaaaaaaaaaaaaaa“';
 
   @override
+  String get messageFilter_futureTimestamps => 'Future Message Times';
+
+  @override
+  String get messageFilter_futureTimestampsSubtitle =>
+      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+
+  @override
   String get messageFilter_learning => 'Učiť sa z nahlásení spamu';
 
   @override
@@ -8049,6 +8056,10 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get messageFilter_reasonCrossSenderDuplicate =>
       'Odfiltrované: rovnaká správa od viacerých odosielateľov';
+
+  @override
+  String get messageFilter_reasonFutureTimestamp =>
+      'Filtered: sent with a time in the future';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8766,6 +8777,11 @@ class AppLocalizationsSk extends AppLocalizations {
   String get repeater_regionsAddAction => 'Pridať región';
 
   @override
+  String repeater_regionsChildOf(String parent) {
+    return 'Child of $parent';
+  }
+
+  @override
   String get repeater_regionsDefault => 'Predvolený región';
 
   @override
@@ -8791,6 +8807,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => 'Zakázať flood';
 
   @override
+  String get repeater_regionsHasChildren =>
+      'it has child regions. Remove them first';
+
+  @override
   String get repeater_regionsHome => 'Domovský región';
 
   @override
@@ -8805,6 +8825,13 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get repeater_regionsLoadHint =>
       'Ťuknutím na obnoviť načítate regióny z opakovača';
+
+  @override
+  String get repeater_regionsParent => 'Parent region';
+
+  @override
+  String get repeater_regionsParentHelper =>
+      'Optional. Places the new region under an existing one';
 
   @override
   String get repeater_regionsRefresh => 'Obnoviť regióny';

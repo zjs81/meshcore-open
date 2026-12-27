@@ -52,9 +52,7 @@ const _gifToken = 'g:testgif123';
 const _markerToken = 'm:45.515232,-122.678385|Camp|poi';
 const _urlText = 'Check https://example.com/photo.png';
 const _png1x1 =
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==';
-const _validPng1x1 =
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jQAAAAABJRU5ErkJggg==';
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mP4DwQACfsD/Wj6HMwAAAAASUVORK5CYII=';
 
 (MeshCoreConnector, List<SingleChildWidget>, ReceivedImageStore)? _shared;
 
@@ -548,7 +546,7 @@ Future<void> _pump(
   Widget home,
 ) async {
   debugNetworkImageHttpClientProvider = () =>
-      _TestImageHttpClient(Uint8List.fromList(base64Decode(_validPng1x1)));
+      _TestImageHttpClient(Uint8List.fromList(base64Decode(_png1x1)));
   await tester.pumpWidget(
     MultiProvider(
       providers: providers,

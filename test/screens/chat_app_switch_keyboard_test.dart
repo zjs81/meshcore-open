@@ -355,7 +355,9 @@ Future<(MeshCoreConnector, List<SingleChildWidget>)> _connect(
     );
     await connector.connectReview();
     final end = DateTime.now().add(const Duration(seconds: 8));
-    while (connector.channels.isEmpty && DateTime.now().isBefore(end)) {
+    while ((connector.channels.isEmpty ||
+            !connector.contacts.any((c) => c.type == advTypeChat)) &&
+        DateTime.now().isBefore(end)) {
       await Future<void>.delayed(const Duration(milliseconds: 25));
     }
     // Enough history that the transcript scrolls with or without a keyboard.

@@ -230,12 +230,17 @@ void main() {
     await tester.tap(
       find.byKey(const ValueKey('messageFilter_repeatedCharactersSwitch')),
     );
+    expect(service.settings.futureTimestamps, isFalse);
+    await tester.tap(
+      find.byKey(const ValueKey('messageFilter_futureTimestampsSwitch')),
+    );
     await tester.tap(
       find.byKey(const ValueKey('messageFilter_learningSwitch')),
     );
     await tester.pumpAndSettle();
     expect(service.settings.duplicates, isFalse);
     expect(service.settings.repeatedCharacters, isFalse);
+    expect(service.settings.futureTimestamps, isTrue);
     expect(service.settings.learning, isFalse);
   });
 

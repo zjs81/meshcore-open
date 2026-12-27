@@ -11,8 +11,8 @@ const int advertSignedHeaderLen = _pubKeyLen + _timestampLen + _signatureLen;
 
 final Ed25519 _ed25519 = Ed25519();
 
-/// Verified results keyed by signature, so the same advert heard over
-/// several paths is only checked once.
+/// Verified results keyed by the whole advert, so copies heard over several
+/// paths are checked once and a changed copy is checked again.
 final Map<String, bool> _verifiedCache = <String, bool>{};
 const int _verifiedCacheMax = 256;
 
@@ -35,8 +35,7 @@ Future<bool> verifyAdvertSignature(Uint8List payload) async {
   );
   final appData = Uint8List.sublistView(payload, advertSignedHeaderLen);
 
-  final cacheKey =
-      String.fromCharCodes(publicKey) + String.fromCharCodes(signature);
+  final cacheKey = String.fromCharCodes(payload);
   final cached = _verifiedCache[cacheKey];
   if (cached != null) return cached;
 

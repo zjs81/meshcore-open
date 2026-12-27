@@ -202,6 +202,19 @@ class _AutomaticOptions extends StatelessWidget {
         ),
         const Divider(height: 1, indent: 16),
         SwitchListTile(
+          key: const ValueKey('messageFilter_futureTimestampsSwitch'),
+          contentPadding: padding,
+          // The icon chats show next to a future message time.
+          secondary: const Icon(Icons.update, size: 24),
+          title: Text(l10n.messageFilter_futureTimestamps),
+          subtitle: Text(l10n.messageFilter_futureTimestampsSubtitle),
+          value: settings.futureTimestamps,
+          onChanged: (value) => service.updateSettings(
+            service.settings.copyWith(futureTimestamps: value),
+          ),
+        ),
+        const Divider(height: 1, indent: 16),
+        SwitchListTile(
           key: const ValueKey('messageFilter_learningSwitch'),
           contentPadding: padding,
           secondary: const Icon(Icons.school_outlined, size: 24),

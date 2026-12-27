@@ -19,6 +19,7 @@ void main() {
     expect(settings.displayMode, FilterDisplayMode.placeholder);
     expect(settings.duplicates, isTrue);
     expect(settings.repeatedCharacters, isTrue);
+    expect(settings.futureTimestamps, isFalse);
     expect(settings.learning, isTrue);
     expect(settings.excludedChannelIds, isEmpty);
     expect(store.loadRules(), isEmpty);
@@ -36,6 +37,7 @@ void main() {
         displayMode: FilterDisplayMode.hide,
         duplicates: false,
         repeatedCharacters: false,
+        futureTimestamps: true,
         learning: false,
         excludedChannelIds: {'a', 'slot:3'},
       ),
@@ -59,6 +61,7 @@ void main() {
     expect(settings.displayMode, FilterDisplayMode.hide);
     expect(settings.duplicates, isFalse);
     expect(settings.repeatedCharacters, isFalse);
+    expect(settings.futureTimestamps, isTrue);
     expect(settings.learning, isFalse);
     expect(settings.excludedChannelIds, {'a', 'slot:3'});
     expect(store.loadRules(), const [
@@ -75,6 +78,26 @@ void main() {
     expect(store.loadHamExamples(), hasLength(2));
     expect(store.loadRecentClean(), hasLength(1));
   });
+
+  test(
+    'settings saved before future message times existed still load',
+    () async {
+      await _init({
+        MessageFilterStore.settingsKey:
+            '{"enabled":true,"displayMode":"hide","duplicates":false,'
+            '"repeatSends":4,"repeatedCharacters":false,"learning":false,'
+            '"excludedChannelIds":["a"]}',
+      });
+      final settings = MessageFilterStore().loadSettings();
+      expect(settings.futureTimestamps, isFalse);
+      expect(settings.displayMode, FilterDisplayMode.hide);
+      expect(settings.duplicates, isFalse);
+      expect(settings.repeatSends, 4);
+      expect(settings.repeatedCharacters, isFalse);
+      expect(settings.learning, isFalse);
+      expect(settings.excludedChannelIds, {'a'});
+    },
+  );
 
   test('tolerates malformed data', () async {
     await _init({

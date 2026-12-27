@@ -32,7 +32,7 @@
 
 **Device List**: When no devices are found, shows a large Bluetooth icon with a prompt: "Searching for MeshCore devices..." while scanning, or "Tap Scan to find MeshCore devices" when idle. When devices are found, shows a scrollable list of `DeviceTile` rows.
 
-**Scan Button** (bottom right): Toggles BLE scanning on/off; shows a spinner when scanning. **Disabled** (greyed out, not tappable) when Bluetooth is off. Leaving the tab stops a scan, so the other tabs can connect straight away. On web, Scan opens the browser's chooser instead (see [Bluetooth on web](#bluetooth-on-web)).
+**Scan Button** (bottom right): Toggles BLE scanning on/off; shows a stop icon when scanning. **Disabled** (greyed out, not tappable) when Bluetooth is off. Leaving the tab stops a scan, so the other tabs can connect straight away. On web, Scan opens the browser's chooser instead (see [Bluetooth on web](#bluetooth-on-web)).
 
 ### Device Tile
 
@@ -44,11 +44,14 @@ Each discovered device is displayed as a list tile showing:
   - Orange: -80 to -90 dBm (weak)
   - Red: < -90 dBm (poor)
 - **RSSI value** in dBm (e.g., "-72 dBm"). Signal strength is not shown on web, where the browser gives no reading
-- **Device name** (falls back to "Unknown Device")
+- **Device name**: the node name for the radio you last connected to over Bluetooth, else the Bluetooth name the radio advertises (falls back to "Unknown Device")
+- **Advertised name**, below the node name, only when it differs by more than a prefix such as `MeshCore-`
 - **Device ID** (BLE MAC address on Android; a system-assigned UUID on iOS/macOS; not shown on web, where the browser only gives an opaque per-site id)
 - The whole row is tappable to connect; a progress ring replaces the signal while connecting
 
 Note: The weak (-80 to -90 dBm) and poor (< -90 dBm) tiers share the same icon shape and are only differentiated by color (orange vs. red).
+
+A radio's Bluetooth name is `MeshCore-` followed by its node name, unless a separate Bluetooth name was set on it. A new radio's node name is 8 hex characters from its public key, so it appears as, for example, `MeshCore-1A2B3C4D`. After you rename a node, the radio keeps advertising the old name until it restarts.
 
 ### How Scanning Works
 

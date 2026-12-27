@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart' show EagerGestureRecognizer;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -1330,26 +1331,36 @@ class McoimgEditorScreenState extends State<McoimgEditorScreen> {
                   Positioned.fill(
                     child: Padding(
                       padding: const EdgeInsets.all(12),
-                      child: McoimgCanvas(
-                        key: const ValueKey('mcoimg-canvas'),
-                        document: _editingView,
-                        controller: _view,
-                        semanticLabel: l10n.mcoimg_canvasLabel(
-                          _document.width,
-                          _document.height,
+                      // A stroke from the left edge must not start the iOS
+                      // swipe back, which would discard it.
+                      child: RawGestureDetector(
+                        gestures: {
+                          EagerGestureRecognizer:
+                              GestureRecognizerFactoryWithHandlers<
+                                EagerGestureRecognizer
+                              >(EagerGestureRecognizer.new, (_) {}),
+                        },
+                        child: McoimgCanvas(
+                          key: const ValueKey('mcoimg-canvas'),
+                          document: _editingView,
+                          controller: _view,
+                          semanticLabel: l10n.mcoimg_canvasLabel(
+                            _document.width,
+                            _document.height,
+                          ),
+                          preview: _previewFigures(),
+                          previewPalette: _previewPalette,
+                          guidePoints: _tool == McoimgTool.path
+                              ? List.of(_pathPoints)
+                              : const [],
+                          selection: _selectionBounds(),
+                          showGrid: _showGrid,
+                          panOnly: _tool == McoimgTool.pan,
+                          onStart: _onStart,
+                          onUpdate: _onUpdate,
+                          onEnd: _onEnd,
+                          onCancel: _onCancel,
                         ),
-                        preview: _previewFigures(),
-                        previewPalette: _previewPalette,
-                        guidePoints: _tool == McoimgTool.path
-                            ? List.of(_pathPoints)
-                            : const [],
-                        selection: _selectionBounds(),
-                        showGrid: _showGrid,
-                        panOnly: _tool == McoimgTool.pan,
-                        onStart: _onStart,
-                        onUpdate: _onUpdate,
-                        onEnd: _onEnd,
-                        onCancel: _onCancel,
                       ),
                     ),
                   ),
