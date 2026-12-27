@@ -208,12 +208,21 @@ class ReactionHelper {
     return true;
   }
 
+  static final RegExp _mc1ReactionPattern = RegExp(
+    r'^(?:@\[(.*)])?(.+?)\n([a-tv-zA-TV-Z0-9]{8})$',
+  );
+  static final RegExp _mc1LegacyReactionPattern = RegExp(
+    r'^(.+?)(?:@\[(.*)])?\n([a-tv-zA-TV-Z0-9]{8})$',
+  );
+  static final RegExp _oursReactionPattern = RegExp(
+    r'^r:([0-9a-f]{4}):([0-9a-f]{2})$',
+  );
+
   static ReactionInfo? parseReactionMC1(String text) {
     // See https://github.com/Avi0n/MeshCoreOne/blob/main/docs/Reactions.md
     // This regex matches both the channel format, which includes the sender name,
     // and the chat (DM) format, which omits it.
-    final regex = RegExp(r'^(?:@\[(.*)])?(.+?)\n([a-tv-zA-TV-Z0-9]{8})$');
-    final match = regex.firstMatch(text);
+    final match = _mc1ReactionPattern.firstMatch(text);
     if (match == null) return null;
 
     final senderName = match.group(1);
@@ -232,8 +241,7 @@ class ReactionHelper {
     // See https://github.com/Avi0n/MeshCoreOne/blob/main/docs/Reactions.md
     // This regex matches both the channel format, which includes the sender name,
     // and the chat (DM) format, which omits it.
-    final regex = RegExp(r'^(.+?)(?:@\[(.*)])?\n([a-tv-zA-TV-Z0-9]{8})$');
-    final match = regex.firstMatch(text);
+    final match = _mc1LegacyReactionPattern.firstMatch(text);
     if (match == null) return null;
 
     final hash = match.group(3)?.toLowerCase();
@@ -251,8 +259,7 @@ class ReactionHelper {
   /// Parse reaction format: r:HASH:INDEX (where INDEX is 2-char hex emoji index)
   /// Returns null if text is not a valid reaction format
   static ReactionInfo? parseReactionOurs(String text) {
-    final regex = RegExp(r'^r:([0-9a-f]{4}):([0-9a-f]{2})$');
-    final match = regex.firstMatch(text);
+    final match = _oursReactionPattern.firstMatch(text);
     if (match == null) return null;
 
     final emoji = indexToEmoji(match.group(2)!);

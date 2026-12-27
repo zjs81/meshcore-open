@@ -13,8 +13,9 @@ import '../models/app_settings.dart';
 /// This is deliberately separate from MeshCore's transmitted channel-image
 /// protocol, which is handled by [ReceivedImageStore].
 class MessageUrlImageHelper {
-  static final Map<String, Future<bool>> _verifiedImageCache =
-      <String, Future<bool>>{};
+  static const int _maxVerifiedImageCacheEntries = 200;
+  static final LinkedHashMap<String, Future<bool>> _verifiedImageCache =
+      LinkedHashMap<String, Future<bool>>();
   static const int _maxMessageImageCacheEntries = 200;
   static final LinkedHashMap<String, Future<String?>> _messageImageCache =
       LinkedHashMap<String, Future<String?>>();
@@ -24,6 +25,23 @@ class MessageUrlImageHelper {
   /// Tests override this because `flutter_test` blocks real network requests.
   @visibleForTesting
   static http.Client? httpClient;
+
+  /// Override image URL verification in tests because `flutter_test` blocks
+  /// real network requests.
+  @visibleForTesting
+  static Future<bool> Function(String imageUrl)? imageVerifier;
+
+  @visibleForTesting
+  static int get maxVerifiedImageCacheEntries => _maxVerifiedImageCacheEntries;
+
+  @visibleForTesting
+  static int get verifiedImageCacheLength => _verifiedImageCache.length;
+
+  @visibleForTesting
+  static void clearCachesForTesting() {
+    _verifiedImageCache.clear();
+    _messageImageCache.clear();
+  }
 
   /// Mirrors [AppSettings.loadLinkImages]. When false, nothing is fetched
   /// for link images and every parse returns null.
@@ -53,6 +71,13 @@ class MessageUrlImageHelper {
     r'''https?://[^\s<>'"`]+?\.(?:png|jpe?g|webp)(?:\?[^\s<>'"`]+)?(?:#[^\s<>'"`]+)?''',
     caseSensitive: false,
   );
+
+  static final RegExp _ogImagePattern = RegExp(
+    r'''<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']''',
+    caseSensitive: false,
+  );
+
+  static final RegExp _trailingBoundaryPattern = RegExp(r'[.,;:!?]+$');
 
   /// Checks locally whether [text] contains a URL format this helper supports.
   /// This deliberately does not resolve sharing pages or fetch image data.
@@ -95,10 +120,7 @@ class MessageUrlImageHelper {
     if (ibbMatch != null) {
       return _extractFromUrl(
         _trimBoundary(ibbMatch.group(0)!),
-        RegExp(
-          r'''<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']''',
-          caseSensitive: false,
-        ),
+        _ogImagePattern,
       );
     }
 
@@ -175,20 +197,34 @@ class MessageUrlImageHelper {
   }
 
   static String _trimBoundary(String value) {
-    return value.trim().replaceAll(RegExp(r"[.,;:!?]+$"), '');
+    return value.trim().replaceAll(_trailingBoundaryPattern, '');
   }
 
   static Future<bool> _verifyImageUrl(String imageUrl) {
-    final cached = _verifiedImageCache[imageUrl];
-    if (cached != null) return cached;
+    final cached = _verifiedImageCache.remove(imageUrl);
+    if (cached != null) {
+      _verifiedImageCache[imageUrl] = cached;
+      return cached;
+    }
 
-    final verification = _tryLoadImage(imageUrl);
+    final verification = (imageVerifier ?? _tryLoadImage)(imageUrl);
     _verifiedImageCache[imageUrl] = verification;
-    verification.then((verified) {
-      if (!verified && identical(_verifiedImageCache[imageUrl], verification)) {
-        _verifiedImageCache.remove(imageUrl);
-      }
-    });
+    while (_verifiedImageCache.length > _maxVerifiedImageCacheEntries) {
+      _verifiedImageCache.remove(_verifiedImageCache.keys.first);
+    }
+    verification.then(
+      (verified) {
+        if (!verified &&
+            identical(_verifiedImageCache[imageUrl], verification)) {
+          _verifiedImageCache.remove(imageUrl);
+        }
+      },
+      onError: (_, _) {
+        if (identical(_verifiedImageCache[imageUrl], verification)) {
+          _verifiedImageCache.remove(imageUrl);
+        }
+      },
+    );
     return verification;
   }
 

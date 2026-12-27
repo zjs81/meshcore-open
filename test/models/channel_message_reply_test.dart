@@ -1,6 +1,23 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:meshcore_open/connector/meshcore_protocol.dart';
 import 'package:meshcore_open/models/bookmarked_message.dart';
 import 'package:meshcore_open/models/channel_message.dart';
+
+Uint8List _buildChannelMsgFrame(String text) {
+  final textBytes = utf8.encode(text);
+  final data = ByteData(8 + textBytes.length);
+  data.setUint8(0, respCodeChannelMsgRecv);
+  data.setUint8(1, 0); // channel index
+  data.setUint8(2, 0xFF); // direct path
+  data.setUint8(3, txtTypePlain);
+  data.setUint32(4, 1700000000, Endian.little);
+  final bytes = data.buffer.asUint8List();
+  bytes.setRange(8, 8 + textBytes.length, textBytes);
+  return bytes;
+}
 
 void main() {
   test('outgoing reply keeps the selected target, not the latest post', () {
@@ -74,4 +91,62 @@ void main() {
     );
     expect(gifReply.fullText, '@[Alice] g:abc123');
   });
+
+  test(
+    'parseReplyMention preserves multiline messages and rejects invalid forms',
+    () {
+      final multiline = ChannelMessage.parseReplyMention(
+        '@[Alice] line one\nline two',
+      );
+      expect(multiline, isNotNull);
+      expect(multiline!.mentionedNode, 'Alice');
+      expect(multiline.actualMessage, 'line one\nline two');
+
+      final newlineSeparator = ChannelMessage.parseReplyMention(
+        '@[Bob]\nsecond line',
+      );
+      expect(newlineSeparator, isNotNull);
+      expect(newlineSeparator!.mentionedNode, 'Bob');
+      expect(newlineSeparator.actualMessage, 'second line');
+
+      expect(ChannelMessage.parseReplyMention('@[Alice]no-space'), isNull);
+      expect(ChannelMessage.parseReplyMention('@[] empty'), isNull);
+      expect(ChannelMessage.parseReplyMention('@[Alice] '), isNull);
+      expect(ChannelMessage.parseReplyMention('hi @[Alice] there'), isNull);
+      expect(ChannelMessage.parseReplyMention('plain text'), isNull);
+    },
+  );
+
+  test(
+    'fromFrame extracts valid senders and rejects bracketed sender names',
+    () {
+      final normal = ChannelMessage.fromFrame(
+        _buildChannelMsgFrame('Alice: hello world'),
+      );
+      expect(normal, isNotNull);
+      expect(normal!.senderName, 'Alice');
+      expect(normal.text, 'hello world');
+
+      final noSpace = ChannelMessage.fromFrame(
+        _buildChannelMsgFrame('Alice:hello'),
+      );
+      expect(noSpace, isNotNull);
+      expect(noSpace!.senderName, 'Alice');
+      expect(noSpace.text, 'hello');
+
+      final withLeftBracket = ChannelMessage.fromFrame(
+        _buildChannelMsgFrame('[Alice]: hello'),
+      );
+      expect(withLeftBracket, isNotNull);
+      expect(withLeftBracket!.senderName, 'Unknown');
+      expect(withLeftBracket.text, '[Alice]: hello');
+
+      final withRightBracket = ChannelMessage.fromFrame(
+        _buildChannelMsgFrame('Alice]: hello'),
+      );
+      expect(withRightBracket, isNotNull);
+      expect(withRightBracket!.senderName, 'Unknown');
+      expect(withRightBracket.text, 'Alice]: hello');
+    },
+  );
 }
