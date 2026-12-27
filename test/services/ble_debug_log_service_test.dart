@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
 import 'package:meshcore_open/services/ble_debug_log_service.dart';
@@ -83,4 +84,35 @@ void main() {
     log.logFrame(_heard(1, hop: 0xC4), outgoing: false);
     expect(log.rawLogRxEntries.single.copy, 1);
   });
+
+  testWidgets(
+    'disposing with a queued post-frame notification does not throw',
+    (tester) async {
+      final log = BleDebugLogService();
+      var notifications = 0;
+      log.addListener(() => notifications++);
+
+      await tester.pumpWidget(
+        Builder(
+          builder: (context) {
+            // During build (persistentCallbacks), _notifyListenersSafely queues
+            // a post-frame callback rather than notifying synchronously.
+            log.logFrame(_heard(1), outgoing: false);
+            log.dispose();
+            return const SizedBox.shrink();
+          },
+        ),
+      );
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      expect(notifications, 0);
+
+      // Subsequent calls after dispose remain safe no-ops for notifications.
+      log.logFrame(_heard(2), outgoing: false);
+      log.startLink();
+      log.clear();
+      expect(notifications, 0);
+    },
+  );
 }

@@ -223,6 +223,7 @@ class _MapCacheScreenState extends State<MapCacheScreen> {
     });
     final settings = context.read<AppSettingsService>();
     await settings.setMapCacheBounds(MapTileCacheService.boundsToJson(bounds));
+    if (!mounted) return;
     _updateEstimate();
   }
 
@@ -238,6 +239,7 @@ class _MapCacheScreenState extends State<MapCacheScreen> {
   Future<void> _saveZoomRange() async {
     final settings = context.read<AppSettingsService>();
     await settings.setMapCacheZoomRange(_minZoom, _maxZoom);
+    if (!mounted) return;
     _updateEstimate();
   }
 

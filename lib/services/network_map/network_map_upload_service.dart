@@ -140,6 +140,7 @@ class NetworkMapUploadService extends ChangeNotifier {
   StreamSubscription<Uint8List>? _frameSub;
   Timer? _timer;
   bool _uploading = false;
+  bool _disposed = false;
 
   /// Bumped whenever sharing is turned off. An upload started under an older
   /// generation is never sent and its result is ignored, so nothing leaves the
@@ -173,7 +174,7 @@ class NetworkMapUploadService extends ChangeNotifier {
   bool get enabled => _settings.settings.networkMapUploadEnabled;
 
   /// True while frames are being collected.
-  bool get isActive => _frameSub != null;
+  bool get isActive => !_disposed && _frameSub != null;
   DateTime? get lastUploadAt => _lastUploadAt;
   int get packetsSentToday {
     final prefs = PrefsManager.instance;
@@ -195,6 +196,7 @@ class NetworkMapUploadService extends ChangeNotifier {
   }
 
   void _sync() {
+    if (_disposed) return;
     if (!enabled && (isActive || !_queue.isEmpty || _uploading)) {
       _queue.clear();
       _consentGeneration++;
@@ -217,19 +219,27 @@ class NetworkMapUploadService extends ChangeNotifier {
       _timer?.cancel();
       _timer = null;
     }
-    notifyListeners();
+    if (!_disposed) {
+      notifyListeners();
+    }
   }
 
   void _onFrame(Uint8List frame) {
-    if (frame.isEmpty || frame[0] != pushCodeLogRxData) return;
+    if (_disposed || frame.isEmpty || frame[0] != pushCodeLogRxData) return;
     final now = DateTime.now();
     final packet = buildPacketRecord(frame, now);
     if (packet == null) return;
     _queue.addPacket(packet, now);
     if (packet.pt == payloadTypeADVERT) {
+      final generation = _consentGeneration;
       unawaited(
         buildAdvertRecord(frame, now).then((advert) {
-          if (advert != null && isActive) _queue.addAdvert(advert, now);
+          if (advert != null &&
+              !_disposed &&
+              isActive &&
+              generation == _consentGeneration) {
+            _queue.addAdvert(advert, now);
+          }
         }),
       );
     }
@@ -244,13 +254,14 @@ class NetworkMapUploadService extends ChangeNotifier {
   }
 
   void _schedule(Duration base) {
+    if (_disposed) return;
     _timer?.cancel();
     final jitter = Duration(milliseconds: _random.nextInt(_maxJitterMs + 1));
     _timer = Timer(base + jitter, _tick);
   }
 
   Future<void> _tick() async {
-    if (!isActive || _uploading) return;
+    if (_disposed || !isActive || _uploading) return;
     final now = DateTime.now();
     _queue.dropExpired(now);
     final sinceLast = now.difference(_lastAttemptAt ?? now);
@@ -259,7 +270,7 @@ class NetworkMapUploadService extends ChangeNotifier {
       return;
     }
     await _upload();
-    if (isActive) {
+    if (!_disposed && isActive) {
       _schedule(_failures == 0 ? _nextInterval : _backoffDelay);
     }
   }
@@ -271,9 +282,10 @@ class NetworkMapUploadService extends ChangeNotifier {
   }
 
   Future<void> _upload() async {
+    if (_disposed) return;
     _uploading = true;
     final generation = _consentGeneration;
-    bool stale() => generation != _consentGeneration || !enabled;
+    bool stale() => _disposed || generation != _consentGeneration || !enabled;
     _lastAttemptAt = DateTime.now();
     try {
       _accrueListenTime();
@@ -336,7 +348,9 @@ class NetworkMapUploadService extends ChangeNotifier {
       _onFailed(null, null);
     } finally {
       _uploading = false;
-      notifyListeners();
+      if (!_disposed) {
+        notifyListeners();
+      }
     }
   }
 
@@ -381,6 +395,9 @@ class NetworkMapUploadService extends ChangeNotifier {
   int get queuedPacketCount => _queue.packetCount;
 
   @visibleForTesting
+  int get queuedAdvertCount => _queue.advertCount;
+
+  @visibleForTesting
   void queuePacketForTest(NetworkMapPacketRecord record) =>
       _queue.addPacket(record, DateTime.now());
 
@@ -403,10 +420,16 @@ class NetworkMapUploadService extends ChangeNotifier {
 
   @override
   void dispose() {
+    if (_disposed) return;
+    _disposed = true;
+    _consentGeneration++;
     _connector.removeListener(_sync);
     _settings.removeListener(_sync);
     _timer?.cancel();
+    _timer = null;
     unawaited(_frameSub?.cancel());
+    _frameSub = null;
+    _queue.clear();
     _client.close();
     super.dispose();
   }

@@ -128,6 +128,7 @@ class MessageRetryService extends ChangeNotifier {
   final Set<String> _resolvedMessages = {};
   final Map<String, String> _expectedHashToMessageId = {};
   final Map<String, int> _attemptLimits = {};
+  bool _disposed = false;
 
   RetryServiceConfig? _config;
 
@@ -208,6 +209,7 @@ class MessageRetryService extends ChangeNotifier {
     bool isSmazCompressed = false,
     MessageReply? replyTo,
   }) async {
+    if (_disposed) return;
     final messageId = const Uuid().v4();
     final resolved = resolvePathSelection(contact);
     final messagePathBytes =
@@ -254,6 +256,7 @@ class MessageRetryService extends ChangeNotifier {
   }
 
   void _sendNextForContact(String contactKey) {
+    if (_disposed) return;
     // Enforce the global in-flight cap before starting a new send.
     // The firmware's expected_ack_table is a single 8-entry circular buffer
     // shared across all contacts; exceeding it silently evicts an older slot.
@@ -274,7 +277,9 @@ class MessageRetryService extends ChangeNotifier {
   }
 
   void _attemptSendOrFail(String messageId) {
+    if (_disposed) return;
     _attemptSend(messageId).catchError((Object e) {
+      if (_disposed) return;
       debugPrint('_attemptSend threw for $messageId: $e');
       _config?.debugLogService?.warn(
         'Send failed for message $messageId: $e',
@@ -287,6 +292,7 @@ class MessageRetryService extends ChangeNotifier {
   /// Marks a message that could not be handed to the radio as failed and
   /// releases its in-flight slot so the contact's queue keeps moving.
   void _failMessage(String messageId) {
+    if (_disposed) return;
     final message = _pendingMessages[messageId];
     if (message == null) return;
     _timeoutTimers[messageId]?.cancel();
@@ -295,12 +301,15 @@ class MessageRetryService extends ChangeNotifier {
       _config?.updateMessage(message.copyWith(status: MessageStatus.failed));
     }
     _cleanupMessage(messageId);
-    notifyListeners();
+    if (!_disposed) {
+      notifyListeners();
+    }
   }
 
   /// Fails every pending and queued message. Call when the radio link drops:
   /// nothing in flight can be sent or acknowledged any more.
   void failAllPending() {
+    if (_disposed) return;
     _sendQueue.clear();
     for (final messageId in _pendingMessages.keys.toList()) {
       _failMessage(messageId);
@@ -308,6 +317,7 @@ class MessageRetryService extends ChangeNotifier {
   }
 
   void _onMessageResolved(String messageId, String contactKey) {
+    if (_disposed) return;
     if (_resolvedMessages.contains(messageId)) return;
     _resolvedMessages.add(messageId);
     // If cleanup already removed this message from the active set, it has
@@ -317,6 +327,7 @@ class MessageRetryService extends ChangeNotifier {
   }
 
   void _pumpQueues(String contactKey) {
+    if (_disposed) return;
     // Pump this contact's queue first, then any other contacts that are waiting.
     _sendNextForContact(contactKey);
     for (final key in _sendQueue.keys) {
@@ -365,6 +376,7 @@ class MessageRetryService extends ChangeNotifier {
   }
 
   Future<void> _attemptSend(String messageId) async {
+    if (_disposed) return;
     final message = _pendingMessages[messageId];
     final contact = _pendingContacts[messageId];
     final config = _config;
@@ -417,6 +429,7 @@ class MessageRetryService extends ChangeNotifier {
           hopCount,
         );
       }
+      if (_disposed) return;
     }
 
     // Re-validate after async gap — a timer or ACK could have resolved/retried
@@ -472,6 +485,7 @@ class MessageRetryService extends ChangeNotifier {
     }
 
     await config.sendMessage(contact, message.text, attempt, timestampSeconds);
+    if (_disposed) return;
     _startSentWatchdog(messageId, attempt, expectedHashHex);
   }
 
@@ -484,6 +498,7 @@ class MessageRetryService extends ChangeNotifier {
     int attempt,
     String? expectedHashHex,
   ) {
+    if (_disposed) return;
     final message = _pendingMessages[messageId];
     final contact = _pendingContacts[messageId];
     if (message == null || contact == null) return;
@@ -498,6 +513,7 @@ class MessageRetryService extends ChangeNotifier {
         _deliveryTimeoutFor(message, contact) +
         sentWatchdogGrace.inMilliseconds;
     _timeoutTimers[messageId] = Timer(Duration(milliseconds: timeoutMs), () {
+      if (_disposed) return;
       final current = _pendingMessages[messageId];
       if (current == null ||
           current.retryCount != attempt ||
@@ -556,6 +572,7 @@ class MessageRetryService extends ChangeNotifier {
   }
 
   bool updateMessageFromSent(int ackHash, int timeoutMs) {
+    if (_disposed) return false;
     // Firmware sets expected_ack = 0 for CLI/command sends (TXT_TYPE_CLI_DATA).
     // No ACK will ever be issued for these, so arming a retry timer is wrong.
     if (ackHash == 0) return false;
@@ -651,13 +668,16 @@ class MessageRetryService extends ChangeNotifier {
   }
 
   void _startTimeoutTimer(String messageId, int timeoutMs) {
+    if (_disposed) return;
     _timeoutTimers[messageId]?.cancel();
     _timeoutTimers[messageId] = Timer(Duration(milliseconds: timeoutMs), () {
+      if (_disposed) return;
       _handleTimeout(messageId);
     });
   }
 
   void untrack(String messageId) {
+    if (_disposed) return;
     _timeoutTimers[messageId]?.cancel();
     _cleanupMessage(messageId);
   }
@@ -685,6 +705,7 @@ class MessageRetryService extends ChangeNotifier {
   }
 
   void _handleTimeout(String messageId) {
+    if (_disposed) return;
     final message = _pendingMessages[messageId];
     final contact = _pendingContacts[messageId];
     final config = _config;
@@ -736,7 +757,9 @@ class MessageRetryService extends ChangeNotifier {
         tag: 'AckHash',
       );
 
+      if (_disposed) return;
       _timeoutTimers[messageId] = Timer(Duration(milliseconds: backoffMs), () {
+        if (_disposed) return;
         if (_pendingMessages.containsKey(messageId)) {
           _attemptSendOrFail(messageId);
         }
@@ -767,13 +790,16 @@ class MessageRetryService extends ChangeNotifier {
 
       config?.updateMessage(failedMessage);
 
+      if (_disposed) return;
       notifyListeners();
 
       _onMessageResolved(messageId, contact.publicKeyHex);
 
       // Keep message in pending maps for 30s grace period so late ACKs
       // can still match and update the message to delivered.
+      if (_disposed) return;
       _timeoutTimers[messageId] = Timer(const Duration(seconds: 30), () {
+        if (_disposed) return;
         _cleanupMessage(messageId);
       });
     }
@@ -827,6 +853,7 @@ class MessageRetryService extends ChangeNotifier {
   }
 
   void handleAckReceived(int ackHash, int tripTimeMs) {
+    if (_disposed) return;
     final config = _config;
     String? matchedMessageId;
     int? matchedAttemptIndex;
@@ -959,7 +986,9 @@ class MessageRetryService extends ChangeNotifier {
         }
       }
 
-      notifyListeners();
+      if (!_disposed) {
+        notifyListeners();
+      }
     } else {
       if (_checkAckHistory(ackHash)) {
         config?.debugLogService?.info(
@@ -1033,6 +1062,8 @@ class MessageRetryService extends ChangeNotifier {
 
   @override
   void dispose() {
+    if (_disposed) return;
+    _disposed = true;
     for (var timer in _timeoutTimers.values) {
       timer.cancel();
     }
@@ -1047,6 +1078,8 @@ class MessageRetryService extends ChangeNotifier {
     _sendQueue.clear();
     _activeMessages.clear();
     _resolvedMessages.clear();
+    _expectedHashToMessageId.clear();
+    _attemptLimits.clear();
     super.dispose();
   }
 }
