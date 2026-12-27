@@ -327,7 +327,7 @@ void main() {
       expect(_shown(tester, incoming), isFalse);
       expect(_shown(tester, outgoing), isFalse);
 
-      await tester.tapAt(tester.getCenter(find.text('Bob')));
+      await tester.tapAt(tester.getCenter(incoming));
       await _settle(tester);
       expect(_shown(tester, incoming), isFalse);
 
@@ -363,7 +363,9 @@ void main() {
     await _clear(tester);
   });
 
-  testWidgets('direct chats and rooms show More options only', (tester) async {
+  testWidgets('direct chats and rooms show Reply and More options', (
+    tester,
+  ) async {
     _usePlatform(_Platform.desktopBrowser);
     await _pump(
       tester,
@@ -373,7 +375,7 @@ void main() {
     );
     final mouse = await _mouse(tester);
     await _hover(tester, mouse, _text(_incoming));
-    _expectButtons(tester, _text(_incoming), reply: false);
+    _expectButtons(tester, _text(_incoming), reply: true);
 
     await tester.tap(_button(_text(_incoming), _l10n.contacts_moreOptions));
     await _settle(tester);
@@ -387,7 +389,7 @@ void main() {
       ),
     );
     await _hover(tester, mouse, _text(_room));
-    _expectButtons(tester, _text(_room), reply: false);
+    _expectButtons(tester, _text(_room), reply: true);
     await _clear(tester);
   });
 

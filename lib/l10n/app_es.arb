@@ -170,7 +170,7 @@
   "appSettings_title": "Configuración de la App",
   "appSettings_appearance": "Apariencia",
   "appSettings_theme": "Tema",
-  "appSettings_themeSystem": "Valor predeterminado del sistema",
+  "appSettings_themeSystem": "Del sistema",
   "appSettings_themeLight": "Claro",
   "appSettings_themeDark": "Oscuro",
   "appSettings_language": "Idioma",
@@ -1046,7 +1046,6 @@
   "repeater_received": "Recibidos",
   "repeater_duplicates": "Duplicados",
   "repeater_daysHoursMinsSecs": "{days} días {hours}h {minutes} min {seconds} s",
-  "repeater_hoursMinsSecs": "{hours}h {minutes} min {seconds} s",
   "@repeater_daysHoursMinsSecs": {
     "placeholders": {
       "days": {
@@ -1063,6 +1062,7 @@
       }
     }
   },
+  "repeater_hoursMinsSecs": "{hours}h {minutes} min {seconds} s",
   "repeater_packetTxTotal": "Total: {total}, Flood: {flood}, Directo: {direct}",
   "@repeater_packetTxTotal": {
     "placeholders": {
@@ -1562,6 +1562,13 @@
   "channelPath_timeLabel": "Hora",
   "channelPath_repeatsLabel": "Repetir",
   "channelPath_pathLabel": "Ruta {index}",
+  "@channelPath_pathLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "channelPath_observedLabel": "Observado",
   "channelPath_observedPathTitle": "Ruta observada {index} • {hops}",
   "@channelPath_observedPathTitle": {
@@ -1629,13 +1636,6 @@
       }
     }
   },
-  "@channelPath_pathLabel": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
   "channelPath_pathLabelTitle": "Ruta",
   "channelPath_observedPathHeader": "Ruta Observada",
   "channelPath_selectedPathLabel": "{label} • {prefixes}",
@@ -1663,6 +1663,11 @@
   "listFilter_roomServers": "Servidores de la sala",
   "listFilter_unreadOnly": "Solo sin leer",
   "listFilter_newGroup": "Nuevo grupo",
+  "repeater_neighbors": "Vecinos",
+  "repeater_neighborsSubtitle": "Ver vecinos Zero Hop.",
+  "neighbors_receivedData": "Recibidas Datos de Vecinos",
+  "neighbors_requestTimedOut": "Los vecinos solicitan que se desconecte.",
+  "neighbors_errorLoading": "Error al cargar vecinos: {error}",
   "@neighbors_errorLoading": {
     "placeholders": {
       "error": {
@@ -1670,11 +1675,6 @@
       }
     }
   },
-  "repeater_neighbors": "Vecinos",
-  "repeater_neighborsSubtitle": "Ver vecinos Zero Hop.",
-  "neighbors_receivedData": "Recibidas Datos de Vecinos",
-  "neighbors_requestTimedOut": "Los vecinos solicitan que se desconecte.",
-  "neighbors_errorLoading": "Error al cargar vecinos: {error}",
   "neighbors_repeatersNeighbors": "Repetidores Vecinos",
   "neighbors_noData": "No hay datos de vecinos disponibles.",
   "channels_joinPrivateChannel": "Únete a un Canal Privado",
@@ -1689,6 +1689,7 @@
   "channels_scanQrCodeComingSoon": "Próximamente",
   "channels_enterHashtag": "Introducir hashtag",
   "channels_hashtagHint": "ej. #equipo",
+  "neighbors_unknownContact": "Clave pública desconocida {pubkey}",
   "@neighbors_unknownContact": {
     "placeholders": {
       "pubkey": {
@@ -1696,6 +1697,7 @@
       }
     }
   },
+  "neighbors_heardAgo": "Escuchado hace {time}",
   "@neighbors_heardAgo": {
     "placeholders": {
       "time": {
@@ -1703,8 +1705,6 @@
       }
     }
   },
-  "neighbors_unknownContact": "Clave pública desconocida {pubkey}",
-  "neighbors_heardAgo": "Escuchado hace {time}",
   "settings_locationGPSEnable": "Habilitar GPS",
   "settings_locationGPSEnableSubtitle": "Mantiene la ubicación actualizada con el GPS de la radio.",
   "settings_locationIntervalSec": "Intervalo de actualización (segundos)",
@@ -1712,6 +1712,12 @@
   "settings_locationIntervalInvalid": "El intervalo debe ser de al menos 60 segundos y menor que 86400 segundos.",
   "contacts_manageRoom": "Gestionar servidor de sala",
   "room_management": "Administración del servidor de sala",
+  "community_create": "Crear Comunidad",
+  "community_createDesc": "Crear una nueva comunidad y compartir a través de código QR.",
+  "community_title": "Comunidad",
+  "community_join": "Únete",
+  "community_joinTitle": "Únete a la comunidad",
+  "community_joinConfirmation": "¿Quieres unirte a la comunidad \"{name}\"?",
   "@community_joinConfirmation": {
     "placeholders": {
       "name": {
@@ -1719,61 +1725,6 @@
       }
     }
   },
-  "@community_created": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_joined": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_qrInstructions": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_alreadyMemberMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_deleteConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_deleted": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_forCommunity": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "community_create": "Crear Comunidad",
-  "community_createDesc": "Crear una nueva comunidad y compartir a través de código QR.",
-  "community_title": "Comunidad",
-  "community_join": "Únete",
-  "community_joinTitle": "Únete a la comunidad",
-  "community_joinConfirmation": "¿Quieres unirte a la comunidad \"{name}\"?",
   "community_scanQr": "Escanear Código QR de la Comunidad",
   "community_scanInstructions": "Apunte la cámara a un código QR de la comunidad",
   "community_showQr": "Mostrar Código QR",
@@ -1783,13 +1734,41 @@
   "common_ok": "Aceptar",
   "community_enterName": "Introducir nombre de comunidad",
   "community_created": "Comunidad \"{name}\" creada",
+  "@community_created": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_joined": "Se unió a la comunidad \"{name}\"",
+  "@community_joined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_qrTitle": "Compartir Comunidad",
   "community_qrInstructions": "Escanear este código QR para unirte a {name}",
+  "@community_qrInstructions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_hashtagPrivacyHint": "Los canales de hashtag de la comunidad solo son accesibles para los miembros de la comunidad",
   "community_invalidQrCode": "Código QR de comunidad no válido",
   "community_alreadyMember": "Ya eres Miembro",
   "community_alreadyMemberMessage": "Ya eres miembro de \"{name}\".",
+  "@community_alreadyMemberMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_addPublicChannel": "Añadir Canal Público de la Comunidad",
   "community_addPublicChannelHint": "Añade automáticamente el canal público para esta comunidad.",
   "community_noCommunities": "Aún no se han unido comunidades.",
@@ -1797,6 +1776,13 @@
   "community_manageCommunities": "Gestionar Comunidades",
   "community_delete": "Salir de la Comunidad",
   "community_deleteConfirm": "¿Salir de \"{name}\"?",
+  "@community_deleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_deleteChannelsWarning": "Esto también eliminará {count} canal(es) y sus mensajes.",
   "@community_deleteChannelsWarning": {
     "placeholders": {
@@ -1806,6 +1792,13 @@
     }
   },
   "community_deleted": "Has salido de la comunidad \"{name}\"",
+  "@community_deleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_addHashtagChannel": "Añadir Hashtag de la Comunidad",
   "community_addHashtagChannelDesc": "Añadir un canal con hashtag para esta comunidad",
   "community_selectCommunity": "Seleccionar Comunidad",
@@ -1814,28 +1807,7 @@
   "community_communityHashtag": "Hashtag de la Comunidad",
   "community_communityHashtagDesc": "Exclusivo para miembros de la comunidad",
   "community_forCommunity": "Para {name}",
-  "@community_regenerateSecretConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_secretRegenerated": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_secretUpdated": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_scanToUpdateSecret": {
+  "@community_forCommunity": {
     "placeholders": {
       "name": {
         "type": "String"
@@ -1844,18 +1816,39 @@
   },
   "community_regenerateSecret": "Regenerar Contraseña Secreta",
   "community_regenerateSecretConfirm": "Regenerar la clave secreta para \"{name}\"? Todos los miembros deberán escanear el nuevo código QR para seguir comunicándose.",
-  "community_secretRegenerated": "Código secreto regenerado para \"{name}\"",
-  "community_regenerate": "Regenerar",
-  "community_secretUpdated": "Confidencialidad actualizada para \"{name}\"",
-  "community_scanToUpdateSecret": "Escanear el nuevo código QR para actualizar el secreto de \"{name}\"",
-  "community_updateSecret": "Actualizar Contraseña",
-  "@contacts_pathTraceTo": {
+  "@community_regenerateSecretConfirm": {
     "placeholders": {
       "name": {
         "type": "String"
       }
     }
   },
+  "community_secretRegenerated": "Código secreto regenerado para \"{name}\"",
+  "@community_secretRegenerated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "community_regenerate": "Regenerar",
+  "community_secretUpdated": "Confidencialidad actualizada para \"{name}\"",
+  "@community_secretUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "community_scanToUpdateSecret": "Escanear el nuevo código QR para actualizar el secreto de \"{name}\"",
+  "@community_scanToUpdateSecret": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "community_updateSecret": "Actualizar Contraseña",
   "pathTrace_you": "Tú",
   "pathTrace_failed": "El trazado de ruta falló.",
   "pathTrace_refreshTooltip": "Actualizar trazado de ruta",
@@ -1867,6 +1860,13 @@
   "contacts_roomPing": "Hacer ping al servidor de sala",
   "contacts_roomPathTrace": "Traza de ruta al servidor de sala",
   "contacts_pathTraceTo": "Traza de ruta a {name}",
+  "@contacts_pathTraceTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_chatTraceRoute": "Ruta de trazado",
   "appSettings_languageUk": "Ucraniano",
   "contacts_clipboardEmpty": "El portapapeles está vacío.",
@@ -2102,6 +2102,9 @@
   "listFilter_favorites": "Favoritos",
   "listFilter_removeFromFavorites": "Eliminar de las favoritas",
   "listFilter_addToFavorites": "Añadir a favoritos",
+  "contacts_searchContactsNoNumber": "Buscar contactos...",
+  "contacts_unread": "No leído",
+  "contacts_searchFavorites": "Buscar {number}{str} favoritos...",
   "@contacts_searchFavorites": {
     "placeholders": {
       "number": {
@@ -2112,6 +2115,7 @@
       }
     }
   },
+  "contacts_searchUsers": "Buscar {number}{str} usuarios...",
   "@contacts_searchUsers": {
     "placeholders": {
       "number": {
@@ -2122,6 +2126,7 @@
       }
     }
   },
+  "contacts_searchRepeaters": "Buscar {number}{str} repetidores...",
   "@contacts_searchRepeaters": {
     "placeholders": {
       "number": {
@@ -2132,6 +2137,7 @@
       }
     }
   },
+  "contacts_searchRoomServers": "Buscar {number}{str} servidores de sala...",
   "@contacts_searchRoomServers": {
     "placeholders": {
       "number": {
@@ -2142,12 +2148,6 @@
       }
     }
   },
-  "contacts_searchContactsNoNumber": "Buscar contactos...",
-  "contacts_unread": "No leído",
-  "contacts_searchFavorites": "Buscar {number}{str} favoritos...",
-  "contacts_searchUsers": "Buscar {number}{str} usuarios...",
-  "contacts_searchRepeaters": "Buscar {number}{str} repetidores...",
-  "contacts_searchRoomServers": "Buscar {number}{str} servidores de sala...",
   "contactsSettings_autoAddTitle": "Añadir contactos automáticamente",
   "contactsSettings_autoAddDescription": "Añade a los contactos de la radio los nodos recién escuchados de estos tipos. Los demás se pueden añadir más tarde desde Contactos descubiertos.",
   "settings_contactSettings": "Configuración de contacto",
@@ -2241,6 +2241,8 @@
   "usbErrorNoDeviceSelected": "No se ha seleccionado ningún dispositivo USB.",
   "usbErrorPortClosed": "La conexión USB no está activa.",
   "usbFallbackDeviceName": "Dispositivo de serie web",
+  "usbStatus_searching": "Buscando dispositivos USB...",
+  "usbConnectionFailed": "Error al conectar mediante USB: {error}",
   "@usbConnectionFailed": {
     "placeholders": {
       "error": {
@@ -2248,16 +2250,7 @@
       }
     }
   },
-  "usbStatus_searching": "Buscando dispositivos USB...",
-  "usbConnectionFailed": "Error al conectar mediante USB: {error}",
   "usbErrorConnectTimedOut": "La conexión ha caducado. Asegúrese de que el dispositivo tenga el firmware USB Companion.",
-  "@tcpConnectionFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "connectionChoiceTcpLabel": "TCP",
   "tcpHostHint": "192.168.40.10",
   "tcpHostLabel": "Dirección IP",
@@ -2268,18 +2261,15 @@
   "tcpErrorUnsupported": "El protocolo de transporte TCP no está soportado en esta plataforma.",
   "tcpErrorTimedOut": "La conexión TCP ha caducado.",
   "tcpConnectionFailed": "Error en la conexión TCP: {error}",
-  "map_showDiscoveryContacts": "Mostrar contactos de descubrimiento",
-  "map_setAsMyLocation": "Establecer mi ubicación",
-  "@path_routeWeight": {
+  "@tcpConnectionFailed": {
     "placeholders": {
-      "weight": {
-        "type": "String"
-      },
-      "max": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "map_showDiscoveryContacts": "Mostrar contactos de descubrimiento",
+  "map_setAsMyLocation": "Establecer mi ubicación",
   "settings_privacySubtitle": "Controlar qué información se comparte",
   "settings_allowByContact": "Permitir por banderas de contacto",
   "settings_denyAll": "Denegar todo",
@@ -2305,17 +2295,20 @@
   "appSettings_maxMessageRetries": "Número máximo de reintentos de envío de mensajes",
   "appSettings_maxMessageRetriesSubtitle": "Número de intentos de reintento antes de marcar un mensaje como fallido.",
   "path_routeWeight": "{weight}/{max}",
+  "@path_routeWeight": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "settings_telemetryModeUpdated": "Modo de telemetría actualizado",
   "settings_multiAck": "Múltiples respuestas de confirmación",
   "map_showOverlaps": "Superposiciones de tecla repetidora",
   "map_runTraceWithReturnPath": "Volver por la misma ruta.",
-  "@radioStats_stripNoise": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
   "appSettings_jumpToOldestUnread": "Salta a los mensajes más antiguos sin leer",
   "chat_sendCooldown": "Por favor, espere un momento antes de reenviar.",
   "appSettings_languageHu": "Húngaro",
@@ -2329,15 +2322,15 @@
   "radioStats_firmwareTooOld": "Las estadísticas de radio requieren un firmware compatible v1.11 o posterior.",
   "radioStats_waiting": "Esperando datos…",
   "radioStats_stripNoise": "Nivel de ruido: {noiseDbm} dBm",
-  "radioStats_stripWaiting": "Obteniendo estadísticas de la radio…",
-  "radioStats_settingsTile": "Estadísticas de radio",
-  "@translation_downloadFailed": {
+  "@radioStats_stripNoise": {
     "placeholders": {
-      "error": {
-        "type": "String"
+      "noiseDbm": {
+        "type": "int"
       }
     }
   },
+  "radioStats_stripWaiting": "Obteniendo estadísticas de la radio…",
+  "radioStats_settingsTile": "Estadísticas de radio",
   "translation_title": "Traducción",
   "translation_enableSubtitle": "Traducir los mensajes entrantes y permitir la traducción previa al envío.",
   "translation_enableTitle": "Habilitar la traducción",
@@ -2361,7 +2354,15 @@
   "translation_modelDownloaded": "Modelo de traducción descargado.",
   "translation_downloadStopped": "La descarga se ha detenido.",
   "translation_downloadFailed": "No se pudo descargar: {error}",
+  "@translation_downloadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "translation_enterUrlFirst": "Primero, introduzca la URL del modelo.",
+  "scanner_linuxPairingPinPrompt": "Introduzca el código PIN para {deviceName} (deje en blanco si no hay ninguno).",
   "@scanner_linuxPairingPinPrompt": {
     "placeholders": {
       "deviceName": {
@@ -2369,10 +2370,14 @@
       }
     }
   },
-  "scanner_linuxPairingPinPrompt": "Introduzca el código PIN para {deviceName} (deje en blanco si no hay ninguno).",
   "scanner_linuxPairingShowPin": "Mostrar código PIN",
   "scanner_linuxPairingPinTitle": "PIN para emparejar dispositivos Bluetooth",
   "scanner_linuxPairingHidePin": "Ocultar PIN",
+  "translation_composerDisabledHint": "Envía mensajes utilizando el lenguaje escrito original.",
+  "translation_composerEnabledHint": "Los mensajes serán traducidos antes de ser enviados.",
+  "translation_messageTranslation": "Traducción del mensaje",
+  "translation_translateBeforeSending": "Traducir antes de enviar",
+  "translation_translateTo": "Traducir a {language}",
   "@translation_translateTo": {
     "placeholders": {
       "language": {
@@ -2380,23 +2385,18 @@
       }
     }
   },
-  "translation_composerDisabledHint": "Envía mensajes utilizando el lenguaje escrito original.",
-  "translation_composerEnabledHint": "Los mensajes serán traducidos antes de ser enviados.",
-  "translation_messageTranslation": "Traducción del mensaje",
-  "translation_translateBeforeSending": "Traducir antes de enviar",
-  "translation_translateTo": "Traducir a {language}",
   "translation_translationOptions": "Opciones de traducción",
   "translation_systemLanguage": "Idioma del sistema",
   "repeater_cliQuickDiscovery": "Descubrir Vecinos",
   "repeater_cliQuickClockSync": "Sincronización del reloj",
-  "@repeater_clockSyncAfterLogin": {
-    "description": "Repeater setting: auto sync device clock after successful login"
-  },
+  "repeater_clockSyncAfterLoginSubtitle": "Predeterminado sigue Repetidores y salas en Ajustes. Activado y Desactivado valen solo para este repetidor.",
   "@repeater_clockSyncAfterLoginSubtitle": {
     "description": "Repeater setting subtitle: describes the clock sync after login behavior"
   },
-  "repeater_clockSyncAfterLoginSubtitle": "Predeterminado sigue Repetidores y salas en Ajustes. Activado y Desactivado valen solo para este repetidor.",
   "repeater_clockSyncAfterLogin": "Sincronización del reloj después de iniciar sesión",
+  "@repeater_clockSyncAfterLogin": {
+    "description": "Repeater setting: auto sync device clock after successful login"
+  },
   "repeater_guest": "Información sobre repetidores",
   "chat_sendMessage": "Enviar mensaje",
   "repeater_guestTools": "Herramientas para invitados",
@@ -2520,22 +2520,10 @@
   },
   "chat_score": "Puntuación",
   "map_sharedAt": "Compartido",
-  "@losBlockedSpotChip": {
-    "placeholders": {
-      "distance": {
-        "type": "String"
-      },
-      "distanceUnit": {
-        "type": "String"
-      },
-      "obstruction": {
-        "type": "String"
-      },
-      "heightUnit": {
-        "type": "String"
-      }
-    }
-  },
+  "losBlockedSpotsTitle": "Espacios ocupados",
+  "losBlockedSpotsHint": "Seleccione un punto bloqueado para resaltarlo en el mapa.",
+  "losSelectedObstructionTitle": "Obstrucción seleccionada",
+  "losSelectedObstructionDetails": "Bloqueado por {obstruction} a una altura de {heightUnit}, a {distanceFromA} metros de A y a {distanceFromB} metros de B ({distanceUnit}).",
   "@losSelectedObstructionDetails": {
     "placeholders": {
       "obstruction": {
@@ -2555,54 +2543,28 @@
       }
     }
   },
-  "losBlockedSpotsTitle": "Espacios ocupados",
-  "losBlockedSpotsHint": "Seleccione un punto bloqueado para resaltarlo en el mapa.",
-  "losSelectedObstructionTitle": "Obstrucción seleccionada",
-  "losSelectedObstructionDetails": "Bloqueado por {obstruction} a una altura de {heightUnit}, a {distanceFromA} metros de A y a {distanceFromB} metros de B ({distanceUnit}).",
   "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
+  "@losBlockedSpotChip": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "distanceUnit": {
+        "type": "String"
+      },
+      "obstruction": {
+        "type": "String"
+      },
+      "heightUnit": {
+        "type": "String"
+      }
+    }
+  },
   "settings_companionDebugLog": "Registro de depuración asociado",
   "chat_newMessages": "Nuevos mensajes",
   "settings_companionDebugLogSubtitle": "Comandos, respuestas y datos brutos para protocolos BLE/TCP/USB",
   "chat_markAsUnread": "Marcar como no leído",
   "repeater_chanUtil": "Utilización del canal",
-  "@routing_lastWorked": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "@routing_deliveryCounts": {
-    "placeholders": {
-      "successes": {
-        "type": "int"
-      },
-      "failures": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_hopCounter": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_invalidTokens": {
-    "placeholders": {
-      "tokens": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_communityShortId": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "messageStatus_pending": "Enviando",
   "common_undo": "Deshacer",
   "messageStatus_sent": "Enviado",
@@ -2635,10 +2597,24 @@
   "routing_qualityFlood": "Escuchado vía Flood",
   "routing_qualityUntested": "Sin probar",
   "routing_lastWorked": "funcionó {when}",
+  "@routing_lastWorked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "routing_neverWorked": "nunca confirmado",
   "routing_floodDelivery": "Entrega Flood",
   "pathEditor_title": "Crear ruta",
   "pathEditor_hopCounter": "{count} de 64 saltos",
+  "@pathEditor_hopCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_noHops": "Aún no se han añadido saltos. Toca los repetidores de abajo para añadirlos en orden, o guarda la ruta sin saltos para enviarla directamente.",
   "pathEditor_addHops": "Añadir los saltos en orden",
   "pathEditor_searchRepeaters": "Buscar repetidores",
@@ -2646,72 +2622,41 @@
   "pathEditor_hexLabel": "Prefijos hexadecimales",
   "pathEditor_hexHelper": "{count} caracteres hexadecimales por salto, separados por comas.",
   "pathEditor_invalidTokens": "Inválido: {tokens}",
+  "@pathEditor_invalidTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "pathEditor_tooManyHops": "Máximo 64 saltos",
   "pathEditor_usePath": "Usar esta ruta",
   "pathEditor_removeHop": "Eliminar salto",
   "pathEditor_unknownHop": "Repetidor desconocido",
   "map_zoomIn": "Acercar",
   "routing_deliveryCounts": "{successes} entregados, {failures} fallidos",
+  "@routing_deliveryCounts": {
+    "placeholders": {
+      "successes": {
+        "type": "int"
+      },
+      "failures": {
+        "type": "int"
+      }
+    }
+  },
   "map_zoomOut": "Alejar",
   "map_centerMap": "Centrar mapa",
   "channels_communityShortId": "ID: {id}...",
+  "@channels_communityShortId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "pathTrace_legendGpsConfirmed": "Confirmado mediante GPS",
   "pathTrace_legendInferred": "Posición estimada",
-  "@pathMap_hopOf": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_observedPaths": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_alternate": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_hopCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_gpsCount": {
-    "placeholders": {
-      "confirmed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_sharedNodeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_partialAnimation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "map_searchHint": "Buscar por nombre o ID del nodo",
   "map_activity": "Actividad",
   "map_online": "En línea",
@@ -2738,14 +2683,59 @@
   "pathMap_animationOn": "Mostrar animación del paquete",
   "pathMap_animationOff": "Ocultar la animación del paquete",
   "pathMap_hopOf": "Saltar {current} de {total}",
+  "@pathMap_hopOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_observedPaths": "Rutas observadas: {count}",
+  "@pathMap_observedPaths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_primary": "Principal",
   "pathMap_alternate": "Alternativo {index}",
+  "@pathMap_alternate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_hopCount": "{count, plural, =1{1 salto} other{{count} saltos}}",
+  "@pathMap_hopCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_legendShared": "Segmento compartido",
   "pathMap_legendEstimated": "Segmento estimado",
   "pathMap_sharedNodeCount": "Utilizado en {count} rutas.",
+  "@pathMap_sharedNodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_partialAnimation": "{count, plural, =1{1 salto no tiene ubicación — la ruta mostrada es parcial} other{{count} saltos no tienen ubicación — la ruta mostrada es parcial}}",
+  "@pathMap_partialAnimation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_showAllPaths": "Mostrar todas",
   "pathMap_hidePath": "Ocultar ruta",
   "pathMap_showPath": "Mostrar ruta",
@@ -2755,130 +2745,13 @@
   "pathMap_followPacket": "Seguir paquete",
   "pathMap_unfollowPacket": "Dejar de seguir el paquete",
   "pathMap_gpsCount": "{confirmed}/{total} GPS",
-  "@settings_deleteRegionConfirm": {
+  "@pathMap_gpsCount": {
     "placeholders": {
-      "region": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_regionSetTo": {
-    "placeholders": {
-      "region": {
-        "type": "String",
-        "example": "de-mitte"
-      }
-    }
-  },
-  "@chat_imagePickFailed": {
-    "description": "Shown when picking or reading a photo to send fails"
-  },
-  "@repeater_pubKeyPrefixHelper": {
-    "placeholders": {
-      "tries": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_packetsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_range": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_longSendBody": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sentConfirmation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_sendFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sendingProgress": {
-    "placeholders": {
-      "sent": {
+      "confirmed": {
         "type": "int"
       },
       "total": {
         "type": "int"
-      }
-    }
-  },
-  "@receivedImage_senderPrefix": {
-    "placeholders": {
-      "prefix": {
-        "type": "String"
-      }
-    }
-  },
-  "@receivedImage_incoming": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_incomplete": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_awaiting": {
-    "placeholders": {
-      "bytes": {
-        "type": "int"
-      },
-      "packets": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_secondsValue": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_minutesSecondsValue": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      },
-      "seconds": {
-        "type": "String"
       }
     }
   },
@@ -2894,6 +2767,13 @@
   "settings_regionDeleted": "Región eliminada",
   "settings_deleteRegion": "Eliminar Región",
   "settings_deleteRegionConfirm": "¿Eliminar \"{region}\" de la lista de regiones?",
+  "@settings_deleteRegionConfirm": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "settings_infoFirmware": "Firmware",
   "repeater_pathHashModeOption0": "0 - 1 byte",
   "repeater_pathHashModeOption1": "1 - 2 bytes",
@@ -2913,11 +2793,22 @@
   "appSettings_batteryFullReferenceClearTitle": "Borrar la referencia de carga completa",
   "appSettings_batteryFullReferenceClearConfirm": "¿Borrar la referencia? Solo se puede tomar una nueva justo después de una carga completa.",
   "channels_regionSetTo": "Región: {region}",
+  "@channels_regionSetTo": {
+    "placeholders": {
+      "region": {
+        "type": "String",
+        "example": "de-mitte"
+      }
+    }
+  },
   "channels_regionNotSet": "Región: ninguna",
   "channels_regionSelect_Title": "Seleccione una región",
   "channels_clearRegion": "Zona despejada",
-  "chat_sendImageLora": "Enviar imagen mediante MeshCore",
-  "chat_imagePickFailed": "No pude abrir esa imagen",
+  "chat_sendImageLora": "Enviar imagen de baja resolución por radio",
+  "chat_imagePickFailed": "No se pudo abrir esa imagen",
+  "@chat_imagePickFailed": {
+    "description": "Shown when picking or reading a photo to send fails"
+  },
   "chat_receivedGif": "Recibido un GIF",
   "repeater_keySettings": "Cambiar Claves de Identidad",
   "repeater_keySettingsSubtitle": "Cambiar la pareja de claves pública/privada",
@@ -2929,8 +2820,15 @@
   "repeater_pubKeyHelper": "Esta es la clave pública que corresponde a la clave privada generada. No se puede establecer directamente.",
   "repeater_pubKeyPrefix": "Prefijo deseado",
   "repeater_pubKeyPrefixHelper": "Encuentre una clave pública que comience con estos dígitos hexadecimales. Se esperan {tries} intentos.",
-  "imageMessages_enableTitle": "Mensajes de imagen",
-  "imageMessages_enableSubtitle": "Enviar imágenes a través de la malla. Requiere la descarga de un modelo de imagen único.",
+  "@repeater_pubKeyPrefixHelper": {
+    "placeholders": {
+      "tries": {
+        "type": "int"
+      }
+    }
+  },
+  "imageMessages_enableTitle": "Activar mensajes de imagen",
+  "imageMessages_enableSubtitle": "Envía imágenes a través de la malla. Requiere descargar una sola vez un modelo de imagen.",
   "imageMessages_modelSectionTitle": "Modelo de imagen",
   "imageMessages_downloadModel": "Descargar",
   "imageMessages_cancelDownload": "Cancelar",
@@ -2939,57 +2837,166 @@
   "imageMessages_modelNotPublished": "Aún no publicado — esta versión no puede descargarlo.",
   "imageMessages_downloadFailed": "El modelo de imagen no pudo ser descargado.",
   "imageMessages_autoProcessTitle": "Procesar imágenes automáticamente",
-  "imageMessages_autoProcessSubtitle": "Reconstruya cada imagen tan pronto como llegue. Utiliza aproximadamente 2 GB de memoria durante un segundo cada vez; desactívelo para reconstruir con un toque.",
+  "imageMessages_autoProcessSubtitle": "Reconstruye cada imagen en cuanto llega. Usa unos 2 GB de memoria durante un segundo cada vez; déjalo desactivado para reconstruirlas con un toque.",
   "imageSend_title": "Enviar imagen",
   "imageSend_cropNote": "Redimensionado a 512 × 512 · la relación de aspecto no se conservó",
   "imageSend_originalSize": "Original",
-  "imageSend_onAirSize": "En emisión",
+  "imageSend_onAirSize": "Transmitido",
   "imageSend_quality": "Calidad",
   "imageSend_qualityStandard": "Estándar",
-  "imageSend_qualityHigh": "Alto",
+  "imageSend_qualityHigh": "Alta",
   "imageSend_packetsLabel": "Paquetes",
-  "imageSend_airtimeLabel": "Tiempo en pantalla",
+  "imageSend_airtimeLabel": "Tiempo de emisión",
   "imageSend_sizeLabel": "Carga útil",
   "imageSend_packetsCount": "{count} {count, plural, =1{paquete} other{paquetes}}",
+  "@imageSend_packetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_range": "{min}–{max}",
+  "@imageSend_range": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_unknownValue": "—",
   "imageSend_radioUnknownTitle": "Configuración de radio desconocida",
-  "imageSend_radioUnknownBody": "Conéctese a un dispositivo para que se pueda calcular la hora de transmisión.",
-  "imageSend_longSendTitle": "Larga transmisión",
-  "imageSend_longSendBody": "Esto mantendrá el canal durante aproximadamente {duration}.",
+  "imageSend_radioUnknownBody": "Conéctate a un dispositivo para poder calcular el tiempo de emisión.",
+  "imageSend_longSendTitle": "Transmisión larga",
+  "imageSend_longSendBody": "Esto ocupará el canal durante unos {duration}.",
+  "@imageSend_longSendBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_floodNote": "Enrutamiento Flood: cada repetidor dentro del rango retransmite cada paquete, por lo que el canal permanece ocupado durante más tiempo que esto.",
-  "imageSend_parityTitle": "Paquete de recuperación",
-  "imageSend_paritySubtitle": "Un paquete adicional. Los mensajes grupales no son reconocidos, por lo que esto permite al receptor reconstruir la imagen si se pierde un solo paquete.",
+  "imageSend_parityTitle": "Añadir paquete de recuperación",
+  "imageSend_paritySubtitle": "Un paquete adicional. Los mensajes de grupo no se confirman, así que esto permite al receptor reconstruir la imagen si se pierde un solo paquete.",
   "imageSend_send": "Enviar",
   "imageSend_cancel": "Cancelar",
   "imageSend_encodeFailed": "Esta imagen no pudo ser codificada.",
   "imageSend_codecDownloading": "El modelo de imagen todavía se está descargando.",
   "imageSend_codecUnavailable": "El envío de imágenes no está disponible en este dispositivo.",
   "imageSend_codecDisabled": "Los mensajes de imagen están desactivados en la configuración.",
-  "imageSend_deviceUnsupported": "Esta radio no puede enviar paquetes de imagen. Conecte un dispositivo con el firmware Companion versión 13 o superior.",
+  "imageSend_deviceUnsupported": "Esta radio no puede enviar paquetes de imagen. Conecta un dispositivo con el firmware Companion versión 13 o superior.",
   "imageSend_directMessagesUnsupported": "Las imágenes se transmiten como datos grupales, por lo que solo se pueden enviar a un canal, no mediante mensajes directos.",
   "imageSend_tooLarge": "Esa imagen se codificó en más paquetes de los que permite el formato de malla.",
-  "imageSend_sentConfirmation": "Imagen enviada como {count} {count, plural, =1{paquete} other{paquetes}}.",
+  "imageSend_sentConfirmation": "Imagen enviada en {count} {count, plural, =1{paquete} other{paquetes}}.",
+  "@imageSend_sentConfirmation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_sendFailed": "La imagen no pudo ser enviada: {error}",
+  "@imageSend_sendFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_sendingProgress": "Envío de imagen — paquete {sent} de {total}",
+  "@imageSend_sendingProgress": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_senderPrefix": "Nodo {prefix}",
+  "@receivedImage_senderPrefix": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
   "receivedImage_incoming": "{received} de {total} paquetes",
-  "receivedImage_queued": "Esperando descifrar",
-  "receivedImage_tapToDecode": "Toque para decodificar",
+  "@receivedImage_incoming": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receivedImage_queued": "Esperando para decodificar",
+  "receivedImage_tapToDecode": "Toca para decodificar",
   "receivedImage_decoding": "Reconstruyendo… aproximadamente 1 segundo",
-  "receivedImage_incomplete": "Imagen incompleta — {received} de {total} paquetes llegados",
+  "receivedImage_incomplete": "Imagen incompleta — llegaron {received} de {total} paquetes",
+  "@receivedImage_incomplete": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_corrupt": "La imagen no pudo ser reconstruida",
-  "receivedImage_decoderMissing": "Imagen recibida — la decodificación de la imagen no funciona",
+  "receivedImage_decoderMissing": "Imagen recibida — la decodificación de imágenes está desactivada",
   "receivedImage_evicted": "Imagen ya no almacenada",
   "receivedImage_retry": "Inténtalo de nuevo",
   "receivedImage_decodeAgain": "Decodificar de nuevo",
   "receivedImage_openSettings": "Configurar",
-  "receivedImage_tapToProcess": "Toque para procesar",
+  "receivedImage_tapToProcess": "Toca para procesar",
   "receivedImage_awaiting": "{bytes} bytes · {packets} {packets, plural, =1{paquete} other{paquetes}}",
-  "imageSend_secondsValue": "{seconds} segundos",
+  "@receivedImage_awaiting": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      },
+      "packets": {
+        "type": "int"
+      }
+    }
+  },
+  "imageSend_secondsValue": "{seconds} s",
+  "@imageSend_secondsValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_minutesSecondsValue": "{minutes} min {seconds} s",
+  "@imageSend_minutesSecondsValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "channels_noFreeSlots": "Todos los espacios de canal están en uso",
   "chat_longMessageRetryNote": "Más de 158 bytes: se envía como máximo {count} veces",
+  "@chat_longMessageRetryNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reaction_report": "Reacciones con Emoji",
   "repeater_bridgeNote": "Solo disponible en firmware compilado con un puente (RS232 o ESP-NOW).",
   "repeater_cliHelpGetFloodMaxAdvert": "Muestra el número máximo de saltos para los anuncios Flood.",
@@ -3014,13 +3021,6 @@
   "settings_radioSettingsNotApplied": "La radio no aplicó esta configuración",
   "urlImage_enable": "Habilitar imágenes de URL",
   "urlImage_possible": "Posible imagen de URL; actívala en Configuración.",
-  "@chat_longMessageRetryNote": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "messageStatus_failedChannel": "Tu radio no pudo enviar este mensaje.",
   "messageStatus_resending": "Aún no se ha escuchado a través de suficientes repetidores. Reenviado {resends} de {maxResends} veces.",
   "@messageStatus_resending": {
@@ -3177,174 +3177,6 @@
   "notification_replyAppNotRunning": "MeshCore Open no está en ejecución. Ábrelo y envía tu respuesta de nuevo.",
   "radioStats_sectionSignal": "Señal",
   "radioStats_sectionAirtime": "Tiempo de emisión",
-  "radioStats_sectionRepeaters": "Repetidores vistos",
-  "radioStats_settingsSummary": "Señal, paquetes, repetidores y tiempo de aire",
-  "radioStats_noReply": "Aún no hay respuesta de la radio. Estadísticas de radio requiere firmware Companion v1.11 o posterior",
-  "radioStats_signalDescription": "Nivel de ruido y paquetes que oyó tu radio, {span}",
-  "radioStats_signalChart": "Nivel de ruido y RSSI de paquetes, {span}",
-  "radioStats_noiseRange": "Nivel de ruido de {min} a {max} dBm",
-  "radioStats_rssiRange": "RSSI de paquetes de {min} a {max} dBm",
-  "radioStats_legendNoise": "Nivel de ruido",
-  "radioStats_legendPackets": "RSSI de paquetes",
-  "radioStats_axisMinutes": "{minutes}min",
-  "radioStats_axisSeconds": "{seconds}s",
-  "radioStats_axisNow": "ahora",
-  "radioStats_axisDbm": "dBm",
-  "radioStats_axisPacketsPerMinute": "paquetes por minuto",
-  "radioStats_axisSecondsPerMinute": "segundos en el aire por minuto",
-  "radioStats_sectionPackets": "Paquetes recientes",
-  "radioStats_packetsDescription": "Paquetes que oyó tu radio, {span}",
-  "radioStats_lastPacket": "Último paquete",
-  "radioStats_secondsAgo": "hace {seconds}s",
-  "radioStats_heard": "Oídos",
-  "radioStats_perMinutes": "/ {minutes}\u00a0min",
-  "radioStats_packetsChart": "Paquetes oídos por minuto, {span}",
-  "radioStats_mostInMinute": "Máximo en un minuto: {count}",
-  "radioStats_noRepeaters": "Ninguno en los últimos 30 minutos",
-  "radioStats_noRepeatersIn": "Ninguno en los últimos {minutes}\u00a0min",
-  "radioStats_packetCount": "{count, plural, =1{1 paquete} other{{count} paquetes}}",
-  "repeatersHeard_title": "Repetidores oídos",
-  "radioStats_repeatersDescription": "Repetidores que oyó tu radio, {span}",
-  "radioStats_moreRepeaters": "+{count} más",
-  "repeatersHeard_info": "Repetidores que oyó tu radio en los últimos 30 minutos (anuncios, paquetes Flood y respuestas a búsquedas)",
-  "repeatersHeard_listTitle": "Repetidores ({count})",
-  "repeatersHeard_sortButton": "Orden: {order}",
-  "repeatersHeard_countOfTotal": "{count} de {total}",
-  "repeatersHeard_countOfTotalLabel": "{total, plural, =1{{count} de 1 paquete} other{{count} de {total} paquetes}}",
-  "repeatersHeard_twoNames": "{first} o {second}",
-  "repeatersHeard_moreNames": "{count, plural, other{{first} o {count} más}}",
-  "repeatersHeard_chooserTitle": "¿Cuál?",
-  "repeatersHeard_chooserInfo": "Estos contactos comparten el ID {id}, así que la app no sabe cuál oyó tu radio",
-  "repeatersHeard_identifyTitle": "Identificar repetidores",
-  "repeatersHeard_identifyDescription": "Pide a los repetidores al alcance que se identifiquen, para listar los silenciosos y nombrar los ID compartidos",
-  "repeatersHeard_identifySend": "Enviar solicitud",
-  "repeatersHeard_identifySent": "Solicitud enviada. Las respuestas pueden tardar unos segundos.",
-  "repeatersHeard_sortPackets": "Paquetes",
-  "repeatersHeard_sortLastHeard": "Última escucha",
-  "repeatersHeard_shareBelow": "<{percent}",
-  "radioStats_timeOnAir": "Tiempo en el aire",
-  "radioStats_averageOver": "media de {minutes}\u00a0min",
-  "radioStats_averageSinceStart": "media desde el inicio",
-  "radioStats_airtimeDescription": "Tiempo que tu radio pasó enviando y recibiendo, {span}",
-  "radioStats_sectionSinceStart": "Tiempo de aire desde el inicio",
-  "radioStats_sinceStartDescription": "Totales desde que tu radio se inició hace {duration}",
-  "radioStats_lastMinutes": "últimos {minutes}\u00a0min",
-  "radioStats_lastSeconds": "últimos {seconds}\u00a0s",
-  "radioStats_accuracyNote": "Los datos son más detallados con esta ventana abierta (lectura cada 1s en vez de 30s en segundo plano)",
-  "radioStats_airtimeChart": "Segundos en el aire por minuto, {span}",
-  "radioStats_airtimeTotals": "Transmisión {tx} s, recepción {rx} s",
-  "packetsHeard_title": "Paquetes oídos",
-  "packetsHeard_description": "Más recientes primero. La app guarda los últimos {count}",
-  "packetsHeard_empty": "Aquí aparecen los paquetes que oye tu radio",
-  "packetsHeard_noMatches": "Ningún paquete coincide con el filtro",
-  "packetsHeard_newPackets": "{count, plural, =1{1 nuevo} other{{count} nuevos}}",
-  "packetsHeard_showNewPackets": "{count, plural, =1{Mostrar 1 paquete nuevo} other{Mostrar {count} paquetes nuevos}}",
-  "packetsHeard_packets": "Paquetes",
-  "packetsHeard_listTitle": "Paquetes ({count})",
-  "packetsHeard_listTitleFiltered": "Paquetes ({shown} de {total})",
-  "packetsHeard_inMinutes": "en {minutes}\u00a0min",
-  "packetsHeard_inDuration": "en {duration}",
-  "packetsHeard_duplicates": "Duplicados",
-  "packetsHeard_duplicateShare": "{percent}% de {total}",
-  "packetsHeard_duplicatesHint": "Mostrar solo paquetes oídos más de una vez",
-  "packetsHeard_averageHops": "Saltos medios",
-  "packetsHeard_maxHops": "máx. {count}",
-  "packetsHeard_perMinute": "Por minuto",
-  "packetsHeard_average": "media",
-  "packetsHeard_types": "Tipos",
-  "packetsHeard_tapToFilter": "Toca para filtrar",
-  "packetsHeard_typeCode": "{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}",
-  "packetsHeard_typeCodeOther": "T{number}",
-  "packetsHeard_clearFilter": "Quitar filtro",
-  "packetsHeard_typeAdvert": "Anuncio",
-  "packetsHeard_typeChannelMessage": "Mensaje de canal",
-  "packetsHeard_typeChannelData": "Datos de canal",
-  "packetsHeard_typeDirectMessage": "Mensaje directo",
-  "packetsHeard_typeAck": "ACK",
-  "packetsHeard_typePath": "Ruta",
-  "packetsHeard_typeTrace": "Traza",
-  "packetsHeard_typeRequest": "Solicitud",
-  "packetsHeard_typeResponse": "Respuesta",
-  "packetsHeard_typeAnonRequest": "Solicitud anónima",
-  "packetsHeard_typeControl": "Control",
-  "packetsHeard_typeMultipart": "Multiparte",
-  "packetsHeard_typeRaw": "Sin formato",
-  "packetsHeard_typeOther": "Tipo {number}",
-  "packetsHeard_typeUnreadable": "Ilegible",
-  "packetsHeard_db": "{value}dB",
-  "packetsHeard_dbm": "{value}dBm",
-  "packetsHeard_byteCount": "{count}B",
-  "packetsHeard_ms": "{ms}ms",
-  "packetsHeard_seconds": "{seconds}s",
-  "packetsHeard_snrLabel": "SNR {value} dB",
-  "packetsHeard_rssiLabel": "RSSI {value} dBm",
-  "packetsHeard_copyMark": "{number}/{total}",
-  "packetsHeard_heardOf": "Oído {number} de {total}",
-  "packetsHeard_duplicateNumber": "Duplicado {number}",
-  "packetsHeard_copyNumber": "#{number}",
-  "packetsHeard_after": "+{time}",
-  "packetsHeard_via": "vía",
-  "packetsHeard_moreHops": "{count} más",
-  "packetsHeard_markYours": "Tuyo",
-  "packetsHeard_markYourScan": "Tu búsqueda",
-  "packetsHeard_markNew": "Nuevo",
-  "packetsHeard_markBadSignature": "Firma no válida",
-  "packetsHeard_otherChannel": "Otro canal",
-  "packetsHeard_channelHash": "Canal {hash}",
-  "packetsHeard_encrypted": "cifrado",
-  "packetsHeard_picturePart": "Imagen de {sender} · parte {part} de {total}",
-  "packetsHeard_pictureRepairPart": "Imagen de {sender} · parte de reparación",
-  "packetsHeard_picture": "Imagen",
-  "packetsHeard_dataType": "Tipo de datos {type}",
-  "packetsHeard_confirmsYours": "Confirma tu mensaje",
-  "packetsHeard_moreParts": "{count} {count, plural, =1{parte más} other{partes más}}",
-  "packetsHeard_traceProgress": "{done} de {total} {total, plural, =1{salto} other{saltos}}",
-  "packetsHeard_traceDone": "completada",
-  "packetsHeard_discoverRequest": "Solicitud de descubrimiento",
-  "packetsHeard_discoverAnswer": "Respuesta de descubrimiento",
-  "packetsHeard_tag": "etiqueta {tag}",
-  "packetsHeard_heardYouAt": "te oyó a {snr}",
-  "packetsHeard_time": "Hora",
-  "packetsHeard_path": "Ruta",
-  "packetsHeard_pathZeroHop": "Oído directamente del emisor",
-  "packetsHeard_route": "Enrutamiento",
-  "packetsHeard_hopsToGo": "{count, plural, =1{falta 1 salto} other{faltan {count} saltos}}",
-  "packetsHeard_regionNamed": "región {name}",
-  "packetsHeard_regionUnknown": "Región desconocida",
-  "packetsHeard_regionNowhere": "No se reenvía",
-  "packetsHeard_allRegions": "todas las regiones",
-  "packetsHeard_signal": "Señal",
-  "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
-  "packetsHeard_noiseFloor": "nivel de ruido {dbm}dBm",
-  "packetsHeard_firstHeard": "Primera recepción",
-  "packetsHeard_sentAt": "Hora de envío",
-  "packetsHeard_compression": "Compresión",
-  "packetsHeard_smaz": "SMAZ",
-  "packetsHeard_hash": "Hash",
-  "packetsHeard_key": "Clave",
-  "packetsHeard_name": "Nombre",
-  "packetsHeard_location": "Ubicación",
-  "packetsHeard_locationNotShared": "No compartida",
-  "packetsHeard_signedAt": "Hora de firma",
-  "packetsHeard_snrPerHop": "SNR por salto",
-  "packetsHeard_bytes": "Bytes",
-  "packetsHeard_sizeBytes": "{count} {count, plural, =1{byte} other{bytes}}",
-  "packetsHeard_airtimeMs": "unos {ms} ms en el aire",
-  "packetsHeard_airtimeSeconds": "unos {seconds} s en el aire",
-  "packetsHeard_field": "{field, select, header{Cabecera} transportCodes{Códigos de transporte} pathLength{Longitud de ruta} path{Ruta} snrs{SNR} destination{Destino} source{Origen} senderKey{Clave del emisor} mac{MAC} encrypted{Cifrado} channelHash{Hash del canal} publicKey{Clave pública} timestamp{Marca de tiempo} signature{Firma} flags{Indicadores} location{Ubicación} features{Funciones} name{Nombre} ackCode{Código ACK} multipart{Partes} tag{Etiqueta} authCode{Código de autenticación} traceFlags{Indicadores} traceRoute{Ruta} controlType{Subtipo} typeFilter{Filtro de tipo} since{Desde} snr{SNR} key{Clave} other{Datos}}",
-  "packetsHeard_routeType": "{route, select, transportFlood{Flood de transporte} flood{Flood} direct{Directo} other{Directo de transporte}}",
-  "packetsHeard_headerValue": "{route} · {type} · v{version}",
-  "packetsHeard_pathLengthValue": "{count} x {width} {width, plural, =1{byte} other{bytes}}",
-  "packetsHeard_idBytes": "ID de {width} {width, plural, =1{byte} other{bytes}}",
-  "packetsHeard_decrypted": "descifrado",
-  "packetsHeard_signatureValid": "Coincide con la clave",
-  "packetsHeard_sinceAny": "Cualquier momento",
-  "packetsHeard_copyAll": "Copiar todo",
-  "packetsHeard_copyValue": "Copiar {name}",
-  "packetsHeard_valueCopied": "Copiado: {name}",
-  "packetsHeard_bytesCopied": "Bytes del paquete copiados",
-  "packetsHeard_openContact": "Abrir contacto",
-  "packetsHeard_viewPath": "Ver ruta",
   "imageSend_lossyNote": "Comprimido a unos {bytes} bytes. El modelo del receptor lo reconstruye, así que los detalles serán distintos.",
   "@imageSend_lossyNote": {
     "placeholders": {
@@ -3358,7 +3190,7 @@
   "imageSend_reconstructionUnavailable": "Este dispositivo no puede previsualizar la reconstrucción.",
   "imageSend_modelNotDownloaded": "El modelo de imagen aún no se ha descargado. Descárgalo en Configuración para enviar imágenes.",
   "receivedImage_save": "Guardar imagen",
-  "receivedImage_shareCaption": "Reconstruido por IA a partir de {bytes} bytes; los detalles finos se generan, no se transmiten.",
+  "receivedImage_shareCaption": "Reconstruida por IA a partir de {bytes} bytes; los detalles finos se generan, no se transmiten.",
   "@receivedImage_shareCaption": {
     "placeholders": {
       "bytes": {
@@ -3368,7 +3200,7 @@
   },
   "receivedImage_packetInfo": "Información del paquete",
   "receivedImage_parityRecovered": "Un paquete se reconstruyó a partir del paquete de recuperación.",
-  "receivedImage_decodeTime": "Reconstruido en {ms} ms",
+  "receivedImage_decodeTime": "Reconstruida en {ms} ms",
   "@receivedImage_decodeTime": {
     "placeholders": {
       "ms": {
@@ -3527,7 +3359,7 @@
   "appSettings_resetRoutingToDefault": "Restablecer la configuración de enrutamiento",
   "appSettings_resetRoutingToDefaultSubtitle": "Restaurar los ajustes de enrutamiento de esta sección a sus valores predeterminados",
   "appSettings_routingResetToDefault": "Configuración de enrutamiento restablecida",
-  "appSettings_imageMessagesSection": "Mensajes con imágenes",
+  "appSettings_imageMessagesSection": "Mensajes de imagen",
   "appSettings_showApiKey": "Mostrar clave de API",
   "appSettings_hideApiKey": "Ocultar clave de API",
   "translation_defaultModelName": "Modelo",
@@ -3608,7 +3440,7 @@
   "networkMap_addedToContacts": "Añadido a contactos",
   "networkMap_addFailed": "No se pudo añadir a contactos",
   "networkMap_unnamed": "Repetidor sin nombre",
-  "urlImage_disabledInAppSettings": "Desactivado en los ajustes de la app",
+  "urlImage_disabledInAppSettings": "Desactivado en la configuración de la app",
   "settings_pathHashModeNotApplied": "Se aplicaron los ajustes de la radio, pero la radio no confirmó el nuevo tamaño del hash de ruta",
   "appSettings_ipfsImageLinks": "Configuración del proveedor IPFS",
   "appSettings_ipfsImageLinksSubtitle": "Subida de imágenes (o archivos) por URL mediante un proveedor IPFS y la pasarela predeterminada para recibir",
@@ -3666,12 +3498,12 @@
       }
     }
   },
-  "chat_ipfsUploadNotConfigured": "Configura primero un proveedor de subida IPFS en Ajustes de la app.",
+  "chat_ipfsUploadNotConfigured": "Configura primero un proveedor de subida IPFS en Configuración de la app.",
   "chat_ipfsSelectedFileEmpty": "El archivo seleccionado está vacío.",
-  "chat_ipfsEndpointInvalid": "El endpoint de subida IPFS debe ser una dirección completa http:// o https://. Compruébalo en Ajustes de la app.",
-  "chat_ipfsPinataTokenMissing": "Pinata necesita una clave API o un JWT. Añádelo en Ajustes de la app.",
-  "chat_ipfsFilebaseTokenMissing": "Filebase necesita un token de API. Añádelo en Ajustes de la app.",
-  "chat_ipfsKuboPathInvalid": "El endpoint de subida de Kubo debe terminar en /api/v0/add. Compruébalo en Ajustes de la app.",
+  "chat_ipfsEndpointInvalid": "El endpoint de subida IPFS debe ser una dirección completa http:// o https://. Compruébalo en Configuración de la app.",
+  "chat_ipfsPinataTokenMissing": "Pinata necesita una clave API o un JWT. Añádelo en Configuración de la app.",
+  "chat_ipfsFilebaseTokenMissing": "Filebase necesita un token de API. Añádelo en Configuración de la app.",
+  "chat_ipfsKuboPathInvalid": "El endpoint de subida de Kubo debe terminar en /api/v0/add. Compruébalo en Configuración de la app.",
   "chat_ipfsLinkNoRoom": "No hay espacio suficiente para el enlace de la imagen. Acorta tu mensaje e inténtalo de nuevo.",
   "@chat_ipfsLinkNoRoom": {
     "description": "Shown before an IPFS upload when the link would push the draft over the message size limit"
@@ -4038,7 +3870,6 @@
   "manualTrace_errorMixedWidths": "Todos los hashes deben tener la misma longitud",
   "manualTrace_errorUnsupportedWidth": "Los hashes deben ser de 1, 2 o 3 bytes (2, 4 o 6 caracteres hexadecimales)",
   "manualTrace_errorTooManyHops": "La ruta es demasiado larga (máximo {max} bytes)",
-  "manualTrace_errorTraceTooLong": "Demasiados saltos para trazar en una sola solicitud. Quita algunos saltos o elige «Tal como se introdujo».",
   "@manualTrace_errorTooManyHops": {
     "placeholders": {
       "max": {
@@ -4046,6 +3877,7 @@
       }
     }
   },
+  "manualTrace_errorTraceTooLong": "Demasiados saltos para trazar en una sola solicitud. Quita algunos saltos o elige «Tal como se introdujo».",
   "chatSearch_jumpFailed": "No se encontró ese mensaje en el chat",
   "chat_clearSelection": "Borrar selección",
   "chat_deleteSelectedConfirm": "{count, plural, one{¿Borrar 1 mensaje de este dispositivo?} other{¿Borrar {count} mensajes de este dispositivo?}}",
@@ -4321,8 +4153,8 @@
   "settings_exportBookmarksSubtitle": "Compartir o guardar los mensajes con marcador como archivo Markdown.",
   "settings_exportBookmarksSuccess": "Marcadores exportados.",
   "settings_exportBookmarksNoBookmarks": "No hay marcadores para exportar.",
-  "receivedImage_packetEchoes": "Paquete {number}: {count, plural, =0{ningún repetidor lo oyó} =1{repetido una vez} other{repetido {count} veces}}",
-  "receivedImage_recoveryPacketEchoes": "Paquete de recuperación: {count, plural, =0{ningún repetidor lo oyó} =1{repetido una vez} other{repetido {count} veces}}",
+  "receivedImage_packetEchoes": "Paquete {number}: {count, plural, =0{no se oyó ningún repetidor} =1{repetido una vez} other{repetido {count} veces}}",
+  "receivedImage_recoveryPacketEchoes": "Paquete de recuperación: {count, plural, =0{no se oyó ningún repetidor} =1{repetido una vez} other{repetido {count} veces}}",
   "imageSend_preparingPreview": "Preparando vista previa…",
   "imageSend_tryAnother": "Probar otra versión",
   "imageSend_versionsHint": "Cada versión se reconstruye de forma ligeramente distinta. Elige la que más se parezca a tu foto.",
@@ -4588,18 +4420,18 @@
   "mcoimg_bytesOver": "{bytes} bytes de más",
   "mcoimg_airtimeOnePacket": "Tiempo de emisión estimado (1 paquete, esta radio)",
   "mcoimg_encoding": "Codificando…",
-  "mcoimg_compressingFurther": "Buscando una codificación más pequeña. Puede enviar ahora.",
+  "mcoimg_compressingFurther": "Buscando una codificación más pequeña. Puedes enviar ahora.",
   "mcoimg_senderNameUnknown": "El envío estará disponible cuando se conozca el nombre de la radio.",
-  "mcoimg_radioDisconnected": "Conecte una radio para enviar esta imagen.",
+  "mcoimg_radioDisconnected": "Conecta una radio para enviar esta imagen.",
   "mcoimg_previewFailed": "Esta codificación no se decodificó correctamente, por lo que no se puede enviar.",
-  "mcoimg_encodeFailed": "Este dibujo no se puede codificar. Pruebe con menos colores o menos texto.",
+  "mcoimg_encodeFailed": "Este dibujo no se puede codificar. Prueba con menos colores o menos texto.",
   "mcoimg_flattenToV3": "Aplanar a v3 (no editable, el texto se convierte en píxeles)",
   "mcoimg_flattenWarning": "Las líneas, formas y textos se convierten en píxeles. Los receptores no podrán editarlos.",
   "mcoimg_keepEditing": "Seguir editando",
-  "mcoimg_sendFailed": "La imagen no se envió. Su dibujo se conserva.",
-  "mcoimg_sendUnconfirmed": "La radio no confirmó la imagen, así que puede que no se haya enviado. Su dibujo se conserva.",
-  "mcoimg_sendNoLongerFits": "La imagen ya no cabe en un paquete. Su dibujo se conserva.",
-  "mcoimg_sendConnectionChanged": "La conexión cambió. Revise la vista previa y envíe de nuevo.",
+  "mcoimg_sendFailed": "La imagen no se envió. Tu dibujo se conserva.",
+  "mcoimg_sendUnconfirmed": "La radio no confirmó la imagen, así que puede que no se haya enviado. Tu dibujo se conserva.",
+  "mcoimg_sendNoLongerFits": "La imagen ya no cabe en un paquete. Tu dibujo se conserva.",
+  "mcoimg_sendConnectionChanged": "La conexión cambió. Revisa la vista previa y envía de nuevo.",
   "mcoimg_imagePreview": "Imagen",
   "mcoimg_snr": "SNR {snr} dB",
   "mcoimg_unsupportedTokenText": "Texto original",
@@ -4656,11 +4488,11 @@
   "mcoimg_colorSwatch": "Color {hex}",
   "mcoimg_transparent": "Transparente",
   "mcoimg_clearTitle": "¿Borrar el lienzo?",
-  "mcoimg_clearMessage": "Se eliminará todo lo que dibujó.",
+  "mcoimg_clearMessage": "Se eliminará todo lo que has dibujado.",
   "mcoimg_discardTitle": "¿Descartar este dibujo?",
   "mcoimg_discardMessage": "Se perderán los cambios de este dibujo.",
   "mcoimg_discard": "Descartar",
-  "mcoimg_tooManyColors": "Este dibujo ya usa 64 colores. Elija un color que ya use.",
+  "mcoimg_tooManyColors": "Este dibujo ya usa 64 colores. Elige un color que ya use.",
   "mcoimg_noTransparentColor": "Todos los colores de esta paleta están en la imagen, así que no queda ninguno libre para marcar la transparencia.",
   "mcoimg_transparencyDropped": "Esta paleta no tiene un color libre para la transparencia, así que las partes transparentes ahora son blancas.",
   "mcoimg_textUnsupported": "Este texto tiene caracteres que no se pueden enviar.",
@@ -4682,7 +4514,7 @@
   "mcoimg_cropAspectSquare": "Cuadrado",
   "mcoimg_cropAspectFree": "Libre",
   "mcoimg_cropReset": "Restablecer recorte",
-  "mcoimg_cropAreaLabel": "Área de recorte. Arrástrela para moverla, o arrastre una esquina para cambiar su tamaño.",
+  "mcoimg_cropAreaLabel": "Área de recorte. Arrástrala para moverla, o arrastra una esquina para cambiar su tamaño.",
   "mcoimg_importPreview": "Vista previa",
   "mcoimg_importOriginal": "Original",
   "mcoimg_importResult": "Como se envía",
@@ -4717,16 +4549,16 @@
   "mcoimg_tryHarderHelp": "Busca durante más tiempo una codificación más pequeña. Puede tardar un poco.",
   "mcoimg_tryingHarder": "Buscando más…",
   "mcoimg_tooBigTitle": "Demasiado grande para enviarla tal cual",
-  "mcoimg_tooBigBody": "Supera en {over} bytes el límite de un paquete. Aún puede abrirla en el editor para simplificarla, o elegir un tamaño o una paleta más pequeños.",
+  "mcoimg_tooBigBody": "Supera en {over} bytes el límite de un paquete. Aún puedes abrirla en el editor para simplificarla, o elegir un tamaño o una paleta más pequeños.",
   "mcoimg_sendAsPhoto": "Enviar como foto",
   "mcoimg_optimizeToFit": "Optimizar para que quepa",
-  "mcoimg_optimizeToFitHelp": "El dibujo no cabe en un paquete. Elija una versión que sí quepa. No cambia nada hasta que elija una.",
+  "mcoimg_optimizeToFitHelp": "El dibujo no cabe en un paquete. Elige una versión que sí quepa. No cambia nada hasta que elijas una.",
   "mcoimg_optimizeToFitCurrent": "Actual",
   "mcoimg_fitExactPalette": "Mismos colores, paleta más pequeña",
   "mcoimg_fitPalette": "Menos colores: {palette}",
   "mcoimg_fitSize": "Más pequeño: {width} × {height}",
   "mcoimg_fitSizeAndPalette": "{width} × {height}, {palette}",
-  "mcoimg_fitNone": "Ninguna versión más pequeña cabe. Simplifique el dibujo o use menos colores.",
+  "mcoimg_fitNone": "Ninguna versión más pequeña cabe. Simplifica el dibujo o usa menos colores.",
   "mcoimg_fitSearching": "Buscando versiones que quepan…",
   "mcoimg_useThisVersion": "Usar esta versión",
   "mcoimg_sizeBody": "MCOimg {version} · {bytes} bytes",
@@ -4742,5 +4574,302 @@
   "channels_gameNoticesDefault": "Según el ajuste de la aplicación",
   "chess_moveConfirmTitle": "¿Jugar esta jugada?",
   "chess_moveConfirmBody": "¿Seguro que quieres jugar {move}?",
-  "chess_moveConfirmPlay": "Jugar"
+  "chess_moveConfirmPlay": "Jugar",
+  "telemetryProfile_title": "Etiquetas de telemetría",
+  "telemetryProfile_activeLabel": "Etiquetas: {name}",
+  "telemetryProfile_firmware": "Firmware: {version}",
+  "telemetryProfile_firmwareUnknown": "Firmware aún no leído. Se lee tras iniciar sesión como administrador.",
+  "telemetryProfile_automatic": "Automático",
+  "telemetryProfile_automaticMatched": "Coincide con este firmware: {name}",
+  "telemetryProfile_automaticNoMatch": "Ningún perfil coincide con este firmware",
+  "telemetryProfile_none": "Ninguno",
+  "telemetryProfile_noneSubtitle": "Etiquetas de canal normales",
+  "telemetryProfile_empty": "Aún no hay perfiles de etiquetas: Abre un archivo o pega JSON",
+  "telemetryProfile_importFile": "Abrir archivo",
+  "telemetryProfile_importFailed": "No se pudo importar: {error}",
+  "telemetryProfile_exportFile": "Guardar archivo",
+  "telemetryProfile_saved": "{file} guardado",
+  "telemetryProfile_saveFailed": "No se pudo guardar: {error}",
+  "telemetryProfile_import": "Pegar JSON",
+  "telemetryProfile_importHint": "Pega un perfil de etiquetas de telemetría (JSON)",
+  "telemetryProfile_imported": "{name} importado",
+  "telemetryProfile_export": "Copiar JSON",
+  "telemetryProfile_exported": "{name} copiado como JSON",
+  "telemetryProfile_importedTag": "Importado",
+  "telemetryProfile_remove": "Eliminar perfil importado",
+  "telemetry_powerReportedDiffers": "{power} (el sensor envió {reported} W)",
+  "messageFilter_futureTimestamps": "Horas de mensaje futuras",
+  "messageFilter_futureTimestampsSubtitle": "Enviados con una hora adelantada más de 5 minutos. También oculta a quienes tienen mal el reloj de la radio.",
+  "messageFilter_reasonFutureTimestamp": "Filtrado: enviado con una hora futura",
+  "repeater_regionsChildOf": "Subregión de {parent}",
+  "repeater_regionsHasChildren": "tiene subregiones. Elimínalas primero",
+  "repeater_regionsParent": "Región principal",
+  "repeater_regionsParentHelper": "Opcional. Coloca la nueva región dentro de una existente",
+  "repeaterInfo_basedOn": "Basado en MeshCore {version}",
+  "repeaterInfo_buildId": "Compilación {id}",
+  "companionCli_title": "CLI del compañero",
+  "companionCli_noReply": "No se recibió respuesta.",
+  "companionCli_requiresFirmware": "Requiere firmware v1.18+ (ver code 14+)",
+  "settings_companionCliSubtitle": "Ejecutar comandos en esta radio compañera",
+  "settings_contactsAndPrivacy": "Contactos y privacidad",
+  "appSettings_chatTextSize": "Tamaño del texto del chat: {percent}%",
+  "appSettings_chatTextSizeSubtitle": "También puedes pellizcar con dos dedos en un chat",
+  "appSettings_chatTextSizeSample": "Así se verán tus mensajes.",
+  "appSettings_chatTextSizeReset": "Volver al tamaño predeterminado",
+  "chat_messagePrivately": "Escribir en privado",
+  "chat_senderNotHeard": "Aún no se ha oído ningún anuncio de {name}, así que no puedes escribirle en privado.",
+  "chat_addSenderTitle": "¿Añadir a contactos?",
+  "chat_addSenderToMessage": "{name} no está en tus contactos. ¿Añadirlo para enviar un mensaje privado?",
+  "chat_pickSenderTitle": "¿Cuál {name}?",
+  "chat_pickSenderSubtitle": "Más de un nodo usa este nombre",
+  "chat_contactsFullTitle": "Contactos llenos ({count}/{max})",
+  "chat_contactsFullSubtitle": "Elige un contacto para sustituirlo por {name}",
+  "chat_contactsFullNoRoom": "Los contactos están llenos y todos son favoritos. Elimina uno primero.",
+  "chat_leastRecentlyActive": "menos activo recientemente",
+  "chat_replaceContactTitle": "¿Sustituir contacto?",
+  "chat_replaceContactMessage": "¿Eliminar a {oldName} de los contactos de la radio y añadir a {newName}? El historial de chat con {oldName} se conserva.",
+  "chat_replaceContactConfirm": "Sustituir",
+  "shareChannel_title": "Compartir canal",
+  "shareChannel_scanHint": "Escanea este código para unirte al canal",
+  "shareChannel_warning": "Cualquiera con este código puede leer y escribir en este canal. Compártelo solo con personas de confianza.",
+  "shareChannel_copyLink": "Copiar enlace",
+  "shareChannel_linkCopied": "Enlace del canal copiado",
+  "shareChannel_shareFailed": "No se pudo compartir el canal",
+  "channelSender_options": "Opciones para {name}",
+  "scanner_noRadiosTitle": "No se encontraron radios",
+  "scanner_checkRadioOn": "¿Está la radio encendida y cerca?",
+  "scanner_checkNotInUse": "¿Ya está conectada a otro teléfono o aplicación? Desconéctala allí primero.",
+  "scanner_checkBluetoothAllowed": "¿Está activado el Bluetooth y puede usarlo esta aplicación?",
+  "scanner_scanFailedTitle": "La búsqueda no funcionó",
+  "scanner_scanFailedMessage": "Apaga y vuelve a encender el Bluetooth y toca Escanear.",
+  "scanner_locationOffMessage": "Esta versión de Android necesita la Ubicación para encontrar dispositivos Bluetooth. Activa la Ubicación y toca Escanear.",
+  "scanner_notAllowedTitle": "Esta aplicación no puede usar Bluetooth",
+  "scanner_notAllowedMessage": "Abre los ajustes del dispositivo, permite el Bluetooth a esta aplicación y vuelve a tocar Escanear.",
+  "scanner_notAllowedAndroidMessage": "Abre los ajustes de Android, luego Aplicaciones, esta aplicación y Permisos. Permite Dispositivos cercanos (en Android 11 o anterior, permite Ubicación) y vuelve a tocar Escanear.",
+  "login_passwordRejected": "No se aceptó la contraseña. Revísala e inténtalo de nuevo.",
+  "login_noAnswer": "Sin respuesta. Puede estar apagado o fuera de alcance, o la contraseña ser incorrecta: con una contraseña errónea a menudo no hay respuesta. Revisa la contraseña o cambia aquí el enrutamiento e inténtalo de nuevo.",
+  "login_notSent": "No se pudo enviar el inicio de sesión. Comprueba que tu radio siga conectada e inténtalo de nuevo.",
+  "login_usingSavedPassword": "Iniciando sesión con tu contraseña guardada…",
+  "snrIndicator_about": "Este icono muestra lo bien que tu radio oye a los repetidores cercanos. Más barras significan una señal más fuerte.",
+  "snrIndicator_noneHeard": "Tu radio aún no ha oído directamente a ningún repetidor. Cuando lo haga, la señal aparecerá aquí y podrás tocarla para ver la lista.",
+  "contacts_showOnMap": "Ver en el mapa",
+  "contacts_myCode": "Mi código",
+  "nav_chats": "Chats",
+  "chats_search": "Buscar chats y mensajes",
+  "chats_filterPeople": "Personas",
+  "chats_noUnread": "Nada sin leer",
+  "chats_noPeople": "Aún no hay mensajes con personas",
+  "chats_noPeopleHint": "Elige un contacto para escribirle. Tus conversaciones aparecerán aquí.",
+  "chats_empty": "Aún no hay chats",
+  "chats_emptyHint": "Toca + para escribir a alguien o añadir un canal. Tus conversaciones aparecen aquí.",
+  "chats_new": "Nuevo chat o canal",
+  "chats_messageContact": "Escribir a un contacto",
+  "chats_noContactsHint": "Primero añade un contacto y luego podrás escribirle.",
+  "chats_manageChannels": "Administrar canales",
+  "chats_pin": "Fijar arriba",
+  "chats_unpin": "Desfijar",
+  "chats_pinned": "Fijados",
+  "chats_markAllReadConfirm": "¿Marcar todos los chats y canales como leídos? Esto no se puede deshacer.",
+  "chats_previewFrom": "{name}: {message}",
+  "chats_messages": "Mensajes",
+  "chats_nothingFound": "No se encontró nada",
+  "chats_showAll": "Ver todo ({count})",
+  "chats_moreMatches": "Se muestran los mensajes más recientes: {count}. Escribe más para acotar la búsqueda.",
+  "radioStats_dotHint": "El punto de la barra superior parpadea mientras tu radio envía o recibe.",
+  "pathTrace_notAvailableHint": "Puede que un nodo de la ruta esté fuera de alcance o apagado.",
+  "settingsSearch_hint": "Buscar en ajustes",
+  "settingsSearch_noResults": "No hay ajustes que coincidan",
+  "settingsSearch_wordsNodeName": "mi nombre, nombre de usuario, apodo, renombrar, cambiar nombre",
+  "settingsSearch_wordsRadio": "LoRa, frecuencia, alcance, preajuste, banda",
+  "settingsSearch_wordsTxPower": "potencia de transmisión, intensidad de señal, alcance, emisor",
+  "settingsSearch_wordsLocation": "posición, GPS, coordenadas, dónde estoy, localización",
+  "settingsSearch_wordsShareLocation": "compartir mi ubicación, ocultar mi ubicación, posición, rastreo, seguimiento",
+  "settingsSearch_wordsTelemetry": "sensores, temperatura, batería, mediciones, lecturas",
+  "settingsSearch_wordsAutoAdd": "agregar gente, contactos nuevos, guardar personas, aceptar automáticamente",
+  "settingsSearch_wordsTheme": "modo oscuro, modo noche, modo claro, apariencia, aspecto",
+  "settingsSearch_wordsColorTheme": "colores, color, estilo, fondo",
+  "settingsSearch_wordsTextSize": "tamaño de letra, texto más grande, letras grandes, agrandar, zoom",
+  "settingsSearch_wordsLanguage": "cambiar idioma, español, inglés, lengua",
+  "settingsSearch_wordsNotifications": "alertas, avisos, sonidos, sonido, silenciar, silencio",
+  "settingsSearch_wordsImages": "imágenes, imagen, fotos, foto, cámara",
+  "settingsSearch_wordsBattery": "porcentaje de batería, nivel de batería incorrecto, carga, cargar, pila",
+  "settingsSearch_wordsUnits": "kilómetros, millas, distancia, metros, pies",
+  "settingsSearch_wordsOfflineMap": "descargar mapa, guardar mapa, sin internet, sin cobertura",
+  "settingsSearch_wordsMapType": "satélite, estilo de mapa, tipo de mapa, topográfico, relieve",
+  "settingsSearch_wordsFilter": "spam, bloquear, ocultar, basura, publicidad, palabras silenciadas",
+  "settingsSearch_wordsTranslation": "traducir, traductor, idioma extranjero, traducir mensajes",
+  "settingsSearch_wordsBackup": "guardar mis datos, transferir, teléfono nuevo, importar, exportar, respaldo",
+  "settingsSearch_wordsReboot": "reinicio, resetear, colgado, congelado, no responde",
+  "settingsSearch_wordsDelete": "borrar, quitar, limpiar, vaciar, restablecer",
+  "settingsSearch_wordsClock": "reloj, hora incorrecta, fecha, poner en hora",
+  "settingsSearch_wordsLogs": "reportar un problema, solucionar problemas, diagnóstico, errores, fallos",
+  "settingsSearch_wordsAbout": "versión de la aplicación, licencias, ayuda, información",
+  "radioStats_noRepeaters": "Ninguno en los últimos 30 minutos",
+  "radioStats_packetCount": "{count, plural, =1{1 paquete} other{{count} paquetes}}",
+  "repeatersHeard_title": "Repetidores oídos",
+  "repeatersHeard_info": "Repetidores que oyó tu radio en los últimos 30 minutos (anuncios, paquetes Flood y respuestas a búsquedas)",
+  "repeatersHeard_listTitle": "Repetidores ({count})",
+  "repeatersHeard_sortButton": "Orden: {order}",
+  "repeatersHeard_countOfTotal": "{count} de {total}",
+  "repeatersHeard_countOfTotalLabel": "{total, plural, =1{{count} de 1 paquete} other{{count} de {total} paquetes}}",
+  "repeatersHeard_twoNames": "{first} o {second}",
+  "repeatersHeard_moreNames": "{count, plural, other{{first} o {count} más}}",
+  "repeatersHeard_chooserTitle": "¿Cuál?",
+  "repeatersHeard_chooserInfo": "Estos contactos comparten el ID {id}, así que la app no sabe cuál oyó tu radio",
+  "repeatersHeard_identifyTitle": "Identificar repetidores",
+  "repeatersHeard_identifyDescription": "Pide a los repetidores al alcance que se identifiquen, para listar los silenciosos y nombrar los ID compartidos",
+  "repeatersHeard_identifySend": "Enviar solicitud",
+  "repeatersHeard_identifySent": "Solicitud enviada. Las respuestas pueden tardar unos segundos.",
+  "repeatersHeard_sortPackets": "Paquetes",
+  "repeatersHeard_sortLastHeard": "Última escucha",
+  "repeatersHeard_shareBelow": "<{percent}",
+  "packetsHeard_title": "Paquetes oídos",
+  "packetsHeard_description": "Más recientes primero. La app guarda los últimos {count}",
+  "packetsHeard_empty": "Aquí aparecen los paquetes que oye tu radio",
+  "packetsHeard_noMatches": "Ningún paquete coincide con el filtro",
+  "packetsHeard_newPackets": "{count, plural, =1{1 nuevo} other{{count} nuevos}}",
+  "packetsHeard_showNewPackets": "{count, plural, =1{Mostrar 1 paquete nuevo} other{Mostrar {count} paquetes nuevos}}",
+  "packetsHeard_packets": "Paquetes",
+  "packetsHeard_listTitle": "Paquetes ({count})",
+  "packetsHeard_listTitleFiltered": "Paquetes ({shown} de {total})",
+  "packetsHeard_inMinutes": "en {minutes}\u00a0min",
+  "packetsHeard_inDuration": "en {duration}",
+  "packetsHeard_duplicates": "Duplicados",
+  "packetsHeard_duplicateShare": "{percent}% de {total}",
+  "packetsHeard_duplicatesHint": "Mostrar solo paquetes oídos más de una vez",
+  "packetsHeard_averageHops": "Saltos medios",
+  "packetsHeard_maxHops": "máx. {count}",
+  "packetsHeard_perMinute": "Por minuto",
+  "packetsHeard_average": "media",
+  "packetsHeard_types": "Tipos",
+  "packetsHeard_tapToFilter": "Toca para filtrar",
+  "packetsHeard_typeCode": "{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}",
+  "packetsHeard_typeCodeOther": "T{number}",
+  "packetsHeard_clearFilter": "Quitar filtro",
+  "packetsHeard_typeAdvert": "Anuncio",
+  "packetsHeard_typeChannelMessage": "Mensaje de canal",
+  "packetsHeard_typeChannelData": "Datos de canal",
+  "packetsHeard_typeDirectMessage": "Mensaje directo",
+  "packetsHeard_typeAck": "ACK",
+  "packetsHeard_typePath": "Ruta",
+  "packetsHeard_typeTrace": "Traza",
+  "packetsHeard_typeRequest": "Solicitud",
+  "packetsHeard_typeResponse": "Respuesta",
+  "packetsHeard_typeAnonRequest": "Solicitud anónima",
+  "packetsHeard_typeControl": "Control",
+  "packetsHeard_typeMultipart": "Multiparte",
+  "packetsHeard_typeRaw": "Sin formato",
+  "packetsHeard_typeOther": "Tipo {number}",
+  "packetsHeard_typeUnreadable": "Ilegible",
+  "packetsHeard_db": "{value}dB",
+  "packetsHeard_dbm": "{value}dBm",
+  "packetsHeard_byteCount": "{count}B",
+  "packetsHeard_ms": "{ms}ms",
+  "packetsHeard_seconds": "{seconds}s",
+  "packetsHeard_snrLabel": "SNR {value} dB",
+  "packetsHeard_rssiLabel": "RSSI {value} dBm",
+  "packetsHeard_copyMark": "{number}/{total}",
+  "packetsHeard_heardOf": "Oído {number} de {total}",
+  "packetsHeard_duplicateNumber": "Duplicado {number}",
+  "packetsHeard_copyNumber": "#{number}",
+  "packetsHeard_after": "+{time}",
+  "packetsHeard_via": "vía",
+  "packetsHeard_moreHops": "{count} más",
+  "packetsHeard_markYours": "Tuyo",
+  "packetsHeard_markYourScan": "Tu búsqueda",
+  "packetsHeard_markNew": "Nuevo",
+  "packetsHeard_markBadSignature": "Firma no válida",
+  "packetsHeard_otherChannel": "Otro canal",
+  "packetsHeard_channelHash": "Canal {hash}",
+  "packetsHeard_encrypted": "cifrado",
+  "packetsHeard_picturePart": "Imagen de {sender} · parte {part} de {total}",
+  "packetsHeard_pictureRepairPart": "Imagen de {sender} · parte de reparación",
+  "packetsHeard_picture": "Imagen",
+  "packetsHeard_dataType": "Tipo de datos {type}",
+  "packetsHeard_confirmsYours": "Confirma tu mensaje",
+  "packetsHeard_moreParts": "{count} {count, plural, =1{parte más} other{partes más}}",
+  "packetsHeard_traceProgress": "{done} de {total} {total, plural, =1{salto} other{saltos}}",
+  "packetsHeard_traceDone": "completada",
+  "packetsHeard_discoverRequest": "Solicitud de descubrimiento",
+  "packetsHeard_discoverAnswer": "Respuesta de descubrimiento",
+  "packetsHeard_tag": "etiqueta {tag}",
+  "packetsHeard_heardYouAt": "te oyó a {snr}",
+  "packetsHeard_time": "Hora",
+  "packetsHeard_path": "Ruta",
+  "packetsHeard_pathZeroHop": "Oído directamente del emisor",
+  "packetsHeard_route": "Enrutamiento",
+  "packetsHeard_hopsToGo": "{count, plural, =1{falta 1 salto} other{faltan {count} saltos}}",
+  "packetsHeard_regionNamed": "región {name}",
+  "packetsHeard_regionUnknown": "Región desconocida",
+  "packetsHeard_regionNowhere": "No se reenvía",
+  "packetsHeard_allRegions": "todas las regiones",
+  "packetsHeard_signal": "Señal",
+  "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_firstHeard": "Primera recepción",
+  "packetsHeard_sentAt": "Hora de envío",
+  "packetsHeard_compression": "Compresión",
+  "packetsHeard_smaz": "SMAZ",
+  "packetsHeard_hash": "Hash",
+  "packetsHeard_key": "Clave",
+  "packetsHeard_name": "Nombre",
+  "packetsHeard_location": "Ubicación",
+  "packetsHeard_locationNotShared": "No compartida",
+  "packetsHeard_signedAt": "Hora de firma",
+  "packetsHeard_snrPerHop": "SNR por salto",
+  "packetsHeard_bytes": "Bytes",
+  "packetsHeard_sizeBytes": "{count} {count, plural, =1{byte} other{bytes}}",
+  "packetsHeard_airtimeMs": "unos {ms} ms en el aire",
+  "packetsHeard_airtimeSeconds": "unos {seconds} s en el aire",
+  "packetsHeard_field": "{field, select, header{Cabecera} transportCodes{Códigos de transporte} pathLength{Longitud de ruta} path{Ruta} snrs{SNR} destination{Destino} source{Origen} senderKey{Clave del emisor} mac{MAC} encrypted{Cifrado} channelHash{Hash del canal} publicKey{Clave pública} timestamp{Marca de tiempo} signature{Firma} flags{Indicadores} location{Ubicación} features{Funciones} name{Nombre} ackCode{Código ACK} multipart{Partes} tag{Etiqueta} authCode{Código de autenticación} traceFlags{Indicadores} traceRoute{Ruta} controlType{Subtipo} typeFilter{Filtro de tipo} since{Desde} snr{SNR} key{Clave} other{Datos}}",
+  "packetsHeard_routeType": "{route, select, transportFlood{Flood de transporte} flood{Flood} direct{Directo} other{Directo de transporte}}",
+  "packetsHeard_headerValue": "{route} · {type} · v{version}",
+  "packetsHeard_pathLengthValue": "{count} x {width} {width, plural, =1{byte} other{bytes}}",
+  "packetsHeard_idBytes": "ID de {width} {width, plural, =1{byte} other{bytes}}",
+  "packetsHeard_decrypted": "descifrado",
+  "packetsHeard_signatureValid": "Coincide con la clave",
+  "packetsHeard_sinceAny": "Cualquier momento",
+  "packetsHeard_copyAll": "Copiar todo",
+  "packetsHeard_copyValue": "Copiar {name}",
+  "packetsHeard_valueCopied": "Copiado: {name}",
+  "packetsHeard_bytesCopied": "Bytes del paquete copiados",
+  "packetsHeard_openContact": "Abrir contacto",
+  "packetsHeard_viewPath": "Ver ruta",
+  "radioStats_sectionRepeaters": "Repetidores vistos",
+  "radioStats_settingsSummary": "Señal, paquetes, repetidores y tiempo de aire",
+  "radioStats_noReply": "Aún no hay respuesta de la radio. Estadísticas de radio requiere firmware Companion v1.11 o posterior",
+  "radioStats_signalDescription": "Nivel de ruido y paquetes que oyó tu radio, {span}",
+  "radioStats_signalChart": "Nivel de ruido y RSSI de paquetes, {span}",
+  "radioStats_noiseRange": "Nivel de ruido de {min} a {max} dBm",
+  "radioStats_rssiRange": "RSSI de paquetes de {min} a {max} dBm",
+  "radioStats_legendNoise": "Nivel de ruido",
+  "radioStats_legendPackets": "RSSI de paquetes",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "ahora",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "paquetes por minuto",
+  "radioStats_axisSecondsPerMinute": "segundos en el aire por minuto",
+  "radioStats_sectionPackets": "Paquetes recientes",
+  "radioStats_packetsDescription": "Paquetes que oyó tu radio, {span}",
+  "radioStats_lastPacket": "Último paquete",
+  "radioStats_secondsAgo": "hace {seconds}s",
+  "radioStats_heard": "Oídos",
+  "radioStats_perMinutes": "/ {minutes}\u00a0min",
+  "radioStats_packetsChart": "Paquetes oídos por minuto, {span}",
+  "radioStats_mostInMinute": "Máximo en un minuto: {count}",
+  "radioStats_noRepeatersIn": "Ninguno en los últimos {minutes}\u00a0min",
+  "radioStats_repeatersDescription": "Repetidores que oyó tu radio, {span}",
+  "radioStats_moreRepeaters": "+{count} más",
+  "radioStats_timeOnAir": "Tiempo en el aire",
+  "radioStats_averageOver": "media de {minutes}\u00a0min",
+  "radioStats_averageSinceStart": "media desde el inicio",
+  "radioStats_airtimeDescription": "Tiempo que tu radio pasó enviando y recibiendo, {span}",
+  "radioStats_sectionSinceStart": "Tiempo de aire desde el inicio",
+  "radioStats_sinceStartDescription": "Totales desde que tu radio se inició hace {duration}",
+  "radioStats_lastMinutes": "últimos {minutes}\u00a0min",
+  "radioStats_lastSeconds": "últimos {seconds}\u00a0s",
+  "radioStats_accuracyNote": "Los datos son más detallados con esta ventana abierta (lectura cada 1s en vez de 30s en segundo plano)",
+  "radioStats_airtimeChart": "Segundos en el aire por minuto, {span}",
+  "radioStats_airtimeTotals": "Transmisión {tx} s, recepción {rx} s",
+  "packetsHeard_noiseFloor": "nivel de ruido {dbm}dBm"
 }

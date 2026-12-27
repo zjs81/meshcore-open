@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import '../connector/meshcore_protocol.dart';
 import '../helpers/reaction_helper.dart';
 import '../helpers/smaz.dart';
+import 'channel_message.dart' show ChannelMessage;
+import 'message_reply.dart';
 import 'translation_support.dart';
 
 enum MessageStatus { pending, sent, delivered, failed }
@@ -28,7 +30,14 @@ class Message {
   static const Object _unset = Object();
 
   final Uint8List senderKey; // For outgoing msgs, gets used as recipientKey
+
+  /// The text as sent or received. A reply keeps its `@[name] ` prefix here:
+  /// ACK hashes, retries and resends need exactly the sent text. Show
+  /// [bodyText] instead.
   final String text;
+
+  /// Set when this message quotes another one.
+  final MessageReply? replyTo;
   final DateTime timestamp;
 
   /// Local clock time when this message was added (received or sent). Feeds
@@ -63,6 +72,7 @@ class Message {
   Message({
     required this.senderKey,
     required this.text,
+    this.replyTo,
     required this.timestamp,
     DateTime? receivedAt,
     required this.isOutgoing,
@@ -96,6 +106,19 @@ class Message {
        reactions = reactions ?? {},
        reactionStatuses = reactionStatuses ?? {};
 
+  /// [text] without the reply prefix, which the quote stands for.
+  late final String bodyText = _withoutReplyPrefix();
+
+  String _withoutReplyPrefix() {
+    final reply = replyTo;
+    if (reply == null) return text;
+    // The exact prefix first: a name may itself contain brackets.
+    if (text.startsWith(reply.wirePrefix)) {
+      return text.substring(reply.wirePrefix.length);
+    }
+    return ChannelMessage.parseReplyMention(text)?.actualMessage ?? text;
+  }
+
   String get senderKeyHex => pubKeyToHex(senderKey);
 
   /// True when the sender's clock put [timestamp] clearly ahead of the time
@@ -124,10 +147,12 @@ class Message {
     Map<String, List<String?>>? reactions,
     Map<String, MessageStatus>? reactionStatuses,
     Uint8List? fourByteRoomContactKey,
+    MessageReply? replyTo,
   }) {
     return Message(
       senderKey: senderKey,
       text: text,
+      replyTo: replyTo ?? this.replyTo,
       timestamp: timestamp,
       receivedAt: receivedAt,
       isOutgoing: isOutgoing,
@@ -208,10 +233,12 @@ class Message {
     int? pathLength,
     Uint8List? pathBytes,
     bool isSmazCompressed = false,
+    MessageReply? replyTo,
   }) {
     return Message(
       senderKey: recipientKey,
       text: text,
+      replyTo: replyTo,
       originalText: originalText,
       translatedLanguageCode: translatedLanguageCode,
       translationModelId: translationModelId,

@@ -369,6 +369,7 @@ assets.
 ```
 lib/
 ├── main.dart                    # App entry point
+├── chats/                       # Chats home screen: all conversations, search
 ├── connector/
 │   ├── meshcore_connector.dart  # BLE communication & state management
 │   ├── meshcore_protocol.dart   # Protocol definitions & frame parsing
@@ -378,7 +379,7 @@ lib/
 │   ├── scanner_screen.dart      # Bluetooth tab: device scanning
 │   ├── contacts_screen.dart     # Contact list
 │   ├── chat_screen.dart         # Direct messaging
-│   ├── channels_screen.dart     # Public channels
+│   ├── channels_screen.dart     # Channel management
 │   ├── map_screen.dart          # Network visualization map
 │   ├── settings_screen.dart     # Device settings
 │   └── repeater_hub_screen.dart # Repeater management

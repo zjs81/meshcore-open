@@ -2489,7 +2489,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chat_cancelReply => '取消回复';
 
   @override
-  String get chat_sendImageLora => '通过 MeshCore 发送图片';
+  String get chat_sendImageLora => '通过无线电发送低分辨率图片';
 
   @override
   String get chat_sendImageIpfs => '通过 IPFS 发送图片或文件';
@@ -4596,94 +4596,90 @@ class AppLocalizationsZh extends AppLocalizations {
   String get telemetry_noData => '暂无遥测数据';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => '遥测标签';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return '标签：$name';
   }
 
   @override
   String telemetryProfile_firmware(String version) {
-    return 'Firmware: $version';
+    return '固件：$version';
   }
 
   @override
-  String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+  String get telemetryProfile_firmwareUnknown => '尚未读取固件版本。管理员登录后会读取。';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => '自动';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return '与此固件匹配：$name';
   }
 
   @override
-  String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+  String get telemetryProfile_automaticNoMatch => '没有与此固件匹配的配置';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => '无';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => '普通通道标签';
 
   @override
-  String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+  String get telemetryProfile_empty => '还没有标签配置：请打开文件或粘贴 JSON';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => '打开文件';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return '无法导入：$error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => '保存文件';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return '已保存 $file';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return '无法保存：$error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => '粘贴 JSON';
 
   @override
-  String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+  String get telemetryProfile_importHint => '粘贴遥测标签配置（JSON）';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return '已导入 $name';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => '复制 JSON';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '已将 $name 复制为 JSON';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => '已导入';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => '删除导入的配置';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power（传感器发送 $reported W）';
   }
 
   @override
@@ -5877,9 +5873,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get radioStats_sectionAirtime => '空中时间';
 
   @override
-  String get radioStats_sectionRepeaters => '收到的中继器';
-
-  @override
   String get radioStats_firmwareTooOld => '使用无线电统计功能需要配合使用 v1.11 或更高版本的固件。';
 
   @override
@@ -5897,283 +5890,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get radioStats_settingsTile => '广播统计数据';
 
   @override
-  String get radioStats_settingsSummary => '信号、数据包、中继器和空中时间';
-
-  @override
-  String get radioStats_noReply => '尚未收到无线电的回复。无线电统计需要 v1.11 或更高版本的伴侣固件';
-
-  @override
-  String radioStats_signalDescription(String span) {
-    return '$span的底噪和无线电听到的数据包';
-  }
-
-  @override
-  String radioStats_signalChart(String span) {
-    return '$span的底噪和数据包 RSSI';
-  }
-
-  @override
-  String radioStats_noiseRange(int min, int max) {
-    return '底噪 $min 至 $max dBm';
-  }
-
-  @override
-  String radioStats_rssiRange(int min, int max) {
-    return '数据包 RSSI $min 至 $max dBm';
-  }
-
-  @override
-  String get radioStats_legendNoise => '底噪';
-
-  @override
-  String get radioStats_legendPackets => '数据包 RSSI';
-
-  @override
-  String radioStats_axisMinutes(int minutes) {
-    return '$minutes分';
-  }
-
-  @override
-  String radioStats_axisSeconds(int seconds) {
-    return '$seconds秒';
-  }
-
-  @override
-  String get radioStats_axisNow => '现在';
-
-  @override
-  String get radioStats_axisDbm => 'dBm';
-
-  @override
-  String get radioStats_axisPacketsPerMinute => '每分钟数据包数';
-
-  @override
-  String get radioStats_axisSecondsPerMinute => '每分钟空中时间（秒）';
-
-  @override
-  String get radioStats_sectionPackets => '最近的数据包';
-
-  @override
-  String radioStats_packetsDescription(String span) {
-    return '$span无线电听到的数据包';
-  }
-
-  @override
-  String get radioStats_lastPacket => '上个数据包';
-
-  @override
-  String radioStats_secondsAgo(int seconds) {
-    return '$seconds秒前';
-  }
-
-  @override
-  String get radioStats_heard => '听到';
-
-  @override
-  String radioStats_perMinutes(int minutes) {
-    return '/ $minutes 分钟';
-  }
-
-  @override
-  String radioStats_packetsChart(String span) {
-    return '$span每分钟听到的数据包';
-  }
-
-  @override
-  String radioStats_mostInMinute(int count) {
-    return '单分钟最多：$count';
-  }
-
-  @override
-  String get radioStats_noRepeaters => '最近 30 分钟内没有';
-
-  @override
-  String radioStats_noRepeatersIn(int minutes) {
-    return '最近 $minutes 分钟内没有';
-  }
-
-  @override
-  String radioStats_packetCount(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countString 个数据包',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get repeatersHeard_title => '听到的中继器';
-
-  @override
-  String radioStats_repeatersDescription(String span) {
-    return '$span无线电听到的中继器';
-  }
-
-  @override
-  String radioStats_moreRepeaters(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    return '还有 $countString 个';
-  }
-
-  @override
-  String get repeatersHeard_info => '最近 30 分钟内无线电听到的中继器（广播、泛洪数据包和扫描应答）';
-
-  @override
-  String repeatersHeard_listTitle(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    return '中继器（$countString）';
-  }
-
-  @override
-  String repeatersHeard_sortButton(String order) {
-    return '排序：$order';
-  }
-
-  @override
-  String repeatersHeard_countOfTotal(int count, int total) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    return '$countString / $totalString';
-  }
-
-  @override
-  String repeatersHeard_countOfTotalLabel(int count, int total) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '共 $totalString 个数据包中的 $countString 个',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatersHeard_twoNames(String first, String second) {
-    return '$first 或 $second';
-  }
-
-  @override
-  String repeatersHeard_moreNames(String first, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$first 或另外 $count 个',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get repeatersHeard_chooserTitle => '哪一个？';
-
-  @override
-  String repeatersHeard_chooserInfo(String id) {
-    return '这些联系人共用 ID $id，应用无法判断无线电听到的是哪一个';
-  }
-
-  @override
-  String get repeatersHeard_identifyTitle => '识别中继器';
-
-  @override
-  String get repeatersHeard_identifyDescription =>
-      '请求范围内的中继器自报身份，以列出安静的中继器并区分共用的 ID';
-
-  @override
-  String get repeatersHeard_identifySend => '发送请求';
-
-  @override
-  String get repeatersHeard_identifySent => '请求已发送。应答可能需要几秒钟才能到达。';
-
-  @override
-  String get repeatersHeard_sortPackets => '数据包';
-
-  @override
-  String get repeatersHeard_sortLastHeard => '最后听到';
-
-  @override
-  String repeatersHeard_shareBelow(String percent) {
-    return '<$percent';
-  }
-
-  @override
-  String get radioStats_timeOnAir => '空中时间';
-
-  @override
-  String radioStats_averageOver(int minutes) {
-    return '$minutes 分钟平均值';
-  }
-
-  @override
-  String get radioStats_averageSinceStart => '启动以来平均值';
-
-  @override
-  String radioStats_airtimeDescription(String span) {
-    return '$span无线电发送和接收所用的时间';
-  }
-
-  @override
-  String get radioStats_sectionSinceStart => '启动以来的空中时间';
-
-  @override
-  String radioStats_sinceStartDescription(String duration) {
-    return '无线电 $duration前启动以来的总计';
-  }
-
-  @override
-  String radioStats_lastMinutes(int minutes) {
-    return '最近 $minutes 分钟';
-  }
-
-  @override
-  String radioStats_lastSeconds(int seconds) {
-    return '最近 $seconds 秒';
-  }
-
-  @override
-  String get radioStats_accuracyNote => '此页面打开时数据最详细（每 1 秒读取一次，后台为每 30 秒）';
-
-  @override
-  String radioStats_airtimeChart(String span) {
-    return '$span每分钟的空中时间（秒）';
-  }
-
-  @override
-  String radioStats_airtimeTotals(int tx, int rx) {
-    return '发送 $tx 秒，接收 $rx 秒';
-  }
-
-  @override
   String get translation_title => '翻译';
 
   @override
   String get imageMessages_enableTitle => '启用图片消息';
 
   @override
-  String get imageMessages_enableSubtitle => '通过网格发送图像。需要一次性下载图像模型。';
+  String get imageMessages_enableSubtitle => '通过 Mesh 网络发送图片。需要下载一次图片模型。';
 
   @override
-  String get imageMessages_modelSectionTitle => '图像模型';
+  String get imageMessages_modelSectionTitle => '图片模型';
 
   @override
   String get imageMessages_downloadModel => '下载';
@@ -6188,17 +5914,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageMessages_modelReady => '准备就绪';
 
   @override
-  String get imageMessages_modelNotPublished => '尚未发布——此版本无法下载该内容。';
+  String get imageMessages_modelNotPublished => '尚未发布——此版本无法下载。';
 
   @override
-  String get imageMessages_downloadFailed => '图像模型无法下载。';
+  String get imageMessages_downloadFailed => '无法下载图片模型。';
 
   @override
-  String get imageMessages_autoProcessTitle => '自动处理图像';
+  String get imageMessages_autoProcessTitle => '自动处理图片';
 
   @override
   String get imageMessages_autoProcessSubtitle =>
-      '每次图像到达后立即重建，每次需要约2GB的内存；若想关闭重建功能，可通过点击取消开启。';
+      '图片一到达就立即重建。每次约占用 2 GB 内存一秒钟；关闭则改为点击后重建。';
 
   @override
   String get translation_enableTitle => '启用翻译功能';
@@ -6481,7 +6207,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageSend_title => '发送图片';
 
   @override
-  String get imageSend_cropNote => '调整大小至512 × 512 · 宽高比未保留';
+  String get imageSend_cropNote => '缩放为 512 × 512 · 不保留宽高比';
 
   @override
   String imageSend_lossyNote(int bytes) {
@@ -6492,7 +6218,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageSend_viewOriginal => '原图';
 
   @override
-  String get imageSend_viewReconstruction => '收件人看到的';
+  String get imageSend_viewReconstruction => '接收方看到的';
 
   @override
   String get imageSend_reconstructionUnavailable => '此设备无法预览重建结果。';
@@ -6504,7 +6230,7 @@ class AppLocalizationsZh extends AppLocalizations {
       locale: localeName,
       other: '已转发 $count 次',
       one: '已转发 1 次',
-      zero: '未听到转发节点',
+      zero: '未听到中继器',
     );
     return '数据包 $number：$_temp0';
   }
@@ -6516,7 +6242,7 @@ class AppLocalizationsZh extends AppLocalizations {
       locale: localeName,
       other: '已转发 $count 次',
       one: '已转发 1 次',
-      zero: '未听到转发节点',
+      zero: '未听到中继器',
     );
     return '恢复数据包：$_temp0';
   }
@@ -6547,13 +6273,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get imageSend_modelNotDownloaded => '图像模型尚未下载。在设置中下载后才能发送图像。';
+  String get imageSend_modelNotDownloaded => '图片模型尚未下载。在设置中下载后才能发送图片。';
 
   @override
   String get imageSend_originalSize => '原图';
 
   @override
-  String get imageSend_onAirSize => '直播中';
+  String get imageSend_onAirSize => '发送大小';
 
   @override
   String get imageSend_quality => '质量';
@@ -6568,7 +6294,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageSend_packetsLabel => '数据包';
 
   @override
-  String get imageSend_airtimeLabel => '播出时间';
+  String get imageSend_airtimeLabel => '空中时间';
 
   @override
   String get imageSend_sizeLabel => '有效载荷';
@@ -6596,25 +6322,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageSend_radioUnknownTitle => '无线电设置未知';
 
   @override
-  String get imageSend_radioUnknownBody => '连接设备以计算播出时间。';
+  String get imageSend_radioUnknownBody => '连接设备后才能计算空中时间。';
 
   @override
-  String get imageSend_longSendTitle => '长距离传输';
+  String get imageSend_longSendTitle => '发送时间较长';
 
   @override
   String imageSend_longSendBody(String duration) {
-    return '这将维持频道大约 $duration 时间。';
+    return '这将占用频道约 $duration。';
   }
 
   @override
-  String get imageSend_floodNote => '泛洪路由：每个中继站都会转发每个数据包，因此信道比这段时间更长地处于繁忙状态。';
+  String get imageSend_floodNote => '泛洪路由：范围内的每个中继器都会转发每个数据包，因此频道繁忙的时间会比这更长。';
 
   @override
-  String get imageSend_parityTitle => '恢复包';
+  String get imageSend_parityTitle => '添加恢复数据包';
 
   @override
   String get imageSend_paritySubtitle =>
-      '多一个数据包。群发消息不被确认，因此如果某个数据包丢失，接收方可以重新构建图像。';
+      '额外发送一个数据包。群组消息没有送达确认，因此即使丢失一个数据包，接收方也能重建图片。';
 
   @override
   String get imageSend_send => '发送';
@@ -6623,10 +6349,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageSend_cancel => '取消';
 
   @override
-  String get imageSend_encodeFailed => '此图像无法编码。';
+  String get imageSend_encodeFailed => '无法编码此图片。';
 
   @override
-  String get imageSend_codecDownloading => '图像模型仍在下载中。';
+  String get imageSend_codecDownloading => '图片模型仍在下载中。';
 
   @override
   String get imageSend_codecUnavailable => '此设备无法发送图片。';
@@ -6636,14 +6362,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get imageSend_deviceUnsupported =>
-      '此无线电无法发送图像数据包。请连接运行伴侣固件13或更高版本的设备。';
+      '此无线电无法发送图片数据包。请连接运行伴侣固件 13 或更高版本的设备。';
 
   @override
   String get imageSend_directMessagesUnsupported =>
       '图片作为群组数据传输，因此只能发送到频道，而不能直接发送给个人。';
 
   @override
-  String get imageSend_tooLarge => '该图像编码的数据包数量超过了网格格式所允许的范围。';
+  String get imageSend_tooLarge => '该图片编码后的数据包数量超过了 Mesh 格式允许的上限。';
 
   @override
   String imageSend_sentConfirmation(int count) {
@@ -6653,7 +6379,7 @@ class AppLocalizationsZh extends AppLocalizations {
       other: '个数据包',
       one: '个数据包',
     );
-    return '图像已作为 $count $_temp0 发送。';
+    return '图片已作为 $count $_temp0发送。';
   }
 
   @override
@@ -6663,7 +6389,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String imageSend_sendingProgress(int sent, int total) {
-    return '发送图像 — 已发送 $sent 包含 $total';
+    return '正在发送图片 — 第 $sent 个数据包，共 $total 个';
   }
 
   @override
@@ -6673,28 +6399,28 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String receivedImage_incoming(int received, int total) {
-    return '已收到的 $received 个包含在 $total 个包裹中';
+    return '$received/$total 个数据包';
   }
 
   @override
   String get receivedImage_queued => '等待解码';
 
   @override
-  String get receivedImage_tapToDecode => '点击解锁';
+  String get receivedImage_tapToDecode => '点击解码';
 
   @override
-  String get receivedImage_decoding => '重建……大约1秒';
+  String get receivedImage_decoding => '正在重建… 约 1 秒';
 
   @override
   String receivedImage_incomplete(int received, int total) {
-    return '图片不完整 — $received 已收到 $total 个数据包';
+    return '图片不完整 — 已收到 $received/$total 个数据包';
   }
 
   @override
-  String get receivedImage_corrupt => '图像无法重建';
+  String get receivedImage_corrupt => '无法重建图片';
 
   @override
-  String get receivedImage_decoderMissing => '收到图片 — 图像解码失败';
+  String get receivedImage_decoderMissing => '收到图片 — 图片解码已关闭';
 
   @override
   String get receivedImage_evicted => '图片已不再存储';
@@ -6706,7 +6432,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get receivedImage_decodeAgain => '重新解码';
 
   @override
-  String get receivedImage_openSettings => '建立';
+  String get receivedImage_openSettings => '去设置';
 
   @override
   String get receivedImage_tapToProcess => '点击处理';
@@ -6726,7 +6452,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get receivedImage_packetInfo => '数据包信息';
 
   @override
-  String get receivedImage_parityRecovered => '已从恢复包重建了一个数据包。';
+  String get receivedImage_parityRecovered => '已通过恢复数据包重建了一个数据包。';
 
   @override
   String receivedImage_decodeTime(int ms) {
@@ -6947,7 +6673,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String imageMessages_downloadFailedWithError(String error) {
-    return '无法下载图像模型：$error';
+    return '无法下载图片模型：$error';
   }
 
   @override
@@ -7663,11 +7389,11 @@ class AppLocalizationsZh extends AppLocalizations {
       '同一字符的长串重复，例如“aaaaaaaaaaaaaaaaaaaa”';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => '未来时间的消息';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      '发送时间超前 5 分钟以上的消息。无线电时钟不准的人也会被隐藏。';
 
   @override
   String get messageFilter_learning => '从垃圾消息举报中学习';
@@ -7748,8 +7474,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get messageFilter_reasonCrossSenderDuplicate => '已过滤：多个发送者发送的相同消息';
 
   @override
-  String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+  String get messageFilter_reasonFutureTimestamp => '已过滤：发送时间在未来';
 
   @override
   String get messageFilter_reasonLearned => '已过滤：与你标记为垃圾消息的内容相似';
@@ -8445,7 +8170,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return '$parent 的子区域';
   }
 
   @override
@@ -8473,8 +8198,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => '禁止泛洪';
 
   @override
-  String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+  String get repeater_regionsHasChildren => '它有子区域。请先删除子区域';
 
   @override
   String get repeater_regionsHome => '所属区域';
@@ -8491,11 +8215,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get repeater_regionsLoadHint => '点按刷新，从中继器加载区域';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => '上级区域';
 
   @override
-  String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+  String get repeater_regionsParentHelper => '可选。将新区域放在现有区域之下';
 
   @override
   String get repeater_regionsRefresh => '刷新区域';
@@ -8848,12 +8571,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return '基于 MeshCore $version';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return '构建 $id';
   }
 
   @override
@@ -9034,7 +8757,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mcoimg_airtime => '播出时间';
+  String get mcoimg_airtime => '空中时间';
 
   @override
   String get mcoimg_airtimeUnknown => '未知';
@@ -9108,7 +8831,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mcoimg_airtimeOnePacket => '预计播出时间（1 个数据包，此电台）';
+  String get mcoimg_airtimeOnePacket => '预计空中时间（1 个数据包，此电台）';
 
   @override
   String get mcoimg_encoding => '正在编码…';
@@ -9539,7 +9262,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mcoimg_sendAsPhoto => '改为作为照片发送';
+  String get mcoimg_sendAsPhoto => '改为以照片发送';
 
   @override
   String get mcoimg_optimizeToFit => '优化以放入';
@@ -9632,18 +9355,434 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chess_moveConfirmPlay => '走棋';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'Companion 命令行';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => '未收到回复。';
 
   @override
-  String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+  String get companionCli_requiresFirmware => '需要固件 v1.18+（版本代码 14+）';
 
   @override
-  String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+  String get settings_companionCliSubtitle => '在此无线电上运行命令';
+
+  @override
+  String get settings_contactsAndPrivacy => '联系人与隐私';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return '聊天文字大小：$percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle => '也可以在聊天中用两指缩放';
+
+  @override
+  String get appSettings_chatTextSizeSample => '您的消息将显示成这样。';
+
+  @override
+  String get appSettings_chatTextSizeReset => '恢复默认大小';
+
+  @override
+  String get chat_messagePrivately => '私信';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return '尚未收到 $name 的广播，暂时无法私信。';
+  }
+
+  @override
+  String get chat_addSenderTitle => '添加到联系人？';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name 不在您的联系人中。要添加并发送私信吗？';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return '哪一个 $name？';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => '有多个节点使用此名称';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return '联系人已满（$count/$max）';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return '选择一个联系人，用 $name 替换';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom => '联系人已满，且全部是收藏。请先删除一个。';
+
+  @override
+  String get chat_leastRecentlyActive => '最久未活动';
+
+  @override
+  String get chat_replaceContactTitle => '替换联系人？';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return '从无线电联系人中删除 $oldName 并添加 $newName？与 $oldName 的聊天记录会保留。';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => '替换';
+
+  @override
+  String get shareChannel_title => '分享频道';
+
+  @override
+  String get shareChannel_scanHint => '扫描此二维码加入频道';
+
+  @override
+  String get shareChannel_warning => '任何拿到此二维码的人都能在此频道中阅读和发言。请只分享给您信任的人。';
+
+  @override
+  String get shareChannel_copyLink => '复制链接';
+
+  @override
+  String get shareChannel_linkCopied => '频道链接已复制';
+
+  @override
+  String get shareChannel_shareFailed => '无法分享频道';
+
+  @override
+  String channelSender_options(String name) {
+    return '$name 的选项';
+  }
+
+  @override
+  String get scanner_noRadiosTitle => '未找到无线电';
+
+  @override
+  String get scanner_checkRadioOn => '无线电开机了吗？在附近吗？';
+
+  @override
+  String get scanner_checkNotInUse => '它是否已连接到其他手机或应用？请先在那里断开。';
+
+  @override
+  String get scanner_checkBluetoothAllowed => '蓝牙是否已开启，并允许此应用使用？';
+
+  @override
+  String get scanner_scanFailedTitle => '扫描失败';
+
+  @override
+  String get scanner_scanFailedMessage => '请关闭蓝牙再重新打开，然后点按“扫描”。';
+
+  @override
+  String get scanner_locationOffMessage =>
+      '此版本的 Android 需要借助位置信息才能查找蓝牙设备。请开启“位置信息”，然后点按“扫描”。';
+
+  @override
+  String get scanner_notAllowedTitle => '此应用无权使用蓝牙';
+
+  @override
+  String get scanner_notAllowedMessage => '打开设备设置，允许此应用使用蓝牙，然后再次点按“扫描”。';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      '打开 Android 设置，依次进入“应用”、本应用、“权限”。允许“附近的设备”（Android 11 及更早版本请允许“位置信息”），然后再次点按“扫描”。';
+
+  @override
+  String get login_passwordRejected => '密码不正确，请检查后重试。';
+
+  @override
+  String get login_noAnswer =>
+      '没有回应。对方可能已关机或超出范围，也可能是密码错误：密码错误时常常没有回复。请检查密码，或在此更改路由后重试。';
+
+  @override
+  String get login_notSent => '无法发送登录请求。请确认无线电仍已连接，然后重试。';
+
+  @override
+  String get login_usingSavedPassword => '正在使用已保存的密码登录…';
+
+  @override
+  String get snrIndicator_about => '此图标显示您的无线电接收附近转发节点的情况。格数越多，信号越强。';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      '您的无线电还没有直接收到任何转发节点。收到后，这里会显示信号，点按即可查看列表。';
+
+  @override
+  String get contacts_showOnMap => '在地图上显示';
+
+  @override
+  String get contacts_myCode => '我的二维码';
+
+  @override
+  String get nav_chats => '聊天';
+
+  @override
+  String get chats_search => '搜索聊天和消息';
+
+  @override
+  String get chats_filterPeople => '个人';
+
+  @override
+  String get chats_noUnread => '没有未读内容';
+
+  @override
+  String get chats_noPeople => '还没有与个人的消息';
+
+  @override
+  String get chats_noPeopleHint => '选择一个联系人发消息，对话会显示在这里。';
+
+  @override
+  String get chats_empty => '还没有聊天';
+
+  @override
+  String get chats_emptyHint => '点按 + 给别人发消息或添加频道。对话会显示在这里。';
+
+  @override
+  String get chats_new => '新建聊天或频道';
+
+  @override
+  String get chats_messageContact => '给联系人发消息';
+
+  @override
+  String get chats_noContactsHint => '请先添加联系人，然后就能给对方发消息。';
+
+  @override
+  String get chats_manageChannels => '管理频道';
+
+  @override
+  String get chats_pin => '置顶';
+
+  @override
+  String get chats_unpin => '取消置顶';
+
+  @override
+  String get chats_pinned => '已置顶';
+
+  @override
+  String get chats_markAllReadConfirm => '将所有聊天和频道标为已读？此操作无法撤销。';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name：$message';
+  }
+
+  @override
+  String get chats_messages => '消息';
+
+  @override
+  String get chats_nothingFound => '未找到任何内容';
+
+  @override
+  String chats_showAll(int count) {
+    return '显示全部（$count）';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return '显示最新的 $count 条消息。输入更多内容以缩小搜索范围。';
+  }
+
+  @override
+  String get radioStats_dotHint => '顶栏中的圆点会在电台发送或接收时闪烁。';
+
+  @override
+  String get pathTrace_notAvailableHint => '路径上的某个节点可能超出范围或已关机。';
+
+  @override
+  String get settingsSearch_hint => '搜索设置';
+
+  @override
+  String get settingsSearch_noResults => '没有匹配的设置';
+
+  @override
+  String get settingsSearch_wordsNodeName => '我的名字, 用户名, 昵称, 改名, 名称';
+
+  @override
+  String get settingsSearch_wordsRadio => 'LoRa, 预设, 通信距离, 频率, 频段';
+
+  @override
+  String get settingsSearch_wordsTxPower => '发射功率, 信号强度, 传输距离, 信号弱, 发送功率';
+
+  @override
+  String get settingsSearch_wordsLocation => '定位, GPS, 坐标, 我在哪, 经纬度';
+
+  @override
+  String get settingsSearch_wordsShareLocation => '分享我的位置, 隐藏位置, 定位, 追踪, 隐私';
+
+  @override
+  String get settingsSearch_wordsTelemetry => '传感器, 温度, 电池, 电量, 湿度';
+
+  @override
+  String get settingsSearch_wordsAutoAdd => '自动加人, 新联系人, 加好友, 自动保存, 好友';
+
+  @override
+  String get settingsSearch_wordsTheme => '深色模式, 夜间模式, 浅色模式, 外观, 黑色背景';
+
+  @override
+  String get settingsSearch_wordsColorTheme => '颜色, 色彩, 风格, 背景, 外观';
+
+  @override
+  String get settingsSearch_wordsTextSize => '字体大小, 字号, 放大字体, 大字, 缩放';
+
+  @override
+  String get settingsSearch_wordsLanguage => '切换语言, 中文, 英文, 修改语言';
+
+  @override
+  String get settingsSearch_wordsNotifications => '提醒, 声音, 静音, 消息提示, 免打扰';
+
+  @override
+  String get settingsSearch_wordsImages => '图片, 照片, 相机, 拍照, 发图';
+
+  @override
+  String get settingsSearch_wordsBattery => '电量百分比, 电量不准, 充电, 剩余电量, 电芯';
+
+  @override
+  String get settingsSearch_wordsUnits => '公里, 英里, 距离, 米, 英尺';
+
+  @override
+  String get settingsSearch_wordsOfflineMap => '下载地图, 保存地图, 没有网络, 断网, 无网';
+
+  @override
+  String get settingsSearch_wordsMapType => '卫星图, 地图样式, 地图类型, 地形图, 图层';
+
+  @override
+  String get settingsSearch_wordsFilter => '垃圾信息, 屏蔽, 拉黑, 隐藏消息, 屏蔽词';
+
+  @override
+  String get settingsSearch_wordsTranslation => '翻译消息, 外语, 译文, 英文';
+
+  @override
+  String get settingsSearch_wordsBackup => '保存数据, 换手机, 数据迁移, 导入, 导出';
+
+  @override
+  String get settingsSearch_wordsReboot => '重新启动, 复位, 死机, 卡住, 没反应';
+
+  @override
+  String get settingsSearch_wordsDelete => '移除, 清空, 清除, 抹掉, 重置';
+
+  @override
+  String get settingsSearch_wordsClock => '时钟, 时间不对, 日期, 校时, 对时';
+
+  @override
+  String get settingsSearch_wordsLogs => '报告问题, 故障排除, 诊断, 错误, 反馈';
+
+  @override
+  String get settingsSearch_wordsAbout => '版本号, 许可证, 帮助, 软件信息';
+
+  @override
+  String get radioStats_noRepeaters => '最近 30 分钟内没有';
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString 个数据包',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => '听到的中继器';
+
+  @override
+  String get repeatersHeard_info => '最近 30 分钟内无线电听到的中继器（广播、泛洪数据包和扫描应答）';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '中继器（$countString）';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return '排序：$order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString / $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '共 $totalString 个数据包中的 $countString 个',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first 或 $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first 或另外 $count 个',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => '哪一个？';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return '这些联系人共用 ID $id，应用无法判断无线电听到的是哪一个';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => '识别中继器';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      '请求范围内的中继器自报身份，以列出安静的中继器并区分共用的 ID';
+
+  @override
+  String get repeatersHeard_identifySend => '发送请求';
+
+  @override
+  String get repeatersHeard_identifySent => '请求已发送。应答可能需要几秒钟才能到达。';
+
+  @override
+  String get repeatersHeard_sortPackets => '数据包';
+
+  @override
+  String get repeatersHeard_sortLastHeard => '最后听到';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
 
   @override
   String get packetsHeard_title => '听到的数据包';
@@ -10010,11 +10149,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String packetsHeard_noiseFloor(int dbm) {
-    return '底噪 ${dbm}dBm';
-  }
-
-  @override
   String get packetsHeard_firstHeard => '首次听到';
 
   @override
@@ -10168,4 +10302,166 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get packetsHeard_viewPath => '查看路径';
+
+  @override
+  String get radioStats_sectionRepeaters => '收到的中继器';
+
+  @override
+  String get radioStats_settingsSummary => '信号、数据包、中继器和空中时间';
+
+  @override
+  String get radioStats_noReply => '尚未收到无线电的回复。无线电统计需要 v1.11 或更高版本的伴侣固件';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return '$span的底噪和无线电听到的数据包';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return '$span的底噪和数据包 RSSI';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return '底噪 $min 至 $max dBm';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return '数据包 RSSI $min 至 $max dBm';
+  }
+
+  @override
+  String get radioStats_legendNoise => '底噪';
+
+  @override
+  String get radioStats_legendPackets => '数据包 RSSI';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '$minutes分';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '$seconds秒';
+  }
+
+  @override
+  String get radioStats_axisNow => '现在';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => '每分钟数据包数';
+
+  @override
+  String get radioStats_axisSecondsPerMinute => '每分钟空中时间（秒）';
+
+  @override
+  String get radioStats_sectionPackets => '最近的数据包';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return '$span无线电听到的数据包';
+  }
+
+  @override
+  String get radioStats_lastPacket => '上个数据包';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return '$seconds秒前';
+  }
+
+  @override
+  String get radioStats_heard => '听到';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes 分钟';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return '$span每分钟听到的数据包';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return '单分钟最多：$count';
+  }
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return '最近 $minutes 分钟内没有';
+  }
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return '$span无线电听到的中继器';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '还有 $countString 个';
+  }
+
+  @override
+  String get radioStats_timeOnAir => '空中时间';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return '$minutes 分钟平均值';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => '启动以来平均值';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return '$span无线电发送和接收所用的时间';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => '启动以来的空中时间';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return '无线电 $duration前启动以来的总计';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return '最近 $minutes 分钟';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return '最近 $seconds 秒';
+  }
+
+  @override
+  String get radioStats_accuracyNote => '此页面打开时数据最详细（每 1 秒读取一次，后台为每 30 秒）';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return '$span每分钟的空中时间（秒）';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return '发送 $tx 秒，接收 $rx 秒';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return '底噪 ${dbm}dBm';
+  }
 }

@@ -6,6 +6,10 @@ These statistics describe the radio connected to the app. They are separate from
 
 Use Settings → Radio Stats, the activity dot in the app bar of the main tabs and chats, or Device Info (Noise Floor tile, Radio Stats row). Stats need companion firmware v1.11 or newer. v1.10 reports the same version code (8) but has no stats; on it the page says so after a few seconds. On older firmware the Settings row is disabled and its subtitle shows the requirement.
 
+In the Chats, Contacts, Channels and Map app bars the shortcut is the round dot that blinks with radio traffic. It is left out when the title has less than 220 dp. The notes at the top of the statistics page say what the blinking dot means.
+
+The signal icon beside it shows how well the radio hears nearby repeaters. Tap it for the list, Repeaters Heard. Before any repeater has been heard directly, a tap explains what the icon means.
+
 ## Sections
 
 A note at the top says the data is most detailed while the page is on screen: the app reads it every second then, and every 30 s while another page or the background hides it, or once it is closed.

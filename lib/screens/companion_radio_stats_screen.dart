@@ -170,7 +170,9 @@ class _CompanionRadioStatsScreenState extends State<CompanionRadioStatsScreen> {
       children: [
         const SizedBox(height: 8),
         MeshInfoCard(
-          noReply ? l10n.radioStats_noReply : l10n.radioStats_accuracyNote,
+          noReply
+              ? l10n.radioStats_noReply
+              : '${l10n.radioStats_dotHint}\n\n${l10n.radioStats_accuracyNote}',
         ),
         SectionHeader(
           l10n.radioStats_sectionSignal,

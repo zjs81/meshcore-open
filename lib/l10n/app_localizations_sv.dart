@@ -2623,7 +2623,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get chat_cancelReply => 'Avbryt svar';
 
   @override
-  String get chat_sendImageLora => 'Skicka bild via MeshCore';
+  String get chat_sendImageLora => 'Skicka lågupplöst bild via radio';
 
   @override
   String get chat_sendImageIpfs => 'Skicka bild eller fil via IPFS';
@@ -4913,11 +4913,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get telemetry_noData => 'Inga telemetridata tillgängliga.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'Telemetrietiketter';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return 'Etiketter: $name';
   }
 
   @override
@@ -4927,80 +4927,80 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'Firmware har inte lästs än. Den läses efter en administratörsinloggning.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => 'Automatiskt';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'Passar denna firmware: $name';
   }
 
   @override
   String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+      'Ingen profil passar denna firmware';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'Ingen';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => 'Vanliga kanaletiketter';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'Inga etikettprofiler än: Öppna fil eller Klistra in JSON';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'Öppna fil';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return 'Kunde inte importera: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'Spara fil';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return 'Sparade $file';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return 'Kunde inte spara: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'Klistra in JSON';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'Klistra in en telemetrietikettprofil (JSON)';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return 'Importerade $name';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'Kopiera JSON';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name kopierades som JSON';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => 'Importerad';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => 'Ta bort importerad profil';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (sensorn skickade $reported W)';
   }
 
   @override
@@ -6257,9 +6257,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get radioStats_sectionAirtime => 'Sändningstid';
 
   @override
-  String get radioStats_sectionRepeaters => 'Sedda repeatrar';
-
-  @override
   String get radioStats_firmwareTooOld =>
       'Radiostatistik kräver Companion-firmware v1.11 eller senare.';
 
@@ -6276,280 +6273,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get radioStats_settingsTile => 'Radiostatistik';
-
-  @override
-  String get radioStats_settingsSummary =>
-      'Signal, paket, repeatrar och sändningstid';
-
-  @override
-  String get radioStats_noReply =>
-      'Inget svar från radion ännu. Radiostatistik kräver Companion-firmware v1.11 eller senare';
-
-  @override
-  String radioStats_signalDescription(String span) {
-    return 'Brusgolv och paket som din radio hört, $span';
-  }
-
-  @override
-  String radioStats_signalChart(String span) {
-    return 'Brusgolv och paket-RSSI, $span';
-  }
-
-  @override
-  String radioStats_noiseRange(int min, int max) {
-    return 'Brusgolv $min till $max dBm';
-  }
-
-  @override
-  String radioStats_rssiRange(int min, int max) {
-    return 'Paket-RSSI $min till $max dBm';
-  }
-
-  @override
-  String get radioStats_legendNoise => 'Brusgolv';
-
-  @override
-  String get radioStats_legendPackets => 'Paket-RSSI';
-
-  @override
-  String radioStats_axisMinutes(int minutes) {
-    return '${minutes}min';
-  }
-
-  @override
-  String radioStats_axisSeconds(int seconds) {
-    return '${seconds}s';
-  }
-
-  @override
-  String get radioStats_axisNow => 'nu';
-
-  @override
-  String get radioStats_axisDbm => 'dBm';
-
-  @override
-  String get radioStats_axisPacketsPerMinute => 'paket per minut';
-
-  @override
-  String get radioStats_axisSecondsPerMinute => 'sekunder i etern per minut';
-
-  @override
-  String get radioStats_sectionPackets => 'Senaste paketen';
-
-  @override
-  String radioStats_packetsDescription(String span) {
-    return 'Paket som din radio hört, $span';
-  }
-
-  @override
-  String get radioStats_lastPacket => 'Senaste paketet';
-
-  @override
-  String radioStats_secondsAgo(int seconds) {
-    return '${seconds}s sedan';
-  }
-
-  @override
-  String get radioStats_heard => 'Hörda';
-
-  @override
-  String radioStats_perMinutes(int minutes) {
-    return '/ $minutes min';
-  }
-
-  @override
-  String radioStats_packetsChart(String span) {
-    return 'Hörda paket per minut, $span';
-  }
-
-  @override
-  String radioStats_mostInMinute(int count) {
-    return 'Flest på en minut: $count';
-  }
-
-  @override
-  String get radioStats_noRepeaters => 'Inga de senaste 30 minuterna';
-
-  @override
-  String radioStats_noRepeatersIn(int minutes) {
-    return 'Inga de senaste $minutes min';
-  }
-
-  @override
-  String radioStats_packetCount(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countString paket',
-      one: '1 paket',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get repeatersHeard_title => 'Hörda repeatrar';
-
-  @override
-  String radioStats_repeatersDescription(String span) {
-    return 'Repeatrar som din radio hört, $span';
-  }
-
-  @override
-  String radioStats_moreRepeaters(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    return '+$countString till';
-  }
-
-  @override
-  String get repeatersHeard_info =>
-      'Repeatrar som din radio hört de senaste 30 minuterna (annonser, flood-paket och skanningssvar)';
-
-  @override
-  String repeatersHeard_listTitle(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    return 'Repeatrar ($countString)';
-  }
-
-  @override
-  String repeatersHeard_sortButton(String order) {
-    return 'Sortera: $order';
-  }
-
-  @override
-  String repeatersHeard_countOfTotal(int count, int total) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    return '$countString av $totalString';
-  }
-
-  @override
-  String repeatersHeard_countOfTotalLabel(int count, int total) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '$countString av $totalString paket',
-      one: '$countString av 1 paket',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatersHeard_twoNames(String first, String second) {
-    return '$first eller $second';
-  }
-
-  @override
-  String repeatersHeard_moreNames(String first, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$first eller $count till',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get repeatersHeard_chooserTitle => 'Vilken?';
-
-  @override
-  String repeatersHeard_chooserInfo(String id) {
-    return 'Dessa kontakter delar ID $id, så appen kan inte avgöra vilken din radio hörde';
-  }
-
-  @override
-  String get repeatersHeard_identifyTitle => 'Identifiera repeatrar';
-
-  @override
-  String get repeatersHeard_identifyDescription =>
-      'Ber repeatrar inom räckvidd att identifiera sig, så att tysta repeatrar listas och delade ID:n kan få namn';
-
-  @override
-  String get repeatersHeard_identifySend => 'Skicka förfrågan';
-
-  @override
-  String get repeatersHeard_identifySent =>
-      'Förfrågan skickad. Svar kan ta några sekunder att komma fram.';
-
-  @override
-  String get repeatersHeard_sortPackets => 'Paket';
-
-  @override
-  String get repeatersHeard_sortLastHeard => 'Senast hörd';
-
-  @override
-  String repeatersHeard_shareBelow(String percent) {
-    return '<$percent';
-  }
-
-  @override
-  String get radioStats_timeOnAir => 'Tid i etern';
-
-  @override
-  String radioStats_averageOver(int minutes) {
-    return 'snitt över $minutes min';
-  }
-
-  @override
-  String get radioStats_averageSinceStart => 'snitt sedan start';
-
-  @override
-  String radioStats_airtimeDescription(String span) {
-    return 'Tid din radio har sänt och tagit emot, $span';
-  }
-
-  @override
-  String get radioStats_sectionSinceStart => 'Sändningstid sedan start';
-
-  @override
-  String radioStats_sinceStartDescription(String duration) {
-    return 'Totalt sedan din radio startade för $duration sedan';
-  }
-
-  @override
-  String radioStats_lastMinutes(int minutes) {
-    return 'senaste $minutes min';
-  }
-
-  @override
-  String radioStats_lastSeconds(int seconds) {
-    return 'senaste $seconds s';
-  }
-
-  @override
-  String get radioStats_accuracyNote =>
-      'Data är mest detaljerad när det här fönstret är öppet (läses varje sekund i stället för var 30:e sekund i bakgrunden)';
-
-  @override
-  String radioStats_airtimeChart(String span) {
-    return 'Sekunder i etern per minut, $span';
-  }
-
-  @override
-  String radioStats_airtimeTotals(int tx, int rx) {
-    return 'Sändning $tx s, mottagning $rx s';
-  }
 
   @override
   String get translation_title => 'Översättning';
@@ -6998,7 +6721,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get imageSend_unknownValue => '—';
 
   @override
-  String get imageSend_radioUnknownTitle => 'Radioindikatorer inte kända';
+  String get imageSend_radioUnknownTitle => 'Radioinställningarna är okända';
 
   @override
   String get imageSend_radioUnknownBody =>
@@ -7024,7 +6747,7 @@ class AppLocalizationsSv extends AppLocalizations {
       'Ett extra paket. Gruppmeddelanden kvitteras inte, så mottagaren kan återskapa bilden om ett enda paket går förlorat.';
 
   @override
-  String get imageSend_send => 'Sänd';
+  String get imageSend_send => 'Skicka';
 
   @override
   String get imageSend_cancel => 'Avbryt';
@@ -7054,7 +6777,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get imageSend_tooLarge =>
-      'Bilden kodades till mer paket än meshformaten tillåter.';
+      'Bilden kodades till fler paket än meshformatet tillåter.';
 
   @override
   String imageSend_sentConfirmation(int count) {
@@ -7094,7 +6817,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get receivedImage_tapToDecode => 'Tryck för att avkoda';
 
   @override
-  String get receivedImage_decoding => 'Rekonstruktion… om 1 sekund';
+  String get receivedImage_decoding => 'Rekonstruerar… cirka 1 s';
 
   @override
   String receivedImage_incomplete(int received, int total) {
@@ -7109,7 +6832,7 @@ class AppLocalizationsSv extends AppLocalizations {
       'Bild mottagen — bildavkodning är avstängd';
 
   @override
-  String get receivedImage_evicted => 'Bild inte lagrad längre';
+  String get receivedImage_evicted => 'Bilden lagras inte längre';
 
   @override
   String get receivedImage_retry => 'Försök igen';
@@ -7128,7 +6851,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String receivedImage_shareCaption(int bytes) {
-    return 'AI-rekonstruerad från $bytes byte; finstyrkan genereras och överförs inte.';
+    return 'AI-rekonstruerad från $bytes byte; fina detaljer skapas av modellen och överförs inte.';
   }
 
   @override
@@ -7162,7 +6885,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String imageSend_secondsValue(String seconds) {
-    return '$seconds sekunder';
+    return '$seconds s';
   }
 
   @override
@@ -8120,11 +7843,11 @@ class AppLocalizationsSv extends AppLocalizations {
       'Långa följder av samma tecken, som ”aaaaaaaaaaaaaaaaaaaa”';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => 'Meddelanden från framtiden';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      'Skickade med en tid mer än 5 minuter framåt. Döljer även personer vars radio har fel klocka.';
 
   @override
   String get messageFilter_learning => 'Lär av skräppostanmälningar';
@@ -8214,7 +7937,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+      'Filtrerat: skickat med en tid i framtiden';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8935,7 +8658,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return 'Underregion till $parent';
   }
 
   @override
@@ -8965,7 +8688,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+      'den har underregioner. Ta bort dem först';
 
   @override
   String get repeater_regionsHome => 'Hemregion';
@@ -8984,11 +8707,11 @@ class AppLocalizationsSv extends AppLocalizations {
       'Tryck på uppdatera för att ladda regioner från repeatern';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => 'Överordnad region';
 
   @override
   String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+      'Valfritt. Placerar den nya regionen under en befintlig';
 
   @override
   String get repeater_regionsRefresh => 'Uppdatera regioner';
@@ -9351,12 +9074,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'Bygger på MeshCore $version';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return 'Bygge $id';
   }
 
   @override
@@ -10162,18 +9885,482 @@ class AppLocalizationsSv extends AppLocalizations {
   String get chess_moveConfirmPlay => 'Spela draget';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'Companion-CLI';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => 'Inget svar mottaget.';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'Kräver firmware v1.18+ (versionskod 14+)';
 
   @override
-  String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+  String get settings_companionCliSubtitle => 'Kör kommandon på den här radion';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Kontakter och sekretess';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Textstorlek i chatten: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'Du kan också nypa med två fingrar i en chatt';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'Så här kommer dina meddelanden att se ut.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Återställ standardstorlek';
+
+  @override
+  String get chat_messagePrivately => 'Skriv privat';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return 'Ingen annons har hörts från $name än, så det går inte att skriva privat.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Lägg till i kontakter?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name finns inte bland dina kontakter. Lägga till för att skicka ett privat meddelande?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Vilken $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => 'Flera noder använder det här namnet';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Kontakterna är fulla ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Välj en kontakt att ersätta med $name';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'Kontakterna är fulla och alla är favoriter. Ta bort en först.';
+
+  @override
+  String get chat_leastRecentlyActive => 'minst nyligen aktiv';
+
+  @override
+  String get chat_replaceContactTitle => 'Ersätta kontakt?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return 'Ta bort $oldName från radions kontakter och lägga till $newName? Chatthistoriken med $oldName sparas.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Ersätt';
+
+  @override
+  String get shareChannel_title => 'Dela kanal';
+
+  @override
+  String get shareChannel_scanHint => 'Skanna koden för att gå med i kanalen';
+
+  @override
+  String get shareChannel_warning =>
+      'Alla med den här koden kan läsa och skriva i kanalen. Dela den bara med personer du litar på.';
+
+  @override
+  String get shareChannel_copyLink => 'Kopiera länk';
+
+  @override
+  String get shareChannel_linkCopied => 'Kanallänken kopierad';
+
+  @override
+  String get shareChannel_shareFailed => 'Det gick inte att dela kanalen';
+
+  @override
+  String channelSender_options(String name) {
+    return 'Alternativ för $name';
+  }
+
+  @override
+  String get scanner_noRadiosTitle => 'Inga radior hittades';
+
+  @override
+  String get scanner_checkRadioOn => 'Är radion påslagen och i närheten?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Är den redan ansluten till en annan telefon eller app? Koppla från den där först.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Är Bluetooth på, och får den här appen använda det?';
+
+  @override
+  String get scanner_scanFailedTitle => 'Sökningen fungerade inte';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Stäng av Bluetooth och slå på det igen, tryck sedan på Skanna.';
+
+  @override
+  String get scanner_locationOffMessage =>
+      'Den här Android-versionen behöver Plats för att hitta Bluetooth-enheter. Slå på Plats och tryck sedan på Skanna.';
+
+  @override
+  String get scanner_notAllowedTitle =>
+      'Den här appen får inte använda Bluetooth';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Öppna enhetens inställningar, tillåt Bluetooth för appen och tryck på Skanna igen.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Öppna Androids inställningar, sedan Appar, den här appen och Behörigheter. Tillåt Enheter i närheten (på Android 11 eller äldre, tillåt Plats) och tryck på Skanna igen.';
+
+  @override
+  String get login_passwordRejected =>
+      'Lösenordet godkändes inte. Kontrollera det och försök igen.';
+
+  @override
+  String get login_noAnswer =>
+      'Inget svar. Den kan vara avstängd eller utom räckhåll, eller så är lösenordet fel: ett fel lösenord får ofta inget svar. Kontrollera lösenordet, eller ändra ruttningen här, och försök igen.';
+
+  @override
+  String get login_notSent =>
+      'Inloggningen kunde inte skickas. Kontrollera att radion fortfarande är ansluten och försök igen.';
+
+  @override
+  String get login_usingSavedPassword => 'Loggar in med ditt sparade lösenord…';
+
+  @override
+  String get snrIndicator_about =>
+      'Ikonen visar hur bra din radio hör repeatrar i närheten. Fler staplar betyder starkare signal.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Din radio har inte hört någon repeater direkt än. När den gör det visas signalen här, och du kan trycka på den för att se listan.';
+
+  @override
+  String get contacts_showOnMap => 'Visa på kartan';
+
+  @override
+  String get contacts_myCode => 'Min kod';
+
+  @override
+  String get nav_chats => 'Chattar';
+
+  @override
+  String get chats_search => 'Sök chattar och meddelanden';
+
+  @override
+  String get chats_filterPeople => 'Personer';
+
+  @override
+  String get chats_noUnread => 'Inget oläst';
+
+  @override
+  String get chats_noPeople => 'Inga meddelanden med personer än';
+
+  @override
+  String get chats_noPeopleHint =>
+      'Välj en kontakt att skriva till. Dina konversationer visas sedan här.';
+
+  @override
+  String get chats_empty => 'Inga chattar än';
+
+  @override
+  String get chats_emptyHint =>
+      'Tryck på + för att skriva till någon eller lägga till en kanal. Dina konversationer visas här.';
+
+  @override
+  String get chats_new => 'Ny chatt eller kanal';
+
+  @override
+  String get chats_messageContact => 'Skriv till en kontakt';
+
+  @override
+  String get chats_noContactsHint =>
+      'Lägg först till en kontakt, sedan kan du skriva till den.';
+
+  @override
+  String get chats_manageChannels => 'Hantera kanaler';
+
+  @override
+  String get chats_pin => 'Fäst överst';
+
+  @override
+  String get chats_unpin => 'Lossa';
+
+  @override
+  String get chats_pinned => 'Fästa';
+
+  @override
+  String get chats_markAllReadConfirm =>
+      'Markera alla chattar och kanaler som lästa? Det går inte att ångra.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'Meddelanden';
+
+  @override
+  String get chats_nothingFound => 'Inget hittades';
+
+  @override
+  String chats_showAll(int count) {
+    return 'Visa alla ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return 'Visar de $count nyaste meddelandena. Skriv mer för att begränsa sökningen.';
+  }
+
+  @override
+  String get radioStats_dotHint =>
+      'Pricken i det övre fältet blinkar medan din radio sänder eller tar emot.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'En nod längs vägen kan vara utom räckhåll eller avstängd.';
+
+  @override
+  String get settingsSearch_hint => 'Sök i inställningar';
+
+  @override
+  String get settingsSearch_noResults => 'Inga matchande inställningar';
+
+  @override
+  String get settingsSearch_wordsNodeName =>
+      'mitt namn, användarnamn, smeknamn, byt namn, döp om';
+
+  @override
+  String get settingsSearch_wordsRadio =>
+      'LoRa, frekvens, räckvidd, förval, band';
+
+  @override
+  String get settingsSearch_wordsTxPower =>
+      'signalstyrka, sändning, sändare, räckvidd, svag signal';
+
+  @override
+  String get settingsSearch_wordsLocation =>
+      'position, GPS, koordinater, var jag är';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      'dela min plats, dölj min plats, position, spårning, integritet';
+
+  @override
+  String get settingsSearch_wordsTelemetry =>
+      'sensorer, temperatur, batteri, mätvärden, luftfuktighet';
+
+  @override
+  String get settingsSearch_wordsAutoAdd =>
+      'lägg till personer, nya kontakter, automatiskt, vänner, spara folk';
+
+  @override
+  String get settingsSearch_wordsTheme =>
+      'mörkt läge, nattläge, ljust läge, utseende, svart bakgrund';
+
+  @override
+  String get settingsSearch_wordsColorTheme =>
+      'färger, färg, stil, bakgrund, utseende';
+
+  @override
+  String get settingsSearch_wordsTextSize =>
+      'teckenstorlek, större text, stora bokstäver, förstora, zoom';
+
+  @override
+  String get settingsSearch_wordsLanguage =>
+      'byt språk, svenska, engelska, ändra språk';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'aviseringar, ljud, tysta, ljudlös, varningar';
+
+  @override
+  String get settingsSearch_wordsImages =>
+      'bilder, foton, kamera, fotografier, bild';
+
+  @override
+  String get settingsSearch_wordsBattery =>
+      'batteriprocent, fel batterinivå, laddning, ackumulator, battericell';
+
+  @override
+  String get settingsSearch_wordsUnits =>
+      'kilometer, engelska mil, avstånd, meter, fot';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      'ladda ner karta, spara karta, utan internet, utan täckning';
+
+  @override
+  String get settingsSearch_wordsMapType =>
+      'satellit, kartstil, karttyp, topografisk, terräng';
+
+  @override
+  String get settingsSearch_wordsFilter =>
+      'skräppost, spam, blockera, dölj meddelanden, tysta ord';
+
+  @override
+  String get settingsSearch_wordsTranslation =>
+      'översätt meddelanden, främmande språk, översättare, engelska';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'spara mina data, överföra, ny telefon, importera, exportera';
+
+  @override
+  String get settingsSearch_wordsReboot =>
+      'omstart, återställ, hängt sig, svarar inte, fryst';
+
+  @override
+  String get settingsSearch_wordsDelete =>
+      'ta bort, rensa, sudda, nollställ, återställ';
+
+  @override
+  String get settingsSearch_wordsClock =>
+      'klocka, fel tid, datum, ställa klockan';
+
+  @override
+  String get settingsSearch_wordsLogs =>
+      'rapportera problem, felsökning, diagnostik, fel, loggar';
+
+  @override
+  String get settingsSearch_wordsAbout =>
+      'appversion, licenser, hjälp, information';
+
+  @override
+  String get radioStats_noRepeaters => 'Inga de senaste 30 minuterna';
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString paket',
+      one: '1 paket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => 'Hörda repeatrar';
+
+  @override
+  String get repeatersHeard_info =>
+      'Repeatrar som din radio hört de senaste 30 minuterna (annonser, flood-paket och skanningssvar)';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Repeatrar ($countString)';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return 'Sortera: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString av $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$countString av $totalString paket',
+      one: '$countString av 1 paket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first eller $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first eller $count till',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => 'Vilken?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return 'Dessa kontakter delar ID $id, så appen kan inte avgöra vilken din radio hörde';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => 'Identifiera repeatrar';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      'Ber repeatrar inom räckvidd att identifiera sig, så att tysta repeatrar listas och delade ID:n kan få namn';
+
+  @override
+  String get repeatersHeard_identifySend => 'Skicka förfrågan';
+
+  @override
+  String get repeatersHeard_identifySent =>
+      'Förfrågan skickad. Svar kan ta några sekunder att komma fram.';
+
+  @override
+  String get repeatersHeard_sortPackets => 'Paket';
+
+  @override
+  String get repeatersHeard_sortLastHeard => 'Senast hörd';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
 
   @override
   String get packetsHeard_title => 'Hörda paket';
@@ -10546,11 +10733,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String packetsHeard_noiseFloor(int dbm) {
-    return 'brusgolv ${dbm}dBm';
-  }
-
-  @override
   String get packetsHeard_firstHeard => 'Först hörd';
 
   @override
@@ -10706,4 +10888,169 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get packetsHeard_viewPath => 'Visa rutt';
+
+  @override
+  String get radioStats_sectionRepeaters => 'Sedda repeatrar';
+
+  @override
+  String get radioStats_settingsSummary =>
+      'Signal, paket, repeatrar och sändningstid';
+
+  @override
+  String get radioStats_noReply =>
+      'Inget svar från radion ännu. Radiostatistik kräver Companion-firmware v1.11 eller senare';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'Brusgolv och paket som din radio hört, $span';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'Brusgolv och paket-RSSI, $span';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'Brusgolv $min till $max dBm';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'Paket-RSSI $min till $max dBm';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'Brusgolv';
+
+  @override
+  String get radioStats_legendPackets => 'Paket-RSSI';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '${minutes}min';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get radioStats_axisNow => 'nu';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => 'paket per minut';
+
+  @override
+  String get radioStats_axisSecondsPerMinute => 'sekunder i etern per minut';
+
+  @override
+  String get radioStats_sectionPackets => 'Senaste paketen';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'Paket som din radio hört, $span';
+  }
+
+  @override
+  String get radioStats_lastPacket => 'Senaste paketet';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return '${seconds}s sedan';
+  }
+
+  @override
+  String get radioStats_heard => 'Hörda';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes min';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return 'Hörda paket per minut, $span';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return 'Flest på en minut: $count';
+  }
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return 'Inga de senaste $minutes min';
+  }
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'Repeatrar som din radio hört, $span';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString till';
+  }
+
+  @override
+  String get radioStats_timeOnAir => 'Tid i etern';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return 'snitt över $minutes min';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => 'snitt sedan start';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'Tid din radio har sänt och tagit emot, $span';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => 'Sändningstid sedan start';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return 'Totalt sedan din radio startade för $duration sedan';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return 'senaste $minutes min';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return 'senaste $seconds s';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'Data är mest detaljerad när det här fönstret är öppet (läses varje sekund i stället för var 30:e sekund i bakgrunden)';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return 'Sekunder i etern per minut, $span';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return 'Sändning $tx s, mottagning $rx s';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'brusgolv ${dbm}dBm';
+  }
 }

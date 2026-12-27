@@ -188,7 +188,7 @@ Future<void> _open(
   ThemeData? theme,
   Locale locale = const Locale('en'),
 }) async {
-  tester.view.physicalSize = const Size(400, 900);
+  tester.view.physicalSize = const Size(400, 1000);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(_app(radio, theme: theme, locale: locale));
@@ -297,7 +297,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text(_l10n.radioStats_accuracyNote), findsOneWidget);
+    expect(find.textContaining(_l10n.radioStats_accuracyNote), findsOneWidget);
     expect(
       find.text(
         _l10n.radioStats_packetsDescription(_l10n.radioStats_lastMinutes(30)),
@@ -704,7 +704,11 @@ void main() {
       find.text(_l10n.radioStats_sectionSinceStart.toUpperCase()),
     );
     waitingOnce();
-    await _scrollTo(tester, find.text(_l10n.radioStats_accuracyNote), up: true);
+    await _scrollTo(
+      tester,
+      find.textContaining(_l10n.radioStats_accuracyNote),
+      up: true,
+    );
     expect(find.text(_l10n.radioStats_noReply), findsNothing);
 
     await tester.pump(const Duration(seconds: 6));
@@ -991,7 +995,7 @@ void main() {
     );
     expect(find.byType(ListView), findsNothing);
     expect(find.text('SIGNAL'), findsNothing);
-    expect(find.text(_l10n.radioStats_accuracyNote), findsNothing);
+    expect(find.textContaining(_l10n.radioStats_accuracyNote), findsNothing);
     expect(
       tester
           .widget<IconButton>(find.widgetWithIcon(IconButton, Icons.thermostat))

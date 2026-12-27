@@ -287,15 +287,15 @@
   "appSettings_ipfsImageLinks": "IPFS-szolgáltató beállítása",
   "appSettings_ipfsImageLinksSubtitle": "URL-képek (vagy fájlok) feltöltése IPFS-szolgáltatóval, fogadás az alapértelmezett átjárón keresztül",
   "appSettings_loadLinkImages": "Képek betöltése hivatkozásokból",
-  "appSettings_loadLinkImagesSubtitle": "A hivatkozásokban lévő képek megjelenítése az üzenetekben. A kép betöltése megosztja az IP-címedet a képet tároló webhellyel.",
+  "appSettings_loadLinkImagesSubtitle": "A hivatkozásokban lévő képek megjelenítése az üzenetekben. A kép betöltése megosztja az IP-címét a képet tároló webhellyel.",
   "appSettings_showLinkImagesByDefault": "Hivatkozott képek megjelenítése minden csevegésben",
-  "appSettings_showLinkImagesByDefaultSubtitle": "A hivatkozott képek betöltése minden csevegésben, ha ott nem kapcsoltad ki. Ez minden csevegésben megosztja az IP-címedet a képtárolókkal.",
+  "appSettings_showLinkImagesByDefaultSubtitle": "A hivatkozott képek betöltése minden csevegésben, ha ott nem kapcsolta ki. Ez minden csevegésben megosztja az IP-címét a képtárolókkal.",
   "appSettings_publicIpfsGateway": "Nyilvános átjáró",
   "appSettings_ipfsGatewayDeactivated": "Kikapcsolva",
   "appSettings_ipfsGatewayCustom": "Egyéni (Kubo)",
   "appSettings_uploadIpfsProvider": "Feltöltési szolgáltató",
   "appSettings_uploadIpfsGateway": "Feltöltési átjáró",
-  "appSettings_uploadIpfsGatewaySubtitle": "Átjáró a kép vagy fájl URL-hivatkozásként való megosztásához. Hagyd üresen az ipfs: formátumhoz, amelyet más kliensek esetleg nem tudnak megnyitni.",
+  "appSettings_uploadIpfsGatewaySubtitle": "Átjáró a kép vagy fájl URL-hivatkozásként való megosztásához. Hagyja üresen az ipfs: formátumhoz, amelyet más kliensek esetleg nem tudnak megnyitni.",
   "appSettings_uploadIpfsEndpoint": "Feltöltési végpont",
   "appSettings_uploadIpfsEndpointSubtitle": "A fájlok feltöltéséhez használt API-végpont",
   "appSettings_uploadIpfsApiKey": "Feltöltési API-kulcs",
@@ -1250,7 +1250,6 @@
   "repeater_received": "Fogadva",
   "repeater_duplicates": "Ismétlődések",
   "repeater_daysHoursMinsSecs": "{days} nap {hours}ó {minutes}p {seconds}s",
-  "repeater_hoursMinsSecs": "{hours}ó {minutes}p {seconds}s",
   "@repeater_daysHoursMinsSecs": {
     "placeholders": {
       "days": {
@@ -1267,6 +1266,7 @@
       }
     }
   },
+  "repeater_hoursMinsSecs": "{hours}ó {minutes}p {seconds}s",
   "repeater_packetTxTotal": "Összesen: {total}, Flood: {flood}, Közvetlen: {direct}",
   "@repeater_packetTxTotal": {
     "placeholders": {
@@ -1717,6 +1717,13 @@
   "channelPath_timeLabel": "Idő",
   "channelPath_repeatsLabel": "Ismétlődik",
   "channelPath_pathLabel": "{index} elérési út",
+  "@channelPath_pathLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "channelPath_observedLabel": "Megfigyelt",
   "channelPath_observedPathTitle": "Megfigyelt útvonal {index} • {hops}",
   "@channelPath_observedPathTitle": {
@@ -1778,13 +1785,6 @@
   "channelPath_noRepeaterLocations": "Nincs elérhető átjátszó hely ehhez az útvonalhoz.",
   "channelPath_primaryPath": "{index} elérési út (elsődleges)",
   "@channelPath_primaryPath": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@channelPath_pathLabel": {
     "placeholders": {
       "index": {
         "type": "int"
@@ -2302,61 +2302,6 @@
   },
   "radioStats_stripWaiting": "Rádióstatisztikák lekérése…",
   "radioStats_settingsTile": "Rádió statisztika",
-  "radioStats_settingsSummary": "Jel, csomagok, átjátszók és adásidő",
-  "radioStats_noReply": "Még nincs válasz a rádiótól. A Rádió statisztikához v1.11-es vagy újabb companion firmware szükséges",
-  "radioStats_signalDescription": "Zajszint és a rádió által hallott csomagok, {span}",
-  "radioStats_signalChart": "Zajszint és csomag-RSSI, {span}",
-  "radioStats_noiseRange": "Zajszint {min} és {max} dBm között",
-  "radioStats_rssiRange": "Csomag-RSSI {min} és {max} dBm között",
-  "radioStats_legendNoise": "Zajszint",
-  "radioStats_legendPackets": "Csomag-RSSI",
-  "radioStats_axisMinutes": "{minutes}min",
-  "radioStats_axisSeconds": "{seconds}s",
-  "radioStats_axisNow": "most",
-  "radioStats_axisDbm": "dBm",
-  "radioStats_axisPacketsPerMinute": "csomag percenként",
-  "radioStats_axisSecondsPerMinute": "adásban töltött másodperc percenként",
-  "radioStats_sectionPackets": "Legutóbbi csomagok",
-  "radioStats_packetsDescription": "A rádió által hallott csomagok, {span}",
-  "radioStats_lastPacket": "Utolsó csomag",
-  "radioStats_secondsAgo": "{seconds} mp-e",
-  "radioStats_heard": "Hallott",
-  "radioStats_perMinutes": "/ {minutes}\u00a0perc",
-  "radioStats_packetsChart": "Percenként hallott csomagok, {span}",
-  "radioStats_mostInMinute": "Legtöbb egy perc alatt: {count}",
-  "radioStats_noRepeaters": "Egy sem az elmúlt 30 percben",
-  "radioStats_noRepeatersIn": "Egy sem az elmúlt {minutes}\u00a0percben",
-  "radioStats_packetCount": "{count, plural, =1{1 csomag} other{{count} csomag}}",
-  "repeatersHeard_title": "Hallott átjátszók",
-  "radioStats_repeatersDescription": "A rádió által hallott átjátszók, {span}",
-  "radioStats_moreRepeaters": "+{count} további",
-  "repeatersHeard_info": "A rádió által az elmúlt 30 percben hallott átjátszók (hirdetések, flood csomagok és keresési válaszok)",
-  "repeatersHeard_listTitle": "Átjátszók ({count})",
-  "repeatersHeard_sortButton": "Rendezés: {order}",
-  "repeatersHeard_countOfTotal": "{count} / {total}",
-  "repeatersHeard_countOfTotalLabel": "{total, plural, =1{1 csomagból {count}} other{{total} csomagból {count}}}",
-  "repeatersHeard_twoNames": "{first} vagy {second}",
-  "repeatersHeard_moreNames": "{count, plural, other{{first} vagy még {count}}}",
-  "repeatersHeard_chooserTitle": "Melyik?",
-  "repeatersHeard_chooserInfo": "Ezeknek a névjegyeknek közös az azonosítója ({id}), így az alkalmazás nem tudja, melyiket hallotta a rádió",
-  "repeatersHeard_identifyTitle": "Átjátszók azonosítása",
-  "repeatersHeard_identifyDescription": "Felkéri a hatótávon belüli átjátszókat, hogy azonosítsák magukat, így a csendesek is listázódnak, és a közös azonosítók nevet kaphatnak",
-  "repeatersHeard_identifySend": "Kérés küldése",
-  "repeatersHeard_identifySent": "Kérés elküldve. A válaszok néhány másodperc múlva érkezhetnek.",
-  "repeatersHeard_sortPackets": "Csomagok",
-  "repeatersHeard_sortLastHeard": "Utoljára hallva",
-  "repeatersHeard_shareBelow": "<{percent}",
-  "radioStats_timeOnAir": "Adásidő",
-  "radioStats_averageOver": "{minutes}\u00a0perces átlag",
-  "radioStats_averageSinceStart": "átlag, indulás óta",
-  "radioStats_airtimeDescription": "A rádió adással és vétellel töltött ideje, {span}",
-  "radioStats_sectionSinceStart": "Adásidő indulás óta",
-  "radioStats_sinceStartDescription": "Összesítés a rádió indulása óta ({duration} ezelőtt)",
-  "radioStats_lastMinutes": "utolsó {minutes}\u00a0perc",
-  "radioStats_lastSeconds": "utolsó {seconds}\u00a0mp",
-  "radioStats_accuracyNote": "Az adatok akkor a legrészletesebbek, ha ez az ablak nyitva van (1 mp-enként olvas, háttérben 30 mp-enként)",
-  "radioStats_airtimeChart": "Percenként adásban töltött másodpercek, {span}",
-  "radioStats_airtimeTotals": "Adás {tx} s, vétel {rx} s",
   "settings_denyAll": "Mindent tagadni",
   "settings_privacySettingsDescription": "Válassza ki, hogy eszköze milyen információkat ossza meg másokkal.",
   "settings_privacySubtitle": "Szabályozza, hogy milyen információkat osztanak meg",
@@ -2382,13 +2327,6 @@
   "contact_teleEnvSubtitle": "A környezetérzékelő adatainak megosztásának engedélyezése",
   "map_showOverlaps": "Repeater Key átfedések",
   "map_runTraceWithReturnPath": "Térj vissza ugyanazon az úton.",
-  "@translation_downloadFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "translation_title": "Fordítás",
   "translation_enableTitle": "Fordítás engedélyezése",
   "translation_enableSubtitle": "Fordítsa le a bejövő üzeneteket, és engedélyezze a küldés előtti fordítást.",
@@ -2412,7 +2350,16 @@
   "translation_modelDownloaded": "Fordítási modell letöltve.",
   "translation_downloadStopped": "A letöltés leállt.",
   "translation_downloadFailed": "Letöltés sikertelen: {error}",
+  "@translation_downloadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "translation_enterUrlFirst": "Először adja meg a modell URL-jét.",
+  "scanner_linuxPairingShowPin": "PIN-kód megjelenítése",
+  "scanner_linuxPairingPinPrompt": "Írja be a {deviceName} PIN-kódját (ha nincs, hagyja üresen).",
   "@scanner_linuxPairingPinPrompt": {
     "placeholders": {
       "deviceName": {
@@ -2420,10 +2367,13 @@
       }
     }
   },
-  "scanner_linuxPairingShowPin": "PIN-kód megjelenítése",
-  "scanner_linuxPairingPinPrompt": "Írja be a {deviceName} PIN-kódját (ha nincs, hagyja üresen).",
   "scanner_linuxPairingHidePin": "PIN elrejtése",
   "scanner_linuxPairingPinTitle": "Bluetooth párosítási PIN",
+  "translation_translateBeforeSending": "Küldés előtt fordítsa le",
+  "translation_composerEnabledHint": "Az üzeneteket elküldés előtt lefordítják.",
+  "translation_messageTranslation": "Üzenet fordítás",
+  "translation_composerDisabledHint": "Üzeneteket küldhet az eredeti gépelt nyelven.",
+  "translation_translateTo": "Fordítás {language}",
   "@translation_translateTo": {
     "placeholders": {
       "language": {
@@ -2431,23 +2381,18 @@
       }
     }
   },
-  "translation_translateBeforeSending": "Küldés előtt fordítsa le",
-  "translation_composerEnabledHint": "Az üzeneteket elküldés előtt lefordítják.",
-  "translation_messageTranslation": "Üzenet fordítás",
-  "translation_composerDisabledHint": "Üzeneteket küldhet az eredeti gépelt nyelven.",
-  "translation_translateTo": "Fordítás {language}",
   "translation_translationOptions": "Fordítási lehetőségek",
   "translation_systemLanguage": "Rendszer nyelve",
   "repeater_cliQuickClockSync": "Óra szinkronizálás",
   "repeater_cliQuickDiscovery": "Fedezze fel a szomszédokat",
-  "@repeater_clockSyncAfterLogin": {
-    "description": "Repeater setting: auto sync device clock after successful login"
-  },
+  "repeater_clockSyncAfterLoginSubtitle": "Az Alapértelmezett az alkalmazás Átjátszók és szobák beállítását követi. A Be és a Ki csak erre az átjátszóra vonatkozik.",
   "@repeater_clockSyncAfterLoginSubtitle": {
     "description": "Repeater setting subtitle: describes the clock sync after login behavior"
   },
-  "repeater_clockSyncAfterLoginSubtitle": "Az Alapértelmezett az alkalmazás Átjátszók és szobák beállítását követi. A Be és a Ki csak erre az átjátszóra vonatkozik.",
   "repeater_clockSyncAfterLogin": "Óra szinkronizálás bejelentkezés után",
+  "@repeater_clockSyncAfterLogin": {
+    "description": "Repeater setting: auto sync device clock after successful login"
+  },
   "repeater_guestTools": "Vendégeszközök",
   "room_guest": "Szobaszerver információ",
   "chat_sendMessage": "Üzenet küldése",
@@ -2565,6 +2510,8 @@
   "chat_score": "Score",
   "settings_multiAck": "Multi-ACK",
   "map_sharedAt": "Megosztva",
+  "losSelectedObstructionTitle": "Kiválasztott akadály",
+  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
   "@losBlockedSpotChip": {
     "placeholders": {
       "distance": {
@@ -2581,6 +2528,9 @@
       }
     }
   },
+  "losBlockedSpotsHint": "Koppintson egy blokkolt helyre, hogy kijelölje azt a térképen.",
+  "losBlockedSpotsTitle": "Blokkolt helyek",
+  "losSelectedObstructionDetails": "Letiltja: {obstruction} {heightUnit}, {distanceFromA} A-tól és {distanceFromB} B-től ({distanceUnit}).",
   "@losSelectedObstructionDetails": {
     "placeholders": {
       "obstruction": {
@@ -2600,54 +2550,11 @@
       }
     }
   },
-  "losSelectedObstructionTitle": "Kiválasztott akadály",
-  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
-  "losBlockedSpotsHint": "Koppintson egy blokkolt helyre, hogy kijelölje azt a térképen.",
-  "losBlockedSpotsTitle": "Blokkolt helyek",
-  "losSelectedObstructionDetails": "Letiltja: {obstruction} {heightUnit}, {distanceFromA} A-tól és {distanceFromB} B-től ({distanceUnit}).",
   "chat_markAsUnread": "Megjelölés olvasatlanként",
   "chat_newMessages": "Új üzenetek",
   "settings_companionDebugLog": "Companion hibaelhárítási napló",
   "settings_companionDebugLogSubtitle": "BLE/TCP/USB parancsok, válaszok és nyers adatok",
   "repeater_chanUtil": "Csatornahasználat",
-  "@routing_lastWorked": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "@routing_deliveryCounts": {
-    "placeholders": {
-      "successes": {
-        "type": "int"
-      },
-      "failures": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_hopCounter": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_invalidTokens": {
-    "placeholders": {
-      "tokens": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_communityShortId": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "messageStatus_delivered": "Szállítva",
   "common_undo": "Visszavonás",
   "messageStatus_sent": "Küldött",
@@ -2683,6 +2590,13 @@
   "routing_floodDelivery": "Flood szállítás",
   "pathEditor_title": "Építsd meg az útvonalat",
   "pathEditor_hopCounter": "{count} 64 ugrásból",
+  "@pathEditor_hopCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_noHops": "Még nincs ugrás. Koppintson az alábbi átjátszókra, ha sorrendben szeretné felvenni őket, vagy mentse ugrás nélkül a közvetlen küldéshez.",
   "pathEditor_addHops": "Sorrendben adjuk hozzá az ugrásokat",
   "pathEditor_searchRepeaters": "Ismétlő keresése",
@@ -2690,8 +2604,32 @@
   "pathEditor_hexLabel": "Hexadecimális előtagok",
   "pathEditor_hexHelper": "{count} hexadecimális karakter ugrásonként, vesszővel elválasztva",
   "pathEditor_invalidTokens": "Érvénytelen: {tokens}",
+  "@pathEditor_invalidTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "routing_lastWorked": "dolgozott {when}",
+  "@routing_lastWorked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "routing_deliveryCounts": "{successes} kézbesítve, {failures} sikertelen",
+  "@routing_deliveryCounts": {
+    "placeholders": {
+      "successes": {
+        "type": "int"
+      },
+      "failures": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_tooManyHops": "Maximum 64 ugrás",
   "pathEditor_usePath": "Használja ezt az utat",
   "pathEditor_removeHop": "Távolítsa el az ugrást",
@@ -2700,63 +2638,15 @@
   "map_zoomOut": "Kicsinyítés",
   "map_centerMap": "Középső térkép",
   "channels_communityShortId": "ID: {id}...",
+  "@channels_communityShortId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "pathTrace_legendGpsConfirmed": "GPS megerősítve",
   "pathTrace_legendInferred": "Kikövetkeztetett pozíció",
-  "@pathMap_hopOf": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_observedPaths": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_alternate": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_hopCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_gpsCount": {
-    "placeholders": {
-      "confirmed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_sharedNodeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_partialAnimation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "scanner_bluetoothWebUnsupported": "A Bluetooth nem érhető el ebben a böngészőben vagy ezen az eszközön. Csatlakozzon inkább USB-n keresztül.",
   "scanner_webNoAnswer": "Nincs válasz a rádiótól. Ellenőrizze, hogy be van-e kapcsolva, hatótávolságon belül van-e, és nincs-e más eszközhöz csatlakoztatva. Ha korábban párosítva volt ezzel az eszközzel, távolítsa el a rendszer Bluetooth-beállításaiból, majd próbálja újra.",
   "scanner_webPairingFailed": "A párosítás nem fejeződött be. Próbálja újra, és adja meg a rádió PIN-kódját, amikor a rendszer kéri.",
@@ -2783,14 +2673,59 @@
   "pathMap_animationOn": "Csomaganimáció megjelenítése",
   "pathMap_animationOff": "Csomaganimáció elrejtése",
   "pathMap_hopOf": "{current} ugrás / {total}",
+  "@pathMap_hopOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_observedPaths": "Megfigyelt útvonalak: {count}",
+  "@pathMap_observedPaths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_primary": "Elsődleges",
   "pathMap_alternate": "Alt {index}",
+  "@pathMap_alternate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_hopCount": "{count, plural, =1{1 ugrás} other{{count} ugrás}}",
+  "@pathMap_hopCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_legendShared": "Megosztott szegmens",
   "pathMap_legendEstimated": "Becsült szegmens",
   "pathMap_sharedNodeCount": "{count} elérési út használja",
+  "@pathMap_sharedNodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_partialAnimation": "{count, plural, =1{1 ugrásnak nincs helyadata — a megjelenített útvonal részleges} other{{count} ugrásnak nincs helyadata — a megjelenített útvonal részleges}}",
+  "@pathMap_partialAnimation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_showAllPaths": "Összes megjelenítése",
   "pathMap_hidePath": "Útvonal elrejtése",
   "pathMap_showPath": "Útvonal megjelenítése",
@@ -2800,130 +2735,13 @@
   "pathMap_followPacket": "Nézet zárolása a csomaghoz",
   "pathMap_unfollowPacket": "A nézet feloldása a csomagból",
   "pathMap_gpsCount": "{confirmed}/{total} GPS",
-  "@settings_deleteRegionConfirm": {
+  "@pathMap_gpsCount": {
     "placeholders": {
-      "region": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_regionSetTo": {
-    "placeholders": {
-      "region": {
-        "type": "String",
-        "example": "de-mitte"
-      }
-    }
-  },
-  "@chat_imagePickFailed": {
-    "description": "Shown when picking or reading a photo to send fails"
-  },
-  "@repeater_pubKeyPrefixHelper": {
-    "placeholders": {
-      "tries": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_packetsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_range": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_longSendBody": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sentConfirmation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_sendFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sendingProgress": {
-    "placeholders": {
-      "sent": {
+      "confirmed": {
         "type": "int"
       },
       "total": {
         "type": "int"
-      }
-    }
-  },
-  "@receivedImage_senderPrefix": {
-    "placeholders": {
-      "prefix": {
-        "type": "String"
-      }
-    }
-  },
-  "@receivedImage_incoming": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_incomplete": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_awaiting": {
-    "placeholders": {
-      "bytes": {
-        "type": "int"
-      },
-      "packets": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_secondsValue": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_minutesSecondsValue": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      },
-      "seconds": {
-        "type": "String"
       }
     }
   },
@@ -2939,6 +2757,13 @@
   "settings_regionDeleted": "Felült region",
   "settings_deleteRegion": "Felajánlatos Tér",
   "settings_deleteRegionConfirm": "Kell kiszámítsd a {region}ot a részekre?",
+  "@settings_deleteRegionConfirm": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "settings_infoFirmware": "Firmver",
   "repeater_pathHashModeOption0": "1 bájt",
   "repeater_pathHashModeOption1": "2 bájt",
@@ -2958,10 +2783,18 @@
   "appSettings_batteryFullReferenceClearTitle": "Teljes töltés referenciaértékének törlése",
   "appSettings_batteryFullReferenceClearConfirm": "Törli a referenciaértéket? Újat csak közvetlenül teljes feltöltés után lehet felvenni.",
   "channels_regionSetTo": "Régió: {region}",
+  "@channels_regionSetTo": {
+    "placeholders": {
+      "region": {
+        "type": "String",
+        "example": "de-mitte"
+      }
+    }
+  },
   "channels_regionNotSet": "Tájékoztetés: nem",
   "channels_regionSelect_Title": "Válassz egy regionot",
   "channels_clearRegion": "Kéres kör",
-  "chat_sendImageLora": "Kép küldése MeshCore-on keresztül",
+  "chat_sendImageLora": "Kis felbontású kép küldése rádión",
   "chat_sendImageIpfs": "Kép vagy fájl küldése IPFS-en",
   "chat_ipfsUploadFailed": "Az IPFS-feltöltés sikertelen: {error}",
   "@chat_ipfsUploadFailed": {
@@ -2971,21 +2804,24 @@
       }
     }
   },
-  "chat_ipfsUploadNotConfigured": "Először állíts be egy IPFS-feltöltési szolgáltatót az Alkalmazásbeállításokban.",
+  "chat_ipfsUploadNotConfigured": "Először állítson be egy IPFS-feltöltési szolgáltatót az Alkalmazásbeállításokban.",
   "chat_ipfsSelectedFileEmpty": "A kiválasztott fájl üres.",
-  "chat_ipfsEndpointInvalid": "Az IPFS-feltöltési végpontnak teljes http:// vagy https:// címnek kell lennie. Ellenőrizd az Alkalmazásbeállításokban.",
-  "chat_ipfsPinataTokenMissing": "A Pinatához API-kulcs vagy JWT szükséges. Add meg az Alkalmazásbeállításokban.",
-  "chat_ipfsFilebaseTokenMissing": "A Filebase-hez API-token szükséges. Add meg az Alkalmazásbeállításokban.",
-  "chat_ipfsKuboPathInvalid": "A Kubo feltöltési végpontnak /api/v0/add-ra kell végződnie. Ellenőrizd az Alkalmazásbeállításokban.",
-  "chat_ipfsLinkNoRoom": "Nincs elég hely a képhivatkozásnak. Rövidítsd az üzenetet, majd próbáld újra.",
+  "chat_ipfsEndpointInvalid": "Az IPFS-feltöltési végpontnak teljes http:// vagy https:// címnek kell lennie. Ellenőrizze az Alkalmazásbeállításokban.",
+  "chat_ipfsPinataTokenMissing": "A Pinatához API-kulcs vagy JWT szükséges. Adja meg az Alkalmazásbeállításokban.",
+  "chat_ipfsFilebaseTokenMissing": "A Filebase-hez API-token szükséges. Adja meg az Alkalmazásbeállításokban.",
+  "chat_ipfsKuboPathInvalid": "A Kubo feltöltési végpontnak /api/v0/add-ra kell végződnie. Ellenőrizze az Alkalmazásbeállításokban.",
+  "chat_ipfsLinkNoRoom": "Nincs elég hely a képhivatkozásnak. Rövidítse az üzenetet, majd próbálja újra.",
   "@chat_ipfsLinkNoRoom": {
     "description": "Shown before an IPFS upload when the link would push the draft over the message size limit"
   },
-  "chat_ipfsLinkOverLimit": "A képhivatkozás hozzáadva, de az üzenet túl hosszú lett. Küldés előtt rövidítsd.",
+  "chat_ipfsLinkOverLimit": "A képhivatkozás hozzáadva, de az üzenet túl hosszú lett. Küldés előtt rövidítse le.",
   "@chat_ipfsLinkOverLimit": {
     "description": "Shown after an IPFS upload when the link plus the draft no longer fits the message size limit"
   },
-  "chat_imagePickFailed": "Nem tudtam ezt a fenti fényre kapni",
+  "chat_imagePickFailed": "Ezt a képet nem sikerült megnyitni",
+  "@chat_imagePickFailed": {
+    "description": "Shown when picking or reading a photo to send fails"
+  },
   "chat_receivedGif": "GIF-ot kapott",
   "repeater_keySettings": "Azonosítókulcsok módosítása",
   "repeater_keySettingsSubtitle": "A nyilvános/privát kulcspár módosítása",
@@ -2997,65 +2833,174 @@
   "repeater_pubKeyHelper": "Ez a létrehozott privát kulcshoz tartozó nyilvános kulcs. Közvetlenül nem állítható be.",
   "repeater_pubKeyPrefix": "Kívánt előtag",
   "repeater_pubKeyPrefixHelper": "Olyan nyilvános kulcsot keres, amely ezekkel a hexadecimális számjegyekkel kezdődik. Várható próbálkozások száma: {tries}.",
-  "imageMessages_enableTitle": "Fenti hírüket biztosítani",
-  "imageMessages_enableSubtitle": "Fényokat a hálózatban küldd el. Egyértelmű fénymodell hozzáadásra kell.",
+  "@repeater_pubKeyPrefixHelper": {
+    "placeholders": {
+      "tries": {
+        "type": "int"
+      }
+    }
+  },
+  "imageMessages_enableTitle": "Képüzenetek engedélyezése",
+  "imageMessages_enableSubtitle": "Képek küldése a mesh hálózaton. A képmodellt egyszer le kell tölteni.",
   "imageMessages_modelSectionTitle": "Képmodell",
-  "imageMessages_downloadModel": "Hozzáladás",
-  "imageMessages_cancelDownload": "Színviselés",
-  "imageMessages_removeModel": "Kisnövezdés",
-  "imageMessages_modelReady": "Hozzá",
-  "imageMessages_modelNotPublished": "Érkeztetve nem — ez a építési módszert nem lehet lejobbítani.",
-  "imageMessages_downloadFailed": "Életmódelmát nem tudtam hozni.",
-  "imageMessages_autoProcessTitle": "Automatikusan kínaltatja fénybetek",
-  "imageMessages_autoProcessSubtitle": "Minden fenti image-t kiválasztsa meg, amikor érkezik. Minden más esetben 2 GB fényre kell szükséges; megoldja a rekonstruálisi a támogatásra egy klikkel.",
-  "imageSend_title": "Felhasználj az image",
-  "imageSend_cropNote": "512 × 512 órák számára megosztva · képszöget nem biztosítva",
+  "imageMessages_downloadModel": "Letöltés",
+  "imageMessages_cancelDownload": "Mégsem",
+  "imageMessages_removeModel": "Modell törlése",
+  "imageMessages_modelReady": "Kész",
+  "imageMessages_modelNotPublished": "Még nem jelent meg — ez a verzió nem tudja letölteni.",
+  "imageMessages_downloadFailed": "A képmodellt nem sikerült letölteni.",
+  "imageMessages_autoProcessTitle": "Képek automatikus feldolgozása",
+  "imageMessages_autoProcessSubtitle": "Minden kép helyreállítása, amint megérkezik. Ez alkalmanként egy másodpercig kb. 2 GB memóriát használ; hagyja kikapcsolva, ha inkább koppintással állítaná helyre.",
+  "imageSend_title": "Kép küldése",
+  "imageSend_cropNote": "Átméretezve 512 × 512-re · a képarány nem marad meg",
   "imageSend_originalSize": "Eredeti",
-  "imageSend_onAirSize": "Erőben",
-  "imageSend_quality": "Hosszú Képesség",
-  "imageSend_qualityStandard": "Standard",
-  "imageSend_qualityHigh": "High: Magas",
-  "imageSend_packetsLabel": "Paketek",
-  "imageSend_airtimeLabel": "Kiválasztás a fent",
-  "imageSend_sizeLabel": "Kártya",
+  "imageSend_onAirSize": "Elküldve",
+  "imageSend_quality": "Minőség",
+  "imageSend_qualityStandard": "Normál",
+  "imageSend_qualityHigh": "Magas",
+  "imageSend_packetsLabel": "Csomagok",
+  "imageSend_airtimeLabel": "Adásidő",
+  "imageSend_sizeLabel": "Adatméret",
   "imageSend_packetsCount": "{count} {count, plural, =1{csomag} other{csomag}}",
+  "@imageSend_packetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_range": "{min}–{max}",
+  "@imageSend_range": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_unknownValue": "—",
-  "imageSend_radioUnknownTitle": "Radiooldalok nem tudom",
-  "imageSend_radioUnknownBody": "Kizárdhoz kapcsolódd a rendszert, hogy a súly az az álló időt lehet elismerni.",
-  "imageSend_longSendTitle": "Uzun hírás",
-  "imageSend_longSendBody": "Ez megbízható a kanal {duration}-n.",
-  "imageSend_floodNote": "Flood útválasztás: a hatótávolságon belüli minden átjátszó minden csomagot újra sugároz, ezért a csatorna ennél tovább foglalt marad.",
-  "imageSend_parityTitle": "Korzolás paksa",
-  "imageSend_paritySubtitle": "Egy kibőbbes kapszula. Gruppos hírselek nem érkezik, ezért az empfangó nem kell elismerni a jel, ha egy egyes kapszula kaland, hogy nem teljesen érkezz.",
-  "imageSend_send": "Keresés",
-  "imageSend_cancel": "Színviselés",
-  "imageSend_encodeFailed": "Ez a fényet nem tudtam kódolni.",
-  "imageSend_codecDownloading": "Érdekesz az image model megstálása még van.",
-  "imageSend_codecUnavailable": "Felhasználó észintje nem kapható ezen a rendszert.",
-  "imageSend_codecDisabled": "Image hírletek belsőoldal elkalmáznak a konfigurációban.",
-  "imageSend_deviceUnsupported": "Ez a radio nem tudja verseni színekfájltakat. Habilítd a kompatibilis firmware 13 vagy újabb versionot kapcsált eszközet.",
-  "imageSend_directMessagesUnsupported": "Fényiak gyakorolják grupos adatban, ezért nem lehetek versenek egy hozzáfűzésre, csak egy kanalra.",
-  "imageSend_tooLarge": "A figyelmetes fentet nem kínálhat a körközlettel ismétálás elterjesztésére.",
-  "imageSend_sentConfirmation": "Kép elküldve {count} {count, plural, =1{csomagként} other{csomagként}}.",
-  "imageSend_sendFailed": "Fentami nem tűnik: {error}",
-  "imageSend_sendingProgress": "Felhasználó: Lehet a következőkét kifejezetet – {sent} paket {total}",
+  "imageSend_radioUnknownTitle": "A rádió beállításai ismeretlenek",
+  "imageSend_radioUnknownBody": "Csatlakozzon egy eszközhöz, hogy az adásidő kiszámítható legyen.",
+  "imageSend_longSendTitle": "Hosszú adás",
+  "imageSend_longSendBody": "Ez körülbelül ennyi ideig foglalja a csatornát: {duration}.",
+  "@imageSend_longSendBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSend_floodNote": "Elárasztásos útválasztás: a hatótávolságon belüli minden átjátszó minden csomagot újra elküld, ezért a csatorna ennél tovább foglalt marad.",
+  "imageSend_parityTitle": "Helyreállító csomag hozzáadása",
+  "imageSend_paritySubtitle": "Egy további csomag. A csoportos üzeneteket nem igazolják vissza, így ha egyetlen csomag elvész, a címzett akkor is helyre tudja állítani a képet.",
+  "imageSend_send": "Küldés",
+  "imageSend_cancel": "Mégsem",
+  "imageSend_encodeFailed": "Ezt a képet nem sikerült kódolni.",
+  "imageSend_codecDownloading": "A képmodell letöltése még folyamatban van.",
+  "imageSend_codecUnavailable": "Ezen az eszközön nem lehet képet küldeni.",
+  "imageSend_codecDisabled": "A képüzenetek ki vannak kapcsolva a beállításokban.",
+  "imageSend_deviceUnsupported": "Ez a rádió nem tud képcsomagokat küldeni. Csatlakoztasson 13-as vagy újabb companion firmware-t futtató eszközt.",
+  "imageSend_directMessagesUnsupported": "A képek csoportos adatként utaznak, ezért csak csatornára küldhetők — közvetlen üzenetben nem.",
+  "imageSend_tooLarge": "A kódolt kép több csomagból állna, mint amennyit a mesh formátum enged.",
+  "imageSend_sentConfirmation": "Kép elküldve {count} {count, plural, =1{csomagban} other{csomagban}}.",
+  "@imageSend_sentConfirmation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "imageSend_sendFailed": "A képet nem sikerült elküldeni: {error}",
+  "@imageSend_sendFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSend_sendingProgress": "Kép küldése — {sent}. csomag, összesen: {total}",
+  "@imageSend_sendingProgress": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_senderPrefix": "Csomópont {prefix}",
-  "receivedImage_incoming": "Kulcsfontosságú: Kiválasztja meg a {received} {total} paketot",
-  "receivedImage_queued": "Kódoláshoz küldőzve",
-  "receivedImage_tapToDecode": "Kódoláshoz klikd el",
-  "receivedImage_decoding": "Korlátozás… egy 1 perc után",
-  "receivedImage_incomplete": "Kérem, az {received} {total} paketet kapottak.",
-  "receivedImage_corrupt": "Fény nem tudtam megrealítani",
-  "receivedImage_decoderMissing": "Kezd az image — image decodálás nem kapható",
-  "receivedImage_evicted": "Fény nem tartalmazva",
-  "receivedImage_retry": "Kérem kell próbálni",
-  "receivedImage_decodeAgain": "Kodoldó",
-  "receivedImage_openSettings": "Jelzése",
-  "receivedImage_tapToProcess": "Klikd a feljelenítést",
+  "@receivedImage_senderPrefix": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "receivedImage_incoming": "{received}/{total} csomag",
+  "@receivedImage_incoming": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receivedImage_queued": "Dekódolásra vár",
+  "receivedImage_tapToDecode": "Koppintson a dekódoláshoz",
+  "receivedImage_decoding": "Helyreállítás… kb. 1 mp",
+  "receivedImage_incomplete": "Hiányos kép — {received}/{total} csomag érkezett meg",
+  "@receivedImage_incomplete": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receivedImage_corrupt": "A képet nem sikerült helyreállítani",
+  "receivedImage_decoderMissing": "Kép érkezett — a képdekódolás ki van kapcsolva",
+  "receivedImage_evicted": "A kép már nincs tárolva",
+  "receivedImage_retry": "Próbálja újra",
+  "receivedImage_decodeAgain": "Újradekódolás",
+  "receivedImage_openSettings": "Beállítás",
+  "receivedImage_tapToProcess": "Koppintson a feldolgozáshoz",
   "receivedImage_awaiting": "{bytes} bájt · {packets} {packets, plural, =1{csomag} other{csomag}}",
+  "@receivedImage_awaiting": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      },
+      "packets": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_secondsValue": "{seconds} mp",
+  "@imageSend_secondsValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_minutesSecondsValue": "{minutes} p {seconds} mp",
+  "@imageSend_minutesSecondsValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "channels_noFreeSlots": "Minden csatornahely foglalt",
   "chat_longMessageRetryNote": "158 bájt felett: legfeljebb {count} alkalommal küldve",
   "@chat_longMessageRetryNote": {
@@ -3252,8 +3197,7 @@
   "snrIndicator_unknownRepeaterHint": "Ez az átjátszó még nincs a névjegyeid között. A neve, helye és beállításai akkor jelennek meg, amikor a rádiód megkapja a hirdetését.",
   "radioStats_sectionSignal": "Jel",
   "radioStats_sectionAirtime": "Műsoridő",
-  "radioStats_sectionRepeaters": "Látott átjátszók",
-  "imageSend_lossyNote": "Tömörítve körülbelül {bytes} bájtra. A címzett modellje rekonstruálja, így a részletek eltérnek.",
+  "imageSend_lossyNote": "Tömörítve körülbelül {bytes} bájtra. A címzett modellje állítja helyre, így a részletek eltérnek majd.",
   "@imageSend_lossyNote": {
     "placeholders": {
       "bytes": {
@@ -3263,10 +3207,10 @@
   },
   "imageSend_viewOriginal": "Eredeti",
   "imageSend_viewReconstruction": "Amit a címzettek látnak",
-  "imageSend_reconstructionUnavailable": "Ezen az eszközön nem jeleníthető meg a rekonstrukció előnézete.",
-  "imageSend_modelNotDownloaded": "A képmodell még nincs letöltve. Töltse le a Beállításokban a képek küldéséhez.",
+  "imageSend_reconstructionUnavailable": "Ezen az eszközön nem lehet előre megnézni a helyreállított képet.",
+  "imageSend_modelNotDownloaded": "A képmodell még nincs letöltve. Képek küldéséhez töltse le a Beállításokban.",
   "receivedImage_save": "Kép mentése",
-  "receivedImage_shareCaption": "AI-jel rekonstruálva {bytes} bájtból; a finom részletek generáltak, nem továbbítottak.",
+  "receivedImage_shareCaption": "MI által helyreállítva {bytes} bájtból; a finom részleteket a modell hozta létre, nem lettek elküldve.",
   "@receivedImage_shareCaption": {
     "placeholders": {
       "bytes": {
@@ -3275,8 +3219,8 @@
     }
   },
   "receivedImage_packetInfo": "Csomag adatai",
-  "receivedImage_parityRecovered": "Egy csomag újra lett építve a helyreállító csomagból.",
-  "receivedImage_decodeTime": "{ms} ms alatt rekonstruálva",
+  "receivedImage_parityRecovered": "Egy csomag a helyreállító csomagból lett pótolva.",
+  "receivedImage_decodeTime": "Helyreállítva {ms} ms alatt",
   "@receivedImage_decodeTime": {
     "placeholders": {
       "ms": {
@@ -3831,7 +3775,6 @@
   "manualTrace_errorMixedWidths": "Minden hashnek azonos hosszúságúnak kell lennie",
   "manualTrace_errorUnsupportedWidth": "A hasheknek 1, 2 vagy 3 bájtosnak kell lenniük (2, 4 vagy 6 hexadecimális karakter)",
   "manualTrace_errorTooManyHops": "Az útvonal túl hosszú (legfeljebb {max} bájt)",
-  "manualTrace_errorTraceTooLong": "Túl sok ugrás egyetlen nyomkövetési kéréshez. Távolíts el néhány ugrást, vagy válaszd a „Megadott sorrendben” lehetőséget.",
   "@manualTrace_errorTooManyHops": {
     "placeholders": {
       "max": {
@@ -3839,6 +3782,7 @@
       }
     }
   },
+  "manualTrace_errorTraceTooLong": "Túl sok ugrás egyetlen nyomkövetési kéréshez. Távolíts el néhány ugrást, vagy válaszd a „Megadott sorrendben” lehetőséget.",
   "chatSearch_jumpFailed": "Ez az üzenet nem található a csevegésben",
   "chat_clearSelection": "Kijelölés törlése",
   "chat_deleteSelectedConfirm": "{count, plural, one{Törli az 1 üzenetet erről az eszközről?} other{Törli a(z) {count} üzenetet erről az eszközről?}}",
@@ -3942,7 +3886,7 @@
   "backupRestore_confirmRestoreTitle": "Visszaállítja a kijelölt elemeket?",
   "backupRestore_confirmRestoreMessage": "A kijelölt elemek lecserélik a jelenlegieket az alkalmazásban és a rádión. Ezt nem lehet visszavonni.",
   "appSettings_languagePtPt": "Português (Portugal)",
-  "receivedImage_syntheticBadge": "MI által rekonstruálva",
+  "receivedImage_syntheticBadge": "MI-rekonstrukció",
   "appBar_offlineSubtitle": "Offline · {name}",
   "appBar_offline": "Offline",
   "appBar_reconnecting": "Újracsatlakozás…",
@@ -4114,11 +4058,11 @@
   "settings_exportBookmarksSubtitle": "A könyvjelzős üzenetek megosztása vagy mentése Markdown fájlként.",
   "settings_exportBookmarksSuccess": "Könyvjelzők exportálva.",
   "settings_exportBookmarksNoBookmarks": "Nincs exportálható könyvjelző.",
-  "receivedImage_packetEchoes": "{number}. csomag: {count, plural, =0{egy átjátszó sem hallotta} =1{egyszer ismételték} other{{count}-szor ismételték}}",
-  "receivedImage_recoveryPacketEchoes": "Helyreállító csomag: {count, plural, =0{egy átjátszó sem hallotta} =1{egyszer ismételték} other{{count}-szor ismételték}}",
+  "receivedImage_packetEchoes": "{number}. csomag: {count, plural, =0{egy átjátszó sem hallotta} =1{egyszer ismételték meg} other{{count}-szor ismételték meg}}",
+  "receivedImage_recoveryPacketEchoes": "Helyreállító csomag: {count, plural, =0{egy átjátszó sem hallotta} =1{egyszer ismételték meg} other{{count}-szor ismételték meg}}",
   "imageSend_preparingPreview": "Előnézet előkészítése…",
   "imageSend_tryAnother": "Másik változat kipróbálása",
-  "imageSend_versionsHint": "Minden változat kissé másként van rekonstruálva. Válassza azt, amelyik leginkább hasonlít a fényképére.",
+  "imageSend_versionsHint": "Minden változat kissé másként áll helyre. Válassza azt, amelyik leginkább hasonlít a fényképére.",
   "imageSend_versionLabel": "{number}. változat",
   "imageSend_versionPackets": "{count, plural, =1{1 csomag} other{{count} csomag}}",
   "chatCompression_title": "Tömörítés",
@@ -4349,8 +4293,8 @@
   "mcoimg_encodingSummary": "{version} · {transport}\n{bytes} / {budget} bájt · 1 csomag",
   "mcoimg_encodingSummaryDoesNotFit": "{version} · {transport}\n{bytes} / {budget} bájt · 1 csomag · NEM FÉR EL",
   "mcoimg_useInEditor": "Használat a szerkesztőben",
-  "mcoimg_transportChannelData": "Csatorna adat",
-  "mcoimg_transportChannelText": "Csatorna szöveg",
+  "mcoimg_transportChannelData": "Csatornaadat",
+  "mcoimg_transportChannelText": "Csatornaszöveg",
   "mcoimg_transportDirectMessage": "Közvetlen üzenet",
   "mcoimg_sendTitle": "MCOimg küldése",
   "mcoimg_formatLabel": "MCOimg {version}",
@@ -4377,11 +4321,11 @@
   "mcoimg_toolLine": "Vonal",
   "mcoimg_toolRectangle": "Téglalap",
   "mcoimg_toolEllipse": "Ellipszis",
-  "mcoimg_redo": "Mégis",
+  "mcoimg_redo": "Újra",
   "mcoimg_bytesOver": "{bytes} bájttal túl nagy",
   "mcoimg_airtimeOnePacket": "Becsült adásidő (1 csomag, ez a rádió)",
   "mcoimg_encoding": "Kódolás…",
-  "mcoimg_compressingFurther": "Kisebb kódolást keres. Már most elküldheti.",
+  "mcoimg_compressingFurther": "Kisebb kódolás keresése folyik. Már most elküldheti.",
   "mcoimg_senderNameUnknown": "A küldés akkor érhető el, ha a rádió neve ismert.",
   "mcoimg_radioDisconnected": "A kép küldéséhez csatlakoztasson egy rádiót.",
   "mcoimg_previewFailed": "Ez a kódolás visszafejtve nem egyezett, ezért nem küldhető el.",
@@ -4536,6 +4480,154 @@
   "chess_moveConfirmTitle": "Meglépi ezt a lépést?",
   "chess_moveConfirmBody": "Biztosan ezt szeretnéd lépni: {move}?",
   "chess_moveConfirmPlay": "Lépés",
+  "telemetryProfile_title": "Telemetria-címkék",
+  "telemetryProfile_activeLabel": "Címkék: {name}",
+  "telemetryProfile_firmware": "Firmware: {version}",
+  "telemetryProfile_firmwareUnknown": "A firmware még nincs beolvasva. Rendszergazdai bejelentkezés után olvassa be.",
+  "telemetryProfile_automatic": "Automatikus",
+  "telemetryProfile_automaticMatched": "Ehhez a firmware-hez illik: {name}",
+  "telemetryProfile_automaticNoMatch": "Egy profil sem illik ehhez a firmware-hez",
+  "telemetryProfile_none": "Nincs",
+  "telemetryProfile_noneSubtitle": "Egyszerű csatornacímkék",
+  "telemetryProfile_empty": "Még nincs címkeprofil: nyisson meg fájlt vagy illesszen be JSON-t",
+  "telemetryProfile_importFile": "Fájl megnyitása",
+  "telemetryProfile_importFailed": "Az importálás nem sikerült: {error}",
+  "telemetryProfile_exportFile": "Fájl mentése",
+  "telemetryProfile_saved": "Mentve: {file}",
+  "telemetryProfile_saveFailed": "A mentés nem sikerült: {error}",
+  "telemetryProfile_import": "JSON beillesztése",
+  "telemetryProfile_importHint": "Illesszen be egy telemetria-címkeprofilt (JSON)",
+  "telemetryProfile_imported": "Importálva: {name}",
+  "telemetryProfile_export": "JSON másolása",
+  "telemetryProfile_exported": "{name} JSON-ként másolva",
+  "telemetryProfile_importedTag": "Importált",
+  "telemetryProfile_remove": "Importált profil eltávolítása",
+  "telemetry_powerReportedDiffers": "{power} (az érzékelő ezt küldte: {reported} W)",
+  "messageFilter_futureTimestamps": "Jövőbeli üzenetidők",
+  "messageFilter_futureTimestampsSubtitle": "Több mint 5 perccel előre időzítve küldték. Azokat is elrejti, akiknek rosszul jár a rádió órája.",
+  "messageFilter_reasonFutureTimestamp": "Kiszűrve: jövőbeli idővel küldték",
+  "repeater_regionsChildOf": "{parent} alrégiója",
+  "repeater_regionsHasChildren": "alrégiói vannak. Előbb távolítsa el azokat",
+  "repeater_regionsParent": "Szülőrégió",
+  "repeater_regionsParentHelper": "Nem kötelező. Az új régiót egy meglévő alá helyezi",
+  "repeaterInfo_basedOn": "Alapja: MeshCore {version}",
+  "repeaterInfo_buildId": "Build: {id}",
+  "companionCli_title": "Companion CLI",
+  "companionCli_noReply": "Nem érkezett válasz.",
+  "companionCli_requiresFirmware": "v1.18+ firmware szükséges (ver code 14+)",
+  "settings_companionCliSubtitle": "Parancsok futtatása ezen a companion rádión",
+  "settings_contactsAndPrivacy": "Kapcsolatok és adatvédelem",
+  "appSettings_chatTextSize": "Csevegés szövegmérete: {percent}%",
+  "appSettings_chatTextSizeSubtitle": "A csevegésben két ujjal is nagyíthat",
+  "appSettings_chatTextSizeSample": "Így fognak kinézni az üzenetei.",
+  "appSettings_chatTextSizeReset": "Alapméret visszaállítása",
+  "chat_messagePrivately": "Privát üzenet",
+  "chat_senderNotHeard": "{name} hirdetése még nem érkezett meg, ezért nem küldhet neki privát üzenetet.",
+  "chat_addSenderTitle": "Hozzáadja a kapcsolatokhoz?",
+  "chat_addSenderToMessage": "{name} nincs a kapcsolatai között. Hozzáadja, hogy privát üzenetet küldhessen?",
+  "chat_pickSenderTitle": "Melyik {name}?",
+  "chat_pickSenderSubtitle": "Több csomópont is ezt a nevet használja",
+  "chat_contactsFullTitle": "Kapcsolatok megteltek ({count}/{max})",
+  "chat_contactsFullSubtitle": "Válasszon kapcsolatot, amelyet erre cserél: {name}",
+  "chat_contactsFullNoRoom": "A kapcsolatlista tele van, és mind kedvenc. Előbb távolítson el egyet.",
+  "chat_leastRecentlyActive": "legrégebben aktív",
+  "chat_replaceContactTitle": "Lecseréli a kapcsolatot?",
+  "chat_replaceContactMessage": "Eltávolítja {oldName} kapcsolatot a rádióról, és hozzáadja ezt: {newName}? A(z) {oldName} csevegési előzményei megmaradnak.",
+  "chat_replaceContactConfirm": "Csere",
+  "shareChannel_title": "Csatorna megosztása",
+  "shareChannel_scanHint": "Olvassa be a kódot a csatornához való csatlakozáshoz",
+  "shareChannel_warning": "A kód birtokában bárki olvashat és írhat ebben a csatornában. Csak megbízható emberekkel ossza meg.",
+  "shareChannel_copyLink": "Link másolása",
+  "shareChannel_linkCopied": "Csatornalink másolva",
+  "shareChannel_shareFailed": "A csatornát nem sikerült megosztani",
+  "channelSender_options": "Lehetőségek: {name}",
+  "scanner_noRadiosTitle": "Nem található rádió",
+  "scanner_checkRadioOn": "Be van kapcsolva a rádió, és a közelben van?",
+  "scanner_checkNotInUse": "Nem csatlakozik már másik telefonhoz vagy alkalmazáshoz? Előbb ott válassza le.",
+  "scanner_checkBluetoothAllowed": "Be van kapcsolva a Bluetooth, és használhatja ez az alkalmazás?",
+  "scanner_scanFailedTitle": "A keresés nem sikerült",
+  "scanner_scanFailedMessage": "Kapcsolja ki, majd be a Bluetooth-t, aztán koppintson a Keresés gombra.",
+  "scanner_locationOffMessage": "Az Android ezen verziójának a Helyadatokra van szüksége a Bluetooth-eszközök megkereséséhez. Kapcsolja be a Helyadatokat, majd koppintson a Keresés gombra.",
+  "scanner_notAllowedTitle": "Az alkalmazás nem használhatja a Bluetooth-t",
+  "scanner_notAllowedMessage": "Nyissa meg az eszköz beállításait, engedélyezze a Bluetooth-t ennek az alkalmazásnak, majd koppintson újra a Keresés gombra.",
+  "scanner_notAllowedAndroidMessage": "Nyissa meg az Android beállításait, majd az Alkalmazások, ez az alkalmazás, Engedélyek menüt. Engedélyezze a Közeli eszközöket (Android 11 vagy régebbi esetén a Helyet), majd koppintson újra a Keresés gombra.",
+  "login_passwordRejected": "A jelszót nem fogadta el. Ellenőrizze, és próbálja újra.",
+  "login_noAnswer": "Nincs válasz. Lehet kikapcsolva, hatótávon kívül, vagy hibás a jelszó: hibás jelszóra gyakran nem jön válasz. Ellenőrizze a jelszót, vagy módosítsa itt az útválasztást, majd próbálja újra.",
+  "login_notSent": "A bejelentkezést nem sikerült elküldeni. Ellenőrizze, hogy a rádió még csatlakozik-e, majd próbálja újra.",
+  "login_usingSavedPassword": "Bejelentkezés a mentett jelszóval…",
+  "snrIndicator_about": "Ez az ikon mutatja, milyen jól hallja a rádiója a közeli átjátszókat. Több vonal erősebb jelet jelent.",
+  "snrIndicator_noneHeard": "A rádiója még nem hallott közvetlenül átjátszót. Amikor hall, itt megjelenik a jel, és rákoppintva láthatja a listát.",
+  "contacts_showOnMap": "Mutatás a térképen",
+  "contacts_myCode": "Saját kódom",
+  "nav_chats": "Csevegések",
+  "chats_search": "Keresés csevegésekben és üzenetekben",
+  "chats_filterPeople": "Emberek",
+  "chats_noUnread": "Nincs olvasatlan",
+  "chats_noPeople": "Még nincs üzenetváltás senkivel",
+  "chats_noPeopleHint": "Válasszon egy kapcsolatot, akinek írna. A beszélgetései ezután itt jelennek meg.",
+  "chats_empty": "Még nincs csevegés",
+  "chats_emptyHint": "Koppintson a + gombra, hogy írjon valakinek vagy csatornát adjon hozzá. A beszélgetései itt jelennek meg.",
+  "chats_new": "Új csevegés vagy csatorna",
+  "chats_messageContact": "Üzenet egy kapcsolatnak",
+  "chats_noContactsHint": "Előbb adjon hozzá egy kapcsolatot, utána írhat neki.",
+  "chats_manageChannels": "Csatornák kezelése",
+  "chats_pin": "Rögzítés felülre",
+  "chats_unpin": "Feloldás",
+  "chats_pinned": "Rögzítve",
+  "chats_markAllReadConfirm": "Minden csevegést és csatornát olvasottnak jelöl? Ez nem vonható vissza.",
+  "chats_previewFrom": "{name}: {message}",
+  "chats_messages": "Üzenetek",
+  "chats_nothingFound": "Nincs találat",
+  "chats_showAll": "Összes mutatása ({count})",
+  "chats_moreMatches": "A legújabb {count} üzenet látható. A szűkítéshez írjon be többet.",
+  "radioStats_dotHint": "A felső sávban lévő pont villog, amíg a rádió ad vagy vesz.",
+  "pathTrace_notAvailableHint": "Előfordulhat, hogy az útvonal egyik csomópontja hatótávon kívül van vagy ki van kapcsolva.",
+  "settingsSearch_hint": "Keresés a beállításokban",
+  "settingsSearch_noResults": "Nincs egyező beállítás",
+  "settingsSearch_wordsNodeName": "saját nevem, felhasználónév, becenév, átnevezés, név módosítása",
+  "settingsSearch_wordsRadio": "LoRa, frekvencia, hatótáv, előbeállítás, sáv",
+  "settingsSearch_wordsTxPower": "adóteljesítmény, jelerősség, hatótáv, adó",
+  "settingsSearch_wordsLocation": "pozíció, GPS, koordináták, hol vagyok, helyzet",
+  "settingsSearch_wordsShareLocation": "helyzet megosztása, helyzet elrejtése, pozíció, követés, hol vagyok",
+  "settingsSearch_wordsTelemetry": "szenzorok, érzékelők, hőmérséklet, akkumulátor, mérések",
+  "settingsSearch_wordsAutoAdd": "emberek hozzáadása, új névjegyek, ismerősök mentése, automatikus elfogadás",
+  "settingsSearch_wordsTheme": "sötét mód, éjszakai mód, világos mód, megjelenés, kinézet",
+  "settingsSearch_wordsColorTheme": "színek, szín, stílus, háttér",
+  "settingsSearch_wordsTextSize": "betűméret, nagyobb szöveg, nagy betűk, nagyítás, zoom",
+  "settingsSearch_wordsLanguage": "nyelv váltása, magyar, angol, átállítás",
+  "settingsSearch_wordsNotifications": "riasztások, figyelmeztetések, hangok, hang, némítás, csend",
+  "settingsSearch_wordsImages": "képek, kép, fotók, fénykép, kamera",
+  "settingsSearch_wordsBattery": "akku százalék, rossz töltöttségi szint, töltés, töltöttség, elem",
+  "settingsSearch_wordsUnits": "kilométer, mérföld, távolság, méter, láb",
+  "settingsSearch_wordsOfflineMap": "térkép letöltése, térkép mentése, nincs internet, internet nélkül",
+  "settingsSearch_wordsMapType": "műhold, műholdas, térképstílus, térkép típusa, domborzati, turistatérkép",
+  "settingsSearch_wordsFilter": "spam, tiltás, üzenetek elrejtése, kéretlen, szemét, tiltott szavak",
+  "settingsSearch_wordsTranslation": "lefordítás, fordító, idegen nyelv, üzenetek fordítása",
+  "settingsSearch_wordsBackup": "adatok mentése, átvitel, új telefon, importálás, exportálás, biztonsági másolat",
+  "settingsSearch_wordsReboot": "újraindítás, alaphelyzet, lefagyott, nem válaszol, akadozik",
+  "settingsSearch_wordsDelete": "eltávolítás, törlés, kiürítés, takarítás, nullázás",
+  "settingsSearch_wordsClock": "óra, rossz idő, dátum, pontos idő, óra beállítása",
+  "settingsSearch_wordsLogs": "hiba jelentése, hibaelhárítás, diagnosztika, hibák, probléma",
+  "settingsSearch_wordsAbout": "alkalmazás verziója, licencek, súgó, segítség, névjegy",
+  "radioStats_noRepeaters": "Egy sem az elmúlt 30 percben",
+  "radioStats_packetCount": "{count, plural, =1{1 csomag} other{{count} csomag}}",
+  "repeatersHeard_title": "Hallott átjátszók",
+  "repeatersHeard_info": "A rádió által az elmúlt 30 percben hallott átjátszók (hirdetések, flood csomagok és keresési válaszok)",
+  "repeatersHeard_listTitle": "Átjátszók ({count})",
+  "repeatersHeard_sortButton": "Rendezés: {order}",
+  "repeatersHeard_countOfTotal": "{count} / {total}",
+  "repeatersHeard_countOfTotalLabel": "{total, plural, =1{1 csomagból {count}} other{{total} csomagból {count}}}",
+  "repeatersHeard_twoNames": "{first} vagy {second}",
+  "repeatersHeard_moreNames": "{count, plural, other{{first} vagy még {count}}}",
+  "repeatersHeard_chooserTitle": "Melyik?",
+  "repeatersHeard_chooserInfo": "Ezeknek a névjegyeknek közös az azonosítója ({id}), így az alkalmazás nem tudja, melyiket hallotta a rádió",
+  "repeatersHeard_identifyTitle": "Átjátszók azonosítása",
+  "repeatersHeard_identifyDescription": "Felkéri a hatótávon belüli átjátszókat, hogy azonosítsák magukat, így a csendesek is listázódnak, és a közös azonosítók nevet kaphatnak",
+  "repeatersHeard_identifySend": "Kérés küldése",
+  "repeatersHeard_identifySent": "Kérés elküldve. A válaszok néhány másodperc múlva érkezhetnek.",
+  "repeatersHeard_sortPackets": "Csomagok",
+  "repeatersHeard_sortLastHeard": "Utoljára hallva",
+  "repeatersHeard_shareBelow": "<{percent}",
   "packetsHeard_title": "Hallott csomagok",
   "packetsHeard_description": "Legújabb elöl. Az alkalmazás az utolsó {count} csomagot őrzi meg",
   "packetsHeard_empty": "A rádió által hallott csomagok itt jelennek meg",
@@ -4618,7 +4710,6 @@
   "packetsHeard_allRegions": "minden régió",
   "packetsHeard_signal": "Jel",
   "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
-  "packetsHeard_noiseFloor": "zajszint {dbm}dBm",
   "packetsHeard_firstHeard": "Először hallva",
   "packetsHeard_sentAt": "Küldés ideje",
   "packetsHeard_compression": "Tömörítés",
@@ -4647,5 +4738,43 @@
   "packetsHeard_valueCopied": "{name} másolva",
   "packetsHeard_bytesCopied": "Csomag bájtjai másolva",
   "packetsHeard_openContact": "Névjegy megnyitása",
-  "packetsHeard_viewPath": "Útvonal megtekintése"
+  "packetsHeard_viewPath": "Útvonal megtekintése",
+  "radioStats_settingsSummary": "Jel, csomagok, átjátszók és adásidő",
+  "radioStats_noReply": "Még nincs válasz a rádiótól. A Rádió statisztikához v1.11-es vagy újabb companion firmware szükséges",
+  "radioStats_signalDescription": "Zajszint és a rádió által hallott csomagok, {span}",
+  "radioStats_signalChart": "Zajszint és csomag-RSSI, {span}",
+  "radioStats_noiseRange": "Zajszint {min} és {max} dBm között",
+  "radioStats_rssiRange": "Csomag-RSSI {min} és {max} dBm között",
+  "radioStats_legendNoise": "Zajszint",
+  "radioStats_legendPackets": "Csomag-RSSI",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "most",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "csomag percenként",
+  "radioStats_axisSecondsPerMinute": "adásban töltött másodperc percenként",
+  "radioStats_sectionPackets": "Legutóbbi csomagok",
+  "radioStats_packetsDescription": "A rádió által hallott csomagok, {span}",
+  "radioStats_lastPacket": "Utolsó csomag",
+  "radioStats_secondsAgo": "{seconds} mp-e",
+  "radioStats_heard": "Hallott",
+  "radioStats_perMinutes": "/ {minutes}\u00a0perc",
+  "radioStats_packetsChart": "Percenként hallott csomagok, {span}",
+  "radioStats_mostInMinute": "Legtöbb egy perc alatt: {count}",
+  "radioStats_noRepeatersIn": "Egy sem az elmúlt {minutes}\u00a0percben",
+  "radioStats_repeatersDescription": "A rádió által hallott átjátszók, {span}",
+  "radioStats_moreRepeaters": "+{count} további",
+  "radioStats_timeOnAir": "Adásidő",
+  "radioStats_averageOver": "{minutes}\u00a0perces átlag",
+  "radioStats_averageSinceStart": "átlag, indulás óta",
+  "radioStats_airtimeDescription": "A rádió adással és vétellel töltött ideje, {span}",
+  "radioStats_sectionSinceStart": "Adásidő indulás óta",
+  "radioStats_sinceStartDescription": "Összesítés a rádió indulása óta ({duration} ezelőtt)",
+  "radioStats_lastMinutes": "utolsó {minutes}\u00a0perc",
+  "radioStats_lastSeconds": "utolsó {seconds}\u00a0mp",
+  "radioStats_accuracyNote": "Az adatok akkor a legrészletesebbek, ha ez az ablak nyitva van (1 mp-enként olvas, háttérben 30 mp-enként)",
+  "radioStats_airtimeChart": "Percenként adásban töltött másodpercek, {span}",
+  "radioStats_airtimeTotals": "Adás {tx} s, vétel {rx} s",
+  "radioStats_sectionRepeaters": "Látott átjátszók",
+  "packetsHeard_noiseFloor": "zajszint {dbm}dBm"
 }

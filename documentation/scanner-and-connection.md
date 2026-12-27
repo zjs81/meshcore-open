@@ -2,7 +2,7 @@
 
 ## Connect a Radio
 
-**Connect a radio** is the app's home screen until a radio has connected once. After that the app opens on Channels with the last radio's saved data ([offline mode](offline-mode.md)).
+**Connect a radio** is the app's home screen until a radio has connected once. After that the app opens on Chats with the last radio's saved data ([offline mode](offline-mode.md)).
 
 ### How to Access
 
@@ -30,7 +30,7 @@
 
 **Bluetooth-Off Warning Banner** (conditional): Appears when the Bluetooth adapter is off (never on web, where the browser does not report it), showing a `bluetooth_disabled` icon, a warning message, and on Android, an "Enable Bluetooth" button.
 
-**Device List**: When no devices are found, shows a large Bluetooth icon with a prompt: "Searching for MeshCore devices..." while scanning, or "Tap Scan to find MeshCore devices" when idle. When devices are found, shows a scrollable list of `DeviceTile` rows.
+**Device List**: When no devices are found, shows a large Bluetooth icon with a prompt: "Searching for MeshCore devices..." while scanning, or "Tap Scan to find MeshCore devices" when no scan has run or you stopped it. A scan that finishes without a radio shows "No radios found" and what to check: the radio is on and close, it is not connected to another phone or app, and Bluetooth is on and allowed. A scan that fails says so, and names the missing Bluetooth permission, or Location being off on Android 11 and older, when that is the cause. Scan stays available. When devices are found, shows a scrollable list of `DeviceTile` rows.
 
 **Scan Button** (bottom right): Toggles BLE scanning on/off; shows a stop icon when scanning. **Disabled** (greyed out, not tappable) when Bluetooth is off. Leaving the tab stops a scan, so the other tabs can connect straight away. On web, Scan opens the browser's chooser instead (see [Bluetooth on web](#bluetooth-on-web)).
 
@@ -69,7 +69,7 @@ Tap a device row:
 3. Requests MTU 185 bytes for optimal throughput (not on web and Linux)
 4. Discovers BLE services and locates the Nordic UART Service
 5. Subscribes to TX notifications for receiving data
-6. On success, automatically navigates to the Channels screen
+6. On success, automatically navigates to the Chats screen
 7. On failure, shows a red error snackbar
 
 ### Web Browsers
@@ -115,7 +115,7 @@ Web Bluetooth works in Chrome on Windows, macOS, ChromeOS and Android and in Edg
 - On web: the list of allowed ports is read again every 2 seconds, as on desktop, so there is no **Refresh**. A radio the browser no longer lists is picked again with **Choose serial port**
 - On Android: tap **Refresh** to look for ports again
 - Tap a port row to connect
-- On successful connection, navigates to Channels screen
+- On successful connection, navigates to the Chats screen
 - On connection failure, the port list automatically refreshes
 - Platform-specific error messages for common USB failures (permission denied, device missing, device detached, device busy, driver missing, port invalid, timeout, and more)
 - On web, closing the browser's port picker shows nothing. A port the browser cannot open (for example one another tab is using) shows "Failed to open the selected USB device"; a request the browser blocks, such as in a page embedded without serial access, shows "USB permission was denied". If the browser blocks serial ports for the site, the picker does not open and nothing is shown
@@ -140,7 +140,7 @@ Web Bluetooth works in Chrome on Windows, macOS, ChromeOS and Android and in Edg
   - Port must be a number between 1 and 65535
   - Validation errors are shown under the fields
 - The Connect button shows a spinner and "Connecting..." label while in progress
-- On success, navigates to Channels screen and saves the endpoint and port to settings
+- On success, navigates to the Chats screen and saves the endpoint and port to settings
 - On connection, the status chip shows the active TCP endpoint (e.g., "Connected to 192.168.1.1:5000")
 - Error messages for timeout, unsupported platform, and connection failures
 
