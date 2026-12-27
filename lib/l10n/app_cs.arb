@@ -5092,6 +5092,7 @@
   "scanner_checkBluetoothAllowed": "Je Bluetooth zapnutý a smí ho tato aplikace používat?",
   "scanner_scanFailedTitle": "Skenování se nezdařilo",
   "scanner_scanFailedMessage": "Vypněte a znovu zapněte Bluetooth a potom klepněte na Skenovat.",
+  "scanner_locationOffMessage": "Tato verze Androidu potřebuje k vyhledávání zařízení Bluetooth Polohu. Zapněte Polohu a potom klepněte na Skenovat.",
   "scanner_notAllowedTitle": "Aplikace nemá povolení používat Bluetooth",
   "scanner_notAllowedMessage": "Otevřete nastavení zařízení, povolte této aplikaci Bluetooth a znovu klepněte na Skenovat.",
   "scanner_notAllowedAndroidMessage": "Otevřete nastavení Androidu, pak Aplikace, tuto aplikaci a Oprávnění. Povolte Zařízení v okolí (v Androidu 11 a starším povolte Poloha) a znovu klepněte na Skenovat.",

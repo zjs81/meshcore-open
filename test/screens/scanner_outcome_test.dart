@@ -135,6 +135,15 @@ void main() {
     expect(find.text(_l10n.scanner_scan), findsOneWidget);
   });
 
+  testWidgets('Location being off is named', (tester) async {
+    _fake.startError = Exception(
+      'Location services are required for Bluetooth scan',
+    );
+    await _openAndScan(tester);
+    expect(find.text(_l10n.scanner_locationOffMessage), findsOneWidget);
+    expect(find.text(_l10n.scanner_scanFailedMessage), findsNothing);
+  });
+
   testWidgets('a scan the system ends with an error is a failed scan', (
     tester,
   ) async {

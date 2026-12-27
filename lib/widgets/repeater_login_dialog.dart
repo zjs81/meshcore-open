@@ -48,8 +48,10 @@ class _RepeaterLoginDialogState extends State<RepeaterLoginDialog> {
   int _loginRun = 0;
   Completer<bool?>? _pendingReply;
 
-  int get _maxAttempts =>
-      context.read<AppSettingsService>().settings.loginAttempts;
+  // The user did not ask for the automatic login, so it is sent only once.
+  int get _maxAttempts => _isAutoLogin
+      ? 1
+      : context.read<AppSettingsService>().settings.loginAttempts;
 
   @override
   void initState() {

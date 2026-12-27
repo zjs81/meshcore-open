@@ -5963,6 +5963,7 @@
   "scanner_checkBluetoothAllowed": "Is Bluetooth on, and is this app allowed to use it?",
   "scanner_scanFailedTitle": "The scan didn't work",
   "scanner_scanFailedMessage": "Turn Bluetooth off and on again, then tap Scan.",
+  "scanner_locationOffMessage": "This version of Android needs Location to find Bluetooth devices. Turn on Location, then tap Scan.",
   "scanner_notAllowedTitle": "This app isn't allowed to use Bluetooth",
   "scanner_notAllowedMessage": "Open your device's settings, allow Bluetooth for this app, then tap Scan again.",
   "scanner_notAllowedAndroidMessage": "Open Android settings, then Apps, then this app, then Permissions. Allow Nearby devices (on Android 11 or older, allow Location), then tap Scan again.",

@@ -2750,6 +2750,7 @@
   "scanner_checkBluetoothAllowed": "O Bluetooth está ligado e esta app tem permissão para o usar?",
   "scanner_scanFailedTitle": "A procura não funcionou",
   "scanner_scanFailedMessage": "Desligue e volte a ligar o Bluetooth e depois toque em Procurar.",
+  "scanner_locationOffMessage": "Esta versão do Android precisa da Localização para encontrar dispositivos Bluetooth. Ative a Localização e depois toque em Procurar.",
   "scanner_notAllowedTitle": "Esta app não tem permissão para usar o Bluetooth",
   "scanner_notAllowedMessage": "Abra as definições do dispositivo, permita o Bluetooth para esta app e toque novamente em Procurar.",
   "scanner_notAllowedAndroidMessage": "Abra as definições do Android, depois Aplicações, depois esta app e Permissões. Permita Dispositivos próximos (no Android 11 ou anterior, permita Localização) e toque novamente em Procurar.",

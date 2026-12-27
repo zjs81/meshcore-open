@@ -10024,6 +10024,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Zet Bluetooth uit en weer aan en tik dan op Scannen.';
 
   @override
+  String get scanner_locationOffMessage =>
+      'Deze Android-versie heeft Locatie nodig om Bluetooth-apparaten te vinden. Zet Locatie aan en tik dan op Scannen.';
+
+  @override
   String get scanner_notAllowedTitle => 'Deze app mag Bluetooth niet gebruiken';
 
   @override

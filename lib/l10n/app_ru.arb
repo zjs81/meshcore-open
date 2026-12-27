@@ -3775,6 +3775,7 @@
   "scanner_checkBluetoothAllowed": "Bluetooth включён, и приложению разрешено его использовать?",
   "scanner_scanFailedTitle": "Поиск не удался",
   "scanner_scanFailedMessage": "Выключите и снова включите Bluetooth, затем нажмите «Сканировать».",
+  "scanner_locationOffMessage": "Этой версии Android для поиска устройств Bluetooth нужно местоположение. Включите «Местоположение», затем нажмите «Сканировать».",
   "scanner_notAllowedTitle": "Приложению не разрешён Bluetooth",
   "scanner_notAllowedMessage": "Откройте настройки устройства, разрешите этому приложению Bluetooth и снова нажмите «Сканировать».",
   "scanner_notAllowedAndroidMessage": "Откройте настройки Android, затем «Приложения», это приложение и «Разрешения». Разрешите «Устройства рядом» (на Android 11 и старше — «Местоположение») и снова нажмите «Сканировать».",

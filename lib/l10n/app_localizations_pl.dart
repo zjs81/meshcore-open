@@ -10136,6 +10136,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Wyłącz i włącz Bluetooth, a potem dotknij Przeskanuj.';
 
   @override
+  String get scanner_locationOffMessage =>
+      'Ta wersja Androida wymaga Lokalizacji do wyszukiwania urządzeń Bluetooth. Włącz Lokalizację, a potem dotknij Przeskanuj.';
+
+  @override
   String get scanner_notAllowedTitle =>
       'Ta aplikacja nie ma dostępu do Bluetooth';
 

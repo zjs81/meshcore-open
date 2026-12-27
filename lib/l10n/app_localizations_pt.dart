@@ -10045,6 +10045,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Desligue e ligue o Bluetooth e depois toque em Escanear.';
 
   @override
+  String get scanner_locationOffMessage =>
+      'Esta versão do Android precisa da Localização para encontrar dispositivos Bluetooth. Ative a Localização e toque em Escanear.';
+
+  @override
   String get scanner_notAllowedTitle =>
       'Este app não tem permissão para usar o Bluetooth';
 
@@ -20105,6 +20109,10 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get scanner_scanFailedMessage =>
       'Desligue e volte a ligar o Bluetooth e depois toque em Procurar.';
+
+  @override
+  String get scanner_locationOffMessage =>
+      'Esta versão do Android precisa da Localização para encontrar dispositivos Bluetooth. Ative a Localização e depois toque em Procurar.';
 
   @override
   String get scanner_notAllowedTitle =>
