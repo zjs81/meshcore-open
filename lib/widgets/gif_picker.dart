@@ -6,8 +6,9 @@ import '../l10n/l10n.dart';
 
 class GifPicker extends StatefulWidget {
   final Function(String gifId) onGifSelected;
+  final http.Client? httpClient;
 
-  const GifPicker({super.key, required this.onGifSelected});
+  const GifPicker({super.key, required this.onGifSelected, this.httpClient});
 
   @override
   State<GifPicker> createState() => _GifPickerState();
@@ -15,6 +16,9 @@ class GifPicker extends StatefulWidget {
 
 class _GifPickerState extends State<GifPicker> {
   final TextEditingController _searchController = TextEditingController();
+  late http.Client _httpClient;
+  late bool _ownsHttpClient;
+  int _requestGeneration = 0;
   List<Map<String, dynamic>> _gifs = [];
   bool _isLoading = false;
   String? _error;
@@ -26,29 +30,49 @@ class _GifPickerState extends State<GifPicker> {
   @override
   void initState() {
     super.initState();
+    _ownsHttpClient = widget.httpClient == null;
+    _httpClient = widget.httpClient ?? http.Client();
     _loadTrendingGifs();
+  }
+
+  @override
+  void didUpdateWidget(covariant GifPicker oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.httpClient != oldWidget.httpClient) {
+      if (_ownsHttpClient) {
+        _httpClient.close();
+      }
+      _ownsHttpClient = widget.httpClient == null;
+      _httpClient = widget.httpClient ?? http.Client();
+    }
   }
 
   @override
   void dispose() {
     _searchController.dispose();
+    if (_ownsHttpClient) {
+      _httpClient.close();
+    }
     super.dispose();
   }
 
   Future<void> _loadTrendingGifs() async {
+    final generation = ++_requestGeneration;
     setState(() {
       _isLoading = true;
       _error = null;
     });
 
     try {
-      final response = await http
+      final response = await _httpClient
           .get(
             Uri.parse(
               'https://api.giphy.com/v1/gifs/trending?api_key=$_giphyApiKey&limit=25&rating=g',
             ),
           )
           .timeout(const Duration(seconds: 10));
+
+      if (!mounted || generation != _requestGeneration) return;
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -57,14 +81,13 @@ class _GifPickerState extends State<GifPicker> {
           _isLoading = false;
         });
       } else {
-        if (!mounted) return;
         setState(() {
           _error = context.l10n.gifPicker_failedLoad;
           _isLoading = false;
         });
       }
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || generation != _requestGeneration) return;
       setState(() {
         _error = context.l10n.gifPicker_noInternet;
         _isLoading = false;
@@ -74,23 +97,26 @@ class _GifPickerState extends State<GifPicker> {
 
   Future<void> _searchGifs(String query) async {
     if (query.trim().isEmpty) {
-      _loadTrendingGifs();
+      await _loadTrendingGifs();
       return;
     }
 
+    final generation = ++_requestGeneration;
     setState(() {
       _isLoading = true;
       _error = null;
     });
 
     try {
-      final response = await http
+      final response = await _httpClient
           .get(
             Uri.parse(
               'https://api.giphy.com/v1/gifs/search?api_key=$_giphyApiKey&q=${Uri.encodeComponent(query)}&limit=25&rating=g',
             ),
           )
           .timeout(const Duration(seconds: 10));
+
+      if (!mounted || generation != _requestGeneration) return;
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -99,14 +125,13 @@ class _GifPickerState extends State<GifPicker> {
           _isLoading = false;
         });
       } else {
-        if (!mounted) return;
         setState(() {
           _error = context.l10n.gifPicker_failedSearch;
           _isLoading = false;
         });
       }
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || generation != _requestGeneration) return;
       setState(() {
         _error = context.l10n.gifPicker_noInternet;
         _isLoading = false;

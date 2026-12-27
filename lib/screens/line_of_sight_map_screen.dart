@@ -322,6 +322,7 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
           _RenamePointDialog(initialLabel: endpoint.label),
     );
 
+    if (!mounted) return;
     if (newLabel == null || newLabel.isEmpty) return;
     final index = _customEndpoints.indexWhere((e) => identical(e, endpoint));
     if (index < 0) return;

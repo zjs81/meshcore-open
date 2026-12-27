@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -381,9 +379,17 @@ class _CommunityQrScannerScreenState extends State<CommunityQrScannerScreen> {
     String data,
   ) async {
     bool addPublicChannel = true;
-    final completer = Completer<bool>();
+    var hasResponded = false;
 
-    await showMeshSheet<void>(
+    void closeSheet(BuildContext sheetContext, bool confirmed) {
+      if (hasResponded) return;
+      final route = ModalRoute.of(sheetContext);
+      if (route != null && !route.isCurrent) return;
+      hasResponded = true;
+      Navigator.pop(sheetContext, confirmed);
+    }
+
+    final confirmed = await showMeshSheet<bool>(
       context,
       builder: (sheetContext) => StatefulBuilder(
         builder: (sheetContext, setSheetState) {
@@ -455,20 +461,14 @@ class _CommunityQrScannerScreenState extends State<CommunityQrScannerScreen> {
                     children: [
                       Expanded(
                         child: OutlinedButton(
-                          onPressed: () {
-                            completer.complete(false);
-                            Navigator.pop(sheetContext);
-                          },
+                          onPressed: () => closeSheet(sheetContext, false),
                           child: Text(context.l10n.common_cancel),
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: FilledButton(
-                          onPressed: () {
-                            completer.complete(true);
-                            Navigator.pop(sheetContext);
-                          },
+                          onPressed: () => closeSheet(sheetContext, true),
                           child: Text(context.l10n.community_join),
                         ),
                       ),
@@ -482,14 +482,7 @@ class _CommunityQrScannerScreenState extends State<CommunityQrScannerScreen> {
       ),
     );
 
-    // If sheet was dismissed without a button press, treat as cancel
-    if (!completer.isCompleted) {
-      completer.complete(false);
-    }
-
-    final result = await completer.future;
-
-    if (result && context.mounted) {
+    if (confirmed == true && context.mounted) {
       return _joinCommunity(context, community, addPublicChannel);
     }
     // User cancelled: stay on the scanner and resume scanning, ignoring this
