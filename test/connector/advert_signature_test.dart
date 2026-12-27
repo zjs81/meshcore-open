@@ -95,6 +95,22 @@ void main() {
     test('rejects a short payload', () async {
       expect(await verifyAdvertSignature(Uint8List(99)), isFalse);
     });
+
+    // Copies with the real key and signature are each checked on their own.
+    test('a changed copy fails before and after the real advert', () async {
+      final advert = await _signedAdvert(6, type: advTypeChat, name: 'Ana');
+      Uint8List flipped(int at) => Uint8List.fromList(advert)..[at] ^= 0x01;
+      expect(await verifyAdvertSignature(flipped(advert.length - 1)), isFalse);
+      expect(await verifyAdvertSignature(advert), isTrue);
+      // Byte 32 is in the time, byte 100 is the flags.
+      for (final at in [32, 100]) {
+        expect(
+          await verifyAdvertSignature(flipped(at)),
+          isFalse,
+          reason: 'byte $at',
+        );
+      }
+    });
   });
 
   group('RX advert handling', () {
@@ -118,6 +134,21 @@ void main() {
       connector.handleFrameForTest(_rxFrame(advert));
       await _settle();
       expect(connector.discoveredContacts, isEmpty);
+    });
+
+    test('a renamed copy of a real advert is dropped', () async {
+      final connector = MeshCoreConnector();
+      final advert = await _signedAdvert(8, type: advTypeChat, name: 'Real');
+      connector.handleFrameForTest(_rxFrame(advert));
+      await _settle();
+      expect(connector.discoveredContacts.map((c) => c.name), ['Real']);
+      // Same key and signature, a later time and another name.
+      final forged = Uint8List.fromList(advert)
+        ..[32] += 1
+        ..setRange(advert.length - 4, advert.length, 'Fake'.codeUnits);
+      connector.handleFrameForTest(_rxFrame(forged));
+      await _settle();
+      expect(connector.discoveredContacts.map((c) => c.name), ['Real']);
     });
   });
 
