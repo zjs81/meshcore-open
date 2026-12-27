@@ -2519,6 +2519,17 @@ class AppLocalizationsBg extends AppLocalizations {
       'Часът на това съобщение е в бъдещето, така че часовникът на подателя може да е грешен. Показано е по реда на получаване.';
 
   @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets packets',
+      one: '1 packet',
+    );
+    return '$used / $max · $_temp0';
+  }
+
+  @override
   String chat_messageTooLong(int maxBytes) {
     return 'Съобщението е твърде дълго (макс $maxBytes байта).';
   }
@@ -3114,11 +3125,6 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String chat_unread(int count) {
     return 'Непрочетени: $count';
-  }
-
-  @override
-  String chat_parts(Object count) {
-    return '$count части';
   }
 
   @override

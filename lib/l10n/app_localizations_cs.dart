@@ -2505,6 +2505,17 @@ class AppLocalizationsCs extends AppLocalizations {
       'Čas této zprávy je v budoucnosti, takže hodiny odesílatele mohou být špatně. Zpráva je zobrazena v pořadí, v jakém dorazila.';
 
   @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets packets',
+      one: '1 packet',
+    );
+    return '$used / $max · $_temp0';
+  }
+
+  @override
   String chat_messageTooLong(int maxBytes) {
     return 'Zpráva je příliš dlouhá (max. $maxBytes bajtů).';
   }
@@ -3108,11 +3119,6 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String chat_unread(int count) {
     return 'Nepřečtené: $count';
-  }
-
-  @override
-  String chat_parts(Object count) {
-    return '$count parts';
   }
 
   @override

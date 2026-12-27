@@ -2357,6 +2357,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chat_futureTimestampWarning => '此消息的时间在未来，发送方的时钟可能有误。已按到达顺序显示。';
 
   @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets packets',
+      one: '1 packet',
+    );
+    return '$used / $max · $_temp0';
+  }
+
+  @override
   String chat_messageTooLong(int maxBytes) {
     return '消息过长（最多 $maxBytes 字节）';
   }
@@ -2914,11 +2925,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String chat_unread(int count) {
     return '未读：$count';
-  }
-
-  @override
-  String chat_parts(Object count) {
-    return '$count 个部分';
   }
 
   @override

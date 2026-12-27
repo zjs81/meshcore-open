@@ -2392,6 +2392,17 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 메시지의 시간이 미래입니다. 보낸 사람의 시계가 잘못되었을 수 있습니다. 도착한 순서대로 표시됩니다.';
 
   @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets packets',
+      one: '1 packet',
+    );
+    return '$used / $max · $_temp0';
+  }
+
+  @override
   String chat_messageTooLong(int maxBytes) {
     return '메시지가 너무 길어서 (최대 $maxBytes 바이트).';
   }
@@ -2961,11 +2972,6 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String chat_unread(int count) {
     return '읽지 않음: $count';
-  }
-
-  @override
-  String chat_parts(Object count) {
-    return '$count개 부품';
   }
 
   @override

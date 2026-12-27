@@ -118,16 +118,9 @@ class ChatComposer extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
   final int maxBytes;
+  final int? packetBytes;
   final int? softLimitBytes;
   final String? softLimitNote;
-
-  /// Whether typing is hard-stopped at [maxBytes]. False for DMs, which the
-  /// connector auto-splits into multi-part chunks on send.
-  final bool blockInput;
-
-  /// When set and the typed text exceeds this many bytes, the byte counter
-  /// reports how many parts the message will be split into.
-  final int? partLimitBytes;
   final String Function(String)? encoder;
   final VoidCallback onSend;
   final String sendTooltip;
@@ -160,10 +153,9 @@ class ChatComposer extends StatelessWidget {
     required this.sendTooltip,
     required this.actionsBuilder,
     required this.onAction,
+    this.packetBytes,
     this.softLimitBytes,
     this.softLimitNote,
-    this.blockInput = true,
-    this.partLimitBytes,
     this.encoder,
     this.header = const [],
     this.replyPreview,
@@ -367,8 +359,7 @@ class ChatComposer extends StatelessWidget {
     );
     return ByteCountedTextField(
       maxBytes: maxBytes,
-      blockInput: blockInput,
-      partLimitBytes: partLimitBytes,
+      packetBytes: packetBytes,
       softLimitBytes: softLimitBytes,
       softLimitNote: softLimitNote,
       controller: controller,

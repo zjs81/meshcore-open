@@ -4557,6 +4557,5 @@
   "channels_gameNoticesDefault": "Secondo l'impostazione dell'app",
   "chess_moveConfirmTitle": "Giocare questa mossa?",
   "chess_moveConfirmBody": "Vuoi davvero giocare {move}?",
-  "chess_moveConfirmPlay": "Gioca la mossa",
-  "chat_parts": "{count} parti"
+  "chess_moveConfirmPlay": "Gioca la mossa"
 }

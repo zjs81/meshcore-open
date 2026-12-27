@@ -2501,6 +2501,17 @@ class AppLocalizationsNl extends AppLocalizations {
       'De tijd van dit bericht ligt in de toekomst, dus de klok van de afzender klopt mogelijk niet. Het wordt getoond in de volgorde van ontvangst.';
 
   @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets packets',
+      one: '1 packet',
+    );
+    return '$used / $max · $_temp0';
+  }
+
+  @override
   String chat_messageTooLong(int maxBytes) {
     return 'Bericht is te lang (max $maxBytes bytes).';
   }
@@ -3093,11 +3104,6 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String chat_unread(int count) {
     return 'Ongelezen: $count';
-  }
-
-  @override
-  String chat_parts(Object count) {
-    return '$count onderdelen';
   }
 
   @override
@@ -6966,7 +6972,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String imageSend_secondsValue(String seconds) {
-    return '$seconds seconden';
+    return '$seconds s';
   }
 
   @override

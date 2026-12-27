@@ -4490,6 +4490,5 @@
   "channels_gameNoticesDefault": "使用应用默认设置",
   "chess_moveConfirmTitle": "走这一步？",
   "chess_moveConfirmBody": "确定要走 {move} 吗？",
-  "chess_moveConfirmPlay": "走棋",
-  "chat_parts": "{count} 个部分"
+  "chess_moveConfirmPlay": "走棋"
 }

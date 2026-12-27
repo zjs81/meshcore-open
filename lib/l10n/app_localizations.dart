@@ -4387,6 +4387,12 @@ abstract class AppLocalizations {
   /// **'This message\'s time is in the future, so the sender\'s clock may be wrong. It is shown in the order it arrived.'**
   String get chat_futureTimestampWarning;
 
+  /// Counter under the message field when compression is on: bytes used, most bytes allowed, and the radio packets the message takes (1 or 2)
+  ///
+  /// In en, this message translates to:
+  /// **'{used} / {max} · {packets, plural, =1{1 packet} other{{packets} packets}}'**
+  String chat_byteCountPackets(int used, int max, int packets);
+
   /// No description provided for @chat_messageTooLong.
   ///
   /// In en, this message translates to:
@@ -5340,12 +5346,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unread: {count}'**
   String chat_unread(int count);
-
-  /// No description provided for @chat_parts.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} parts'**
-  String chat_parts(Object count);
 
   /// No description provided for @chat_markAsUnread.
   ///

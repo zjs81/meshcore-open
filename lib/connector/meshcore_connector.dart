@@ -17,7 +17,6 @@ import '../models/bookmarked_message.dart';
 import '../models/companion_radio_stats.dart';
 import '../models/contact.dart';
 import '../models/message_filter.dart';
-import '../models/contact_message_event.dart';
 import '../models/message.dart';
 import '../models/path_selection.dart';
 import '../models/send_attempt_plan.dart';
@@ -56,6 +55,7 @@ import '../services/mcoimg/mcoimg_transport.dart'
 import '../services/image_codec_service.dart';
 import '../services/received_image_store.dart';
 import '../services/message_filter/message_filter_service.dart';
+import '../services/message_fragments.dart';
 import '../services/message_retry_service.dart';
 import '../services/path_history_service.dart';
 import '../services/app_settings_service.dart'
@@ -81,8 +81,6 @@ import '../storage/contact_settings_store.dart';
 import '../storage/contact_store.dart';
 import '../storage/last_radio_store.dart';
 import '../storage/message_store.dart';
-import '../utils/message_split.dart';
-import '../connector/multipart_assembler.dart';
 import '../storage/unread_store.dart';
 import '../review_mode/review_mode_storage.dart';
 import '../review_mode/review_radio.dart';
@@ -227,6 +225,15 @@ class MeshCoreRadioStateSnapshot {
     required this.txPowerDbm,
   });
 }
+
+/// One packet of a two-packet direct message. [bubbleId] is null for the first
+/// packet, whose own message is the bubble; [next] is the packet after it.
+typedef _DmFragment = ({
+  String? bubbleId,
+  String bubbleText,
+  String packet,
+  String? next,
+});
 
 class MeshCoreConnector extends ChangeNotifier {
   // Message windowing to limit memory usage
@@ -579,19 +586,11 @@ class MeshCoreConnector extends ChangeNotifier {
   final CoalescedWrites _coalescedWrites = CoalescedWrites();
   final MessageStore _messageStore = MessageStore();
   final BookmarkStore _bookmarkStore = BookmarkStore();
-  final StreamController<ContactMessageEvent> _contactMessageAddedController =
-      StreamController<ContactMessageEvent>.broadcast();
-
-  /// Reassembles multi-part messages, requests missing parts, and caches
-  /// recently sent parts so this device can honour re-requests from others.
-  late final MultiPartAssembler _partAssembler;
-  bool _partAssemblerReady = false;
-
-  /// Maps a multi-part message id (the 2-char hex from the ` [x/y #hh]`
-  /// suffix) to the outgoing bubble that owns it, so an inbound MCREQ can
-  /// flip the right part's status to "rerequested".
-  final Map<String, ({String contactKeyHex, String messageId})>
-      _outboundMsgIndex = {};
+  final MessageFragments _fragments = MessageFragments();
+  // Two-packet direct messages being sent, by retry service message id.
+  final Map<String, _DmFragment> _dmFragments = {};
+  _DmFragment? _startingDmFragment;
+  static const int _maxDmFragments = 32;
   final ChannelOrderStore _channelOrderStore = ChannelOrderStore();
   final ChannelSettingsStore _channelSettingsStore = ChannelSettingsStore();
   final ChannelRegionStore _channelRegionStore = ChannelRegionStore();
@@ -1165,15 +1164,16 @@ class MeshCoreConnector extends ChangeNotifier {
     final contactKeyHex = message.senderKeyHex;
     final messages = _conversations[contactKeyHex];
     if (messages == null) return;
-    // Remove by messageId, not object identity. A multi-part bubble is
-    // displayed via a `copyWith(...)` representative, a different instance
-    // than the one held in `_conversations`, so identity-based
-    // `List.remove(message)` would silently fail to find it.
-    final targetId = message.messageId;
-    final idx = messages.indexWhere((m) => m.messageId == targetId);
-    if (idx == -1) return;
-    messages.removeAt(idx);
-    _retryService?.untrack(targetId);
+    final removed = messages.remove(message);
+    if (!removed) return;
+    _retryService?.untrack(message.messageId);
+    _dmFragments.remove(message.messageId);
+    for (final MapEntry(key: id, value: fragment)
+        in _dmFragments.entries.toList()) {
+      if (fragment.bubbleId != message.messageId) continue;
+      _dmFragments.remove(id);
+      _retryService?.untrack(id);
+    }
     await _messageStore.saveMessages(contactKeyHex, messages);
     notifyListeners();
   }
@@ -2537,24 +2537,6 @@ class MeshCoreConnector extends ChangeNotifier {
     Future<void> Function(String channelId)? onChannelStorageCleared,
   }) {
     _retryService = retryService;
-    _partAssemblerReady = true;
-    _partAssembler = MultiPartAssembler(
-      onComplete: (template, mergedBody, partStatuses) {
-        final total = parsePartSuffix(template.text)?.total ?? 1;
-        _commitReassembledMessage(template, mergedBody, total, partStatuses,
-            isComplete: true);
-      },
-      onPartial: (template, mergedBody, received, total, partStatuses) {
-        _commitReassembledMessage(template, mergedBody, total, partStatuses,
-            isComplete: false);
-      },
-      sendPartRequest: (senderPubKey, msgId, index) async {
-        final contact = _contactByPubKeyHex(senderPubKey);
-        if (contact != null) {
-          await sendMessage(contact, buildPartRequest(msgId, index));
-        }
-      },
-    );
     _pathHistoryService = pathHistoryService;
     _appSettingsService = appSettingsService;
     _lastShowLinkImagesByDefault = _showLinkImagesByDefault;
@@ -2595,14 +2577,9 @@ class MeshCoreConnector extends ChangeNotifier {
     _retryService?.initialize(
       RetryServiceConfig(
         sendMessage: _sendMessageDirect,
-        addMessage: _addMessage,
+        addMessage: _addRetryServiceMessage,
         updateMessage: _updateMessage,
         clearContactPath: clearContactPath,
-        // Failure-path reset is opt-in (the pre-send flood sync above always
-        // clears regardless); otherwise manually selected routes would be
-        // discarded for ordinary (non-multipart) messages too.
-        clearPathOnMaxRetry:
-            _appSettingsService?.settings.clearPathOnMaxRetry ?? false,
         setContactPath: setContactPath,
         calculateTimeout:
             (
@@ -2635,17 +2612,6 @@ class MeshCoreConnector extends ChangeNotifier {
             pathLength: pathLength,
             messageBytes: messageBytes,
             tripTimeMs: tripTimeMs,
-          );
-        },
-        pinPathOnDelivery: (contact, pathLen, pathBytes) {
-          // Pin the just-delivered path back onto the contact so the
-          // next send reuses the last-known-good route instead of
-          // whatever the device last advertised (a freshly
-          // re-discovered path). Skip flood (-1) — there is no
-          // specific path to pin.
-          if (pathLen < 0) return;
-          unawaited(
-            setContactPath(contact, Uint8List.fromList(pathBytes), pathLen),
           );
         },
       ),
@@ -2846,16 +2812,65 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
+  void _addRetryServiceMessage(String contactKeyHex, Message message) {
+    final fragment = _startingDmFragment;
+    if (fragment == null) {
+      _addMessage(contactKeyHex, message);
+      return;
+    }
+    _startingDmFragment = null;
+    _dmFragments[message.messageId] = fragment;
+    if (_dmFragments.length > _maxDmFragments) {
+      _dmFragments.remove(_dmFragments.keys.first);
+    }
+    // The first fragment's message doubles as the bubble of the whole text.
+    if (fragment.bubbleId == null) {
+      _addMessage(contactKeyHex, message.copyWith(text: fragment.bubbleText));
+    }
+  }
+
+  /// Shows a fragment's progress on the one bubble, and sends the second
+  /// packet once the first has arrived.
+  void _updateDmFragment(Message packet, _DmFragment fragment) {
+    final contactKeyHex = packet.senderKeyHex;
+    final bubbleId = fragment.bubbleId ?? packet.messageId;
+    final messages = _conversations[contactKeyHex];
+    final index = messages?.indexWhere((m) => m.messageId == bubbleId) ?? -1;
+    if (index == -1) return;
+    final next = fragment.next;
+    final delivered = packet.status == MessageStatus.delivered;
+    messages![index] = messages[index].copyWith(
+      status: delivered && next != null ? MessageStatus.sent : packet.status,
+      retryCount: packet.retryCount,
+      estimatedTimeoutMs: packet.estimatedTimeoutMs,
+      sentAt: packet.sentAt,
+      deliveredAt: packet.deliveredAt,
+      tripTimeMs: packet.tripTimeMs,
+      pathLength: packet.pathLength,
+      pathBytes: packet.pathBytes,
+    );
+    _messageStore.saveMessages(contactKeyHex, messages);
+    notifyListeners();
+    if (!delivered) return;
+
+    _dmFragments.remove(packet.messageId);
+    final contact = getContactByPubKeyHex(contactKeyHex);
+    if (next == null || contact == null) return;
+    _startingDmFragment = (
+      bubbleId: bubbleId,
+      bubbleText: fragment.bubbleText,
+      packet: next,
+      next: null,
+    );
+    unawaited(
+      _retryService!.sendMessageWithRetry(contact: contact, text: next),
+    );
+  }
+
   void _updateMessage(Message message) {
-    // A part of a multi-part message: update the parent bubble's per-part
-    // status row instead of treating this as a standalone conversation entry.
-    if (message.parentMessageId != null && message.partIndex != null) {
-      _setPartStatus(
-        pubKeyToHex(message.senderKey),
-        message.parentMessageId!,
-        message.partIndex!,
-        _partStatusFromMessageStatus(message.status),
-      );
+    final fragment = _dmFragments[message.messageId];
+    if (fragment != null) {
+      _updateDmFragment(message, fragment);
       return;
     }
     final contactKey = pubKeyToHex(message.senderKey);
@@ -5547,142 +5562,6 @@ class MeshCoreConnector extends ChangeNotifier {
     await sendFrame(buildGetContactByKeyFrame(pubKey));
   }
 
-  /// Sends a multi-part message: one outgoing bubble (full text) in the UI,
-  /// and each ` [x/y #hh]`-suffixed chunk on the wire. Parts bypass SMAZ so the
-  /// suffix survives, and the parts are cached so we can honour re-requests.
-  Future<void> _sendMultipart(
-    Contact contact,
-    String fullText,
-    SplitResult split,
-    String? originalText,
-    String? translatedLanguageCode,
-    String? translationModelId,
-  ) async {
-    final resolved = resolvePathSelection(contact);
-    // Show a single outgoing bubble with the FULL (unsplit) original text.
-    final parts = split.parts;
-    // Per-part status row: starts all "sending" (pending), then each part
-    // flips to sent/delivered (green) as its frame is acked, or failed (red)
-    // if it times out — driven by the retry/ACK pipeline via _updateMessage.
-    final partStatuses = List<PartStatus>.filled(parts.length, PartStatus.pending);
-    final outgoing = Message.outgoing(
-      contact.publicKey,
-      fullText,
-      pathLength: resolved.useFlood ? -1 : resolved.hopCount,
-      pathBytes: Uint8List.fromList(resolved.pathBytes),
-      originalText: originalText,
-      translatedLanguageCode: translatedLanguageCode,
-      translationModelId: translationModelId,
-    ).copyWith(
-      status: MessageStatus.sent,
-      partCount: parts.length,
-      partStatuses: partStatuses,
-      partMsgId: split.msgId,
-    );
-    _addMessage(contact.publicKeyHex, outgoing);
-    notifyListeners();
-
-    // Cache parts for re-request (receiver-side MCREQ handling), scoped to
-    // this recipient.
-    _partAssembler.recordOutbound(contact.publicKeyHex, split.msgId, parts);
-    _outboundMsgIndex[split.msgId] = (
-      contactKeyHex: contact.publicKeyHex,
-      messageId: outgoing.messageId,
-    );
-
-    if (_retryService != null) {
-      // Enqueue each chunk through the SAME serialized, ack-gated, retrying
-      // queue used for normal messages.
-      for (var i = 0; i < parts.length; i++) {
-        await _retryService!.sendMessageWithRetry(
-          contact: contact,
-          text: parts[i],
-          originalText: null,
-          translatedLanguageCode: null,
-          translationModelId: null,
-          parentMessageId: outgoing.messageId,
-          partIndex: i,
-        );
-      }
-    } else {
-      // Fallback (retry service not initialised): send sequentially with a
-      // small gap so the firmware can keep up. No retry/ACK tracking.
-      for (var i = 0; i < parts.length; i++) {
-        final part = parts[i];
-        final outboundText = prepareContactOutboundText(contact, part);
-        try {
-          await sendFrame(
-            buildSendTextMsgFrame(contact.publicKey, outboundText, attempt: 0),
-          );
-          _setPartStatus(contact.publicKeyHex, outgoing.messageId, i, PartStatus.sent);
-        } catch (e) {
-          _setPartStatus(contact.publicKeyHex, outgoing.messageId, i, PartStatus.failed);
-          appLogger.error('Multipart part ${i + 1}/${parts.length} failed: $e', tag: 'Multipart');
-        }
-        await Future<void>.delayed(const Duration(milliseconds: 30));
-      }
-    }
-  }
-
-  /// Maps a single-message [MessageStatus] (as reported by the retry/ACK
-  /// pipeline) to the corresponding [PartStatus] for the parent's row.
-  PartStatus _partStatusFromMessageStatus(MessageStatus status) {
-    switch (status) {
-      case MessageStatus.pending:
-        return PartStatus.pending;
-      case MessageStatus.sent:
-        return PartStatus.sent;
-      case MessageStatus.delivered:
-        return PartStatus.delivered;
-      case MessageStatus.failed:
-        return PartStatus.failed;
-    }
-  }
-
-  /// Updates a single part's status on an existing outgoing multi-part
-  /// message and persists/notify. No-op if the message or part index is gone.
-  void _setPartStatus(
-    String contactKeyHex,
-    String messageId,
-    int partIndex,
-    PartStatus status,
-  ) {
-    final messages = _conversations[contactKeyHex];
-    if (messages == null) return;
-    final index = messages.indexWhere((m) => m.messageId == messageId);
-    if (index == -1) return;
-    final msg = messages[index];
-    final statuses = msg.partStatuses;
-    if (statuses == null ||
-        partIndex < 0 ||
-        partIndex >= statuses.length) {
-      return;
-    }
-    // Don't downgrade a rerequested/terminal state with a late sent.
-    if (status == PartStatus.sent && statuses[partIndex] == PartStatus.failed) {
-      // Allow recovery: a later successful resend can flip failed -> sent.
-    }
-    final updated = List<PartStatus>.from(statuses);
-    updated[partIndex] = status;
-    // Recompute the parent bubble's overall status from the part vector so
-    // the UI icon tracks reality: all failed -> failed (enables Retry),
-    // all delivered -> delivered, otherwise still in-flight (sent).
-    MessageStatus parentStatus;
-    if (updated.every((s) => s == PartStatus.failed)) {
-      parentStatus = MessageStatus.failed;
-    } else if (updated.every((s) => s == PartStatus.delivered)) {
-      parentStatus = MessageStatus.delivered;
-    } else {
-      parentStatus = MessageStatus.sent;
-    }
-    messages[index] = msg.copyWith(
-      partStatuses: updated,
-      status: parentStatus,
-    );
-    unawaited(_messageStore.saveMessages(contactKeyHex, messages));
-    notifyListeners();
-  }
-
   Future<void> sendMessage(
     Contact contact,
     String text, {
@@ -5692,23 +5571,22 @@ class MeshCoreConnector extends ChangeNotifier {
   }) async {
     if (!isConnected || text.isEmpty) return;
 
-    // Multi-part: split long messages into DM-sized chunks on the wire while
-    // showing a single outgoing bubble in the UI. The receiver reassembles.
-    final split = splitMessageForMeshCore(text);
-    if (split.parts.length > 1) {
-      await _sendMultipart(contact, text, split, originalText, translatedLanguageCode, translationModelId);
-      return;
-    }
-
     final prepared = prepareContactOutbound(contact, text);
     final outboundBytes = utf8.encode(prepared.text);
-    if (outboundBytes.length > maxTextPayloadBytes) {
+    final maySplit = maxContactPayloadBytes(contact) > maxContactMessageBytes();
+    final maxBytes = maySplit
+        ? maxContactPayloadBytes(contact)
+        : maxTextPayloadBytes;
+    if (outboundBytes.length > maxBytes) {
       debugPrint(
         'sendMessage: dropping overlong message '
-        '(${outboundBytes.length} > $maxTextPayloadBytes bytes)',
+        '(${outboundBytes.length} > $maxBytes bytes)',
       );
       return;
     }
+    final packets = maySplit
+        ? MessageFragments.split(prepared.text, maxContactMessageBytes())!
+        : [prepared.text];
 
     // Check if this is a reaction - apply locally with pending status and route through retry service
     final reactionInfo = ReactionHelper.parseReaction(text);
@@ -5744,9 +5622,17 @@ class MeshCoreConnector extends ChangeNotifier {
     }
 
     if (_retryService != null) {
+      if (packets.length > 1) {
+        _startingDmFragment = (
+          bubbleId: null,
+          bubbleText: text,
+          packet: packets.first,
+          next: packets.last,
+        );
+      }
       await _retryService!.sendMessageWithRetry(
         contact: contact,
-        text: text,
+        text: packets.length > 1 ? packets.first : text,
         originalText: originalText,
         translatedLanguageCode: translatedLanguageCode,
         translationModelId: translationModelId,
@@ -5767,7 +5653,9 @@ class MeshCoreConnector extends ChangeNotifier {
       );
       _addMessage(contact.publicKeyHex, message); // recipient as "sender"
       notifyListeners();
-      await sendFrame(buildSendTextMsgFrame(contact.publicKey, prepared.text));
+      for (final packet in packets) {
+        await sendFrame(buildSendTextMsgFrame(contact.publicKey, packet));
+      }
     }
   }
 
@@ -6217,6 +6105,14 @@ class MeshCoreConnector extends ChangeNotifier {
     }
 
     final prepared = prepareChannelOutbound(channel.index, text);
+    final packetBytes = maxChannelMessageBytes(selfName);
+    final packets = maxChannelPayloadBytes(channel.index) > packetBytes
+        ? MessageFragments.split(prepared.text, packetBytes)
+        : [prepared.text];
+    if (packets == null) {
+      debugPrint('sendChannelMessage: dropping message over two packets');
+      return;
+    }
     final message = ChannelMessage.outgoing(
       text,
       _selfName ?? 'Me',
@@ -6232,20 +6128,32 @@ class MeshCoreConnector extends ChangeNotifier {
     _pendingChannelSentQueue.add(message.messageId);
     notifyListeners();
 
-    final outboundText = prepared.text;
+    if (packets.length > 1) {
+      _fragments.rememberSent(
+        conversation: _messageFilterChannelIdForSlot(channel.index),
+        sender: message.senderName,
+        packets: packets,
+        timestamp: message.timestamp,
+      );
+    }
     // Resends reuse the timestamp, so they are the same packet: repeaters
     // that already forwarded it drop the copy and recipients see it once.
     Future<void> transmit({bool isResend = false}) =>
         _runScopedChannelSend(() async {
-          await _waitForRadioQuiet(lastInboundRxTime: _lastChannelMsgRxTime);
-          await _sendFrameAndWaitForCommandAck(
-            buildSendChannelTextMsgFrame(
-              channel.index,
-              outboundText,
-              timestamp: message.timestamp.millisecondsSinceEpoch ~/ 1000,
-            ),
-            channelSendQueueId: isResend ? null : message.messageId,
-          );
+          for (final packet in packets) {
+            await _waitForRadioQuiet(lastInboundRxTime: _lastChannelMsgRxTime);
+            await _sendFrameAndWaitForCommandAck(
+              buildSendChannelTextMsgFrame(
+                channel.index,
+                packet,
+                timestamp: message.timestamp.millisecondsSinceEpoch ~/ 1000,
+              ),
+              // The last packet's OK marks the message sent.
+              channelSendQueueId: isResend || packet != packets.last
+                  ? null
+                  : message.messageId,
+            );
+          }
         }, region: sendScope);
     try {
       await transmit();
@@ -6259,7 +6167,10 @@ class MeshCoreConnector extends ChangeNotifier {
     }
 
     final settings = _appSettingsService?.settings;
-    if (settings != null && settings.channelMinHopsEnabled) {
+    // Two-packet messages are sent once, to keep them off the air.
+    if (settings != null &&
+        settings.channelMinHopsEnabled &&
+        packets.length == 1) {
       unawaited(
         _resendUntilMinHops(
           message.messageId,
@@ -8923,22 +8834,6 @@ class MeshCoreConnector extends ChangeNotifier {
     }
 
     if (message != null) {
-      // --- Multi-part handling (before normal rendering) ---------------
-      // A hidden re-request control message: honour it by resending the
-      // requested part, then drop it (never render as a chat bubble).
-      if (isMultipartControl(message.text)) {
-        if (message.text.startsWith('MR:')) {
-          _handlePartRequest(message);
-        }
-        return;
-      }
-      // A part of a multi-part message: buffer it. The assembler will call
-      // back to surface the reassembled (or partial) message.
-      if (parsePartSuffix(message.text) != null) {
-        if (_partAssembler.handleInbound(message)) return;
-        // Not consumed (shouldn't happen for a valid part) -> fall through.
-      }
-
       if (!message.isOutgoing) {
         _lastContactMsgRxTime = DateTime.now();
       }
@@ -8964,18 +8859,61 @@ class MeshCoreConnector extends ChangeNotifier {
       if (contact != null) {
         _updateContactLastMessageAt(contact.publicKeyHex, message.timestamp);
       }
-      if (!message.isOutgoing) {
-        _addReceivedMessage(message.senderKeyHex, message);
-        _maybeIncrementContactUnread(message);
-      } else {
-        _addMessage(message.senderKeyHex, message);
-        _maybeIncrementContactUnread(message);
+      var replaced = const <Message>[];
+      if (contact?.type == advTypeChat &&
+          !message.isCli &&
+          !message.isSmazCompressed) {
+        final joined = _fragments.accept(
+          conversation: message.senderKeyHex,
+          sender: message.senderKeyHex,
+          text: message.text,
+          timestamp: message.timestamp,
+          messageId: message.messageId,
+        );
+        if (joined != null) {
+          if (joined.isRepeat) return;
+          final messages = _conversations[message.senderKeyHex] ?? [];
+          replaced = [
+            for (final m in messages)
+              if (joined.replaces.contains(m.messageId)) m,
+          ];
+          messages.removeWhere(replaced.contains);
+          final decoded = Smaz.tryDecodePrefixed(joined.payload);
+          message = Message(
+            senderKey: message.senderKey,
+            text: decoded ?? joined.payload,
+            timestamp: joined.timestamp,
+            receivedAt: message.receivedAt,
+            isOutgoing: false,
+            isSmazCompressed: decoded != null,
+            status: message.status,
+            pathLength: message.pathLength,
+            pathBytes: message.pathBytes,
+          );
+        }
       }
+      if (!message.isOutgoing) {
+        final existing = _conversations[message.senderKeyHex];
+        final incomingTimestamp = message.timestamp.millisecondsSinceEpoch;
+        if (existing != null && existing.isNotEmpty) {
+          final last = existing.last;
+          if (!last.isOutgoing &&
+              last.timestamp.millisecondsSinceEpoch == incomingTimestamp &&
+              last.text == message.text) {
+            return;
+          }
+        }
+      }
+      _addMessage(message.senderKeyHex, message);
+      if (replaced.isEmpty) _maybeIncrementContactUnread(message);
       notifyListeners();
 
       // Show notification for new incoming message (run async with translation)
+      // An unreadable compressed start waits for the whole message to notify.
       if (!message.isOutgoing &&
           !message.isCli &&
+          !MessageFragments.isCompressedStart(message.text) &&
+          replaced.every((m) => MessageFragments.isCompressedStart(m.text)) &&
           _appSettingsService != null) {
         final settings = _appSettingsService!.settings;
         if (settings.notificationsEnabled && settings.notifyOnNewMessage) {
@@ -9237,6 +9175,24 @@ class MeshCoreConnector extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Most bytes a message to [contact] may take once prepared: two packets in
+  /// a chat with compression on, else one. Rooms cut posts shorter than a full
+  /// packet and drop a second post sent within a second, so never two there.
+  int maxContactPayloadBytes(Contact contact) =>
+      contact.type == advTypeChat &&
+          contactCompressionMode(contact.publicKeyHex) !=
+              ChatCompressionMode.off
+      ? MessageFragments.maxPayloadBytes(maxContactMessageBytes())
+      : maxContactMessageBytes();
+
+  /// Like [maxContactPayloadBytes], for a channel.
+  int maxChannelPayloadBytes(int channelIndex) {
+    final packetBytes = maxChannelMessageBytes(selfName);
+    return channelCompressionMode(channelIndex) == ChatCompressionMode.off
+        ? packetBytes
+        : MessageFragments.maxPayloadBytes(packetBytes);
+  }
+
   /// Prepares contact outbound text by applying SMAZ encoding if enabled.
   /// This should be used to transform text before computing ACK hashes.
   String prepareContactOutboundText(Contact contact, String text) =>
@@ -9246,14 +9202,12 @@ class MeshCoreConnector extends ChangeNotifier {
     Contact contact,
     String text,
   ) {
-    final trimmed = text.trim();
-    // Multi-part chunks (ending in ` [x/y #hh]`) and hidden re-request
-    // control messages (`MR:...` / `MA:...` / `ME:...`) must NOT be SMAZ-encoded: SMAZ is a
-    // compression codec and would mangle the suffix the receiver parses to
-    // reassemble the message. Send them verbatim so the suffix survives.
-    if (parsePartSuffix(text) != null || isMultipartControl(text)) {
-      return (isSmazCompressed: false, text: text);
+    // Fragments are cut from text that is already prepared.
+    if (_startingDmFragment?.packet == text ||
+        _dmFragments.values.any((f) => f.packet == text)) {
+      return (text: text, isSmazCompressed: false);
     }
+    final trimmed = text.trim();
     final isStructuredPayload =
         trimmed.startsWith('g:') ||
         trimmed.startsWith('m:') ||
@@ -9518,32 +9472,89 @@ class MeshCoreConnector extends ChangeNotifier {
         pathBytes: incoming.pathBytes,
         pathHashWidth: incoming.pathHashWidth,
       );
-      // Filtered after dedup, so mesh repeats of one message are evaluated
-      // (and counted by the duplicate tracker) once.
-      final stored = _addChannelMessage(
-        incoming.channelIndex!,
-        incoming,
-        filterIfNew: (m) => _applyMessageFilter(filterChannelId, m),
-      );
-      final isNew = stored != null;
-      final message = _withFilterOf(incoming, stored);
-      _recordCleanChannelMessage(message, isNew: isNew);
-      // Filtered messages are stored but never count as unread, notify or
-      // get auto-translated.
-      if (!message.isFiltered) {
-        _maybeIncrementChannelUnread(message, isNew: isNew);
-      }
-      notifyListeners();
-      if (isNew && !message.isOutgoing && !message.isFiltered) {
-        final msg = message; // capture for closure
-        unawaited(() async {
-          final translationResult = await translateChannelMessage(
-            msg.channelIndex!,
-            msg,
+      _ingestChannelMessage(incoming, filterChannelId: filterChannelId);
+    }
+  }
+
+  /// Stores a channel message or fragment heard from the mesh, then counts,
+  /// translates and notifies it when it is new.
+  void _ingestChannelMessage(
+    ChannelMessage incoming, {
+    required String filterChannelId,
+    String? channelName,
+  }) {
+    final slot = incoming.channelIndex!;
+    final joined = incoming.isSmazCompressed
+        ? null
+        : _fragments.accept(
+            conversation: filterChannelId,
+            sender: incoming.senderName,
+            text: incoming.text,
+            timestamp: incoming.timestamp,
+            messageId: incoming.messageId,
           );
-          _maybeNotifyChannelMessage(msg, translationResult: translationResult);
-        }());
-      }
+    var replaced = const <ChannelMessage>[];
+    if (joined != null) {
+      final messages = _channelMessages[_canonicalSlot(slot)] ?? [];
+      replaced = [
+        for (final m in messages)
+          if (joined.replaces.contains(m.messageId)) m,
+      ];
+      messages.removeWhere(replaced.contains);
+      final decoded = Smaz.tryDecodePrefixed(joined.payload);
+      // No packet hash: it is one packet's, and the message came in two.
+      incoming = ChannelMessage(
+        senderName: incoming.senderName,
+        text: decoded ?? joined.payload,
+        timestamp: joined.timestamp,
+        receivedAt: incoming.receivedAt,
+        isOutgoing: false,
+        isSmazCompressed: decoded != null,
+        status: incoming.status,
+        pathLength: incoming.pathLength,
+        pathHashWidth: incoming.pathHashWidth,
+        pathBytes: incoming.pathBytes,
+        channelIndex: slot,
+        region: incoming.region,
+      );
+    }
+    final wasCounted = replaced.any((m) => !m.isFiltered);
+    final wasNotified = replaced.any(
+      (m) => !m.isFiltered && !MessageFragments.isCompressedStart(m.text),
+    );
+
+    // Filtered after dedup, so mesh repeats of one message are evaluated
+    // (and counted by the duplicate tracker) once.
+    final stored = _addChannelMessage(
+      slot,
+      incoming,
+      filterIfNew: (m) => _applyMessageFilter(filterChannelId, m),
+    );
+    final isNew = stored != null;
+    final message = _withFilterOf(incoming, stored);
+    // Unreadable until its second packet arrives, so nothing to learn from,
+    // translate or notify.
+    final isReadable = !MessageFragments.isCompressedStart(message.text);
+    if (isReadable) _recordCleanChannelMessage(message, isNew: isNew);
+    // Filtered messages are stored but never count as unread, notify or
+    // get auto-translated.
+    if (!message.isFiltered) {
+      if (!wasCounted) _maybeIncrementChannelUnread(message, isNew: isNew);
+    } else if (wasCounted) {
+      final unread = _findChannelByIndex(slot)?.unreadCount ?? 0;
+      if (unread > 0) setChannelUnreadCount(slot, unread - 1);
+    }
+    notifyListeners();
+    if (isNew && isReadable && !wasNotified && !message.isFiltered) {
+      // Run translation + notification asynchronously to avoid blocking
+      unawaited(() async {
+        final translationResult = await translateChannelMessage(slot, message);
+        _maybeNotifyChannelMessage(
+          message,
+          channelName: channelName,
+          translationResult: translationResult,
+        );
+      }());
     }
   }
 
@@ -9628,36 +9639,11 @@ class MeshCoreConnector extends ChangeNotifier {
             pathHashWidth: incoming.pathHashWidth,
           );
           final filterChannelId = messageFilterChannelId(channel);
-          // Filtered after dedup, so mesh repeats of one message are
-          // evaluated (and counted by the duplicate tracker) once.
-          final stored = _addChannelMessage(
-            slot,
+          _ingestChannelMessage(
             incoming,
-            filterIfNew: (m) => _applyMessageFilter(filterChannelId, m),
+            filterChannelId: filterChannelId,
+            channelName: channel.muteKey,
           );
-          final isNew = stored != null;
-          final message = _withFilterOf(incoming, stored);
-          _recordCleanChannelMessage(message, isNew: isNew);
-          // Filtered messages are stored but never count as unread, notify
-          // or get auto-translated.
-          if (!message.isFiltered) {
-            _maybeIncrementChannelUnread(message, isNew: isNew);
-          }
-          notifyListeners();
-          if (isNew && !message.isFiltered) {
-            // Run translation + notification asynchronously to avoid blocking
-            unawaited(() async {
-              final translationResult = await translateChannelMessage(
-                slot,
-                message,
-              );
-              _maybeNotifyChannelMessage(
-                message,
-                channelName: channel.muteKey,
-                translationResult: translationResult,
-              );
-            }());
-          }
           return;
         } catch (e) {
           appLogger.warn('Decryption failed for channel ${channel.index}: $e');
@@ -10064,9 +10050,6 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   void _addMessage(String pubKeyHex, Message message) {
-    // Hidden control messages (multipart re-requests) are protocol traffic:
-    // never insert them into the conversation.
-    if (isMultipartControl(message.text)) return;
     _conversations.putIfAbsent(pubKeyHex, () => []);
     final messages = _conversations[pubKeyHex]!;
 
@@ -10128,147 +10111,6 @@ class MeshCoreConnector extends ChangeNotifier {
     }
     _scheduleConversationSave(pubKeyHex);
     notifyListeners();
-  }
-
-  /// Adds a fully-received, non-parted inbound message to the conversation and
-  /// pushes it to the agent / external webhook. A literal repeat of the most
-  /// recent received message is dropped (hidden + not forwarded) to swallow
-  /// device re-delivery / double-fire without spawning a duplicate bubble.
-  void _addReceivedMessage(String pubKeyHex, Message message) {
-    final messages = _conversations.putIfAbsent(pubKeyHex, () => []);
-    if (_isDuplicatePlainInbound(messages, message)) return;
-    _addMessage(pubKeyHex, message);
-  }
-
-  /// Inbound plain messages identical to the most recent received plain
-  /// message within this window are treated as a duplicate re-delivery and
-  /// suppressed (hidden + not forwarded to the agent). After the window
-  /// elapses, the same text is allowed again — a legitimate repeat (e.g. "ok"
-  /// sent 5 minutes later) must not be swallowed forever.
-  /// Max clock skew tolerated when deciding two inbound frames are the same
-  /// frame re-delivered (same text AND same sender timestamp).
-  static const Duration _redeliveryWindow = Duration(seconds: 2);
-
-  /// Returns true if [incoming] is a plain (non-parted) message whose body is
-  /// identical to the most recent previously-received plain message in the
-  /// same conversation AND that previous message arrived within
-  /// [_duplicateSuppressWindow]. The MeshCore device can re-deliver the same
-  /// frame (replay/retry), and callers sometimes fire the same text twice;
-  /// a literal repeat inside the window should be hidden from the UI and
-  /// withheld from the agent rather than shown/pushed as a second bubble.
-  /// Multi-part reassembly bubbles are excluded — they are transient and never
-  /// count as a "received message".
-  bool _isDuplicatePlainInbound(
-    List<Message> messages,
-    Message incoming,
-  ) {
-    if (incoming.isOutgoing) return false;
-    if (incoming.partCount > 1) return false;
-    for (var i = messages.length - 1; i >= 0; i--) {
-      final prev = messages[i];
-      if (prev.isOutgoing) continue;
-      if (prev.partCount > 1) continue;
-      if (prev.text != incoming.text) return false;
-      // Same body: suppress ONLY when it is a re-delivery of the same frame —
-      // i.e. the sender's timestamp is (near-)identical. A literal repeat with
-      // a NEW sender timestamp is a legitimate second message, not a
-      // re-delivery, and must be shown.
-      return incoming.timestamp == prev.timestamp ||
-          incoming.timestamp.difference(prev.timestamp).abs() <=
-              _redeliveryWindow;
-    }
-    return false;
-  }
-
-  Contact? _contactByPubKeyHex(String pubKeyHex) {
-    for (final c in _contacts) {
-      if (c.publicKeyHex.toLowerCase() == pubKeyHex.toLowerCase()) return c;
-    }
-    return null;
-  }
-
-  /// Stores + surfaces a reassembled (or partial) multi-part message. The
-  /// [template] carries sender/direction/timestamp; [mergedBody] is the
-  /// suffix-stripped concatenation; [partCount] is how many parts were
-  /// actually received (== total when complete).
-  /// Handles an inbound `MR:<msgId>:<index>` control message by resending
-  /// only the requested part (if still cached), verbatim (no SMAZ). The
-  /// control message itself is never rendered. The outbound cache is scoped
-  /// by recipient, so only the peer a multi-part message was addressed to can
-  /// pull its parts back.
-  void _handlePartRequest(Message message) {
-    final parts = message.text.split(':');
-    if (parts.length != 3) return;
-    final msgId = parts[1];
-    final index = int.tryParse(parts[2]);
-    if (msgId.length != 2 || index == null) return;
-    final cached =
-        _partAssembler.takeOutboundPart(message.senderKeyHex, msgId, index);
-    if (cached == null) return;
-    final contact = _contactByPubKeyHex(message.senderKeyHex);
-    if (contact == null) return;
-    // Resend a single part directly (bypass retry service / reaction checks).
-    final outboundText = prepareContactOutboundText(contact, cached);
-    unawaited(
-      sendFrame(buildSendTextMsgFrame(contact.publicKey, outboundText)),
-    );
-    // Flip this part's status to "rerequested" (amber) on the owning bubble
-    // so the sender can see which chunk the receiver is missing.
-    final owner = _outboundMsgIndex[msgId];
-    if (owner != null) {
-      _setPartStatus(owner.contactKeyHex, owner.messageId, index - 1,
-          PartStatus.rerequested);
-    }
-  }
-
-  void _commitReassembledMessage(
-    Message template,
-    String mergedBody,
-    int partCount,
-    List<PartStatus> partStatuses, {
-    required bool isComplete,
-  }) {
-    final suffix = parsePartSuffix(template.text);
-    final partMsgId = suffix?.msgId;
-    // Reflect the REAL per-part state from the assembler (received = green,
-    // mid-MCREQ = amber, still missing = gray) instead of stamping every part
-    // green. `partStatuses` already carries the correct length (partCount).
-    final merged = template.copyWith(
-      text: mergedBody,
-      partCount: partCount,
-      partMsgId: partMsgId,
-      partStatuses: partCount > 1 ? partStatuses : null,
-    );
-
-    // A late part can complete a message *after* a partial bubble was already
-    // emitted for the same template (same messageId). In that case we replace
-    // the existing bubble in place. Otherwise this is a brand-new bubble.
-    final conv = _conversations[template.senderKeyHex];
-    final idx =
-        conv?.indexWhere((m) => m.messageId == merged.messageId) ?? -1;
-
-    if (idx != -1) {
-      conv![idx] = merged;
-    } else {
-      _conversations.putIfAbsent(template.senderKeyHex, () => []);
-      _conversations[template.senderKeyHex]!.add(merged);
-    }
-
-    _messageStore.saveMessages(template.senderKeyHex,
-        _conversations[template.senderKeyHex]!);
-    if (!merged.isOutgoing) _maybeIncrementContactUnread(merged);
-    notifyListeners();
-
-    // CRITICAL: the agent / external webhook must only ever see a FULLY
-    // reassembled multi-part message. Pushing partial bubbles would hand the
-    // agent a truncated body (and, once it replies, duplicate the real message
-    // when the final part lands). So we withhold the contact-message event
-    // until the message is complete; partial commits update the UI bubble only.
-    if (isComplete && !_contactMessageAddedController.isClosed) {
-      _contactMessageAddedController.add(
-        ContactMessageEvent(template.senderKeyHex, merged),
-      );
-    }
   }
 
   bool _processContactReaction(
@@ -10918,10 +10760,6 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Drops the conversation and channel history held in memory, so a
   /// different radio never shows or persists another radio's messages.
   void _clearSessionMessageState() {
-    // The assembler outlives histories: its gap timers would otherwise commit
-    // the OLD radio's partial messages under the NEW radio's storage scope.
-    if (_partAssemblerReady) _partAssembler.resetSession();
-    _outboundMsgIndex.clear();
     _messageHistoryGeneration++;
     _conversationPageLoads.clear();
     _channelPageLoads.clear();
@@ -10929,6 +10767,8 @@ class MeshCoreConnector extends ChangeNotifier {
     // store keys before both change below.
     unawaited(_coalescedWrites.flush());
     _conversations.clear();
+    _fragments.clear();
+    _dmFragments.clear();
     _loadedConversationKeys.clear();
     _channelMessages.clear();
     _processedChannelReactions.clear();
@@ -11277,7 +11117,6 @@ class MeshCoreConnector extends ChangeNotifier {
     _notifySubscription?.cancel();
     _notificationReplySubscription?.cancel();
     _notificationService.releaseReplyPort();
-    if (_partAssemblerReady) _partAssembler.dispose();
     _notifyListenersTimer?.cancel();
     unawaited(_coalescedWrites.flush());
     _reconnectTimer?.cancel();

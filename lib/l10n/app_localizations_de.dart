@@ -2521,6 +2521,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Uhrzeit dieser Nachricht liegt in der Zukunft, daher könnte die Uhr des Absenders falsch gehen. Sie wird in der Reihenfolge ihres Eintreffens angezeigt.';
 
   @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets packets',
+      one: '1 packet',
+    );
+    return '$used / $max · $_temp0';
+  }
+
+  @override
   String chat_messageTooLong(int maxBytes) {
     return 'Nachricht zu lang (max. $maxBytes Bytes).';
   }
@@ -3113,11 +3124,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String chat_unread(int count) {
     return 'Ungelesen: $count';
-  }
-
-  @override
-  String chat_parts(Object count) {
-    return '$count Teile';
   }
 
   @override

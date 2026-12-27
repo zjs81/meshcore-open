@@ -4,34 +4,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../helpers/utf8_length_limiter.dart';
-import '../utils/message_split.dart';
+import '../l10n/l10n.dart';
 
 /// A [TextField] that displays a live UTF-8 byte counter.
 ///
 /// The counter appears below the field once the user starts typing and changes
 /// colour as the limit is approached (orange at 70 %, error-red at 90 %).
 ///
-/// When [blockInput] is true (default) a length formatter hard-stops typing at
-/// [maxBytes] — use this for protocols that cannot split a message (e.g.
-/// channel messages). When false, typing is never blocked and, if
-/// [partLimitBytes] is provided, the counter instead reports how many
-/// multi-part chunks the message will be split into on send (DM messages, which
-/// are automatically chunked by the connector).
-///
 /// All standard [TextField] behaviour (focus nodes, input actions, decoration
 /// overrides, etc.) is forwarded so the widget can be dropped into any screen.
 class ByteCountedTextField extends StatelessWidget {
-  /// Maximum number of UTF-8 bytes allowed (used for colouring + the counter
-  /// denominator when [blockInput] is true).
+  /// Maximum number of UTF-8 bytes allowed.
   final int maxBytes;
-
-  /// Whether typing is hard-stopped at [maxBytes]. Set false for messages that
-  /// are auto-split on send (DMs) so long text is allowed.
-  final bool blockInput;
-
-  /// When set and the typed text exceeds this many bytes, the counter shows the
-  /// number of parts the message will be split into instead of `/ maxBytes`.
-  final int? partLimitBytes;
 
   /// Controller for the text field.
   final TextEditingController controller;
@@ -74,6 +58,10 @@ class ByteCountedTextField extends StatelessWidget {
   /// If provided, byte limits and counters will use the encoded text length.
   final String Function(String)? encoder;
 
+  /// Bytes that fit in one packet. When [maxBytes] is higher, longer text goes
+  /// out in two packets and the counter says how many it takes.
+  final int? packetBytes;
+
   /// Optional byte count above which [softLimitNote] is shown next to the
   /// counter (the text is still allowed up to [maxBytes]).
   final int? softLimitBytes;
@@ -91,8 +79,6 @@ class ByteCountedTextField extends StatelessWidget {
     super.key,
     required this.maxBytes,
     required this.controller,
-    this.blockInput = true,
-    this.partLimitBytes,
     this.focusNode,
     this.autofocus = false,
     this.hintText,
@@ -105,6 +91,7 @@ class ByteCountedTextField extends StatelessWidget {
     this.errorThreshold = 0.9,
     this.hideCounterWhenEmpty = true,
     this.encoder,
+    this.packetBytes,
     this.softLimitBytes,
     this.softLimitNote,
     this.maxLines,
@@ -119,39 +106,25 @@ class ByteCountedTextField extends StatelessWidget {
         final effectiveText = encoder != null
             ? encoder!(value.text)
             : value.text;
-        // Multi-part DMs are sent from the RAW text with encoding bypassed
-        // for the parts, so the counter must measure the same raw text the
-        // connector will split — otherwise compression could show one part
-        // while the message actually enqueues several.
-        final counterSource =
-            partLimitBytes != null ? value.text : effectiveText;
-        final usedBytes = utf8.encode(counterSource).length;
+        final usedBytes = utf8.encode(effectiveText).length;
         final ratio = maxBytes > 0 ? usedBytes / maxBytes : 0.0;
+        final packetBytes = this.packetBytes ?? maxBytes;
+        final maySplit = packetBytes < maxBytes;
         final showCounter = counterOnlyNearLimit
-            ? ratio > warningThreshold
+            ? ratio > warningThreshold ||
+                  maySplit && usedBytes > packetBytes * warningThreshold
             : !(hideCounterWhenEmpty && value.text.isEmpty);
         final showSoftLimitNote =
+            !maySplit &&
             softLimitNote != null &&
             softLimitBytes != null &&
             usedBytes > softLimitBytes!;
 
-        // When the message is longer than one part, surface the chunk count
-        // rather than a meaningless "/ maxBytes" that we no longer enforce.
-        final String counterText;
-        if (partLimitBytes != null && usedBytes > partLimitBytes!) {
-          final parts = splitMessageForMeshCore(
-                  counterSource, limit: partLimitBytes!)
-              .parts.length;
-          counterText = '$usedBytes B · $parts parts';
-        } else {
-          counterText = '$usedBytes / $maxBytes';
-        }
-
         final counterColor = ratio > errorThreshold
             ? Theme.of(context).colorScheme.error
             : ratio > warningThreshold
-                ? Theme.of(context).colorScheme.tertiary
-                : Theme.of(context).colorScheme.onSurfaceVariant;
+            ? Theme.of(context).colorScheme.tertiary
+            : Theme.of(context).colorScheme.onSurfaceVariant;
 
         final softNote = showSoftLimitNote
             ? Text(
@@ -163,7 +136,13 @@ class ByteCountedTextField extends StatelessWidget {
               )
             : null;
         final counter = Text(
-          counterText,
+          maySplit
+              ? context.l10n.chat_byteCountPackets(
+                  usedBytes,
+                  maxBytes,
+                  usedBytes > packetBytes ? 2 : 1,
+                )
+              : '$usedBytes / $maxBytes',
           style: TextStyle(fontSize: 12, color: counterColor),
         );
 
@@ -179,14 +158,14 @@ class ByteCountedTextField extends StatelessWidget {
               autofocus: autofocus,
               inputFormatters: [
                 ...extraFormatters,
-                if (blockInput)
-                  Utf8LengthLimitingTextInputFormatter(
-                    maxBytes,
-                    encoder: encoder,
-                  ),
+                Utf8LengthLimitingTextInputFormatter(
+                  maxBytes,
+                  encoder: encoder,
+                ),
               ],
               textCapitalization: textCapitalization,
-              decoration: decoration ??
+              decoration:
+                  decoration ??
                   InputDecoration(
                     hintText: hintText,
                     border: const OutlineInputBorder(),

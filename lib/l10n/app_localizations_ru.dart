@@ -2520,6 +2520,17 @@ class AppLocalizationsRu extends AppLocalizations {
       'Время этого сообщения в будущем, поэтому часы отправителя могут быть неверны. Сообщение показано в порядке получения.';
 
   @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets packets',
+      one: '1 packet',
+    );
+    return '$used / $max · $_temp0';
+  }
+
+  @override
   String chat_messageTooLong(int maxBytes) {
     return 'Сообщение слишком длинное (макс. $maxBytes байт).';
   }
@@ -3130,11 +3141,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String chat_unread(int count) {
     return 'Непрочитанных: $count';
-  }
-
-  @override
-  String chat_parts(Object count) {
-    return '$count частей';
   }
 
   @override

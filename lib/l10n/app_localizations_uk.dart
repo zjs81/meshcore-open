@@ -2514,6 +2514,17 @@ class AppLocalizationsUk extends AppLocalizations {
       'Час цього повідомлення в майбутньому, тож годинник відправника може бути неточним. Повідомлення показано в порядку отримання.';
 
   @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets packets',
+      one: '1 packet',
+    );
+    return '$used / $max · $_temp0';
+  }
+
+  @override
   String chat_messageTooLong(int maxBytes) {
     return 'Повідомлення занадто довге (макс. $maxBytes байт).';
   }
@@ -3125,11 +3136,6 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String chat_unread(int count) {
     return 'Непрочитано: $count';
-  }
-
-  @override
-  String chat_parts(Object count) {
-    return '$count частин';
   }
 
   @override

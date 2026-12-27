@@ -23,10 +23,6 @@ DateTime legacyAwareReceivedAt(Map<String, dynamic> json) {
   final now = DateTime.now();
   return timestamp.isAfter(now) ? now : timestamp;
 }
-/// Per-part transmission status for multi-part (split) outgoing messages.
-/// Mirrors [MessageStatus] but adds [rerequested], which means the receiver
-/// explicitly asked for this part again via an MCREQ control message.
-enum PartStatus { pending, sent, delivered, failed, rerequested }
 
 class Message {
   static const Object _unset = Object();
@@ -64,29 +60,6 @@ class Message {
   final Map<String, MessageStatus> reactionStatuses;
   final Uint8List fourByteRoomContactKey;
 
-  /// Number of physical part-messages that were merged into this one (multi-
-  /// part MeshCore messages split with a ` [x/y]` suffix). 1 when the message
-  /// was not merged. Used by the UI to show "N parts" instead of inline
-  /// suffixes.
-  final int partCount;
-
-  /// Per-part transmission status for multi-part outgoing messages, aligned
-  /// with [partCount] (index 0 = part 1, etc.). `null` for single-part
-  /// messages. The UI renders a `1 2 3 4` row coloured by each entry.
-  final List<PartStatus>? partStatuses;
-
-  /// The 2-char hex multi-part message id (the `#hh` suffix) for an outgoing
-  /// split message, or `null` for single-part messages. Shown in the UI next
-  /// to the part-status row so it can be correlated with an inbound MCREQ.
-  final String? partMsgId;
-
-  /// For a part of a multi-part outgoing message, the [messageId] of the
-  /// parent bubble that owns it and this part's 0-based index. Lets the
-  /// retry/ACK pipeline update the parent's per-part status instead of
-  /// creating a separate bubble for each chunk.
-  final String? parentMessageId;
-  final int? partIndex;
-
   Message({
     required this.senderKey,
     required this.text,
@@ -114,11 +87,6 @@ class Message {
     Uint8List? fourByteRoomContactKey,
     Map<String, List<String?>>? reactions,
     Map<String, MessageStatus>? reactionStatuses,
-    this.partCount = 1,
-    this.partStatuses,
-    this.partMsgId,
-    this.parentMessageId,
-    this.partIndex,
   }) : messageId =
            messageId ??
            '${timestamp.millisecondsSinceEpoch}_${pubKeyToHex(senderKey)}_${text.hashCode}',
@@ -136,6 +104,7 @@ class Message {
       timestamp.difference(receivedAt) > futureTimestampTolerance;
 
   Message copyWith({
+    String? text,
     MessageStatus? status,
     int? retryCount,
     int? estimatedTimeoutMs,
@@ -148,7 +117,6 @@ class Message {
     bool? isCli,
     bool? isSmazCompressed,
     bool? isBookmarked,
-    Object? text = _unset,
     Object? originalText = _unset,
     Object? translatedText = _unset,
     Object? translatedLanguageCode = _unset,
@@ -157,15 +125,10 @@ class Message {
     Map<String, List<String?>>? reactions,
     Map<String, MessageStatus>? reactionStatuses,
     Uint8List? fourByteRoomContactKey,
-    int? partCount,
-    List<PartStatus>? partStatuses,
-    String? partMsgId,
-    String? parentMessageId,
-    int? partIndex,
   }) {
     return Message(
       senderKey: senderKey,
-      text: text == _unset ? this.text : text as String,
+      text: text ?? this.text,
       timestamp: timestamp,
       receivedAt: receivedAt,
       isOutgoing: isOutgoing,
@@ -199,11 +162,6 @@ class Message {
       reactionStatuses: reactionStatuses ?? this.reactionStatuses,
       fourByteRoomContactKey:
           fourByteRoomContactKey ?? this.fourByteRoomContactKey,
-      partCount: partCount ?? this.partCount,
-      partStatuses: partStatuses ?? this.partStatuses,
-      partMsgId: partMsgId ?? this.partMsgId,
-      parentMessageId: parentMessageId ?? this.parentMessageId,
-      partIndex: partIndex ?? this.partIndex,
     );
   }
 

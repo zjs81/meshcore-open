@@ -2486,6 +2486,17 @@ class AppLocalizationsSv extends AppLocalizations {
       'Det här meddelandets tid ligger i framtiden, så avsändarens klocka kan vara fel. Det visas i den ordning det kom in.';
 
   @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets packets',
+      one: '1 packet',
+    );
+    return '$used / $max · $_temp0';
+  }
+
+  @override
   String chat_messageTooLong(int maxBytes) {
     return 'Meddelandet är för långt (max $maxBytes byte).';
   }
@@ -3070,11 +3081,6 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String chat_unread(int count) {
     return 'Olästa: $count';
-  }
-
-  @override
-  String chat_parts(Object count) {
-    return '$count delar';
   }
 
   @override

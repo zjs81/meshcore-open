@@ -68,6 +68,7 @@ Future<_Harness> _harness(WidgetTester tester) async {
 Widget _app(
   _Harness h, {
   int maxBytes = 160,
+  int? packetBytes,
   Widget? replyPreview,
   bool disableAnimations = false,
   Brightness brightness = Brightness.light,
@@ -78,6 +79,7 @@ Widget _app(
     controller: h.controller,
     focusNode: h.focusNode,
     maxBytes: maxBytes,
+    packetBytes: packetBytes,
     onSend: () => h.sends++,
     sendTooltip: _l10n.chat_sendMessage,
     mentionCandidates: mentionCandidates,
@@ -880,5 +882,22 @@ void main() {
     await tester.tap(_send);
     expect(h.sends, 1);
     expect(h.controller.text, '@big');
+  });
+
+  testWidgets('the counter says when a message takes two packets, and typing '
+      'stops at the limit', (tester) async {
+    final h = await _harness(tester);
+    await tester.pumpWidget(_app(h, maxBytes: 20, packetBytes: 10));
+    await tester.pumpAndSettle();
+
+    await _type(tester, 'seven b');
+    expect(find.textContaining('packet'), findsNothing);
+    await _type(tester, 'eight by');
+    expect(find.text('8 / 20 · 1 packet'), findsOneWidget);
+    await _type(tester, 'eleven byte');
+    expect(find.text('11 / 20 · 2 packets'), findsOneWidget);
+    await _type(tester, 'x' * 30);
+    expect(h.controller.text, 'x' * 20);
+    expect(find.text('20 / 20 · 2 packets'), findsOneWidget);
   });
 }

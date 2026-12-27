@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -41,7 +42,6 @@ import '../services/translation_service.dart';
 import '../widgets/chat_composer.dart';
 import '../widgets/chat_send_pipeline.dart';
 import '../widgets/chat_zoom_wrapper.dart';
-import '../widgets/translated_message_content.dart';
 import '../widgets/message_bubble_frame.dart';
 import '../widgets/message_hover_actions.dart';
 import '../widgets/reaction_chips.dart';
@@ -49,7 +49,6 @@ import '../widgets/right_click_menu_area.dart';
 import '../widgets/chat_day_separator.dart';
 import 'bookmarks_screen.dart';
 import 'channel_chat_screen.dart';
-import '../utils/message_split.dart';
 import 'channel_message_path_screen.dart';
 import 'chat_compression_screen.dart';
 import 'contacts_screen.dart' show confirmRemoveContact;
@@ -62,7 +61,7 @@ import '../widgets/routing_sheet.dart';
 import '../widgets/room_login_dialog.dart';
 import '../widgets/radio_stats_entry.dart';
 import '../widgets/sync_progress_overlay.dart';
-import '../utils/message_fold.dart';
+import '../widgets/translated_message_content.dart';
 import '../l10n/l10n.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../widgets/unread_divider.dart';
@@ -770,18 +769,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     List<Message> messages,
     MeshCoreConnector connector,
   ) {
-    // Merge consecutive multi-part messages (each ending in ` [x/y]`) into a
-    // single logical message so long replies render as one markdown bubble.
-    final folded = foldPartMessages<Message>(
-      messages: messages,
-      getDirection: (m) => m.isOutgoing,
-      getText: (m) => m.text,
-      buildMerged: (first, mergedText, partCount) =>
-          first.copyWith(text: mergedText, partCount: partCount),
-      getPartCount: (m) => m.partCount,
-    );
     // Reverse messages so newest appear at bottom with reverse: true
-    final reversedMessages = folded.map((f) => f.representative).toList().reversed.toList();
+    final reversedMessages = messages.reversed.toList();
     final itemCount = reversedMessages.length + (_isLoadingOlder ? 1 : 0);
 
     // A reader scrolled up keeps their place when messages arrive below, as
@@ -951,11 +940,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     return ChatComposer(
       controller: _textController,
       focusNode: _textFieldFocusNode,
-      maxBytes: maxContactMessageBytes(),
-      // DMs are auto-split into multi-part chunks by the connector, so long
-      // text is allowed and the counter reports the part count instead.
-      blockInput: false,
-      partLimitBytes: dmMessagePartLimit,
+      maxBytes: connector.maxContactPayloadBytes(widget.contact),
+      packetBytes: maxContactMessageBytes(),
       softLimitBytes: maxTextPayloadBytesAfterFullLengthAttempts,
       softLimitNote: context.l10n.chat_longMessageRetryNote(
         maxFullLengthTextAttempt + 1,
@@ -1033,7 +1019,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       context: context,
       controller: _textController,
       focusNode: _textFieldFocusNode,
-      maxBytes: maxContactMessageBytes(),
+      maxBytes: connector.maxContactPayloadBytes(contact),
       encodeOutbound: (text) =>
           connector.prepareContactOutboundText(contact, text),
     );
@@ -1079,8 +1065,20 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     if (!ensureRadioConnected(context)) return;
     var outgoingText = translation.text;
 
-    // Long messages are automatically split into multi-part chunks by
-    // connector.sendMessage, so we no longer reject on length here.
+    final maxBytes = connector.maxContactPayloadBytes(
+      _resolveContact(connector),
+    );
+    final outboundText = connector.prepareContactOutboundText(
+      _resolveContact(connector),
+      outgoingText,
+    );
+    if (utf8.encode(outboundText).length > maxBytes) {
+      showDismissibleSnackBar(
+        context,
+        content: Text(context.l10n.chat_messageTooLong(maxBytes)),
+      );
+      return;
+    }
 
     // This is only for cyr2lat compression - to see the message being sent in the same format as the other person will receive
     try {
@@ -2208,28 +2206,6 @@ class _MessageBubble extends StatelessWidget {
                                 spacing: 4,
                                 crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
-                                  if (message.partCount > 1) ...[
-                                    const SizedBox(width: 2),
-                                    Icon(
-                                      Icons.segment,
-                                      size: 10 * textScale,
-                                      color: metaColor,
-                                    ),
-                                    Text(
-                                      context.l10n.chat_parts(message.partCount),
-                                      style: MeshTheme.mono(
-                                        fontSize: 9 * textScale,
-                                        color: metaColor,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    _PartStatusRow(
-                                      statuses: message.partStatuses,
-                                      metaColor: metaColor,
-                                      textScale: textScale,
-                                      msgId: message.partMsgId,
-                                    ),
-                                  ],
                                   Text(
                                     formatChatTime(context, message.timestamp),
                                     style: MeshTheme.mono(
@@ -2383,73 +2359,5 @@ class _MessageBubble extends StatelessWidget {
 
   Widget _buildAvatar(String senderName) {
     return AvatarCircle(name: senderName, size: 32);
-  }
-}
-
-/// Renders the per-part status row `1 2 3 4` on an outgoing multi-part
-/// bubble. Each digit is coloured by its [PartStatus]: grey = pending/sending,
-/// green = sent/acked, red = failed, amber = re-requested (MCREQ received).
-/// [msgId] (the `#hh` suffix) is shown first so it can be matched against an
-/// inbound MCREQ control message.
-class _PartStatusRow extends StatelessWidget {
-  const _PartStatusRow({
-    required this.statuses,
-    required this.metaColor,
-    required this.textScale,
-    this.msgId,
-  });
-
-  final List<PartStatus>? statuses;
-  final Color metaColor;
-  final double textScale;
-  final String? msgId;
-
-  Color _colorFor(PartStatus s) {
-    switch (s) {
-      case PartStatus.sent:
-      case PartStatus.delivered:
-        return MeshPalette.signal;
-      case PartStatus.failed:
-        return Colors.redAccent;
-      case PartStatus.rerequested:
-        return MeshPalette.warn;
-      case PartStatus.pending:
-        return metaColor;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final list = statuses;
-    if (list == null || list.isEmpty) {
-      return const SizedBox.shrink();
-    }
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (msgId != null) ...[
-          Text(
-            '#$msgId',
-            style: MeshTheme.mono(
-              fontSize: 9 * textScale,
-              color: metaColor,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(width: 3),
-        ],
-        for (var i = 0; i < list.length; i++) ...[
-          if (i > 0) const SizedBox(width: 2),
-          Text(
-            '${i + 1}',
-            style: MeshTheme.mono(
-              fontSize: 9 * textScale,
-              color: _colorFor(list[i]),
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ],
-      ],
-    );
   }
 }

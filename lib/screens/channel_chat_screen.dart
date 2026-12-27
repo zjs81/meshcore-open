@@ -64,7 +64,6 @@ import '../widgets/filtered_message_ghost.dart';
 import '../widgets/chat_composer.dart';
 import '../widgets/chat_send_pipeline.dart';
 import '../widgets/chat_zoom_wrapper.dart';
-import '../widgets/translated_message_content.dart';
 import '../widgets/message_bubble_frame.dart';
 import '../widgets/message_hover_actions.dart';
 import '../widgets/reaction_chips.dart';
@@ -77,7 +76,7 @@ import '../widgets/image_send_preview_sheet.dart';
 import '../widgets/message_status_icon.dart';
 import '../widgets/radio_stats_entry.dart';
 import '../widgets/sync_progress_overlay.dart';
-import '../utils/message_fold.dart';
+import '../widgets/translated_message_content.dart';
 import '../widgets/unread_divider.dart';
 import '../theme/mesh_theme.dart';
 import '../widgets/future_timestamp_indicator.dart';
@@ -1080,33 +1079,6 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                           final messages = connector.getChannelMessages(
                             widget.channel,
                           );
-                          // Fold multi-part channel messages into single rows.
-                          final folded = foldPartMessages<ChannelMessage>(
-                            messages: messages,
-                            getDirection: (m) => m.isOutgoing,
-                            getText: (m) => m.text,
-                            // Channel authors live in the text ("Alice: ..."),
-                            // not on the model — group by that prefix so parts
-                            // from two different senders never merge.
-                            getGroupKey: (m) => m.text.split(':').first,
-                            buildMerged: (first, mergedText, partCount) =>
-                                first.copyWith(text: mergedText, partCount: partCount),
-                          );
-                          // A filtered part must keep the whole merged row
-                          // hidden: `copyWith` on the representative only
-                          // carries part 1's verdict, so a spam word in a
-                          // later part would leak through the merge.
-                          final messagesForRows = folded.map((f) {
-                            if (f.parts.length <= 1) return f.representative;
-                            final rep = f.representative;
-                            if (rep.isFiltered) return rep;
-                            final hidden = f.parts.where(
-                                (m) => m.filterReason != null);
-                            if (hidden.isEmpty) return rep;
-                            return rep.copyWith(
-                              filterReason: hidden.first.filterReason,
-                            );
-                          }).toList();
                           // A filtered message must not trigger holiday effects.
                           final newest = connector.latestVisibleChannelMessage(
                             widget.channel,
@@ -1123,17 +1095,16 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                           );
                           final layout = _transcriptLayoutFor(
                             context,
-                            messagesForRows,
+                            messages,
                           );
                           final slots = _channelSlots(
                             context,
                             layout,
-                            messagesForRows,
+                            messages,
                           );
                           // Fewer entries than messages means the message filter
                           // hid or collapsed some.
-                          final hidesMessages =
-                              layout.length < messagesForRows.length;
+                          final hidesMessages = layout.length < messages.length;
                           if (hidesMessages) _scheduleHiddenHistoryBackfill();
 
                           if (slots.isEmpty) {
@@ -2350,7 +2321,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       context: context,
       controller: _textController,
       focusNode: _textFieldFocusNode,
-      maxBytes: maxChannelMessageBytes(connector.selfName),
+      maxBytes: connector.maxChannelPayloadBytes(widget.channel.index),
       encodeOutbound: (text) {
         final replyTo = _replyingToMessage;
         return connector.prepareChannelOutboundText(
@@ -3436,22 +3407,26 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       (s) => s.settings.uploadIpfsEndpoint.trim().isNotEmpty,
     );
     final replyTo = _replyingToMessage;
-    final replyPrefixBytes = replyTo == null
-        ? 0
-        : utf8.encode(_replyPrefix(replyTo)).length;
-    final maxBytes = math.max(
-      0,
-      maxChannelMessageBytes(selfName) - replyPrefixBytes,
-    );
+    final replyPrefix = replyTo == null ? '' : _replyPrefix(replyTo);
+    final packetBytes = maxChannelMessageBytes(selfName);
+    // The encoder counts the reply prefix, as it is compressed with the text.
+    final maxBytes = useEncoder
+        ? context.read<MeshCoreConnector>().maxChannelPayloadBytes(
+            widget.channel.index,
+          )
+        : math.max(0, packetBytes - utf8.encode(replyPrefix).length);
     final scheme = Theme.of(context).colorScheme;
     return ChatComposer(
       controller: _textController,
       focusNode: _textFieldFocusNode,
       maxBytes: maxBytes,
+      packetBytes: packetBytes,
       encoder: useEncoder
-          ? (text) => context
-                .read<MeshCoreConnector>()
-                .prepareChannelOutboundText(widget.channel.index, text)
+          ? (text) =>
+                context.read<MeshCoreConnector>().prepareChannelOutboundText(
+                  widget.channel.index,
+                  '$replyPrefix$text',
+                )
           : null,
       onSend: _sendMessage,
       sendTooltip: context.l10n.chat_sendMessage,
@@ -3581,7 +3556,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       messageText = '${_replyPrefix(replyTo)}$messageText';
     }
 
-    final maxBytes = maxChannelMessageBytes(connector.selfName);
+    final maxBytes = connector.maxChannelPayloadBytes(widget.channel.index);
     final outboundText = connector.prepareChannelOutboundText(
       widget.channel.index,
       messageText,

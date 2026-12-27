@@ -51,7 +51,7 @@ The composer is a rounded bubble at the bottom of the chat with one round button
 - **Share my location**: Sends your radio's current position (from the radio, not the phone's GPS) as a location pin. You're asked for a label (default: your node name) before sending; the keyboard's Send key confirms. If the radio reports no usable position (none set, or 0,0), the item is hidden and a snackbar says "Your radio has no location set". Location shares follow the same send cooldown as typed messages and are never sent as a reply. In channel chat the menu also holds **Send low-res image over radio** (not on web) when image messages are set up
 - **Text field**: Auto-capitalization, enforces the UTF-8 byte limit in real time. It grows to five lines (fewer with very large text while the keyboard is open), then scrolls
 - **Mentions**: Typing `@` at the start of a word opens a short list above the field. In a channel the people who recently posted there come first, then contacts. In a direct chat the open contact comes first, then the others. The list uses the same fuzzy ranking as contact search, so `@bigbro` can offer Big Brother and `@zrep` can offer `z-repeater`. Tap a row (or press Enter, on a keyboard) to replace the `@query` with `@[Name] ` — the same token a reply sends, including names that contain spaces or emoji. Space, Esc, or moving the cursor off the `@query` closes the list. The list stays above the field while the soft keyboard is open.
-- **Byte counter**: appears in the bottom-right of the bubble once a message passes 70 % of the limit, and turns red near the limit
+- **Byte counter**: appears in the bottom-right of the bubble once a message passes 70 % of the limit, and turns red near the limit. With [compression](#compression) on it counts the compressed size, appears from 70 % of one packet, and says whether the message takes 1 or 2 packets
 - **Translation button** (inside the bubble, right): Shown only when translation is enabled in App Settings. Tap to configure outgoing-message translation language and on/off toggle.
 - **Reply preview**: In channel chat, replying shows the quoted message at the top of the bubble with a **✕** to cancel and, when the original had a region, the region chip
 - With a hardware keyboard (browsers, desktop apps, iPhone and iPad): Enter or Numpad Enter sends, Shift+Enter starts a new line. In the Android app, Enter and Shift+Enter both start a new line
@@ -129,7 +129,27 @@ When enabled in App Settings, additional metadata appears inside each bubble:
 
 - **Direct messages**: 156 bytes (UTF-8) — enforced in real-time by the input formatter
 - **Channel messages**: 160 minus sender name UTF-8 byte length minus 2 bytes for the `"<name>: "` prefix (the name counts as at most 31 bytes, and as 31 when unknown)
+- With [compression](#compression) on (SMAZ or Cyr2Lat), a message may take **two packets**, so the prepared text can be nearly twice as long. Room chats always stay at one packet, because room servers shorten long posts
 - Over-length paste shows a snackbar error
+
+## Two-Packet Messages
+
+With compression on, a message that doesn't fit in one packet after compression is cut in two and sent as two standard text messages. With compression off nothing is ever split, and nothing takes more than two packets. Channels and direct messages use the same format, in `lib/services/message_fragments.dart`:
+
+```
+1:s:<compressed part 1><hash>
+2:<compressed part 2>
+```
+
+- The whole message is compressed first, then cut, so `s:` is the start of the normal [SMAZ payload](additional-features.md#smaz-lossless). When compression didn't make the text shorter, or the chat uses Cyr2Lat, there is no `s:` and the parts are plain text
+- `<hash>` is the last four characters of the first packet: standard Base64 of the first 3 bytes of the SHA-256 of the complete second fragment in UTF-8, including its `2:`. In a channel the `<name>: ` prefix is not part of the fragment
+- The first packet is filled up, without cutting a character in two. The most a message can take is `2 × packet limit − 11` bytes (301 in a direct message)
+- **Direct messages**: the second packet is sent once the first is delivered, each as an ordinary message with its own ACK and the usual retries. The one bubble shows delivered when both are, and failed when either fails. **Retry** sends the whole message again
+- **Channels**: both packets carry the same timestamp and region and are sent once, one after the other. **Resend channel messages until they travel far enough** does not apply to them
+
+On the receiving side the two fragments may arrive in either order. They are joined when the hash matches, they come from the same sender in the same chat, and at most 10 minutes passed between them. If the hash matches fragments with different text, nothing is joined. The joined message then goes through the message filter, duplicate check, unread count, translation and notification like any other.
+
+Until its other half arrives, a fragment is shown as it came in, so ordinary text such as `2:30 works for me` is never held back; the joined message then replaces it without counting or notifying again. Only the unreadable compressed start (`1:s:…`) doesn't notify by itself: the notification comes with the joined message. Missing halves are never asked for again. After a restart a half that arrived earlier can no longer be joined. Apps without this feature show the two fragments as text.
 
 ## Send Queue
 

@@ -2511,6 +2511,17 @@ class AppLocalizationsSl extends AppLocalizations {
       'Čas tega sporočila je v prihodnosti, zato je ura pošiljatelja morda napačna. Prikazano je v vrstnem redu prispetja.';
 
   @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets packets',
+      one: '1 packet',
+    );
+    return '$used / $max · $_temp0';
+  }
+
+  @override
   String chat_messageTooLong(int maxBytes) {
     return 'Pošiljanje sporočila je onemogočeno, saj je preveliko (maksimalno $maxBytes byte-ov).';
   }
@@ -3111,11 +3122,6 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String chat_unread(int count) {
     return 'Nerešeno: $count';
-  }
-
-  @override
-  String chat_parts(Object count) {
-    return '$count deli';
   }
 
   @override

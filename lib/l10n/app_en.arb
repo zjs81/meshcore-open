@@ -1268,6 +1268,21 @@
   "chat_location": "Location",
   "chat_typeMessage": "Type a message...",
   "chat_futureTimestampWarning": "This message's time is in the future, so the sender's clock may be wrong. It is shown in the order it arrived.",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 packet} other{{packets} packets}}",
+  "@chat_byteCountPackets": {
+    "description": "Counter under the message field when compression is on: bytes used, most bytes allowed, and the radio packets the message takes (1 or 2)",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "packets": {
+        "type": "int"
+      }
+    }
+  },
   "chat_messageTooLong": "Message too long (max {maxBytes} bytes).",
   "@chat_messageTooLong": {
     "placeholders": {
@@ -1633,7 +1648,6 @@
     }
   },
   "chat_unread": "Unread: {count}",
-  "chat_parts": "{count} parts",
   "@chat_unread": {
     "placeholders": {
       "count": {
