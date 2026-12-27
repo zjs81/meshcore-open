@@ -303,6 +303,7 @@ class MeshCoreConnector extends ChangeNotifier {
       {}; // contactPubKeyHex -> Set of "targetHash_emoji"
 
   StreamSubscription<List<ScanResult>>? _scanSubscription;
+  Object? _lastScanError;
   StreamSubscription<bool>? _isScanningSubscription;
   StreamSubscription<BluetoothConnectionState>? _connectionSubscription;
   StreamSubscription<List<int>>? _notifySubscription;
@@ -768,6 +769,9 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   List<Channel> get channels => List.unmodifiable(_channels);
+
+  /// Why the system ended the last scan after it started, or null.
+  Object? get lastScanError => _lastScanError;
   bool get isConnected => _state == MeshCoreConnectionState.connected;
   bool get isLoadingContacts => _isLoadingContacts;
   bool get hasLoadedContacts => _hasLoadedContacts;
@@ -3123,6 +3127,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
     _scanResults.clear();
     _linuxSystemScanResults.clear();
+    _lastScanError = null;
     _setState(MeshCoreConnectionState.scanning);
 
     // Ensure any previous scan is fully stopped. Guard with isScanningNow to
@@ -3201,13 +3206,19 @@ class MeshCoreConnector extends ChangeNotifier {
       await _loadLinuxSystemDevicesForScan();
     }
 
-    _scanSubscription = FlutterBluePlus.scanResults.listen((results) {
-      _scanResults
-        ..clear()
-        ..addAll(results);
-      _mergeLinuxSystemScanResults();
-      notifyListeners();
-    });
+    _scanSubscription = FlutterBluePlus.scanResults.listen(
+      (results) {
+        _scanResults
+          ..clear()
+          ..addAll(results);
+        _mergeLinuxSystemScanResults();
+        notifyListeners();
+      },
+      onError: (Object error) {
+        _lastScanError = error;
+        _appDebugLogService?.warn('Scan failure: $error', tag: 'BLE Scan');
+      },
+    );
 
     try {
       // Filter by the Nordic UART Service UUID rather than by advertised

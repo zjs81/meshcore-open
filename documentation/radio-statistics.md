@@ -6,6 +6,10 @@ These statistics describe the radio connected to the app. They are separate from
 
 Use Settings → Radio stats, or a radio-stats shortcut where shown. The companion must report firmware version code **8+**. On unsupported firmware the Settings tile is disabled and its subtitle shows the firmware requirement; an unsupported or disconnected radio shows an explanatory state instead of statistics.
 
+In the Contacts, Channels and Map app bars the shortcut is the round dot that blinks with radio traffic. It is left out when the title has less than 220 dp. A note at the top of the statistics page says what the blinking dot means.
+
+The signal icon beside it shows how well the radio hears nearby repeaters. Tap it for the list. Before any repeater has been heard directly, a tap explains what the icon means.
+
 ## Read the measurements
 
 | Measurement | Meaning |

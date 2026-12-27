@@ -30,6 +30,7 @@ English, French, Spanish, German, Polish, Slovenian, Portuguese, Italian, Chines
 
 ### How It Works
 - All UI strings go through Flutter's ARB localization system
+- The picker lists each language by its own name (Deutsch, Українська, 中文)
 - Language can follow the system locale or be explicitly overridden
 - A system language the app does not support falls back to English (see the Language setting for an iOS and macOS exception)
 - Changes take effect immediately
@@ -246,15 +247,15 @@ Exports contacts with GPS coordinates to a `.gpx` file: the share sheet on phone
 
 ---
 
-## Pinch-to-Zoom Chat Text
+## Chat Text Size
 
 ### What It Does
-Users can pinch to scale all chat text up or down within a session.
+Makes all chat text larger or smaller: pinch with two fingers in a chat, or use the **Chat text size** slider in App Settings → Appearance. Double-tap in a chat, or tap **Reset to default size**, to go back to 100%.
 
 ### How It Works
-- Implemented via `ChatTextScaleService` and `ChatZoomWrapper`
+- Implemented via `ChatTextScaleService`, `ChatZoomWrapper` (pinch) and `ChatTextSizeSetting` (slider)
 - Scale range: 0.8× to 1.8×
-- The chosen scale persists across the session via the service
+- The chosen size is saved and kept after a restart
 
 ---
 

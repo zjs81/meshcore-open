@@ -129,6 +129,8 @@ Tapping a decimal GPS coordinate in a message or bookmark opens a focused **Loca
 - From a contact's long-press menu → "Path Trace / Ping"
 - From a message's path view → radar icon
 
+When no reply comes back, the page says a node on the route may be out of range or switched off, with a **Retry** button.
+
 ### Building a Custom Trace on the Map
 1. Open the map menu and choose **Path Trace**. A panel appears at the top of the map.
 2. Tap nodes on the map in the order the trace should travel. **Remove Last** and **Clear** edit the list.
