@@ -25,10 +25,12 @@ import UserNotifications
         }
         let count = (call.arguments as? Int) ?? 0
         UNUserNotificationCenter.current().setBadgeCount(max(0, count)) { error in
-          if let error = error {
-            result(FlutterError(code: "badge", message: error.localizedDescription, details: nil))
-          } else {
-            result(nil)
+          DispatchQueue.main.async {
+            if let error = error {
+              result(FlutterError(code: "badge", message: error.localizedDescription, details: nil))
+            } else {
+              result(nil)
+            }
           }
         }
       }
