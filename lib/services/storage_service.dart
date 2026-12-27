@@ -30,7 +30,7 @@ class StorageService {
 
   String _publicKeyHex = '';
   set setPublicKeyHex(String value) =>
-      _publicKeyHex = value.length > 10 ? value.substring(0, 10) : '';
+      _publicKeyHex = value.length >= 10 ? value.substring(0, 10) : '';
 
   String _pathHistoryKey(String contactPubKeyHex) => _publicKeyHex.isEmpty
       ? '$_pathHistoryPrefix$contactPubKeyHex'
