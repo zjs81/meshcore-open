@@ -281,6 +281,35 @@ void main() {
     expect(shown.single, isNot(contains('1:s:')));
   });
 
+  test('a first half received again after a lost ACK leaves no half behind, '
+      'even with another message in between', () async {
+    final sam = contact('Sam');
+    await connector.setContactCompressionMode(
+      sam.publicKeyHex,
+      ChatCompressionMode.off,
+    );
+    final text = _long('Twice.');
+    final packets = MessageFragments.split(Smaz.encodeIfSmaller(text), 156)!;
+    final before = connector.getMessages(sam).length;
+    hearDirect(packets[0], clock);
+    await connector.sendMessage(sam, 'On my way');
+    hearDirect(packets[0], clock);
+    hearDirect(packets[1], clock + 9);
+    expect(
+      connector.getMessages(sam).map((m) => m.text),
+      isNot(contains(packets[0])),
+    );
+    expect(connector.getMessages(sam), hasLength(before + 2));
+    // The connector is shared, so the next test starts with nothing in flight.
+    await _waitFor(
+      () => connector
+          .getMessages(sam)
+          .any(
+            (m) => m.text == 'On my way' && m.status == MessageStatus.delivered,
+          ),
+    );
+  });
+
   group('sending a direct message', () {
     test('one bubble is delivered once both packets are', () async {
       final maya = contact('Maya');
