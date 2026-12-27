@@ -4945,6 +4945,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get channelPath_noHopDetails => '此数据包未提供详细信息';
 
   @override
+  String get channelPath_tooLongForRoute => '这条消息太长，无线电无法报告其路径。';
+
+  @override
   String get channelPath_loadingOnlineMap => '正在从在线地图加载中继器位置...';
 
   @override

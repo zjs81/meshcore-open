@@ -380,7 +380,9 @@ class _ChannelMessagePathScreenState extends State<ChannelMessagePathScreen> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              l10n.channelPath_noHopDetails,
+              widget.channelMessage && widget.message.isTooLongForRoute
+                  ? l10n.channelPath_tooLongForRoute
+                  : l10n.channelPath_noHopDetails,
               style: TextStyle(color: scheme.onSurfaceVariant),
             ),
           ),

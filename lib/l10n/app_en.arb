@@ -2929,6 +2929,7 @@
   "channelPath_otherObservedPaths": "Other Observed Paths",
   "channelPath_repeaterHops": "Repeater Hops",
   "channelPath_noHopDetails": "Hop details are not provided for this packet.",
+  "channelPath_tooLongForRoute": "This message was too long for the radio to report its route.",
   "channelPath_loadingOnlineMap": "Loading repeater locations from the online map...",
   "channelPath_messageDetails": "Message Details",
   "channelPath_senderLabel": "Sender",

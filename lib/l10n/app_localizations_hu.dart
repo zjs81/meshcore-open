@@ -5313,6 +5313,10 @@ class AppLocalizationsHu extends AppLocalizations {
       'Ennél a csomagnál az ugrásrészletek nincsenek megadva.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'Ez az üzenet túl hosszú volt ahhoz, hogy a rádió jelenteni tudja az útvonalát.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Ismétlők helyének betöltése az online térképről...';
 

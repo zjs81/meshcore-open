@@ -5313,6 +5313,10 @@ class AppLocalizationsSl extends AppLocalizations {
       'Podrobnosti o paketu za dostavo niso navedene.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'To sporočilo je bilo predolgo, da bi radio lahko sporočil njegovo pot.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Nalaganje lokacij ponovitelnikov s spletnega zemljevida ...';
 

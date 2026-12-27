@@ -5317,6 +5317,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Os detalhes do pacote não estão disponíveis.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'Esta mensagem era muito longa para o rádio informar o caminho dela.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Carregando a localização dos repetidores do mapa online...';
 
@@ -16431,6 +16435,10 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get channelPath_noHopDetails =>
       'Os detalhes dos hops não são fornecidos para este pacote.';
+
+  @override
+  String get channelPath_tooLongForRoute =>
+      'Esta mensagem era demasiado longa para o rádio comunicar o respetivo caminho.';
 
   @override
   String get channelPath_loadingOnlineMap =>

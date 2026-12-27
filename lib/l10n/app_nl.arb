@@ -1495,6 +1495,7 @@
   "channelPath_otherObservedPaths": "Overige Waargenomen Paden",
   "channelPath_repeaterHops": "Repeater-hops",
   "channelPath_noHopDetails": "Voor dit pakket zijn geen hopdetails beschikbaar.",
+  "channelPath_tooLongForRoute": "Dit bericht was te lang, waardoor de radio het pad niet kon doorgeven.",
   "channelPath_messageDetails": "Details Bericht",
   "channelPath_senderLabel": "Afzender",
   "channelPath_timeLabel": "Tijd",

@@ -5306,6 +5306,10 @@ class AppLocalizationsCs extends AppLocalizations {
       'Podrobnosti o skocích nejsou pro tento paket k dispozici.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'Tato zpráva byla příliš dlouhá na to, aby rádio mohlo nahlásit její cestu.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Načítání poloh opakovačů z online mapy...';
 

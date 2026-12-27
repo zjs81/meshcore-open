@@ -1557,6 +1557,7 @@
   "channelPath_otherObservedPaths": "Autres chemins observés",
   "channelPath_repeaterHops": "Sauts du répéteur",
   "channelPath_noHopDetails": "Les détails de l'envoi ne sont pas fournis pour ce paquet.",
+  "channelPath_tooLongForRoute": "Ce message était trop long pour que la radio puisse indiquer son chemin.",
   "channelPath_messageDetails": "Détails du message",
   "channelPath_senderLabel": "Expéditeur",
   "channelPath_timeLabel": "Temps",

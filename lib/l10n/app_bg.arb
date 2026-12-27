@@ -1466,6 +1466,7 @@
   "channelPath_otherObservedPaths": "Други Наблюдавани Пътища",
   "channelPath_repeaterHops": "Повтарящи се скокове",
   "channelPath_noHopDetails": "Детайлите за пакета не са предоставени.",
+  "channelPath_tooLongForRoute": "Това съобщение беше твърде дълго, за да може радиото да предаде пътя му.",
   "channelPath_messageDetails": "Подробности на съобщението",
   "channelPath_senderLabel": "Изпращач",
   "channelPath_timeLabel": "Време",

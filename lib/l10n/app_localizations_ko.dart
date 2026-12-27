@@ -5066,6 +5066,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get channelPath_noHopDetails => '이 패키지에 대한 자세한 정보는 제공되지 않습니다.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      '이 메시지는 너무 길어서 무전기가 경로를 알려 줄 수 없었습니다.';
+
+  @override
   String get channelPath_loadingOnlineMap => '온라인 지도에서 리피터 위치를 불러오는 중...';
 
   @override

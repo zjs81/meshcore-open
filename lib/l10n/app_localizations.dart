@@ -9029,6 +9029,12 @@ abstract class AppLocalizations {
   /// **'Hop details are not provided for this packet.'**
   String get channelPath_noHopDetails;
 
+  /// No description provided for @channelPath_tooLongForRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'This message was too long for the radio to report its route.'**
+  String get channelPath_tooLongForRoute;
+
   /// No description provided for @channelPath_loadingOnlineMap.
   ///
   /// In en, this message translates to:

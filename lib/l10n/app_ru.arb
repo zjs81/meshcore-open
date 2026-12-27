@@ -883,6 +883,7 @@
   "channelPath_otherObservedPaths": "Другие наблюдаемые пути",
   "channelPath_repeaterHops": "Хопы через репитеры",
   "channelPath_noHopDetails": "Детали хопов для этого пакета не предоставлены.",
+  "channelPath_tooLongForRoute": "Это сообщение было слишком длинным, чтобы радио смогло передать его путь.",
   "channelPath_messageDetails": "Детали сообщения",
   "channelPath_senderLabel": "Отправитель",
   "channelPath_timeLabel": "Время",

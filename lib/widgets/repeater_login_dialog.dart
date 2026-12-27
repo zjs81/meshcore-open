@@ -135,6 +135,8 @@ class _RepeaterLoginDialogState extends State<RepeaterLoginDialog> {
     });
 
     final run = ++_loginRun;
+    // Read now: the dialog can be closed while an attempt waits for its answer.
+    final maxAttempts = _maxAttempts;
     try {
       final password = _passwordController.text;
       final repeater = _resolveRepeater(_connector);
@@ -160,14 +162,14 @@ class _RepeaterLoginDialogState extends State<RepeaterLoginDialog> {
       appLogger.info('Login routing: $selectionLabel', tag: 'RepeaterLogin');
       bool? loginResult;
       bool isAdmin = false;
-      for (int attempt = 0; attempt < _maxAttempts; attempt++) {
+      for (int attempt = 0; attempt < maxAttempts; attempt++) {
         if (!mounted || run != _loginRun) return;
         setState(() {
           _currentAttempt = attempt + 1;
         });
 
         appLogger.info(
-          'Sending login attempt ${attempt + 1}/$_maxAttempts',
+          'Sending login attempt ${attempt + 1}/$maxAttempts',
           tag: 'RepeaterLogin',
         );
         await _connector.sendFrame(loginFrame);

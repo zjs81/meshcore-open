@@ -172,7 +172,9 @@ A card titled "Repeater's Neighbors - N" listing each neighbor as:
 - SNR quality icon with color coding and label
 
 ### Key Interactions
-- Auto-queries up to 15 neighbors on open
+- Loads all neighbors on open, a page at a time. Each page is tried up to three times, and a late reply still counts
+- Search by name or hex key prefix; closest matches come first
+- The Map tab draws a line to each neighbor with a location, in the colour of its SNR. Tap a neighbor to highlight its line and see its distance, SNR and when it was last heard
 - Matches public key prefixes against known contacts to show names
 - Pull-to-refresh
 

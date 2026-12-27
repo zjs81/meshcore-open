@@ -5298,6 +5298,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Voor dit pakket zijn geen hopdetails beschikbaar.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'Dit bericht was te lang, waardoor de radio het pad niet kon doorgeven.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Repeaterlocaties laden van de online kaart...';
 

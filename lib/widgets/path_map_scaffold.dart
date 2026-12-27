@@ -133,6 +133,7 @@ MapOptions buildPathMapOptions({
   double maxZoom = kPathMapMaxZoom,
   PositionCallback? onPositionChanged,
   VoidCallback? onMapReady,
+  TapCallback? onTap,
   TapCallback? onLongPress,
   TapCallback? onSecondaryTap,
 }) {
@@ -161,6 +162,7 @@ MapOptions buildPathMapOptions({
     ),
     onPositionChanged: onPositionChanged,
     onMapReady: onMapReady,
+    onTap: onTap,
     onLongPress: onLongPress,
     onSecondaryTap: onSecondaryTap,
   );

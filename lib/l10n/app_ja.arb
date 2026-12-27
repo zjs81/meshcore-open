@@ -1756,6 +1756,7 @@
   "channelPath_otherObservedPaths": "観察されたその他の経路",
   "channelPath_repeaterHops": "リピータホップ",
   "channelPath_noHopDetails": "このパッケージに関する詳細な情報は提供されていません。",
+  "channelPath_tooLongForRoute": "このメッセージは長すぎたため、無線機は経路を報告できませんでした。",
   "channelPath_messageDetails": "メッセージの詳細",
   "channelPath_senderLabel": "送信者",
   "channelPath_timeLabel": "時間",

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -12,6 +14,7 @@ import '../services/app_settings_service.dart';
 import '../services/map_tile_cache_service.dart';
 import '../theme/mesh_theme.dart';
 import 'empty_state.dart';
+import 'mesh_ui.dart';
 import 'path_map_scaffold.dart';
 
 /// A repeater-to-neighbor link with a resolved position, ready to draw.
@@ -33,10 +36,11 @@ class NeighborLink {
   });
 }
 
-/// Map of the logged-in repeater and its neighbors: a line per link labeled
-/// with distance, SNR and time since the neighbor was last heard. Name and
-/// link labels are pinned to their icon or line in screen space and fade out
-/// when they would collide.
+/// Map of the logged-in repeater and its neighbors: a line per link and a
+/// label next to each neighbor with its name, distance and SNR. A neighbor's
+/// marker and line share its SNR colour. A label that fits on no side of its
+/// marker is left out; tapping a neighbor highlights its link and shows its
+/// details.
 class NeighborsMapView extends StatefulWidget {
   final Contact repeater;
   final List<NeighborLink> links;
@@ -70,10 +74,17 @@ class _NeighborsMapViewState extends State<NeighborsMapView> {
   static const double _singlePointZoom = 13.0;
   static const double _labelGap = 4.0;
   static const double _labelMargin = 2.0;
+  static const double _neighborRadius = 17.0;
+  static const double _repeaterRadius = 23.0;
 
   final MapController _mapController = MapController();
   MapCamera? _camera;
   String _fitSignature = '';
+  String? _selectedKey;
+
+  NeighborLink? get _selected => widget.links
+      .where((link) => link.neighbor.publicKeyHex == _selectedKey)
+      .firstOrNull;
 
   @override
   void dispose() {
@@ -134,6 +145,7 @@ class _NeighborsMapViewState extends State<NeighborsMapView> {
     final settings = context.watch<AppSettingsService>().settings;
     final isImperial = settings.unitSystem == UnitSystem.imperial;
     final repeaterPoint = _repeaterPoint;
+    final selected = _selected;
 
     if (widget.links.isEmpty) {
       return EmptyState(
@@ -182,6 +194,7 @@ class _NeighborsMapViewState extends State<NeighborsMapView> {
                           setState(() => _camera = _mapController.camera);
                         }
                       },
+                      onTap: (_, _) => setState(() => _selectedKey = null),
                       onPositionChanged: (camera, hasGesture) {
                         if (mounted) setState(() => _camera = camera);
                       },
@@ -192,21 +205,33 @@ class _NeighborsMapViewState extends State<NeighborsMapView> {
                         PolylineLayer(
                           polylines: [
                             for (final link in widget.links)
-                              Polyline(
-                                points: [repeaterPoint, link.point],
-                                strokeWidth: 3.5,
-                                color: MeshTheme.snrColor(
-                                  link.snr,
-                                  blocked: false,
+                              if (link != selected)
+                                _buildLine(
+                                  repeaterPoint,
+                                  link,
+                                  width: 2,
+                                  alpha: selected == null ? 0.6 : 0.2,
                                 ),
+                            if (selected != null)
+                              _buildLine(
+                                repeaterPoint,
+                                selected,
+                                width: 5,
+                                alpha: 1,
                               ),
                           ],
                         ),
                       MarkerLayer(
                         markers: [
-                          ...widget.links.map(_buildNeighborMarker),
                           if (repeaterPoint != null)
                             _buildRepeaterMarker(repeaterPoint),
+                          for (final link in widget.links)
+                            if (link != selected)
+                              _buildNeighborMarker(
+                                link,
+                                faded: selected != null,
+                              ),
+                          if (selected != null) _buildNeighborMarker(selected),
                         ],
                       ),
                     ],
@@ -290,7 +315,16 @@ class _NeighborsMapViewState extends State<NeighborsMapView> {
                         ),
                       ),
                     ),
-                  if (widget.hiddenCount > 0)
+                  if (selected != null)
+                    Positioned(
+                      left: 16,
+                      right: 16,
+                      bottom: 16,
+                      child: Center(
+                        child: _buildDetails(selected, isImperial, l10n),
+                      ),
+                    )
+                  else if (widget.hiddenCount > 0)
                     Positioned(
                       left: 16,
                       right: 16,
@@ -342,165 +376,201 @@ class _NeighborsMapViewState extends State<NeighborsMapView> {
     );
   }
 
-  /// Projects labels to screen space. Neighbor name labels are pinned above
-  /// their markers and link chips sit centered on their line; both fade out
-  /// when they would collide with a marker or an earlier label.
+  Polyline _buildLine(
+    LatLng from,
+    NeighborLink link, {
+    required double width,
+    required double alpha,
+  }) => Polyline(
+    points: [from, link.point],
+    strokeWidth: width,
+    color: MeshTheme.snrColor(
+      link.snr,
+      blocked: false,
+    ).withValues(alpha: alpha),
+  );
+
+  String? _distanceText(
+    NeighborLink link,
+    bool isImperial,
+    AppLocalizations l10n,
+  ) {
+    final meters = link.distanceMeters;
+    if (meters == null) return null;
+    return isImperial
+        ? '${(meters / 1609.34).toStringAsFixed(1)} ${l10n.units_mi}'
+        : '${(meters / 1000).toStringAsFixed(1)} ${l10n.units_km}';
+  }
+
+  /// Places each neighbor's label in screen space above, below, right or left
+  /// of its marker: the first side clear of all markers and earlier labels.
+  /// The selected neighbor picks first.
   Widget _buildLabels(Size mapSize, bool isImperial, AppLocalizations l10n) {
     final camera = _camera!;
     final repeaterPoint = _repeaterPoint;
-    final occupied = <Rect>[];
-    final placed = <Widget>[];
-
-    for (final link in widget.links) {
-      occupied.add(
+    final selected = _selected;
+    final occupied = <Rect>[
+      for (final link in widget.links)
         Rect.fromCircle(
           center: camera.latLngToScreenOffset(link.point),
-          radius: 17,
+          radius: _neighborRadius,
         ),
-      );
-    }
-    if (repeaterPoint != null) {
-      occupied.add(
+      if (repeaterPoint != null)
         Rect.fromCircle(
           center: camera.latLngToScreenOffset(repeaterPoint),
-          radius: 23,
+          radius: _repeaterRadius,
+        ),
+    ];
+    final placed = <Widget>[];
+
+    for (final link in [
+      ?selected,
+      ...widget.links.where((link) => link != selected),
+    ]) {
+      final center = camera.latLngToScreenOffset(link.point);
+      if (!(Offset.zero & mapSize).contains(center)) continue;
+      final distance = _distanceText(link, isImperial, l10n);
+      final lines = [
+        TextSpan(
+          text: link.neighbor.name,
+          style: MeshTheme.mono(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: MeshPalette.ink,
+          ),
+        ),
+        TextSpan(
+          style: MeshTheme.mono(fontSize: 12, color: MeshPalette.ink2),
+          children: [
+            if (distance != null) TextSpan(text: '$distance  '),
+            TextSpan(
+              text: '${link.snr.toStringAsFixed(1)} dB',
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: MeshTheme.snrColor(link.snr, blocked: false),
+              ),
+            ),
+          ],
+        ),
+      ];
+      final size = _measureSpans(lines, mapSize.width);
+      final dx = _neighborRadius + _labelGap + size.width / 2;
+      final dy = _neighborRadius + _labelGap + size.height / 2;
+      final rect =
+          [Offset(0, -dy), Offset(0, dy), Offset(dx, 0), Offset(-dx, 0)]
+              .map(
+                (offset) => _clampRect(
+                  Rect.fromCenter(
+                    center: center + offset,
+                    width: size.width,
+                    height: size.height,
+                  ),
+                  size,
+                  mapSize,
+                ),
+              )
+              .where((rect) => !_overlaps(rect, occupied))
+              .firstOrNull;
+      if (rect == null) continue;
+      occupied.add(rect);
+      placed.add(
+        Positioned.fromRect(
+          rect: rect,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: MeshPalette.bg.withValues(alpha: 0.85),
+              borderRadius: BorderRadius.circular(MeshRadii.xs),
+              border: Border.all(color: MeshPalette.line, width: 0.5),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final line in lines)
+                    Text.rich(
+                      line,
+                      maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                ],
+              ),
+            ),
+          ),
         ),
       );
     }
 
-    Widget chip(Size size, List<Widget> lines) => SizedBox(
-      width: size.width,
-      height: size.height,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: MeshPalette.bg.withValues(alpha: 0.85),
-          borderRadius: BorderRadius.circular(MeshRadii.xs),
-          border: Border.all(color: MeshPalette.line, width: 0.5),
+    return Stack(children: placed);
+  }
+
+  Widget _buildDetails(
+    NeighborLink link,
+    bool isImperial,
+    AppLocalizations l10n,
+  ) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final distance = _distanceText(link, isImperial, l10n);
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 420),
+      child: Material(
+        color: scheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(MeshRadii.md),
+          side: BorderSide(color: scheme.outlineVariant),
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: lines,
+          padding: const EdgeInsets.fromLTRB(16, 8, 4, 12),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      link.neighbor.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 4),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SignalBars(snr: link.snr),
+                            const SizedBox(width: 4),
+                            Text('${link.snr.toStringAsFixed(1)} dB'),
+                          ],
+                        ),
+                        if (distance != null) Text(distance),
+                        Text(
+                          l10n.neighbors_heardAgo(
+                            _fmtDuration(l10n, link.lastHeardSeconds + 0.0),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.close),
+                tooltip: l10n.common_close,
+                onPressed: () => setState(() => _selectedKey = null),
+              ),
+            ],
           ),
         ),
       ),
     );
-
-    // Neighbor name labels, pinned above their markers, faded out when they
-    // would collide with anything else.
-    for (final link in widget.links) {
-      final center = camera.latLngToScreenOffset(link.point);
-      final span = TextSpan(
-        text: link.neighbor.name,
-        style: MeshTheme.mono(
-          fontSize: 10.5,
-          fontWeight: FontWeight.w600,
-          color: MeshPalette.ink,
-        ),
-      );
-      final size = _measureSpans([span], mapSize.width);
-      final rect = _clampRect(
-        Rect.fromCenter(
-          center: Offset(center.dx, center.dy - 17 - size.height / 2 - 2),
-          width: size.width,
-          height: size.height,
-        ),
-        size,
-        mapSize,
-      );
-      final hidden = _overlaps(rect, occupied);
-      placed.add(
-        Positioned(
-          left: rect.left,
-          top: rect.top,
-          child: Opacity(
-            opacity: hidden ? 0 : 1,
-            child: chip(size, [
-              Text.rich(
-                span,
-                maxLines: 1,
-                softWrap: false,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ]),
-          ),
-        ),
-      );
-      if (!hidden) occupied.add(rect);
-    }
-
-    // Link chips centered on their line: distance, SNR and heard-time on
-    // separate lines; faded out instead of moved when something collides.
-    if (repeaterPoint != null) {
-      for (final link in widget.links) {
-        final mid = LatLng(
-          (repeaterPoint.latitude + link.point.latitude) / 2,
-          (repeaterPoint.longitude + link.point.longitude) / 2,
-        );
-        final center = camera.latLngToScreenOffset(mid);
-        final distance = isImperial
-            ? '${(link.distanceMeters! / 1609.34).toStringAsFixed(2)} '
-                  '${l10n.units_mi}'
-            : '${(link.distanceMeters! / 1000).toStringAsFixed(2)} '
-                  '${l10n.units_km}';
-        final spans = [
-          TextSpan(
-            text: distance,
-            style: MeshTheme.mono(
-              fontSize: 10.5,
-              fontWeight: FontWeight.w600,
-              color: MeshPalette.ink,
-            ),
-          ),
-          TextSpan(
-            text: '${link.snr.toStringAsFixed(1)} dB',
-            style: MeshTheme.mono(
-              fontSize: 10.5,
-              fontWeight: FontWeight.w700,
-              color: MeshTheme.snrColor(link.snr, blocked: false),
-            ),
-          ),
-          TextSpan(
-            text: _fmtDuration(l10n, link.lastHeardSeconds + 0.0),
-            style: MeshTheme.mono(fontSize: 10, color: MeshPalette.ink2),
-          ),
-        ];
-        final size = _measureSpans(spans, mapSize.width);
-        final rect = _clampRect(
-          Rect.fromCenter(
-            center: center,
-            width: size.width,
-            height: size.height,
-          ),
-          size,
-          mapSize,
-        );
-        final hidden = _overlaps(rect, occupied);
-        placed.add(
-          Positioned(
-            left: rect.left,
-            top: rect.top,
-            child: Opacity(
-              opacity: hidden ? 0 : 1,
-              child: chip(size, [
-                for (final span in spans)
-                  Text.rich(
-                    span,
-                    maxLines: 1,
-                    softWrap: false,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-              ]),
-            ),
-          ),
-        );
-        if (!hidden) occupied.add(rect);
-      }
-    }
-
-    return Stack(children: placed);
   }
 
   Rect _clampRect(Rect rect, Size size, Size mapSize) {
@@ -519,14 +589,21 @@ class _NeighborsMapViewState extends State<NeighborsMapView> {
     return occupied.any((o) => o.overlaps(inflated));
   }
 
-  Size _measureSpans(List<TextSpan> spans, double maxWidth) {
+  /// Size of a label chip holding [spans], measured with the inherited style
+  /// and text size that [Text.rich] draws them with.
+  Size _measureSpans(List<TextSpan> spans, double mapWidth) {
+    final style = DefaultTextStyle.of(context).style;
+    final textScaler = MediaQuery.textScalerOf(context);
+    final maxWidth = max(0.0, mapWidth - 8 - 2 * _labelMargin);
     var width = 0.0;
     var height = 0.0;
     for (final span in spans) {
       final painter = TextPainter(
-        text: span,
+        text: TextSpan(style: style, children: [span]),
         textDirection: TextDirection.ltr,
+        textScaler: textScaler,
         maxLines: 1,
+        ellipsis: '\u2026',
       )..layout(maxWidth: maxWidth);
       width = painter.width > width ? painter.width : width;
       height += painter.height;
@@ -538,11 +615,12 @@ class _NeighborsMapViewState extends State<NeighborsMapView> {
   Marker _buildRepeaterMarker(LatLng point) {
     return Marker(
       point: point,
-      width: 46,
-      height: 46,
-      child: IgnorePointer(
+      width: _repeaterRadius * 2,
+      height: _repeaterRadius * 2,
+      child: const IgnorePointer(
+        // Not green: on this map that means a strong link.
         child: _MarkerBubble(
-          color: MeshPalette.signal,
+          color: MeshPalette.blue,
           icon: Icons.cell_tower,
           size: 24,
         ),
@@ -550,17 +628,32 @@ class _NeighborsMapViewState extends State<NeighborsMapView> {
     );
   }
 
-  Marker _buildNeighborMarker(NeighborLink link) {
+  Marker _buildNeighborMarker(NeighborLink link, {bool faded = false}) {
     final isRepeater = link.neighbor.type == advTypeRepeater;
     return Marker(
       point: link.point,
-      width: 34,
-      height: 34,
-      child: IgnorePointer(
-        child: _MarkerBubble(
-          color: isRepeater ? MeshPalette.warn : MeshPalette.blue,
-          icon: isRepeater ? Icons.router : Icons.person,
-          size: 18,
+      width: 48,
+      height: 48,
+      child: Semantics(
+        button: true,
+        label: link.neighbor.name,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () =>
+              setState(() => _selectedKey = link.neighbor.publicKeyHex),
+          child: Center(
+            child: Opacity(
+              opacity: faded ? 0.5 : 1,
+              child: SizedBox.square(
+                dimension: _neighborRadius * 2,
+                child: _MarkerBubble(
+                  color: MeshTheme.snrColor(link.snr, blocked: false),
+                  icon: isRepeater ? Icons.router : Icons.person,
+                  size: 18,
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );

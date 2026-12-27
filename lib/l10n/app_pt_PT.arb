@@ -1410,6 +1410,7 @@
   "channelPath_otherObservedPaths": "Outros caminhos observados",
   "channelPath_repeaterHops": "Hops de repetidores",
   "channelPath_noHopDetails": "Os detalhes dos hops não são fornecidos para este pacote.",
+  "channelPath_tooLongForRoute": "Esta mensagem era demasiado longa para o rádio comunicar o respetivo caminho.",
   "channelPath_messageDetails": "Detalhes da mensagem",
   "channelPath_senderLabel": "Remetente",
   "channelPath_timeLabel": "Hora",

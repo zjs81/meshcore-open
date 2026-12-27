@@ -7988,7 +7988,10 @@ class MeshCoreConnector extends ChangeNotifier {
         _handlePathUpdated(frame);
         break;
       case pushCodeControlData:
-        // Optional feature-specific services listen to receivedFrames directly.
+      case pushCodeTraceData:
+      case pushCodeTelemetryResponse:
+      case pushCodeBinaryResponse:
+        // The screens and services that asked listen to receivedFrames directly.
         break;
       case pushCodeLoginSuccess:
         _handleLoginSuccess(frame);

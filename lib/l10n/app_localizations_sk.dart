@@ -5322,6 +5322,10 @@ class AppLocalizationsSk extends AppLocalizations {
       'Podrobnosti o balíčku zatiaľ nie sú dostupné.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'Táto správa bola príliš dlhá na to, aby rádio mohlo nahlásiť jej cestu.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Načítavajú sa polohy opakovačov z online mapy...';
 

@@ -5248,6 +5248,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Hop details are not provided for this packet.';
 
   @override
+  String get channelPath_tooLongForRoute =>
+      'This message was too long for the radio to report its route.';
+
+  @override
   String get channelPath_loadingOnlineMap =>
       'Loading repeater locations from the online map...';
 
