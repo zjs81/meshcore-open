@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:meshcore_open/chats/chats_screen.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
 import 'package:meshcore_open/games/chess/chess_game.dart';
@@ -65,6 +66,7 @@ import 'package:meshcore_open/screens/repeater_status_screen.dart';
 import 'package:meshcore_open/screens/connect_screen.dart';
 import 'package:meshcore_open/screens/scanner_screen.dart';
 import 'package:meshcore_open/screens/settings_screen.dart';
+import 'package:meshcore_open/screens/share_channel_screen.dart';
 import 'package:meshcore_open/screens/share_contact_screen.dart';
 import 'package:meshcore_open/screens/tcp_screen.dart';
 import 'package:meshcore_open/screens/telemetry_screen.dart';
@@ -360,6 +362,7 @@ final Map<String, _ScreenBuilder> _screens = {
   'Scanner': (_) => const ScannerScreen(),
   'Tcp': (_) => const TcpScreen(),
   'Usb': (_) => const UsbScreen(),
+  'Chats': (_) => const ChatsScreen(),
   'Contacts': (_) => const ContactsScreen(),
   'Channels': (_) => const ChannelsScreen(),
   'Settings': (_) => const SettingsScreen(),
@@ -369,6 +372,7 @@ final Map<String, _ScreenBuilder> _screens = {
     name: c.deviceDisplayName,
     publicKeyHex: c.selfPublicKeyHex,
   ),
+  'ShareChannel': (c) => ShareChannelScreen(channel: c.channels.first),
   'AppSettings': (_) => const AppSettingsScreen(),
   'NodeName': (_) => const NodeNameScreen(),
   'RadioSettings': (c) => RadioSettingsScreen(connector: c),

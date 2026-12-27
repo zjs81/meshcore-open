@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:meshcore_open/chats/chats_screen.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
@@ -43,6 +44,7 @@ import 'package:meshcore_open/storage/message_store.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
 import 'package:meshcore_open/widgets/chat_composer.dart';
+import 'package:meshcore_open/widgets/message_bubble_frame.dart';
 import 'package:meshcore_open/screens/chat_compression_screen.dart';
 import 'package:meshcore_open/widgets/connect_sheet.dart';
 
@@ -210,6 +212,27 @@ void main() {
     MessageStore().forgetArchive();
   });
 
+  testWidgets('Chats shows the saved conversations offline, read-only', (
+    tester,
+  ) async {
+    final connector = await _offlineConnector(tester);
+    await tester.pumpWidget(await _app(tester, connector, const ChatsScreen()));
+    await _settle(tester);
+
+    expect(find.text('Base Camp'), findsOneWidget);
+    expect(find.text('Bob: camp is up'), findsOneWidget);
+    expect(find.text('Alice'), findsOneWidget);
+    expect(find.text('hi there'), findsOneWidget);
+    expect(find.byType(ConnectButton), findsOneWidget);
+    expect(find.text(_l10n.appBar_offlineSubtitle('Base')), findsOneWidget);
+    expect(find.byType(FloatingActionButton), findsNothing);
+
+    await tester.tap(find.text('Alice'));
+    await _settle(tester);
+    expect(find.byType(ChatScreen), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('Channels screen stays put offline with saved data and a '
       'Connect control', (tester) async {
     final connector = await _offlineConnector(tester);
@@ -299,6 +322,20 @@ void main() {
     expect(_menuItem(_l10n.contact_clearChat).enabled, isFalse);
     expect(_menuItem(_l10n.contact_telemetry).enabled, isFalse);
     expect(_menuItem(_l10n.contact_info).enabled, isTrue);
+    await tester.tapAt(const Offset(5, 300));
+    await _settle(tester);
+
+    await tester.longPressAt(
+      tester.getTopLeft(find.byType(MessageBubbleFrame).first) +
+          const Offset(6, 6),
+    );
+    await _settle(tester);
+    expect(
+      tester
+          .widget<ListTile>(find.widgetWithText(ListTile, _l10n.chat_reply))
+          .enabled,
+      isFalse,
+    );
     await tester.pumpWidget(const SizedBox());
   });
 

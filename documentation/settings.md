@@ -3,7 +3,7 @@
 ## How to Access
 
 - From the Device Screen: tap the tune/sliders icon in the app bar
-- From Contacts or Channels: overflow menu (three-dot) → Settings
+- From Chats, Contacts, Channels or Map: overflow menu (three-dot) → Settings
 
 Settings opens while disconnected too; rows that need the radio are disabled or show what the app remembers.
 

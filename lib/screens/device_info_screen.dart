@@ -722,12 +722,10 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
         unit: connected
             ? l10n.deviceInfo_ofMax(grouped.format(c.maxChannels))
             : null,
-        onTap: () => Navigator.of(context).pushAndRemoveUntil(
-          buildQuickSwitchRoute<void>(
-            const ChannelsScreen(hideBackButton: true),
-          ),
-          (_) => false,
-        ),
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const ChannelsScreen())),
+        hint: l10n.chats_manageChannels,
       ),
       if (startedAt != null)
         StatTile(

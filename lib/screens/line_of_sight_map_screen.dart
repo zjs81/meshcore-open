@@ -9,17 +9,15 @@ import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/l10n.dart';
-import '../screens/channels_screen.dart';
-import '../screens/contacts_screen.dart';
 import '../models/app_settings.dart';
 import '../services/app_settings_service.dart';
 import '../services/line_of_sight_service.dart';
 import '../services/map_tile_cache_service.dart';
-import '../utils/route_transitions.dart';
 import '../connector/meshcore_connector.dart';
 import '../widgets/app_bar.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/path_map_scaffold.dart';
+import '../utils/main_navigation.dart';
 import '../widgets/quick_switch_bar.dart';
 import '../widgets/sync_progress_overlay.dart';
 import '../widgets/right_click_menu_area.dart';
@@ -453,14 +451,11 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
       bottomNavigationBar: SafeArea(
         top: false,
         child: QuickSwitchBar(
-          selectedIndex: 2,
+          selectedIndex: mainTabMap,
           onDestinationSelected: (index) => _handleQuickSwitch(index, context),
-          contactsUnreadCount: context
+          chatsUnreadCount: context
               .watch<MeshCoreConnector>()
-              .getTotalContactsUnreadCount(),
-          channelsUnreadCount: context
-              .watch<MeshCoreConnector>()
-              .getTotalChannelsUnreadCount(),
+              .getTotalUnreadCount(),
           highContrast: true,
         ),
       ),
@@ -1757,25 +1752,12 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
   }
 
   void _handleQuickSwitch(int index, BuildContext context) {
-    FocusManager.instance.primaryFocus?.unfocus();
-    if (index == 2) {
+    if (index == mainTabMap) {
+      FocusManager.instance.primaryFocus?.unfocus();
       Navigator.pop(context);
       return;
     }
-    switch (index) {
-      case 0:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const ContactsScreen(hideBackButton: true)),
-        );
-        break;
-      case 1:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const ChannelsScreen(hideBackButton: true)),
-        );
-        break;
-    }
+    switchMainTab(context, index, from: mainTabMap);
   }
 
   void _showFrequencyInfoDialog(

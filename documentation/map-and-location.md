@@ -8,7 +8,7 @@ The colors and markers below describe the standard theme. A custom, preset, or h
 
 ## How to Access
 
-- **QuickSwitchBar tab 2** (rightmost) from Contacts or Channels
+- **QuickSwitchBar tab 2** (rightmost) from Chats or Contacts
 - **Deep-link from a shared location pin**: Tapping a shared location pin (`m:<lat>,<lon>|...`) in a chat opens the map centered on that pin
 - **Tap an inline GPS coordinate in a message**: Tapping a detected decimal coordinate pair (for example `37.7749, -122.4194`) opens a dedicated full-screen **Location** map centered on that point; see [Inline GPS Coordinates](chat-and-messaging.md#inline-gps-coordinates)
 - **Settings → Offline Map Cache**: Opens the tile cache management screen
@@ -85,9 +85,9 @@ Standard pinch-to-zoom (range 2–18). Initial camera position is calculated fro
 Opens a card at the bottom of the map showing the node's status, type, last-seen time, path, node ID, and coordinates, with buttons to center on the node or close the card. Action buttons vary by type:
 - **Chat nodes**: "Open Chat"
 - **Repeaters**: "Manage Repeater"
-- **Rooms**: "Join Room" and "Manage Server"
+- **Rooms**: "Join Room" and "Room Server Management"
 - **Chat nodes and sensors in your contacts**: "Update location" (see below)
-- **All nodes**: "Details" opens the full node info sheet
+- **All nodes**: "Details" opens the full node info sheet, with the [contact actions](contacts.md#contact-actions) under it
 - **Saved contacts** (chat, repeater, room, or sensor): **Remove from contacts** sits under **Details**, right-aligned, as a compact red text button with a delete icon. The same action is in the **⋮** menu beside the center and close buttons. Both use the same confirmation as the contacts list: the contact is removed from the radio, and chat history is deleted unless you choose to keep it. If auto-add is on for that type, the dialog warns that the radio will add it back the next time it advertises. After the radio confirms, the card closes, the marker leaves the map, and a snackbar names the contact. While the radio is disconnected the button and the menu item stay visible but disabled and grey. Discovered contacts, and nodes that appear only on the online map, do not offer it. The contact stays in Discovered contacts; with discovery contacts shown, it can appear on the map again the next time you open the map.
 
 ### Update Location
@@ -126,10 +126,10 @@ Tapping a decimal GPS coordinate in a message or bookmark opens a focused **Loca
 ### How to Access
 - From the main map's menu → **Path Trace** (build your own route, see below)
 - From the Contacts or map menu → **Path trace by hashes** (type the hops, see below)
-- From a contact's long-press menu → "Path Trace / Ping"
+- From a contact's [actions](contacts.md#contact-actions) → **Path Trace**
 - From a message's path view → radar icon
 
-When no reply comes back, the page says a node on the route may be out of range or switched off, with a **Retry** button.
+A trace opened from a contact is titled **Trace route to <name>**. When no reply comes back, the page says a node on the route may be out of range or switched off, with a **Retry** button.
 
 ### Building a Custom Trace on the Map
 1. Open the map menu and choose **Path Trace**. A panel appears at the top of the map.
