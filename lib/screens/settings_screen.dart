@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
+import '../settings_search/settings_search.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../widgets/confirm_clear_dialog.dart';
 import '../widgets/mesh_nav_tile.dart';
@@ -73,152 +74,154 @@ class _SettingsScreenState extends State<SettingsScreen> {
         // Each card selects only the connector fields it renders, so the
         // frequent unrelated connector notifications (frames, contacts,
         // messages) do not rebuild the whole settings list.
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(0, 8, 0, 24),
-          children: [
-            // IDENTITY section
-            SectionHeader(l10n.settings_deviceInfo),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: _selectConnector(
-                (c) => (
-                  c.isConnected,
-                  c.deviceDisplayName,
-                  c.lastRadioName,
-                  c.lastRadio?.savedAt,
-                  c.lastRadio?.transport,
-                  c.activeTransport,
+        child: SettingsSearch(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(0, 8, 0, 24),
+            children: [
+              // IDENTITY section
+              SectionHeader(l10n.settings_deviceInfo),
+              MeshCard(
+                padding: EdgeInsets.zero,
+                child: _selectConnector(
+                  (c) => (
+                    c.isConnected,
+                    c.deviceDisplayName,
+                    c.lastRadioName,
+                    c.lastRadio?.savedAt,
+                    c.lastRadio?.transport,
+                    c.activeTransport,
+                  ),
+                  (context, connector) =>
+                      DeviceInfoSettingsRow(connector: connector),
                 ),
-                (context, connector) =>
-                    DeviceInfoSettingsRow(connector: connector),
               ),
-            ),
 
-            // NODE section
-            SectionHeader(l10n.settings_nodeSettings),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: _selectConnector(
-                (c) => (
-                  c.isConnected,
-                  c.selfName,
-                  c.supportsCompanionRadioStats,
-                  c.supportsCompanionCli,
-                  c.firmwareVerCode,
-                  c.pathHashByteWidth,
+              // NODE section
+              SectionHeader(l10n.settings_nodeSettings),
+              MeshCard(
+                padding: EdgeInsets.zero,
+                child: _selectConnector(
+                  (c) => (
+                    c.isConnected,
+                    c.selfName,
+                    c.supportsCompanionRadioStats,
+                    c.supportsCompanionCli,
+                    c.firmwareVerCode,
+                    c.pathHashByteWidth,
+                  ),
+                  _buildNodeCardContent,
                 ),
-                _buildNodeCardContent,
               ),
-            ),
 
-            // LOCATION section
-            SectionHeader(l10n.settings_location),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: _selectConnector(
-                (c) => c.isConnected,
-                _buildLocationCardContent,
-              ),
-            ),
-
-            // CONTACTS AND PRIVACY section
-            SectionHeader(l10n.settings_contactsAndPrivacy),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: _selectConnector(
-                (c) => c.isConnected,
-                _buildContactsPrivacyCardContent,
-              ),
-            ),
-
-            // APP SETTINGS
-            SectionHeader(l10n.settings_appSettings),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  MeshNavTile(
-                    icon: Icons.settings_outlined,
-                    title: l10n.settings_appSettings,
-                    subtitle: l10n.settings_appSettingsSubtitle,
-                    onTap: () => _push(context, const AppSettingsScreen()),
-                  ),
-                  const Divider(height: 1, indent: 16),
-                  MeshNavTile(
-                    icon: Icons.filter_alt_outlined,
-                    title: l10n.messageFilter_title,
-                    subtitle: l10n.messageFilter_settingsSubtitle,
-                    onTap: () =>
-                        _push(context, const MessageFilterSettingsScreen()),
-                  ),
-                ],
-              ),
-            ),
-
-            // ACTIONS section
-            SectionHeader(l10n.settings_actions),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: _selectConnector(
-                (c) => (
-                  c.isConnected,
-                  c.isDeletingAllContacts,
-                  c.deleteAllContactsDone,
-                  c.deleteAllContactsTotal,
+              // LOCATION section
+              SectionHeader(l10n.settings_location),
+              MeshCard(
+                padding: EdgeInsets.zero,
+                child: _selectConnector(
+                  (c) => c.isConnected,
+                  _buildLocationCardContent,
                 ),
-                _buildActionsCardContent,
               ),
-            ),
 
-            // BACKUP AND RESTORE
-            SectionHeader(l10n.backupRestore_title),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  MeshNavTile(
-                    icon: Icons.save_outlined,
-                    title: l10n.backupRestore_backup,
-                    subtitle: l10n.backupRestore_backupSubtitle,
-                    onTap: () => _push(context, const BackupCreateScreen()),
-                  ),
-                  const Divider(height: 1, indent: 16),
-                  MeshNavTile(
-                    icon: Icons.restore_page_outlined,
-                    title: l10n.backupRestore_restoreTitle,
-                    subtitle: l10n.backupRestore_restoreSubtitle,
-                    onTap: () => _push(context, const BackupRestoreScreen()),
-                  ),
-                  const Divider(height: 1, indent: 16),
-                  MeshNavTile(
-                    // Outlined form of the theme export icon.
-                    icon: Icons.ios_share_outlined,
-                    title: l10n.settings_exportData,
-                    subtitle: l10n.settings_exportSubtitle,
-                    onTap: () => _push(context, const ExportScreen()),
-                  ),
-                ],
+              // CONTACTS AND PRIVACY section
+              SectionHeader(l10n.settings_contactsAndPrivacy),
+              MeshCard(
+                padding: EdgeInsets.zero,
+                child: _selectConnector(
+                  (c) => c.isConnected,
+                  _buildContactsPrivacyCardContent,
+                ),
               ),
-            ),
 
-            // DEBUG section
-            SectionHeader(l10n.settings_debug),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: _buildDebugCardContent(context),
-            ),
-
-            // ABOUT
-            SectionHeader(l10n.settings_about),
-            MeshCard(
-              padding: EdgeInsets.zero,
-              child: MeshNavTile(
-                icon: Icons.info_outline,
-                title: l10n.settings_aboutTheApp,
-                onTap: () => _push(context, const AboutScreen()),
+              // APP SETTINGS
+              SectionHeader(l10n.settings_appSettings),
+              MeshCard(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  children: [
+                    MeshNavTile(
+                      icon: Icons.settings_outlined,
+                      title: l10n.settings_appSettings,
+                      subtitle: l10n.settings_appSettingsSubtitle,
+                      onTap: () => _push(context, const AppSettingsScreen()),
+                    ),
+                    const Divider(height: 1, indent: 16),
+                    MeshNavTile(
+                      icon: Icons.filter_alt_outlined,
+                      title: l10n.messageFilter_title,
+                      subtitle: l10n.messageFilter_settingsSubtitle,
+                      onTap: () =>
+                          _push(context, const MessageFilterSettingsScreen()),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+
+              // ACTIONS section
+              SectionHeader(l10n.settings_actions),
+              MeshCard(
+                padding: EdgeInsets.zero,
+                child: _selectConnector(
+                  (c) => (
+                    c.isConnected,
+                    c.isDeletingAllContacts,
+                    c.deleteAllContactsDone,
+                    c.deleteAllContactsTotal,
+                  ),
+                  _buildActionsCardContent,
+                ),
+              ),
+
+              // BACKUP AND RESTORE
+              SectionHeader(l10n.backupRestore_title),
+              MeshCard(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  children: [
+                    MeshNavTile(
+                      icon: Icons.save_outlined,
+                      title: l10n.backupRestore_backup,
+                      subtitle: l10n.backupRestore_backupSubtitle,
+                      onTap: () => _push(context, const BackupCreateScreen()),
+                    ),
+                    const Divider(height: 1, indent: 16),
+                    MeshNavTile(
+                      icon: Icons.restore_page_outlined,
+                      title: l10n.backupRestore_restoreTitle,
+                      subtitle: l10n.backupRestore_restoreSubtitle,
+                      onTap: () => _push(context, const BackupRestoreScreen()),
+                    ),
+                    const Divider(height: 1, indent: 16),
+                    MeshNavTile(
+                      // Outlined form of the theme export icon.
+                      icon: Icons.ios_share_outlined,
+                      title: l10n.settings_exportData,
+                      subtitle: l10n.settings_exportSubtitle,
+                      onTap: () => _push(context, const ExportScreen()),
+                    ),
+                  ],
+                ),
+              ),
+
+              // DEBUG section
+              SectionHeader(l10n.settings_debug),
+              MeshCard(
+                padding: EdgeInsets.zero,
+                child: _buildDebugCardContent(context),
+              ),
+
+              // ABOUT
+              SectionHeader(l10n.settings_about),
+              MeshCard(
+                padding: EdgeInsets.zero,
+                child: MeshNavTile(
+                  icon: Icons.info_outline,
+                  title: l10n.settings_aboutTheApp,
+                  onTap: () => _push(context, const AboutScreen()),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
