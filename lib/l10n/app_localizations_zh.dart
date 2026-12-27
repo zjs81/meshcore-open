@@ -2489,7 +2489,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chat_cancelReply => '取消回复';
 
   @override
-  String get chat_sendImageLora => '通过 MeshCore 发送图片';
+  String get chat_sendImageLora => '通过无线电发送低分辨率图片';
 
   @override
   String get chat_sendImageIpfs => '通过 IPFS 发送图片或文件';
@@ -4596,94 +4596,90 @@ class AppLocalizationsZh extends AppLocalizations {
   String get telemetry_noData => '暂无遥测数据';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => '遥测标签';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return '标签：$name';
   }
 
   @override
   String telemetryProfile_firmware(String version) {
-    return 'Firmware: $version';
+    return '固件：$version';
   }
 
   @override
-  String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+  String get telemetryProfile_firmwareUnknown => '尚未读取固件版本。管理员登录后会读取。';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => '自动';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return '与此固件匹配：$name';
   }
 
   @override
-  String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+  String get telemetryProfile_automaticNoMatch => '没有与此固件匹配的配置';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => '无';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => '普通通道标签';
 
   @override
-  String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+  String get telemetryProfile_empty => '还没有标签配置：请打开文件或粘贴 JSON';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => '打开文件';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return '无法导入：$error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => '保存文件';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return '已保存 $file';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return '无法保存：$error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => '粘贴 JSON';
 
   @override
-  String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+  String get telemetryProfile_importHint => '粘贴遥测标签配置（JSON）';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return '已导入 $name';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => '复制 JSON';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '已将 $name 复制为 JSON';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => '已导入';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => '删除导入的配置';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power（传感器发送 $reported W）';
   }
 
   @override
@@ -5941,10 +5937,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageMessages_enableTitle => '启用图片消息';
 
   @override
-  String get imageMessages_enableSubtitle => '通过网格发送图像。需要一次性下载图像模型。';
+  String get imageMessages_enableSubtitle => '通过 Mesh 网络发送图片。需要下载一次图片模型。';
 
   @override
-  String get imageMessages_modelSectionTitle => '图像模型';
+  String get imageMessages_modelSectionTitle => '图片模型';
 
   @override
   String get imageMessages_downloadModel => '下载';
@@ -5959,17 +5955,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageMessages_modelReady => '准备就绪';
 
   @override
-  String get imageMessages_modelNotPublished => '尚未发布——此版本无法下载该内容。';
+  String get imageMessages_modelNotPublished => '尚未发布——此版本无法下载。';
 
   @override
-  String get imageMessages_downloadFailed => '图像模型无法下载。';
+  String get imageMessages_downloadFailed => '无法下载图片模型。';
 
   @override
-  String get imageMessages_autoProcessTitle => '自动处理图像';
+  String get imageMessages_autoProcessTitle => '自动处理图片';
 
   @override
   String get imageMessages_autoProcessSubtitle =>
-      '每次图像到达后立即重建，每次需要约2GB的内存；若想关闭重建功能，可通过点击取消开启。';
+      '图片一到达就立即重建。每次约占用 2 GB 内存一秒钟；关闭则改为点击后重建。';
 
   @override
   String get translation_enableTitle => '启用翻译功能';
@@ -6252,7 +6248,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageSend_title => '发送图片';
 
   @override
-  String get imageSend_cropNote => '调整大小至512 × 512 · 宽高比未保留';
+  String get imageSend_cropNote => '缩放为 512 × 512 · 不保留宽高比';
 
   @override
   String imageSend_lossyNote(int bytes) {
@@ -6263,7 +6259,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageSend_viewOriginal => '原图';
 
   @override
-  String get imageSend_viewReconstruction => '收件人看到的';
+  String get imageSend_viewReconstruction => '接收方看到的';
 
   @override
   String get imageSend_reconstructionUnavailable => '此设备无法预览重建结果。';
@@ -6275,7 +6271,7 @@ class AppLocalizationsZh extends AppLocalizations {
       locale: localeName,
       other: '已转发 $count 次',
       one: '已转发 1 次',
-      zero: '未听到转发节点',
+      zero: '未听到中继器',
     );
     return '数据包 $number：$_temp0';
   }
@@ -6287,7 +6283,7 @@ class AppLocalizationsZh extends AppLocalizations {
       locale: localeName,
       other: '已转发 $count 次',
       one: '已转发 1 次',
-      zero: '未听到转发节点',
+      zero: '未听到中继器',
     );
     return '恢复数据包：$_temp0';
   }
@@ -6318,13 +6314,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get imageSend_modelNotDownloaded => '图像模型尚未下载。在设置中下载后才能发送图像。';
+  String get imageSend_modelNotDownloaded => '图片模型尚未下载。在设置中下载后才能发送图片。';
 
   @override
   String get imageSend_originalSize => '原图';
 
   @override
-  String get imageSend_onAirSize => '直播中';
+  String get imageSend_onAirSize => '发送大小';
 
   @override
   String get imageSend_quality => '质量';
@@ -6339,7 +6335,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageSend_packetsLabel => '数据包';
 
   @override
-  String get imageSend_airtimeLabel => '播出时间';
+  String get imageSend_airtimeLabel => '空中时间';
 
   @override
   String get imageSend_sizeLabel => '有效载荷';
@@ -6367,25 +6363,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageSend_radioUnknownTitle => '无线电设置未知';
 
   @override
-  String get imageSend_radioUnknownBody => '连接设备以计算播出时间。';
+  String get imageSend_radioUnknownBody => '连接设备后才能计算空中时间。';
 
   @override
-  String get imageSend_longSendTitle => '长距离传输';
+  String get imageSend_longSendTitle => '发送时间较长';
 
   @override
   String imageSend_longSendBody(String duration) {
-    return '这将维持频道大约 $duration 时间。';
+    return '这将占用频道约 $duration。';
   }
 
   @override
-  String get imageSend_floodNote => '泛洪路由：每个中继站都会转发每个数据包，因此信道比这段时间更长地处于繁忙状态。';
+  String get imageSend_floodNote => '泛洪路由：范围内的每个中继器都会转发每个数据包，因此频道繁忙的时间会比这更长。';
 
   @override
-  String get imageSend_parityTitle => '恢复包';
+  String get imageSend_parityTitle => '添加恢复数据包';
 
   @override
   String get imageSend_paritySubtitle =>
-      '多一个数据包。群发消息不被确认，因此如果某个数据包丢失，接收方可以重新构建图像。';
+      '额外发送一个数据包。群组消息没有送达确认，因此即使丢失一个数据包，接收方也能重建图片。';
 
   @override
   String get imageSend_send => '发送';
@@ -6394,10 +6390,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageSend_cancel => '取消';
 
   @override
-  String get imageSend_encodeFailed => '此图像无法编码。';
+  String get imageSend_encodeFailed => '无法编码此图片。';
 
   @override
-  String get imageSend_codecDownloading => '图像模型仍在下载中。';
+  String get imageSend_codecDownloading => '图片模型仍在下载中。';
 
   @override
   String get imageSend_codecUnavailable => '此设备无法发送图片。';
@@ -6407,14 +6403,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get imageSend_deviceUnsupported =>
-      '此无线电无法发送图像数据包。请连接运行伴侣固件13或更高版本的设备。';
+      '此无线电无法发送图片数据包。请连接运行伴侣固件 13 或更高版本的设备。';
 
   @override
   String get imageSend_directMessagesUnsupported =>
       '图片作为群组数据传输，因此只能发送到频道，而不能直接发送给个人。';
 
   @override
-  String get imageSend_tooLarge => '该图像编码的数据包数量超过了网格格式所允许的范围。';
+  String get imageSend_tooLarge => '该图片编码后的数据包数量超过了 Mesh 格式允许的上限。';
 
   @override
   String imageSend_sentConfirmation(int count) {
@@ -6424,7 +6420,7 @@ class AppLocalizationsZh extends AppLocalizations {
       other: '个数据包',
       one: '个数据包',
     );
-    return '图像已作为 $count $_temp0 发送。';
+    return '图片已作为 $count $_temp0发送。';
   }
 
   @override
@@ -6434,7 +6430,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String imageSend_sendingProgress(int sent, int total) {
-    return '发送图像 — 已发送 $sent 包含 $total';
+    return '正在发送图片 — 第 $sent 个数据包，共 $total 个';
   }
 
   @override
@@ -6444,28 +6440,28 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String receivedImage_incoming(int received, int total) {
-    return '已收到的 $received 个包含在 $total 个包裹中';
+    return '$received/$total 个数据包';
   }
 
   @override
   String get receivedImage_queued => '等待解码';
 
   @override
-  String get receivedImage_tapToDecode => '点击解锁';
+  String get receivedImage_tapToDecode => '点击解码';
 
   @override
-  String get receivedImage_decoding => '重建……大约1秒';
+  String get receivedImage_decoding => '正在重建… 约 1 秒';
 
   @override
   String receivedImage_incomplete(int received, int total) {
-    return '图片不完整 — $received 已收到 $total 个数据包';
+    return '图片不完整 — 已收到 $received/$total 个数据包';
   }
 
   @override
-  String get receivedImage_corrupt => '图像无法重建';
+  String get receivedImage_corrupt => '无法重建图片';
 
   @override
-  String get receivedImage_decoderMissing => '收到图片 — 图像解码失败';
+  String get receivedImage_decoderMissing => '收到图片 — 图片解码已关闭';
 
   @override
   String get receivedImage_evicted => '图片已不再存储';
@@ -6477,7 +6473,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get receivedImage_decodeAgain => '重新解码';
 
   @override
-  String get receivedImage_openSettings => '建立';
+  String get receivedImage_openSettings => '去设置';
 
   @override
   String get receivedImage_tapToProcess => '点击处理';
@@ -6497,7 +6493,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get receivedImage_packetInfo => '数据包信息';
 
   @override
-  String get receivedImage_parityRecovered => '已从恢复包重建了一个数据包。';
+  String get receivedImage_parityRecovered => '已通过恢复数据包重建了一个数据包。';
 
   @override
   String receivedImage_decodeTime(int ms) {
@@ -6718,7 +6714,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String imageMessages_downloadFailedWithError(String error) {
-    return '无法下载图像模型：$error';
+    return '无法下载图片模型：$error';
   }
 
   @override
@@ -7434,11 +7430,11 @@ class AppLocalizationsZh extends AppLocalizations {
       '同一字符的长串重复，例如“aaaaaaaaaaaaaaaaaaaa”';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => '未来时间的消息';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      '发送时间超前 5 分钟以上的消息。无线电时钟不准的人也会被隐藏。';
 
   @override
   String get messageFilter_learning => '从垃圾消息举报中学习';
@@ -7519,8 +7515,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get messageFilter_reasonCrossSenderDuplicate => '已过滤：多个发送者发送的相同消息';
 
   @override
-  String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+  String get messageFilter_reasonFutureTimestamp => '已过滤：发送时间在未来';
 
   @override
   String get messageFilter_reasonLearned => '已过滤：与你标记为垃圾消息的内容相似';
@@ -8216,7 +8211,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return '$parent 的子区域';
   }
 
   @override
@@ -8244,8 +8239,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get repeater_regionsFloodDenyTooltip => '禁止泛洪';
 
   @override
-  String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+  String get repeater_regionsHasChildren => '它有子区域。请先删除子区域';
 
   @override
   String get repeater_regionsHome => '所属区域';
@@ -8262,11 +8256,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get repeater_regionsLoadHint => '点按刷新，从中继器加载区域';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => '上级区域';
 
   @override
-  String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+  String get repeater_regionsParentHelper => '可选。将新区域放在现有区域之下';
 
   @override
   String get repeater_regionsRefresh => '刷新区域';
@@ -8619,12 +8612,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return '基于 MeshCore $version';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return '构建 $id';
   }
 
   @override
@@ -8805,7 +8798,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mcoimg_airtime => '播出时间';
+  String get mcoimg_airtime => '空中时间';
 
   @override
   String get mcoimg_airtimeUnknown => '未知';
@@ -8879,7 +8872,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mcoimg_airtimeOnePacket => '预计播出时间（1 个数据包，此电台）';
+  String get mcoimg_airtimeOnePacket => '预计空中时间（1 个数据包，此电台）';
 
   @override
   String get mcoimg_encoding => '正在编码…';
@@ -9310,7 +9303,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mcoimg_sendAsPhoto => '改为作为照片发送';
+  String get mcoimg_sendAsPhoto => '改为以照片发送';
 
   @override
   String get mcoimg_optimizeToFit => '优化以放入';
@@ -9403,16 +9396,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chess_moveConfirmPlay => '走棋';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'Companion 命令行';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => '未收到回复。';
 
   @override
-  String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+  String get companionCli_requiresFirmware => '需要固件 v1.18+（版本代码 14+）';
 
   @override
-  String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+  String get settings_companionCliSubtitle => '在此无线电上运行命令';
 }

@@ -4941,7 +4941,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get telemetry_noData => 'Geen telemetriedata beschikbaar.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'Telemetrielabels';
 
   @override
   String telemetryProfile_activeLabel(String name) {
@@ -4955,80 +4955,80 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'Firmware nog niet uitgelezen. Dat gebeurt na een admin-login.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => 'Automatisch';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'Past bij deze firmware: $name';
   }
 
   @override
   String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+      'Geen profiel past bij deze firmware';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'Geen';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => 'Gewone kanaallabels';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'Nog geen labelprofielen: open een bestand of plak JSON';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'Bestand openen';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return 'Importeren mislukt: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'Bestand opslaan';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return '$file opgeslagen';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return 'Opslaan mislukt: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'JSON plakken';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'Plak een profiel met telemetrielabels (JSON)';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return '$name geïmporteerd';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'JSON kopiëren';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name gekopieerd als JSON';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => 'Geïmporteerd';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => 'Geïmporteerd profiel verwijderen';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (sensor stuurde $reported W)';
   }
 
   @override
@@ -6362,7 +6362,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get imageMessages_modelSectionTitle => 'Afbeeldingsmodel';
 
   @override
-  String get imageMessages_downloadModel => 'Download';
+  String get imageMessages_downloadModel => 'Downloaden';
 
   @override
   String get imageMessages_cancelDownload => 'Annuleren';
@@ -6773,7 +6773,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get imageSend_airtimeLabel => 'Zendtijd';
 
   @override
-  String get imageSend_sizeLabel => 'Payload';
+  String get imageSend_sizeLabel => 'Gegevens';
 
   @override
   String imageSend_packetsCount(int count) {
@@ -6799,7 +6799,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get imageSend_radioUnknownBody =>
-      'Verbinding maken met een apparaat zodat de uitzendtijd kan worden berekend.';
+      'Verbind met een apparaat, zodat de zendtijd kan worden berekend.';
 
   @override
   String get imageSend_longSendTitle => 'Lange transmissie';
@@ -7921,11 +7921,11 @@ class AppLocalizationsNl extends AppLocalizations {
       'Lange reeksen van hetzelfde teken, zoals „aaaaaaaaaaaaaaaaaaaa”';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => 'Tijden in de toekomst';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      'Verzonden met een tijd meer dan 5 minuten vooruit. Verbergt ook mensen bij wie de radioklok verkeerd staat.';
 
   @override
   String get messageFilter_learning => 'Leren van spammeldingen';
@@ -8014,7 +8014,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+      'Gefilterd: verzonden met een tijd in de toekomst';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8737,7 +8737,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return 'Subregio van $parent';
   }
 
   @override
@@ -8767,7 +8767,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+      'er zijn subregio\'s. Verwijder die eerst';
 
   @override
   String get repeater_regionsHome => 'Thuisregio';
@@ -8786,11 +8786,11 @@ class AppLocalizationsNl extends AppLocalizations {
       'Tik op vernieuwen om regio\'s van de repeater te laden';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => 'Bovenliggende regio';
 
   @override
   String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+      'Optioneel. Plaatst de nieuwe regio onder een bestaande';
 
   @override
   String get repeater_regionsRefresh => 'Regio\'s vernieuwen';
@@ -9156,7 +9156,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'Gebaseerd op MeshCore $version';
   }
 
   @override
@@ -9971,16 +9971,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String get chess_moveConfirmPlay => 'Zet spelen';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'Companion-CLI';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => 'Geen antwoord ontvangen.';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'Vereist firmware v1.18+ (ver code 14+)';
 
   @override
   String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+      'Opdrachten uitvoeren op deze companion-radio';
 }

@@ -2656,7 +2656,7 @@ class AppLocalizationsSl extends AppLocalizations {
   String get chat_cancelReply => 'Prekliči odgovor';
 
   @override
-  String get chat_sendImageLora => 'Pošlji sliko prek MeshCore';
+  String get chat_sendImageLora => 'Pošlji sliko nizke ločljivosti prek radia';
 
   @override
   String get chat_sendImageIpfs => 'Pošlji sliko ali datoteko prek IPFS';
@@ -2698,7 +2698,7 @@ class AppLocalizationsSl extends AppLocalizations {
       'Povezava slike je dodana, vendar je sporočilo zdaj predolgo. Skrajšajte ga pred pošiljanjem.';
 
   @override
-  String get chat_imagePickFailed => 'Nispeval sem tega ta slik';
+  String get chat_imagePickFailed => 'Te slike ni bilo mogoče odpreti';
 
   @override
   String get chat_receivedGif => 'Otrvljen GIF';
@@ -4955,94 +4955,94 @@ class AppLocalizationsSl extends AppLocalizations {
   String get telemetry_noData => 'Niso na voljo podatki o telemetriji.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'Oznake telemetrije';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return 'Oznake: $name';
   }
 
   @override
   String telemetryProfile_firmware(String version) {
-    return 'Firmware: $version';
+    return 'Vdelana programska oprema: $version';
   }
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'Vdelana programska oprema še ni prebrana. Prebere se po prijavi skrbnika.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => 'Samodejno';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'Ustreza tej programski opremi: $name';
   }
 
   @override
   String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+      'Noben profil ne ustreza tej programski opremi';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'Brez';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => 'Navadne oznake kanalov';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'Profilov oznak še ni: Odpri datoteko ali Prilepi JSON';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'Odpri datoteko';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return 'Uvoz ni uspel: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'Shrani datoteko';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return 'Shranjeno: $file';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return 'Shranjevanje ni uspelo: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'Prilepi JSON';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'Prilepite profil oznak telemetrije (JSON)';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return 'Uvoženo: $name';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'Kopiraj JSON';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name: kopirano kot JSON';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => 'Uvožen';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => 'Odstrani uvoženi profil';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (senzor je poslal $reported W)';
   }
 
   @override
@@ -6374,41 +6374,41 @@ class AppLocalizationsSl extends AppLocalizations {
   String get translation_title => 'Prevod';
 
   @override
-  String get imageMessages_enableTitle => 'Pozivni izkričile slike';
+  String get imageMessages_enableTitle => 'Omogoči sporočila s slikami';
 
   @override
   String get imageMessages_enableSubtitle =>
-      'Prešli vzorce pre mrežo. Potrebno je jednokratno stworiti model vzorca.';
+      'Pošiljajte slike po omrežju mesh. Potreben je enkraten prenos slikovnega modela.';
 
   @override
-  String get imageMessages_modelSectionTitle => 'Obrazni model';
+  String get imageMessages_modelSectionTitle => 'Slikovni model';
 
   @override
-  String get imageMessages_downloadModel => 'Storba';
+  String get imageMessages_downloadModel => 'Prenesi';
 
   @override
-  String get imageMessages_cancelDownload => 'Odločite';
+  String get imageMessages_cancelDownload => 'Prekliči';
 
   @override
-  String get imageMessages_removeModel => 'Ubrani model';
+  String get imageMessages_removeModel => 'Odstrani model';
 
   @override
-  String get imageMessages_modelReady => 'Gotov';
+  String get imageMessages_modelReady => 'Pripravljen';
 
   @override
   String get imageMessages_modelNotPublished =>
-      'Jo še niso izdana — ta izdelka te ne može prebaviti.';
+      'Še ni objavljen — ta različica ga ne more prenesti.';
 
   @override
   String get imageMessages_downloadFailed =>
-      'Obrazni model ne može biti preuzet.';
+      'Slikovnega modela ni bilo mogoče prenesti.';
 
   @override
-  String get imageMessages_autoProcessTitle => 'Avtomatizirane slike';
+  String get imageMessages_autoProcessTitle => 'Samodejna obdelava slik';
 
   @override
   String get imageMessages_autoProcessSubtitle =>
-      'Katero je oblikovanje svega oblikov, ko se pošteva. Za drugo okolo časa se koristi ok. 2 GB pamične prostore; odločite se za oblikovanje s tukom.';
+      'Vsako sliko rekonstruiraj takoj, ko prispe. Vsakič za sekundo porabi približno 2 GB pomnilnika; pustite izklopljeno, če želite rekonstruirati s tapom.';
 
   @override
   String get translation_enableTitle => 'Omogočite prevod';
@@ -6701,11 +6701,11 @@ class AppLocalizationsSl extends AppLocalizations {
   String get pathMap_unfollowPacket => 'Odkleni pogled od paketa';
 
   @override
-  String get imageSend_title => 'Sločaji slik';
+  String get imageSend_title => 'Pošlji sliko';
 
   @override
   String get imageSend_cropNote =>
-      'Zadovoljno izmenjeno na 512 × 512 · vzorovni odnos ne ohranjen';
+      'Spremenjeno na 512 × 512 · razmerje stranic ni ohranjeno';
 
   @override
   String imageSend_lossyNote(int bytes) {
@@ -6780,31 +6780,31 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get imageSend_modelNotDownloaded =>
-      'Obrazni model še ni prenesen. Prenesite ga v Nastavitvah, da boste lahko pošiljali slike.';
+      'Slikovni model še ni prenesen. Prenesite ga v Nastavitvah, da boste lahko pošiljali slike.';
 
   @override
   String get imageSend_originalSize => 'Izvirnik';
 
   @override
-  String get imageSend_onAirSize => 'Na vodi';
+  String get imageSend_onAirSize => 'V etru';
 
   @override
   String get imageSend_quality => 'Kakovost';
 
   @override
-  String get imageSend_qualityStandard => 'Standard';
+  String get imageSend_qualityStandard => 'Standardna';
 
   @override
-  String get imageSend_qualityHigh => 'Vysoko';
+  String get imageSend_qualityHigh => 'Visoka';
 
   @override
-  String get imageSend_packetsLabel => 'Pakete';
+  String get imageSend_packetsLabel => 'Paketi';
 
   @override
   String get imageSend_airtimeLabel => 'Čas v eteru';
 
   @override
-  String get imageSend_sizeLabel => 'Napravo';
+  String get imageSend_sizeLabel => 'Velikost podatkov';
 
   @override
   String imageSend_packetsCount(int count) {
@@ -6812,6 +6812,8 @@ class AppLocalizationsSl extends AppLocalizations {
       count,
       locale: localeName,
       other: 'paketov',
+      few: 'paketi',
+      two: 'paketa',
       one: 'paket',
     );
     return '$count $_temp0';
@@ -6826,62 +6828,62 @@ class AppLocalizationsSl extends AppLocalizations {
   String get imageSend_unknownValue => '—';
 
   @override
-  String get imageSend_radioUnknownTitle => 'Naslušniki radio neznane';
+  String get imageSend_radioUnknownTitle => 'Nastavitve radia niso znane';
 
   @override
   String get imageSend_radioUnknownBody =>
-      'Poučajte se na stroj, da se lahko izračunuje čas v prikazu.';
+      'Povežite se z napravo, da bo mogoče izračunati čas v etru.';
 
   @override
-  String get imageSend_longSendTitle => 'Dluga preposlana';
+  String get imageSend_longSendTitle => 'Dolg prenos';
 
   @override
   String imageSend_longSendBody(String duration) {
-    return 'Ovo bo ohranilo kanal prihodno za obliko $duration.';
+    return 'To bo zasedlo kanal za približno $duration.';
   }
 
   @override
   String get imageSend_floodNote =>
-      'Flood usmerjanje: vsak ponovitelj v dosegu znova odda vsak paket, zato je kanal zaseden dlje kot to.';
+      'Poplavno usmerjanje: vsak repetitor v dosegu znova odda vsak paket, zato je kanal zaseden dlje od tega.';
 
   @override
-  String get imageSend_parityTitle => 'Pobavni paket zdržbe';
+  String get imageSend_parityTitle => 'Dodaj obnovitveni paket';
 
   @override
   String get imageSend_paritySubtitle =>
-      'Jedna dodatna paczka. Grupni izjasi ne izvajajo potvarnosti, pa ta izdelka omogoča preuzimanju ponovno izgleda, če je zgubjen pojedni paket.';
+      'En dodaten paket. Skupinska sporočila se ne potrjujejo, zato lahko prejemnik z njim obnovi sliko, če se izgubi en paket.';
 
   @override
-  String get imageSend_send => 'Posyłaj';
+  String get imageSend_send => 'Pošlji';
 
   @override
-  String get imageSend_cancel => 'Odločite';
+  String get imageSend_cancel => 'Prekliči';
 
   @override
-  String get imageSend_encodeFailed => 'Ovo slikovo ne more biti zakodirano.';
+  String get imageSend_encodeFailed => 'Te slike ni bilo mogoče kodirati.';
 
   @override
-  String get imageSend_codecDownloading =>
-      'Obrazni model še pospeva preborjanje.';
+  String get imageSend_codecDownloading => 'Slikovni model se še prenaša.';
 
   @override
   String get imageSend_codecUnavailable =>
-      'Poslanje slike nema na tem zelo naročnem naročnem.';
+      'Pošiljanje slik na tej napravi ni na voljo.';
 
   @override
-  String get imageSend_codecDisabled => 'Obrazi s pomanjkanjem so v nastavnih.';
+  String get imageSend_codecDisabled =>
+      'Sporočila s slikami so v nastavitvah izklopljena.';
 
   @override
   String get imageSend_deviceUnsupported =>
-      'Taj radio ne može posredovati slike pakuete. Prepoštijo izbirni napravnik s kompanijskimi programi na čevem 13 ali novšejšim.';
+      'Ta radio ne more pošiljati slikovnih paketov. Povežite napravo s strojno programsko opremo companion 13 ali novejšo.';
 
   @override
   String get imageSend_directMessagesUnsupported =>
-      'Obrazy se pojavijo kot skupnih podatkov, pa lahko ih poslujejo samo na kanal — ne v prilogih.';
+      'Slike potujejo kot skupinski podatki, zato jih je mogoče poslati le v kanal — ne v neposrednem sporočilu.';
 
   @override
   String get imageSend_tooLarge =>
-      'Taj slik je zakodiran v viših pakotnih od športne formate, ki omogoča mrežni format.';
+      'Kodirana slika zahteva več paketov, kot jih dovoljuje oblika omrežja mesh.';
 
   @override
   String imageSend_sentConfirmation(int count) {
@@ -6889,6 +6891,8 @@ class AppLocalizationsSl extends AppLocalizations {
       count,
       locale: localeName,
       other: 'paketov',
+      few: 'paketi',
+      two: 'paketa',
       one: 'paket',
     );
     return 'Slika poslana kot $count $_temp0.';
@@ -6896,60 +6900,59 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String imageSend_sendFailed(String error) {
-    return 'Obraz ne može biti poslany: $error';
+    return 'Slike ni bilo mogoče poslati: $error';
   }
 
   @override
   String imageSend_sendingProgress(int sent, int total) {
-    return 'Prekazivanje izkaza — paket $sent od $total';
+    return 'Pošiljanje slike — paket $sent od $total';
   }
 
   @override
   String receivedImage_senderPrefix(String prefix) {
-    return 'Vrtitev $prefix';
+    return 'Vozlišče $prefix';
   }
 
   @override
   String receivedImage_incoming(int received, int total) {
-    return 'Otrteno od $received na $total poslovanih potokov';
+    return '$received od $total paketov';
   }
 
   @override
-  String get receivedImage_queued => 'Čekanje, da se dekodira';
+  String get receivedImage_queued => 'Čaka na dekodiranje';
 
   @override
-  String get receivedImage_tapToDecode => 'Kliknite, da razkrivete';
+  String get receivedImage_tapToDecode => 'Tapnite za dekodiranje';
 
   @override
-  String get receivedImage_decoding =>
-      'Ostvarjanje… o prihodnosti za okolo 1 s';
+  String get receivedImage_decoding => 'Rekonstruiranje… približno 1 s';
 
   @override
   String receivedImage_incomplete(int received, int total) {
-    return 'Obraz nije kompletan — $received od $total poslaničev je prishodil';
+    return 'Nepopolna slika — prispelo je $received od $total paketov';
   }
 
   @override
-  String get receivedImage_corrupt => 'Obraz ne more lahko rekonstruirati';
+  String get receivedImage_corrupt => 'Slike ni bilo mogoče rekonstruirati';
 
   @override
   String get receivedImage_decoderMissing =>
-      'Otrgena slika — dekodirana slika je izključena';
+      'Slika prejeta — dekodiranje slik je izklopljeno';
 
   @override
-  String get receivedImage_evicted => 'Obraz ni več niso zakajiren';
+  String get receivedImage_evicted => 'Slika ni več shranjena';
 
   @override
-  String get receivedImage_retry => 'Pokušajte znova';
+  String get receivedImage_retry => 'Poskusi znova';
 
   @override
   String get receivedImage_decodeAgain => 'Dekodiraj ponovno';
 
   @override
-  String get receivedImage_openSettings => 'Nastavite';
+  String get receivedImage_openSettings => 'Nastavi';
 
   @override
-  String get receivedImage_tapToProcess => 'Kliknij za obravnavanje';
+  String get receivedImage_tapToProcess => 'Tapnite za obdelavo';
 
   @override
   String get receivedImage_save => 'Shrani sliko';
@@ -6983,6 +6986,8 @@ class AppLocalizationsSl extends AppLocalizations {
       packets,
       locale: localeName,
       other: 'paketov',
+      few: 'paketi',
+      two: 'paketa',
       one: 'paket',
     );
     return '$bytes bajtov · $packets $_temp0';
@@ -7958,11 +7963,11 @@ class AppLocalizationsSl extends AppLocalizations {
       'Dolga zaporedja istega znaka, kot je „aaaaaaaaaaaaaaaaaaaa“';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => 'Sporočila iz prihodnosti';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      'Poslana s časom več kot 5 minut vnaprej. Skrije tudi ljudi, katerih radio ima napačno uro.';
 
   @override
   String get messageFilter_learning => 'Uči se iz prijav neželenih sporočil';
@@ -8056,7 +8061,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+      'Filtrirano: poslano s časom v prihodnosti';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8777,7 +8782,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return 'Podregija regije $parent';
   }
 
   @override
@@ -8807,7 +8812,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+      'ima podregije. Najprej jih odstranite';
 
   @override
   String get repeater_regionsHome => 'Domača regija';
@@ -8826,11 +8831,11 @@ class AppLocalizationsSl extends AppLocalizations {
       'Tapnite osveži, da naložite regije iz ponovitelja';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => 'Nadrejena regija';
 
   @override
   String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+      'Neobvezno. Novo regijo umesti pod obstoječo';
 
   @override
   String get repeater_regionsRefresh => 'Osveži regije';
@@ -9204,12 +9209,12 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'Temelji na MeshCore $version';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return 'Gradnja $id';
   }
 
   @override
@@ -10014,16 +10019,15 @@ class AppLocalizationsSl extends AppLocalizations {
   String get chess_moveConfirmPlay => 'Odigraj potezo';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'CLI Companion';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => 'Odgovora ni bilo.';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'Zahteva programsko opremo v1.18+ (koda različice 14+)';
 
   @override
-  String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+  String get settings_companionCliSubtitle => 'Zaganjanje ukazov na tem radiu';
 }

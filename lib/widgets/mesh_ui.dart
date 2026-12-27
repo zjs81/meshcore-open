@@ -1001,6 +1001,9 @@ class _RenderSegmentLabel extends RenderBox {
   @visibleForTesting
   Color? get debugPaintedColor => _painter.text?.style?.color;
 
+  @visibleForTesting
+  bool get debugTruncated => _painter.didExceedMaxLines;
+
   TextScaler _textScaler;
   set textScaler(TextScaler value) {
     if (value == _textScaler) return;

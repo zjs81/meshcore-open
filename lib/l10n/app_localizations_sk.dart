@@ -1656,7 +1656,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get appSettings_ipfsImageLinksSubtitle =>
-      'Nahrávanie obrázkov (alebo súborov) cez URL pomocou poskytovateľa IPFS a predvolenej brány na príjem';
+      'Nahrávanie obrázkov (alebo súborov) ako URL cez poskytovateľa IPFS a predvolená brána na príjem';
 
   @override
   String get appSettings_loadLinkImages => 'Načítať obrázky z odkazov';
@@ -2651,7 +2651,8 @@ class AppLocalizationsSk extends AppLocalizations {
   String get chat_cancelReply => 'Zrušiť odpoveď';
 
   @override
-  String get chat_sendImageLora => 'Odoslať obrázok cez MeshCore';
+  String get chat_sendImageLora =>
+      'Odoslať obrázok v nízkom rozlíšení cez rádio';
 
   @override
   String get chat_sendImageIpfs => 'Odoslať obrázok alebo súbor cez IPFS';
@@ -2693,7 +2694,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Odkaz na obrázok bol pridaný, ale správa je teraz príliš dlhá. Pred odoslaním ju skráťte.';
 
   @override
-  String get chat_imagePickFailed => 'Nesmiela jsem otvoriť tento obrázok';
+  String get chat_imagePickFailed => 'Obrázok sa nepodarilo otvoriť';
 
   @override
   String get chat_receivedGif => 'Odeslaný GIF';
@@ -3292,7 +3293,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get map_sendToChannel => 'Poslať do kanálu';
 
   @override
-  String get map_noChannelsAvailable => 'Неexistujú žiadne kanály.';
+  String get map_noChannelsAvailable => 'Žiadne dostupné kanály';
 
   @override
   String get map_publicLocationShare => 'Zdieľiť verejnú lokalitu';
@@ -4963,11 +4964,11 @@ class AppLocalizationsSk extends AppLocalizations {
   String get telemetry_noData => 'Nejsú dostupné žiadne údaje z telemetrie.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'Popisy telemetrie';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return 'Popisy: $name';
   }
 
   @override
@@ -4977,80 +4978,80 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'Firmware ešte nebol načítaný. Načíta sa po prihlásení správcu.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => 'Automaticky';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'Zodpovedá tomuto firmvéru: $name';
   }
 
   @override
   String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+      'Žiadny profil nezodpovedá tomuto firmvéru';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'Žiadny';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => 'Obyčajné popisy kanálov';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'Zatiaľ žiadne profily popisov: Otvoriť súbor alebo Prilepiť JSON';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'Otvoriť súbor';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return 'Import zlyhal: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'Uložiť súbor';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return 'Uložené: $file';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return 'Uloženie zlyhalo: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'Prilepiť JSON';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'Prilepte profil popisov telemetrie (JSON)';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return 'Importované: $name';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'Kopírovať JSON';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name: skopírované ako JSON';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => 'Importovaný';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => 'Odstrániť importovaný profil';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (senzor poslal $reported W)';
   }
 
   @override
@@ -6026,7 +6027,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get notification_sentGif => 'Odoslal(a) GIF';
 
   @override
-  String get notification_sentImage => 'Odoslal(a) obrázok';
+  String get notification_sentImage => 'Poslal(a) obrázok';
 
   @override
   String get notification_actionReply => 'Odpovedať';
@@ -6380,41 +6381,41 @@ class AppLocalizationsSk extends AppLocalizations {
   String get translation_title => 'Preklad';
 
   @override
-  String get imageMessages_enableTitle => 'Zabezpečte zobrazi';
+  String get imageMessages_enableTitle => 'Povoliť obrázkové správy';
 
   @override
   String get imageMessages_enableSubtitle =>
-      'Odeslanie obrazov pre mšťanie. Potrebujete jednorazové stáhnutie modelu obrazov.';
+      'Posielajte obrázky cez mesh sieť. Vyžaduje jednorazové stiahnutie modelu obrázkov.';
 
   @override
-  String get imageMessages_modelSectionTitle => 'Model v kínajme';
+  String get imageMessages_modelSectionTitle => 'Model obrázkov';
 
   @override
-  String get imageMessages_downloadModel => 'Stáhnie';
+  String get imageMessages_downloadModel => 'Stiahnuť';
 
   @override
-  String get imageMessages_cancelDownload => 'Zastavenie';
+  String get imageMessages_cancelDownload => 'Zrušiť';
 
   @override
-  String get imageMessages_removeModel => 'Vyhniť model';
+  String get imageMessages_removeModel => 'Odstrániť model';
 
   @override
-  String get imageMessages_modelReady => 'Čiačný';
+  String get imageMessages_modelReady => 'Pripravený';
 
   @override
   String get imageMessages_modelNotPublished =>
-      'Nesprávne vypisáné — tento prechovka nie môže jej stáhnuť.';
+      'Zatiaľ nezverejnený — táto verzia aplikácie ho nemôže stiahnuť.';
 
   @override
   String get imageMessages_downloadFailed =>
-      'Model s obrázkom nemôžno sťažovať.';
+      'Model obrázkov sa nepodarilo stiahnuť.';
 
   @override
-  String get imageMessages_autoProcessTitle => 'Automaticky prepojiť slučaje.';
+  String get imageMessages_autoProcessTitle => 'Spracovať obrázky automaticky';
 
   @override
   String get imageMessages_autoProcessSubtitle =>
-      'Rekonstruujte každý obraz tak, ako pridá. Používajete okolo 2 GB pamäti pre drugú hodinu; odložte rekonstrukciu tým kliknutím.';
+      'Zrekonštruovať každý obrázok hneď po prijatí. Zakaždým použije na sekundu asi 2 GB pamäte; ak necháte vypnuté, obrázok zrekonštruujete ťuknutím.';
 
   @override
   String get translation_enableTitle => 'Aktivovať preklad';
@@ -6705,11 +6706,11 @@ class AppLocalizationsSk extends AppLocalizations {
   String get pathMap_unfollowPacket => 'Odomknúť pohľad od paketu';
 
   @override
-  String get imageSend_title => 'Vyslat obraz';
+  String get imageSend_title => 'Odoslať obrázok';
 
   @override
   String get imageSend_cropNote =>
-      'Zmeneno na 512 × 512 · vzorýst nie byl zachovan';
+      'Zmenená veľkosť na 512 × 512 · pomer strán nie je zachovaný';
 
   @override
   String imageSend_lossyNote(int bytes) {
@@ -6779,19 +6780,19 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get imageSend_modelNotDownloaded =>
-      'Model obrazu ešte nie je stiahnutý. Stiahnite ho v Nastaveniach, aby ste mohli posielať obrázky.';
+      'Model obrázkov ešte nie je stiahnutý. Ak chcete posielať obrázky, stiahnite ho v Nastaveniach.';
 
   @override
   String get imageSend_originalSize => 'Originál';
 
   @override
-  String get imageSend_onAirSize => 'V prúce';
+  String get imageSend_onAirSize => 'Vo vysielaní';
 
   @override
   String get imageSend_quality => 'Kvalita';
 
   @override
-  String get imageSend_qualityStandard => 'Stándard';
+  String get imageSend_qualityStandard => 'Štandardná';
 
   @override
   String get imageSend_qualityHigh => 'Vysoká';
@@ -6800,10 +6801,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get imageSend_packetsLabel => 'Pakety';
 
   @override
-  String get imageSend_airtimeLabel => 'Čas na anteni';
+  String get imageSend_airtimeLabel => 'Čas vysielania';
 
   @override
-  String get imageSend_sizeLabel => 'Základ';
+  String get imageSend_sizeLabel => 'Veľkosť dát';
 
   @override
   String imageSend_packetsCount(int count) {
@@ -6811,6 +6812,7 @@ class AppLocalizationsSk extends AppLocalizations {
       count,
       locale: localeName,
       other: 'paketov',
+      few: 'pakety',
       one: 'paket',
     );
     return '$count $_temp0';
@@ -6825,18 +6827,18 @@ class AppLocalizationsSk extends AppLocalizations {
   String get imageSend_unknownValue => '—';
 
   @override
-  String get imageSend_radioUnknownTitle => 'Nastavenia radio nezná';
+  String get imageSend_radioUnknownTitle => 'Neznáme nastavenia rádia';
 
   @override
   String get imageSend_radioUnknownBody =>
-      'Zkonečte s určým prijemcem, aby sa mohlo výpočet času, ktorý je v prúbežu.';
+      'Pripojte sa k zariadeniu, aby sa dal vypočítať čas vysielania.';
 
   @override
-  String get imageSend_longSendTitle => 'Dlouhá transmisia';
+  String get imageSend_longSendTitle => 'Dlhé vysielanie';
 
   @override
   String imageSend_longSendBody(String duration) {
-    return 'Tento dôvod udrží kanál priamo na $duration.';
+    return 'Toto obsadí kanál približne na $duration.';
   }
 
   @override
@@ -6844,44 +6846,43 @@ class AppLocalizationsSk extends AppLocalizations {
       'Flood routing: každý opakovač v dosahu znova vysiela každý paket, takže kanál zostane obsadený dlhšie, než je uvedené.';
 
   @override
-  String get imageSend_parityTitle => 'Poučný paket pre očudenie';
+  String get imageSend_parityTitle => 'Pridať paket na obnovu';
 
   @override
   String get imageSend_paritySubtitle =>
-      'Jedný dodatný paket. Skúsené súhlasy nie sa uznávaú, takže to umožňuje prechovávaču opraviť obraz, pokiaľ sa jedný paket niebyl ztrácený.';
+      'Jeden paket navyše. Skupinové správy sa nepotvrdzujú, takže vďaka nemu môže príjemca obnoviť obrázok, ak sa stratí jeden paket.';
 
   @override
-  String get imageSend_send => 'Odeslať';
+  String get imageSend_send => 'Odoslať';
 
   @override
-  String get imageSend_cancel => 'Zastavenie';
+  String get imageSend_cancel => 'Zrušiť';
 
   @override
-  String get imageSend_encodeFailed => 'Tento obráz nie byla byla schována.';
+  String get imageSend_encodeFailed => 'Tento obrázok sa nepodarilo zakódovať.';
 
   @override
-  String get imageSend_codecDownloading =>
-      'Model prehľadovania prebeža stále stále stále prechádza.';
+  String get imageSend_codecDownloading => 'Model obrázkov sa ešte sťahuje.';
 
   @override
   String get imageSend_codecUnavailable =>
-      'Zobrazenie nie je dostupný na tomto zariadení.';
+      'Posielanie obrázkov nie je na tomto zariadení dostupné.';
 
   @override
   String get imageSend_codecDisabled =>
-      'Zobrazy s prešteľkami sú v nastavení vypnené.';
+      'Obrázkové správy sú v nastaveniach vypnuté.';
 
   @override
   String get imageSend_deviceUnsupported =>
-      'Tento radiok nie môže odeslať obrazové pakety. Podeďte správne určité zařízení s oprogramovaním spolupráce 13 alebo novším.';
+      'Toto rádio nedokáže posielať obrazové pakety. Pripojte zariadenie s firmvérom companion 13 alebo novším.';
 
   @override
   String get imageSend_directMessagesUnsupported =>
-      'Obrazy sa prechádzajú jako skupinové údaje, preto sa ich môžu odeslať len na kanál — nie v príbeh sa.';
+      'Obrázky sa prenášajú ako skupinové dáta, preto ich možno poslať len do kanála — nie v priamej správe.';
 
   @override
   String get imageSend_tooLarge =>
-      'Tento obraz byl skodyrovany do viac paketov, ako umožňuje si sítka format.';
+      'Po zakódovaní má tento obrázok viac paketov, ako umožňuje formát mesh siete.';
 
   @override
   String imageSend_sentConfirmation(int count) {
@@ -6889,6 +6890,7 @@ class AppLocalizationsSk extends AppLocalizations {
       count,
       locale: localeName,
       other: 'paketov',
+      few: 'pakety',
       one: 'paket',
     );
     return 'Obrázok odoslaný ako $count $_temp0.';
@@ -6896,59 +6898,59 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String imageSend_sendFailed(String error) {
-    return 'Obraz nemôžlo odeslať: $error';
+    return 'Obrázok sa nepodarilo odoslať: $error';
   }
 
   @override
   String imageSend_sendingProgress(int sent, int total) {
-    return 'Vysyťanie obrazu — pakét $sent z $total';
+    return 'Odosiela sa obrázok — paket $sent z $total';
   }
 
   @override
   String receivedImage_senderPrefix(String prefix) {
-    return 'Vęzlo $prefix';
+    return 'Uzol $prefix';
   }
 
   @override
   String receivedImage_incoming(int received, int total) {
-    return 'Otrzymané $received z $total pakotí';
+    return '$received z $total paketov';
   }
 
   @override
-  String get receivedImage_queued => 'Čekanie na dekódovanie';
+  String get receivedImage_queued => 'Čaká na dekódovanie';
 
   @override
-  String get receivedImage_tapToDecode => 'Kliknite, aby dekódovať';
+  String get receivedImage_tapToDecode => 'Ťuknutím dekódujete';
 
   @override
-  String get receivedImage_decoding => 'Rekonstrukcia… o čoľve 1 s';
+  String get receivedImage_decoding => 'Rekonštruuje sa… asi 1 s';
 
   @override
   String receivedImage_incomplete(int received, int total) {
-    return 'Obraz nieješťajný — $received z $total paciek príšlo';
+    return 'Neúplný obrázok — prišlo $received z $total paketov';
   }
 
   @override
-  String get receivedImage_corrupt => 'Obraz nemôžu byť prepojený';
+  String get receivedImage_corrupt => 'Obrázok sa nepodarilo zrekonštruovať';
 
   @override
   String get receivedImage_decoderMissing =>
-      'Otrzymaná slúba — dekódovanie slúby je vypadejce';
+      'Prijatý obrázok — dekódovanie obrázkov je vypnuté';
 
   @override
-  String get receivedImage_evicted => 'Obraz nemá uložený';
+  String get receivedImage_evicted => 'Obrázok už nie je uložený';
 
   @override
-  String get receivedImage_retry => 'Zkôr to opítajte';
+  String get receivedImage_retry => 'Skúsiť znova';
 
   @override
-  String get receivedImage_decodeAgain => 'Zdeľte sa znovu';
+  String get receivedImage_decodeAgain => 'Dekódovať znova';
 
   @override
-  String get receivedImage_openSettings => 'Založte';
+  String get receivedImage_openSettings => 'Nastaviť';
 
   @override
-  String get receivedImage_tapToProcess => 'Ukliknite, aby sa príjomili';
+  String get receivedImage_tapToProcess => 'Ťuknutím spracujete';
 
   @override
   String get receivedImage_save => 'Uložiť obrázok';
@@ -6982,6 +6984,7 @@ class AppLocalizationsSk extends AppLocalizations {
       packets,
       locale: localeName,
       other: 'paketov',
+      few: 'pakety',
       one: 'paket',
     );
     return '$bytes bajtov · $packets $_temp0';
@@ -7489,7 +7492,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Nastavenia smerovania obnovené na predvolené';
 
   @override
-  String get appSettings_imageMessagesSection => 'Obrazové správy';
+  String get appSettings_imageMessagesSection => 'Obrázkové správy';
 
   @override
   String get appSettings_showApiKey => 'Zobraziť API kľúč';
@@ -7958,11 +7961,11 @@ class AppLocalizationsSk extends AppLocalizations {
       'Dlhé rady jedného znaku, napríklad „aaaaaaaaaaaaaaaaaaaa“';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => 'Správy z budúcnosti';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      'Odoslané s časom o viac ako 5 minút dopredu. Skryje aj ľudí, ktorých rádio má zlý čas.';
 
   @override
   String get messageFilter_learning => 'Učiť sa z nahlásení spamu';
@@ -8054,7 +8057,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+      'Odfiltrované: odoslané s časom v budúcnosti';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8773,7 +8776,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return 'Podregión regiónu $parent';
   }
 
   @override
@@ -8803,7 +8806,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+      'má podregióny. Najprv ich odstráňte';
 
   @override
   String get repeater_regionsHome => 'Domovský región';
@@ -8822,11 +8825,11 @@ class AppLocalizationsSk extends AppLocalizations {
       'Ťuknutím na obnoviť načítate regióny z opakovača';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => 'Nadradený región';
 
   @override
   String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+      'Voliteľné. Zaradí nový región pod existujúci';
 
   @override
   String get repeater_regionsRefresh => 'Obnoviť regióny';
@@ -9199,12 +9202,12 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'Založené na MeshCore $version';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return 'Zostavenie $id';
   }
 
   @override
@@ -10009,16 +10012,15 @@ class AppLocalizationsSk extends AppLocalizations {
   String get chess_moveConfirmPlay => 'Zahrať ťah';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'CLI Companion';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => 'Neprišla žiadna odpoveď.';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'Vyžaduje firmware v1.18+ (kód verzie 14+)';
 
   @override
-  String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+  String get settings_companionCliSubtitle => 'Spúšťať príkazy na tomto rádiu';
 }
