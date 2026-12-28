@@ -87,12 +87,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get common_remove => '移除';
 
   @override
-  String get common_enable => '启用';
-
-  @override
-  String get common_disable => '禁用';
-
-  @override
   String get common_undo => '撤销';
 
   @override
@@ -821,6 +815,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_allPathsDeleted => '路径已删除';
 
   @override
+  String get settings_deleteAllTelemetry => '删除所有遥测历史';
+
+  @override
+  String get settings_deleteAllTelemetrySubtitle => '删除所有节点已保存的遥测回复';
+
+  @override
+  String get settings_allTelemetryDeleted => '遥测历史已删除';
+
+  @override
   String get settings_deleteAllContacts => '删除所有联系人';
 
   @override
@@ -828,7 +831,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      '无线电上的所有联系人及其聊天记录都会被移除，且无法撤销。';
+      '无线电上的所有联系人及其聊天记录和遥测数据都会被移除，且无法撤销。';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {
@@ -1828,7 +1831,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String contacts_removeFromContactsConfirm(String contactName) {
-    return '$contactName 将移至已发现的联系人。聊天记录将被删除。';
+    return '$contactName 将移至已发现的联系人。聊天记录和遥测数据将被删除。';
   }
 
   @override
@@ -4588,11 +4591,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get telemetry_requestTimeout => '遥测请求超时';
 
   @override
-  String telemetry_errorLoading(String error) {
-    return '加载遥测数据时出错：$error';
-  }
-
-  @override
   String get telemetry_noData => '暂无遥测数据';
 
   @override
@@ -4848,9 +4846,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String telemetry_analogValue(String value) {
     return '$value';
   }
-
-  @override
-  String get telemetry_autoFetchQuantity => '请求次数';
 
   @override
   String get telemetry_error => '无法获取数据';
@@ -10477,4 +10472,213 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$used / $max · $_temp0';
   }
+
+  @override
+  String telemetry_repeatedLabel(String label, int number) {
+    return '$label $number';
+  }
+
+  @override
+  String get telemetry_requests => '请求';
+
+  @override
+  String telemetry_intervalValue(int seconds) {
+    return '$seconds秒';
+  }
+
+  @override
+  String get telemetry_shorterInterval => '缩短间隔';
+
+  @override
+  String get telemetry_longerInterval => '延长间隔';
+
+  @override
+  String get telemetry_fewerRequests => '减少请求次数';
+
+  @override
+  String get telemetry_moreRequests => '增加请求次数';
+
+  @override
+  String telemetry_valueRange(int min, int max) {
+    return '请输入 $min 到 $max 之间的数字';
+  }
+
+  @override
+  String get telemetry_start => '开始';
+
+  @override
+  String get telemetry_stop => '停止';
+
+  @override
+  String telemetry_autoProgress(int current, int total) {
+    return '第 $current/$total 次请求';
+  }
+
+  @override
+  String telemetry_autoNext(int seconds) {
+    return '$seconds秒后发送下一次';
+  }
+
+  @override
+  String get telemetry_autoWaiting => '正在等待…';
+
+  @override
+  String get telemetry_autoNoReply => '上一次请求无回复';
+
+  @override
+  String telemetry_autoSummary(int seconds, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 次请求',
+      one: '1 次请求',
+    );
+    return '每 $seconds秒，$_temp0';
+  }
+
+  @override
+  String telemetry_updated(String time) {
+    return '更新于 $time';
+  }
+
+  @override
+  String get telemetry_history => '历史记录';
+
+  @override
+  String telemetry_historySubtitle(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '自 $time 起 $count 条回复',
+      one: '自 $time 起 1 条回复',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_chartsNeedTwo => '收到第二条回复后才显示图表';
+
+  @override
+  String get telemetry_moreRepliesHint => '收到第二条回复后才显示图表。开始自动刷新或手动刷新以收集更多回复。';
+
+  @override
+  String get telemetry_noReplyTitle => '无回复';
+
+  @override
+  String get telemetry_rememberReplies => '保存回复';
+
+  @override
+  String telemetry_rememberDescription(int count) {
+    return '最近 $count 条回复，含 GPS';
+  }
+
+  @override
+  String get telemetry_nothingSaved => '尚未保存任何回复';
+
+  @override
+  String telemetry_savedSince(int count, String date) {
+    return '已保存 $count 条，自 $date 起';
+  }
+
+  @override
+  String get telemetry_clearSaved => '清除已保存的回复';
+
+  @override
+  String get telemetry_clearSavedTitle => '清除已保存的回复？';
+
+  @override
+  String telemetry_clearSavedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '这将删除该节点的 $count 条已保存回复。',
+      one: '这将删除该节点的 1 条已保存回复。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_stopRememberingTitle => '停止保存回复？';
+
+  @override
+  String telemetry_stopRememberingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '关闭后将删除该节点的 $count 条已保存回复。',
+      one: '关闭后将删除该节点的 1 条已保存回复。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_turnOff => '关闭';
+
+  @override
+  String get telemetry_rangeVisit => '本次访问';
+
+  @override
+  String telemetry_rangeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_rangeAll => '全部';
+
+  @override
+  String get telemetry_table => '表格';
+
+  @override
+  String get telemetry_charts => '图表';
+
+  @override
+  String get telemetry_joinDots => '连点成线';
+
+  @override
+  String telemetry_min(String value) {
+    return '最小 $value';
+  }
+
+  @override
+  String telemetry_avg(String value) {
+    return '平均 $value';
+  }
+
+  @override
+  String telemetry_max(String value) {
+    return '最大 $value';
+  }
+
+  @override
+  String get telemetry_visitsNote => '虚线表示新的一次访问。';
+
+  @override
+  String telemetry_positions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个位置',
+      one: '1 个位置',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String telemetry_chartDescription(
+    String label,
+    int count,
+    String min,
+    String max,
+    String latest,
+  ) {
+    return '$label：$count 条回复，范围 $min 至 $max，最新 $latest';
+  }
+
+  @override
+  String get backupRestore_telemetryHistory => '遥测历史记录';
 }

@@ -117,6 +117,7 @@ void main() {
   });
 
   testWidgets('without a profile the stock channel cards show', (tester) async {
+    tallView(tester);
     await tester.pumpWidget(
       telemetryApp(TelemetryReplayConnector(rakTelemetry)),
     );

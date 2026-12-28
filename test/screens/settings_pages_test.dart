@@ -36,6 +36,8 @@ import 'package:meshcore_open/theme/mesh_theme.dart';
 import 'package:meshcore_open/widgets/mesh_nav_tile.dart';
 import 'package:meshcore_open/widgets/sync_progress_overlay.dart';
 import 'package:meshcore_open/widgets/unsaved_changes_guard.dart';
+import 'package:meshcore_open/models/telemetry_reply.dart';
+import 'package:meshcore_open/storage/telemetry_history_store.dart';
 
 final _l10n = AppLocalizationsEn();
 
@@ -405,9 +407,20 @@ void main() {
       isNull,
     );
     expect(_appBarSpinner, findsNothing);
+    // The spinner stands where the values will be, under the History row.
+    final history = find.text(_l10n.telemetry_history);
+    expect(
+      tester.getTopLeft(find.text(_l10n.telemetry_loading)).dy,
+      greaterThan(tester.getTopLeft(history).dy),
+    );
     await tester.pump(const Duration(seconds: 6));
     await _pumpPastBar(tester);
     expect(_topBar, findsNothing);
+    // So does "No reply".
+    expect(
+      tester.getTopLeft(find.text(_l10n.telemetry_noReplyTitle)).dy,
+      greaterThan(tester.getTopLeft(history).dy),
+    );
     // Refresh can be used again once the fetch has ended.
     expect(
       tester
@@ -416,11 +429,18 @@ void main() {
       isNotNull,
     );
 
-    final enable = find.text(_l10n.common_enable);
+    // The settings and Start are hidden until the Autorefresh row is opened.
+    final enable = find.text(_l10n.telemetry_start);
+    expect(enable, findsNothing);
+    await tester.tap(find.text(_l10n.common_autoRefresh));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
     await tester.ensureVisible(enable);
     await tester.tap(enable);
     await tester.pump();
-    expect(find.text(_l10n.common_disable), findsOneWidget);
+    // They stay in view during the run, with Stop in place of Start.
+    expect(find.text(_l10n.telemetry_stop), findsOneWidget);
+    expect(find.text(_l10n.common_interval), findsOneWidget);
     // Auto-refresh was turned on by the user, so each request moves the bar,
     // for as long as the request waits (here until the 5s timeout).
     expect(_topBar, findsOneWidget);
@@ -430,8 +450,9 @@ void main() {
     await tester.pump();
     expect(_topBar, findsOneWidget);
 
-    await tester.tap(find.text(_l10n.common_disable));
+    await tester.tap(find.text(_l10n.telemetry_stop));
     await tester.pump(const Duration(seconds: 6));
+    expect(find.text(_l10n.telemetry_start), findsOneWidget);
   });
 
   testWidgets('Settings rows open pages, not dialogs', (tester) async {
@@ -925,7 +946,7 @@ void main() {
   });
 
   testWidgets(
-    'Delete All Contacts is under Delete All Paths, confirms, and is disabled offline',
+    'Delete All Contacts is under the two rows that delete app data, confirms, and is disabled offline',
     (tester) async {
       // A second initialize() cannot listen to the shared notification stream
       // the other settings tests already own. This screen only needs a radio.
@@ -982,13 +1003,58 @@ void main() {
           .toList();
       final pathsIndex = titles.indexOf(_l10n.settings_deleteAllPaths);
       expect(pathsIndex, greaterThanOrEqualTo(0));
-      expect(titles[pathsIndex + 1], _l10n.settings_deleteAllContacts);
+      expect(titles[pathsIndex + 1], _l10n.settings_deleteAllTelemetry);
+      expect(titles[pathsIndex + 2], _l10n.settings_deleteAllContacts);
       expect(
         tester.getTopLeft(title).dy,
         greaterThan(
           tester.getTopLeft(find.text(_l10n.settings_deleteAllPaths)).dy,
         ),
       );
+
+      // Delete All Telemetry History empties the saved replies of every node
+      // and leaves the node remembering, as Clear Saved Replies does.
+      final contactKey = connector.contacts.first.publicKeyHex;
+      final telemetry = TelemetryHistoryStore(
+        radioKeyHex: connector.storageKeyHex,
+        nodeKeyHex: contactKey,
+      );
+      final reply = TelemetryReply(
+        DateTime(2026, 12, 10, 9),
+        Uint8List.fromList([1, 116, 1, 142]),
+      );
+      await tester.runAsync(() => telemetry.save([reply]));
+      await tester.ensureVisible(find.text(_l10n.settings_deleteAllTelemetry));
+      await settle();
+      await tester.tap(find.text(_l10n.settings_deleteAllTelemetry));
+      await settle();
+      expect(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text(_l10n.settings_deleteAllTelemetrySubtitle),
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(
+        find.widgetWithText(FilledButton, _l10n.common_deleteAll),
+      );
+      for (var i = 0; i < 200; i++) {
+        if (find
+            .text(_l10n.settings_allTelemetryDeleted)
+            .evaluate()
+            .isNotEmpty) {
+          break;
+        }
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 25)),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.text(_l10n.settings_allTelemetryDeleted), findsOneWidget);
+      expect(await tester.runAsync(telemetry.load), isEmpty);
+      // Saved again: Delete All Contacts, below, takes it with the contact.
+      await tester.runAsync(() => telemetry.save([reply]));
+      await scrollTo(title);
 
       final row = tester.widget<MeshNavTile>(
         find.widgetWithText(MeshNavTile, _l10n.settings_deleteAllContacts),
@@ -1030,9 +1096,26 @@ void main() {
       expect(find.text(message), findsOneWidget);
       expect(connector.contacts, isEmpty);
 
+      // Its saved telemetry went with the contact.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      expect(await tester.runAsync(telemetry.load), isNull);
+
       await tester.runAsync(() => connector.disconnect(manual: true));
       await settle();
       await scrollTo(title);
+      // The row follows the connector a moment after the disconnect.
+      for (var i = 0; i < 100; i++) {
+        final tile = tester.widget<MeshNavTile>(
+          find.widgetWithText(MeshNavTile, _l10n.settings_deleteAllContacts),
+        );
+        if (tile.onTap == null) break;
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 25)),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+      }
       final offline = tester.widget<MeshNavTile>(
         find.widgetWithText(MeshNavTile, _l10n.settings_deleteAllContacts),
       );

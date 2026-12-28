@@ -93,7 +93,7 @@ Long-press or right-click a contact to open its actions. The same list, with the
 | Add/Remove Favorite | Saved contacts | Toggles the favorite flag |
 | Copy contact to Clipboard | Saved contacts | Requests advert from device → copies `meshcore://<hex>` URI to clipboard |
 | Share contact by advert | Saved contacts | Broadcasts the contact's advertisement one hop |
-| Remove from contacts | Saved contacts | Confirmation dialog → removes from device and clears messages. If auto-add is on for that type, the radio adds it back the next time it advertises; the dialog warns about this |
+| Remove from contacts | Saved contacts | Confirmation dialog → removes from device and deletes its chat history and [saved telemetry replies](repeater-management.md#saved-replies-and-storage), unless **Keep chat history** is chosen. If auto-add is on for that type, the radio adds it back the next time it advertises; the dialog warns about this |
 
 Without a radio, only Open Chat, Contact Info, Show on map and Routing stay enabled. Nodes that were heard but not added have no saved-contact actions.
 

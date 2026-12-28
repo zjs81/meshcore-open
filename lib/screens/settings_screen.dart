@@ -7,6 +7,7 @@ import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
 import '../settings_search/settings_search.dart';
 import '../helpers/snack_bar_builder.dart';
+import '../storage/telemetry_history_store.dart';
 import '../widgets/confirm_clear_dialog.dart';
 import '../widgets/mesh_nav_tile.dart';
 import '../widgets/adaptive_app_bar_title.dart';
@@ -413,6 +414,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         const Divider(height: 1, indent: 16),
         MeshNavTile(
+          icon: Icons.delete_sweep_outlined,
+          title: l10n.settings_deleteAllTelemetry,
+          subtitle: l10n.settings_deleteAllTelemetrySubtitle,
+          titleColor: scheme.error,
+          iconColor: scheme.error,
+          onTap: () => _confirmDeleteAllTelemetry(context, connector),
+        ),
+        const Divider(height: 1, indent: 16),
+        MeshNavTile(
           icon: Icons.group_remove_outlined,
           title: l10n.settings_deleteAllContacts,
           subtitle: !connected
@@ -518,6 +528,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
     showDismissibleSnackBar(
       context,
       content: Text(l10n.settings_allPathsDeleted),
+    );
+  }
+
+  Future<void> _confirmDeleteAllTelemetry(
+    BuildContext context,
+    MeshCoreConnector connector,
+  ) async {
+    final l10n = context.l10n;
+    final confirmed = await showConfirmClearDialog(
+      context,
+      title: l10n.settings_deleteAllTelemetry,
+      message: l10n.settings_deleteAllTelemetrySubtitle,
+      confirmLabel: l10n.common_deleteAll,
+    );
+    if (!confirmed || !context.mounted) return;
+    await TelemetryHistoryStore.clearAll(connector.storageKeyHex);
+    if (!context.mounted) return;
+    showDismissibleSnackBar(
+      context,
+      content: Text(l10n.settings_allTelemetryDeleted),
     );
   }
 

@@ -37,15 +37,16 @@ before heap inspection separate from collection pauses caused by diagnostics.
 
 ## Local history storage
 
-Native apps store direct messages, channel messages, and route histories in
+Native apps store direct messages, channel messages, route histories and saved
+telemetry replies (Remember Replies on Telemetry History) in
 `history_v1.db` in the application support directory. Small preferences remain
 in SharedPreferences. Web builds continue to use browser preferences
 (localStorage), which Chromium and Firefox limit to 5,242,880 characters per
 origin for all preferences together. Once preferences pass 3.5 million
 characters (about 3.8 million once the plugin escapes them), the web app
 removes the oldest direct and channel messages across all chats, other
-radios' included, until 3 million or fewer remain; route histories and other
-preferences, such as chat backgrounds, are kept. When other preferences alone
+radios' included, until 3 million or fewer remain; route histories, saved
+telemetry replies and other preferences, such as chat backgrounds, are kept. When other preferences alone
 pass 3 million, no messages are removed and the storage can fill. It checks
 at startup, before any chat loads, and after each message save. Removed
 messages the app still holds in memory stay out of later saves and show until

@@ -5,37 +5,12 @@ import 'package:flutter/foundation.dart';
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
 import '../helpers/cayenne_lpp.dart';
+import '../models/telemetry_reply.dart';
 import '../models/contact.dart';
 import '../models/path_selection.dart';
 import '../utils/app_logger.dart';
 
 enum TelemetryLocationResult { located, noLocation, failed }
-
-/// Returns the first valid GPS fix in parsed Cayenne LPP telemetry, or null.
-({double latitude, double longitude})? telemetryGpsFix(
-  List<Map<String, dynamic>> entries,
-) {
-  for (final entry in entries) {
-    final values = entry['values'];
-    if (values is! Map) continue;
-    final gps = values['gps'];
-    if (gps is! Map) continue;
-    final lat = gps['latitude'];
-    final lon = gps['longitude'];
-    if (lat is! num || lon is! num) continue;
-    final latitude = lat.toDouble();
-    final longitude = lon.toDouble();
-    const double epsilon = 1e-6;
-    final valid =
-        (latitude.abs() > epsilon || longitude.abs() > epsilon) &&
-        latitude >= -90.0 &&
-        latitude <= 90.0 &&
-        longitude >= -180.0 &&
-        longitude <= 180.0;
-    if (valid) return (latitude: latitude, longitude: longitude);
-  }
-  return null;
-}
 
 /// Asks [contact] for its telemetry and, when the reply carries a GPS fix,
 /// stores it on the contact so the map moves the node right away.

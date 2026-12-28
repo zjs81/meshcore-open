@@ -289,18 +289,6 @@ abstract class AppLocalizations {
   /// **'Remove'**
   String get common_remove;
 
-  /// No description provided for @common_enable.
-  ///
-  /// In en, this message translates to:
-  /// **'Enable'**
-  String get common_enable;
-
-  /// No description provided for @common_disable.
-  ///
-  /// In en, this message translates to:
-  /// **'Disable'**
-  String get common_disable;
-
   /// No description provided for @common_undo.
   ///
   /// In en, this message translates to:
@@ -1651,6 +1639,24 @@ abstract class AppLocalizations {
   /// **'Paths deleted'**
   String get settings_allPathsDeleted;
 
+  /// No description provided for @settings_deleteAllTelemetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete All Telemetry History'**
+  String get settings_deleteAllTelemetry;
+
+  /// No description provided for @settings_deleteAllTelemetrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the telemetry replies saved for every node'**
+  String get settings_deleteAllTelemetrySubtitle;
+
+  /// No description provided for @settings_allTelemetryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Telemetry history deleted'**
+  String get settings_allTelemetryDeleted;
+
   /// No description provided for @settings_deleteAllContacts.
   ///
   /// In en, this message translates to:
@@ -1666,7 +1672,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_deleteAllContactsConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Every contact will be removed from the radio, its chat history will be deleted, and this can\'t be undone.'**
+  /// **'Every contact will be removed from the radio, its chat history and telemetry will be deleted, and this can\'t be undone.'**
   String get settings_deleteAllContactsConfirm;
 
   /// No description provided for @settings_deleteAllContactsProgress.
@@ -3460,7 +3466,7 @@ abstract class AppLocalizations {
   /// No description provided for @contacts_removeFromContactsConfirm.
   ///
   /// In en, this message translates to:
-  /// **'{contactName} will move to Discovered contacts. Chat history will be deleted.'**
+  /// **'{contactName} will move to Discovered contacts. Chat history and telemetry will be deleted.'**
   String contacts_removeFromContactsConfirm(String contactName);
 
   /// No description provided for @contacts_keepChatHistory.
@@ -8447,12 +8453,6 @@ abstract class AppLocalizations {
   /// **'Telemetry request timed out.'**
   String get telemetry_requestTimeout;
 
-  /// No description provided for @telemetry_errorLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Error loading telemetry: {error}'**
-  String telemetry_errorLoading(String error);
-
   /// No description provided for @telemetry_noData.
   ///
   /// In en, this message translates to:
@@ -8866,12 +8866,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value}'**
   String telemetry_analogValue(String value);
-
-  /// No description provided for @telemetry_autoFetchQuantity.
-  ///
-  /// In en, this message translates to:
-  /// **'Requests quantity'**
-  String get telemetry_autoFetchQuantity;
 
   /// No description provided for @telemetry_error.
   ///
@@ -18073,6 +18067,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{used} / {max} · {packets, plural, =1{1 packet} other{{packets} packets}}'**
   String chat_byteCountPackets(int used, int max, int packets);
+
+  /// No description provided for @telemetry_repeatedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} {number}'**
+  String telemetry_repeatedLabel(String label, int number);
+
+  /// No description provided for @telemetry_requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get telemetry_requests;
+
+  /// No description provided for @telemetry_intervalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s'**
+  String telemetry_intervalValue(int seconds);
+
+  /// No description provided for @telemetry_shorterInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorter interval'**
+  String get telemetry_shorterInterval;
+
+  /// No description provided for @telemetry_longerInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Longer interval'**
+  String get telemetry_longerInterval;
+
+  /// No description provided for @telemetry_fewerRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer requests'**
+  String get telemetry_fewerRequests;
+
+  /// No description provided for @telemetry_moreRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'More requests'**
+  String get telemetry_moreRequests;
+
+  /// No description provided for @telemetry_valueRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from {min} to {max}'**
+  String telemetry_valueRange(int min, int max);
+
+  /// No description provided for @telemetry_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get telemetry_start;
+
+  /// No description provided for @telemetry_stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get telemetry_stop;
+
+  /// No description provided for @telemetry_autoProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Request {current} of {total}'**
+  String telemetry_autoProgress(int current, int total);
+
+  /// No description provided for @telemetry_autoNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next in {seconds}s'**
+  String telemetry_autoNext(int seconds);
+
+  /// No description provided for @telemetry_autoWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting…'**
+  String get telemetry_autoWaiting;
+
+  /// No description provided for @telemetry_autoNoReply.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply to the last request'**
+  String get telemetry_autoNoReply;
+
+  /// No description provided for @telemetry_autoSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {seconds}s, {count, plural, =1{1 request} other{{count} requests}}'**
+  String telemetry_autoSummary(int seconds, int count);
+
+  /// No description provided for @telemetry_updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {time}'**
+  String telemetry_updated(String time);
+
+  /// No description provided for @telemetry_history.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get telemetry_history;
+
+  /// No description provided for @telemetry_historySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 reply since {time}} other{{count} replies since {time}}}'**
+  String telemetry_historySubtitle(int count, String time);
+
+  /// No description provided for @telemetry_chartsNeedTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts start with the second reply'**
+  String get telemetry_chartsNeedTwo;
+
+  /// No description provided for @telemetry_moreRepliesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts start with the second reply. Start Autorefresh, or refresh, to collect more.'**
+  String get telemetry_moreRepliesHint;
+
+  /// No description provided for @telemetry_noReplyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply'**
+  String get telemetry_noReplyTitle;
+
+  /// No description provided for @telemetry_rememberReplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember Replies'**
+  String get telemetry_rememberReplies;
+
+  /// No description provided for @telemetry_rememberDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {count} replies, with GPS'**
+  String telemetry_rememberDescription(int count);
+
+  /// No description provided for @telemetry_nothingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet'**
+  String get telemetry_nothingSaved;
+
+  /// No description provided for @telemetry_savedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} saved, since {date}'**
+  String telemetry_savedSince(int count, String date);
+
+  /// No description provided for @telemetry_clearSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Saved Replies'**
+  String get telemetry_clearSaved;
+
+  /// No description provided for @telemetry_clearSavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear saved replies?'**
+  String get telemetry_clearSavedTitle;
+
+  /// No description provided for @telemetry_clearSavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This deletes 1 saved reply from this node.} other{This deletes {count} saved replies from this node.}}'**
+  String telemetry_clearSavedBody(int count);
+
+  /// No description provided for @telemetry_stopRememberingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop remembering replies?'**
+  String get telemetry_stopRememberingTitle;
+
+  /// No description provided for @telemetry_stopRememberingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Turning this off deletes 1 saved reply from this node.} other{Turning this off deletes {count} saved replies from this node.}}'**
+  String telemetry_stopRememberingBody(int count);
+
+  /// No description provided for @telemetry_turnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn Off'**
+  String get telemetry_turnOff;
+
+  /// No description provided for @telemetry_rangeVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'This Visit'**
+  String get telemetry_rangeVisit;
+
+  /// No description provided for @telemetry_rangeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 Day} other{{count} Days}}'**
+  String telemetry_rangeDays(int count);
+
+  /// No description provided for @telemetry_rangeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get telemetry_rangeAll;
+
+  /// No description provided for @telemetry_table.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get telemetry_table;
+
+  /// No description provided for @telemetry_charts.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts'**
+  String get telemetry_charts;
+
+  /// No description provided for @telemetry_joinDots.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the Dots'**
+  String get telemetry_joinDots;
+
+  /// No description provided for @telemetry_min.
+  ///
+  /// In en, this message translates to:
+  /// **'Min {value}'**
+  String telemetry_min(String value);
+
+  /// No description provided for @telemetry_avg.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg {value}'**
+  String telemetry_avg(String value);
+
+  /// No description provided for @telemetry_max.
+  ///
+  /// In en, this message translates to:
+  /// **'Max {value}'**
+  String telemetry_max(String value);
+
+  /// No description provided for @telemetry_visitsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A dashed line marks a new visit.'**
+  String get telemetry_visitsNote;
+
+  /// No description provided for @telemetry_positions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 position} other{{count} positions}}'**
+  String telemetry_positions(int count);
+
+  /// No description provided for @telemetry_chartDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {count} replies, from {min} to {max}, latest {latest}'**
+  String telemetry_chartDescription(
+    String label,
+    int count,
+    String min,
+    String max,
+    String latest,
+  );
+
+  /// No description provided for @backupRestore_telemetryHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Telemetry History'**
+  String get backupRestore_telemetryHistory;
 }
 
 class _AppLocalizationsDelegate

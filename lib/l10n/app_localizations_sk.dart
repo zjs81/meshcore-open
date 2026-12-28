@@ -87,12 +87,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get common_remove => 'Odstrániť';
 
   @override
-  String get common_enable => 'Povolit';
-
-  @override
-  String get common_disable => 'Zakázať';
-
-  @override
   String get common_undo => 'Zrušiť';
 
   @override
@@ -884,6 +878,17 @@ class AppLocalizationsSk extends AppLocalizations {
   String get settings_allPathsDeleted => 'Cesty odstránené';
 
   @override
+  String get settings_deleteAllTelemetry =>
+      'Odstrániť celú históriu telemetrie';
+
+  @override
+  String get settings_deleteAllTelemetrySubtitle =>
+      'Odstrániť uložené odpovede telemetrie pre všetky uzly';
+
+  @override
+  String get settings_allTelemetryDeleted => 'História telemetrie odstránená';
+
+  @override
   String get settings_deleteAllContacts => 'Odstrániť všetky kontakty';
 
   @override
@@ -892,7 +897,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Všetky kontakty budú odstránené z rádia, história chatu bude vymazaná a toto sa nedá vrátiť späť.';
+      'Všetky kontakty budú odstránené z rádia, história chatu a telemetria budú vymazané a toto sa nedá vrátiť späť.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {
@@ -1955,7 +1960,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String contacts_removeFromContactsConfirm(String contactName) {
-    return '$contactName sa presunie medzi objavené kontakty. História chatu bude vymazaná.';
+    return '$contactName sa presunie medzi objavené kontakty. História chatu a telemetria budú vymazané.';
   }
 
   @override
@@ -4956,11 +4961,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get telemetry_requestTimeout => 'Požiadavka telemetrie zlyhala.';
 
   @override
-  String telemetry_errorLoading(String error) {
-    return 'Chyba pri načítaní telemetrie: $error';
-  }
-
-  @override
   String get telemetry_noData => 'Nejsú dostupné žiadne údaje z telemetrie.';
 
   @override
@@ -5220,9 +5220,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String telemetry_analogValue(String value) {
     return '$value';
   }
-
-  @override
-  String get telemetry_autoFetchQuantity => 'Počet požiadaviek';
 
   @override
   String get telemetry_error => 'Nepodarilo sa získať údaje';
@@ -11173,4 +11170,227 @@ class AppLocalizationsSk extends AppLocalizations {
     );
     return '$used / $max · $_temp0';
   }
+
+  @override
+  String telemetry_repeatedLabel(String label, int number) {
+    return '$label $number';
+  }
+
+  @override
+  String get telemetry_requests => 'Požiadavky';
+
+  @override
+  String telemetry_intervalValue(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get telemetry_shorterInterval => 'Kratší interval';
+
+  @override
+  String get telemetry_longerInterval => 'Dlhší interval';
+
+  @override
+  String get telemetry_fewerRequests => 'Menej požiadaviek';
+
+  @override
+  String get telemetry_moreRequests => 'Viac požiadaviek';
+
+  @override
+  String telemetry_valueRange(int min, int max) {
+    return 'Zadajte číslo od $min do $max';
+  }
+
+  @override
+  String get telemetry_start => 'Spustiť';
+
+  @override
+  String get telemetry_stop => 'Zastaviť';
+
+  @override
+  String telemetry_autoProgress(int current, int total) {
+    return 'Požiadavka $current z $total';
+  }
+
+  @override
+  String telemetry_autoNext(int seconds) {
+    return 'Ďalšia o ${seconds}s';
+  }
+
+  @override
+  String get telemetry_autoWaiting => 'Čaká sa…';
+
+  @override
+  String get telemetry_autoNoReply => 'Žiadna odpoveď na poslednú požiadavku';
+
+  @override
+  String telemetry_autoSummary(int seconds, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count požiadaviek',
+      many: '$count požiadavky',
+      few: '$count požiadavky',
+      one: '1 požiadavka',
+    );
+    return 'Každých ${seconds}s, $_temp0';
+  }
+
+  @override
+  String telemetry_updated(String time) {
+    return 'Aktualizované $time';
+  }
+
+  @override
+  String get telemetry_history => 'História';
+
+  @override
+  String telemetry_historySubtitle(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count odpovedí od $time',
+      many: '$count odpovede od $time',
+      few: '$count odpovede od $time',
+      one: '1 odpoveď od $time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_chartsNeedTwo => 'Grafy sa zobrazia od druhej odpovede';
+
+  @override
+  String get telemetry_moreRepliesHint =>
+      'Grafy sa zobrazia od druhej odpovede. Ďalšie získate spustením automatického obnovenia alebo obnovením.';
+
+  @override
+  String get telemetry_noReplyTitle => 'Žiadna odpoveď';
+
+  @override
+  String get telemetry_rememberReplies => 'Pamätať si odpovede';
+
+  @override
+  String telemetry_rememberDescription(int count) {
+    return 'Posledných $count odpovedí, s GPS';
+  }
+
+  @override
+  String get telemetry_nothingSaved => 'Zatiaľ nič nie je uložené';
+
+  @override
+  String telemetry_savedSince(int count, String date) {
+    return 'Uložené: $count, od $date';
+  }
+
+  @override
+  String get telemetry_clearSaved => 'Vymazať uložené odpovede';
+
+  @override
+  String get telemetry_clearSavedTitle => 'Vymazať uložené odpovede?';
+
+  @override
+  String telemetry_clearSavedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Týmto sa vymaže $count uložených odpovedí z tohto uzla.',
+      many: 'Týmto sa vymaže $count uloženej odpovede z tohto uzla.',
+      few: 'Týmto sa vymažú $count uložené odpovede z tohto uzla.',
+      one: 'Týmto sa vymaže 1 uložená odpoveď z tohto uzla.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_stopRememberingTitle => 'Prestať si pamätať odpovede?';
+
+  @override
+  String telemetry_stopRememberingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vypnutím sa vymaže $count uložených odpovedí z tohto uzla.',
+      many: 'Vypnutím sa vymaže $count uloženej odpovede z tohto uzla.',
+      few: 'Vypnutím sa vymažú $count uložené odpovede z tohto uzla.',
+      one: 'Vypnutím sa vymaže 1 uložená odpoveď z tohto uzla.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_turnOff => 'Vypnúť';
+
+  @override
+  String get telemetry_rangeVisit => 'Táto relácia';
+
+  @override
+  String telemetry_rangeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dní',
+      many: '$count dňa',
+      few: '$count dni',
+      one: '$count deň',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_rangeAll => 'Všetky';
+
+  @override
+  String get telemetry_table => 'Tabuľka';
+
+  @override
+  String get telemetry_charts => 'Grafy';
+
+  @override
+  String get telemetry_joinDots => 'Spojiť body';
+
+  @override
+  String telemetry_min(String value) {
+    return 'Min. $value';
+  }
+
+  @override
+  String telemetry_avg(String value) {
+    return 'Priem. $value';
+  }
+
+  @override
+  String telemetry_max(String value) {
+    return 'Max. $value';
+  }
+
+  @override
+  String get telemetry_visitsNote => 'Prerušovaná čiara označuje novú reláciu.';
+
+  @override
+  String telemetry_positions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count polôh',
+      many: '$count polohy',
+      few: '$count polohy',
+      one: '1 poloha',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String telemetry_chartDescription(
+    String label,
+    int count,
+    String min,
+    String max,
+    String latest,
+  ) {
+    return '$label: počet odpovedí $count, od $min do $max, posledná $latest';
+  }
+
+  @override
+  String get backupRestore_telemetryHistory => 'História telemetrie';
 }

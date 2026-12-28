@@ -316,6 +316,12 @@ List<SettingsSearchEntry> settingsSearchEntries(BuildContext context) {
       description: l10n.settings_deleteAllPathsSubtitle,
       keywords: l10n.settingsSearch_wordsDelete,
     ),
+    offlineAction(
+      Icons.delete_sweep_outlined,
+      l10n.settings_deleteAllTelemetry,
+      description: l10n.settings_deleteAllTelemetrySubtitle,
+      keywords: l10n.settingsSearch_wordsDelete,
+    ),
     action(
       Icons.group_remove_outlined,
       l10n.settings_deleteAllContacts,

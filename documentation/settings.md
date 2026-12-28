@@ -243,7 +243,8 @@ One-tap device operations. While an action waits for the radio, its row shows a 
 | Refresh Contacts | Re-requests the full contact list |
 | Reboot Device | Confirmation dialog → reboots the device; a message confirms the command was sent (shown in warning color). The row is disabled, without the warning color, while the radio is offline |
 | Delete All Paths | Confirmation dialog → clears the app's path history for all contacts, not the paths stored on the radio (shown in error color) |
-| Delete All Contacts | Confirmation dialog warns that every contact is removed from the radio and its chat history is deleted → removes every contact stored on the radio, and the app's messages and other local state for each (shown in error color). The row is disabled, without the error color, while the radio is offline. A message reports how many contacts were removed |
+| Delete All Telemetry History | Confirmation dialog → empties the telemetry replies saved for every node of this radio ([Remember Replies](repeater-management.md#history)); nodes that remember replies go on doing so. Works offline (shown in error color) |
+| Delete All Contacts | Confirmation dialog warns that every contact is removed from the radio and its chat history and saved telemetry are deleted → removes every contact stored on the radio, and the app's messages and other local state for each (shown in error color). The row is disabled, without the error color, while the radio is offline. A message reports how many contacts were removed |
 
 ---
 
@@ -257,7 +258,7 @@ Both backup pages open without a radio and show a banner while it is disconnecte
 
 A password protects the backup file. Leave the password blank to create an unprotected file. Backups may contain your radio's private key, channel keys, messages and saved repeater and room passwords (part of App Settings), so store them carefully.
 
-Choose individual items to include, or tap **Select All** to include everything. Location settings include the saved coordinates, GPS enable state and interval, contact discovery options, and privacy/adverts settings. The private-key option is off by default because it changes the radio's identity when restored. Some radios do not allow identity backup or restore, and the app will let you know if this feature is unavailable.
+Choose individual items to include, or tap **Select All** to include everything. Location settings include the saved coordinates, GPS enable state and interval, contact discovery options, and privacy/adverts settings. **Telemetry History** (in the Contacts group) holds the telemetry replies saved with Remember Replies on a node's History page. The private-key option is off by default because it changes the radio's identity when restored. Some radios do not allow identity backup or restore, and the app will let you know if this feature is unavailable.
 
 Model settings are backed up, but model files are not. Received image files and cached map tiles are not included.
 

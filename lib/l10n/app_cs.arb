@@ -25,8 +25,6 @@
   "common_retry": "Zkusit znovu",
   "common_hide": "Skrýt",
   "common_remove": "Odebrat",
-  "common_enable": "Povolit",
-  "common_disable": "Zakázat",
   "common_undo": "Zpět",
   "messageStatus_sent": "Odesláno",
   "messageStatus_delivered": "Doručeno. Kontakt potvrdil, že zprávu obdržel.",
@@ -272,9 +270,12 @@
   "settings_deleteAllPaths": "Smazat všechny cesty",
   "settings_deleteAllPathsSubtitle": "Vymazat historii cest v aplikaci pro všechny kontakty",
   "settings_allPathsDeleted": "Cesty smazány",
+  "settings_deleteAllTelemetry": "Smazat celou historii telemetrie",
+  "settings_deleteAllTelemetrySubtitle": "Smazat uložené odpovědi telemetrie pro všechny uzly",
+  "settings_allTelemetryDeleted": "Historie telemetrie smazána",
   "settings_deleteAllContacts": "Smazat všechny kontakty",
   "settings_deleteAllContactsSubtitle": "Odebrat všechny kontakty uložené v rádiu",
-  "settings_deleteAllContactsConfirm": "Všechny kontakty budou odebrány z rádia, historie chatu bude smazána a tuto akci nelze vrátit.",
+  "settings_deleteAllContactsConfirm": "Všechny kontakty budou odebrány z rádia, historie chatu a telemetrie budou smazány a tuto akci nelze vrátit.",
   "settings_deleteAllContactsProgress": "Odebírání {done} z {total}",
   "settings_allContactsDeleted": "{count, plural, one{Odebrán 1 kontakt} few{Odebrány {count} kontakty} many{Odebráno {count} kontaktu} other{Odebráno {count} kontaktů}}",
   "settings_contactsRefreshed": "Kontakty obnoveny",
@@ -741,7 +742,7 @@
     }
   },
   "contacts_removeFromContacts": "Odebrat z kontaktů",
-  "contacts_removeFromContactsConfirm": "{contactName} se přesune mezi objevené kontakty. Historie chatu bude smazána.",
+  "contacts_removeFromContactsConfirm": "{contactName} se přesune mezi objevené kontakty. Historie chatu a telemetrie budou smazány.",
   "@contacts_removeFromContactsConfirm": {
     "placeholders": {
       "contactName": {
@@ -2154,14 +2155,6 @@
   "repeater_cliHelpStatsCore": "(pouze sériově) Zobrazí statistiky jádra firmwaru.",
   "telemetry_receivedData": "Přijatá telemetrická data",
   "telemetry_requestTimeout": "Požadavek na telemetrii vypršel.",
-  "telemetry_errorLoading": "Chyba při načítání telemetrie: {error}",
-  "@telemetry_errorLoading": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "telemetry_noData": "Žádná telemetrická data nejsou k dispozici.",
   "telemetry_channelTitle": "Kanál {channel}",
   "@telemetry_channelTitle": {
@@ -2326,7 +2319,6 @@
       }
     }
   },
-  "telemetry_autoFetchQuantity": "Počet požadavků",
   "telemetry_error": "Data se nepodařilo načíst",
   "neighbors_receivedData": "Přijatá data o sousedech",
   "neighbors_requestTimedOut": "Požadavek na sousedy vypršel.",
@@ -5298,5 +5290,49 @@
   "radioStats_airtimeChart": "Sekundy v éteru za minutu, {span}",
   "radioStats_airtimeTotals": "Vysílání {tx} s, příjem {rx} s",
   "packetsHeard_noiseFloor": "úroveň šumu {dbm}dBm",
-  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 paket} few{{packets} pakety} other{{packets} paketů}}"
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 paket} few{{packets} pakety} other{{packets} paketů}}",
+  "telemetry_repeatedLabel": "{label} {number}",
+  "telemetry_requests": "Požadavky",
+  "telemetry_intervalValue": "{seconds}s",
+  "telemetry_shorterInterval": "Kratší interval",
+  "telemetry_longerInterval": "Delší interval",
+  "telemetry_fewerRequests": "Méně požadavků",
+  "telemetry_moreRequests": "Více požadavků",
+  "telemetry_valueRange": "Zadejte číslo od {min} do {max}",
+  "telemetry_start": "Spustit",
+  "telemetry_stop": "Zastavit",
+  "telemetry_autoProgress": "Požadavek {current} z {total}",
+  "telemetry_autoNext": "Další za {seconds}s",
+  "telemetry_autoWaiting": "Čekání…",
+  "telemetry_autoNoReply": "Na poslední požadavek nepřišla odpověď",
+  "telemetry_autoSummary": "Každých {seconds}s, {count, plural, =1{1 požadavek} few{{count} požadavky} many{{count} požadavku} other{{count} požadavků}}",
+  "telemetry_updated": "Aktualizováno {time}",
+  "telemetry_history": "Historie",
+  "telemetry_historySubtitle": "{count, plural, =1{1 odpověď od {time}} few{{count} odpovědi od {time}} many{{count} odpovědi od {time}} other{{count} odpovědí od {time}}}",
+  "telemetry_chartsNeedTwo": "Grafy začínají druhou odpovědí",
+  "telemetry_moreRepliesHint": "Grafy začínají druhou odpovědí. Další získáte spuštěním automatického obnovení nebo obnovením.",
+  "telemetry_noReplyTitle": "Bez odpovědi",
+  "telemetry_rememberReplies": "Ukládat odpovědi",
+  "telemetry_rememberDescription": "Posledních {count} odpovědí, s GPS",
+  "telemetry_nothingSaved": "Zatím nic není uloženo",
+  "telemetry_savedSince": "Uloženo: {count}, od {date}",
+  "telemetry_clearSaved": "Vymazat uložené odpovědi",
+  "telemetry_clearSavedTitle": "Vymazat uložené odpovědi?",
+  "telemetry_clearSavedBody": "{count, plural, =1{Tím smažete 1 uloženou odpověď z tohoto uzlu.} few{Tím smažete {count} uložené odpovědi z tohoto uzlu.} many{Tím smažete {count} uložené odpovědi z tohoto uzlu.} other{Tím smažete {count} uložených odpovědí z tohoto uzlu.}}",
+  "telemetry_stopRememberingTitle": "Přestat ukládat odpovědi?",
+  "telemetry_stopRememberingBody": "{count, plural, =1{Vypnutím smažete 1 uloženou odpověď z tohoto uzlu.} few{Vypnutím smažete {count} uložené odpovědi z tohoto uzlu.} many{Vypnutím smažete {count} uložené odpovědi z tohoto uzlu.} other{Vypnutím smažete {count} uložených odpovědí z tohoto uzlu.}}",
+  "telemetry_turnOff": "Vypnout",
+  "telemetry_rangeVisit": "Tato relace",
+  "telemetry_rangeDays": "{count, plural, one{{count} den} few{{count} dny} many{{count} dne} other{{count} dní}}",
+  "telemetry_rangeAll": "Všechny",
+  "telemetry_table": "Tabulka",
+  "telemetry_charts": "Grafy",
+  "telemetry_joinDots": "Spojit body",
+  "telemetry_min": "Min. {value}",
+  "telemetry_avg": "Prům. {value}",
+  "telemetry_max": "Max. {value}",
+  "telemetry_visitsNote": "Přerušovaná čára označuje novou relaci.",
+  "telemetry_positions": "{count, plural, =1{1 poloha} few{{count} polohy} many{{count} polohy} other{{count} poloh}}",
+  "telemetry_chartDescription": "{label}: {count, plural, =1{1 odpověď} few{{count} odpovědi} many{{count} odpovědi} other{{count} odpovědí}}, od {min} do {max}, poslední {latest}",
+  "backupRestore_telemetryHistory": "Historie telemetrie"
 }
