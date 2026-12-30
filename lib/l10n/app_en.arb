@@ -26,8 +26,6 @@
   "common_retry": "Retry",
   "common_hide": "Hide",
   "common_remove": "Remove",
-  "common_enable": "Enable",
-  "common_disable": "Disable",
   "common_undo": "Undo",
   "messageStatus_sent": "Sent",
   "messageStatus_delivered": "Delivered. The contact confirmed they got it.",
@@ -366,9 +364,12 @@
   "settings_deleteAllPaths": "Delete All Paths",
   "settings_deleteAllPathsSubtitle": "Clear the app's path history for all contacts",
   "settings_allPathsDeleted": "Paths deleted",
+  "settings_deleteAllTelemetry": "Delete All Telemetry History",
+  "settings_deleteAllTelemetrySubtitle": "Delete the telemetry replies saved for every node",
+  "settings_allTelemetryDeleted": "Telemetry history deleted",
   "settings_deleteAllContacts": "Delete All Contacts",
   "settings_deleteAllContactsSubtitle": "Remove every contact stored on the radio",
-  "settings_deleteAllContactsConfirm": "Every contact will be removed from the radio, its chat history will be deleted, and this can't be undone.",
+  "settings_deleteAllContactsConfirm": "Every contact will be removed from the radio, its chat history and telemetry will be deleted, and this can't be undone.",
   "settings_deleteAllContactsProgress": "Removing {done} of {total}",
   "@settings_deleteAllContactsProgress": {
     "placeholders": {
@@ -911,7 +912,7 @@
     }
   },
   "contacts_removeFromContacts": "Remove from contacts",
-  "contacts_removeFromContactsConfirm": "{contactName} will move to Discovered contacts. Chat history will be deleted.",
+  "contacts_removeFromContactsConfirm": "{contactName} will move to Discovered contacts. Chat history and telemetry will be deleted.",
   "@contacts_removeFromContactsConfirm": {
     "placeholders": {
       "contactName": {
@@ -2538,14 +2539,6 @@
   "repeater_cliHelpStatsCore": "(Serial only) Shows core firmware statistics.",
   "telemetry_receivedData": "Received Telemetry Data",
   "telemetry_requestTimeout": "Telemetry request timed out.",
-  "telemetry_errorLoading": "Error loading telemetry: {error}",
-  "@telemetry_errorLoading": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "telemetry_noData": "No telemetry data available.",
   "telemetryProfile_title": "Telemetry labels",
   "@telemetryProfile_title": {
@@ -2850,7 +2843,6 @@
       }
     }
   },
-  "telemetry_autoFetchQuantity": "Requests quantity",
   "telemetry_error": "Unable to retrieve data",
   "neighbors_receivedData": "Received Neighbors Data",
   "neighbors_requestTimedOut": "Neighbors request timed out.",
@@ -6368,5 +6360,67 @@
         "type": "int"
       }
     }
-  }
+  },
+  "telemetry_repeatedLabel": "{label} {number}",
+  "@telemetry_repeatedLabel": {"placeholders": {"label": {"type": "String"}, "number": {"type": "int"}}},
+  "telemetry_requests": "Requests",
+  "telemetry_intervalValue": "{seconds}s",
+  "@telemetry_intervalValue": {"placeholders": {"seconds": {"type": "int"}}},
+  "telemetry_shorterInterval": "Shorter interval",
+  "telemetry_longerInterval": "Longer interval",
+  "telemetry_fewerRequests": "Fewer requests",
+  "telemetry_moreRequests": "More requests",
+  "telemetry_valueRange": "Enter a number from {min} to {max}",
+  "@telemetry_valueRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "telemetry_start": "Start",
+  "telemetry_stop": "Stop",
+  "telemetry_autoProgress": "Request {current} of {total}",
+  "@telemetry_autoProgress": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "telemetry_autoNext": "Next in {seconds}s",
+  "@telemetry_autoNext": {"placeholders": {"seconds": {"type": "int"}}},
+  "telemetry_autoWaiting": "Waiting…",
+  "telemetry_autoNoReply": "No reply to the last request",
+  "telemetry_autoSummary": "Every {seconds}s, {count, plural, =1{1 request} other{{count} requests}}",
+  "@telemetry_autoSummary": {"placeholders": {"seconds": {"type": "int"}, "count": {"type": "int"}}},
+  "telemetry_updated": "Updated {time}",
+  "@telemetry_updated": {"placeholders": {"time": {"type": "String"}}},
+  "telemetry_history": "History",
+  "telemetry_historySubtitle": "{count, plural, =1{1 reply since {time}} other{{count} replies since {time}}}",
+  "@telemetry_historySubtitle": {"placeholders": {"count": {"type": "int"}, "time": {"type": "String"}}},
+  "telemetry_chartsNeedTwo": "Charts start with the second reply",
+  "telemetry_moreRepliesHint": "Charts start with the second reply. Start Autorefresh, or refresh, to collect more.",
+  "telemetry_noReplyTitle": "No reply",
+  "telemetry_rememberReplies": "Remember Replies",
+  "telemetry_rememberDescription": "Last {count} replies, with GPS",
+  "@telemetry_rememberDescription": {"placeholders": {"count": {"type": "int"}}},
+  "telemetry_nothingSaved": "Nothing saved yet",
+  "telemetry_savedSince": "{count} saved, since {date}",
+  "@telemetry_savedSince": {"placeholders": {"count": {"type": "int"}, "date": {"type": "String"}}},
+  "telemetry_clearSaved": "Clear Saved Replies",
+  "telemetry_clearSavedTitle": "Clear saved replies?",
+  "telemetry_clearSavedBody": "{count, plural, =1{This deletes 1 saved reply from this node.} other{This deletes {count} saved replies from this node.}}",
+  "@telemetry_clearSavedBody": {"placeholders": {"count": {"type": "int"}}},
+  "telemetry_stopRememberingTitle": "Stop remembering replies?",
+  "telemetry_stopRememberingBody": "{count, plural, =1{Turning this off deletes 1 saved reply from this node.} other{Turning this off deletes {count} saved replies from this node.}}",
+  "@telemetry_stopRememberingBody": {"placeholders": {"count": {"type": "int"}}},
+  "telemetry_turnOff": "Turn Off",
+  "telemetry_rangeVisit": "This Visit",
+  "telemetry_rangeDays": "{count, plural, =1{1 Day} other{{count} Days}}",
+  "@telemetry_rangeDays": {"placeholders": {"count": {"type": "int"}}},
+  "telemetry_rangeAll": "All",
+  "telemetry_table": "Table",
+  "telemetry_charts": "Charts",
+  "telemetry_joinDots": "Join the Dots",
+  "telemetry_min": "Min {value}",
+  "@telemetry_min": {"placeholders": {"value": {"type": "String"}}},
+  "telemetry_avg": "Avg {value}",
+  "@telemetry_avg": {"placeholders": {"value": {"type": "String"}}},
+  "telemetry_max": "Max {value}",
+  "@telemetry_max": {"placeholders": {"value": {"type": "String"}}},
+  "telemetry_visitsNote": "A dashed line marks a new visit.",
+  "telemetry_positions": "{count, plural, =1{1 position} other{{count} positions}}",
+  "@telemetry_positions": {"placeholders": {"count": {"type": "int"}}},
+  "telemetry_chartDescription": "{label}: {count} replies, from {min} to {max}, latest {latest}",
+  "@telemetry_chartDescription": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}, "min": {"type": "String"}, "max": {"type": "String"}, "latest": {"type": "String"}}},
+  "backupRestore_telemetryHistory": "Telemetry History"
 }

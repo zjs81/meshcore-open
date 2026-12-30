@@ -86,6 +86,7 @@ import '../storage/contact_settings_store.dart';
 import '../storage/contact_store.dart';
 import '../storage/last_radio_store.dart';
 import '../storage/message_store.dart';
+import '../storage/telemetry_history_store.dart';
 import '../storage/unread_store.dart';
 import '../review_mode/review_mode_storage.dart';
 import '../review_mode/review_radio.dart';
@@ -6825,7 +6826,20 @@ class MeshCoreConnector extends ChangeNotifier {
     _loadedConversationKeys.remove(contact.publicKeyHex);
     _messageStore.forgetArchive(contact.publicKeyHex);
     _dropContactUnreadCount(contact.publicKeyHex);
-    if (!keepMessages) _messageStore.clearMessages(contact.publicKeyHex);
+    if (!keepMessages) {
+      _messageStore.clearMessages(contact.publicKeyHex);
+      // Its saved telemetry replies go with its chat history. Not for a
+      // contact with the radio's own key, which shares the radio's record.
+      if (storageKeyHex.isNotEmpty &&
+          !listEquals(contact.publicKey, _selfPublicKey)) {
+        unawaited(
+          TelemetryHistoryStore(
+            radioKeyHex: storageKeyHex,
+            nodeKeyHex: contact.publicKeyHex,
+          ).remove(),
+        );
+      }
+    }
     notifyListeners();
   }
 

@@ -87,12 +87,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get common_remove => '제거';
 
   @override
-  String get common_enable => '사용';
-
-  @override
-  String get common_disable => '사용 안 함';
-
-  @override
   String get common_undo => '되돌리기';
 
   @override
@@ -841,6 +835,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_allPathsDeleted => '경로를 삭제했습니다';
 
   @override
+  String get settings_deleteAllTelemetry => '모든 텔레메트리 기록 삭제';
+
+  @override
+  String get settings_deleteAllTelemetrySubtitle =>
+      '모든 노드의 저장된 텔레메트리 응답을 삭제합니다';
+
+  @override
+  String get settings_allTelemetryDeleted => '텔레메트리 기록을 삭제했습니다';
+
+  @override
   String get settings_deleteAllContacts => '모든 연락처 삭제';
 
   @override
@@ -848,7 +852,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      '모든 연락처가 라디오에서 제거되고 채팅 기록도 삭제되며 실행 취소할 수 없습니다.';
+      '모든 연락처가 라디오에서 제거되고 채팅 기록과 텔레메트리도 삭제되며 실행 취소할 수 없습니다.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {
@@ -1860,7 +1864,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String contacts_removeFromContactsConfirm(String contactName) {
-    return '$contactName은(는) 발견된 연락처로 이동합니다. 채팅 기록은 삭제됩니다.';
+    return '$contactName은(는) 발견된 연락처로 이동합니다. 채팅 기록과 텔레메트리는 삭제됩니다.';
   }
 
   @override
@@ -4707,11 +4711,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get telemetry_requestTimeout => '원격 모니터링 요청이 시간 초과되었습니다.';
 
   @override
-  String telemetry_errorLoading(String error) {
-    return '$error 오류로 인해 통신 데이터를 로드하지 못했습니다.';
-  }
-
-  @override
   String get telemetry_noData => '텔레메트리 데이터는 제공되지 않습니다.';
 
   @override
@@ -4968,9 +4967,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String telemetry_analogValue(String value) {
     return '$value';
   }
-
-  @override
-  String get telemetry_autoFetchQuantity => '요청 수';
 
   @override
   String get telemetry_error => '데이터를 가져올 수 없습니다';
@@ -10677,4 +10673,214 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$used / $max · $_temp0';
   }
+
+  @override
+  String telemetry_repeatedLabel(String label, int number) {
+    return '$label $number';
+  }
+
+  @override
+  String get telemetry_requests => '요청';
+
+  @override
+  String telemetry_intervalValue(int seconds) {
+    return '$seconds초';
+  }
+
+  @override
+  String get telemetry_shorterInterval => '간격 줄이기';
+
+  @override
+  String get telemetry_longerInterval => '간격 늘리기';
+
+  @override
+  String get telemetry_fewerRequests => '요청 줄이기';
+
+  @override
+  String get telemetry_moreRequests => '요청 늘리기';
+
+  @override
+  String telemetry_valueRange(int min, int max) {
+    return '$min~$max 사이의 숫자를 입력하세요';
+  }
+
+  @override
+  String get telemetry_start => '시작';
+
+  @override
+  String get telemetry_stop => '중지';
+
+  @override
+  String telemetry_autoProgress(int current, int total) {
+    return '요청 $current/$total';
+  }
+
+  @override
+  String telemetry_autoNext(int seconds) {
+    return '다음 요청까지 $seconds초';
+  }
+
+  @override
+  String get telemetry_autoWaiting => '대기 중…';
+
+  @override
+  String get telemetry_autoNoReply => '마지막 요청에 응답이 없습니다';
+
+  @override
+  String telemetry_autoSummary(int seconds, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count회',
+      one: '1회',
+    );
+    return '$seconds초마다 $_temp0';
+  }
+
+  @override
+  String telemetry_updated(String time) {
+    return '업데이트: $time';
+  }
+
+  @override
+  String get telemetry_history => '기록';
+
+  @override
+  String telemetry_historySubtitle(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$time 이후 응답 $count개',
+      one: '$time 이후 응답 1개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_chartsNeedTwo => '그래프는 두 번째 응답부터 표시됩니다';
+
+  @override
+  String get telemetry_moreRepliesHint =>
+      '그래프는 두 번째 응답부터 표시됩니다. 자동 새로고침을 시작하거나 새로고침하여 응답을 더 모으세요.';
+
+  @override
+  String get telemetry_noReplyTitle => '응답 없음';
+
+  @override
+  String get telemetry_rememberReplies => '응답 저장';
+
+  @override
+  String telemetry_rememberDescription(int count) {
+    return '최근 응답 $count개, GPS 포함';
+  }
+
+  @override
+  String get telemetry_nothingSaved => '아직 저장된 항목 없음';
+
+  @override
+  String telemetry_savedSince(int count, String date) {
+    return '$count개 저장됨 ($date 이후)';
+  }
+
+  @override
+  String get telemetry_clearSaved => '저장된 응답 지우기';
+
+  @override
+  String get telemetry_clearSavedTitle => '저장된 응답을 지울까요?';
+
+  @override
+  String telemetry_clearSavedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '이 노드의 저장된 응답 $count개를 삭제합니다.',
+      one: '이 노드의 저장된 응답 1개를 삭제합니다.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_stopRememberingTitle => '응답 저장을 중지할까요?';
+
+  @override
+  String telemetry_stopRememberingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '끄면 이 노드의 저장된 응답 $count개가 삭제됩니다.',
+      one: '끄면 이 노드의 저장된 응답 1개가 삭제됩니다.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_turnOff => '끄기';
+
+  @override
+  String get telemetry_rangeVisit => '이번 방문';
+
+  @override
+  String telemetry_rangeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count일',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_rangeAll => '전체';
+
+  @override
+  String get telemetry_table => '표';
+
+  @override
+  String get telemetry_charts => '그래프';
+
+  @override
+  String get telemetry_joinDots => '점 연결';
+
+  @override
+  String telemetry_min(String value) {
+    return '최소 $value';
+  }
+
+  @override
+  String telemetry_avg(String value) {
+    return '평균 $value';
+  }
+
+  @override
+  String telemetry_max(String value) {
+    return '최대 $value';
+  }
+
+  @override
+  String get telemetry_visitsNote => '점선은 새 방문을 표시합니다.';
+
+  @override
+  String telemetry_positions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '위치 $count개',
+      one: '위치 1개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String telemetry_chartDescription(
+    String label,
+    int count,
+    String min,
+    String max,
+    String latest,
+  ) {
+    return '$label: 응답 $count개, $min~$max, 최근 $latest';
+  }
+
+  @override
+  String get backupRestore_telemetryHistory => '텔레메트리 기록';
 }

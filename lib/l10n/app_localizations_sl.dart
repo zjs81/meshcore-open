@@ -87,12 +87,6 @@ class AppLocalizationsSl extends AppLocalizations {
   String get common_remove => 'Izbrisati';
 
   @override
-  String get common_enable => 'Omogoči';
-
-  @override
-  String get common_disable => 'Izklopiti';
-
-  @override
   String get common_undo => 'Preobrn';
 
   @override
@@ -887,6 +881,16 @@ class AppLocalizationsSl extends AppLocalizations {
   String get settings_allPathsDeleted => 'Poti izbrisane';
 
   @override
+  String get settings_deleteAllTelemetry => 'Izbriši vso zgodovino telemetrije';
+
+  @override
+  String get settings_deleteAllTelemetrySubtitle =>
+      'Izbriši shranjene odgovore telemetrije za vsa vozlišča';
+
+  @override
+  String get settings_allTelemetryDeleted => 'Zgodovina telemetrije izbrisana';
+
+  @override
   String get settings_deleteAllContacts => 'Izbriši vse stike';
 
   @override
@@ -895,7 +899,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Vsi stiki bodo odstranjeni z radia, zgodovina klepeta bo izbrisana in tega ni mogoče razveljaviti.';
+      'Vsi stiki bodo odstranjeni z radia, zgodovina klepeta in telemetrija bosta izbrisani in tega ni mogoče razveljaviti.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {
@@ -1958,7 +1962,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String contacts_removeFromContactsConfirm(String contactName) {
-    return '$contactName bo prestavljen med odkriti stike. Zgodovina klepeta bo izbrisana.';
+    return '$contactName bo prestavljen med odkriti stike. Zgodovina klepeta in telemetrija bosta izbrisani.';
   }
 
   @override
@@ -4947,11 +4951,6 @@ class AppLocalizationsSl extends AppLocalizations {
   String get telemetry_requestTimeout => 'Zahtev telemetrije je iztekla.';
 
   @override
-  String telemetry_errorLoading(String error) {
-    return 'Napaka pri obnašanju telemetrije: $error';
-  }
-
-  @override
   String get telemetry_noData => 'Niso na voljo podatki o telemetriji.';
 
   @override
@@ -5211,9 +5210,6 @@ class AppLocalizationsSl extends AppLocalizations {
   String telemetry_analogValue(String value) {
     return '$value';
   }
-
-  @override
-  String get telemetry_autoFetchQuantity => 'Število zahtev';
 
   @override
   String get telemetry_error => 'Podatkov ni bilo mogoče pridobiti';
@@ -11176,4 +11172,229 @@ class AppLocalizationsSl extends AppLocalizations {
     );
     return '$used / $max · $_temp0';
   }
+
+  @override
+  String telemetry_repeatedLabel(String label, int number) {
+    return '$label $number';
+  }
+
+  @override
+  String get telemetry_requests => 'Zahteve';
+
+  @override
+  String telemetry_intervalValue(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get telemetry_shorterInterval => 'Krajši interval';
+
+  @override
+  String get telemetry_longerInterval => 'Daljši interval';
+
+  @override
+  String get telemetry_fewerRequests => 'Manj zahtev';
+
+  @override
+  String get telemetry_moreRequests => 'Več zahtev';
+
+  @override
+  String telemetry_valueRange(int min, int max) {
+    return 'Vnesite število od $min do $max';
+  }
+
+  @override
+  String get telemetry_start => 'Zaženi';
+
+  @override
+  String get telemetry_stop => 'Ustavi';
+
+  @override
+  String telemetry_autoProgress(int current, int total) {
+    return 'Zahteva $current od $total';
+  }
+
+  @override
+  String telemetry_autoNext(int seconds) {
+    return 'Naslednja čez ${seconds}s';
+  }
+
+  @override
+  String get telemetry_autoWaiting => 'Čakanje…';
+
+  @override
+  String get telemetry_autoNoReply => 'Ni odgovora na zadnjo zahtevo';
+
+  @override
+  String telemetry_autoSummary(int seconds, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zahtev',
+      few: '$count zahteve',
+      two: '$count zahtevi',
+      one: '$count zahteva',
+    );
+    return 'Vsakih ${seconds}s, $_temp0';
+  }
+
+  @override
+  String telemetry_updated(String time) {
+    return 'Posodobljeno $time';
+  }
+
+  @override
+  String get telemetry_history => 'Zgodovina';
+
+  @override
+  String telemetry_historySubtitle(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count odgovorov od $time',
+      few: '$count odgovori od $time',
+      two: '$count odgovora od $time',
+      one: '$count odgovor od $time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_chartsNeedTwo =>
+      'Grafi se prikažejo od drugega odgovora naprej';
+
+  @override
+  String get telemetry_moreRepliesHint =>
+      'Grafi se prikažejo od drugega odgovora naprej. Za več odgovorov zaženite samodejno osveževanje ali osvežite.';
+
+  @override
+  String get telemetry_noReplyTitle => 'Ni odgovora';
+
+  @override
+  String get telemetry_rememberReplies => 'Shranjevanje odgovorov';
+
+  @override
+  String telemetry_rememberDescription(int count) {
+    return 'Zadnjih $count odgovorov, z GPS';
+  }
+
+  @override
+  String get telemetry_nothingSaved => 'Nič še ni shranjeno';
+
+  @override
+  String telemetry_savedSince(int count, String date) {
+    return 'Shranjeno: $count, od $date';
+  }
+
+  @override
+  String get telemetry_clearSaved => 'Počisti shranjene odgovore';
+
+  @override
+  String get telemetry_clearSavedTitle => 'Počistim shranjene odgovore?';
+
+  @override
+  String telemetry_clearSavedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'S tem izbrišete $count shranjenih odgovorov tega vozlišča.',
+      few: 'S tem izbrišete $count shranjene odgovore tega vozlišča.',
+      two: 'S tem izbrišete $count shranjena odgovora tega vozlišča.',
+      one: 'S tem izbrišete $count shranjen odgovor tega vozlišča.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_stopRememberingTitle =>
+      'Prenehati shranjevati odgovore?';
+
+  @override
+  String telemetry_stopRememberingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Izklop izbriše $count shranjenih odgovorov tega vozlišča.',
+      few: 'Izklop izbriše $count shranjene odgovore tega vozlišča.',
+      two: 'Izklop izbriše $count shranjena odgovora tega vozlišča.',
+      one: 'Izklop izbriše $count shranjen odgovor tega vozlišča.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_turnOff => 'Izklopi';
+
+  @override
+  String get telemetry_rangeVisit => 'Ta obisk';
+
+  @override
+  String telemetry_rangeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dni',
+      few: '$count dnevi',
+      two: '$count dneva',
+      one: '$count dan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_rangeAll => 'Vsi';
+
+  @override
+  String get telemetry_table => 'Tabela';
+
+  @override
+  String get telemetry_charts => 'Grafi';
+
+  @override
+  String get telemetry_joinDots => 'Poveži točke';
+
+  @override
+  String telemetry_min(String value) {
+    return 'Min $value';
+  }
+
+  @override
+  String telemetry_avg(String value) {
+    return 'Povp. $value';
+  }
+
+  @override
+  String telemetry_max(String value) {
+    return 'Maks. $value';
+  }
+
+  @override
+  String get telemetry_visitsNote => 'Črtkana črta označuje nov obisk.';
+
+  @override
+  String telemetry_positions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count položajev',
+      few: '$count položaji',
+      two: '$count položaja',
+      one: '$count položaj',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String telemetry_chartDescription(
+    String label,
+    int count,
+    String min,
+    String max,
+    String latest,
+  ) {
+    return '$label: število odgovorov $count, od $min do $max, zadnja vrednost $latest';
+  }
+
+  @override
+  String get backupRestore_telemetryHistory => 'Zgodovina telemetrije';
 }

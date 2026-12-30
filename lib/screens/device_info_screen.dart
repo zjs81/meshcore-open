@@ -12,6 +12,7 @@ import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
 import '../helpers/cayenne_lpp.dart';
 import '../helpers/snack_bar_builder.dart';
+import '../helpers/telemetry_values.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n.dart';
 import '../models/app_settings.dart';
@@ -879,30 +880,32 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
     final grouped = NumberFormat.decimalPattern(
       Localizations.localeOf(context).toString(),
     )..maximumFractionDigits = 1;
-    return [
-      for (final channel in _telemetry ?? const <Map<String, dynamic>>[])
-        if (channel['values'] case final Map<String, dynamic> values) ...[
-          if (values['temperature'] case final num celsius)
-            DetailCell(
-              channel['channel'] == 1
-                  ? l10n.telemetry_mcuTemperatureLabel
-                  : l10n.telemetry_temperatureLabel,
-              imperial
-                  ? '${(celsius * 9 / 5 + 32).toStringAsFixed(1)}°F'
-                  : '${celsius.toStringAsFixed(1)}°C',
-            ),
-          if (values['humidity'] case final num humidity)
-            DetailCell(
-              l10n.telemetry_humidityLabel,
-              l10n.common_percentValue(humidity.round()),
-            ),
-          if (values['pressure'] case final num pressure)
-            DetailCell(
-              l10n.telemetry_pressureLabel,
-              l10n.telemetry_pressureValue(grouped.format(pressure)),
-            ),
-        ],
-    ];
+    // Labels as on Telemetry: "MCU Temperature" only when sure, and a second
+    // value of a type in a channel as "Temperature 2".
+    final format = TelemetryFormat(
+      l10n: l10n,
+      imperial: imperial,
+      batteryChemistry: '',
+    );
+    final cells = <DetailCell>[];
+    for (final channel in _telemetry ?? const <Map<String, dynamic>>[]) {
+      final number = channel['channel'];
+      final values = channel['values'];
+      if (number is! int || values is! Map<String, dynamic>) continue;
+      for (final MapEntry(:key, :value) in values.entries) {
+        if (value is! num) continue;
+        final text = switch (telemetryBaseKey(key)) {
+          'temperature' => format.value(number, key, value),
+          'humidity' => l10n.common_percentValue(value.round()),
+          'pressure' => l10n.telemetry_pressureValue(grouped.format(value)),
+          _ => null,
+        };
+        if (text != null) {
+          cells.add(DetailCell(format.label(number, key, values), text));
+        }
+      }
+    }
+    return cells;
   }
 
   /// The page as plain text in the same sections, plus what else the app

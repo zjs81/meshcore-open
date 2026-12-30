@@ -6,6 +6,7 @@ import 'package:meshcore_open/connector/meshcore_protocol.dart';
 import 'package:meshcore_open/helpers/cayenne_lpp.dart';
 import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/models/path_selection.dart';
+import 'package:meshcore_open/models/telemetry_reply.dart';
 import 'package:meshcore_open/services/telemetry_location_request.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';

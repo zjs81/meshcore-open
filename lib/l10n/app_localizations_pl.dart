@@ -87,12 +87,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get common_remove => 'Usuń';
 
   @override
-  String get common_enable => 'Włącz';
-
-  @override
-  String get common_disable => 'Wyłącz';
-
-  @override
   String get common_undo => 'Wycofaj';
 
   @override
@@ -899,6 +893,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settings_allPathsDeleted => 'Ścieżki usunięte';
 
   @override
+  String get settings_deleteAllTelemetry => 'Usuń całą historię telemetrii';
+
+  @override
+  String get settings_deleteAllTelemetrySubtitle =>
+      'Usuń zapisane odpowiedzi telemetrii ze wszystkich węzłów';
+
+  @override
+  String get settings_allTelemetryDeleted => 'Historia telemetrii usunięta';
+
+  @override
   String get settings_deleteAllContacts => 'Usuń wszystkie kontakty';
 
   @override
@@ -907,7 +911,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Wszystkie kontakty zostaną usunięte z radia, historia czatu zostanie usunięta i tej operacji nie można cofnąć.';
+      'Wszystkie kontakty zostaną usunięte z radia, historia czatu i telemetria zostaną usunięte i tej operacji nie można cofnąć.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {
@@ -1980,7 +1984,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String contacts_removeFromContactsConfirm(String contactName) {
-    return '$contactName trafi do Odkrytych kontaktów. Historia czatu zostanie usunięta.';
+    return '$contactName trafi do Odkrytych kontaktów. Historia czatu i telemetria zostaną usunięte.';
   }
 
   @override
@@ -5000,11 +5004,6 @@ class AppLocalizationsPl extends AppLocalizations {
       'Przekroczono czas oczekiwania na telemetrię.';
 
   @override
-  String telemetry_errorLoading(String error) {
-    return 'Błąd podczas ładowania telemetrii: $error';
-  }
-
-  @override
   String get telemetry_noData => 'Brak dostępnych danych telemetrycznych.';
 
   @override
@@ -5264,9 +5263,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String telemetry_analogValue(String value) {
     return '$value';
   }
-
-  @override
-  String get telemetry_autoFetchQuantity => 'Liczba żądań';
 
   @override
   String get telemetry_error => 'Nie udało się pobrać danych';
@@ -11246,4 +11242,232 @@ class AppLocalizationsPl extends AppLocalizations {
     );
     return '$used / $max · $_temp0';
   }
+
+  @override
+  String telemetry_repeatedLabel(String label, int number) {
+    return '$label $number';
+  }
+
+  @override
+  String get telemetry_requests => 'Żądania';
+
+  @override
+  String telemetry_intervalValue(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get telemetry_shorterInterval => 'Krótszy interwał';
+
+  @override
+  String get telemetry_longerInterval => 'Dłuższy interwał';
+
+  @override
+  String get telemetry_fewerRequests => 'Mniej żądań';
+
+  @override
+  String get telemetry_moreRequests => 'Więcej żądań';
+
+  @override
+  String telemetry_valueRange(int min, int max) {
+    return 'Wprowadź liczbę od $min do $max';
+  }
+
+  @override
+  String get telemetry_start => 'Uruchom';
+
+  @override
+  String get telemetry_stop => 'Zatrzymaj';
+
+  @override
+  String telemetry_autoProgress(int current, int total) {
+    return 'Żądanie $current z $total';
+  }
+
+  @override
+  String telemetry_autoNext(int seconds) {
+    return 'Następne za ${seconds}s';
+  }
+
+  @override
+  String get telemetry_autoWaiting => 'Oczekiwanie…';
+
+  @override
+  String get telemetry_autoNoReply => 'Brak odpowiedzi na ostatnie żądanie';
+
+  @override
+  String telemetry_autoSummary(int seconds, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count żądania',
+      many: '$count żądań',
+      few: '$count żądania',
+      one: '1 żądanie',
+    );
+    return 'Co ${seconds}s, $_temp0';
+  }
+
+  @override
+  String telemetry_updated(String time) {
+    return 'Zaktualizowano $time';
+  }
+
+  @override
+  String get telemetry_history => 'Historia';
+
+  @override
+  String telemetry_historySubtitle(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count odpowiedzi od $time',
+      many: '$count odpowiedzi od $time',
+      few: '$count odpowiedzi od $time',
+      one: '1 odpowiedź od $time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_chartsNeedTwo =>
+      'Wykresy pojawiają się od drugiej odpowiedzi';
+
+  @override
+  String get telemetry_moreRepliesHint =>
+      'Wykresy pojawiają się od drugiej odpowiedzi. Uruchom automatyczne odświeżanie lub odśwież, aby zebrać więcej.';
+
+  @override
+  String get telemetry_noReplyTitle => 'Brak odpowiedzi';
+
+  @override
+  String get telemetry_rememberReplies => 'Zapamiętuj odpowiedzi';
+
+  @override
+  String telemetry_rememberDescription(int count) {
+    return 'Ostatnie $count odpowiedzi, z GPS';
+  }
+
+  @override
+  String get telemetry_nothingSaved => 'Nic jeszcze nie zapisano';
+
+  @override
+  String telemetry_savedSince(int count, String date) {
+    return 'Zapisane: $count, od $date';
+  }
+
+  @override
+  String get telemetry_clearSaved => 'Wyczyść zapisane odpowiedzi';
+
+  @override
+  String get telemetry_clearSavedTitle => 'Wyczyścić zapisane odpowiedzi?';
+
+  @override
+  String telemetry_clearSavedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Spowoduje to usunięcie $count zapisanej odpowiedzi z tego węzła.',
+      many: 'Spowoduje to usunięcie $count zapisanych odpowiedzi z tego węzła.',
+      few: 'Spowoduje to usunięcie $count zapisanych odpowiedzi z tego węzła.',
+      one: 'Spowoduje to usunięcie 1 zapisanej odpowiedzi z tego węzła.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_stopRememberingTitle =>
+      'Przestać zapamiętywać odpowiedzi?';
+
+  @override
+  String telemetry_stopRememberingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Wyłączenie tej opcji usunie $count zapisanej odpowiedzi z tego węzła.',
+      many:
+          'Wyłączenie tej opcji usunie $count zapisanych odpowiedzi z tego węzła.',
+      few:
+          'Wyłączenie tej opcji usunie $count zapisane odpowiedzi z tego węzła.',
+      one: 'Wyłączenie tej opcji usunie 1 zapisaną odpowiedź z tego węzła.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_turnOff => 'Wyłącz';
+
+  @override
+  String get telemetry_rangeVisit => 'Ta sesja';
+
+  @override
+  String telemetry_rangeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dnia',
+      many: '$count dni',
+      few: '$count dni',
+      one: '$count dzień',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_rangeAll => 'Wszystkie';
+
+  @override
+  String get telemetry_table => 'Tabela';
+
+  @override
+  String get telemetry_charts => 'Wykresy';
+
+  @override
+  String get telemetry_joinDots => 'Połącz punkty';
+
+  @override
+  String telemetry_min(String value) {
+    return 'Min. $value';
+  }
+
+  @override
+  String telemetry_avg(String value) {
+    return 'Śr. $value';
+  }
+
+  @override
+  String telemetry_max(String value) {
+    return 'Maks. $value';
+  }
+
+  @override
+  String get telemetry_visitsNote => 'Linia przerywana oznacza nową sesję.';
+
+  @override
+  String telemetry_positions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pozycji',
+      many: '$count pozycji',
+      few: '$count pozycje',
+      one: '1 pozycja',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String telemetry_chartDescription(
+    String label,
+    int count,
+    String min,
+    String max,
+    String latest,
+  ) {
+    return '$label: liczba odpowiedzi $count, od $min do $max, ostatnia $latest';
+  }
+
+  @override
+  String get backupRestore_telemetryHistory => 'Historia telemetrii';
 }

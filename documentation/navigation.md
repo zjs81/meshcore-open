@@ -91,6 +91,9 @@ Settings (push from any main screen)
   │     ├─ [name and chips, connected] → push → NodeNameScreen
   │     ├─ [key row] → push → ShareContactScreen
   │     ├─ [Battery tile, Telemetry row] → push → TelemetryScreen
+  │     │     ├─ [History row] → push → TelemetryHistoryScreen
+  │     │     │     └─ [coordinates row under the map] → push → NodeLocationScreen
+  │     │     └─ [GPS row above a map] → push → NodeLocationScreen
   │     ├─ [Noise Floor tile, Radio Stats row] → push → CompanionRadioStatsScreen
   │     │     ├─ [thermometer action, connected] → push → TelemetryScreen
   │     │     ├─ [Packets Heard row] → push → PacketsHeardScreen

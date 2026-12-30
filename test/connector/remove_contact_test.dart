@@ -3,12 +3,15 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
+import 'package:meshcore_open/models/contact.dart';
+import 'package:meshcore_open/models/telemetry_reply.dart';
 import 'package:meshcore_open/review_mode/review_radio.dart';
 import 'package:meshcore_open/services/message_retry_service.dart';
 import 'package:meshcore_open/services/path_history_service.dart';
 import 'package:meshcore_open/services/storage_service.dart';
 import 'package:meshcore_open/storage/contact_store.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
+import 'package:meshcore_open/storage/telemetry_history_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> _waitFor(bool Function() condition, {int seconds = 8}) async {
@@ -59,8 +62,19 @@ void main() {
       () => connector.hasLoadedContacts && connector.contacts.length >= 6,
     );
     final contact = connector.contacts.firstWhere((c) => c.name == 'Maya');
+    TelemetryHistoryStore telemetryOf(Contact contact) => TelemetryHistoryStore(
+      radioKeyHex: connector.storageKeyHex,
+      nodeKeyHex: contact.publicKeyHex,
+    );
+    final reply = TelemetryReply(
+      DateTime(2026, 12, 10, 9),
+      Uint8List.fromList([1, 116, 1, 142]),
+    );
+    await telemetryOf(contact).save([reply]);
 
     await connector.removeContact(contact);
+    // Its saved telemetry replies go with it.
+    expect(await telemetryOf(contact).load(), isNull);
 
     bool listed() =>
         connector.contacts.any((c) => c.publicKeyHex == contact.publicKeyHex);
@@ -92,6 +106,24 @@ void main() {
     await connector.preparePathForContactSend(contact);
     await connector.setContactFlags(contact, isFavorite: true);
     expect(radio.sent.where((f) => f.first == cmdAddUpdateContact), isEmpty);
+
+    // They stay when the history is kept, and when the entry has the
+    // radio's own key: those are the radio's own replies.
+    final kept = connector.contacts.first;
+    final self = Contact(
+      publicKey: connector.selfPublicKey!,
+      name: 'Self',
+      type: advTypeChat,
+      pathLength: 0,
+      path: Uint8List(0),
+      lastSeen: DateTime(2026, 12, 14),
+    );
+    await telemetryOf(kept).save([reply]);
+    await telemetryOf(self).save([reply]);
+    await connector.removeContact(kept, keepMessages: true);
+    await connector.removeContact(self);
+    expect(await telemetryOf(kept).load(), hasLength(1));
+    expect(await telemetryOf(self).load(), hasLength(1));
 
     await connector.disconnect(manual: true);
   });

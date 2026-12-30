@@ -23,14 +23,15 @@ After a connection made from Connect a radio or review mode, the app shows Chats
 
 ## What is available offline
 
-Available: reading, scrolling, opening chats, sharing a channel's code, search (in one chat or in all of them) and jump, pinning channels, copy, message details and paths, path maps, translating a message for reading, notification mode, marking chats read, chat background, text size, channel region labels, contact groups, Device Info (what the app remembers about the last radio) and Share Contact, Repeaters Heard and Packets Heard when they were open as the radio disconnected (what was kept until then, on Repeaters Heard for up to 30 minutes; login is off, and the Scan for nearby nodes menu item and the Identify Repeaters button stay but are disabled), app settings, message filter settings, themes and language.
+Available: reading, scrolling, opening chats, sharing a channel's code, search (in one chat or in all of them) and jump, pinning channels, copy, message details and paths, path maps, translating a message for reading, notification mode, marking chats read, chat background, text size, channel region labels, contact groups, Device Info (what the app remembers about the last radio) and Share Contact, Delete All Telemetry History in Settings (the replies saved for the radio whose data is shown), Repeaters Heard and Packets Heard when they were open as the radio disconnected (what was kept until then, on Repeaters Heard for up to 30 minutes; login is off, and the Scan for nearby nodes menu item and the Identify Repeaters button stay but are disabled), app settings, message filter settings, themes and language.
 
 Unavailable (shown disabled or hidden):
 
 - Sending: messages, reactions, replies, resend, GIFs, images, location and contact sharing, map pins.
 - Channels: add, edit, delete, join or leave a community, pull to refresh.
 - Contacts: add (clipboard, QR, discovered), remove, favourite, share, adverts, path trace, forget path, discovered-contact import/export and delete.
-- Repeaters and rooms: login, management and telemetry. Tapping a room opens its saved chat without a login, read-only.
+- Repeaters and rooms: login and management. Tapping a room opens its saved chat without a login, read-only.
+- Telemetry: requests, and opening it from the contact actions, Settings, Device Info or Radio Stats. A Telemetry page that is already open, or opened from a Repeater hub that is, still shows the newest reply (this visit's, or else the newest saved one) and History ([Telemetry](repeater-management.md#telemetry)).
 - Region fetching, radio settings and other radio commands in Settings.
 - Radio Stats: the page shows only the disconnected banner; its history shows again on the next connection to the same radio.
 - Changing stored history: clear chat, delete messages, bulk delete, mark spam / not spam (also in the Filtered Messages list).

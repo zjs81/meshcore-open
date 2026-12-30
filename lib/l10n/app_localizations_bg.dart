@@ -87,12 +87,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get common_remove => 'Изтрий';
 
   @override
-  String get common_enable => 'Активирай';
-
-  @override
-  String get common_disable => 'Деактивирай';
-
-  @override
   String get common_undo => 'Отмени';
 
   @override
@@ -893,6 +887,18 @@ class AppLocalizationsBg extends AppLocalizations {
   String get settings_allPathsDeleted => 'Пътищата са изтрити';
 
   @override
+  String get settings_deleteAllTelemetry =>
+      'Изтрий цялата история на телеметрията';
+
+  @override
+  String get settings_deleteAllTelemetrySubtitle =>
+      'Изтрий запазените телеметрични отговори за всички възли';
+
+  @override
+  String get settings_allTelemetryDeleted =>
+      'Историята на телеметрията е изтрита';
+
+  @override
   String get settings_deleteAllContacts => 'Изтрий всички контакти';
 
   @override
@@ -901,7 +907,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Всеки контакт ще бъде премахнат от радиото, историята на чата ще бъде изтрита и това не може да бъде отменено.';
+      'Всеки контакт ще бъде премахнат от радиото, историята на чата и телеметрията ще бъдат изтрити и това не може да бъде отменено.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {
@@ -1968,7 +1974,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String contacts_removeFromContactsConfirm(String contactName) {
-    return '$contactName ще бъде преместен в „Открити контакти“. Историята на чата ще бъде изтрита.';
+    return '$contactName ще бъде преместен в „Открити контакти“. Историята на чата и телеметрията ще бъдат изтрити.';
   }
 
   @override
@@ -4964,11 +4970,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get telemetry_requestTimeout => 'Заявката за телеметрия е прекъсната.';
 
   @override
-  String telemetry_errorLoading(String error) {
-    return 'Грешка при зареждане на телеметрията: $error';
-  }
-
-  @override
   String get telemetry_noData => 'Няма налични данни за телеметрията.';
 
   @override
@@ -5227,9 +5228,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String telemetry_analogValue(String value) {
     return '$value';
   }
-
-  @override
-  String get telemetry_autoFetchQuantity => 'Брой заявки';
 
   @override
   String get telemetry_error => 'Неуспешно получаване на данни';
@@ -11156,4 +11154,217 @@ class AppLocalizationsBg extends AppLocalizations {
     );
     return '$used / $max · $_temp0';
   }
+
+  @override
+  String telemetry_repeatedLabel(String label, int number) {
+    return '$label $number';
+  }
+
+  @override
+  String get telemetry_requests => 'Заявки';
+
+  @override
+  String telemetry_intervalValue(int seconds) {
+    return '$secondsс';
+  }
+
+  @override
+  String get telemetry_shorterInterval => 'По-кратък интервал';
+
+  @override
+  String get telemetry_longerInterval => 'По-дълъг интервал';
+
+  @override
+  String get telemetry_fewerRequests => 'По-малко заявки';
+
+  @override
+  String get telemetry_moreRequests => 'Повече заявки';
+
+  @override
+  String telemetry_valueRange(int min, int max) {
+    return 'Въведете число от $min до $max';
+  }
+
+  @override
+  String get telemetry_start => 'Старт';
+
+  @override
+  String get telemetry_stop => 'Спрете';
+
+  @override
+  String telemetry_autoProgress(int current, int total) {
+    return 'Заявка $current от $total';
+  }
+
+  @override
+  String telemetry_autoNext(int seconds) {
+    return 'Следваща след $secondsс';
+  }
+
+  @override
+  String get telemetry_autoWaiting => 'Изчакване…';
+
+  @override
+  String get telemetry_autoNoReply => 'Няма отговор на последната заявка';
+
+  @override
+  String telemetry_autoSummary(int seconds, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count заявки',
+      one: '1 заявка',
+    );
+    return 'На всеки $secondsс, $_temp0';
+  }
+
+  @override
+  String telemetry_updated(String time) {
+    return 'Обновено $time';
+  }
+
+  @override
+  String get telemetry_history => 'История';
+
+  @override
+  String telemetry_historySubtitle(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count отговора от $time',
+      one: '1 отговор от $time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_chartsNeedTwo => 'Графиките започват от втория отговор';
+
+  @override
+  String get telemetry_moreRepliesHint =>
+      'Графиките започват от втория отговор. Стартирайте автоматичното обновяване или обновете, за да съберете още.';
+
+  @override
+  String get telemetry_noReplyTitle => 'Няма отговор';
+
+  @override
+  String get telemetry_rememberReplies => 'Запомняне на отговорите';
+
+  @override
+  String telemetry_rememberDescription(int count) {
+    return 'Последните $count отговора, с GPS';
+  }
+
+  @override
+  String get telemetry_nothingSaved => 'Все още няма нищо запазено';
+
+  @override
+  String telemetry_savedSince(int count, String date) {
+    return 'Запазени: $count, от $date';
+  }
+
+  @override
+  String get telemetry_clearSaved => 'Изчисти запазените отговори';
+
+  @override
+  String get telemetry_clearSavedTitle =>
+      'Да се изчистят ли запазените отговори?';
+
+  @override
+  String telemetry_clearSavedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Това изтрива $count запазени отговора от този възел.',
+      one: 'Това изтрива 1 запазен отговор от този възел.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_stopRememberingTitle =>
+      'Да се спре ли запомнянето на отговорите?';
+
+  @override
+  String telemetry_stopRememberingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Изключването изтрива $count запазени отговора от този възел.',
+      one: 'Изключването изтрива 1 запазен отговор от този възел.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_turnOff => 'Изключи';
+
+  @override
+  String get telemetry_rangeVisit => 'Тази сесия';
+
+  @override
+  String telemetry_rangeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дни',
+      one: '$count ден',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_rangeAll => 'Всички';
+
+  @override
+  String get telemetry_table => 'Таблица';
+
+  @override
+  String get telemetry_charts => 'Графики';
+
+  @override
+  String get telemetry_joinDots => 'Свързване на точките';
+
+  @override
+  String telemetry_min(String value) {
+    return 'Мин. $value';
+  }
+
+  @override
+  String telemetry_avg(String value) {
+    return 'Ср. $value';
+  }
+
+  @override
+  String telemetry_max(String value) {
+    return 'Макс. $value';
+  }
+
+  @override
+  String get telemetry_visitsNote => 'Пунктирана линия отбелязва нова сесия.';
+
+  @override
+  String telemetry_positions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count позиции',
+      one: '1 позиция',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String telemetry_chartDescription(
+    String label,
+    int count,
+    String min,
+    String max,
+    String latest,
+  ) {
+    return '$label: $count отговора, от $min до $max, последно $latest';
+  }
+
+  @override
+  String get backupRestore_telemetryHistory => 'История на телеметрията';
 }

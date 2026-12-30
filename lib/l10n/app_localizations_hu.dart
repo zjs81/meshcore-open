@@ -87,12 +87,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get common_remove => 'Távolítsa el';
 
   @override
-  String get common_enable => 'Engedélyezés';
-
-  @override
-  String get common_disable => 'Letiltás';
-
-  @override
   String get common_undo => 'Visszavonás';
 
   @override
@@ -885,6 +879,17 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settings_allPathsDeleted => 'Elérési utak törölve';
 
   @override
+  String get settings_deleteAllTelemetry =>
+      'Az összes telemetriai előzmény törlése';
+
+  @override
+  String get settings_deleteAllTelemetrySubtitle =>
+      'Az összes csomópont mentett telemetriai válaszainak törlése';
+
+  @override
+  String get settings_allTelemetryDeleted => 'Telemetriai előzmények törölve';
+
+  @override
   String get settings_deleteAllContacts => 'Az összes névjegy törlése';
 
   @override
@@ -893,7 +898,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Minden névjegy törlődik a rádióról, a csevegési előzmények törlődnek, és ezt nem lehet visszavonni.';
+      'Minden névjegy törlődik a rádióról, a csevegési előzmények és a telemetria törlődnek, és ezt nem lehet visszavonni.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {
@@ -1958,7 +1963,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String contacts_removeFromContactsConfirm(String contactName) {
-    return '$contactName átkerül a Felfedezett kapcsolatok közé. A csevegési előzmények törlődnek.';
+    return '$contactName átkerül a Felfedezett kapcsolatok közé. A csevegési előzmények és a telemetria törlődnek.';
   }
 
   @override
@@ -4947,11 +4952,6 @@ class AppLocalizationsHu extends AppLocalizations {
       'A telemetriai kérés időtúllépése lejárt.';
 
   @override
-  String telemetry_errorLoading(String error) {
-    return 'Hiba a telemetria betöltésekor: $error';
-  }
-
-  @override
   String get telemetry_noData => 'Nincsenek telemetriai adatok.';
 
   @override
@@ -5211,9 +5211,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String telemetry_analogValue(String value) {
     return '$value';
   }
-
-  @override
-  String get telemetry_autoFetchQuantity => 'Mennyiséget kér';
 
   @override
   String get telemetry_error => 'Nem sikerült lekérni az adatokat';
@@ -11125,4 +11122,217 @@ class AppLocalizationsHu extends AppLocalizations {
     );
     return '$used / $max · $_temp0';
   }
+
+  @override
+  String telemetry_repeatedLabel(String label, int number) {
+    return '$label $number';
+  }
+
+  @override
+  String get telemetry_requests => 'Kérések';
+
+  @override
+  String telemetry_intervalValue(int seconds) {
+    return '${seconds}mp';
+  }
+
+  @override
+  String get telemetry_shorterInterval => 'Rövidebb intervallum';
+
+  @override
+  String get telemetry_longerInterval => 'Hosszabb intervallum';
+
+  @override
+  String get telemetry_fewerRequests => 'Kevesebb kérés';
+
+  @override
+  String get telemetry_moreRequests => 'Több kérés';
+
+  @override
+  String telemetry_valueRange(int min, int max) {
+    return 'Adjon meg egy számot $min és $max között';
+  }
+
+  @override
+  String get telemetry_start => 'Indítás';
+
+  @override
+  String get telemetry_stop => 'Leállítás';
+
+  @override
+  String telemetry_autoProgress(int current, int total) {
+    return 'Kérés: $current/$total';
+  }
+
+  @override
+  String telemetry_autoNext(int seconds) {
+    return 'Következő ${seconds}mp múlva';
+  }
+
+  @override
+  String get telemetry_autoWaiting => 'Várakozás…';
+
+  @override
+  String get telemetry_autoNoReply => 'Nem jött válasz az utolsó kérésre';
+
+  @override
+  String telemetry_autoSummary(int seconds, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kérés',
+      one: '1 kérés',
+    );
+    return '${seconds}mp-enként, $_temp0';
+  }
+
+  @override
+  String telemetry_updated(String time) {
+    return 'Frissítve: $time';
+  }
+
+  @override
+  String get telemetry_history => 'Előzmények';
+
+  @override
+  String telemetry_historySubtitle(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count válasz $time óta',
+      one: '1 válasz $time óta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_chartsNeedTwo =>
+      'A grafikonok a második választól jelennek meg';
+
+  @override
+  String get telemetry_moreRepliesHint =>
+      'A grafikonok a második választól jelennek meg. Indítsa el az automatikus frissítést, vagy frissítsen, hogy több választ gyűjtsön.';
+
+  @override
+  String get telemetry_noReplyTitle => 'Nincs válasz';
+
+  @override
+  String get telemetry_rememberReplies => 'Válaszok megőrzése';
+
+  @override
+  String telemetry_rememberDescription(int count) {
+    return 'Utolsó $count válasz, GPS-szel';
+  }
+
+  @override
+  String get telemetry_nothingSaved => 'Még nincs mentett válasz';
+
+  @override
+  String telemetry_savedSince(int count, String date) {
+    return '$count mentve, $date óta';
+  }
+
+  @override
+  String get telemetry_clearSaved => 'Mentett válaszok törlése';
+
+  @override
+  String get telemetry_clearSavedTitle => 'Törli a mentett válaszokat?';
+
+  @override
+  String telemetry_clearSavedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ezzel törli a csomópont $count mentett válaszát.',
+      one: 'Ezzel törli a csomópont 1 mentett válaszát.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_stopRememberingTitle =>
+      'Leállítja a válaszok megőrzését?';
+
+  @override
+  String telemetry_stopRememberingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A kikapcsolás törli a csomópont $count mentett válaszát.',
+      one: 'A kikapcsolás törli a csomópont 1 mentett válaszát.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_turnOff => 'Kikapcsolás';
+
+  @override
+  String get telemetry_rangeVisit => 'Ez a látogatás';
+
+  @override
+  String telemetry_rangeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nap',
+      one: '$count nap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_rangeAll => 'Összes';
+
+  @override
+  String get telemetry_table => 'Táblázat';
+
+  @override
+  String get telemetry_charts => 'Grafikonok';
+
+  @override
+  String get telemetry_joinDots => 'Pontok összekötése';
+
+  @override
+  String telemetry_min(String value) {
+    return 'Min. $value';
+  }
+
+  @override
+  String telemetry_avg(String value) {
+    return 'Átl. $value';
+  }
+
+  @override
+  String telemetry_max(String value) {
+    return 'Max. $value';
+  }
+
+  @override
+  String get telemetry_visitsNote => 'A szaggatott vonal új látogatást jelöl.';
+
+  @override
+  String telemetry_positions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pozíció',
+      one: '1 pozíció',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String telemetry_chartDescription(
+    String label,
+    int count,
+    String min,
+    String max,
+    String latest,
+  ) {
+    return '$label: $count válasz, $min és $max között, legutóbbi $latest';
+  }
+
+  @override
+  String get backupRestore_telemetryHistory => 'Telemetria-előzmények';
 }

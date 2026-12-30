@@ -87,12 +87,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get common_remove => '削除';
 
   @override
-  String get common_enable => '有効にする';
-
-  @override
-  String get common_disable => '無効にする';
-
-  @override
   String get common_undo => '元に戻す';
 
   @override
@@ -839,6 +833,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_allPathsDeleted => '経路を削除しました';
 
   @override
+  String get settings_deleteAllTelemetry => 'すべてのテレメトリー履歴を削除';
+
+  @override
+  String get settings_deleteAllTelemetrySubtitle =>
+      'すべてのノードの保存されたテレメトリー応答を削除します';
+
+  @override
+  String get settings_allTelemetryDeleted => 'テレメトリー履歴を削除しました';
+
+  @override
   String get settings_deleteAllContacts => 'すべての連絡先を削除';
 
   @override
@@ -846,7 +850,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'すべての連絡先がラジオから削除され、チャット履歴も削除され、元に戻せません。';
+      'すべての連絡先がラジオから削除され、チャット履歴とテレメトリーも削除され、元に戻せません。';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {
@@ -1858,7 +1862,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String contacts_removeFromContactsConfirm(String contactName) {
-    return '$contactName は発見された連絡先に移動します。チャット履歴は削除されます。';
+    return '$contactName は発見された連絡先に移動します。チャット履歴とテレメトリーは削除されます。';
   }
 
   @override
@@ -4699,11 +4703,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get telemetry_requestTimeout => 'テレメトリの要求タイムアウトしました。';
 
   @override
-  String telemetry_errorLoading(String error) {
-    return 'テレメトリの読み込みに失敗しました: $error';
-  }
-
-  @override
   String get telemetry_noData => 'テレメトリデータは利用できません。';
 
   @override
@@ -4962,9 +4961,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String telemetry_analogValue(String value) {
     return '$value';
   }
-
-  @override
-  String get telemetry_autoFetchQuantity => 'リクエスト数';
 
   @override
   String get telemetry_error => 'データを取得できません';
@@ -10667,4 +10663,214 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$used / $max · $_temp0';
   }
+
+  @override
+  String telemetry_repeatedLabel(String label, int number) {
+    return '$label $number';
+  }
+
+  @override
+  String get telemetry_requests => 'リクエスト';
+
+  @override
+  String telemetry_intervalValue(int seconds) {
+    return '$seconds秒';
+  }
+
+  @override
+  String get telemetry_shorterInterval => '間隔を短く';
+
+  @override
+  String get telemetry_longerInterval => '間隔を長く';
+
+  @override
+  String get telemetry_fewerRequests => 'リクエストを減らす';
+
+  @override
+  String get telemetry_moreRequests => 'リクエストを増やす';
+
+  @override
+  String telemetry_valueRange(int min, int max) {
+    return '$min～$max の数値を入力してください';
+  }
+
+  @override
+  String get telemetry_start => '開始';
+
+  @override
+  String get telemetry_stop => '停止';
+
+  @override
+  String telemetry_autoProgress(int current, int total) {
+    return 'リクエスト $current/$total';
+  }
+
+  @override
+  String telemetry_autoNext(int seconds) {
+    return '次まで $seconds秒';
+  }
+
+  @override
+  String get telemetry_autoWaiting => '待機中…';
+
+  @override
+  String get telemetry_autoNoReply => '最後のリクエストに応答がありません';
+
+  @override
+  String telemetry_autoSummary(int seconds, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 回',
+      one: '1 回',
+    );
+    return '$seconds秒ごとに$_temp0';
+  }
+
+  @override
+  String telemetry_updated(String time) {
+    return '更新: $time';
+  }
+
+  @override
+  String get telemetry_history => '履歴';
+
+  @override
+  String telemetry_historySubtitle(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$time 以降の応答 $count 件',
+      one: '$time 以降の応答 1 件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_chartsNeedTwo => 'グラフは 2 件目の応答から表示されます';
+
+  @override
+  String get telemetry_moreRepliesHint =>
+      'グラフは 2 件目の応答から表示されます。自動更新を開始するか、更新して応答を集めてください。';
+
+  @override
+  String get telemetry_noReplyTitle => '応答なし';
+
+  @override
+  String get telemetry_rememberReplies => '応答を保存';
+
+  @override
+  String telemetry_rememberDescription(int count) {
+    return '最新 $count 件の応答 (GPS を含む)';
+  }
+
+  @override
+  String get telemetry_nothingSaved => 'まだ保存されていません';
+
+  @override
+  String telemetry_savedSince(int count, String date) {
+    return '$count 件保存済み ($date 以降)';
+  }
+
+  @override
+  String get telemetry_clearSaved => '保存された応答をクリア';
+
+  @override
+  String get telemetry_clearSavedTitle => '保存された応答をクリアしますか？';
+
+  @override
+  String telemetry_clearSavedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'このノードの保存された応答 $count 件を削除します。',
+      one: 'このノードの保存された応答 1 件を削除します。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_stopRememberingTitle => '応答の保存をやめますか？';
+
+  @override
+  String telemetry_stopRememberingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'オフにすると、このノードの保存された応答 $count 件が削除されます。',
+      one: 'オフにすると、このノードの保存された応答 1 件が削除されます。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_turnOff => 'オフにする';
+
+  @override
+  String get telemetry_rangeVisit => '今回';
+
+  @override
+  String telemetry_rangeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count日',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_rangeAll => 'すべて';
+
+  @override
+  String get telemetry_table => '表';
+
+  @override
+  String get telemetry_charts => 'グラフ';
+
+  @override
+  String get telemetry_joinDots => '点を線で結ぶ';
+
+  @override
+  String telemetry_min(String value) {
+    return '最小 $value';
+  }
+
+  @override
+  String telemetry_avg(String value) {
+    return '平均 $value';
+  }
+
+  @override
+  String telemetry_max(String value) {
+    return '最大 $value';
+  }
+
+  @override
+  String get telemetry_visitsNote => '破線は、ページを新たに開いた位置を示します。';
+
+  @override
+  String telemetry_positions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '位置 $count 件',
+      one: '位置 1 件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String telemetry_chartDescription(
+    String label,
+    int count,
+    String min,
+    String max,
+    String latest,
+  ) {
+    return '$label: 応答 $count 件、$min～$max、最新 $latest';
+  }
+
+  @override
+  String get backupRestore_telemetryHistory => 'テレメトリーの履歴';
 }

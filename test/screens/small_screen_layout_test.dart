@@ -21,10 +21,12 @@ import 'package:meshcore_open/games/chess/ui/chess_game_screen.dart';
 import 'package:meshcore_open/games/chess/ui/chess_games_sheet.dart';
 import 'package:meshcore_open/games/hash_chain.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
+import 'package:meshcore_open/l10n/app_localizations_en.dart';
 import 'package:meshcore_open/models/channel.dart';
 import 'package:meshcore_open/models/channel_message.dart';
 import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/models/message_filter.dart';
+import 'package:meshcore_open/models/telemetry_reply.dart';
 import 'package:meshcore_open/review_mode/review_radio.dart';
 import 'package:meshcore_open/screens/about_screen.dart';
 import 'package:meshcore_open/screens/add_contact_screen.dart';
@@ -73,6 +75,8 @@ import 'package:meshcore_open/screens/share_channel_screen.dart';
 import 'package:meshcore_open/screens/share_contact_screen.dart';
 import 'package:meshcore_open/screens/tcp_screen.dart';
 import 'package:meshcore_open/screens/telemetry_screen.dart';
+import 'package:meshcore_open/screens/telemetry_history_screen.dart';
+import 'package:meshcore_open/services/telemetry_session.dart';
 import 'package:meshcore_open/screens/usb_screen.dart';
 import 'package:meshcore_open/services/app_debug_log_service.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
@@ -91,8 +95,10 @@ import 'package:meshcore_open/services/timeout_prediction_service.dart';
 import 'package:meshcore_open/services/translation_service.dart';
 import 'package:meshcore_open/services/ui_view_state_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
+import 'package:meshcore_open/storage/telemetry_history_store.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
 import 'package:meshcore_open/widgets/routing_sheet.dart';
+import 'package:meshcore_open/widgets/telemetry_location_map.dart';
 
 /// Renders every screen on a small phone (320x568, the narrowest common
 /// width) at several text scales, plus a desktop window, and fails on any
@@ -338,6 +344,27 @@ Contact _contactOfType(MeshCoreConnector c, int type) => c.contacts.firstWhere(
   orElse: () => c.contacts.first,
 );
 
+/// A telemetry reply with a position, a value that repeats, and a value
+/// History only shows in a table.
+List<int> _telemetryReply(int step) => [
+  1, 116, 1, 142 + step, // battery
+  1, 103, 0, 200 + step, // temperature
+  1, 136, 7, 36, 44 + step, 1, 65, 81, 0, 0, 100, // position
+  2, 103, 0, 180 + step, // temperature
+  2, 103, 0, 190 + step, // a second temperature
+  2, 104, 90 + step, // humidity
+  2, 115, 39, 100 + step, // pressure
+  2, 113, 0, 10, 0, 20, 3, 232, // accelerometer
+];
+
+/// Answers the telemetry request of the chat contact on screen.
+void _answerTelemetry(MeshCoreConnector c, int step) => c.handleFrameForTest([
+  pushCodeTelemetryResponse,
+  0,
+  ..._contactOfType(c, advTypeChat).publicKey.sublist(0, 6),
+  ..._telemetryReply(step),
+]);
+
 _Env? _shared;
 
 typedef _ScreenBuilder = Widget Function(MeshCoreConnector c);
@@ -369,6 +396,62 @@ _interactions = {
         c.channels.first,
       ),
     );
+  },
+  // The Autorefresh settings opened, and the values with a map.
+  'Telemetry values': (t, c) async {
+    _answerTelemetry(c, 1);
+    await t.pump(const Duration(milliseconds: 100));
+    await t.tap(find.text(AppLocalizationsEn().common_autoRefresh));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text(AppLocalizationsEn().telemetry_start), findsOneWidget);
+    await t.dragUntilVisible(
+      find.byType(TelemetryLocationMap),
+      find.byType(ListView),
+      const Offset(0, -200),
+    );
+    await t.drag(find.byType(ListView), const Offset(0, -3000));
+  },
+  // The range chips, the charts, one section as a table, and the map.
+  'TelemetryHistory values': (t, c) async {
+    final l10n = AppLocalizationsEn();
+    _answerTelemetry(c, 3);
+    _answerTelemetry(c, 4);
+    await t.pump(const Duration(milliseconds: 100));
+    final history = find.text(l10n.telemetry_history);
+    await t.dragUntilVisible(
+      history,
+      find.byType(ListView),
+      const Offset(0, -100),
+    );
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(history);
+    for (var i = 0; i < 5; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    final list = find.descendant(
+      of: find.byType(TelemetryHistoryScreen),
+      matching: find.byType(ListView),
+    );
+    // Scrolls until [finder] is built: the list builds what is in view.
+    Future<void> reach(Finder finder) async {
+      for (var i = 0; i < 30 && finder.evaluate().isEmpty; i++) {
+        await t.drag(list, const Offset(0, -100));
+        await t.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    await reach(find.byType(ChoiceChip));
+    expect(find.byType(ChoiceChip), findsNWidgets(4));
+    final table = find.text(l10n.telemetry_table);
+    await reach(table);
+    await t.ensureVisible(table.first);
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(table.first);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text(l10n.telemetry_charts), findsWidgets);
+    await reach(find.byType(TelemetryLocationMap));
+    expect(find.byType(TelemetryLocationMap), findsOneWidget);
+    await t.drag(list, const Offset(0, -3000));
   },
   // Lays out the sections below the first screen.
   'DeviceInfo scrolled': (t, _) async {
@@ -538,6 +621,33 @@ final Map<String, _ScreenBuilder> _screens = {
     return ChannelMessagePathScreen(message: msgs.last);
   },
   'Telemetry': (c) => TelemetryScreen(contact: _contactOfType(c, advTypeChat)),
+  'TelemetryHistory': (c) => TelemetryHistoryScreen(
+    session: TelemetrySession(
+      connector: c,
+      contact: _contactOfType(c, advTypeRepeater),
+      isSelf: false,
+    ),
+  ),
+  'Telemetry values': (c) =>
+      TelemetryScreen(contact: _contactOfType(c, advTypeChat)),
+  'TelemetryHistory values': (c) {
+    final contact = _contactOfType(c, advTypeChat);
+    // Replies of earlier days, so the range chips show.
+    unawaited(
+      TelemetryHistoryStore(
+        radioKeyHex: c.storageKeyHex,
+        nodeKeyHex: contact.publicKeyHex,
+      ).save([
+        for (var day = 1; day <= 2; day++)
+          TelemetryReply(
+            DateTime.now().subtract(Duration(days: day)),
+            Uint8List.fromList(_telemetryReply(day)),
+          ),
+      ]),
+    );
+    // History is opened from Telemetry, which owns the session.
+    return TelemetryScreen(contact: contact);
+  },
   'RepeaterHub': (c) => RepeaterHubScreen(
     repeater: _contactOfType(c, advTypeRepeater),
     password: '',
