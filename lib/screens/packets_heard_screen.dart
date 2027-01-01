@@ -1270,7 +1270,10 @@ List<InlineSpan> _content(BuildContext context, _Info info, Color fill) {
               style: MeshTheme.mono(
                 fontSize: 12,
                 color: readableAccent(
-                  MeshTheme.snrColor(snr, blocked: false),
+                  MeshTheme.snrColor(
+                    snr,
+                    context.read<MeshCoreConnector>().currentSf,
+                  ),
                   fill,
                 ),
               ),
@@ -1435,7 +1438,10 @@ class _PacketCard extends StatelessWidget {
     final signal = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SignalBars(snr: snr),
+        SignalBars(
+          snr: snr,
+          spreadingFactor: context.read<MeshCoreConnector>().currentSf,
+        ),
         const SizedBox(width: 4),
         Text(
           _db(l10n, snr),

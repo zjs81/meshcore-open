@@ -11,6 +11,8 @@ import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/models/path_selection.dart';
 import 'package:meshcore_open/screens/neighbors_screen.dart';
+import 'package:meshcore_open/theme/mesh_theme.dart';
+import 'package:meshcore_open/widgets/mesh_ui.dart';
 
 final _l10n = lookupAppLocalizations(const Locale('en'));
 
@@ -19,6 +21,8 @@ class _Connector extends MeshCoreConnector {
   final requests = <Uint8List>[];
   int estimateMs = 1000;
 
+  @override
+  int? get currentSf => 5;
   @override
   Stream<Uint8List> get receivedFrames => _frames.stream;
 
@@ -127,6 +131,12 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(row, findsOneWidget);
+    expect(
+      tester.widget<SignalBars>(find.byType(SignalBars)).spreadingFactor,
+      5,
+    );
+    final number = tester.widget<Text>(find.textContaining(' dB'));
+    expect(number.style?.color, MeshPalette.warn);
     expect(find.byType(CircularProgressIndicator), findsNothing);
     await tester.pump(const Duration(minutes: 5));
     expect(connector.requests, hasLength(2));

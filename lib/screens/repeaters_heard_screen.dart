@@ -450,7 +450,10 @@ class _RepeaterCard extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SignalBars(snr: snr),
+            SignalBars(
+              snr: snr,
+              spreadingFactor: context.read<MeshCoreConnector>().currentSf,
+            ),
             const SizedBox(width: 4),
             Flexible(
               child: Text(

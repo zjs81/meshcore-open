@@ -484,27 +484,26 @@ class AvatarCircle extends StatelessWidget {
   }
 }
 
-/// Four-bar signal strength indicator driven by an SNR value (dB), colored
-/// with the shared [MeshTheme.snrColor] ramp.
+/// Four-bar signal strength indicator driven by an SNR value (dB) and the
+/// radio's spreading factor, colored with the shared [MeshTheme.snrColor] ramp.
 class SignalBars extends StatelessWidget {
   final double? snr;
+  final int? spreadingFactor;
   final double height;
 
-  const SignalBars({super.key, required this.snr, this.height = 14});
+  const SignalBars({
+    super.key,
+    required this.snr,
+    required this.spreadingFactor,
+    this.height = 14,
+  });
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final color = MeshTheme.snrColor(snr, blocked: false);
-    final active = snr == null
-        ? 0
-        : snr! > 0
-        ? 4
-        : snr! > -5
-        ? 3
-        : snr! > -12
-        ? 2
-        : 1;
+    final color = MeshTheme.snrColor(snr, spreadingFactor);
+    final tier = MeshTheme.snrTier(snr, spreadingFactor);
+    final active = tier == null ? 0 : math.max(1, 4 - tier);
     return Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,

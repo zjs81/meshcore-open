@@ -54,6 +54,8 @@ Where the list comes from (only a scan you start sends anything over LoRa):
 
 The app bar signal icon of the main tabs shows the same repeaters, named the same way. It shows the best one, by the average SNR of its packets (the latest packet only breaks a tie), with that average, how many repeaters were heard, its ID and when it was last heard; as packets arrive it redraws at most every 5 seconds, and at once when a new repeater is heard. Its dialog lists them all in that order: tap one for its node sheet (the same pick-one sheet first when it names several contacts), or, for a repeater known only by its ID, a sheet with that ID, its last SNR and when it was last heard. The top 3 also rate saved paths in the routing sheet, by the repeater each path starts with.
 
+Signal bars and SNR colours, here and on the other pages, follow the radio's spreading factor: packets sent at a higher one can be read at a lower SNR, so -9 dB is poor at SF8 and good at SF11.
+
 ## Packets Heard
 
 Packets the radio heard on this connection (offline: all that is kept), newest first, from the last 500 the app keeps for the BLE debug log. The menu at the top holds **Scan for nearby nodes** (as on Repeaters Heard, disabled while offline and on firmware without the scan) and **Repeaters Heard**. Each packet is marked with the connection it came in on, so a clock change doesn't hide any; a new connection, or another radio, starts its own set, and copies are counted per connection.

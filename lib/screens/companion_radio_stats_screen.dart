@@ -370,7 +370,7 @@ class _StatsView {
           color: last == null
               ? null
               : readableAccent(
-                  MeshTheme.snrColor(last.lastSnrDb, blocked: false),
+                  MeshTheme.snrColor(last.lastSnrDb, connector.currentSf),
                   scheme.surfaceContainerLow,
                   minContrast: 3,
                 ),

@@ -18,48 +18,15 @@ class SNRUi {
   const SNRUi(this.icon, this.color, this.text);
 }
 
-List<double> getSNRfromSF(int spreadingFactor) {
-  switch (spreadingFactor) {
-    case 7:
-      return [4.0, -2.0, -4.0, -6.0];
-    case 8:
-      return [4.0, -4.0, -6.0, -8.0];
-    case 9:
-      return [4.0, -6.0, -8.0, -10.0];
-    case 10:
-      return [4.0, -8.0, -10.0, -13.0];
-    case 11:
-      return [4.0, -10.0, -12.5, -15.0];
-    case 12:
-      return [4.0, -12.5, -15.0, -18.0];
-    default:
-      return []; // Or throw Exception('Invalid SF: $spreadingFactor');
-  }
-}
-
 SNRUi snrUiFromSNR(double? snr, int? spreadingFactor) {
-  if (snr == null ||
-      spreadingFactor == null ||
-      spreadingFactor < 7 ||
-      spreadingFactor > 12) {
+  final tier = MeshTheme.snrTier(snr, spreadingFactor);
+  if (snr == null || tier == null) {
     return const SNRUi(Icons.signal_cellular_off, Colors.grey, '—');
   }
 
-  final snrLevels = getSNRfromSF(spreadingFactor);
-
-  String text = '${snr.toStringAsFixed(1)} dB';
-  final tier = snr >= snrLevels[0]
-      ? 0
-      : snr >= snrLevels[1]
-      ? 1
-      : snr >= snrLevels[2]
-      ? 2
-      : snr >= snrLevels[3]
-      ? 3
-      : 4;
   final signalUi = signalUiForStrengthTier(tier);
 
-  return SNRUi(signalUi.icon, signalUi.color, text);
+  return SNRUi(signalUi.icon, signalUi.color, '${snr.toStringAsFixed(1)} dB');
 }
 
 class SNRIndicator extends StatefulWidget {
@@ -231,7 +198,7 @@ class _SNRIndicatorState extends State<SNRIndicator> {
                       );
                       final snrColor = MeshTheme.snrColor(
                         repeater.snr,
-                        blocked: false,
+                        widget.connector.currentSf,
                       );
                       final colorScheme = Theme.of(context).colorScheme;
 

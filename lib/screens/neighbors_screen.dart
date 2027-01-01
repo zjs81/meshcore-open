@@ -594,6 +594,7 @@ class _NeighborsScreenState extends State<NeighborsScreen> {
     return NeighborsMapView(
       repeater: _resolveRepeater(connector),
       links: links,
+      spreadingFactor: connector.currentSf,
       hiddenCount: _parsedNeighbors!.length - links.length,
       notice: partial
           ? context.l10n.neighbors_fetchedOfTotal(fetched, _neighborCount)
@@ -710,7 +711,7 @@ class _NeighborsScreenState extends State<NeighborsScreen> {
             '<${pubKeyToHex(data['publicKey'] as Uint8List)}>',
           );
 
-    final snrColor = MeshTheme.snrColor(snr, blocked: false);
+    final snrColor = MeshTheme.snrColor(snr, spreadingFactor);
     final heardLabel = l10n.neighbors_heardAgo(
       fmtDuration(l10n, lastHeardSeconds + 0.0),
     );
@@ -762,7 +763,11 @@ class _NeighborsScreenState extends State<NeighborsScreen> {
             crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisSize: MainAxisSize.min,
             children: [
-              SignalBars(snr: snr, height: 16),
+              SignalBars(
+                snr: snr,
+                spreadingFactor: spreadingFactor,
+                height: 16,
+              ),
               const SizedBox(height: 4),
               Text(
                 '${snr.toStringAsFixed(1)} dB',
