@@ -22,7 +22,7 @@ Use the [installation website](https://meshcoreopen.org/) for available download
 2. Open the app, scan for BLE devices or select USB/TCP, and connect.
 3. After synchronization, open a channel to broadcast or open Contacts to send a direct message. Peers need compatible radio settings; channels need the same PSK.
 
-See the [user documentation](documentation/README.md), [connection guide](documentation/scanner-and-connection.md), and [troubleshooting](documentation/troubleshooting.md).
+See the [user documentation](documentation/README.md), [connection guide](documentation/scanner-and-connection.md), [video tutorials](documentation/video-tutorials.md), and [troubleshooting](documentation/troubleshooting.md).
 
 ## Screenshots
 
