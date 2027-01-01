@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -81,5 +82,122 @@ void main() {
     expect(byText('b').status, MessageStatus.failed);
     expect(service.hasPendingMessages, isFalse);
     expect(sentTexts, ['a']);
+  });
+
+  group('disposal during in-flight async sends', () {
+    testWidgets(
+      'disposing while sendMessage is in flight does not arm a watchdog timer',
+      (tester) async {
+        final sendStarted = Completer<void>();
+        final sendCompleter = Completer<void>();
+        final retryService = MessageRetryService();
+        retryService.initialize(
+          RetryServiceConfig(
+            sendMessage: (_, _, _, _) {
+              sendStarted.complete();
+              return sendCompleter.future;
+            },
+            addMessage: (_, _) {},
+            updateMessage: (_) {},
+            getSelfPublicKey: () => Uint8List(32),
+          ),
+        );
+
+        await retryService.sendMessageWithRetry(
+          contact: _contact(),
+          text: 'hello',
+        );
+        await tester.pump();
+        expect(sendStarted.isCompleted, isTrue);
+
+        retryService.dispose();
+
+        sendCompleter.complete();
+        await tester.pump();
+
+        expect(tester.takeException(), isNull);
+        expect(retryService.hasPendingMessages, isFalse);
+      },
+    );
+
+    testWidgets(
+      'disposing before an in-flight sendMessage rejects does not notify or throw',
+      (tester) async {
+        final sendStarted = Completer<void>();
+        final sendCompleter = Completer<void>();
+        var updateCalls = 0;
+        var notifications = 0;
+        final retryService = MessageRetryService();
+        retryService.addListener(() => notifications++);
+        retryService.initialize(
+          RetryServiceConfig(
+            sendMessage: (_, _, _, _) {
+              sendStarted.complete();
+              return sendCompleter.future;
+            },
+            addMessage: (_, _) {},
+            updateMessage: (_) => updateCalls++,
+            getSelfPublicKey: () => Uint8List(32),
+          ),
+        );
+
+        await retryService.sendMessageWithRetry(
+          contact: _contact(),
+          text: 'hello',
+        );
+        await tester.pump();
+        expect(sendStarted.isCompleted, isTrue);
+
+        retryService.dispose();
+
+        sendCompleter.completeError(StateError('radio disconnected'));
+        await tester.pump();
+
+        expect(tester.takeException(), isNull);
+        expect(updateCalls, 0);
+        expect(notifications, 0);
+      },
+    );
+
+    testWidgets(
+      'disposing while path sync is in flight aborts before sending',
+      (tester) async {
+        final pathStarted = Completer<void>();
+        final pathCompleter = Completer<void>();
+        var sendCalls = 0;
+        final retryService = MessageRetryService();
+        retryService.initialize(
+          RetryServiceConfig(
+            sendMessage: (_, _, _, _) async {
+              sendCalls++;
+            },
+            addMessage: (_, _) {},
+            updateMessage: (_) {},
+            clearContactPath: (_) {
+              pathStarted.complete();
+              return pathCompleter.future;
+            },
+            setContactPath: (_, _, _) async {},
+            getSelfPublicKey: () => Uint8List(32),
+          ),
+        );
+
+        await retryService.sendMessageWithRetry(
+          contact: _contact(),
+          text: 'hello',
+        );
+        await tester.pump();
+        expect(pathStarted.isCompleted, isTrue);
+
+        retryService.dispose();
+
+        pathCompleter.complete();
+        await tester.pump();
+
+        expect(tester.takeException(), isNull);
+        expect(sendCalls, 0);
+        expect(retryService.hasPendingMessages, isFalse);
+      },
+    );
   });
 }

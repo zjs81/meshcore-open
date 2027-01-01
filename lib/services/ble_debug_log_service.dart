@@ -79,6 +79,7 @@ class BleDebugLogService extends ChangeNotifier {
   final Map<String, (int, BleRawLogRxEntry)> _copies = {};
   int _link = 0;
   bool _notifyScheduled = false;
+  bool _disposed = false;
 
   /// Counts the links to a radio, so heard packets tell which one they came
   /// in on, whatever the clock says.
@@ -155,6 +156,7 @@ class BleDebugLogService extends ChangeNotifier {
   }
 
   void _notifyListenersSafely() {
+    if (_disposed) return;
     final phase = SchedulerBinding.instance.schedulerPhase;
     final canNotifyNow =
         phase == SchedulerPhase.idle ||
@@ -168,8 +170,16 @@ class BleDebugLogService extends ChangeNotifier {
     _notifyScheduled = true;
     SchedulerBinding.instance.addPostFrameCallback((_) {
       _notifyScheduled = false;
+      if (_disposed) return;
       notifyListeners();
     });
+  }
+
+  @override
+  void dispose() {
+    if (_disposed) return;
+    _disposed = true;
+    super.dispose();
   }
 
   String _describeFrame(
