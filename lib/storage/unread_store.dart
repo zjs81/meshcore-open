@@ -7,7 +7,15 @@ import 'prefs_manager.dart';
 
 /// Storage for unread message tracking with debounced writes to reduce I/O.
 class UnreadStore {
+  UnreadStore({Duration saveDebounceDuration = _defaultSaveDebounceDuration})
+    : _saveDebounceDuration = saveDebounceDuration;
+
   static const String _keyPrefix = 'contact_unread_count';
+  static const Duration _defaultSaveDebounceDuration = Duration(
+    milliseconds: 500,
+  );
+
+  final Duration _saveDebounceDuration;
 
   String publicKeyHex = '';
   set setPublicKeyHex(String value) =>
@@ -15,16 +23,18 @@ class UnreadStore {
 
   String get keyFor => '$_keyPrefix$publicKeyHex';
 
-  // Debounce timers to batch rapid writes
+  // Debounce timer to batch rapid writes
   Timer? _contactUnreadSaveTimer;
-  static const Duration _saveDebounceDuration = Duration(milliseconds: 500);
 
-  // Pending write data
-  Map<String, int>? _pendingContactUnreadCount;
+  // Pending write data keyed by captured storage key so radio switches cannot
+  // redirect a queued write to the new radio's key.
+  final Map<String, Map<String, int>> _pendingContactUnreadCounts = {};
+  Future<void>? _inFlightFlush;
 
   /// Dispose timers when no longer needed
   void dispose() {
     _contactUnreadSaveTimer?.cancel();
+    _contactUnreadSaveTimer = null;
   }
 
   Future<Map<String, int>> loadContactUnreadCount() async {
@@ -68,29 +78,64 @@ class UnreadStore {
       appLogger.warn('Public key hex is not set. Cannot save unread counts.');
       return;
     }
-    _pendingContactUnreadCount = counts;
+    _pendingContactUnreadCounts[keyFor] = Map<String, int>.from(counts);
 
     _contactUnreadSaveTimer?.cancel();
 
-    _contactUnreadSaveTimer = Timer(_saveDebounceDuration, () async {
-      if (_pendingContactUnreadCount != null) {
-        await _flushContactUnreadCount();
+    _contactUnreadSaveTimer = Timer(_saveDebounceDuration, () {
+      if (_pendingContactUnreadCounts.isNotEmpty) {
+        unawaited(_flushContactUnreadCount());
       }
     });
   }
 
-  Future<void> _flushContactUnreadCount() async {
-    if (_pendingContactUnreadCount == null) return;
+  Future<void> _flushContactUnreadCount() {
+    final inFlight = _inFlightFlush;
+    if (_pendingContactUnreadCounts.isEmpty) {
+      return inFlight ?? Future<void>.value();
+    }
+
+    Future<void> run() async {
+      if (inFlight != null) {
+        try {
+          await inFlight;
+        } catch (_) {
+          // A previous failed flush must not block newer pending writes.
+        }
+      }
+      await _writePendingContactUnreadCounts();
+    }
+
+    late final Future<void> flushFuture;
+    flushFuture = run().whenComplete(() {
+      if (identical(_inFlightFlush, flushFuture)) {
+        _inFlightFlush = null;
+      }
+    });
+    _inFlightFlush = flushFuture;
+    return flushFuture;
+  }
+
+  Future<void> _writePendingContactUnreadCounts() async {
+    if (_pendingContactUnreadCounts.isEmpty) return;
+
+    _contactUnreadSaveTimer?.cancel();
+    _contactUnreadSaveTimer = null;
+
+    final pending = _pendingContactUnreadCounts.entries.toList();
+    _pendingContactUnreadCounts.clear();
 
     final prefs = PrefsManager.instance;
-    final jsonStr = jsonEncode(_pendingContactUnreadCount);
-    await prefs.setString(keyFor, jsonStr);
-    _pendingContactUnreadCount = null;
+    for (final entry in pending) {
+      final jsonStr = jsonEncode(entry.value);
+      await prefs.setString(entry.key, jsonStr);
+    }
   }
 
   /// Immediately flush pending writes (call before app termination or disposal)
-  Future<void> flush() async {
+  Future<void> flush() {
     _contactUnreadSaveTimer?.cancel();
-    await _flushContactUnreadCount();
+    _contactUnreadSaveTimer = null;
+    return _flushContactUnreadCount();
   }
 }
