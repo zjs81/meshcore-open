@@ -11,6 +11,8 @@ import 'ngram_spam_classifier.dart';
 /// Trains a spam model from a job (see [MessageFilterService.new]).
 typedef SpamTrainer = Future<SpamModel?> Function(SpamTrainingJob job);
 
+typedef _CompiledRule = ({FilterRule rule, String normalizedPattern});
+
 /// Decides whether incoming channel messages should be filtered, and owns the
 /// filter's settings, user rules and the learned classifier.
 ///
@@ -65,6 +67,8 @@ class MessageFilterService extends ChangeNotifier {
 
   MessageFilterSettings _settings = MessageFilterSettings.defaults;
   List<FilterRule> _rules = <FilterRule>[];
+  List<_CompiledRule> _senderRules = const <_CompiledRule>[];
+  List<_CompiledRule> _textRules = const <_CompiledRule>[];
   List<FilterExample> _spamExamples = <FilterExample>[];
   List<FilterExample> _hamExamples = <FilterExample>[];
   List<FilterExample> _recentClean = <FilterExample>[];
@@ -126,6 +130,7 @@ class MessageFilterService extends ChangeNotifier {
     } catch (e) {
       debugPrint('MessageFilterService: load failed: $e');
     }
+    _rebuildCompiledRules();
     _trimToCap(_spamExamples, maxSpamExamples);
     _trimToCap(_hamExamples, maxNotSpamExamples);
     _trimToCap(_recentClean, maxRecentClean);
@@ -246,12 +251,18 @@ class MessageFilterService extends ChangeNotifier {
   }
 
   FilterVerdict? _matchSenderRules(String sender) {
-    for (final rule in _rules) {
-      if (!rule.enabled || rule.field == FilterRuleField.text) continue;
-      if (MessageFilterText.matchesSender(rule, sender)) {
+    if (_senderRules.isEmpty) return null;
+    final normalizedSender = MessageFilterText.normalize(sender);
+    if (normalizedSender.isEmpty) return null;
+    for (final entry in _senderRules) {
+      if (MessageFilterText.matchesNormalized(
+        entry.normalizedPattern,
+        entry.rule.match,
+        normalizedSender,
+      )) {
         return FilterVerdict(
           reason: FilterReason.senderRule,
-          detail: rule.pattern,
+          detail: entry.rule.pattern,
         );
       }
     }
@@ -261,12 +272,18 @@ class MessageFilterService extends ChangeNotifier {
   FilterVerdict? _matchRules(String sender, String text) {
     final bySender = _matchSenderRules(sender);
     if (bySender != null) return bySender;
-    for (final rule in _rules) {
-      if (!rule.enabled || rule.field == FilterRuleField.sender) continue;
-      if (MessageFilterText.matchesText(rule, text)) {
+    if (_textRules.isEmpty) return null;
+    final normalizedText = MessageFilterText.normalize(text);
+    if (normalizedText.isEmpty) return null;
+    for (final entry in _textRules) {
+      if (MessageFilterText.matchesNormalized(
+        entry.normalizedPattern,
+        entry.rule.match,
+        normalizedText,
+      )) {
         return FilterVerdict(
           reason: FilterReason.textRule,
-          detail: rule.pattern,
+          detail: entry.rule.pattern,
         );
       }
     }
@@ -421,6 +438,7 @@ class MessageFilterService extends ChangeNotifier {
       others.insert(index.clamp(0, others.length), rule);
     }
     _rules = others;
+    _rebuildCompiledRules();
     _rulesRevision++;
     _notify();
     await _guardSave(() => _store.saveRules(_rules));
@@ -433,6 +451,7 @@ class MessageFilterService extends ChangeNotifier {
       return;
     }
     _rules = List.of(_rules)..[index] = rule;
+    _rebuildCompiledRules();
     _rulesRevision++;
     _notify();
     await _guardSave(() => _store.saveRules(_rules));
@@ -442,6 +461,7 @@ class MessageFilterService extends ChangeNotifier {
     final before = _rules.length;
     _rules = _rules.where((r) => r.id != id).toList();
     if (_rules.length == before) return;
+    _rebuildCompiledRules();
     _rulesRevision++;
     _notify();
     await _guardSave(() => _store.saveRules(_rules));
@@ -451,6 +471,7 @@ class MessageFilterService extends ChangeNotifier {
   /// one save and one revision bump, so stored messages are re-filtered once.
   Future<void> setRules(List<FilterRule> rules) async {
     _rules = List.of(rules);
+    _rebuildCompiledRules();
     _rulesRevision++;
     _notify();
     await _guardSave(() => _store.saveRules(_rules));
@@ -480,6 +501,25 @@ class MessageFilterService extends ChangeNotifier {
   }
 
   // ---------------------------------------------------------------------------
+
+  void _rebuildCompiledRules() {
+    final senderRules = <_CompiledRule>[];
+    final textRules = <_CompiledRule>[];
+    for (final rule in _rules) {
+      if (!rule.enabled) continue;
+      final normalizedPattern = MessageFilterText.normalize(rule.pattern);
+      if (normalizedPattern.isEmpty) continue;
+      final compiled = (rule: rule, normalizedPattern: normalizedPattern);
+      if (rule.field != FilterRuleField.text) {
+        senderRules.add(compiled);
+      }
+      if (rule.field != FilterRuleField.sender) {
+        textRules.add(compiled);
+      }
+    }
+    _senderRules = senderRules;
+    _textRules = textRules;
+  }
 
   FilterExample _example(String sender, String text) {
     final trimmed = text.trim();

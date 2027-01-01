@@ -133,6 +133,65 @@ void main() {
         isFalse,
       );
     });
+
+    test('matchesNormalized handles contains, exact, wholeWord and empty', () {
+      expect(
+        MessageFilterText.matchesNormalized(
+          'mesh',
+          FilterRuleMatch.contains,
+          'hello mesh world',
+        ),
+        isTrue,
+      );
+      expect(
+        MessageFilterText.matchesNormalized(
+          'mesh',
+          FilterRuleMatch.exact,
+          'mesh',
+        ),
+        isTrue,
+      );
+      expect(
+        MessageFilterText.matchesNormalized(
+          'mesh',
+          FilterRuleMatch.exact,
+          'hello mesh',
+        ),
+        isFalse,
+      );
+      expect(
+        MessageFilterText.matchesNormalized(
+          'cat',
+          FilterRuleMatch.wholeWord,
+          'my cat!',
+        ),
+        isTrue,
+      );
+      expect(
+        MessageFilterText.matchesNormalized(
+          'cat',
+          FilterRuleMatch.wholeWord,
+          'category',
+        ),
+        isFalse,
+      );
+      expect(
+        MessageFilterText.matchesNormalized(
+          '',
+          FilterRuleMatch.contains,
+          'hello',
+        ),
+        isFalse,
+      );
+      expect(
+        MessageFilterText.matchesNormalized(
+          'hello',
+          FilterRuleMatch.contains,
+          '',
+        ),
+        isFalse,
+      );
+    });
   });
 
   test('repeated characters', () {

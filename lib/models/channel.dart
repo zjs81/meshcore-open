@@ -25,6 +25,9 @@ class Channel {
 
   bool get isEmpty => name.isEmpty && psk.every((b) => b == 0);
 
+  /// 1-byte on-air channel hash: first byte of SHA-256(psk).
+  late final int channelHash = crypto.sha256.convert(psk).bytes[0];
+
   /// Key for this channel's persisted data (messages, settings, region,
   /// order, images). Derived from the PSK so it follows the channel across
   /// radio slots; null for an empty slot.

@@ -516,4 +516,268 @@ void main() {
       expect(eval('C', 'Anyone on the hill repeater tonight?'), isNull);
     },
   );
+
+  test(
+    'compiled rule cache stays in sync across load, add, update, remove, setRules',
+    () async {
+      // Initial addRule: sender, text, both, disabled, whitespace-only, all match modes.
+      await service.addRule(
+        const FilterRule(
+          id: 'blank',
+          pattern: '   ',
+          field: FilterRuleField.both,
+        ),
+      );
+      await service.addRule(
+        const FilterRule(
+          id: 'sender-exact',
+          pattern: 'Café Bot',
+          field: FilterRuleField.sender,
+          match: FilterRuleMatch.exact,
+        ),
+      );
+      await service.addRule(
+        const FilterRule(
+          id: 'text-word',
+          pattern: 'cat',
+          field: FilterRuleField.text,
+          match: FilterRuleMatch.wholeWord,
+        ),
+      );
+      await service.addRule(
+        const FilterRule(
+          id: 'both-contains',
+          pattern: 'MeshOS',
+          field: FilterRuleField.both,
+          match: FilterRuleMatch.contains,
+        ),
+      );
+      await service.addRule(
+        const FilterRule(
+          id: 'disabled',
+          pattern: 'secret',
+          field: FilterRuleField.both,
+          enabled: false,
+        ),
+      );
+
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'cafe bot',
+          text: 'hi',
+        ),
+        const FilterVerdict(
+          reason: FilterReason.senderRule,
+          detail: 'Café Bot',
+        ),
+      );
+      expect(
+        service.senderRuleVerdict(channelId: _channel, sender: '  CAFÉ   BOT '),
+        const FilterVerdict(
+          reason: FilterReason.senderRule,
+          detail: 'Café Bot',
+        ),
+      );
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'cafe bot 2',
+          text: 'hi',
+        ),
+        isNull,
+      );
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'Alice',
+          text: 'my CAT!',
+        ),
+        const FilterVerdict(reason: FilterReason.textRule, detail: 'cat'),
+      );
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'Alice',
+          text: 'category',
+        ),
+        isNull,
+      );
+      // FilterRuleField.both: sender hit reports senderRule; text hit reports textRule.
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'Мeshоs Fan',
+          text: 'hi',
+        ),
+        const FilterVerdict(reason: FilterReason.senderRule, detail: 'MeshOS'),
+      );
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'Alice',
+          text: 'try meshos',
+        ),
+        const FilterVerdict(reason: FilterReason.textRule, detail: 'MeshOS'),
+      );
+      // Disabled rule does not match.
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'secret',
+          text: 'secret',
+        ),
+        isNull,
+      );
+
+      // load() on a fresh instance compiles persisted rules identically.
+      final reloaded = await create();
+      expect(
+        reloaded.ruleVerdict(
+          channelId: _channel,
+          sender: 'cafe bot',
+          text: 'hi',
+        ),
+        const FilterVerdict(
+          reason: FilterReason.senderRule,
+          detail: 'Café Bot',
+        ),
+      );
+      expect(
+        reloaded.ruleVerdict(
+          channelId: _channel,
+          sender: 'Alice',
+          text: 'my cat',
+        ),
+        const FilterVerdict(reason: FilterReason.textRule, detail: 'cat'),
+      );
+      expect(
+        reloaded.ruleVerdict(
+          channelId: _channel,
+          sender: 'secret',
+          text: 'secret',
+        ),
+        isNull,
+      );
+
+      // updateRule(): change pattern, field, match mode, and enable disabled rule.
+      await service.updateRule(
+        const FilterRule(
+          id: 'text-word',
+          pattern: 'dog',
+          field: FilterRuleField.text,
+          match: FilterRuleMatch.exact,
+        ),
+      );
+      await service.updateRule(
+        const FilterRule(
+          id: 'disabled',
+          pattern: 'secret',
+          field: FilterRuleField.both,
+          enabled: true,
+        ),
+      );
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'Alice',
+          text: 'my cat',
+        ),
+        isNull,
+      );
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'Alice',
+          text: '  DOG ',
+        ),
+        const FilterVerdict(reason: FilterReason.textRule, detail: 'dog'),
+      );
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'Alice',
+          text: 'good dog',
+        ),
+        isNull,
+      );
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'Alice',
+          text: 'secret',
+        ),
+        const FilterVerdict(reason: FilterReason.textRule, detail: 'secret'),
+      );
+
+      // removeRule(): removed rule immediately stops matching.
+      await service.removeRule('both-contains');
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'MeshOS',
+          text: 'MeshOS',
+        ),
+        isNull,
+      );
+
+      // setRules(): bulk replace drops old compiled rules and compiles new ones.
+      await service.setRules(const [
+        FilterRule(
+          id: 'bulk-1',
+          pattern: 'spam',
+          field: FilterRuleField.sender,
+          match: FilterRuleMatch.wholeWord,
+        ),
+        FilterRule(
+          id: 'bulk-2',
+          pattern: 'offer',
+          field: FilterRuleField.text,
+          match: FilterRuleMatch.contains,
+        ),
+        FilterRule(
+          id: 'bulk-off',
+          pattern: 'ignored',
+          field: FilterRuleField.text,
+          enabled: false,
+        ),
+      ]);
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'cafe bot',
+          text: 'dog',
+        ),
+        isNull,
+      );
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'the spam king',
+          text: 'hi',
+        ),
+        const FilterVerdict(reason: FilterReason.senderRule, detail: 'spam'),
+      );
+      expect(
+        service.ruleVerdict(channelId: _channel, sender: 'spammer', text: 'hi'),
+        isNull,
+      );
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'Alice',
+          text: 'best offer',
+        ),
+        const FilterVerdict(reason: FilterReason.textRule, detail: 'offer'),
+      );
+      expect(
+        service.ruleVerdict(
+          channelId: _channel,
+          sender: 'Alice',
+          text: 'ignored',
+        ),
+        isNull,
+      );
+    },
+  );
 }
