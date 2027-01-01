@@ -275,6 +275,7 @@ class MeshCoreConnector extends ChangeNotifier {
   ReviewRadio? _reviewRadio;
   StreamSubscription<Uint8List>? _reviewFrameSubscription;
   int _reviewConnectGeneration = 0;
+  int _linkGeneration = 0;
 
   final List<ScanResult> _scanResults = [];
   final List<ScanResult> _linuxSystemScanResults = [];
@@ -3959,6 +3960,16 @@ class MeshCoreConnector extends ChangeNotifier {
   void handleFrameForTest(List<int> data) => _handleFrame(data);
 
   @visibleForTesting
+  bool get awaitingSelfInfoForTest => _awaitingSelfInfo;
+
+  @visibleForTesting
+  bool get selfInfoRetryTimerActiveForTest =>
+      _selfInfoRetryTimer?.isActive ?? false;
+
+  @visibleForTesting
+  Future<bool> Function(Uint8List payload)? verifyAdvertSignatureForTest;
+
+  @visibleForTesting
   static bool shouldIgnoreLateTcpConnectError({
     required bool manualDisconnect,
     required MeshCoreConnectionState state,
@@ -4948,6 +4959,7 @@ class MeshCoreConnector extends ChangeNotifier {
         unawaited(_backgroundService?.stop());
       }
     }
+    _linkGeneration++;
     _setState(MeshCoreConnectionState.disconnecting);
     _retryService?.failAllPending();
     _stopBatteryPolling();
@@ -8126,42 +8138,72 @@ class MeshCoreConnector extends ChangeNotifier {
     // [58+] = node_name
     final wasAwaitingSelfInfo = _awaitingSelfInfo;
     final reader = BufferReader(frame);
+    final int currentTxPower;
+    final int maxTxPower;
+    final Uint8List selfPublicKey;
+    final double selfLatitude;
+    final double selfLongitude;
+    final int multiAcks;
+    final int advertLocPolicy;
+    final int telemetryFlag;
+    final bool manualAddContacts;
+    final int currentFreqHz;
+    final int currentBwHz;
+    final int currentSf;
+    final int currentCr;
+    final String nodeName;
     try {
       reader.skipBytes(2);
-      _currentTxPower = reader.readInt8();
-      _maxTxPower = reader.readInt8();
-      _selfPublicKey = reader.readBytes(pubKeySize);
-      _selfLatitude = reader.readInt32LE() / 1000000.0;
-      _selfLongitude = reader.readInt32LE() / 1000000.0;
-      _multiAcks = reader.readByte();
-      _advertLocPolicy = reader.readByte();
-      final telemetryFlag = reader.readByte();
-      _telemetryModeBase = telemetryFlag & 0x03;
-      _telemetryModeLoc = telemetryFlag >> 2 & 0x03;
-      _telemetryModeEnv = telemetryFlag >> 4 & 0x03;
-
-      _manualAddContacts = reader.readByte() & 0x01 == 0x00;
-
-      _currentFreqHz = reader.readUInt32LE();
-      _currentBwHz = reader.readUInt32LE();
-      _currentSf = reader.readByte();
-      _currentCr = reader.readByte();
-
-      _selfName = reader.readCString();
-      _notificationService.setSelfName(_selfName);
-
-      // The local public key only exists once SELF_INFO has arrived, so the
-      // image sender prefix (first 2 bytes, big-endian) is refreshed here.
-      final prefix = senderPrefixFromKey(_selfPublicKey);
-      if (prefix != null) {
-        _imageTransport?.senderPrefix = prefix;
-        _onImageSenderPrefix?.call(prefix);
-      }
+      currentTxPower = reader.readInt8();
+      maxTxPower = reader.readInt8();
+      selfPublicKey = reader.readBytes(pubKeySize);
+      selfLatitude = reader.readInt32LE() / 1000000.0;
+      selfLongitude = reader.readInt32LE() / 1000000.0;
+      multiAcks = reader.readByte();
+      advertLocPolicy = reader.readByte();
+      telemetryFlag = reader.readByte();
+      manualAddContacts = reader.readByte() & 0x01 == 0x00;
+      currentFreqHz = reader.readUInt32LE();
+      currentBwHz = reader.readUInt32LE();
+      currentSf = reader.readByte();
+      currentCr = reader.readByte();
+      nodeName = reader.readCString();
     } catch (e) {
       _appDebugLogService?.error(
         'Error parsing SELF_INFO frame: $e',
         tag: 'Connector',
       );
+      return;
+    }
+
+    final previousSelfKeyHex = selfPublicKeyHex;
+    _currentTxPower = currentTxPower;
+    _maxTxPower = maxTxPower;
+    _selfPublicKey = selfPublicKey;
+    if (previousSelfKeyHex != selfPublicKeyHex) {
+      _linkGeneration++;
+    }
+    _selfLatitude = selfLatitude;
+    _selfLongitude = selfLongitude;
+    _multiAcks = multiAcks;
+    _advertLocPolicy = advertLocPolicy;
+    _telemetryModeBase = telemetryFlag & 0x03;
+    _telemetryModeLoc = telemetryFlag >> 2 & 0x03;
+    _telemetryModeEnv = telemetryFlag >> 4 & 0x03;
+    _manualAddContacts = manualAddContacts;
+    _currentFreqHz = currentFreqHz;
+    _currentBwHz = currentBwHz;
+    _currentSf = currentSf;
+    _currentCr = currentCr;
+    _selfName = nodeName;
+    _notificationService.setSelfName(_selfName);
+
+    // The local public key only exists once SELF_INFO has arrived, so the
+    // image sender prefix (first 2 bytes, big-endian) is refreshed here.
+    final prefix = senderPrefixFromKey(_selfPublicKey);
+    if (prefix != null) {
+      _imageTransport?.senderPrefix = prefix;
+      _onImageSenderPrefix?.call(prefix);
     }
 
     const locationChangeEpsilon = 2.25e-4; // ~25 meters in degrees.
@@ -10980,6 +11022,7 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Per-link state shared by a full disconnect and a dropped BLE link:
   /// polling timers, radio stats, battery and pending protocol replies.
   void _resetLinkSessionState() {
+    _linkGeneration++;
     stampLastRadio();
     _firmwareBuildDate = null;
     _blePin = null;
@@ -11335,6 +11378,11 @@ class MeshCoreConnector extends ChangeNotifier {
     if (_disposed) return;
     if (_state != newState) {
       _state = newState;
+      if (newState == MeshCoreConnectionState.connected ||
+          newState == MeshCoreConnectionState.disconnecting ||
+          newState == MeshCoreConnectionState.disconnected) {
+        _linkGeneration++;
+      }
       if (newState == MeshCoreConnectionState.connected) {
         _connectedAt = DateTime.now();
         _bleDebugLogService?.startLink();
@@ -11387,6 +11435,7 @@ class MeshCoreConnector extends ChangeNotifier {
   void dispose() {
     _messageFilterService?.removeListener(_onMessageFilterChanged);
     _disposed = true;
+    _linkGeneration++;
     _appSettingsService?.removeListener(_onAppSettingsChanged);
     _scanSubscription?.cancel();
     _isScanningSubscription?.cancel();
@@ -11398,6 +11447,8 @@ class MeshCoreConnector extends ChangeNotifier {
     _notifyListenersTimer?.cancel();
     unawaited(_coalescedWrites.flush());
     _reconnectTimer?.cancel();
+    _selfInfoRetryTimer?.cancel();
+    _selfInfoRetryTimer = null;
     _batteryPollTimer?.cancel();
     _gpsLocationPollTimer?.cancel();
     _radioStatsPollTimer?.cancel();
@@ -11461,7 +11512,19 @@ class MeshCoreConnector extends ChangeNotifier {
     int routeType,
     double snr,
   ) async {
-    if (!await verifyAdvertSignature(payload)) {
+    if (_disposed || _state == MeshCoreConnectionState.disconnecting) return;
+    final wasConnected = isConnected;
+    final linkGeneration = _linkGeneration;
+    final radioKeyHex = selfPublicKeyHex;
+    final verifier = verifyAdvertSignatureForTest ?? verifyAdvertSignature;
+    final isValid = await verifier(payload);
+    if (_disposed ||
+        _linkGeneration != linkGeneration ||
+        selfPublicKeyHex != radioKeyHex ||
+        (wasConnected && !isConnected)) {
+      return;
+    }
+    if (!isValid) {
       appLogger.warn(
         'Dropped advert with invalid signature'
         '${payload.length >= 4 ? ' from ${pubKeyToHex(payload.sublist(0, 4))}' : ''}',
