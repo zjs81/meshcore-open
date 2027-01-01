@@ -1,6 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'history_store.dart';
+import 'region_store.dart';
 
 /// Singleton wrapper for SharedPreferences to avoid redundant getInstance() calls.
 ///
@@ -33,5 +34,6 @@ class PrefsManager {
   static void reset() {
     _instance = null;
     HistoryStore.reset();
+    RegionStore.reset();
   }
 }

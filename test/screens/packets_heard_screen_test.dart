@@ -16,6 +16,7 @@ import 'package:meshcore_open/models/channel.dart';
 import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/screens/channel_message_path_screen.dart';
 import 'package:meshcore_open/screens/packets_heard_screen.dart';
+import 'package:meshcore_open/screens/region_management_screen.dart';
 import 'package:meshcore_open/screens/repeaters_heard_screen.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/services/ble_debug_log_service.dart';
@@ -23,6 +24,7 @@ import 'package:meshcore_open/services/image_chunk_transport.dart';
 import 'package:meshcore_open/services/message_retry_service.dart';
 import 'package:meshcore_open/storage/last_radio_store.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
+import 'package:meshcore_open/storage/region_store.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
 import 'package:meshcore_open/widgets/mesh_ui.dart';
 import 'package:meshcore_open/widgets/node_scan_sheet.dart';
@@ -60,9 +62,20 @@ class _FakeRadio extends MeshCoreConnector {
   /// (only when it reads and groups the packets again).
   int channelReads = 0;
   int contactReads = 0;
+  int channelsGetterCalls = 0;
+  int channelRegionCalls = 0;
+  int _readConfigRevision = 0;
+
+  @override
+  int get packetReadConfigRevision => _readConfigRevision;
 
   /// Channels the page watches for changes.
-  List<Channel> channelList = const [];
+  List<Channel> _channelList = const [];
+  List<Channel> get channelList => _channelList;
+  set channelList(List<Channel> value) {
+    _channelList = value;
+    _readConfigRevision++;
+  }
 
   @override
   bool get isConnected => connected;
@@ -79,7 +92,17 @@ class _FakeRadio extends MeshCoreConnector {
         c.close();
       });
   @override
-  List<Channel> get channels => channelList;
+  List<Channel> get channels {
+    channelsGetterCalls++;
+    return _channelList;
+  }
+
+  @override
+  Region getChannelRegion(int channelIndex) {
+    channelRegionCalls++;
+    return super.getChannelRegion(channelIndex);
+  }
+
   @override
   List<Contact> get discoveredContacts => discovered;
   @override
@@ -117,7 +140,14 @@ class _FakeRadio extends MeshCoreConnector {
   List<Contact> saved = [];
 
   /// The radio's default region, which region floods are read against.
-  String? scope;
+  String? _scope;
+  String? get scope => _scope;
+  set scope(String? value) {
+    if (_scope != value) {
+      _scope = value;
+      _readConfigRevision++;
+    }
+  }
 
   /// LoRa settings, for the airtime.
   int? sf;
@@ -130,7 +160,7 @@ class _FakeRadio extends MeshCoreConnector {
   @override
   int? get currentCr => cr;
   @override
-  String? get defaultFloodScopeName => scope;
+  String? get defaultFloodScopeName => _scope;
   @override
   List<Contact> get allContacts => [_ridge];
   @override
@@ -2223,6 +2253,314 @@ void main() {
     expect(find.text('PACKETS'), findsOneWidget);
     expect(find.text('DUPLICATES'), findsNothing);
   });
+
+  testWidgets(
+    'unrelated connector notifications avoid scanning channels or re-decoding',
+    (tester) async {
+      final radio = _FakeRadio()
+        ..channelList = [
+          Channel(index: 0, name: '#public', psk: Uint8List(16)..[0] = 1),
+          Channel(index: 1, name: '#hike', psk: Uint8List(16)..[0] = 2),
+        ];
+      final log = _Log([
+        _entry(41, 1, type: payloadTypeGRPTXT, payload: _channelPayload),
+      ]);
+      await tester.pumpWidget(_app(radio, log));
+      await tester.pump();
+
+      final initialChannelReads = radio.channelReads;
+      final initialContactReads = radio.contactReads;
+      radio.channelsGetterCalls = 0;
+      radio.channelRegionCalls = 0;
+
+      for (var i = 0; i < 10; i++) {
+        radio.notifyListeners();
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+
+      expect(radio.channelsGetterCalls, 0);
+      expect(radio.channelRegionCalls, 0);
+      expect(radio.channelReads, initialChannelReads);
+      expect(radio.contactReads, initialContactReads);
+    },
+  );
+
+  testWidgets(
+    'saved regions added, removed, or restored via RegionStore refresh reads',
+    (tester) async {
+      RegionStore().saveRegions(const []);
+      addTearDown(() => RegionStore().saveRegions(const []));
+
+      final connector = _RealRegionConnector();
+      addTearDown(connector.dispose);
+      final payload = const [0x9C, 1, 2, 3];
+      final code = floodTransportCode(
+        scopeKey: floodScopeKeyForRegion('porto'),
+        payloadType: payloadTypeGRPTXT,
+        payload: Uint8List.fromList(payload),
+      );
+      final log = _Log([
+        _entry(
+          30,
+          1,
+          type: payloadTypeGRPTXT,
+          route: 0,
+          transport: [code[0], code[1], 0, 0],
+          payload: payload,
+        ),
+      ]);
+
+      await tester.pumpWidget(_app(connector, log));
+      await tester.pump();
+      expect(find.text('Unknown region'), findsOneWidget);
+
+      // Adding a region via RegionStore immediately refreshes reads without
+      // needing a connector notification.
+      RegionStore().addRegion('porto');
+      await tester.pump();
+      expect(find.text('porto'), findsOneWidget);
+      expect(find.text('Unknown region'), findsNothing);
+
+      // Removing it invalidates _reads again.
+      await RegionStore().removeRegion('porto');
+      await tester.pump();
+      expect(find.text('Unknown region'), findsOneWidget);
+      expect(find.text('porto'), findsNothing);
+
+      // Restoring regions outside RegionStore (e.g. BackupService) triggers
+      // invalidation via RegionStore.notifyChanged().
+      await PrefsManager.instance.setStringList(RegionStore.key, ['porto']);
+      RegionStore.notifyChanged();
+      await tester.pump();
+      expect(find.text('porto'), findsOneWidget);
+      expect(find.text('Unknown region'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'regions added or removed in RegionManagementScreen refresh reads on return',
+    (tester) async {
+      RegionStore().saveRegions(const []);
+      addTearDown(() => RegionStore().saveRegions(const []));
+
+      final connector = _RealRegionConnector();
+      addTearDown(connector.dispose);
+      final payload = const [0x9C, 1, 2, 3];
+      final code = floodTransportCode(
+        scopeKey: floodScopeKeyForRegion('porto'),
+        payloadType: payloadTypeGRPTXT,
+        payload: Uint8List.fromList(payload),
+      );
+      final log = _Log([
+        _entry(
+          30,
+          1,
+          type: payloadTypeGRPTXT,
+          route: 0,
+          transport: [code[0], code[1], 0, 0],
+          payload: payload,
+        ),
+      ]);
+
+      await tester.pumpWidget(_app(connector, log));
+      await tester.pump();
+      expect(find.text('Unknown region'), findsOneWidget);
+      expect(connector.regionResolveCalls, 1);
+
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => const RegionManagementScreen()),
+      );
+      await tester.pumpAndSettle();
+
+      // Add 'porto' via RegionManagementScreen while PacketsHeardScreen is
+      // hidden (TickerMode disabled).
+      await tester.tap(find.byIcon(Icons.add).first);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'porto');
+      await tester.pump();
+      await tester.tap(find.widgetWithText(TextButton, 'Add'));
+      await tester.pumpAndSettle();
+
+      // Still hidden: no re-decode happened yet.
+      expect(connector.regionResolveCalls, 1);
+
+      // Pop back to PacketsHeardScreen: immediately invalidates _reads and
+      // re-decodes the packet as 'porto'.
+      navigator.pop();
+      await tester.pumpAndSettle();
+      expect(connector.regionResolveCalls, 2);
+      expect(find.text('porto'), findsOneWidget);
+      expect(find.text('Unknown region'), findsNothing);
+
+      // Navigate back to RegionManagementScreen and delete 'porto'.
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => const RegionManagementScreen()),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.delete_outline));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, 'Delete'));
+      await tester.pumpAndSettle();
+
+      // Still hidden while on RegionManagementScreen.
+      expect(connector.regionResolveCalls, 2);
+
+      // Returning refreshes _reads and falls back to Unknown region.
+      navigator.pop();
+      await tester.pumpAndSettle();
+      expect(connector.regionResolveCalls, 3);
+      expect(find.text('Unknown region'), findsOneWidget);
+      expect(find.text('porto'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'real connector channel, region, default region, and scope changes refresh reads',
+    (tester) async {
+      tester.view.physicalSize = const Size(400, 2000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      RegionStore().saveRegions(const []);
+      addTearDown(() => RegionStore().saveRegions(const []));
+
+      final connector = _RealRegionConnector();
+      addTearDown(connector.dispose);
+      const payloadBraga = [0x9C, 1, 2, 1];
+      const payloadCoimbra = [0x9C, 1, 2, 2];
+      const payloadFaro = [0x9C, 1, 2, 3];
+      Uint8List transportFor(String region, List<int> payload) {
+        final code = floodTransportCode(
+          scopeKey: floodScopeKeyForRegion(region),
+          payloadType: payloadTypeGRPTXT,
+          payload: Uint8List.fromList(payload),
+        );
+        return Uint8List.fromList([code[0], code[1], 0, 0]);
+      }
+
+      Uint8List channelInfoFrame(int index, String name, Uint8List psk) {
+        final frame = Uint8List(50);
+        frame[0] = respCodeChannelInfo;
+        frame[1] = index;
+        final nameBytes = name.codeUnits;
+        frame.setRange(2, 2 + nameBytes.length, nameBytes);
+        frame.setRange(34, 50, psk);
+        return frame;
+      }
+
+      Uint8List defaultScopeFrame(String name) {
+        final frame = Uint8List(
+          1 + defaultFloodScopeNameSize + floodScopeKeySize,
+        );
+        frame[0] = respCodeDefaultFloodScope;
+        final nameBytes = name.codeUnits;
+        frame.setRange(1, 1 + nameBytes.length, nameBytes);
+        final key = floodScopeKeyForRegion(name);
+        frame.setRange(
+          1 + defaultFloodScopeNameSize,
+          1 + defaultFloodScopeNameSize + floodScopeKeySize,
+          key,
+        );
+        return frame;
+      }
+
+      final log = _Log([
+        _entry(
+          30,
+          1,
+          type: payloadTypeGRPTXT,
+          route: 0,
+          transport: transportFor('braga', payloadBraga),
+          payload: payloadBraga,
+        ),
+        _entry(
+          30,
+          2,
+          type: payloadTypeGRPTXT,
+          route: 0,
+          transport: transportFor('coimbra', payloadCoimbra),
+          payload: payloadCoimbra,
+        ),
+        _entry(
+          30,
+          3,
+          type: payloadTypeGRPTXT,
+          route: 0,
+          transport: transportFor('faro', payloadFaro),
+          payload: payloadFaro,
+        ),
+      ]);
+
+      await tester.pumpWidget(_app(connector, log));
+      await tester.pump();
+      expect(find.text('Unknown region'), findsNWidgets(3));
+      final initialChannelReads = connector.channelReadCalls;
+      final initialRegionReads = connector.regionResolveCalls;
+
+      // Unrelated notification does not bump revision or re-decode.
+      final rev0 = connector.packetReadConfigRevision;
+      connector.notifyListeners();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(connector.packetReadConfigRevision, rev0);
+      expect(connector.channelReadCalls, initialChannelReads);
+      expect(connector.regionResolveCalls, initialRegionReads);
+
+      // Adding a channel via protocol frame invalidates _reads.
+      final psk = Uint8List(16)..[0] = 7;
+      connector.handleFrameForTest(channelInfoFrame(0, '#alpha', psk));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(connector.packetReadConfigRevision, greaterThan(rev0));
+      expect(connector.channelReadCalls, greaterThan(initialChannelReads));
+
+      // Duplicate identical channel info does not invalidate _reads again.
+      final revAfterAdd = connector.packetReadConfigRevision;
+      final channelReadsAfterAdd = connector.channelReadCalls;
+      connector.handleFrameForTest(channelInfoFrame(0, '#alpha', psk));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(connector.packetReadConfigRevision, revAfterAdd);
+      expect(connector.channelReadCalls, channelReadsAfterAdd);
+
+      // Renaming the channel invalidates _reads.
+      connector.handleFrameForTest(channelInfoFrame(0, '#beta', psk));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(connector.packetReadConfigRevision, greaterThan(revAfterAdd));
+      expect(connector.channelReadCalls, greaterThan(channelReadsAfterAdd));
+
+      // Per-channel region change resolves the 'braga' packet.
+      await connector.setChannelRegion(0, 'braga');
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('braga'), findsOneWidget);
+
+      // App default region change resolves the 'coimbra' packet.
+      await connector.setDefaultRegion('coimbra');
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('coimbra'), findsOneWidget);
+
+      // Radio default flood scope frame resolves the 'faro' packet.
+      connector.handleFrameForTest(defaultScopeFrame('faro'));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('faro'), findsOneWidget);
+      expect(find.text('Unknown region'), findsNothing);
+    },
+  );
+}
+
+class _RealRegionConnector extends MeshCoreConnector {
+  int regionResolveCalls = 0;
+  int channelReadCalls = 0;
+
+  @override
+  String? resolveTransportRegion(RawPacket packet) {
+    regionResolveCalls++;
+    return super.resolveTransportRegion(packet);
+  }
+
+  @override
+  ChannelPacketRead? readChannelPacket(int payloadType, Uint8List payload) {
+    channelReadCalls++;
+    return super.readChannelPacket(payloadType, payload);
+  }
 }
 
 class _Observer extends NavigatorObserver {

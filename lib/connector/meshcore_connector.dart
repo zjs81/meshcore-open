@@ -631,6 +631,7 @@ class MeshCoreConnector extends ChangeNotifier {
   // Null when the radio has none or has not reported it yet.
   String? _defaultFloodScopeName;
   Uint8List? _defaultFloodScopeKey;
+  int _packetReadConfigRevision = 0;
   final Map<String, bool> _contactSmazEnabled = {};
   final Map<String, bool> _contactCyr2LatEnabled = {};
   final Map<String, bool?> _contactUrlImagesEnabled = {};
@@ -984,6 +985,15 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Name of the radio's default flood scope, or null when none is set.
   String? get defaultFloodScopeName => _defaultFloodScopeName;
   Uint8List? get defaultFloodScopeKey => _defaultFloodScopeKey;
+
+  /// Monotonic revision bumped whenever channel definitions (name/PSK),
+  /// per-channel regions, the app default region, or the radio default flood
+  /// scope change.
+  int get packetReadConfigRevision => _packetReadConfigRevision;
+
+  void _bumpPacketReadConfigRevision() {
+    _packetReadConfigRevision++;
+  }
 
   /// Frequency ranges (kHz, inclusive) on which the firmware accepts client
   /// repeat mode. Null until RESP_ALLOWED_REPEAT_FREQ has been received.
@@ -2052,7 +2062,10 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   Future<void> setDefaultRegion(Region region) async {
-    _defaultRegion = region;
+    if (_defaultRegion != region) {
+      _defaultRegion = region;
+      _bumpPacketReadConfigRevision();
+    }
     notifyListeners();
     await _channelRegionStore.saveDefaultRegion(region);
   }
@@ -2086,6 +2099,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
   Future<void> loadCachedChannels() async {
     _cachedChannels = await _channelStore.loadChannels();
+    _bumpPacketReadConfigRevision();
     _recalculateCachedChannelsUnreadTotal();
   }
 
@@ -2514,9 +2528,14 @@ class MeshCoreConnector extends ChangeNotifier {
   Future<void> setChannelRegion(int channelIndex, String region) async {
     // Update in-memory state and notify synchronously so the UI reflects the
     // change immediately; persistence happens in the background.
+    var changed = false;
     for (final slot in _slotsSharingChannel(channelIndex)) {
-      _channelRegions[slot] = region;
+      if (_channelRegions[slot] != region) {
+        _channelRegions[slot] = region;
+        changed = true;
+      }
     }
+    if (changed) _bumpPacketReadConfigRevision();
     notifyListeners();
     final channelId = _channelIdForSlot(channelIndex);
     if (channelId != null) {
@@ -2818,6 +2837,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _channelCyr2LatProfileId.clear();
     _channelRegions.clear();
     _defaultRegion = _channelRegionStore.loadDefaultRegion();
+    _bumpPacketReadConfigRevision();
     for (final slot in _slotChannelIds.keys.toList()) {
       await _loadChannelSlotSettings(slot);
     }
@@ -2833,7 +2853,11 @@ class MeshCoreConnector extends ChangeNotifier {
         .loadCyr2LatEnabled(channelId);
     _channelUrlImagesEnabled[slot] = await _channelSettingsStore
         .loadUrlImagesEnabled(channelId);
-    _channelRegions[slot] = await _channelRegionStore.loadRegion(channelId);
+    final region = await _channelRegionStore.loadRegion(channelId);
+    if (_channelRegions[slot] != region) {
+      _channelRegions[slot] = region;
+      _bumpPacketReadConfigRevision();
+    }
   }
 
   /// After an incoming DM or channel message, wait before TX so we do not
@@ -7365,7 +7389,10 @@ class MeshCoreConnector extends ChangeNotifier {
     _isSyncingChannels = true;
     _hasLoadedChannels = false;
     _previousChannelsCache = List<Channel>.from(_channels);
-    _channels.clear();
+    if (_channels.isNotEmpty) {
+      _channels.clear();
+      _bumpPacketReadConfigRevision();
+    }
     _unconfirmedChannelSlots.clear();
     _channelSyncIncomplete = false;
     _nextChannelIndexToRequest = 0;
@@ -7390,7 +7417,10 @@ class MeshCoreConnector extends ChangeNotifier {
       for (final channel in _channels) channel.index: channel,
     };
     _previousChannelsCache = known.values.toList();
-    _channels.clear();
+    if (_channels.isNotEmpty) {
+      _channels.clear();
+      _bumpPacketReadConfigRevision();
+    }
     _unconfirmedChannelSlots.clear();
     _channelSyncIncomplete = false;
     _nextChannelIndexToRequest = 0;
@@ -7463,6 +7493,7 @@ class MeshCoreConnector extends ChangeNotifier {
         );
         if (!cachedChannel.isEmpty) {
           _channels.add(cachedChannel);
+          _bumpPacketReadConfigRevision();
           debugPrint(
             '[ChannelSync] Restored channel $channelIndex (${cachedChannel.name}) from cache',
           );
@@ -7519,6 +7550,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
     // Cache channels for offline use
     _cachedChannels = List<Channel>.from(_channels);
+    _bumpPacketReadConfigRevision();
     unawaited(_channelStore.saveChannels(_channels));
     _recalculateCachedChannelsUnreadTotal();
 
@@ -7667,7 +7699,9 @@ class MeshCoreConnector extends ChangeNotifier {
     _channelCyr2LatEnabled.remove(slot);
     _channelUrlImagesEnabled.remove(slot);
     _channelCyr2LatProfileId.remove(slot);
-    _channelRegions.remove(slot);
+    if (_channelRegions.remove(slot) != null) {
+      _bumpPacketReadConfigRevision();
+    }
     if (previousId != null && !_slotChannelIds.containsValue(previousId)) {
       _channelMessageStore.forgetArchive(previousId);
     }
@@ -7732,6 +7766,7 @@ class MeshCoreConnector extends ChangeNotifier {
       // A failed initial sync should not leave the UI empty/spinning forever.
       // Restore the pre-sync list so cached channels remain usable.
       _channels.addAll(_previousChannelsCache);
+      _bumpPacketReadConfigRevision();
       _applyChannelOrder();
       _recalculateCachedChannelsUnreadTotal();
     }
@@ -7916,8 +7951,12 @@ class MeshCoreConnector extends ChangeNotifier {
         break;
       case respCodeDefaultFloodScope:
         final scope = parseDefaultFloodScopeFrame(frame);
+        final changed =
+            _defaultFloodScopeName != scope?.name ||
+            !listEquals(_defaultFloodScopeKey, scope?.key);
         _defaultFloodScopeName = scope?.name;
         _defaultFloodScopeKey = scope?.key;
+        if (changed) _bumpPacketReadConfigRevision();
         notifyListeners();
         break;
       case respCodeCliReply:
@@ -8219,9 +8258,12 @@ class MeshCoreConnector extends ChangeNotifier {
     if (_messageStateOwnerKey != null &&
         _messageStateOwnerKey != selfPublicKeyHex) {
       _clearSessionMessageState();
-      _channels.clear();
+      if (_channels.isNotEmpty || _cachedChannels.isNotEmpty) {
+        _channels.clear();
+        _cachedChannels = [];
+        _bumpPacketReadConfigRevision();
+      }
       _previousChannelsCache.clear();
-      _cachedChannels = [];
     }
     _messageStateOwnerKey = selfPublicKeyHex;
     if (_activeTransport != MeshCoreTransportType.tcp) _rememberLastRadio();
@@ -10174,6 +10216,7 @@ class MeshCoreConnector extends ChangeNotifier {
         // Only add non-empty channels
         if (!channel.isEmpty) {
           _channels.add(channel);
+          _bumpPacketReadConfigRevision();
         }
 
         // Move to next channel
@@ -10191,6 +10234,7 @@ class MeshCoreConnector extends ChangeNotifier {
         if (!channel.isEmpty &&
             !_channels.any((c) => c.index == channel.index)) {
           _channels.add(channel);
+          _bumpPacketReadConfigRevision();
         }
         return;
       }
@@ -10203,13 +10247,19 @@ class MeshCoreConnector extends ChangeNotifier {
         (c) => c.index == channel.index,
       );
       if (existingIndex >= 0) {
+        final existing = _channels[existingIndex];
+        final samePsk = listEquals(existing.psk, channel.psk);
         // Preserve unread count from the existing channel if unchanged
-        if (listEquals(_channels[existingIndex].psk, channel.psk)) {
-          channel.unreadCount = _channels[existingIndex].unreadCount;
+        if (samePsk) {
+          channel.unreadCount = existing.unreadCount;
         }
         _channels[existingIndex] = channel;
+        if (!samePsk || existing.name != channel.name) {
+          _bumpPacketReadConfigRevision();
+        }
       } else {
         _channels.add(channel);
+        _bumpPacketReadConfigRevision();
       }
     }
 
@@ -10251,6 +10301,7 @@ class MeshCoreConnector extends ChangeNotifier {
     }
     _channelOrder = ids;
     _applyChannelOrder();
+    _bumpPacketReadConfigRevision();
     notifyListeners();
     await _channelOrderStore.saveChannelOrder(_channelOrder);
   }
@@ -10987,8 +11038,11 @@ class MeshCoreConnector extends ChangeNotifier {
     _radioStartedAt = null;
     _radioClockOffset = null;
     _persistedStateLoadedKey = null;
-    _defaultFloodScopeName = null;
-    _defaultFloodScopeKey = null;
+    if (_defaultFloodScopeName != null || _defaultFloodScopeKey != null) {
+      _defaultFloodScopeName = null;
+      _defaultFloodScopeKey = null;
+      _bumpPacketReadConfigRevision();
+    }
     _stopBatteryPolling();
     _stopGpsLocationPolling();
     _stopRadioStatsPolling();
@@ -11163,8 +11217,11 @@ class MeshCoreConnector extends ChangeNotifier {
     final keyHex = _offlineScopeKeyHex;
     if (keyHex == null) {
       // Nothing to show offline (for example after a review-only session).
-      _channels.clear();
-      _cachedChannels = [];
+      if (_channels.isNotEmpty || _cachedChannels.isNotEmpty) {
+        _channels.clear();
+        _cachedChannels = [];
+        _bumpPacketReadConfigRevision();
+      }
       _contactUnreadCount.clear();
       _recalculateCachedUnreadTotals();
       notifyListeners();
@@ -11190,8 +11247,11 @@ class MeshCoreConnector extends ChangeNotifier {
     // SELF_INFO drops it. _persistedStateLoadedKey stays null so a connect
     // reloads from storage.
     _messageStateOwnerKey = keyHex;
-    _channels.clear();
-    _cachedChannels = [];
+    if (_channels.isNotEmpty || _cachedChannels.isNotEmpty) {
+      _channels.clear();
+      _cachedChannels = [];
+      _bumpPacketReadConfigRevision();
+    }
     _recalculateCachedChannelsUnreadTotal();
     try {
       await loadContactCache();
@@ -11205,6 +11265,7 @@ class MeshCoreConnector extends ChangeNotifier {
       _channels
         ..clear()
         ..addAll(_cachedChannels);
+      _bumpPacketReadConfigRevision();
       _applyChannelOrder();
       _recalculateCachedChannelsUnreadTotal();
       syncAppBadge();

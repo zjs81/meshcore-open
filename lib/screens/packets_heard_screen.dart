@@ -53,6 +53,7 @@ class _PacketsHeardScreenState extends State<PacketsHeardScreen> {
   final Set<BleRawLogRxEntry> _bytesOpen = Set.identity();
   Expando<_Read> _reads = Expando();
   Object? _readsKey;
+  bool _shown = false;
 
   /// Payload type shown alone, or null for every type.
   int? _type;
@@ -78,12 +79,31 @@ class _PacketsHeardScreenState extends State<PacketsHeardScreen> {
   _Data? _pending;
 
   @override
+  void initState() {
+    super.initState();
+    RegionStore.revisionListenable.addListener(_onRegionsChanged);
+  }
+
+  @override
+  void dispose() {
+    RegionStore.revisionListenable.removeListener(_onRegionsChanged);
+    super.dispose();
+  }
+
+  void _onRegionsChanged() {
+    if (_shown && mounted) {
+      setState(() {});
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     // Under another page (TickerMode is off there) the selectors return
     // constants: nothing is read or rebuilt until it shows again.
     final shown = TickerMode.valuesOf(context).enabled;
+    _shown = shown;
     // Rebuild for a new heard packet or a new link, not for every frame.
     final (last, link) = context.select<BleDebugLogService, (Object?, int)>(
       (s) => shown ? (s.rawLogRxEntries.lastOrNull, s.link) : (null, 0),
@@ -93,25 +113,15 @@ class _PacketsHeardScreenState extends State<PacketsHeardScreen> {
           (c) => (c.isConnected, c.supportsNodeDiscover),
         );
     // Channel keys and the regions the app knows (saved, per channel, the
-    // app and radio defaults) change what packets read as.
-    final readsKey = context.select<MeshCoreConnector, int>(
-      (c) => !shown
-          ? 0
-          : Object.hash(
-              Object.hashAll([
-                for (final ch in c.channels)
-                  Object.hash(
-                    ch.name,
-                    Object.hashAll(ch.psk),
-                    c.getChannelRegion(ch.index),
-                  ),
-              ]),
-              Object.hashAll(RegionStore().loadRegions()),
-              c.defaultRegion,
-              c.defaultFloodScopeName,
-              Object.hashAll(c.defaultFloodScopeKey ?? const []),
-            ),
+    // app and radio defaults) change what packets read as. Track lightweight
+    // revision counters so unrelated connector notifications avoid loading
+    // saved regions or hashing every channel's PSK and region.
+    final connectorReadsRevision = context.select<MeshCoreConnector, int>(
+      (c) => shown ? c.packetReadConfigRevision : 0,
     );
+    final readsKey = shown
+        ? (connectorReadsRevision, RegionStore.revision)
+        : null;
     if (shown && readsKey != _readsKey) {
       _readsKey = readsKey;
       _reads = Expando();
