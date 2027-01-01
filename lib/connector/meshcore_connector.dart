@@ -279,11 +279,13 @@ class MeshCoreConnector extends ChangeNotifier {
   final List<ScanResult> _scanResults = [];
   final List<ScanResult> _linuxSystemScanResults = [];
   final List<Contact> _contacts = [];
+  final Map<String, int> _contactIndexByKey = {};
 
   /// The contacts known when a full contact sync cleared [_contacts], kept
   /// until one finishes.
   List<Contact> _contactsBeforeSync = const [];
   final List<Contact> _discoveredContacts = [];
+  final Map<String, int> _discoveredContactIndexByKey = {};
   final List<Channel> _channels = [];
   final Map<String, List<Message>> _conversations = {};
   final Map<int, List<ChannelMessage>> _channelMessages = {};
@@ -319,6 +321,7 @@ class MeshCoreConnector extends ChangeNotifier {
   StreamSubscription<List<int>>? _notifySubscription;
   StreamSubscription<NotificationReply>? _notificationReplySubscription;
   Timer? _notifyListenersTimer;
+  Timer? _contactSyncNotifyTimer;
   Timer? _selfInfoRetryTimer;
   Timer? _reconnectTimer;
   Timer? _batteryPollTimer;
@@ -340,7 +343,11 @@ class MeshCoreConnector extends ChangeNotifier {
   // was superseded mid-handshake cannot record a stale reconnect target.
   int _tcpConnectGeneration = 0;
   bool _notifyListenersDirty = false;
+  bool _contactSyncNotifyDirty = false;
   static const Duration _notifyListenersDebounce = Duration(milliseconds: 50);
+  static const Duration _contactSyncNotifyInterval = Duration(
+    milliseconds: 250,
+  );
 
   final StreamController<Uint8List> _receivedFramesController =
       StreamController<Uint8List>.broadcast();
@@ -750,11 +757,100 @@ class MeshCoreConnector extends ChangeNotifier {
   DateTime? contactAddedAt(String contactPubKeyHex) =>
       _contactAddedAt[contactPubKeyHex];
 
+  void _rebuildContactIndex() {
+    _contactIndexByKey.clear();
+    for (var i = 0; i < _contacts.length; i++) {
+      _contactIndexByKey[_contacts[i].publicKeyHex] = i;
+    }
+  }
+
+  int _indexOfContact(String publicKeyHex) {
+    final index = _contactIndexByKey[publicKeyHex];
+    if (index != null) {
+      if (index >= 0 &&
+          index < _contacts.length &&
+          _contacts[index].publicKeyHex == publicKeyHex) {
+        return index;
+      }
+      _rebuildContactIndex();
+      return _contactIndexByKey[publicKeyHex] ?? -1;
+    }
+    return -1;
+  }
+
+  void _addContactToList(Contact contact) {
+    _contactIndexByKey[contact.publicKeyHex] = _contacts.length;
+    _contacts.add(contact);
+  }
+
+  void _clearContacts() {
+    _contacts.clear();
+    _contactIndexByKey.clear();
+  }
+
+  void _replaceContacts(Iterable<Contact> contacts) {
+    _contacts
+      ..clear()
+      ..addAll(contacts);
+    _rebuildContactIndex();
+  }
+
+  void _removeContactByKey(String publicKeyHex) {
+    final before = _contacts.length;
+    _contacts.removeWhere((c) => c.publicKeyHex == publicKeyHex);
+    if (_contacts.length == before) return;
+    _rebuildContactIndex();
+  }
+
+  void _rebuildDiscoveredContactIndex() {
+    _discoveredContactIndexByKey.clear();
+    for (var i = 0; i < _discoveredContacts.length; i++) {
+      _discoveredContactIndexByKey[_discoveredContacts[i].publicKeyHex] = i;
+    }
+  }
+
+  int _indexOfDiscoveredContact(String publicKeyHex) {
+    final index = _discoveredContactIndexByKey[publicKeyHex];
+    if (index != null) {
+      if (index >= 0 &&
+          index < _discoveredContacts.length &&
+          _discoveredContacts[index].publicKeyHex == publicKeyHex) {
+        return index;
+      }
+      _rebuildDiscoveredContactIndex();
+      return _discoveredContactIndexByKey[publicKeyHex] ?? -1;
+    }
+    return -1;
+  }
+
+  void _addDiscoveredContact(Contact contact) {
+    _discoveredContactIndexByKey[contact.publicKeyHex] =
+        _discoveredContacts.length;
+    _discoveredContacts.add(contact);
+  }
+
+  void _clearDiscoveredContacts() {
+    _discoveredContacts.clear();
+    _discoveredContactIndexByKey.clear();
+  }
+
+  void _replaceDiscoveredContacts(Iterable<Contact> contacts) {
+    _discoveredContacts
+      ..clear()
+      ..addAll(contacts);
+    _rebuildDiscoveredContactIndex();
+  }
+
+  void _removeDiscoveredContactByKey(String publicKeyHex) {
+    final before = _discoveredContacts.length;
+    _discoveredContacts.removeWhere((c) => c.publicKeyHex == publicKeyHex);
+    if (_discoveredContacts.length == before) return;
+    _rebuildDiscoveredContactIndex();
+  }
+
   Contact? getContactByPubKeyHex(String contactPubKeyHex) {
-    return _contacts.cast<Contact?>().firstWhere(
-      (c) => c?.publicKeyHex == contactPubKeyHex,
-      orElse: () => null,
-    );
+    final index = _indexOfContact(contactPubKeyHex);
+    return index >= 0 ? _contacts[index] : null;
   }
 
   List<Contact> get allContacts => List.unmodifiable([
@@ -800,6 +896,7 @@ class MeshCoreConnector extends ChangeNotifier {
     if (_evictDiscoveredContactsEnabled) {
       _trimDiscoveredContactsToLimit(_discoveredContacts);
     }
+    _rebuildDiscoveredContactIndex();
     await _persistDiscoveredContacts();
     notifyListeners();
     return result;
@@ -1104,7 +1201,7 @@ class MeshCoreConnector extends ChangeNotifier {
     double latitude,
     double longitude,
   ) {
-    final index = _contacts.indexWhere((c) => c.publicKeyHex == contactKeyHex);
+    final index = _indexOfContact(contactKeyHex);
     if (index < 0) return;
     final updated = _contacts[index].copyWith(
       latitude: latitude,
@@ -1327,7 +1424,11 @@ class MeshCoreConnector extends ChangeNotifier {
     }
     if (mergedMessages.isNotEmpty) {
       _conversations[contactKeyHex] = mergedMessages.sublist(trimCount);
-      notifyListeners();
+      if (_isLoadingContacts) {
+        _scheduleContactSyncNotify();
+      } else {
+        notifyListeners();
+      }
     }
   }
 
@@ -2173,7 +2274,7 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   void _dropContactFromLists(String contactKeyHex) {
-    _contacts.removeWhere((c) => c.publicKeyHex == contactKeyHex);
+    _removeContactByKey(contactKeyHex);
     _contactsBeforeSync = [
       for (final c in _contactsBeforeSync)
         if (c.publicKeyHex != contactKeyHex) c,
@@ -2767,9 +2868,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _knownContactKeys
       ..clear()
       ..addAll(cached.map((c) => c.publicKeyHex));
-    _contacts
-      ..clear()
-      ..addAll(cached);
+    _replaceContacts(cached);
     _contactAddedAt
       ..clear()
       ..addAll(_contactAddedAtStore.load());
@@ -2789,9 +2888,7 @@ class MeshCoreConnector extends ChangeNotifier {
         _trimDiscoveredContactsToLimit(cached)) {
       unawaited(_discoveryContactStore.saveContacts(cached));
     }
-    _discoveredContacts
-      ..clear()
-      ..addAll(cached);
+    _replaceDiscoveredContacts(cached);
   }
 
   bool get _evictDiscoveredContactsEnabled =>
@@ -2806,6 +2903,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
   Future<void> trimDiscoveredContactsToLimit() async {
     if (!_trimDiscoveredContactsToLimit(_discoveredContacts)) return;
+    _rebuildDiscoveredContactIndex();
     await _persistDiscoveredContacts();
     notifyListeners();
   }
@@ -3235,10 +3333,7 @@ class MeshCoreConnector extends ChangeNotifier {
     // contact's current device path so the route the ACK traveled back
     // through gets a weight boost in the path history.
     if (selection.useFlood && success) {
-      final contact = _contacts.cast<Contact?>().firstWhere(
-        (c) => c?.publicKeyHex == contactPubKeyHex,
-        orElse: () => null,
-      );
+      final contact = getContactByPubKeyHex(contactPubKeyHex);
       // pathLength 0 with no bytes is the direct path: credit it too.
       if (contact != null &&
           contact.pathLength >= 0 &&
@@ -4732,6 +4827,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _contactSyncReceived = 0;
     _contactSyncUsesSinceFilter = false;
     _isLoadingContacts = false;
+    _cancelContactSyncNotify();
     _hasLoadedContacts = false;
     _contactsBeforeSync = const [];
     _isLoadingChannels = false;
@@ -5023,8 +5119,8 @@ class MeshCoreConnector extends ChangeNotifier {
     _deviceDisplayName = null;
     _deviceId = null;
     await _coalescedWrites.flush();
-    _contacts.clear();
-    _discoveredContacts.clear();
+    _clearContacts();
+    _clearDiscoveredContacts();
     _clearSessionMessageState();
     _resetLinkSessionState();
     _selfName = null;
@@ -5052,6 +5148,7 @@ class MeshCoreConnector extends ChangeNotifier {
     }
 
     _setState(MeshCoreConnectionState.disconnected);
+    _flushNotifyListenersNow(force: false);
     _appDebugLogService?.info(
       'Disconnect complete transport=$transportLabel manual=$manual',
       tag: 'Connection',
@@ -5517,10 +5614,8 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   Contact getFromDiscovered(Contact contact) {
-    final tmp = _discoveredContacts.firstWhere(
-      (c) => c.publicKeyHex == contact.publicKeyHex,
-      orElse: () => contact,
-    );
+    final index = _indexOfDiscoveredContact(contact.publicKeyHex);
+    final tmp = index >= 0 ? _discoveredContacts[index] : contact;
     final hasDeviceLocation =
         contact.latitude != null && contact.longitude != null;
     return contact.copyWith(
@@ -5544,6 +5639,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
     _contactSyncRequestedAt = DateTime.now();
     _isLoadingContacts = true;
+    _cancelContactSyncNotify();
     _preserveContactsOnRefresh = preserveExisting;
     _contactSyncTotal = null;
     _contactSyncReceived = 0;
@@ -5552,7 +5648,7 @@ class MeshCoreConnector extends ChangeNotifier {
       _hasLoadedContacts = false;
       _contactsBeforeSync = contactsDuringSync;
       _stashTelemetryFixes();
-      _contacts.clear();
+      _clearContacts();
     }
     _armContactSyncWatchdog();
     notifyListeners();
@@ -5561,7 +5657,7 @@ class MeshCoreConnector extends ChangeNotifier {
       await sendFrame(buildGetContactsFrame(since: since));
     } catch (_) {
       _isLoadingContacts = false;
-      notifyListeners();
+      _flushNotifyListenersNow();
       _continueAfterContactSync();
       rethrow;
     }
@@ -5587,7 +5683,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _isLoadingContacts = false;
     _preserveContactsOnRefresh = false;
     _contactSyncUsesSinceFilter = false;
-    notifyListeners();
+    _flushNotifyListenersNow();
     _continueAfterContactSync();
   }
 
@@ -5849,9 +5945,7 @@ class MeshCoreConnector extends ChangeNotifier {
       if (_activeTransport == MeshCoreTransportType.usb) {
         await Future<void>.delayed(const Duration(milliseconds: 100));
       }
-      final idx = _contacts.indexWhere(
-        (c) => c.publicKeyHex == contact.publicKeyHex,
-      );
+      final idx = _indexOfContact(contact.publicKeyHex);
       if (idx != -1) {
         _contacts[idx] = _contacts[idx].copyWith(
           pathLength: pathLen,
@@ -5870,15 +5964,13 @@ class MeshCoreConnector extends ChangeNotifier {
   /// removed contact (e.g. a repeater screen still open after its old key was
   /// deleted) would re-create it on the radio.
   bool _isKnownContact(Contact contact) =>
-      _contacts.any((c) => c.publicKeyHex == contact.publicKeyHex);
+      _indexOfContact(contact.publicKeyHex) >= 0;
 
   /// The advert timestamp the firmware holds for [contact] (Contact.lastSeen
   /// is parsed from that field); the stored copy is freshest.
   DateTime _deviceLastAdvert(Contact contact) {
-    for (final c in _contacts) {
-      if (c.publicKeyHex == contact.publicKeyHex) return c.lastSeen;
-    }
-    return contact.lastSeen;
+    final index = _indexOfContact(contact.publicKeyHex);
+    return index >= 0 ? _contacts[index].lastSeen : contact.lastSeen;
   }
 
   Future<void> setContactFlags(
@@ -5930,9 +6022,7 @@ class MeshCoreConnector extends ChangeNotifier {
       ),
     );
 
-    final index = _contacts.indexWhere(
-      (c) => c.publicKeyHex == contact.publicKeyHex,
-    );
+    final index = _indexOfContact(contact.publicKeyHex);
     if (index >= 0) {
       _contacts[index] = _contacts[index].copyWith(
         type: latestContact.type,
@@ -5991,9 +6081,7 @@ class MeshCoreConnector extends ChangeNotifier {
     );
 
     // Find contact in list
-    final index = _contacts.indexWhere(
-      (c) => c.publicKeyHex == contact.publicKeyHex,
-    );
+    final index = _indexOfContact(contact.publicKeyHex);
     if (index == -1) {
       appLogger.warn(
         'setPathOverride: Contact not found in list: ${contact.name}',
@@ -6813,6 +6901,7 @@ class MeshCoreConnector extends ChangeNotifier {
       contact,
       contact.rawPacket ?? Uint8List(0),
       noNotify: true,
+      emitChange: false,
     );
     _contactsStorageFull = false;
     _dropContactFromLists(contact.publicKeyHex);
@@ -6820,7 +6909,7 @@ class MeshCoreConnector extends ChangeNotifier {
     if (_contactAddedAt.remove(contact.publicKeyHex) != null) {
       unawaited(_contactAddedAtStore.save(_contactAddedAt));
     }
-    unawaited(updateKnownDiscovered());
+    unawaited(updateKnownDiscovered(notify: false));
     unawaited(_persistContacts());
     _conversations.remove(contact.publicKeyHex);
     _loadedConversationKeys.remove(contact.publicKeyHex);
@@ -6910,7 +6999,7 @@ class MeshCoreConnector extends ChangeNotifier {
     return snapshot.length;
   }
 
-  Future<void> updateKnownDiscovered() async {
+  Future<void> updateKnownDiscovered({bool notify = true}) async {
     if (!isConnected) return;
     for (int i = 0; i < _discoveredContacts.length; i++) {
       _discoveredContacts[i] = _discoveredContacts[i].copyWith(
@@ -6920,14 +7009,12 @@ class MeshCoreConnector extends ChangeNotifier {
       );
     }
     _scheduleDiscoveredContactsPersist();
-    notifyListeners();
+    if (notify) notifyListeners();
   }
 
   Future<void> removeDiscoveredContact(Contact contact) async {
     if (!isConnected) return;
-    _discoveredContacts.removeWhere(
-      (c) => c.publicKeyHex == contact.publicKeyHex,
-    );
+    _removeDiscoveredContactByKey(contact.publicKeyHex);
     _scheduleDiscoveredContactsPersist();
     notifyListeners();
   }
@@ -7045,9 +7132,7 @@ class MeshCoreConnector extends ChangeNotifier {
     );
 
     // Update the discovered contact to mark it as active (imported)
-    final discoveredIndex = _discoveredContacts.indexWhere(
-      (c) => c.publicKeyHex == contact.publicKeyHex,
-    );
+    final discoveredIndex = _indexOfDiscoveredContact(contact.publicKeyHex);
     if (discoveredIndex >= 0) {
       _discoveredContacts[discoveredIndex] =
           _discoveredContacts[discoveredIndex].copyWith(isActive: true);
@@ -7085,9 +7170,7 @@ class MeshCoreConnector extends ChangeNotifier {
       if (_activeTransport == MeshCoreTransportType.usb) {
         await Future<void>.delayed(const Duration(milliseconds: 100));
       }
-      final existingIndex = _contacts.indexWhere(
-        (c) => c.publicKeyHex == contact.publicKeyHex,
-      );
+      final existingIndex = _indexOfContact(contact.publicKeyHex);
       if (existingIndex >= 0) {
         final existing = _contacts[existingIndex];
         // Preserve pathOverride and pathOverrideBytes — only reset device path
@@ -7108,9 +7191,7 @@ class MeshCoreConnector extends ChangeNotifier {
     Uint8List? pathBytes,
     int? pathLength,
   }) {
-    final existingIndex = _contacts.indexWhere(
-      (c) => c.publicKeyHex == publicKeyHex,
-    );
+    final existingIndex = _indexOfContact(publicKeyHex);
     if (existingIndex >= 0) {
       final existing = _contacts[existingIndex];
       _contacts[existingIndex] = existing.copyWith(
@@ -7853,9 +7934,10 @@ class MeshCoreConnector extends ChangeNotifier {
         debugPrint('Got CONTACTS_START');
         if (!_preserveContactsOnRefresh) {
           _stashTelemetryFixes();
-          _contacts.clear();
+          _clearContacts();
         }
         _isLoadingContacts = true;
+        _cancelContactSyncNotify();
         _contactSyncReceived = 0;
         _armContactSyncWatchdog();
         // Firmware v3+ includes total contacts after CONTACTS_START.
@@ -7941,8 +8023,8 @@ class MeshCoreConnector extends ChangeNotifier {
         _preserveContactsOnRefresh = false;
         _telemetryFixesDuringSync.clear();
         _contactSyncUsesSinceFilter = false;
-        unawaited(updateKnownDiscovered());
-        notifyListeners();
+        unawaited(updateKnownDiscovered(notify: false));
+        _flushNotifyListenersNow();
         unawaited(_persistContacts());
         _continueAfterContactSync();
         break;
@@ -8088,10 +8170,7 @@ class MeshCoreConnector extends ChangeNotifier {
     // Frame format: [0]=code, [1-32]=pub_key
     if (frame.length >= 33 && _pathHistoryService != null) {
       final pubKey = Uint8List.fromList(frame.sublist(1, 33));
-      final contact = _contacts.cast<Contact?>().firstWhere(
-        (c) => c != null && listEquals(c.publicKey, pubKey),
-        orElse: () => null,
-      );
+      final contact = getContactByPubKeyHex(pubKeyToHex(pubKey));
 
       if (contact != null) {
         _pathHistoryService!.handlePathUpdated(
@@ -8678,7 +8757,7 @@ class MeshCoreConnector extends ChangeNotifier {
     if (contact == null || listEquals(contact.publicKey, _selfPublicKey)) {
       return;
     }
-    _handleDiscovery(contact, frame);
+    _handleDiscovery(contact, frame, emitChange: false);
     notifyListeners();
   }
 
@@ -8701,7 +8780,7 @@ class MeshCoreConnector extends ChangeNotifier {
       unawaited(_contactAddedAtStore.save(_contactAddedAt));
     }
     _contactsStorageFull = false;
-    unawaited(updateKnownDiscovered());
+    unawaited(updateKnownDiscovered(notify: false));
     unawaited(_persistContacts());
     notifyListeners();
   }
@@ -8717,7 +8796,11 @@ class MeshCoreConnector extends ChangeNotifier {
           'Ignoring contact with self public key: ${contactTmp.name}',
           tag: 'Connector',
         );
-        notifyListeners();
+        if (_isLoadingContacts) {
+          _scheduleContactSyncNotify();
+        } else {
+          notifyListeners();
+        }
         unawaited(
           removeContact(contactTmp).catchError(
             (e) => appLogger.warn(
@@ -8729,7 +8812,13 @@ class MeshCoreConnector extends ChangeNotifier {
         return;
       }
       final contact = getFromDiscovered(contactTmp);
-      _handleDiscovery(contact, frame, noNotify: true, addActive: true);
+      _handleDiscovery(
+        contact,
+        frame,
+        noNotify: true,
+        addActive: true,
+        emitChange: false,
+      );
 
       if (contact.type == advTypeRepeater) {
         final removedCount = _contactUnreadCount[contact.publicKeyHex] ?? 0;
@@ -8742,9 +8831,7 @@ class MeshCoreConnector extends ChangeNotifier {
       }
       // Check if this is a new contact
       final isNewContact = !_knownContactKeys.contains(contact.publicKeyHex);
-      final existingIndex = _contacts.indexWhere(
-        (c) => c.publicKeyHex == contact.publicKeyHex,
-      );
+      final existingIndex = _indexOfContact(contact.publicKeyHex);
 
       if (existingIndex >= 0) {
         final existing = _contacts[existingIndex];
@@ -8769,7 +8856,7 @@ class MeshCoreConnector extends ChangeNotifier {
       } else {
         // A full sync cleared the list; restore a telemetry fix it held.
         final stashed = _telemetryFixesDuringSync.remove(contact.publicKeyHex);
-        _contacts.add(
+        _addContactToList(
           (stashed == null ? null : _withTelemetryFix(stashed, contact)) ??
               contact,
         );
@@ -8789,7 +8876,11 @@ class MeshCoreConnector extends ChangeNotifier {
         );
       }
 
-      notifyListeners();
+      if (_isLoadingContacts) {
+        _scheduleContactSyncNotify();
+      } else {
+        notifyListeners();
+      }
 
       // Show notification for new contact (advertisement)
       if (isNewContact && _appSettingsService != null) {
@@ -8825,9 +8916,7 @@ class MeshCoreConnector extends ChangeNotifier {
     }
     // Check if this is a new contact
     final isNewContact = !_knownContactKeys.contains(contact.publicKeyHex);
-    final existingIndex = _contacts.indexWhere(
-      (c) => c.publicKeyHex == contact.publicKeyHex,
-    );
+    final existingIndex = _indexOfContact(contact.publicKeyHex);
 
     if (existingIndex >= 0) {
       final existing = _contacts[existingIndex];
@@ -8845,7 +8934,7 @@ class MeshCoreConnector extends ChangeNotifier {
         tag: 'Connector',
       );
     } else {
-      _contacts.add(contact);
+      _addContactToList(contact);
       appLogger.info(
         'Added new contact ${contact.name}: pathLen=${contact.pathLength}',
         tag: 'Connector',
@@ -8929,7 +9018,7 @@ class MeshCoreConnector extends ChangeNotifier {
     DateTime timestamp, {
     bool notify = false,
   }) {
-    final index = _contacts.indexWhere((c) => c.publicKeyHex == contactKeyHex);
+    final index = _indexOfContact(contactKeyHex);
     if (index < 0) return;
     if (!_setContactLastMessageAt(index, timestamp)) return;
     unawaited(_persistContacts());
@@ -9054,10 +9143,7 @@ class MeshCoreConnector extends ChangeNotifier {
         return;
       }
 
-      final contact = _contacts.cast<Contact?>().firstWhere(
-        (c) => c?.publicKeyHex == message!.senderKeyHex,
-        orElse: () => null,
-      );
+      final contact = getContactByPubKeyHex(message.senderKeyHex);
       if (contact != null) {
         message = message.copyWith(
           pathLength: contact.pathLength < 0 ? -1 : contact.pathLength,
@@ -10256,10 +10342,7 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   bool _shouldTrackUnreadForContactKey(String contactKeyHex) {
-    final contact = _contacts.cast<Contact?>().firstWhere(
-      (c) => c?.publicKeyHex == contactKeyHex,
-      orElse: () => null,
-    );
+    final contact = getContactByPubKeyHex(contactKeyHex);
     if (contact == null) return true;
     return contact.type != advTypeRepeater;
   }
@@ -11360,6 +11443,43 @@ class MeshCoreConnector extends ChangeNotifier {
     );
   }
 
+  void _scheduleContactSyncNotify() {
+    if (_disposed) return;
+    _contactSyncNotifyDirty = true;
+    _contactSyncNotifyTimer ??= Timer(
+      _contactSyncNotifyInterval,
+      _flushContactSyncNotify,
+    );
+  }
+
+  void _flushContactSyncNotify() {
+    _contactSyncNotifyTimer = null;
+    if (!_contactSyncNotifyDirty || _disposed) {
+      _contactSyncNotifyDirty = false;
+      return;
+    }
+    _contactSyncNotifyDirty = false;
+    notifyListeners();
+  }
+
+  void _cancelContactSyncNotify() {
+    _contactSyncNotifyTimer?.cancel();
+    _contactSyncNotifyTimer = null;
+    _contactSyncNotifyDirty = false;
+  }
+
+  void _flushNotifyListenersNow({bool force = true}) {
+    final hadSyncDirty = _contactSyncNotifyDirty;
+    _cancelContactSyncNotify();
+    if (_disposed) return;
+    if (!force && !_notifyListenersDirty && !hadSyncDirty) return;
+    if (!_notifyListenersDirty) {
+      notifyListeners();
+    }
+    _notifyListenersTimer?.cancel();
+    _flushBatchedNotify();
+  }
+
   void _flushBatchedNotify() {
     _notifyListenersTimer = null;
     if (!_notifyListenersDirty) {
@@ -11396,6 +11516,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _notificationReplySubscription?.cancel();
     _notificationService.releaseReplyPort();
     _notifyListenersTimer?.cancel();
+    _cancelContactSyncNotify();
     unawaited(_coalescedWrites.flush());
     _reconnectTimer?.cancel();
     _batteryPollTimer?.cancel();
@@ -11579,9 +11700,7 @@ class MeshCoreConnector extends ChangeNotifier {
       return;
     }
 
-    final existingIndex = _contacts.indexWhere(
-      (c) => c.publicKeyHex == contactKeyHex,
-    );
+    final existingIndex = _indexOfContact(contactKeyHex);
 
     if (existingIndex >= 0) {
       final existing = _contacts[existingIndex];
@@ -11731,12 +11850,11 @@ class MeshCoreConnector extends ChangeNotifier {
     Uint8List rawPacket, {
     bool noNotify = false,
     bool addActive = false,
+    bool emitChange = true,
   }) {
     appLogger.info('Discovered new contact: ${contact.name}', tag: 'Connector');
 
-    final existingIndex = _discoveredContacts.indexWhere(
-      (c) => c.publicKeyHex == contact.publicKeyHex,
-    );
+    final existingIndex = _indexOfDiscoveredContact(contact.publicKeyHex);
 
     // Update existing contact
     if (existingIndex >= 0) {
@@ -11755,7 +11873,9 @@ class MeshCoreConnector extends ChangeNotifier {
         flags: 0,
         isActive: addActive,
       );
-      notifyListeners();
+      if (emitChange) {
+        notifyListeners();
+      }
       _scheduleDiscoveredContactsPersist();
       return;
     }
@@ -11781,7 +11901,7 @@ class MeshCoreConnector extends ChangeNotifier {
         _evictStalestDiscoveredContact();
       }
     }
-    _discoveredContacts.add(disContact);
+    _addDiscoveredContact(disContact);
 
     _scheduleDiscoveredContactsPersist();
 
@@ -11809,10 +11929,11 @@ class MeshCoreConnector extends ChangeNotifier {
       }
     }
     _discoveredContacts.removeAt(stalestIndex);
+    _rebuildDiscoveredContactIndex();
   }
 
   void removeAllDiscoveredContacts() {
-    _discoveredContacts.clear();
+    _clearDiscoveredContacts();
     _scheduleDiscoveredContactsPersist();
     notifyListeners();
   }
