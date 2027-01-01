@@ -67,12 +67,20 @@ class NodeBannerConfig {
 /// Looks up the banner's TXT record over DNS-over-HTTPS and caches it for
 /// the record's TTL. Any failure means no banner.
 class NodeBannerService {
-  final http.Client _client;
+  final http.Client? _client;
+  final http.Client Function() _clientFactory;
   final DateTime Function() _now;
+  final Duration _timeout;
 
-  NodeBannerService({http.Client? client, DateTime Function()? now})
-    : _client = client ?? http.Client(),
-      _now = now ?? DateTime.now;
+  NodeBannerService({
+    http.Client? client,
+    DateTime Function()? now,
+    @visibleForTesting http.Client Function()? clientFactory,
+    @visibleForTesting Duration timeout = const Duration(seconds: 5),
+  }) : _client = client,
+       _clientFactory = clientFactory ?? http.Client.new,
+       _now = now ?? DateTime.now,
+       _timeout = timeout;
 
   Future<NodeBannerConfig?> load() async {
     try {
@@ -83,14 +91,21 @@ class NodeBannerService {
         return NodeBannerConfig.parse(cached);
       }
 
-      final response = await _client
-          .get(
-            Uri.parse(_dohEndpoint).replace(
-              queryParameters: {'name': nodeBannerRecordName, 'type': 'TXT'},
-            ),
-            headers: const {'accept': 'application/dns-json'},
-          )
-          .timeout(const Duration(seconds: 5));
+      final ownedClient = _client == null ? _clientFactory() : null;
+      final http.Response response;
+      try {
+        final client = _client ?? ownedClient!;
+        response = await client
+            .get(
+              Uri.parse(_dohEndpoint).replace(
+                queryParameters: {'name': nodeBannerRecordName, 'type': 'TXT'},
+              ),
+              headers: const {'accept': 'application/dns-json'},
+            )
+            .timeout(_timeout);
+      } finally {
+        ownedClient?.close();
+      }
       if (response.statusCode != 200) return null;
       final answer = txtFromDohJson(response.body);
       if (answer == null) return null;
