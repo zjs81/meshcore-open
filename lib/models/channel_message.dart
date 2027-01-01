@@ -29,6 +29,11 @@ class Repeat {
 
 class ChannelMessage {
   static const Object _unset = Object();
+  static final RegExp _invalidSenderNamePattern = RegExp(r'[:\[\]]');
+  static final RegExp _replyMentionPattern = RegExp(
+    r'^@\[([^\]]+)\]\s+(.+)$',
+    dotAll: true,
+  );
 
   final Uint8List? senderKey;
   final String senderName;
@@ -275,7 +280,7 @@ class ChannelMessage {
       final colonIndex = text.indexOf(':');
       if (colonIndex > 0 && colonIndex < text.length - 1 && colonIndex < 50) {
         final potentialSender = text.substring(0, colonIndex);
-        if (!RegExp(r'[:\[\]]').hasMatch(potentialSender)) {
+        if (!_invalidSenderNamePattern.hasMatch(potentialSender)) {
           senderName = potentialSender;
           final offset =
               (colonIndex + 1 < text.length && text[colonIndex + 1] == ' ')
@@ -374,8 +379,7 @@ class ChannelMessage {
   }
 
   static ReplyInfo? parseReplyMention(String text) {
-    final regex = RegExp(r'^@\[([^\]]+)\]\s+(.+)$', dotAll: true);
-    final match = regex.firstMatch(text);
+    final match = _replyMentionPattern.firstMatch(text);
     if (match == null) return null;
     return ReplyInfo(
       mentionedNode: match.group(1)!,

@@ -12,13 +12,16 @@ class MarkerPayload {
   });
 }
 
+final RegExp _markerPattern = RegExp(
+  r'm:([\-0-9.]+),([\-0-9.]+)\|([^|]*)\|(.*)',
+);
+
 /// Parse a shared marker text message of the form
 /// `m:<lat>,<lon>|<label>|<flags>` and return a [MarkerPayload].
 MarkerPayload? parseMarkerText(String text) {
+  if (!text.contains('m:')) return null;
   final trimmed = text.trim();
-  final match = RegExp(
-    r'm:([\-0-9.]+),([\-0-9.]+)\|([^|]*)\|(.*)',
-  ).firstMatch(trimmed);
+  final match = _markerPattern.firstMatch(trimmed);
   if (match == null) return null;
   final lat = double.tryParse(match.group(1) ?? '');
   final lon = double.tryParse(match.group(2) ?? '');
