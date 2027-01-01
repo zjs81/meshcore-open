@@ -28,10 +28,18 @@ class MessageStore {
     maxEntries: maxStoredMessages,
   );
 
+  /// Per-[HistoryStore] cache of existing `messages_*` keys used to avoid
+  /// redundant per-contact legacy (`messages_<contactKeyHex>`) and scope-only
+  /// fallback (`messages_<scope>`) probes on empty conversations.
+  static final Expando<_MigrationKeyCache> _migrationCache = Expando();
+
   Future<void> saveMessages(String contactKeyHex, List<Message> messages) {
     if (publicKeyHex.isEmpty) {
       appLogger.warn('Public key hex is not set. Cannot save messages.');
       return Future<void>.value();
+    }
+    if (contactKeyHex.isEmpty) {
+      _migrationCache[HistoryStore.instance] = null;
     }
     final key = '$keyFor$contactKeyHex';
     final scope = publicKeyHex;
@@ -56,8 +64,12 @@ class MessageStore {
   int? archivedCount(String contactKeyHex) =>
       _archive.archivedCount('$keyFor$contactKeyHex');
 
-  void forgetArchive([String? contactKeyHex]) =>
-      _archive.forget(contactKeyHex == null ? null : '$keyFor$contactKeyHex');
+  void forgetArchive([String? contactKeyHex]) {
+    if (contactKeyHex == null) {
+      _migrationCache[HistoryStore.instance] = null;
+    }
+    _archive.forget(contactKeyHex == null ? null : '$keyFor$contactKeyHex');
+  }
 
   static String _storedMergeKey(Map<String, dynamic> json) {
     final messageId = json['messageId'];
@@ -75,7 +87,9 @@ class MessageStore {
     if ((raw == null || raw.isEmpty) && canMigrateLegacyKeys(scope)) {
       final legacy = await store.getString(oldKey);
       if (legacy != null && legacy.isNotEmpty) {
-        if (await store.setString(key, legacy)) await store.remove(oldKey);
+        if (await store.setString(key, legacy) && await store.remove(oldKey)) {
+          _migrationCache[store]?.remove(oldKey);
+        }
       }
       return legacy;
     }
@@ -87,22 +101,42 @@ class MessageStore {
     final scope = publicKeyHex;
     final key = '$keyFor$contactKeyHex';
     var count = await store.entryCount(key);
-    if (count > 0) return (key: key, count: count);
+    if (count > 0 || !canMigrateLegacyKeys(scope)) {
+      return (key: key, count: count);
+    }
+
+    final cache = _migrationCache[store] ??= _MigrationKeyCache();
+    final candidates = cache.keys ?? await cache.load(store);
+    final oldKey = '$_keyPrefix$contactKeyHex';
+    final fallback = '$_keyPrefix$scope';
+    final hasLegacyCandidate = oldKey != key && candidates.contains(oldKey);
+    final hasFallbackCandidate =
+        fallback != key && candidates.contains(fallback);
+    if (!hasLegacyCandidate && !hasFallbackCandidate) {
+      return (key: key, count: 0);
+    }
+
+    // Only inspect raw storage for `key` when a migration candidate actually
+    // exists, so empty conversations without legacy data avoid a duplicate
+    // lookup while still preserving explicit empty arrays (`[]`) at `key`.
     final raw = await store.getString(key);
-    if ((raw == null || raw.isEmpty) && canMigrateLegacyKeys(scope)) {
-      final oldKey = '$_keyPrefix$contactKeyHex';
+    if (hasLegacyCandidate && (raw == null || raw.isEmpty)) {
       final legacy = await store.getString(oldKey);
       if (legacy != null && legacy.isNotEmpty) {
         if (await store.setString(key, legacy)) {
-          await store.remove(oldKey);
+          if (await store.remove(oldKey)) {
+            candidates.remove(oldKey);
+          }
           count = await store.entryCount(key);
+          return (key: key, count: count);
         } else {
           throw StateError('Could not migrate stored message history');
         }
+      } else {
+        candidates.remove(oldKey);
       }
     }
-    if (raw == null && count == 0) {
-      final fallback = '$_keyPrefix$scope';
+    if (hasFallbackCandidate && raw == null && count == 0) {
       final fallbackCount = await store.entryCount(fallback);
       if (fallbackCount > 0) {
         final fallbackJson = await store.getString(fallback);
@@ -110,6 +144,8 @@ class MessageStore {
           throw StateError('Could not migrate fallback message history');
         }
         return (key: key, count: fallbackCount);
+      } else {
+        candidates.remove(fallback);
       }
     }
     return (key: key, count: count);
@@ -123,6 +159,7 @@ class MessageStore {
     if (publicKeyHex.isEmpty) return [];
     try {
       final history = await _storedHistory(contactKeyHex);
+      if (history.count == 0) return [];
       final entries = await HistoryStore.instance.readEntries(
         history.key,
         offset: offset,
@@ -191,7 +228,11 @@ class MessageStore {
 
   Future<void> clearMessages(String contactKeyHex) {
     if (publicKeyHex.isEmpty) return Future<void>.value();
-    return _archive.clear(HistoryStore.instance, '$keyFor$contactKeyHex');
+    final store = HistoryStore.instance;
+    if (contactKeyHex.isEmpty) {
+      _migrationCache[store]?.remove(keyFor);
+    }
+    return _archive.clear(store, '$keyFor$contactKeyHex');
   }
 
   Map<String, dynamic> _messageToJson(Message msg) {
@@ -347,4 +388,35 @@ class MessageStore {
     }
     return MessageStatus.values[value];
   }
+}
+
+class _MigrationKeyCache {
+  Future<Set<String>>? pending;
+  Set<String>? keys;
+
+  Future<Set<String>> load(HistoryStore store) {
+    final resolved = keys;
+    if (resolved != null) return Future<Set<String>>.value(resolved);
+    final inFlight = pending;
+    if (inFlight != null) return inFlight;
+    final future = store.getKeys().then(
+      (allKeys) {
+        final filtered = <String>{
+          for (final key in allKeys)
+            if (key.startsWith(MessageStore._keyPrefix)) key,
+        };
+        keys = filtered;
+        pending = null;
+        return filtered;
+      },
+      onError: (Object error, StackTrace stackTrace) {
+        pending = null;
+        Error.throwWithStackTrace(error, stackTrace);
+      },
+    );
+    pending = future;
+    return future;
+  }
+
+  void remove(String key) => keys?.remove(key);
 }
