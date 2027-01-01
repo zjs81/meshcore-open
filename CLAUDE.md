@@ -51,9 +51,9 @@ For Linux, use `nix develop`; see [Linux with Nix](README.md#linux-with-nix) for
 | Chats home screen (conversation list, search across chats, channel pins) | `lib/chats/` |
 | Settings search (index of every setting, scroll to a row) | `lib/settings_search/` |
 | Screens and reusable UI | `lib/screens/`, `lib/widgets/` |
-| Localization | `lib/l10n/` (19 locales) |
+| Localization | `lib/l10n/` (20 locales, 19 languages) |
 
-`Provider`/`ChangeNotifier` drives UI state. `main.dart` wires `MeshTheme.light()` and `MeshTheme.dark()` and uses the saved theme preference. Its `MultiProvider` exposes `MeshCoreConnector`, `MessageRetryService`, `PathHistoryService`, `AppSettingsService`, `BleDebugLogService`, `AppDebugLogService`, `ChatTextScaleService`, `TranslationService`, `UiViewStateService`, `StorageService` (plain `Provider`), `MapTileCacheService`, `TimeoutPredictionService`, `ImageCodecService`, `ReceivedImageStore`, and `MessageFilterService`; screens read them with `Consumer<T>`, `context.watch<T>()`, or `context.read<T>()`.
+`Provider`/`ChangeNotifier` drives UI state. `main.dart` wires `MeshTheme.light()` and `MeshTheme.dark()` and uses the saved theme preference. Its `MultiProvider` exposes `MeshCoreConnector`, `MessageRetryService`, `PathHistoryService`, `AppSettingsService`, `BleDebugLogService`, `AppDebugLogService`, `ChatTextScaleService`, `TranslationService`, `UiViewStateService`, `StorageService` (plain `Provider`), `MapTileCacheService`, `TimeoutPredictionService`, `ImageCodecService`, `ReceivedImageStore`, `McoimgMessageStore`, `NetworkMapUploadService`, `ChessService`, `ChatBackgroundService`, and `MessageFilterService`; screens read them with `Consumer<T>`, `context.watch<T>()`, or `context.read<T>()`.
 
 Message/channel histories use indexed SQLite rows on native platforms, and route histories and saved telemetry replies use the same database. Web builds use preferences. Startup imports old history preferences once; backup and review-mode cleanup include database histories. See [local history storage](documentation/performance-profiling.md#local-history-storage).
 
