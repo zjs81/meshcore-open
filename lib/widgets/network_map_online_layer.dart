@@ -12,6 +12,8 @@ import '../l10n/l10n.dart';
 import '../models/contact.dart';
 import '../services/network_map/network_map_api_client.dart';
 import '../theme/mesh_theme.dart';
+import 'map_cluster.dart';
+import 'mesh_nav_tile.dart';
 import 'mesh_ui.dart';
 
 enum NetworkMapLoadState { idle, loading, ready, zoomIn, error }
@@ -24,10 +26,11 @@ class NetworkMapOnlineController extends ChangeNotifier {
   static const Duration _debounce = Duration(milliseconds: 600);
 
   final NetworkMapApiClient _client;
-  final LayerHitNotifier<NetworkMapRepeater> hitNotifier = ValueNotifier(null);
-  final LayerHitNotifier<NetworkMapRepeater> dotHitNotifier = ValueNotifier(
+  final LayerHitNotifier<List<NetworkMapRepeater>> hitNotifier = ValueNotifier(
     null,
   );
+  final LayerHitNotifier<List<NetworkMapRepeater>> dotHitNotifier =
+      ValueNotifier(null);
 
   List<NetworkMapRepeater> _repeaters = const [];
   List<NetworkMapLink> _links = const [];
@@ -121,7 +124,7 @@ const int networkMapDenseNodeCount = 30;
 /// Above this many in-view links, each line is one stroke at half width
 const int networkMapDenseLinkCount = 70;
 
-/// Above this many in-view repeaters, each is painted as a plain dot in one
+/// Above this many in-view markers, each is painted as a plain dot in one
 /// layer instead of its own marker widget. A zoomed-out view of a dense mesh
 /// (e.g. Moscow) holds thousands of repeaters; one widget subtree each was
 /// enough to run mid-range phones out of memory and crash the app.
@@ -153,17 +156,37 @@ Polyline _onlineLinkPolyline(NetworkMapLink link, {required bool simple}) {
   );
 }
 
+List<List<NetworkMapRepeater>> _groupByCell(
+  Iterable<NetworkMapRepeater> repeaters,
+) {
+  final cells = <String, List<NetworkMapRepeater>>{};
+  for (final repeater in repeaters) {
+    (cells[repeater.cell.cell] ??= []).add(repeater);
+  }
+  return cells.values.toList();
+}
+
+/// The most active status in [group]; the enum runs from active to stale.
+NetworkMapRepeaterStatus _bestStatus(List<NetworkMapRepeater> group) =>
+    group.map((r) => r.status).reduce((a, b) => a.index <= b.index ? a : b);
+
 /// Map layers for the online network: links, repeater hexagons and a
 /// tappable center marker so small cells stay visible when zoomed out.
 ///
 /// Keys in [localMarkerKeys] are already drawn by the local layer, so only
 /// their hexagon outline is added.
+///
+/// The server places every repeater at the middle of its cell, so repeaters
+/// in one cell share a hexagon and a numbered marker. With [clusterZoom],
+/// nearby cells are grouped too, as on the local map. [onTap] gets everything
+/// the tapped shape stands for.
 List<Widget> buildNetworkMapOnlineLayers({
   required NetworkMapOnlineController controller,
   List<NetworkMapRepeater>? repeaters,
   bool showLinks = true,
   required Set<String> localMarkerKeys,
-  required ValueChanged<NetworkMapRepeater> onTap,
+  required ValueChanged<List<NetworkMapRepeater>> onTap,
+  double? clusterZoom,
 }) {
   final visibleRepeaters = repeaters ?? controller.repeaters;
   final visibleKeys = {for (final repeater in visibleRepeaters) repeater.key};
@@ -178,7 +201,18 @@ List<Widget> buildNetworkMapOnlineLayers({
   ];
   final dropHexagons = visibleRepeaters.length > networkMapDenseNodeCount;
   final simpleLines = links.length > networkMapDenseLinkCount;
-  final useDots = visibleRepeaters.length > networkMapMarkerWidgetLimit;
+  final cells = _groupByCell(visibleRepeaters);
+  final unmarked = visibleRepeaters.where(
+    (r) => !localMarkerKeys.contains(r.key),
+  );
+  final markerGroups = clusterZoom == null
+      ? _groupByCell(unmarked)
+      : groupByMapCell(
+          unmarked,
+          zoom: clusterZoom,
+          point: (r) => r.cell.center,
+        );
+  final useDots = markerGroups.length > networkMapMarkerWidgetLimit;
   return [
     if (showLinks && links.length <= networkMapMaxLinkCount)
       PolylineLayer(
@@ -193,22 +227,22 @@ List<Widget> buildNetworkMapOnlineLayers({
           final hits = controller.hitNotifier.value?.hitValues;
           if (hits != null && hits.isNotEmpty) onTap(hits.first);
         },
-        child: PolygonLayer<NetworkMapRepeater>(
+        child: PolygonLayer<List<NetworkMapRepeater>>(
           hitNotifier: controller.hitNotifier,
           polygons: [
-            for (final repeater in visibleRepeaters)
-              if (repeater.cell.boundary.length >= 3)
-                Polygon<NetworkMapRepeater>(
-                  points: repeater.cell.boundary,
-                  hitValue: repeater,
-                  color: localMarkerKeys.contains(repeater.key)
+            for (final cell in cells)
+              if (cell.first.cell.boundary.length >= 3)
+                Polygon<List<NetworkMapRepeater>>(
+                  points: cell.first.cell.boundary,
+                  hitValue: cell,
+                  color: cell.every((r) => localMarkerKeys.contains(r.key))
                       ? null
                       : networkMapStatusColor(
-                          repeater.status,
+                          _bestStatus(cell),
                         ).withValues(alpha: 0.22),
-                  borderColor: networkMapStatusColor(repeater.status),
+                  borderColor: networkMapStatusColor(_bestStatus(cell)),
                   borderStrokeWidth: 2.5,
-                  pattern: repeater.confirmed
+                  pattern: cell.any((r) => r.confirmed)
                       ? const StrokePattern.solid()
                       : StrokePattern.dashed(segments: const [8, 6]),
                 ),
@@ -221,33 +255,38 @@ List<Widget> buildNetworkMapOnlineLayers({
           final hits = controller.dotHitNotifier.value?.hitValues;
           if (hits != null && hits.isNotEmpty) onTap(hits.first);
         },
-        child: CircleLayer<NetworkMapRepeater>(
+        child: CircleLayer<List<NetworkMapRepeater>>(
           hitNotifier: controller.dotHitNotifier,
           circles: [
-            for (final repeater in visibleRepeaters)
-              if (!localMarkerKeys.contains(repeater.key))
-                CircleMarker<NetworkMapRepeater>(
-                  point: repeater.cell.center,
-                  radius: 7,
-                  color: networkMapStatusColor(repeater.status),
-                  borderColor: MapPalette.markerOutline,
-                  borderStrokeWidth: 1.5,
-                  hitValue: repeater,
-                ),
+            for (final group in markerGroups)
+              CircleMarker<List<NetworkMapRepeater>>(
+                point: group.first.cell.center,
+                radius: group.length > 1 ? 10 : 7,
+                color: networkMapStatusColor(_bestStatus(group)),
+                borderColor: MapPalette.markerOutline,
+                borderStrokeWidth: 1.5,
+                hitValue: group,
+              ),
           ],
         ),
       )
     else
       MarkerLayer(
         markers: [
-          for (final repeater in visibleRepeaters)
-            if (!localMarkerKeys.contains(repeater.key))
+          for (final group in markerGroups)
+            if (group.length > 1)
+              buildMapClusterMarker(
+                points: [for (final r in group) r.cell.center],
+                color: networkMapStatusColor(_bestStatus(group)),
+                onTap: () => onTap(group),
+              )
+            else if (group.single case final repeater)
               Marker(
                 point: repeater.cell.center,
                 width: 34,
                 height: 34,
                 child: GestureDetector(
-                  onTap: () => onTap(repeater),
+                  onTap: () => onTap(group),
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
@@ -298,6 +337,52 @@ NetworkMapReach networkMapReachFor({
     return NetworkMapReach.nearby;
   }
   return NetworkMapReach.far;
+}
+
+/// Lists repeaters that share one cell, so the user can pick the one to open.
+Future<NetworkMapRepeater?> showNetworkMapRepeaterChooser(
+  BuildContext context,
+  List<NetworkMapRepeater> repeaters,
+) {
+  String nameOf(NetworkMapRepeater r) =>
+      r.name ?? context.l10n.networkMap_unnamed;
+  final sorted = [
+    ...repeaters,
+  ]..sort((a, b) => nameOf(a).toLowerCase().compareTo(nameOf(b).toLowerCase()));
+  return showMeshSheet<NetworkMapRepeater>(
+    context,
+    builder: (sheetContext) => SafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            BottomSheetHeader(
+              title: sheetContext.l10n.repeatersHeard_chooserTitle,
+            ),
+            for (final repeater in sorted)
+              MeshNavTile(
+                icon: repeater.type == advTypeRoom
+                    ? Icons.meeting_room
+                    : Icons.router,
+                iconColor: readableAccent(
+                  networkMapStatusColor(repeater.status),
+                  Theme.of(sheetContext).colorScheme.surfaceContainerLow,
+                  minContrast: 3,
+                ),
+                title: nameOf(repeater),
+                subtitle: [
+                  repeater.key.substring(0, 12).toUpperCase(),
+                  if (repeater.lastSeen case final lastSeen?)
+                    networkMapTimeAgo(sheetContext, lastSeen),
+                ].join(' · '),
+                onTap: () => Navigator.pop(sheetContext, repeater),
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 /// Details for a repeater from the online map, with "Add to contacts" and
