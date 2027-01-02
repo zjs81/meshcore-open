@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'lib/connector/**'
+      - 'lib/models/**'
       - 'lib/services/**'
       - 'lib/storage/**'
       - 'test/firmware/**'
