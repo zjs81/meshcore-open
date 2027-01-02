@@ -223,6 +223,7 @@ An emoji picker inline with common reactions. Selected reactions appear below th
 ### How It Works
 - Implemented via `emoji_picker.dart` and `reaction_helper.dart`
 - Reactions are transmitted as a special message type visible to all participants with MeshCore Open
+- In a room, a reaction is matched by the name of the post's author. Posts by people who are not in your contacts can't be reacted to
 
 ---
 

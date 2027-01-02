@@ -1470,8 +1470,9 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                   );
                 },
               ),
-              // Can't react to your own messages
-              if (!message.isOutgoing)
+              // Can't react to your own messages, nor to a room post by someone
+              // we don't know: the reaction has to contain the author's name.
+              if (!message.isOutgoing && contact.type != advTypeRoom)
                 ListTile(
                   enabled: !readOnly,
                   leading: const Icon(Icons.add_reaction_outlined),

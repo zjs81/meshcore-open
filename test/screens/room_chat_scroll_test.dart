@@ -31,6 +31,7 @@ import 'package:meshcore_open/services/ui_view_state_service.dart';
 import 'package:meshcore_open/storage/message_store.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
+import 'package:meshcore_open/widgets/message_bubble_frame.dart';
 import 'package:meshcore_open/widgets/unread_divider.dart';
 
 /// Room chats receive their backlog as a burst of messages right after login.
@@ -189,9 +190,57 @@ void main() {
     expect(window.last.text, 'flood ${MessageStore.maxStoredMessages + 9}');
     await _tearDown(tester);
   });
+
+  testWidgets('a post can be reacted to only if its author is known', (
+    tester,
+  ) async {
+    final (connector, room) = await _openRoom(tester, history: 0);
+    final known = connector.contacts.firstWhere((c) => c.type == advTypeChat);
+    _post(connector, room, known.publicKey.sublist(0, 4), 'from a contact');
+    _post(connector, room, [0xAB, 0xCD, 0xEF, 0x01], 'from a stranger');
+    await _settle(tester);
+
+    for (final (text, offered) in [
+      ('from a contact', findsOneWidget),
+      ('from a stranger', findsNothing),
+    ]) {
+      // The corner, because the text itself takes the long press to select.
+      final bubble = find.ancestor(
+        of: find.text(text, findRichText: true).first,
+        matching: find.byType(MessageBubbleFrame),
+      );
+      await tester.longPressAt(tester.getTopLeft(bubble) + const Offset(8, 8));
+      await _settle(tester);
+      expect(find.byIcon(Icons.reply), findsOneWidget);
+      expect(find.byIcon(Icons.add_reaction_outlined), offered);
+      await tester.tapAt(const Offset(200, 10));
+      await _settle(tester);
+    }
+    await _tearDown(tester);
+  });
 }
 
 var _timestamp = 1700000000;
+
+/// A room post: a signed text message whose first bytes name the author.
+void _post(
+  MeshCoreConnector connector,
+  Contact room,
+  List<int> author,
+  String text,
+) {
+  final writer = BufferWriter()
+    ..writeByte(respCodeContactMsgRecvV3)
+    ..writeBytes(Uint8List(3))
+    ..writeBytes(Uint8List.fromList(room.publicKey.sublist(0, 6)))
+    ..writeByte(0xFF)
+    ..writeByte(txtTypeSigned)
+    ..writeUInt32LE(_timestamp++)
+    ..writeBytes(Uint8List.fromList(author))
+    ..writeString(text)
+    ..writeByte(0);
+  connector.handleFrameForTest(writer.toBytes());
+}
 
 void _receive(MeshCoreConnector connector, Contact room, String text) {
   connector.handleFrameForTest(
