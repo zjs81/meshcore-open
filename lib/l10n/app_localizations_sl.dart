@@ -128,15 +128,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String messageStatus_heardRepeatedCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count-krat',
-      few: '$count-krat',
-      two: '2-krat',
-      one: '1-krat',
-    );
-    return 'Slišano večkrat $_temp0. Bližnji ponovitelji so sporočilo posredovali naprej.';
+    return 'Slišano $count-krat. Bližnji ponovitelji so sporočilo posredovali naprej.';
   }
 
   @override
@@ -1445,14 +1437,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String appSettings_channelMinHopsRetries(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count-krat',
-      few: '$count-krat',
-      one: '1-krat',
-    );
-    return 'Pošlite največ $_temp0';
+    return 'Pošlite največ $count-krat';
   }
 
   @override
@@ -1467,7 +1452,7 @@ class AppLocalizationsSl extends AppLocalizations {
       other: '$count različnih repetitorjev v bližini',
       few: '$count različni repetitori v bližini',
       two: '$count različna repetitora v bližini',
-      one: '1 repetitor v bližini',
+      one: '$count repetitor v bližini',
     );
     return 'Sporočilo štej za poslano, ko ga ponovi $_temp0, tudi če ne slišite, da potuje naprej.';
   }
@@ -2857,7 +2842,9 @@ class AppLocalizationsSl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'skoki',
+      other: 'skokov',
+      few: 'skoki',
+      two: 'skoka',
       one: 'skok',
     );
     return '$count $_temp0';
@@ -6239,7 +6226,7 @@ class AppLocalizationsSl extends AppLocalizations {
       other: 'Najdenih $count vozlišč',
       few: 'Najdena $count vozlišča',
       two: 'Najdeni $count vozlišči',
-      one: 'Najdeno 1 vozlišče',
+      one: 'Najdeno $count vozlišče',
     );
     return '$_temp0';
   }
@@ -6591,8 +6578,8 @@ class AppLocalizationsSl extends AppLocalizations {
       locale: localeName,
       other: '$count skokov',
       few: '$count skoki',
-      two: '2 skoka',
-      one: '1 skok',
+      two: '$count skoka',
+      one: '$count skok',
     );
     return '$_temp0';
   }
@@ -6620,8 +6607,8 @@ class AppLocalizationsSl extends AppLocalizations {
       locale: localeName,
       other: '$count skokov nima lokacije — prikazana pot je delna',
       few: '$count skoki nimajo lokacije — prikazana pot je delna',
-      two: '2 skoka nimata lokacije — prikazana pot je delna',
-      one: '1 skok nima lokacije — prikazana pot je delna',
+      two: '$count skoka nimata lokacije — prikazana pot je delna',
+      one: '$count skok nima lokacije — prikazana pot je delna',
     );
     return '$_temp0';
   }
@@ -6686,7 +6673,7 @@ class AppLocalizationsSl extends AppLocalizations {
       other: 'ponovljen $count-krat',
       few: 'ponovljen $count-krat',
       two: 'ponovljen $count-krat',
-      one: 'ponovljen enkrat',
+      one: 'ponovljen $count-krat',
       zero: 'noben repetitor ni slišal',
     );
     return 'Paket $number: $_temp0';
@@ -6700,7 +6687,7 @@ class AppLocalizationsSl extends AppLocalizations {
       other: 'ponovljen $count-krat',
       few: 'ponovljen $count-krat',
       two: 'ponovljen $count-krat',
-      one: 'ponovljen enkrat',
+      one: 'ponovljen $count-krat',
       zero: 'noben repetitor ni slišal',
     );
     return 'Obnovitveni paket: $_temp0';
@@ -6729,7 +6716,7 @@ class AppLocalizationsSl extends AppLocalizations {
       other: '$count paketov',
       few: '$count paketi',
       two: '$count paketa',
-      one: '1 paket',
+      one: '$count paket',
     );
     return '$_temp0';
   }
@@ -7988,7 +7975,7 @@ class AppLocalizationsSl extends AppLocalizations {
       other: 'Prikazanih $count skritih sporočil · Dotaknite se za skritje',
       few: 'Prikazana $count skrita sporočila · Dotaknite se za skritje',
       two: 'Prikazani $count skriti sporočili · Dotaknite se za skritje',
-      one: 'Prikazano 1 skrito sporočilo · Dotaknite se za skritje',
+      one: 'Prikazano $count skrito sporočilo · Dotaknite se za skritje',
     );
     return '$_temp0';
   }
@@ -10402,6 +10389,8 @@ class AppLocalizationsSl extends AppLocalizations {
       total,
       locale: localeName,
       other: '$countString od $totalString paketov',
+      few: '$countString od $totalString paketov',
+      two: '$countString od $totalString paketov',
       one: '$countString od $totalString paketa',
     );
     return '$_temp0';
@@ -10414,12 +10403,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String repeatersHeard_moreNames(String first, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$first ali še $count',
-    );
-    return '$_temp0';
+    return '$first ali še $count';
   }
 
   @override
@@ -10763,6 +10747,8 @@ class AppLocalizationsSl extends AppLocalizations {
       total,
       locale: localeName,
       other: 'skokov',
+      few: 'skokov',
+      two: 'skokov',
       one: 'skoka',
     );
     return '$done od $total $_temp0';

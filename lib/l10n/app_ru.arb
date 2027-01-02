@@ -2327,7 +2327,7 @@
   },
   "messageStatus_sentChannel": "Отправлено. Каналы не подтверждают доставку, поэтому это означает лишь то, что сообщение отправлено вашим радио.",
   "messageStatus_sentDirect": "Отправлено. Ожидание подтверждения от контакта.",
-  "messageStatus_heardRepeatedCount": "Услышано повторений: {count, plural, =1{1} other{{count}}}. Ближние ретрансляторы передали сообщение дальше.",
+  "messageStatus_heardRepeatedCount": "Услышано повторений: {count}. Ближние ретрансляторы передали сообщение дальше.",
   "@messageStatus_heardRepeatedCount": {
     "placeholders": {
       "count": {
@@ -2381,7 +2381,7 @@
       }
     }
   },
-  "appSettings_channelMinHopsRetries": "Повторять до {count, plural, =1{1 раза} other{{count} раз}}",
+  "appSettings_channelMinHopsRetries": "Повторять до {count, plural, one{{count} раза} few{{count} раз} many{{count} раз} other{{count} раза}}",
   "@appSettings_channelMinHopsRetries": {
     "placeholders": {
       "count": {
@@ -3821,7 +3821,7 @@
   "repeatersHeard_countOfTotal": "{count} из {total}",
   "repeatersHeard_countOfTotalLabel": "{total, plural, one{{count} из {total} пакета} few{{count} из {total} пакетов} many{{count} из {total} пакетов} other{{count} из {total} пакета}}",
   "repeatersHeard_twoNames": "{first} или {second}",
-  "repeatersHeard_moreNames": "{count, plural, other{{first} или ещё {count}}}",
+  "repeatersHeard_moreNames": "{first} или ещё {count}",
   "repeatersHeard_chooserTitle": "Который из них?",
   "repeatersHeard_chooserInfo": "У этих контактов общий ID {id}, поэтому приложение не может определить, какой из них услышало радио",
   "repeatersHeard_identifyTitle": "Опознать ретрансляторы",

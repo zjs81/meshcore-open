@@ -6681,6 +6681,7 @@ class AppLocalizationsCs extends AppLocalizations {
       count,
       locale: localeName,
       other: 'zopakován ${count}krát',
+      few: 'zopakován ${count}krát',
       one: 'zopakován jednou',
       zero: 'žádný opakovač neslyšel',
     );
@@ -6693,6 +6694,7 @@ class AppLocalizationsCs extends AppLocalizations {
       count,
       locale: localeName,
       other: 'zopakován ${count}krát',
+      few: 'zopakován ${count}krát',
       one: 'zopakován jednou',
       zero: 'žádný opakovač neslyšel',
     );

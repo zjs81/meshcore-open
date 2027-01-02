@@ -2857,7 +2857,8 @@ class AppLocalizationsSk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'skoky',
+      other: 'skokov',
+      few: 'skoky',
       one: 'skok',
     );
     return '$count $_temp0';
@@ -6690,6 +6691,7 @@ class AppLocalizationsSk extends AppLocalizations {
       count,
       locale: localeName,
       other: 'zopakovaný $count-krát',
+      few: 'zopakovaný $count-krát',
       one: 'zopakovaný raz',
       zero: 'nezachytil ho žiadny opakovač',
     );
@@ -6702,6 +6704,7 @@ class AppLocalizationsSk extends AppLocalizations {
       count,
       locale: localeName,
       other: 'zopakovaný $count-krát',
+      few: 'zopakovaný $count-krát',
       one: 'zopakovaný raz',
       zero: 'nezachytil ho žiadny opakovač',
     );

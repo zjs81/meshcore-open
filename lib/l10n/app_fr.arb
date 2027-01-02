@@ -121,7 +121,7 @@
   "settings_deleteAllContactsSubtitle": "Retirer tous les contacts enregistrés sur la radio",
   "settings_deleteAllContactsConfirm": "Tous les contacts seront retirés de la radio, l'historique du chat et la télémétrie seront supprimés et cette action est irréversible.",
   "settings_deleteAllContactsProgress": "Suppression de {done} sur {total}",
-  "settings_allContactsDeleted": "{count, plural, one{1 contact supprimé} other{{count} contacts supprimés}}",
+  "settings_allContactsDeleted": "{count, plural, one{{count} contact supprimé} other{{count} contacts supprimés}}",
   "settings_contactsRefreshed": "Contacts actualisés",
   "settings_rebootSent": "Redémarrage envoyé. La radio va se déconnecter.",
   "settings_sendAdvertisement": "S'annoncer",
@@ -2703,7 +2703,7 @@
       }
     }
   },
-  "pathMap_hopCount": "{count, plural, =1{1 saut} other{{count} sauts}}",
+  "pathMap_hopCount": "{count, plural, one{{count} saut} other{{count} sauts}}",
   "@pathMap_hopCount": {
     "placeholders": {
       "count": {
@@ -2721,7 +2721,7 @@
       }
     }
   },
-  "pathMap_partialAnimation": "{count, plural, =1{Un saut n'a pas de localisation — le chemin indiqué est partiel} other{{count} sauts n'ont pas de localisation — le chemin indiqué est partiel}}",
+  "pathMap_partialAnimation": "{count, plural, one{{count} saut n'a pas de localisation — le chemin indiqué est partiel} other{{count} sauts n'ont pas de localisation — le chemin indiqué est partiel}}",
   "@pathMap_partialAnimation": {
     "placeholders": {
       "count": {
@@ -3039,7 +3039,7 @@
   },
   "messageStatus_sentChannel": "Envoyé. Les canaux ne confirment pas la livraison : cela signifie seulement que votre radio l'a envoyé.",
   "messageStatus_sentDirect": "Envoyé. En attente de la confirmation du contact.",
-  "messageStatus_heardRepeatedCount": "Entendu {count, plural, =1{une fois} other{{count} fois}}. Les répéteurs proches l'ont relayé.",
+  "messageStatus_heardRepeatedCount": "Entendu {count} fois. Les répéteurs proches l'ont relayé.",
   "@messageStatus_heardRepeatedCount": {
     "placeholders": {
       "count": {
@@ -3093,7 +3093,7 @@
       }
     }
   },
-  "appSettings_channelMinHopsRetries": "Renvoyer jusqu'à {count, plural, =1{1 fois} other{{count} fois}}",
+  "appSettings_channelMinHopsRetries": "Renvoyer jusqu'à {count} fois",
   "@appSettings_channelMinHopsRetries": {
     "placeholders": {
       "count": {
@@ -3218,7 +3218,7 @@
   "settings_regionRadioDefaultUpdated": "Région par défaut de la radio mise à jour",
   "settings_regionRadioDefaultFailed": "Impossible de mettre à jour la région par défaut de la radio",
   "appSettings_channelMinHopsCountRepeaters": "Compter aussi les différents répéteurs proches",
-  "appSettings_channelMinHopsCountRepeatersSubtitle": "Considérer le message comme envoyé quand {count, plural, =1{1 répéteur proche} other{{count} répéteurs proches différents}} le répètent, même si vous ne l'entendez pas aller plus loin.",
+  "appSettings_channelMinHopsCountRepeatersSubtitle": "Considérer le message comme envoyé quand {count, plural, one{{count} répéteur proche} other{{count} répéteurs proches différents}} le répètent, même si vous ne l'entendez pas aller plus loin.",
   "appSettings_regionOnHopsLine": "Région à côté du nombre de sauts",
   "appSettings_regionOnHopsLineSubtitle": "Afficher la région d'un message de canal sur la même ligne que son nombre de sauts plutôt qu'en dessous.",
   "channels_regionRadioDefaultSuffix": "(défaut de la radio)",
@@ -3666,7 +3666,7 @@
   "messageFilter_ruleMatchExact": "Exacte",
   "messageFilter_ruleDeleted": "Règle supprimée",
   "messageFilter_ruleSaved": "Règle enregistrée",
-  "messageFilter_rulesDeleted": "{count, plural, =1{1 règle supprimée} other{{count} règles supprimées}}",
+  "messageFilter_rulesDeleted": "{count, plural, one{{count} règle supprimée} other{{count} règles supprimées}}",
   "@messageFilter_rulesDeleted": {
     "placeholders": {
       "count": {
@@ -3675,8 +3675,8 @@
     }
   },
   "messageFilter_deleteRulesTitle": "Supprimer les règles ?",
-  "messageFilter_deleteRulesConfirm": "{count, plural, =1{Supprimer 1 règle du filtre de messages ?} other{Supprimer {count} règles du filtre de messages ?}}",
-  "messageFilter_rulesTurnedOn": "{count, plural, =1{1 règle activée} other{{count} règles activées}}",
+  "messageFilter_deleteRulesConfirm": "{count, plural, one{Supprimer {count} règle du filtre de messages ?} other{Supprimer {count} règles du filtre de messages ?}}",
+  "messageFilter_rulesTurnedOn": "{count, plural, one{{count} règle activée} other{{count} règles activées}}",
   "@messageFilter_rulesTurnedOn": {
     "placeholders": {
       "count": {
@@ -3684,7 +3684,7 @@
       }
     }
   },
-  "messageFilter_rulesTurnedOff": "{count, plural, =1{1 règle désactivée} other{{count} règles désactivées}}",
+  "messageFilter_rulesTurnedOff": "{count, plural, one{{count} règle désactivée} other{{count} règles désactivées}}",
   "@messageFilter_rulesTurnedOff": {
     "placeholders": {
       "count": {
@@ -3716,7 +3716,7 @@
   "messageFilter_ghostSingle": "Message masqué · Appuyez pour voir",
   "messageFilter_ghostMany": "{count, plural, one{{count} message masqué · Appuyez pour voir} other{{count} messages masqués · Appuyez pour voir}}",
   "messageFilter_ghostSingleExpanded": "Message masqué affiché · Appuyez pour masquer",
-  "messageFilter_ghostManyExpanded": "{count, plural, =1{1 message masqué affiché · Appuyez pour masquer} other{{count} messages masqués affichés · Appuyez pour masquer}}",
+  "messageFilter_ghostManyExpanded": "{count, plural, one{{count} message masqué affiché · Appuyez pour masquer} other{{count} messages masqués affichés · Appuyez pour masquer}}",
   "messageFilter_reasonTextRule": "Filtré : correspond à « {pattern} »",
   "messageFilter_reasonSenderRule": "Filtré : expéditeur « {pattern} »",
   "messageFilter_reasonRepeatedCharacters": "Filtré : caractères répétés",
@@ -3737,7 +3737,7 @@
   "chatSearch_tooltip": "Rechercher des messages",
   "chatSearch_hint": "Rechercher des messages",
   "chatSearch_close": "Fermer la recherche",
-  "chatSearch_resultCount": "{count, plural, =1{1 résultat} other{{count} résultats}}",
+  "chatSearch_resultCount": "{count, plural, one{{count} résultat} other{{count} résultats}}",
   "@chatSearch_resultCount": {
     "placeholders": {
       "count": {
@@ -3811,7 +3811,7 @@
   "manualTrace_errorTraceTooLong": "Trop de sauts à tracer en une seule requête. Retirez des sauts ou choisissez « Tel que saisi ».",
   "chatSearch_jumpFailed": "Impossible de trouver ce message dans la discussion",
   "chat_clearSelection": "Effacer la sélection",
-  "chat_deleteSelectedConfirm": "{count, plural, one{Supprimer 1 message de cet appareil ?} other{Supprimer {count} messages de cet appareil ?}}",
+  "chat_deleteSelectedConfirm": "{count, plural, one{Supprimer {count} message de cet appareil ?} other{Supprimer {count} messages de cet appareil ?}}",
   "@chat_deleteSelectedConfirm": {
     "placeholders": {
       "count": {
@@ -3820,7 +3820,7 @@
     }
   },
   "chat_deleteSelectedTitle": "Supprimer les messages ?",
-  "chat_messagesDeleted": "{count, plural, one{1 message supprimé} other{{count} messages supprimés}}",
+  "chat_messagesDeleted": "{count, plural, one{{count} message supprimé} other{{count} messages supprimés}}",
   "@chat_messagesDeleted": {
     "placeholders": {
       "count": {
@@ -3839,7 +3839,7 @@
     }
   },
   "contactShare_addAgain": "Ajouter à nouveau",
-  "messageFilter_markedNotSpamCount": "{count, plural, one{1 message marqué comme pas un spam} other{{count} messages marqués comme pas un spam}}",
+  "messageFilter_markedNotSpamCount": "{count, plural, one{{count} message marqué comme pas un spam} other{{count} messages marqués comme pas un spam}}",
   "@messageFilter_markedNotSpamCount": {
     "placeholders": {
       "count": {
@@ -3847,7 +3847,7 @@
       }
     }
   },
-  "messageFilter_markedSpamCount": "{count, plural, one{1 message marqué comme spam} other{{count} messages marqués comme spam}}",
+  "messageFilter_markedSpamCount": "{count, plural, one{{count} message marqué comme spam} other{{count} messages marqués comme spam}}",
   "@messageFilter_markedSpamCount": {
     "placeholders": {
       "count": {
@@ -4090,7 +4090,7 @@
   "imageSend_tryAnother": "Essayer une autre version",
   "imageSend_versionsHint": "Chaque version est reconstruite un peu différemment. Choisissez celle qui ressemble le plus à votre photo.",
   "imageSend_versionLabel": "Version {number}",
-  "imageSend_versionPackets": "{count, plural, =1{1 paquet} other{{count} paquets}}",
+  "imageSend_versionPackets": "{count, plural, one{{count} paquet} other{{count} paquets}}",
   "chatCompression_title": "Compression",
   "chatCompression_label": "Compression : {mode}",
   "chatCompression_off": "Désactivée",
@@ -4642,7 +4642,7 @@
   "repeatersHeard_listTitle": "Répéteurs ({count})",
   "repeatersHeard_sortButton": "Tri : {order}",
   "repeatersHeard_countOfTotal": "{count} sur {total}",
-  "repeatersHeard_countOfTotalLabel": "{total, plural, =1{{count} sur 1 paquet} other{{count} sur {total} paquets}}",
+  "repeatersHeard_countOfTotalLabel": "{total, plural, one{{count} sur {total} paquet} other{{count} sur {total} paquets}}",
   "repeatersHeard_twoNames": "{first} ou {second}",
   "repeatersHeard_moreNames": "{count, plural, other{{first} ou {count} autres}}",
   "repeatersHeard_chooserTitle": "Lequel ?",
@@ -4803,7 +4803,7 @@
   "radioStats_airtimeTotals": "Émission {tx} s, réception {rx} s",
   "radioStats_sectionRepeaters": "Répéteurs vus",
   "packetsHeard_noiseFloor": "niveau de bruit {dbm}dBm",
-  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 paquet} other{{packets} paquets}}",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, one{{packets} paquet} other{{packets} paquets}}",
   "telemetry_repeatedLabel": "{label} {number}",
   "telemetry_requests": "Requêtes",
   "telemetry_intervalValue": "{seconds}s",
@@ -4818,10 +4818,10 @@
   "telemetry_autoNext": "Suivante dans {seconds}s",
   "telemetry_autoWaiting": "En attente…",
   "telemetry_autoNoReply": "Pas de réponse à la dernière requête",
-  "telemetry_autoSummary": "Toutes les {seconds}s, {count, plural, =1{1 requête} other{{count} requêtes}}",
+  "telemetry_autoSummary": "Toutes les {seconds}s, {count, plural, one{{count} requête} other{{count} requêtes}}",
   "telemetry_updated": "Mis à jour {time}",
   "telemetry_history": "Historique",
-  "telemetry_historySubtitle": "{count, plural, =1{1 réponse depuis {time}} other{{count} réponses depuis {time}}}",
+  "telemetry_historySubtitle": "{count, plural, one{{count} réponse depuis {time}} other{{count} réponses depuis {time}}}",
   "telemetry_chartsNeedTwo": "Les graphiques commencent à la deuxième réponse",
   "telemetry_moreRepliesHint": "Les graphiques commencent à la deuxième réponse. Démarrez l'actualisation automatique, ou actualisez, pour en recueillir davantage.",
   "telemetry_noReplyTitle": "Pas de réponse",
@@ -4831,9 +4831,9 @@
   "telemetry_savedSince": "Enregistrées : {count}, depuis {date}",
   "telemetry_clearSaved": "Effacer les réponses enregistrées",
   "telemetry_clearSavedTitle": "Effacer les réponses enregistrées ?",
-  "telemetry_clearSavedBody": "{count, plural, =1{Cela supprime 1 réponse enregistrée de ce nœud.} other{Cela supprime {count} réponses enregistrées de ce nœud.}}",
+  "telemetry_clearSavedBody": "{count, plural, one{Cela supprime {count} réponse enregistrée de ce nœud.} other{Cela supprime {count} réponses enregistrées de ce nœud.}}",
   "telemetry_stopRememberingTitle": "Ne plus mémoriser les réponses ?",
-  "telemetry_stopRememberingBody": "{count, plural, =1{Désactiver cette option supprime 1 réponse enregistrée de ce nœud.} other{Désactiver cette option supprime {count} réponses enregistrées de ce nœud.}}",
+  "telemetry_stopRememberingBody": "{count, plural, one{Désactiver cette option supprime {count} réponse enregistrée de ce nœud.} other{Désactiver cette option supprime {count} réponses enregistrées de ce nœud.}}",
   "telemetry_turnOff": "Désactiver",
   "telemetry_rangeVisit": "Cette session",
   "telemetry_rangeDays": "{count, plural, one{{count} jour} other{{count} jours}}",
@@ -4845,7 +4845,7 @@
   "telemetry_avg": "Moy. {value}",
   "telemetry_max": "Max {value}",
   "telemetry_visitsNote": "Une ligne pointillée marque une nouvelle session.",
-  "telemetry_positions": "{count, plural, =1{1 position} other{{count} positions}}",
+  "telemetry_positions": "{count, plural, one{{count} position} other{{count} positions}}",
   "telemetry_chartDescription": "{label} : {count} réponses, de {min} à {max}, dernière valeur {latest}",
   "backupRestore_telemetryHistory": "Historique de télémétrie"
 }

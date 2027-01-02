@@ -10486,6 +10486,7 @@ class AppLocalizationsPl extends AppLocalizations {
       other: '$first lub $count innych',
       many: '$first lub $count innych',
       few: '$first lub $count inne',
+      one: '$first lub $count inny',
     );
     return '$_temp0';
   }

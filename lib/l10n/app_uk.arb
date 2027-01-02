@@ -2635,7 +2635,7 @@
       }
     }
   },
-  "pathMap_hopCount": "{count, plural, =1{1 перехід} few{{count} переходи} many{{count} переходів} other{{count} переходів}}",
+  "pathMap_hopCount": "{count, plural, one{{count} перехід} few{{count} переходи} many{{count} переходів} other{{count} переходів}}",
   "@pathMap_hopCount": {
     "placeholders": {
       "count": {
@@ -2653,7 +2653,7 @@
       }
     }
   },
-  "pathMap_partialAnimation": "{count, plural, =1{1 перехід не має геопозиції — показаний шлях є частковим} few{{count} переходи не мають геопозиції — показаний шлях є частковим} many{{count} переходів не мають геопозиції — показаний шлях є частковим} other{{count} переходів не мають геопозиції — показаний шлях є частковим}}",
+  "pathMap_partialAnimation": "{count, plural, one{{count} перехід не має геопозиції — показаний шлях є частковим} few{{count} переходи не мають геопозиції — показаний шлях є частковим} many{{count} переходів не мають геопозиції — показаний шлях є частковим} other{{count} переходів не мають геопозиції — показаний шлях є частковим}}",
   "@pathMap_partialAnimation": {
     "placeholders": {
       "count": {
@@ -2996,7 +2996,7 @@
   },
   "messageStatus_sentChannel": "Надіслано. Канали не підтверджують доставку, тож це означає лише те, що повідомлення надіслано вашим радіо.",
   "messageStatus_sentDirect": "Надіслано. Очікування підтвердження від контакту.",
-  "messageStatus_heardRepeatedCount": "Почуто повторів: {count, plural, =1{1} other{{count}}}. Найближчі ретранслятори передали повідомлення далі.",
+  "messageStatus_heardRepeatedCount": "Почуто повторів: {count}. Найближчі ретранслятори передали повідомлення далі.",
   "@messageStatus_heardRepeatedCount": {
     "placeholders": {
       "count": {
@@ -3050,7 +3050,7 @@
       }
     }
   },
-  "appSettings_channelMinHopsRetries": "Повторювати до {count, plural, =1{1 разу} other{{count} разів}}",
+  "appSettings_channelMinHopsRetries": "Повторювати до {count, plural, one{{count} разу} few{{count} разів} many{{count} разів} other{{count} разу}}",
   "@appSettings_channelMinHopsRetries": {
     "placeholders": {
       "count": {
@@ -4490,7 +4490,7 @@
   "repeatersHeard_countOfTotal": "{count} з {total}",
   "repeatersHeard_countOfTotalLabel": "{total, plural, one{{count} з {total} пакета} few{{count} з {total} пакетів} many{{count} з {total} пакетів} other{{count} з {total} пакета}}",
   "repeatersHeard_twoNames": "{first} або {second}",
-  "repeatersHeard_moreNames": "{count, plural, other{{first} або ще {count}}}",
+  "repeatersHeard_moreNames": "{first} або ще {count}",
   "repeatersHeard_chooserTitle": "Який саме?",
   "repeatersHeard_chooserInfo": "Ці контакти мають спільний ID {id}, тому застосунок не може визначити, який із них почуло ваше радіо",
   "repeatersHeard_identifyTitle": "Ідентифікація ретрансляторів",

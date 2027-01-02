@@ -644,7 +644,7 @@
   "chat_floodModeEnabled": "Tryb flood włączony. Przełącz z powrotem ikoną routingu w pasku aplikacji.",
   "chat_fullPath": "Pełna ścieżka",
   "chat_pathDetailsNotAvailable": "Szczegóły ścieżki jeszcze niedostępne. Spróbuj wysłać wiadomość, aby odświeżyć.",
-  "chat_pathSetHops": "Ścieżka ustawiona: {hopCount} {hopCount, plural, =1{hop} other{hops}} - {status}",
+  "chat_pathSetHops": "Ścieżka ustawiona: {hopCount} {hopCount, plural, one{skok} few{skoki} many{skoków} other{skoku}} - {status}",
   "@chat_pathSetHops": {
     "placeholders": {
       "hopCount": {
@@ -4781,7 +4781,7 @@
   "repeatersHeard_countOfTotal": "{count} z {total}",
   "repeatersHeard_countOfTotalLabel": "{total, plural, =1{{count} z 1 pakietu} few{{count} z {total} pakietów} many{{count} z {total} pakietów} other{{count} z {total} pakietów}}",
   "repeatersHeard_twoNames": "{first} lub {second}",
-  "repeatersHeard_moreNames": "{count, plural, few{{first} lub {count} inne} many{{first} lub {count} innych} other{{first} lub {count} innych}}",
+  "repeatersHeard_moreNames": "{count, plural, one{{first} lub {count} inny} few{{first} lub {count} inne} many{{first} lub {count} innych} other{{first} lub {count} innych}}",
   "repeatersHeard_chooserTitle": "Który?",
   "repeatersHeard_chooserInfo": "Te kontakty mają wspólne ID {id}, więc aplikacja nie wie, który z nich usłyszało radio",
   "repeatersHeard_identifyTitle": "Identyfikacja przekaźników",
