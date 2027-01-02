@@ -39,6 +39,7 @@ Prefer to watch? The [video tutorials](video-tutorials.md) cover the basics in 1
 24. [Chess](games.md) - Play and watch chess games on a channel: invites, challenges, time per move, and how moves are sent and checked
 25. [App Name and Icon](app-name-and-icon.md) - Contributor reference: every file per platform that holds the shown app name or the icon, identifiers that stay the same, and how to regenerate icons
 26. [Video Tutorials](video-tutorials.md) - Community video series: getting started, maps, regions and backups, and managing repeaters
+27. [Translations](translations.md) - Fix a text in your language without programming, plural forms, forms of address, and adding a language
 
 ## App Overview
 
