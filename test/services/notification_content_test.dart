@@ -1,0 +1,145 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:meshcore_open/models/app_settings.dart';
+import 'package:meshcore_open/services/notification_reply.dart';
+import 'package:meshcore_open/services/notification_service.dart';
+
+class _NoopNotificationsPlatform extends FlutterLocalNotificationsPlatform {}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  const channel = MethodChannel('dexterous.com/flutter/local_notifications');
+  final service = NotificationService();
+  final shown = <Map<Object?, Object?>>[];
+
+  setUp(() async {
+    service.resetForTest();
+    service.permissionCheckerForTest = () async => true;
+    shown.clear();
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    AndroidFlutterLocalNotificationsPlugin.registerWith();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+          if (call.method == 'show') shown.add(call.arguments as Map);
+          return call.method == 'initialize' ? true : null;
+        });
+    await service.initialize();
+  });
+
+  tearDown(() async {
+    service.setContent(NotificationContent.full);
+    await service.cancelAll();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, null);
+    FlutterLocalNotificationsPlatform.instance = _NoopNotificationsPlatform();
+    debugDefaultTargetPlatformOverride = null;
+    service.resetForTest();
+  });
+
+  Future<Map<Object?, Object?>> show({
+    required bool inChannel,
+    String message = 'the spare key is under the mat',
+  }) async {
+    final before = shown.length;
+    if (inChannel) {
+      await service.showChannelMessageNotification(
+        channelName: 'Family',
+        senderName: 'Alice',
+        message: message,
+        urlImagesEnabled: true,
+        channelIndex: 4,
+      );
+    } else {
+      await service.showMessageNotification(
+        contactName: 'Alice',
+        message: message,
+        urlImagesEnabled: true,
+        contactId: 'ab12cd',
+      );
+    }
+    // Messages are posted once the coalescing window has passed.
+    await Future<void>.delayed(const Duration(milliseconds: 1000));
+    expect(shown, hasLength(before + 1));
+    return shown.last;
+  }
+
+  List<Object?> actionIds(Map<Object?, Object?> notification) {
+    final details = notification['platformSpecifics']! as Map;
+    final actions = details['actions'] as List? ?? const [];
+    return [for (final action in actions) (action as Map)['id']];
+  }
+
+  for (final inChannel in [false, true]) {
+    final chat = inChannel ? 'channel' : 'contact';
+
+    test('$chat: everything by default', () async {
+      final full = await show(inChannel: inChannel);
+      expect(full['title'], inChannel ? 'Family' : 'Alice');
+      expect('$full', contains('spare key'));
+      expect(actionIds(full), contains(notificationReplyActionId));
+    });
+
+    test('$chat: name only', () async {
+      service.setContent(NotificationContent.nameOnly);
+      final named = await show(inChannel: inChannel);
+      expect(named['title'], inChannel ? 'Family' : 'Alice');
+      expect(named['body'], 'Received new message');
+      expect('$named', isNot(contains('spare key')));
+      if (inChannel) expect('$named', isNot(contains('Alice')));
+      expect(actionIds(named), contains(notificationReplyActionId));
+    });
+
+    test('$chat: neither name nor message', () async {
+      service.setContent(NotificationContent.hidden);
+      final hidden = await show(inChannel: inChannel);
+      expect(hidden['title'], 'MeshCore Open');
+      expect(hidden['body'], 'Received new message');
+      for (final secret in ['spare key', 'Alice', 'Family']) {
+        expect('$hidden', isNot(contains(secret)));
+      }
+      expect(actionIds(hidden), [notificationMarkReadActionId]);
+    });
+  }
+
+  test('an earlier message does not come back after switching', () async {
+    await show(inChannel: false);
+    service.setContent(NotificationContent.nameOnly);
+    final next = await show(inChannel: false, message: 'hello');
+    expect('$next', isNot(contains('spare key')));
+  });
+
+  test('your own reply is not repeated either', () async {
+    service.setContent(NotificationContent.nameOnly);
+    await show(inChannel: false);
+    await service.showOwnReply(
+      NotificationReply.parse(
+        actionId: notificationReplyActionId,
+        payload: 'message:ab12cd',
+        input: 'I am on my way',
+      )!,
+      'I am on my way',
+    );
+    expect('${shown.last}', contains('Reply sent'));
+    expect('${shown.last}', isNot(contains('on my way')));
+  });
+
+  test('the choice survives a restart and unknown values', () {
+    final saved = AppSettings(
+      notificationContent: NotificationContent.nameOnly,
+    ).toJson();
+    expect(
+      AppSettings.fromJson(saved).notificationContent,
+      NotificationContent.nameOnly,
+    );
+    expect(
+      AppSettings.fromJson({
+        ...saved,
+        'notification_content': 'from the future',
+      }).notificationContent,
+      NotificationContent.full,
+    );
+  });
+}

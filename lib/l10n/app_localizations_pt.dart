@@ -1562,6 +1562,25 @@ class AppLocalizationsPt extends AppLocalizations {
       'Mostrar notificação quando novos nós forem descobertos';
 
   @override
+  String get appSettings_notificationContent => 'Mostrar nas notificações';
+
+  @override
+  String get appSettings_notificationContentFull => 'Nome e mensagem';
+
+  @override
+  String get appSettings_notificationContentName => 'Somente o nome';
+
+  @override
+  String get appSettings_notificationContentHidden => 'Nem nome nem mensagem';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'Nesse caso, só é possível responder no aplicativo';
+
+  @override
+  String get notification_replySent => 'Resposta enviada';
+
+  @override
   String get appSettings_messaging => 'Mensagens';
 
   @override
@@ -12907,6 +12926,25 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get appSettings_advertisementNotificationsSubtitle =>
       'Mostrar notificação quando são descobertos novos nós';
+
+  @override
+  String get appSettings_notificationContent => 'Mostrar nas notificações';
+
+  @override
+  String get appSettings_notificationContentFull => 'Nome e mensagem';
+
+  @override
+  String get appSettings_notificationContentName => 'Apenas o nome';
+
+  @override
+  String get appSettings_notificationContentHidden => 'Nem nome nem mensagem';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'Nesse caso, só pode responder na aplicação';
+
+  @override
+  String get notification_replySent => 'Resposta enviada';
 
   @override
   String get appSettings_messaging => 'Mensagens';

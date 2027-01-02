@@ -5,6 +5,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart'
 import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
+import '../l10n/app_localizations.dart';
 import '../l10n/l10n.dart';
 import '../models/app_settings.dart';
 import '../services/app_settings_service.dart';
@@ -1901,6 +1902,47 @@ class _NotificationsSettingsSectionState
     return NotificationService().requestPermissions();
   }
 
+  static String _notificationContentLabel(
+    AppLocalizations l10n,
+    NotificationContent content,
+  ) => switch (content) {
+    NotificationContent.full => l10n.appSettings_notificationContentFull,
+    NotificationContent.nameOnly => l10n.appSettings_notificationContentName,
+    NotificationContent.hidden => l10n.appSettings_notificationContentHidden,
+  };
+
+  void _showNotificationContentSheet(AppSettingsService settingsService) {
+    showMeshSheet<void>(
+      context,
+      builder: (sheetContext) {
+        final l10n = sheetContext.l10n;
+        return SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              BottomSheetHeader(title: l10n.appSettings_notificationContent),
+              for (final content in NotificationContent.values)
+                MeshSheetOption(
+                  label: _notificationContentLabel(l10n, content),
+                  subtitle:
+                      content == NotificationContent.hidden &&
+                          PlatformInfo.isAndroid
+                      ? l10n.appSettings_notificationContentHiddenNote
+                      : null,
+                  selected:
+                      content == settingsService.settings.notificationContent,
+                  onTap: () {
+                    settingsService.setNotificationContent(content);
+                    Navigator.pop(sheetContext);
+                  },
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   void _refreshNotificationPermission({bool inInit = false}) {
     final generation = ++_permissionCheckGeneration;
     var completedSynchronously = false;
@@ -2050,6 +2092,16 @@ class _NotificationsSettingsSectionState
               ),
               value: settings.notifyOnNewAdvert,
               onChanged: settingsService.setNotifyOnNewAdvert,
+            ),
+            const Divider(height: 1, indent: 16),
+            MeshNavTile(
+              icon: Icons.visibility_outlined,
+              title: l10n.appSettings_notificationContent,
+              subtitle: _notificationContentLabel(
+                l10n,
+                settings.notificationContent,
+              ),
+              onTap: () => _showNotificationContentSheet(settingsService),
             ),
             if (PlatformInfo.isAndroid) ...[
               const Divider(height: 1, indent: 16),

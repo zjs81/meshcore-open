@@ -1556,6 +1556,26 @@ class AppLocalizationsHu extends AppLocalizations {
       'Értesítés megjelenítése új csomópontok felfedezésekor';
 
   @override
+  String get appSettings_notificationContent =>
+      'Megjelenítés az értesítésekben';
+
+  @override
+  String get appSettings_notificationContentFull => 'Név és üzenet';
+
+  @override
+  String get appSettings_notificationContentName => 'Csak a név';
+
+  @override
+  String get appSettings_notificationContentHidden => 'Sem név, sem üzenet';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'Ilyenkor csak az alkalmazásban lehet válaszolni';
+
+  @override
+  String get notification_replySent => 'Válasz elküldve';
+
+  @override
   String get appSettings_messaging => 'Üzenetküldés';
 
   @override

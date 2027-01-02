@@ -1566,6 +1566,26 @@ class AppLocalizationsDe extends AppLocalizations {
       'Benachrichtigung anzeigen, wenn neue Knoten entdeckt werden';
 
   @override
+  String get appSettings_notificationContent => 'In Mitteilungen anzeigen';
+
+  @override
+  String get appSettings_notificationContentFull => 'Name und Nachricht';
+
+  @override
+  String get appSettings_notificationContentName => 'Nur Name';
+
+  @override
+  String get appSettings_notificationContentHidden =>
+      'Weder Name noch Nachricht';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'Antworten geht dann nur in der App';
+
+  @override
+  String get notification_replySent => 'Antwort gesendet';
+
+  @override
   String get appSettings_messaging => 'Nachrichten';
 
   @override

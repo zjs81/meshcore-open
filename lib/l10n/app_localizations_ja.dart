@@ -1484,6 +1484,24 @@ class AppLocalizationsJa extends AppLocalizations {
       '新しいノードが発見された場合に通知を表示する';
 
   @override
+  String get appSettings_notificationContent => '通知に表示する内容';
+
+  @override
+  String get appSettings_notificationContentFull => '名前とメッセージ';
+
+  @override
+  String get appSettings_notificationContentName => '名前のみ';
+
+  @override
+  String get appSettings_notificationContentHidden => '名前もメッセージも表示しない';
+
+  @override
+  String get appSettings_notificationContentHiddenNote => 'この場合、返信はアプリ内でのみ可能です';
+
+  @override
+  String get notification_replySent => '返信を送信しました';
+
+  @override
   String get appSettings_messaging => 'メッセージング';
 
   @override

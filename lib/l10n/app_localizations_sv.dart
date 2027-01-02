@@ -1540,6 +1540,26 @@ class AppLocalizationsSv extends AppLocalizations {
       'Visa en notifiering när nya noder upptäcks';
 
   @override
+  String get appSettings_notificationContent => 'Visa i notiser';
+
+  @override
+  String get appSettings_notificationContentFull => 'Namn och meddelande';
+
+  @override
+  String get appSettings_notificationContentName => 'Endast namn';
+
+  @override
+  String get appSettings_notificationContentHidden =>
+      'Varken namn eller meddelande';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'Du kan då bara svara i appen';
+
+  @override
+  String get notification_replySent => 'Svar skickat';
+
+  @override
   String get appSettings_messaging => 'Meddelanden';
 
   @override

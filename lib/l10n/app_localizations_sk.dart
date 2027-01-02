@@ -1558,6 +1558,25 @@ class AppLocalizationsSk extends AppLocalizations {
       'Zobraziť upozornenie, keď sa objavia nové uzly.';
 
   @override
+  String get appSettings_notificationContent => 'Zobraziť v upozorneniach';
+
+  @override
+  String get appSettings_notificationContentFull => 'Meno a správu';
+
+  @override
+  String get appSettings_notificationContentName => 'Iba meno';
+
+  @override
+  String get appSettings_notificationContentHidden => 'Ani meno, ani správu';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'Odpovedať sa potom dá iba v aplikácii';
+
+  @override
+  String get notification_replySent => 'Odpoveď odoslaná';
+
+  @override
   String get appSettings_messaging => 'Správy';
 
   @override

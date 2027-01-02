@@ -1537,6 +1537,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Show notification when new nodes are discovered';
 
   @override
+  String get appSettings_notificationContent => 'Show in notifications';
+
+  @override
+  String get appSettings_notificationContentFull => 'Name and message';
+
+  @override
+  String get appSettings_notificationContentName => 'Name only';
+
+  @override
+  String get appSettings_notificationContentHidden =>
+      'Neither name nor message';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'You can then only reply in the app';
+
+  @override
+  String get notification_replySent => 'Reply sent';
+
+  @override
   String get appSettings_messaging => 'Messaging';
 
   @override

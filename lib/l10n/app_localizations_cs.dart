@@ -1559,6 +1559,25 @@ class AppLocalizationsCs extends AppLocalizations {
       'Zobrazit oznámení při objevení nových uzlů';
 
   @override
+  String get appSettings_notificationContent => 'Zobrazit v oznámeních';
+
+  @override
+  String get appSettings_notificationContentFull => 'Jméno a zprávu';
+
+  @override
+  String get appSettings_notificationContentName => 'Jen jméno';
+
+  @override
+  String get appSettings_notificationContentHidden => 'Ani jméno, ani zprávu';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'Odpovědět pak lze jen v aplikaci';
+
+  @override
+  String get notification_replySent => 'Odpověď odeslána';
+
+  @override
   String get appSettings_messaging => 'Zprávy';
 
   @override

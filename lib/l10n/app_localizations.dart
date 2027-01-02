@@ -2803,6 +2803,42 @@ abstract class AppLocalizations {
   /// **'Show notification when new nodes are discovered'**
   String get appSettings_advertisementNotificationsSubtitle;
 
+  /// No description provided for @appSettings_notificationContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Show in notifications'**
+  String get appSettings_notificationContent;
+
+  /// No description provided for @appSettings_notificationContentFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and message'**
+  String get appSettings_notificationContentFull;
+
+  /// No description provided for @appSettings_notificationContentName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name only'**
+  String get appSettings_notificationContentName;
+
+  /// No description provided for @appSettings_notificationContentHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Neither name nor message'**
+  String get appSettings_notificationContentHidden;
+
+  /// No description provided for @appSettings_notificationContentHiddenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can then only reply in the app'**
+  String get appSettings_notificationContentHiddenNote;
+
+  /// No description provided for @notification_replySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply sent'**
+  String get notification_replySent;
+
   /// No description provided for @appSettings_messaging.
   ///
   /// In en, this message translates to:

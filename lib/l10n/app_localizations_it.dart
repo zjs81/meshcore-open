@@ -1564,6 +1564,25 @@ class AppLocalizationsIt extends AppLocalizations {
       'Mostra notifica quando vengono scoperti nuovi nodi';
 
   @override
+  String get appSettings_notificationContent => 'Mostra nelle notifiche';
+
+  @override
+  String get appSettings_notificationContentFull => 'Nome e messaggio';
+
+  @override
+  String get appSettings_notificationContentName => 'Solo il nome';
+
+  @override
+  String get appSettings_notificationContentHidden => 'Né nome né messaggio';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'In tal caso puoi rispondere solo nell’app';
+
+  @override
+  String get notification_replySent => 'Risposta inviata';
+
+  @override
   String get appSettings_messaging => 'Messaggi';
 
   @override

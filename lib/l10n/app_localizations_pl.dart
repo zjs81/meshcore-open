@@ -1574,6 +1574,25 @@ class AppLocalizationsPl extends AppLocalizations {
       'Wyświetl powiadomienie, gdy zostaną wykryte nowe węzły.';
 
   @override
+  String get appSettings_notificationContent => 'Pokazuj w powiadomieniach';
+
+  @override
+  String get appSettings_notificationContentFull => 'Nazwa i wiadomość';
+
+  @override
+  String get appSettings_notificationContentName => 'Tylko nazwa';
+
+  @override
+  String get appSettings_notificationContentHidden => 'Bez nazwy i wiadomości';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'Odpowiedzieć można wtedy tylko w aplikacji';
+
+  @override
+  String get notification_replySent => 'Odpowiedź wysłana';
+
+  @override
   String get appSettings_messaging => 'Wiadomości';
 
   @override

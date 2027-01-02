@@ -1459,6 +1459,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appSettings_advertisementNotificationsSubtitle => '发现新节点时显示通知';
 
   @override
+  String get appSettings_notificationContent => '在通知中显示';
+
+  @override
+  String get appSettings_notificationContentFull => '名称和消息';
+
+  @override
+  String get appSettings_notificationContentName => '仅名称';
+
+  @override
+  String get appSettings_notificationContentHidden => '不显示名称和消息';
+
+  @override
+  String get appSettings_notificationContentHiddenNote => '此时只能在应用内回复';
+
+  @override
+  String get notification_replySent => '回复已发送';
+
+  @override
   String get appSettings_messaging => '消息';
 
   @override

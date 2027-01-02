@@ -1486,6 +1486,25 @@ class AppLocalizationsKo extends AppLocalizations {
       '새 노드가 발견되었을 때 알림 표시';
 
   @override
+  String get appSettings_notificationContent => '알림에 표시할 내용';
+
+  @override
+  String get appSettings_notificationContentFull => '이름과 메시지';
+
+  @override
+  String get appSettings_notificationContentName => '이름만';
+
+  @override
+  String get appSettings_notificationContentHidden => '이름과 메시지 모두 숨김';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      '이 경우 앱에서만 답장할 수 있습니다';
+
+  @override
+  String get notification_replySent => '답장을 보냈습니다';
+
+  @override
   String get appSettings_messaging => '메시징';
 
   @override

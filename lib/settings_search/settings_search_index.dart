@@ -520,6 +520,11 @@ List<SettingsSearchEntry> settingsSearchEntries(BuildContext context) {
         description: l10n.appSettings_advertisementNotificationsSubtitle,
         shownBy: l10n.appSettings_enableNotifications,
       ),
+      notifications(
+        Icons.visibility_outlined,
+        l10n.appSettings_notificationContent,
+        shownBy: l10n.appSettings_enableNotifications,
+      ),
       if (PlatformInfo.isAndroid)
         notifications(
           Icons.battery_saver_outlined,

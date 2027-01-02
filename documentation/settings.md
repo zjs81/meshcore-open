@@ -149,6 +149,7 @@ A dedicated sub-screen for app-level preferences (nothing here is sent to the de
 - **Message notifications**: New direct message alerts
 - **Channel message notifications**: New channel message alerts
 - **Advertisement notifications**: New node discovery alerts
+- **Show in notifications**: Name and message, name only, or neither. See [Notifications](notifications.md#what-a-notification-shows)
 
 Individual channels can be muted from the **Notifications** item in the channel chat menu, the channel list, or the channel notification. Replying from notifications, watches, and Android Auto is described in [Notifications](notifications.md).
 
