@@ -39,8 +39,21 @@ class _RecordingRadio extends ReviewRadio {
   /// Runs once, when a region is set.
   void Function()? onRegionSet;
 
+  /// The app's first request, not answered until [answerAppStart].
+  bool holdAppStart = false;
+  Uint8List? _heldAppStart;
+
+  void answerAppStart() {
+    holdAppStart = false;
+    super.handle(_heldAppStart!);
+  }
+
   @override
   void handle(Uint8List frame) {
+    if (holdAppStart && frame[0] == cmdAppStart) {
+      _heldAppStart = Uint8List.fromList(frame);
+      return;
+    }
     sent.add(Uint8List.fromList(frame));
     super.handle(frame);
     if (frame[0] == cmdSetFloodScope && frame.length > 2) {
@@ -48,6 +61,14 @@ class _RecordingRadio extends ReviewRadio {
       onRegionSet = null;
     }
   }
+
+  List<String> get channelSendOrder => [
+    for (final f in sent)
+      if (f[0] == cmdSetFloodScope)
+        f.length > 2 ? 'region' : 'reset'
+      else if (f[0] == cmdSendChannelTxtMsg)
+        'text',
+  ];
 
   Iterable<Uint8List> withCode(int code) =>
       sent.where((f) => f.isNotEmpty && f[0] == code);
@@ -201,15 +222,39 @@ void main() {
     radio.onRegionSet = () => refresh = connector.refreshDeviceInfo();
     await connector.sendChannelMessage(channel, 'with a region');
     await refresh;
-    final order = [
-      for (final f in radio.sent)
-        if (f[0] == cmdSetFloodScope)
-          f.length > 2 ? 'region' : 'reset'
-        else if (f[0] == cmdSendChannelTxtMsg)
-          'text',
-    ];
-    expect(order, ['region', 'text', 'reset']);
+    expect(radio.channelSendOrder, ['region', 'text', 'reset']);
   });
+
+  test(
+    'a send before the radio has introduced itself keeps its region',
+    () async {
+      final (connector, _) = await _connect(11);
+      final channel = connector.channels.firstWhere((c) => !c.isEmpty);
+      await connector.setChannelRegion(channel.index, 'eu');
+      await connector.disconnect();
+
+      final radio = _RecordingRadio(firmwareVerCode: 11)..holdAppStart = true;
+      connector.reviewRadioFactoryForTest = () => radio;
+      final connecting = connector.connectReview();
+      await _waitFor(
+        () => connector.isConnected && connector.firmwareVerCode == 11,
+      );
+      await connector.setChannelRegion(channel.index, 'eu');
+      connector.handleFrameForTest(
+        ReviewFrames.channelMessage(
+          channelIndex: channel.index,
+          sender: 'Sam',
+          message: 'hi',
+          timestampSecs: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+        ),
+      );
+      radio.onRegionSet = radio.answerAppStart;
+      await connector.sendChannelMessage(channel, 'with a region');
+      await connecting;
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      expect(radio.channelSendOrder, ['region', 'text', 'reset']);
+    },
+  );
 
   group('version gating', () {
     test('ver 10: no default scope query, "no region" sends plain', () async {

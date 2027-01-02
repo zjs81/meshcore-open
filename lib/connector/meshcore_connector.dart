@@ -6754,6 +6754,8 @@ class MeshCoreConnector extends ChangeNotifier {
         await action();
         return;
       }
+      // This send replaces a leftover region and clears its own at the end.
+      _leftoverRegionCleared = true;
       await _sendFrameAndWaitForCommandAck(
         forceUnscoped
             ? buildSetFloodScopeUnscopedFrame()
