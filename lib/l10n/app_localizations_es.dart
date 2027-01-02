@@ -1559,6 +1559,66 @@ class AppLocalizationsEs extends AppLocalizations {
       'Mostrar notificación cuando se descubren nuevos nodos';
 
   @override
+  String get appLock_title => 'Bloqueo de la aplicación';
+
+  @override
+  String get appLock_enable => 'Bloquear MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Pedir huella, rostro o código del dispositivo al abrir la aplicación';
+
+  @override
+  String get appLock_delay => 'Bloquear después de';
+
+  @override
+  String get appLock_immediately => 'Inmediatamente';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutos',
+      one: '$count minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count horas',
+      one: '$count hora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Desbloquear';
+
+  @override
+  String get appLock_reason => 'Desbloquear MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts =>
+      'Demasiados intentos. Inténtelo más tarde.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Configure primero un bloqueo de pantalla en este dispositivo.';
+
+  @override
+  String get appLock_systemAndroid =>
+      'Tu dispositivo puede bloquear aplicaciones por sí mismo. Abrir sus ajustes';
+
+  @override
+  String get appLock_systemIos =>
+      'Mantén pulsado el icono de la aplicación en la pantalla de inicio y elige que se pida Face ID, Touch ID o tu código. Así también se ocultan las previsualizaciones de las notificaciones.';
+
+  @override
   String get appSettings_messaging => 'Mensajería';
 
   @override

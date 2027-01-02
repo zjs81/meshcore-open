@@ -1556,6 +1556,66 @@ class AppLocalizationsHu extends AppLocalizations {
       'Értesítés megjelenítése új csomópontok felfedezésekor';
 
   @override
+  String get appLock_title => 'Alkalmazászár';
+
+  @override
+  String get appLock_enable => 'MeshCore Open zárolása';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Megnyitáskor ujjlenyomat, arc vagy eszközkód kérése';
+
+  @override
+  String get appLock_delay => 'Zárolás ennyi idő után';
+
+  @override
+  String get appLock_immediately => 'Azonnal';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count perc',
+      one: '$count perc',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count óra',
+      one: '$count óra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Feloldás';
+
+  @override
+  String get appLock_reason => 'MeshCore Open feloldása';
+
+  @override
+  String get appLock_tooManyAttempts =>
+      'Túl sok próbálkozás. Próbálja újra később.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Először állítson be képernyőzárat ezen az eszközön.';
+
+  @override
+  String get appLock_systemAndroid =>
+      'Az eszköz maga is tud alkalmazásokat zárolni. Beállításainak megnyitása';
+
+  @override
+  String get appLock_systemIos =>
+      'Tartsd lenyomva az alkalmazás ikonját a Főképernyőn, majd válaszd a Face ID, a Touch ID vagy a jelkód megkövetelését. Ez az értesítések előnézetét is elrejti.';
+
+  @override
   String get appSettings_messaging => 'Üzenetküldés';
 
   @override

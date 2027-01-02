@@ -1540,6 +1540,65 @@ class AppLocalizationsSv extends AppLocalizations {
       'Visa en notifiering när nya noder upptäcks';
 
   @override
+  String get appLock_title => 'Applås';
+
+  @override
+  String get appLock_enable => 'Lås MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Be om fingeravtryck, ansikte eller enhetskod när appen öppnas';
+
+  @override
+  String get appLock_delay => 'Lås efter';
+
+  @override
+  String get appLock_immediately => 'Direkt';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minuter',
+      one: '$count minut',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count timmar',
+      one: '$count timme',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Lås upp';
+
+  @override
+  String get appLock_reason => 'Lås upp MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts => 'För många försök. Försök igen senare.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Ställ först in ett skärmlås på den här enheten.';
+
+  @override
+  String get appLock_systemAndroid =>
+      'Enheten kan låsa appar själv. Öppna dess inställningar';
+
+  @override
+  String get appLock_systemIos =>
+      'Håll appsymbolen på hemskärmen nedtryckt och välj att kräva Face ID, Touch ID eller din kod. Det döljer också förhandsvisningar av notiser.';
+
+  @override
   String get appSettings_messaging => 'Meddelanden';
 
   @override

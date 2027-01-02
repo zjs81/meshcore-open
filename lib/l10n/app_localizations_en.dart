@@ -1537,6 +1537,65 @@ class AppLocalizationsEn extends AppLocalizations {
       'Show notification when new nodes are discovered';
 
   @override
+  String get appLock_title => 'App Lock';
+
+  @override
+  String get appLock_enable => 'Lock MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Ask for fingerprint, face or device code when you open the app';
+
+  @override
+  String get appLock_delay => 'Lock After';
+
+  @override
+  String get appLock_immediately => 'Immediately';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '$count minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '$count hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Unlock';
+
+  @override
+  String get appLock_reason => 'Unlock MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts => 'Too many attempts. Try again later.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Set up a screen lock on this device first.';
+
+  @override
+  String get appLock_systemAndroid =>
+      'Your device can lock apps itself. Open its app lock settings';
+
+  @override
+  String get appLock_systemIos =>
+      'Touch and hold the app icon on the Home Screen, then choose to require Face ID, Touch ID or your passcode. This also hides notification previews.';
+
+  @override
   String get appSettings_messaging => 'Messaging';
 
   @override

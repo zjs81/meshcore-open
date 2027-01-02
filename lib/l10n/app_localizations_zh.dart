@@ -1459,6 +1459,62 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appSettings_advertisementNotificationsSubtitle => '发现新节点时显示通知';
 
   @override
+  String get appLock_title => '应用锁';
+
+  @override
+  String get appLock_enable => '锁定 MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle => '打开应用时要求指纹、面容或设备密码';
+
+  @override
+  String get appLock_delay => '离开多久后锁定';
+
+  @override
+  String get appLock_immediately => '立即';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 分钟',
+      one: '$count 分钟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 小时',
+      one: '$count 小时',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => '解锁';
+
+  @override
+  String get appLock_reason => '解锁 MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts => '尝试次数过多，请稍后再试。';
+
+  @override
+  String get appLock_noScreenLock => '请先在此设备上设置屏幕锁定。';
+
+  @override
+  String get appLock_systemAndroid => '您的设备可以自行锁定应用。打开其设置';
+
+  @override
+  String get appLock_systemIos =>
+      '在主屏幕上按住应用图标，然后选择需要面容 ID、触控 ID 或密码。这也会隐藏通知预览。';
+
+  @override
   String get appSettings_messaging => '消息';
 
   @override

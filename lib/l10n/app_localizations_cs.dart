@@ -1559,6 +1559,70 @@ class AppLocalizationsCs extends AppLocalizations {
       'Zobrazit oznámení při objevení nových uzlů';
 
   @override
+  String get appLock_title => 'Zámek aplikace';
+
+  @override
+  String get appLock_enable => 'Zamykat MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Při otevření vyžadovat otisk prstu, obličej nebo kód zařízení';
+
+  @override
+  String get appLock_delay => 'Zamknout po';
+
+  @override
+  String get appLock_immediately => 'Ihned';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutách',
+      many: '$count minutách',
+      few: '$count minutách',
+      one: '$count minutě',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hodinách',
+      many: '$count hodinách',
+      few: '$count hodinách',
+      one: '$count hodině',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Odemknout';
+
+  @override
+  String get appLock_reason => 'Odemknout MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts =>
+      'Příliš mnoho pokusů. Zkuste to později.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Nejprve na tomto zařízení nastavte zámek obrazovky.';
+
+  @override
+  String get appLock_systemAndroid =>
+      'Zařízení umí zamykat aplikace samo. Otevřít jeho nastavení';
+
+  @override
+  String get appLock_systemIos =>
+      'Podržte ikonu aplikace na ploše a zvolte vyžadování Face ID, Touch ID nebo kódu. Skryjí se tím i náhledy oznámení.';
+
+  @override
   String get appSettings_messaging => 'Zprávy';
 
   @override

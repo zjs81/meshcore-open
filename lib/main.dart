@@ -32,6 +32,7 @@ import 'services/message_filter/message_filter_service.dart';
 import 'services/message_retry_service.dart';
 import 'services/path_history_service.dart';
 import 'services/activity_reattach.dart';
+import 'services/app_lock_service.dart';
 import 'services/app_settings_service.dart';
 import 'services/network_map/network_map_upload_service.dart';
 import 'services/notification_navigator.dart';
@@ -51,6 +52,7 @@ import 'storage/history_store.dart';
 import 'theme/mesh_theme.dart';
 import 'utils/app_logger.dart';
 import 'widgets/android_ime_inset_guard.dart';
+import 'widgets/app_lock_gate.dart';
 import 'widgets/image_send_codec_binding.dart';
 
 void main() async {
@@ -105,6 +107,8 @@ void main() async {
   appSettingsService.startDateWatch();
   // Undo a review-mode session the app was killed in before it could exit.
   await endReviewModeSession(appSettingsService);
+  final appLockService = AppLockService(appSettingsService);
+  await appLockService.initialize();
   final chatBackgroundService = ChatBackgroundService(appSettingsService);
   // Drop pictures left behind by removed backgrounds or abandoned edits.
   unawaited(chatBackgroundService.collectGarbage());
@@ -264,6 +268,7 @@ void main() async {
       chessService: chessService,
       chatBackgroundService: chatBackgroundService,
       messageFilterService: messageFilterService,
+      appLockService: appLockService,
     ),
   );
 }
@@ -445,6 +450,7 @@ class MeshCoreApp extends StatefulWidget {
   final ChessService chessService;
   final ChatBackgroundService chatBackgroundService;
   final MessageFilterService messageFilterService;
+  final AppLockService appLockService;
 
   const MeshCoreApp({
     super.key,
@@ -468,6 +474,7 @@ class MeshCoreApp extends StatefulWidget {
     required this.chessService,
     required this.chatBackgroundService,
     required this.messageFilterService,
+    required this.appLockService,
   });
 
   @override
@@ -582,6 +589,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
         ChangeNotifierProvider.value(value: widget.chessService),
         ChangeNotifierProvider.value(value: widget.chatBackgroundService),
         ChangeNotifierProvider.value(value: widget.messageFilterService),
+        ChangeNotifierProvider.value(value: widget.appLockService),
       ],
       child: Consumer<AppSettingsService>(
         builder: (context, settingsService, child) {
@@ -616,7 +624,10 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
               NotificationService().setLocale(locale);
               return AnnotatedRegion<SystemUiOverlayStyle>(
                 value: _systemUiOverlayStyle(context),
-                child: AndroidImeInsetGuard(child: child),
+                child: AppLockGate(
+                  service: widget.appLockService,
+                  child: AndroidImeInsetGuard(child: child),
+                ),
               );
             },
             home: _home,

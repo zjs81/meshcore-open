@@ -1484,6 +1484,62 @@ class AppLocalizationsJa extends AppLocalizations {
       '新しいノードが発見された場合に通知を表示する';
 
   @override
+  String get appLock_title => 'アプリロック';
+
+  @override
+  String get appLock_enable => 'MeshCore Open をロック';
+
+  @override
+  String get appLock_enableSubtitle => 'アプリを開くときに指紋、顔、または端末のパスコードを求めます';
+
+  @override
+  String get appLock_delay => 'ロックするまでの時間';
+
+  @override
+  String get appLock_immediately => 'すぐに';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count分',
+      one: '1分',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count時間',
+      one: '1時間',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'ロック解除';
+
+  @override
+  String get appLock_reason => 'MeshCore Open のロックを解除';
+
+  @override
+  String get appLock_tooManyAttempts => '試行回数が多すぎます。後でもう一度お試しください。';
+
+  @override
+  String get appLock_noScreenLock => '先にこの端末で画面ロックを設定してください。';
+
+  @override
+  String get appLock_systemAndroid => 'デバイス自体でアプリをロックできます。設定を開く';
+
+  @override
+  String get appLock_systemIos =>
+      'ホーム画面でアプリのアイコンを長押しし、Face ID、Touch ID、またはパスコードを必要とする項目を選びます。通知のプレビューも非表示になります。';
+
+  @override
   String get appSettings_messaging => 'メッセージング';
 
   @override

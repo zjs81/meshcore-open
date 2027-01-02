@@ -1566,6 +1566,66 @@ class AppLocalizationsDe extends AppLocalizations {
       'Benachrichtigung anzeigen, wenn neue Knoten entdeckt werden';
 
   @override
+  String get appLock_title => 'App-Sperre';
+
+  @override
+  String get appLock_enable => 'MeshCore Open sperren';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Beim Öffnen nach Fingerabdruck, Gesicht oder Gerätecode fragen';
+
+  @override
+  String get appLock_delay => 'Sperren nach';
+
+  @override
+  String get appLock_immediately => 'Sofort';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Minuten',
+      one: '$count Minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Stunden',
+      one: '$count Stunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Entsperren';
+
+  @override
+  String get appLock_reason => 'MeshCore Open entsperren';
+
+  @override
+  String get appLock_tooManyAttempts =>
+      'Zu viele Versuche. Versuche es später noch einmal.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Richte zuerst eine Displaysperre auf diesem Gerät ein.';
+
+  @override
+  String get appLock_systemAndroid =>
+      'Dein Gerät kann Apps selbst sperren. Öffne die Einstellungen dafür';
+
+  @override
+  String get appLock_systemIos =>
+      'Halte das App-Symbol auf dem Home-Bildschirm gedrückt und verlange dort Face ID, Touch ID oder deinen Code. Das verbirgt auch die Vorschau von Mitteilungen.';
+
+  @override
   String get appSettings_messaging => 'Nachrichten';
 
   @override

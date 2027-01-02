@@ -132,6 +132,36 @@ void main() {
       },
     );
 
+    test('restoring app settings keeps the app lock on', () async {
+      SharedPreferences.setMockInitialValues({
+        'app_settings': jsonEncode({'theme_mode': 'dark'}),
+      });
+      PrefsManager.reset();
+      await PrefsManager.initialize();
+      addTearDown(PrefsManager.reset);
+      final connector = MeshCoreConnector();
+      addTearDown(connector.dispose);
+      final settings = AppSettingsService();
+      addTearDown(settings.dispose);
+      const items = {BackupItem.appSettings};
+      final backup = await const BackupService().createBackup(
+        items: items,
+        connector: connector,
+        settings: AppSettings(),
+        password: '',
+      );
+      await settings.setAppLockEnabled(true);
+      await const BackupService().restoreBackup(
+        contents: backup,
+        password: '',
+        items: items,
+        connector: connector,
+        appSettingsService: settings,
+      );
+      expect(settings.settings.themeMode, 'dark');
+      expect(settings.settings.appLockEnabled, isTrue);
+    });
+
     test('keeps contact added times out of app settings', () async {
       SharedPreferences.setMockInitialValues({
         'app_settings': jsonEncode({'theme_mode': 'dark'}),

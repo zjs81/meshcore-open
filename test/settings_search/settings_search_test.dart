@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -15,6 +16,7 @@ import 'package:meshcore_open/screens/privacy_settings_screen.dart';
 import 'package:meshcore_open/screens/radio_settings_screen.dart';
 import 'package:meshcore_open/screens/settings_screen.dart';
 import 'package:meshcore_open/services/app_debug_log_service.dart';
+import 'package:meshcore_open/services/app_lock_service.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/services/ble_debug_log_service.dart';
 import 'package:meshcore_open/services/chat_text_scale_service.dart';
@@ -27,6 +29,7 @@ import 'package:meshcore_open/services/storage_service.dart';
 import 'package:meshcore_open/services/translation_service.dart';
 import 'package:meshcore_open/services/ui_view_state_service.dart';
 import 'package:meshcore_open/settings_search/settings_row_finder.dart';
+import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/settings_search/settings_search_index.dart';
 import 'package:meshcore_open/settings_search/settings_search_match.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
@@ -41,6 +44,7 @@ class _Harness {
   final TranslationService translation;
   final NetworkMapUploadService uploads;
   final MessageFilterService filter;
+  late final AppLockService appLock;
   final _storage = StorageService();
 
   _Harness._(
@@ -105,6 +109,19 @@ class _Harness {
       uploads,
       filter,
     );
+    // Phones only, so the test stands in for one.
+    PlatformInfo.debugIsAndroidOverride = true;
+    await tester.runAsync(() async {
+      const channel = MethodChannel('meshcore_open/app_lock');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+            channel,
+            (call) async => call.method == 'isSupported' ? true : null,
+          );
+      harness.appLock = AppLockService(settings);
+      await harness.appLock.initialize();
+    });
+    PlatformInfo.debugIsAndroidOverride = null;
     if (connect) _connected = harness;
     return harness;
   }
@@ -116,6 +133,7 @@ class _Harness {
       ChangeNotifierProvider.value(value: translation),
       ChangeNotifierProvider.value(value: uploads),
       ChangeNotifierProvider.value(value: filter),
+      ChangeNotifierProvider.value(value: appLock),
       ChangeNotifierProvider(create: (_) => ChatTextScaleService()),
       ChangeNotifierProvider(create: (_) => PathHistoryService(_storage)),
       ChangeNotifierProvider(create: (_) => BleDebugLogService()),
@@ -152,6 +170,7 @@ class _Harness {
   /// Turns on every switch that reveals more rows.
   Future<void> revealAll(WidgetTester tester) => tester.runAsync(() async {
     await settings.setNotificationsEnabled(true);
+    await settings.setAppLockEnabled(true);
     await settings.setChannelMinHopsEnabled(true);
     await settings.setImageMessagesEnabled(true);
     await settings.setTranslationEnabled(true);

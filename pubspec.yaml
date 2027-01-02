@@ -77,6 +77,7 @@ dependencies:
   flutter_linkify: ^6.0.0 # Auto-detect and linkify URLs in text
   gpx: ^2.3.0
   path_provider: ^2.1.5
+  local_auth: ^3.0.4      # Fingerprint, face or device code for the app lock (BSD-3)
   file_selector: ^1.0.3   # desktop save dialog for GPX export
   share_plus: ^13.3.1
   build_pipe: ^0.3.1

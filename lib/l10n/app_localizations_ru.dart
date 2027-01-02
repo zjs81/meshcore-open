@@ -1567,6 +1567,70 @@ class AppLocalizationsRu extends AppLocalizations {
       'Показывать уведомление при обнаружении новых нод';
 
   @override
+  String get appLock_title => 'Блокировка приложения';
+
+  @override
+  String get appLock_enable => 'Блокировать MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Запрашивать отпечаток, лицо или код устройства при открытии';
+
+  @override
+  String get appLock_delay => 'Блокировать через';
+
+  @override
+  String get appLock_immediately => 'Сразу';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count минуты',
+      many: '$count минут',
+      few: '$count минуты',
+      one: '$count минуту',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count часа',
+      many: '$count часов',
+      few: '$count часа',
+      one: '$count час',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Разблокировать';
+
+  @override
+  String get appLock_reason => 'Разблокировать MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts =>
+      'Слишком много попыток. Попробуйте позже.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Сначала настройте блокировку экрана на этом устройстве.';
+
+  @override
+  String get appLock_systemAndroid =>
+      'Устройство может само блокировать приложения. Открыть его настройки';
+
+  @override
+  String get appLock_systemIos =>
+      'Удерживайте значок приложения на экране «Домой» и выберите запрос Face ID, Touch ID или код-пароля. Это также скрывает предпросмотр уведомлений.';
+
+  @override
   String get appSettings_messaging => 'Обмен сообщениями';
 
   @override

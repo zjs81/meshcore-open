@@ -1560,6 +1560,69 @@ class AppLocalizationsUk extends AppLocalizations {
       'Показувати сповіщення при виявленні нових вузлів';
 
   @override
+  String get appLock_title => 'Блокування застосунку';
+
+  @override
+  String get appLock_enable => 'Блокувати MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Запитувати відбиток, обличчя або код пристрою під час відкриття';
+
+  @override
+  String get appLock_delay => 'Блокувати через';
+
+  @override
+  String get appLock_immediately => 'Одразу';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count хвилини',
+      many: '$count хвилин',
+      few: '$count хвилини',
+      one: '$count хвилину',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count години',
+      many: '$count годин',
+      few: '$count години',
+      one: '$count годину',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Розблокувати';
+
+  @override
+  String get appLock_reason => 'Розблокувати MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts => 'Забагато спроб. Спробуйте пізніше.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Спочатку налаштуйте блокування екрана на цьому пристрої.';
+
+  @override
+  String get appLock_systemAndroid =>
+      'Ваш пристрій може сам блокувати застосунки. Відкрити його налаштування';
+
+  @override
+  String get appLock_systemIos =>
+      'Утримуйте іконку застосунку на головному екрані та виберіть вимогу Face ID, Touch ID або коду допуску. Це також приховує перегляд сповіщень.';
+
+  @override
   String get appSettings_messaging => 'Обмін повідомленнями';
 
   @override

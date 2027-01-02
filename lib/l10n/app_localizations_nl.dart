@@ -1558,6 +1558,66 @@ class AppLocalizationsNl extends AppLocalizations {
       'Toon notificatie wanneer nieuwe nodes worden ontdekt';
 
   @override
+  String get appLock_title => 'App-vergrendeling';
+
+  @override
+  String get appLock_enable => 'MeshCore Open vergrendelen';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Vraag bij het openen om vingerafdruk, gezicht of apparaatcode';
+
+  @override
+  String get appLock_delay => 'Vergrendelen na';
+
+  @override
+  String get appLock_immediately => 'Meteen';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minuten',
+      one: '$count minuut',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count uur',
+      one: '$count uur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Ontgrendelen';
+
+  @override
+  String get appLock_reason => 'MeshCore Open ontgrendelen';
+
+  @override
+  String get appLock_tooManyAttempts =>
+      'Te veel pogingen. Probeer het later opnieuw.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Stel eerst een schermvergrendeling in op dit apparaat.';
+
+  @override
+  String get appLock_systemAndroid =>
+      'Je apparaat kan zelf apps vergrendelen. Open de instellingen daarvoor';
+
+  @override
+  String get appLock_systemIos =>
+      'Houd het app-pictogram op het beginscherm ingedrukt en kies dat Face ID, Touch ID of je toegangscode nodig is. Dit verbergt ook meldingsvoorbeelden.';
+
+  @override
   String get appSettings_messaging => 'Berichten';
 
   @override

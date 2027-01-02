@@ -510,7 +510,10 @@ class BackupService {
       }
     }
     if (selectedItems.contains(BackupItem.appSettings)) {
+      final locked = appSettingsService.settings.appLockEnabled;
       await appSettingsService.loadSettings();
+      // A backup from before the lock was on doesn't turn it off.
+      if (locked) await appSettingsService.setAppLockEnabled(true);
     }
     if (selectedItems.contains(BackupItem.channelSettings)) {
       await connector.reloadChannelOrder();

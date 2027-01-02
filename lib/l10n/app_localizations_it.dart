@@ -1564,6 +1564,65 @@ class AppLocalizationsIt extends AppLocalizations {
       'Mostra notifica quando vengono scoperti nuovi nodi';
 
   @override
+  String get appLock_title => 'Blocco dell’app';
+
+  @override
+  String get appLock_enable => 'Blocca MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Chiedi impronta, volto o codice del dispositivo all’apertura';
+
+  @override
+  String get appLock_delay => 'Blocca dopo';
+
+  @override
+  String get appLock_immediately => 'Subito';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minuti',
+      one: '$count minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ore',
+      one: '$count ora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Sblocca';
+
+  @override
+  String get appLock_reason => 'Sblocca MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts => 'Troppi tentativi. Riprova più tardi.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Imposta prima un blocco schermo su questo dispositivo.';
+
+  @override
+  String get appLock_systemAndroid =>
+      'Il tuo dispositivo può bloccare le app da solo. Apri le sue impostazioni';
+
+  @override
+  String get appLock_systemIos =>
+      'Tieni premuta l’icona dell’app nella schermata Home, poi scegli di richiedere Face ID, Touch ID o il codice. In questo modo si nascondono anche le anteprime delle notifiche.';
+
+  @override
   String get appSettings_messaging => 'Messaggi';
 
   @override
