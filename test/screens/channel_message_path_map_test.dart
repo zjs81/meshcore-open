@@ -301,6 +301,58 @@ void main() {
   });
 
   testWidgets(
+    'ChannelMessagePathMapScreen starts an outgoing channel path at self',
+    (tester) async {
+      final connector = _FakeConnector([
+        _repeater(
+          prefix: 0x53,
+          name: 'First Repeater',
+          latitude: 33.46300,
+          longitude: -111.95000,
+        ),
+        _repeater(
+          prefix: 0x48,
+          name: 'Second Repeater',
+          latitude: 33.60097,
+          longitude: -111.65000,
+        ),
+      ]);
+      final message = ChannelMessage(
+        senderName: 'Me',
+        text: 'test',
+        timestamp: DateTime.utc(2026),
+        isOutgoing: true,
+        pathBytes: Uint8List.fromList([0x53, 0x48]),
+        channelIndex: 0,
+      );
+
+      await tester.pumpWidget(
+        _wrapWithProviders(
+          connector,
+          ChannelMessagePathMapScreen(message: message, channelMessage: true),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final polylineLayer = tester.widget<PolylineLayer>(
+        find.byType(PolylineLayer),
+      );
+      expect(polylineLayer.polylines.single.points.map((p) => p.longitude), [
+        -112.0740,
+        -111.95000,
+        -111.65000,
+      ]);
+
+      await tester.tap(find.byIcon(Icons.open_in_full));
+      await tester.pumpAndSettle();
+      expect(
+        tester.getTopLeft(find.text('(53) First Repeater')).dy,
+        lessThan(tester.getTopLeft(find.text('(48) Second Repeater')).dy),
+      );
+    },
+  );
+
+  testWidgets(
     'ChannelMessagePathScreen timeline treats impossible distant hop as unknown',
     (tester) async {
       final localHop = _repeater(
