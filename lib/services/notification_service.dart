@@ -967,7 +967,7 @@ class NotificationService {
             ? 'advert:$contactId'.hashCode
             : DateTime.now().millisecondsSinceEpoch & 0x7FFFFFFF,
         title: _l10n.notification_newTypeDiscovered(contactType),
-        body: contactName,
+        body: _content == NotificationContent.hidden ? null : contactName,
         notificationDetails: notificationDetails,
         payload: 'advert:$contactId',
       );
@@ -1016,7 +1016,9 @@ class NotificationService {
       await _notifications.show(
         id: _lowBatteryNotificationId(deviceKey, threshold),
         title: _l10n.notification_lowBatteryTitle,
-        body: _l10n.notification_lowBatteryBody(deviceName, batteryPercent),
+        body: _content == NotificationContent.hidden
+            ? '$batteryPercent%'
+            : _l10n.notification_lowBatteryBody(deviceName, batteryPercent),
         notificationDetails: notificationDetails,
         payload: 'low_battery',
       );

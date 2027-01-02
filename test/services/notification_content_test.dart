@@ -112,6 +112,41 @@ void main() {
     });
   }
 
+  for (final (content, body) in [
+    (NotificationContent.nameOnly, 'Alice'),
+    (NotificationContent.hidden, null),
+  ]) {
+    test('a new node, ${content.name}', () async {
+      service.setContent(content);
+      // Within three seconds of another notification it is only counted.
+      await Future<void>.delayed(const Duration(milliseconds: 3100));
+      await service.showAdvertNotification(
+        contactName: 'Alice',
+        contactType: 'Repeater',
+        contactId: 'ab',
+      );
+      await pumpEventQueue();
+      expect('${shown.single['title']}', contains('Repeater'));
+      expect(shown.single['body'], body);
+    });
+  }
+
+  test('the low battery warning can leave out the radio', () async {
+    Future<Object?> warn(int percent) async {
+      await service.showLowBatteryNotification(
+        deviceKey: 'ab',
+        deviceName: 'Alice Trail',
+        batteryPercent: percent,
+        threshold: percent,
+      );
+      return shown.last['body'];
+    }
+
+    expect(await warn(20), contains('Alice Trail'));
+    service.setContent(NotificationContent.hidden);
+    expect(await warn(10), '10%');
+  });
+
   test('an earlier message does not come back after switching', () async {
     await show(inChannel: false);
     service.setContent(NotificationContent.nameOnly);

@@ -45,7 +45,7 @@ MeshCore Open provides both **system notifications** (push-style OS alerts) and 
 | **Name only** | Contact or channel | "Received new message" |
 | **Neither name nor message** | MeshCore Open | "Received new message" |
 
-With the last two, no picture is downloaded for the notification. With the last one, **Reply** and **Mute channel** are missing, because you could not tell which chat they act on. Advertisement notifications always show the node's name.
+With the last two, no picture is downloaded for the notification. With the last one, **Reply** and **Mute channel** are missing, because you could not tell which chat they act on. Advertisement notifications then show only the kind of node, not its name, and the low battery warning leaves out the name of your radio.
 
 Switching to a choice that shows less removes the message notifications that are still on the screen.
 
