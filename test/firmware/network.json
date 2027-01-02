@@ -1,0 +1,112 @@
+{
+  "format": 1,
+  "name": "meshcore-open-test",
+  "seed": 1,
+  "freq_mhz": 869.618,
+  "lat": 54.005,
+  "lon": 8.0,
+  "margin_km": 5,
+  "nodes": [
+    {
+      "Name": "Alice",
+      "Kind": "companion",
+      "Firmware": {
+        "Role": "companion_radio",
+        "Version": "companion-v1.19.0"
+      },
+      "Position": {
+        "Lat": 54.0,
+        "Lon": 8.0
+      },
+      "HeightAGLm": 10,
+      "Antenna": {
+        "pattern": {
+          "type": "isotropic"
+        },
+        "polarisation": "vertical"
+      },
+      "Radio": {
+        "CentreHz": 869618000,
+        "BandwidthHz": 62500,
+        "SpreadFactor": 8,
+        "CodingRate": 4
+      },
+      "TxPowerDBm": 22,
+      "NoiseFigureDB": 6
+    },
+    {
+      "Name": "Bob",
+      "Kind": "companion",
+      "Firmware": {
+        "Role": "companion_radio",
+        "Version": "companion-v1.19.0"
+      },
+      "Position": {
+        "Lat": 54.01,
+        "Lon": 8.0
+      },
+      "HeightAGLm": 10,
+      "Antenna": {
+        "pattern": {
+          "type": "isotropic"
+        },
+        "polarisation": "vertical"
+      },
+      "Radio": {
+        "CentreHz": 869618000,
+        "BandwidthHz": 62500,
+        "SpreadFactor": 8,
+        "CodingRate": 4
+      },
+      "TxPowerDBm": 22,
+      "NoiseFigureDB": 6
+    },
+    {
+      "Name": "Relay",
+      "Kind": "simple-repeater",
+      "Firmware": {
+        "Role": "simple_repeater",
+        "Version": "repeater-v1.19.0"
+      },
+      "Position": {
+        "Lat": 54.005,
+        "Lon": 8.005
+      },
+      "HeightAGLm": 10,
+      "Antenna": {
+        "pattern": {
+          "type": "isotropic"
+        },
+        "polarisation": "vertical"
+      },
+      "Radio": {
+        "CentreHz": 869618000,
+        "BandwidthHz": 62500,
+        "SpreadFactor": 8,
+        "CodingRate": 4
+      },
+      "TxPowerDBm": 22,
+      "NoiseFigureDB": 6
+    }
+  ],
+  "sends": [
+    {
+      "node": "Bob",
+      "command": "floodadv",
+      "at_ms": 5000,
+      "every_ms": 20000
+    },
+    {
+      "node": "Relay",
+      "command": "advert",
+      "at_ms": 8000,
+      "every_ms": 30000
+    },
+    {
+      "node": "Bob",
+      "command": "public hello from Bob",
+      "at_ms": 12000,
+      "every_ms": 10000
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+name: Real firmware
+
+on:
+  pull_request:
+    paths:
+      - 'lib/connector/**'
+      - 'lib/services/**'
+      - 'lib/storage/**'
+      - 'test/firmware/**'
+      - 'scripts/test_real_firmware.sh'
+      - '.github/workflows/real_firmware.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MESHBENCH_VERSION: 0.5.0
+      MESHBENCH_SHA256: 6bf0bb4e73c03ffcfcc62dcd38aad2d5dd5d6b267e0ea714235a0512ef132ad3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - name: Install MeshBench
+        run: |
+          deb="$RUNNER_TEMP/meshbench.deb"
+          curl -fsSL -o "$deb" "https://github.com/MeshBench/meshbench/releases/download/v${MESHBENCH_VERSION}/meshbench_${MESHBENCH_VERSION}_amd64.deb"
+          echo "$MESHBENCH_SHA256  $deb" | sha256sum -c
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends "$deb"
+      - run: flutter pub get
+      - run: scripts/test_real_firmware.sh -r github

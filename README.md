@@ -444,6 +444,14 @@ flutter analyze --fatal-infos --fatal-warnings
 flutter test
 ```
 
+`flutter test` uses simulated nodes. To run `test/firmware` against the real
+MeshCore firmware, install [MeshBench](https://github.com/MeshBench/meshbench)
+and run:
+
+```bash
+MESHBENCH=/path/to/meshbench scripts/test_real_firmware.sh
+```
+
 ### Development Guidelines
 
 - Follow the Flutter style guide
