@@ -38,6 +38,9 @@ class MainActivity : FlutterFragmentActivity() {
         // and the writes it still has queued (the longest waits 5 s).
         const val REPLACE_DELAY_MS = 8_000L
 
+        // Settings.ACTION_APP_LOCK_SETTINGS, new in Android 17 QPR2 (API 37.2).
+        const val SYSTEM_APP_LOCK_SETTINGS = "android.settings.APP_LOCK_SETTINGS"
+
         // Whether the app lock hides the app from the recent apps. Kept here
         // because a new activity must do the same.
         var hidePreview = false
@@ -132,6 +135,21 @@ class MainActivity : FlutterFragmentActivity() {
                     // AppCompat theme, which this activity does not have.
                     "isSupported" ->
                         result.success(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
+                    "hasSystemLock" ->
+                        result.success(
+                            Intent(SYSTEM_APP_LOCK_SETTINGS)
+                                .resolveActivity(applicationContext.packageManager) != null
+                        )
+                    "openSystemLock" ->
+                        try {
+                            applicationContext.startActivity(
+                                Intent(SYSTEM_APP_LOCK_SETTINGS)
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            )
+                            result.success(null)
+                        } catch (e: RuntimeException) {
+                            result.error("unavailable", e.message, null)
+                        }
                     "hidePreview" -> {
                         hidePreview = call.arguments as? Boolean ?: false
                         current.get()?.applyPreview()

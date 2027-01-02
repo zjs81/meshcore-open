@@ -1588,6 +1588,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Set up a screen lock on this device first.';
 
   @override
+  String get appLock_systemAndroid =>
+      'Your device can lock apps itself. Open its app lock settings';
+
+  @override
+  String get appLock_systemIos =>
+      'Touch and hold the app icon on the Home Screen, then choose to require Face ID, Touch ID or your passcode. This also hides notification previews.';
+
+  @override
   String get appSettings_messaging => 'Messaging';
 
   @override

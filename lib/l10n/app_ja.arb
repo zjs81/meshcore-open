@@ -291,6 +291,8 @@
   "appLock_reason": "MeshCore Open のロックを解除",
   "appLock_tooManyAttempts": "試行回数が多すぎます。後でもう一度お試しください。",
   "appLock_noScreenLock": "先にこの端末で画面ロックを設定してください。",
+  "appLock_systemAndroid": "デバイス自体でアプリをロックできます。設定を開く",
+  "appLock_systemIos": "ホーム画面でアプリのアイコンを長押しし、Face ID、Touch ID、またはパスコードを必要とする項目を選びます。通知のプレビューも非表示になります。",
   "appSettings_messaging": "メッセージング",
   "appSettings_clearPathOnMaxRetry": "最大再試行時に経路を消去",
   "appSettings_clearPathOnMaxRetrySubtitle": "すべての送信が失敗したら、連絡先の保存済み経路をリセットします",

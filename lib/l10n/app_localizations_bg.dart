@@ -1618,6 +1618,14 @@ class AppLocalizationsBg extends AppLocalizations {
       'Първо задайте заключване на екрана на това устройство.';
 
   @override
+  String get appLock_systemAndroid =>
+      'Устройството ви може само да заключва приложения. Отваряне на настройките му';
+
+  @override
+  String get appLock_systemIos =>
+      'Задръжте иконата на приложението на началния екран и изберете да се изисква Face ID, Touch ID или кодът ви. Така се скриват и визуализациите на известията.';
+
+  @override
   String get appSettings_messaging => 'Съобщения';
 
   @override

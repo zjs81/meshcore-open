@@ -2869,6 +2869,18 @@ abstract class AppLocalizations {
   /// **'Set up a screen lock on this device first.'**
   String get appLock_noScreenLock;
 
+  /// No description provided for @appLock_systemAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Your device can lock apps itself. Open its app lock settings'**
+  String get appLock_systemAndroid;
+
+  /// No description provided for @appLock_systemIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch and hold the app icon on the Home Screen, then choose to require Face ID, Touch ID or your passcode. This also hides notification previews.'**
+  String get appLock_systemIos;
+
   /// No description provided for @appSettings_messaging.
   ///
   /// In en, this message translates to:

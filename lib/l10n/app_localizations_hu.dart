@@ -1608,6 +1608,14 @@ class AppLocalizationsHu extends AppLocalizations {
       'Először állítson be képernyőzárat ezen az eszközön.';
 
   @override
+  String get appLock_systemAndroid =>
+      'Az eszköz maga is tud alkalmazásokat zárolni. Beállításainak megnyitása';
+
+  @override
+  String get appLock_systemIos =>
+      'Tartsd lenyomva az alkalmazás ikonját a Főképernyőn, majd válaszd a Face ID, a Touch ID vagy a jelkód megkövetelését. Ez az értesítések előnézetét is elrejti.';
+
+  @override
   String get appSettings_messaging => 'Üzenetküldés';
 
   @override

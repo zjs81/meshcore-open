@@ -1535,6 +1535,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appLock_noScreenLock => '먼저 이 기기에서 화면 잠금을 설정하세요.';
 
   @override
+  String get appLock_systemAndroid => '기기에서 직접 앱을 잠글 수 있습니다. 해당 설정 열기';
+
+  @override
+  String get appLock_systemIos =>
+      '홈 화면에서 앱 아이콘을 길게 누른 다음 Face ID, Touch ID 또는 암호를 요구하도록 선택하세요. 알림 미리보기도 숨겨집니다.';
+
+  @override
   String get appSettings_messaging => '메시징';
 
   @override

@@ -221,6 +221,8 @@
   "appLock_reason": "MeshCore Open ontgrendelen",
   "appLock_tooManyAttempts": "Te veel pogingen. Probeer het later opnieuw.",
   "appLock_noScreenLock": "Stel eerst een schermvergrendeling in op dit apparaat.",
+  "appLock_systemAndroid": "Je apparaat kan zelf apps vergrendelen. Open de instellingen daarvoor",
+  "appLock_systemIos": "Houd het app-pictogram op het beginscherm ingedrukt en kies dat Face ID, Touch ID of je toegangscode nodig is. Dit verbergt ook meldingsvoorbeelden.",
   "appSettings_messaging": "Berichten",
   "appSettings_clearPathOnMaxRetry": "Pad wissen na max. pogingen",
   "appSettings_clearPathOnMaxRetrySubtitle": "Het opgeslagen pad van het contact resetten als alle verzendpogingen mislukken",

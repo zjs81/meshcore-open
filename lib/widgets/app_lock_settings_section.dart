@@ -6,11 +6,13 @@ import '../l10n/app_localizations.dart';
 import '../l10n/l10n.dart';
 import '../services/app_lock_service.dart';
 import '../services/app_settings_service.dart';
+import '../utils/platform_info.dart';
 import 'mesh_nav_tile.dart';
 import 'mesh_ui.dart';
 import 'settings_reveal.dart';
 
-/// App Settings card that turns the app lock on and sets its delay.
+/// App Settings card that turns the app lock on and sets its delay, or points
+/// to the system's own lock where there is one.
 class AppLockSettingsSection extends StatelessWidget {
   const AppLockSettingsSection({super.key});
 
@@ -67,6 +69,24 @@ class AppLockSettingsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final settings = context.watch<AppSettingsService>().settings;
+    final lock = context.read<AppLockService>();
+    if (!lock.isOffered) {
+      if (PlatformInfo.isAndroid) {
+        return MeshNavTile(
+          icon: Icons.lock_outline,
+          title: l10n.appLock_enable,
+          subtitle: l10n.appLock_systemAndroid,
+          onTap: lock.openSystemLock,
+        );
+      }
+      // iOS has no page that an app could open for this.
+      return ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+        leading: const Icon(Icons.lock_outline, size: 24),
+        title: Text(l10n.appLock_enable),
+        subtitle: Text(l10n.appLock_systemIos),
+      );
+    }
     return Column(
       children: [
         SwitchListTile(

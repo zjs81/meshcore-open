@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -69,6 +70,7 @@ class AppLockService extends ChangeNotifier with WidgetsBindingObserver {
   final DateTime Function() _clock;
 
   bool _supported = false;
+  bool _systemLock = false;
   bool _locked = false;
   bool _asking = false;
   bool _covered = false;
@@ -87,6 +89,16 @@ class AppLockService extends ChangeNotifier with WidgetsBindingObserver {
   /// Whether this device can lock the app at all.
   bool get isSupported => _supported;
 
+  /// Whether the system can lock apps itself: iOS 18, Android 17 QPR2.
+  ///
+  /// It covers more than this lock can, such as notifications, so Settings
+  /// points to it instead. An app can't turn it on or see whether it is on.
+  bool get hasSystemLock => _systemLock;
+
+  /// Whether Settings offers this lock. One that is on can always be turned
+  /// off, also after an update brought the system's own.
+  bool get isOffered => _supported && (!_systemLock || isEnabled);
+
   bool get isEnabled => _supported && _settings.settings.appLockEnabled;
 
   /// Whether the lock screen covers the app.
@@ -100,6 +112,7 @@ class AppLockService extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> initialize() async {
     _supported = await _checkSupport();
+    _systemLock = _supported && await _checkSystemLock();
     _locked = isEnabled;
     WidgetsBinding.instance.addObserver(this);
     _settings.addListener(_hidePreview);
@@ -114,6 +127,34 @@ class AppLockService extends ChangeNotifier with WidgetsBindingObserver {
     } catch (e) {
       appLogger.warn('App lock is unavailable: $e', tag: 'AppLock');
       return false;
+    }
+  }
+
+  Future<bool> _checkSystemLock() async {
+    if (PlatformInfo.isIOS) {
+      return iosLocksApps(Platform.operatingSystemVersion);
+    }
+    try {
+      return await _channel.invokeMethod<bool>('hasSystemLock') ?? false;
+    } catch (e) {
+      appLogger.warn('System app lock is unknown: $e', tag: 'AppLock');
+      return false;
+    }
+  }
+
+  /// Reads iOS's version text, such as "Version 18.1 (Build 22B83)".
+  @visibleForTesting
+  static bool iosLocksApps(String version) {
+    final major = RegExp(r'\d+').firstMatch(version)?.group(0);
+    return major != null && int.parse(major) >= 18;
+  }
+
+  /// Android: opens the system's list of locked apps.
+  Future<void> openSystemLock() async {
+    try {
+      await _channel.invokeMethod<void>('openSystemLock');
+    } catch (e) {
+      appLogger.warn('System app lock did not open: $e', tag: 'AppLock');
     }
   }
 

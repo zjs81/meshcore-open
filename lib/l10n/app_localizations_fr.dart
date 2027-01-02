@@ -1616,6 +1616,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Configurez d’abord un verrouillage d’écran sur cet appareil.';
 
   @override
+  String get appLock_systemAndroid =>
+      'Votre appareil peut verrouiller les applications lui-même. Ouvrir ses réglages';
+
+  @override
+  String get appLock_systemIos =>
+      'Touchez l’icône de l’application de façon prolongée sur l’écran d’accueil, puis choisissez d’exiger Face ID, Touch ID ou votre code. Cela masque aussi les aperçus des notifications.';
+
+  @override
   String get appSettings_messaging => 'Messagerie';
 
   @override

@@ -1615,6 +1615,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Imposta prima un blocco schermo su questo dispositivo.';
 
   @override
+  String get appLock_systemAndroid =>
+      'Il tuo dispositivo può bloccare le app da solo. Apri le sue impostazioni';
+
+  @override
+  String get appLock_systemIos =>
+      'Tieni premuta l’icona dell’app nella schermata Home, poi scegli di richiedere Face ID, Touch ID o il codice. In questo modo si nascondono anche le anteprime delle notifiche.';
+
+  @override
   String get appSettings_messaging => 'Messaggi';
 
   @override

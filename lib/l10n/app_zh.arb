@@ -232,6 +232,8 @@
   "appLock_reason": "解锁 MeshCore Open",
   "appLock_tooManyAttempts": "尝试次数过多，请稍后再试。",
   "appLock_noScreenLock": "请先在此设备上设置屏幕锁定。",
+  "appLock_systemAndroid": "您的设备可以自行锁定应用。打开其设置",
+  "appLock_systemIos": "在主屏幕上按住应用图标，然后选择需要面容 ID、触控 ID 或密码。这也会隐藏通知预览。",
   "appSettings_messaging": "消息",
   "appSettings_clearPathOnMaxRetry": "达到最大重试次数时清除路径",
   "appSettings_clearPathOnMaxRetrySubtitle": "所有发送尝试都失败后，重置联系人已保存的路径",

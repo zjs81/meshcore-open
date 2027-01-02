@@ -1533,6 +1533,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appLock_noScreenLock => '先にこの端末で画面ロックを設定してください。';
 
   @override
+  String get appLock_systemAndroid => 'デバイス自体でアプリをロックできます。設定を開く';
+
+  @override
+  String get appLock_systemIos =>
+      'ホーム画面でアプリのアイコンを長押しし、Face ID、Touch ID、またはパスコードを必要とする項目を選びます。通知のプレビューも非表示になります。';
+
+  @override
   String get appSettings_messaging => 'メッセージング';
 
   @override

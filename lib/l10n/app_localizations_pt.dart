@@ -1614,6 +1614,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Configure primeiro um bloqueio de tela neste dispositivo.';
 
   @override
+  String get appLock_systemAndroid =>
+      'Seu dispositivo pode bloquear aplicativos sozinho. Abrir os ajustes';
+
+  @override
+  String get appLock_systemIos =>
+      'Toque e segure o ícone do aplicativo na Tela de Início e escolha exigir Face ID, Touch ID ou seu código. Isso também oculta as prévias das notificações.';
+
+  @override
   String get appSettings_messaging => 'Mensagens';
 
   @override
@@ -13011,6 +13019,14 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get appLock_noScreenLock =>
       'Configure primeiro um bloqueio de ecrã neste dispositivo.';
+
+  @override
+  String get appLock_systemAndroid =>
+      'O teu dispositivo consegue bloquear aplicações. Abrir as definições';
+
+  @override
+  String get appLock_systemIos =>
+      'Toca sem soltar no ícone da aplicação no ecrã principal e escolhe exigir Face ID, Touch ID ou o teu código. Isto também oculta as pré-visualizações das notificações.';
 
   @override
   String get appSettings_messaging => 'Mensagens';

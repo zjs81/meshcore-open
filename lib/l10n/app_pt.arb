@@ -217,6 +217,8 @@
   "appLock_reason": "Desbloquear o MeshCore Open",
   "appLock_tooManyAttempts": "Muitas tentativas. Tente novamente mais tarde.",
   "appLock_noScreenLock": "Configure primeiro um bloqueio de tela neste dispositivo.",
+  "appLock_systemAndroid": "Seu dispositivo pode bloquear aplicativos sozinho. Abrir os ajustes",
+  "appLock_systemIos": "Toque e segure o ícone do aplicativo na Tela de Início e escolha exigir Face ID, Touch ID ou seu código. Isso também oculta as prévias das notificações.",
   "appSettings_messaging": "Mensagens",
   "appSettings_clearPathOnMaxRetry": "Limpar Caminho em Tentativas Máximas",
   "appSettings_clearPathOnMaxRetrySubtitle": "Redefinir o caminho salvo do contato quando todas as tentativas de envio falharem",

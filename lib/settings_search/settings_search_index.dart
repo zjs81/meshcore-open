@@ -534,13 +534,18 @@ List<SettingsSearchEntry> settingsSearchEntries(BuildContext context) {
       appLock(
         Icons.lock_outline,
         l10n.appLock_enable,
-        description: l10n.appLock_enableSubtitle,
+        description: !context.read<AppLockService>().isOffered
+            ? PlatformInfo.isAndroid
+                  ? l10n.appLock_systemAndroid
+                  : l10n.appLock_systemIos
+            : l10n.appLock_enableSubtitle,
       ),
-      appLock(
-        Icons.timer_outlined,
-        l10n.appLock_delay,
-        shownBy: l10n.appLock_enable,
-      ),
+      if (context.read<AppLockService>().isOffered)
+        appLock(
+          Icons.timer_outlined,
+          l10n.appLock_delay,
+          shownBy: l10n.appLock_enable,
+        ),
     ],
     messaging(
       Icons.vertical_align_top,

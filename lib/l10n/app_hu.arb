@@ -285,6 +285,8 @@
   "appLock_reason": "MeshCore Open feloldása",
   "appLock_tooManyAttempts": "Túl sok próbálkozás. Próbálja újra később.",
   "appLock_noScreenLock": "Először állítson be képernyőzárat ezen az eszközön.",
+  "appLock_systemAndroid": "Az eszköz maga is tud alkalmazásokat zárolni. Beállításainak megnyitása",
+  "appLock_systemIos": "Tartsd lenyomva az alkalmazás ikonját a Főképernyőn, majd válaszd a Face ID, a Touch ID vagy a jelkód megkövetelését. Ez az értesítések előnézetét is elrejti.",
   "appSettings_messaging": "Üzenetküldés",
   "appSettings_clearPathOnMaxRetry": "Útvonal törlése a Max. újrapróbálkozásnál",
   "appSettings_clearPathOnMaxRetrySubtitle": "A kapcsolat mentett útvonalának visszaállítása, ha minden küldési próbálkozás sikertelen",

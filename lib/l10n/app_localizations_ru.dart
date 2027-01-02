@@ -1623,6 +1623,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Сначала настройте блокировку экрана на этом устройстве.';
 
   @override
+  String get appLock_systemAndroid =>
+      'Устройство может само блокировать приложения. Открыть его настройки';
+
+  @override
+  String get appLock_systemIos =>
+      'Удерживайте значок приложения на экране «Домой» и выберите запрос Face ID, Touch ID или код-пароля. Это также скрывает предпросмотр уведомлений.';
+
+  @override
   String get appSettings_messaging => 'Обмен сообщениями';
 
   @override

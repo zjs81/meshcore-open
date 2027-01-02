@@ -713,6 +713,8 @@
   "appLock_reason": "Unlock MeshCore Open",
   "appLock_tooManyAttempts": "Too many attempts. Try again later.",
   "appLock_noScreenLock": "Set up a screen lock on this device first.",
+  "appLock_systemAndroid": "Your device can lock apps itself. Open its app lock settings",
+  "appLock_systemIos": "Touch and hold the app icon on the Home Screen, then choose to require Face ID, Touch ID or your passcode. This also hides notification previews.",
   "appSettings_messaging": "Messaging",
   "appSettings_clearPathOnMaxRetry": "Clear Path on Max Retry",
   "appSettings_clearPathOnMaxRetrySubtitle": "Reset the contact's saved path after every send attempt fails",

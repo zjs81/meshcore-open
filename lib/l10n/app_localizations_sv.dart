@@ -1591,6 +1591,14 @@ class AppLocalizationsSv extends AppLocalizations {
       'Ställ först in ett skärmlås på den här enheten.';
 
   @override
+  String get appLock_systemAndroid =>
+      'Enheten kan låsa appar själv. Öppna dess inställningar';
+
+  @override
+  String get appLock_systemIos =>
+      'Håll appsymbolen på hemskärmen nedtryckt och välj att kräva Face ID, Touch ID eller din kod. Det döljer också förhandsvisningar av notiser.';
+
+  @override
   String get appSettings_messaging => 'Meddelanden';
 
   @override

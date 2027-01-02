@@ -217,6 +217,8 @@
   "appLock_reason": "Отключване на MeshCore Open",
   "appLock_tooManyAttempts": "Твърде много опити. Опитайте по-късно.",
   "appLock_noScreenLock": "Първо задайте заключване на екрана на това устройство.",
+  "appLock_systemAndroid": "Устройството ви може само да заключва приложения. Отваряне на настройките му",
+  "appLock_systemIos": "Задръжте иконата на приложението на началния екран и изберете да се изисква Face ID, Touch ID или кодът ви. Така се скриват и визуализациите на известията.",
   "appSettings_messaging": "Съобщения",
   "appSettings_clearPathOnMaxRetry": "Изчисти пътя при максимален брой опити",
   "appSettings_clearPathOnMaxRetrySubtitle": "Нулиране на записания път към контакта, когато всички опити за изпращане се провалят",

@@ -1618,6 +1618,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Richte zuerst eine Displaysperre auf diesem Gerät ein.';
 
   @override
+  String get appLock_systemAndroid =>
+      'Dein Gerät kann Apps selbst sperren. Öffne die Einstellungen dafür';
+
+  @override
+  String get appLock_systemIos =>
+      'Halte das App-Symbol auf dem Home-Bildschirm gedrückt und verlange dort Face ID, Touch ID oder deinen Code. Das verbirgt auch die Vorschau von Mitteilungen.';
+
+  @override
   String get appSettings_messaging => 'Nachrichten';
 
   @override

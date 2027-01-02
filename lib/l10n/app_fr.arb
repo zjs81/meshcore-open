@@ -217,6 +217,8 @@
   "appLock_reason": "Déverrouiller MeshCore Open",
   "appLock_tooManyAttempts": "Trop de tentatives. Réessayez plus tard.",
   "appLock_noScreenLock": "Configurez d’abord un verrouillage d’écran sur cet appareil.",
+  "appLock_systemAndroid": "Votre appareil peut verrouiller les applications lui-même. Ouvrir ses réglages",
+  "appLock_systemIos": "Touchez l’icône de l’application de façon prolongée sur l’écran d’accueil, puis choisissez d’exiger Face ID, Touch ID ou votre code. Cela masque aussi les aperçus des notifications.",
   "appSettings_messaging": "Messagerie",
   "appSettings_clearPathOnMaxRetry": "Effacer le chemin après le nombre maximal de tentatives",
   "appSettings_clearPathOnMaxRetrySubtitle": "Réinitialiser le chemin enregistré du contact lorsque toutes les tentatives d'envoi échouent",

@@ -1615,6 +1615,14 @@ class AppLocalizationsSl extends AppLocalizations {
       'Najprej na tej napravi nastavite zaklep zaslona.';
 
   @override
+  String get appLock_systemAndroid =>
+      'Naprava lahko sama zaklepa aplikacije. Odpri njene nastavitve';
+
+  @override
+  String get appLock_systemIos =>
+      'Na začetnem zaslonu pridržite ikono aplikacije in izberite, da se zahteva Face ID, Touch ID ali vaša koda. S tem se skrijejo tudi predogledi obvestil.';
+
+  @override
   String get appSettings_messaging => 'Komuniciranje';
 
   @override

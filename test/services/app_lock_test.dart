@@ -9,6 +9,8 @@ import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/app_lock_gate.dart';
+import 'package:meshcore_open/widgets/app_lock_settings_section.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _FakeAuthenticator implements AppLockAuthenticator {
@@ -36,6 +38,8 @@ void main() {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final previewHidden = <bool>[];
   var supported = true;
+  var systemLock = false;
+  var systemLockOpened = 0;
 
   late AppSettingsService settings;
   late _FakeAuthenticator system;
@@ -48,10 +52,20 @@ void main() {
     await PrefsManager.initialize();
     PlatformInfo.debugIsAndroidOverride = true;
     supported = true;
+    systemLock = false;
+    systemLockOpened = 0;
     previewHidden.clear();
     messenger.setMockMethodCallHandler(channel, (call) async {
-      if (call.method == 'isSupported') return supported;
-      previewHidden.add(call.arguments as bool);
+      switch (call.method) {
+        case 'isSupported':
+          return supported;
+        case 'hasSystemLock':
+          return systemLock;
+        case 'openSystemLock':
+          systemLockOpened++;
+        case 'hidePreview':
+          previewHidden.add(call.arguments as bool);
+      }
       return null;
     });
     settings = AppSettingsService();
@@ -188,6 +202,46 @@ void main() {
     await start();
     expect(lock.isSupported, isFalse);
     expect(lock.isLocked, isFalse);
+  });
+
+  test('reads from the version whether iOS can lock apps', () async {
+    await start(enabled: false);
+    for (final (version, locks) in [
+      ('Version 17.7.2 (Build 21H221)', false),
+      ('Version 18.0 (Build 22A3354)', true),
+      ('Version 27.2 (Build 24C50)', true),
+      ('', false),
+    ]) {
+      expect(AppLockService.iosLocksApps(version), locks, reason: version);
+    }
+  });
+
+  testWidgets('points to the system lock, but one that is on can go off', (
+    tester,
+  ) async {
+    systemLock = true;
+    await tester.runAsync(start);
+    await tester.runAsync(() => lock.unlock(_l10n));
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: settings),
+          ChangeNotifierProvider.value(value: lock),
+        ],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: AppLockSettingsSection()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(settings.settings.appLockEnabled, isFalse);
+    expect(find.byType(Switch), findsNothing);
+    await tester.tap(find.text(_l10n.appLock_systemAndroid));
+    expect(systemLockOpened, 1);
   });
 
   test('Back is caught only while locked', () async {

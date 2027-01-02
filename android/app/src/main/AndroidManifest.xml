@@ -89,5 +89,9 @@
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="https"/>
         </intent>
+        <!-- The system's own app lock -->
+        <intent>
+            <action android:name="android.settings.APP_LOCK_SETTINGS"/>
+        </intent>
     </queries>
 </manifest>

@@ -1611,6 +1611,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Configure primero un bloqueo de pantalla en este dispositivo.';
 
   @override
+  String get appLock_systemAndroid =>
+      'Tu dispositivo puede bloquear aplicaciones por sí mismo. Abrir sus ajustes';
+
+  @override
+  String get appLock_systemIos =>
+      'Mantén pulsado el icono de la aplicación en la pantalla de inicio y elige que se pida Face ID, Touch ID o tu código. Así también se ocultan las previsualizaciones de las notificaciones.';
+
+  @override
   String get appSettings_messaging => 'Mensajería';
 
   @override

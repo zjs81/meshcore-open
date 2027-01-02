@@ -566,6 +566,8 @@
   "appLock_reason": "Odemknout MeshCore Open",
   "appLock_tooManyAttempts": "Příliš mnoho pokusů. Zkuste to později.",
   "appLock_noScreenLock": "Nejprve na tomto zařízení nastavte zámek obrazovky.",
+  "appLock_systemAndroid": "Zařízení umí zamykat aplikace samo. Otevřít jeho nastavení",
+  "appLock_systemIos": "Podržte ikonu aplikace na ploše a zvolte vyžadování Face ID, Touch ID nebo kódu. Skryjí se tím i náhledy oznámení.",
   "appSettings_messaging": "Zprávy",
   "appSettings_clearPathOnMaxRetry": "Vymazat cestu po maximu pokusů",
   "appSettings_clearPathOnMaxRetrySubtitle": "Resetovat uloženou cestu kontaktu, když selžou všechny pokusy o odeslání",

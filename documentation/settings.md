@@ -156,6 +156,13 @@ Individual channels can be muted from the **Notifications** item in the channel 
 
 Android 9 and later and iOS only. Off by default.
 
+Newer systems can lock any app themselves and then hide its notifications too. There, the app points to the system's lock instead of offering its own:
+
+- **iOS 18 and later**: touch and hold the app icon on the Home Screen and choose to require Face ID, Touch ID or your passcode
+- **Android 17 QPR2 and later**, if the device has an app lock: the row opens the system's app lock settings
+
+If you turned on the app's own lock before such an update, it stays on until you turn it off. Everywhere else you get:
+
 - **Lock MeshCore Open**: asks for your fingerprint, face or device code when you open the app. The device needs a screen lock. Turning it on asks once, so you cannot lock yourself out
 - **Lock After**: how long you may leave the app before it locks: immediately, 1 minute (default), 5 minutes, 15 minutes or 1 hour. After a restart the app is always locked
 

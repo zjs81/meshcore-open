@@ -1508,6 +1508,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appLock_noScreenLock => '请先在此设备上设置屏幕锁定。';
 
   @override
+  String get appLock_systemAndroid => '您的设备可以自行锁定应用。打开其设置';
+
+  @override
+  String get appLock_systemIos =>
+      '在主屏幕上按住应用图标，然后选择需要面容 ID、触控 ID 或密码。这也会隐藏通知预览。';
+
+  @override
   String get appSettings_messaging => '消息';
 
   @override

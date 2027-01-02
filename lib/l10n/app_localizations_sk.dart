@@ -1614,6 +1614,14 @@ class AppLocalizationsSk extends AppLocalizations {
       'Najprv na tomto zariadení nastavte zámok obrazovky.';
 
   @override
+  String get appLock_systemAndroid =>
+      'Zariadenie dokáže zamykať aplikácie samo. Otvoriť jeho nastavenia';
+
+  @override
+  String get appLock_systemIos =>
+      'Podržte ikonu aplikácie na ploche a zvoľte vyžadovanie Face ID, Touch ID alebo kódu. Skryjú sa tým aj ukážky upozornení.';
+
+  @override
   String get appSettings_messaging => 'Správy';
 
   @override

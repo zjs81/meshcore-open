@@ -1615,6 +1615,14 @@ class AppLocalizationsCs extends AppLocalizations {
       'Nejprve na tomto zařízení nastavte zámek obrazovky.';
 
   @override
+  String get appLock_systemAndroid =>
+      'Zařízení umí zamykat aplikace samo. Otevřít jeho nastavení';
+
+  @override
+  String get appLock_systemIos =>
+      'Podržte ikonu aplikace na ploše a zvolte vyžadování Face ID, Touch ID nebo kódu. Skryjí se tím i náhledy oznámení.';
+
+  @override
   String get appSettings_messaging => 'Zprávy';
 
   @override

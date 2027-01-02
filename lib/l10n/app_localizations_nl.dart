@@ -1610,6 +1610,14 @@ class AppLocalizationsNl extends AppLocalizations {
       'Stel eerst een schermvergrendeling in op dit apparaat.';
 
   @override
+  String get appLock_systemAndroid =>
+      'Je apparaat kan zelf apps vergrendelen. Open de instellingen daarvoor';
+
+  @override
+  String get appLock_systemIos =>
+      'Houd het app-pictogram op het beginscherm ingedrukt en kies dat Face ID, Touch ID of je toegangscode nodig is. Dit verbergt ook meldingsvoorbeelden.';
+
+  @override
   String get appSettings_messaging => 'Berichten';
 
   @override
