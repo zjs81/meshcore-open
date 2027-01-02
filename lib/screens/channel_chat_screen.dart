@@ -1600,11 +1600,16 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (!isOutgoing) ...[
-                _buildAvatar(message.senderName, textScale),
+                // The bubble says the name.
+                ExcludeSemantics(
+                  child: _buildAvatar(message.senderName, textScale),
+                ),
                 const SizedBox(width: 6),
               ],
               Flexible(
                 child: GestureDetector(
+                  // MessageHoverActions offers it on the bubble.
+                  excludeFromSemantics: true,
                   onLongPress: () => _selecting
                       ? _toggleSelected(message)
                       : _showMessageActions(message),
@@ -3110,6 +3115,8 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     );
     return RightClickMenuArea(
       child: GestureDetector(
+        // MessageHoverActions offers it on the bubble.
+        excludeFromSemantics: true,
         onLongPress: () => _showImageActions(entry),
         onSecondaryTap: () => _showImageActions(entry),
         child: bubble,

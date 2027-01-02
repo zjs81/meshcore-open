@@ -1958,6 +1958,8 @@ class _MessageBubble extends StatelessWidget {
         children: [
           LayoutBuilder(
             builder: (context, constraints) => GestureDetector(
+              // MessageHoverActions offers it on the bubble.
+              excludeFromSemantics: true,
               onLongPress: onLongPress,
               onSecondaryTapUp: PlatformInfo.usesDesktopInput
                   ? (_) => onLongPress?.call()
@@ -1969,7 +1971,12 @@ class _MessageBubble extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   if (!isOutgoing) ...[
-                    RightClickMenuArea(child: _buildAvatar(senderName)),
+                    // The bubble says the name.
+                    ExcludeSemantics(
+                      child: RightClickMenuArea(
+                        child: _buildAvatar(senderName),
+                      ),
+                    ),
                     const SizedBox(width: 6),
                   ],
                   Flexible(
