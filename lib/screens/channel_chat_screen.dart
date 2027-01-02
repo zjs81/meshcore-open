@@ -978,94 +978,105 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                   : null,
               title: _searching
                   ? _buildSearchField()
-                  : GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => openRegionSelectDialog(widget.channel),
-                      child: Row(
-                        children: [
-                          // A hashtag name already starts with '#'; a # icon
-                          // before it would read "# #name".
-                          if (!widget.channel.name.startsWith('#')) ...[
-                            _channelIcon(widget.channel),
-                            const SizedBox(width: 8),
-                          ],
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  widget.channel.name.isEmpty
-                                      ? context.l10n.channels_channelIndex(
-                                          widget.channel.index,
-                                        )
-                                      : widget.channel.name,
-                                  style: const TextStyle(fontSize: 16),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                Consumer<MeshCoreConnector>(
-                                  builder: (context, connector, _) {
-                                    // Hashtag channels get no type label: the # icon
-                                    // and name already say it, and the title needs the
-                                    // room.
-                                    final privacy =
-                                        switch (Channel.getChannelType(
-                                          widget.channel,
-                                          _communityIndex,
-                                        )) {
-                                          ChannelType.public =>
-                                            context.l10n.channels_public,
-                                          ChannelType.hashtag => null,
-                                          ChannelType.private =>
-                                            context.l10n.channels_private,
-                                          ChannelType.communityPublic =>
-                                            context
-                                                .l10n
-                                                .community_publicChannel,
-                                          ChannelType.communityHashtag => null,
-                                        };
-                                    final ownRegion = connector
-                                        .getChannelRegion(widget.channel.index);
-                                    final region = connector
-                                        .getEffectiveChannelRegion(
-                                          widget.channel.index,
-                                        );
-                                    final defaultSuffix = ownRegion.isEmpty
-                                        ? ' ${context.l10n.channels_regionDefaultSuffix}'
-                                        : '';
-                                    final radioDefault =
-                                        connector.defaultFloodScopeName;
-                                    final regionText = region.isNotEmpty
-                                        ? '${context.l10n.channels_regionSetTo(region)}$defaultSuffix'
-                                        : radioDefault != null &&
-                                              connector
-                                                  .channelUsesRadioDefaultScope(
-                                                    widget.channel.index,
-                                                  )
-                                        ? '${context.l10n.channels_regionSetTo(radioDefault)} ${context.l10n.channels_regionRadioDefaultSuffix}'
-                                        : null;
-                                    // "Public / Public" says nothing twice.
-                                    final repeatsName =
-                                        privacy?.toLowerCase() ==
-                                        widget.channel.name.toLowerCase();
-                                    final subtitle = [
-                                      if (!repeatsName) ?privacy,
-                                      ?regionText,
-                                    ].join(' • ');
-                                    if (subtitle.isEmpty) {
-                                      return const SizedBox.shrink();
-                                    }
-                                    return Text(
-                                      subtitle,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(fontSize: 12),
-                                    );
-                                  },
-                                ),
-                              ],
-                            ),
+                  : Semantics(
+                      button: true,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => openRegionSelectDialog(widget.channel),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            minHeight: kMinInteractiveDimension,
                           ),
-                        ],
+                          child: Row(
+                            children: [
+                              // A hashtag name already starts with '#'; a # icon
+                              // before it would read "# #name".
+                              if (!widget.channel.name.startsWith('#')) ...[
+                                _channelIcon(widget.channel),
+                                const SizedBox(width: 8),
+                              ],
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      widget.channel.name.isEmpty
+                                          ? context.l10n.channels_channelIndex(
+                                              widget.channel.index,
+                                            )
+                                          : widget.channel.name,
+                                      style: const TextStyle(fontSize: 16),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    Consumer<MeshCoreConnector>(
+                                      builder: (context, connector, _) {
+                                        // Hashtag channels get no type label: the # icon
+                                        // and name already say it, and the title needs the
+                                        // room.
+                                        final privacy =
+                                            switch (Channel.getChannelType(
+                                              widget.channel,
+                                              _communityIndex,
+                                            )) {
+                                              ChannelType.public =>
+                                                context.l10n.channels_public,
+                                              ChannelType.hashtag => null,
+                                              ChannelType.private =>
+                                                context.l10n.channels_private,
+                                              ChannelType.communityPublic =>
+                                                context
+                                                    .l10n
+                                                    .community_publicChannel,
+                                              ChannelType.communityHashtag =>
+                                                null,
+                                            };
+                                        final ownRegion = connector
+                                            .getChannelRegion(
+                                              widget.channel.index,
+                                            );
+                                        final region = connector
+                                            .getEffectiveChannelRegion(
+                                              widget.channel.index,
+                                            );
+                                        final defaultSuffix = ownRegion.isEmpty
+                                            ? ' ${context.l10n.channels_regionDefaultSuffix}'
+                                            : '';
+                                        final radioDefault =
+                                            connector.defaultFloodScopeName;
+                                        final regionText = region.isNotEmpty
+                                            ? '${context.l10n.channels_regionSetTo(region)}$defaultSuffix'
+                                            : radioDefault != null &&
+                                                  connector
+                                                      .channelUsesRadioDefaultScope(
+                                                        widget.channel.index,
+                                                      )
+                                            ? '${context.l10n.channels_regionSetTo(radioDefault)} ${context.l10n.channels_regionRadioDefaultSuffix}'
+                                            : null;
+                                        // "Public / Public" says nothing twice.
+                                        final repeatsName =
+                                            privacy?.toLowerCase() ==
+                                            widget.channel.name.toLowerCase();
+                                        final subtitle = [
+                                          if (!repeatsName) ?privacy,
+                                          ?regionText,
+                                        ].join(' • ');
+                                        if (subtitle.isEmpty) {
+                                          return const SizedBox.shrink();
+                                        }
+                                        return Text(
+                                          subtitle,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(fontSize: 12),
+                                        );
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
               centerTitle: false,
@@ -2259,6 +2270,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       children: [
         IconButton(
           icon: Icon(Icons.location_on_outlined, color: scheme.primary),
+          tooltip: context.l10n.contacts_showOnMap,
           padding: EdgeInsets.zero,
           constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
           onPressed: () {

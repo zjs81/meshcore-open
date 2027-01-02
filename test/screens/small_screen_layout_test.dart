@@ -99,6 +99,9 @@ import 'package:meshcore_open/storage/telemetry_history_store.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
 import 'package:meshcore_open/widgets/routing_sheet.dart';
 import 'package:meshcore_open/widgets/telemetry_location_map.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+
+import '../support/accessibility_problems.dart';
 
 /// Renders every screen on a small phone (320x568, the narrowest common
 /// width) at several text scales, plus a desktop window, and fails on any
@@ -712,6 +715,13 @@ void main() {
       );
 
   setUpAll(() async {
+    PackageInfo.setMockInitialValues(
+      appName: 'MeshCore Open',
+      packageName: 'com.meshcore.meshcore_open',
+      version: '1.0.0',
+      buildNumber: '1',
+      buildSignature: '',
+    );
     // A cached banner record, so the connect screen shows its banner.
     SharedPreferences.setMockInitialValues({
       'node_banner_txt': 'v=1;on=1;url=https://example.com/node',
@@ -769,6 +779,12 @@ void main() {
                 ])
               : shared;
           final overflows = <String>[];
+          // Once per screen is enough: names, sizes and colours don't depend on
+          // the text scale.
+          final semantics = scale == 1.0 && size.width == 320
+              ? tester.ensureSemantics()
+              : null;
+          final accessibility = <String>[];
           final previous = FlutterError.onError;
           FlutterError.onError = (details) {
             final text = details.exceptionAsString();
@@ -819,6 +835,10 @@ void main() {
               await tester.pump(const Duration(milliseconds: 100));
             }
           }
+          if (semantics != null) {
+            accessibility.addAll(await accessibilityProblems(tester));
+            semantics.dispose();
+          }
           await tester.pumpWidget(const SizedBox());
           // Radio Stats sets the stats poll back to 30 s as it closes;
           // restart it on the real clock, as the poll runs while connected.
@@ -830,6 +850,7 @@ void main() {
 
           FlutterError.onError = previous;
           expect(overflows, isEmpty, reason: overflows.join('\n---\n'));
+          expect(accessibility, isEmpty, reason: accessibility.join('\n'));
         });
       }
     }

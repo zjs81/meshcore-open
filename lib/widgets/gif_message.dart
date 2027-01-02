@@ -179,24 +179,29 @@ class _GifMessageState extends State<GifMessage> {
       );
     }
 
-    return GestureDetector(
-      onTap: _togglePause,
-      child: Container(
-        color: widget.backgroundColor,
-        width: displayWidth,
-        height: displayHeight,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            content,
-            if (_isPaused && _image != null)
-              Container(
-                color: Colors.black.withValues(alpha: 0.2),
-                child: const Center(
-                  child: Icon(Icons.pause, color: Colors.white70, size: 28),
+    return Semantics(
+      image: true,
+      button: true,
+      label: context.l10n.mcoimg_imagePreview,
+      child: GestureDetector(
+        onTap: _togglePause,
+        child: Container(
+          color: widget.backgroundColor,
+          width: displayWidth,
+          height: displayHeight,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              content,
+              if (_isPaused && _image != null)
+                Container(
+                  color: Colors.black.withValues(alpha: 0.2),
+                  child: const Center(
+                    child: Icon(Icons.pause, color: Colors.white70, size: 28),
+                  ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );

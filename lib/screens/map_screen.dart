@@ -1762,60 +1762,65 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         ? 54.0
         : count >= 16
         ? 50.0
-        : count >= 6
-        ? 46.0
-        : 42.0;
+        : 48.0;
     return Marker(
       point: center,
       width: size,
       height: size,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: Semantics(
+        button: true,
+        label:
+            '${context.l10n.map_nodesCount(count)}. ${context.l10n.map_zoomIn}',
+        excludeSemantics: true,
         onTap: () => _zoomToCluster(members),
-        child: Container(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: MapPalette.cluster,
-            border: Border.all(color: MapPalette.markerOutline, width: 3),
-            boxShadow: const [
-              BoxShadow(
-                color: MapPalette.markerShadow,
-                blurRadius: 8,
-                offset: Offset(0, 3),
-              ),
-            ],
-          ),
-          alignment: Alignment.center,
-          // The marker has a fixed size; large text scales shrink to fit it.
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  '$count',
-                  style: MeshTheme.mono(
-                    fontSize: count >= 100 ? 13 : 15,
-                    fontWeight: FontWeight.w800,
-                    color: MapPalette.markerOutline,
-                  ),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _zoomToCluster(members),
+          child: Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: MapPalette.cluster,
+              border: Border.all(color: MapPalette.markerOutline, width: 3),
+              boxShadow: const [
+                BoxShadow(
+                  color: MapPalette.markerShadow,
+                  blurRadius: 8,
+                  offset: Offset(0, 3),
                 ),
-                if (online > 0)
-                  Container(
-                    width: 7,
-                    height: 7,
-                    margin: const EdgeInsets.only(top: 1),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: MapPalette.online,
-                      border: Border.all(
-                        color: MapPalette.markerOutline,
-                        width: 1,
-                      ),
+              ],
+            ),
+            alignment: Alignment.center,
+            // The marker has a fixed size; large text scales shrink to fit it.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    '$count',
+                    style: MeshTheme.mono(
+                      fontSize: count >= 100 ? 13 : 15,
+                      fontWeight: FontWeight.w800,
+                      color: MapPalette.markerOutline,
                     ),
                   ),
-              ],
+                  if (online > 0)
+                    Container(
+                      width: 7,
+                      height: 7,
+                      margin: const EdgeInsets.only(top: 1),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: MapPalette.online,
+                        border: Border.all(
+                          color: MapPalette.markerOutline,
+                          width: 1,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ),
@@ -2191,39 +2196,47 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                   side: BorderSide(color: _overlayBorderColor),
                 ),
                 clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: () => setState(() => _statsExpanded = !_statsExpanded),
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 46),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.hub,
-                          size: 18,
-                          color: MeshMapTheme.of(context).accent,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          '$visibleCount',
-                          style: MeshTheme.mono(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            color: _overlayPrimaryTextColor,
+                child: Semantics(
+                  button: true,
+                  expanded: _statsExpanded,
+                  label: context.l10n.map_visible,
+                  child: InkWell(
+                    onTap: () =>
+                        setState(() => _statsExpanded = !_statsExpanded),
+                    child: Container(
+                      constraints: const BoxConstraints(
+                        minHeight: kMinInteractiveDimension,
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.hub,
+                            size: 18,
+                            color: MeshMapTheme.of(context).accent,
                           ),
-                        ),
-                        const SizedBox(width: 2),
-                        AnimatedRotation(
-                          turns: _statsExpanded ? 0.5 : 0,
-                          duration: const Duration(milliseconds: 200),
-                          child: Icon(
-                            Icons.expand_more,
-                            size: 16,
-                            color: _overlayPrimaryTextColor,
+                          const SizedBox(width: 6),
+                          Text(
+                            '$visibleCount',
+                            style: MeshTheme.mono(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: _overlayPrimaryTextColor,
+                            ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 2),
+                          AnimatedRotation(
+                            turns: _statsExpanded ? 0.5 : 0,
+                            duration: const Duration(milliseconds: 200),
+                            child: Icon(
+                              Icons.expand_more,
+                              size: 16,
+                              color: _overlayPrimaryTextColor,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

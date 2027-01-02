@@ -69,67 +69,71 @@ class _GetNodeBannerState extends State<GetNodeBanner> {
             side: BorderSide(color: scheme.primary.withValues(alpha: 0.4)),
           ),
           clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: open,
-            child: SingleChildScrollView(
-              padding: const EdgeInsetsDirectional.fromSTEB(14, 2, 2, 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    children: [
-                      Icon(Icons.router_outlined, size: 24, color: ink),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          config.title ?? l10n.scanner_getNodeTitle,
-                          style: textTheme.titleMedium?.copyWith(
-                            color: ink,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      IconButton(
-                        icon: Icon(Icons.close, color: ink),
-                        tooltip: l10n.common_close,
-                        onPressed: () => setState(() => _closed = true),
-                      ),
-                    ],
-                  ),
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(end: 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      mainAxisSize: MainAxisSize.min,
+          child: Semantics(
+            link: true,
+            label: config.title ?? l10n.scanner_getNodeTitle,
+            child: InkWell(
+              onTap: open,
+              child: SingleChildScrollView(
+                padding: const EdgeInsetsDirectional.fromSTEB(14, 2, 2, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
                       children: [
-                        Text(
-                          config.body ?? l10n.scanner_getNodeBody,
-                          style: textTheme.bodyMedium?.copyWith(
-                            color: ink,
-                            height: 1.35,
+                        Icon(Icons.router_outlined, size: 24, color: ink),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            config.title ?? l10n.scanner_getNodeTitle,
+                            style: textTheme.titleMedium?.copyWith(
+                              color: ink,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 10),
-                        FilledButton.icon(
-                          onPressed: open,
-                          icon: const Icon(Icons.shopping_cart_outlined),
-                          label: Text(
-                            config.action ?? l10n.scanner_getNodeAction,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          l10n.scanner_getNodeDisclosure,
-                          textAlign: TextAlign.center,
-                          style: textTheme.bodySmall?.copyWith(
-                            color: ink.withValues(alpha: 0.8),
-                          ),
+                        IconButton(
+                          icon: Icon(Icons.close, color: ink),
+                          tooltip: l10n.common_close,
+                          onPressed: () => setState(() => _closed = true),
                         ),
                       ],
                     ),
-                  ),
-                ],
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            config.body ?? l10n.scanner_getNodeBody,
+                            style: textTheme.bodyMedium?.copyWith(
+                              color: ink,
+                              height: 1.35,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          FilledButton.icon(
+                            onPressed: open,
+                            icon: const Icon(Icons.shopping_cart_outlined),
+                            label: Text(
+                              config.action ?? l10n.scanner_getNodeAction,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            l10n.scanner_getNodeDisclosure,
+                            textAlign: TextAlign.center,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: ink.withValues(alpha: 0.8),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

@@ -853,7 +853,6 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
           : const Icon(Icons.refresh, size: 20),
       onPressed: isRefreshing ? null : onRefresh,
       tooltip: tooltip,
-      visualDensity: VisualDensity.compact,
     );
   }
 
@@ -1439,7 +1438,6 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
             showSelectedIcon: false,
             style: const ButtonStyle(
               minimumSize: WidgetStatePropertyAll(Size.fromHeight(40)),
-              visualDensity: VisualDensity.compact,
             ),
             segments: [
               segment(
@@ -1481,7 +1479,6 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
             icon: const Icon(Icons.refresh, size: 18),
             onPressed: _refreshRadioSettings,
             tooltip: l10n.repeater_refreshRadioSettings,
-            visualDensity: VisualDensity.compact,
             padding: EdgeInsets.zero,
           );
 
@@ -1747,7 +1744,6 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
                         icon: const Icon(Icons.cancel, size: 24),
                         onPressed: (() => _stopSearchingForKeyPair = true),
                         tooltip: l10n.repeater_stopGeneratingPrvKey,
-                        visualDensity: VisualDensity.compact,
                       )
                     : IconButton(
                         icon: const Icon(Icons.casino_rounded, size: 24),
@@ -1755,7 +1751,6 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
                           _startSearchingForKeyPair();
                         },
                         tooltip: l10n.repeater_generatePrvKey,
-                        visualDensity: VisualDensity.compact,
                       ),
               ),
             ],
