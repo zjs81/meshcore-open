@@ -22,8 +22,8 @@ jobs:
   android:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: "temurin"
           java-version: "17"
@@ -32,7 +32,7 @@ jobs:
           flutter-version-file: pubspec.yaml
           cache: true
       - name: Cache Gradle
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.gradle/caches
@@ -46,7 +46,7 @@ jobs:
   ios:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: pubspec.yaml
@@ -58,7 +58,7 @@ jobs:
   linux:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Read Linux SDK pin
         id: linux-sdk
         run: echo "version=$(jq -r '.flutter.version' scripts/appimage-tools.json)" >> "$GITHUB_OUTPUT"
@@ -70,7 +70,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config jq libgtk-3-dev librsvg2-dev libgirepository1.0-dev libgtk-3-bin libgdk-pixbuf2.0-bin libgdk-pixbuf-2.0-dev dpkg-dev patchelf file desktop-file-utils xdg-user-dirs shellcheck libssl-dev libunwind-dev libvulkan-dev libgl1-mesa-dev libasound2-dev libsecret-1-dev libgpg-error0
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/meshcore-open/appimage
           key: linux-appimage-x86_64-${{ hashFiles('scripts/appimage-tools.json') }}
@@ -80,12 +80,12 @@ jobs:
           bash scripts/appimage/test_packaging.sh
       - run: scripts/onnx.sh "$MESHCORE_LINUX_ONNX"
       - run: flutter build linux --release --no-pub
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
       - name: Read AppImage base image
         id: appimage-base
         run: echo "image=$(jq -r '.ubuntu' scripts/appimage-tools.json)" >> "$GITHUB_OUTPUT"
       - name: Build cached x86_64 runtime test image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: scripts
           file: scripts/appimage/Dockerfile
@@ -101,7 +101,7 @@ jobs:
         run: |
           mkdir -p build/appimage-runtime
           docker run --rm --stop-timeout 15 --user "$(id -u):$(id -g)" --mount "type=bind,source=$PWD/build/linux/x64/release/meshcore-open-x86_64.AppImage,target=/artifact.AppImage,readonly" --mount "type=bind,source=$PWD/scripts/appimage/test_runtime.sh,target=/test_runtime.sh,readonly" --mount "type=bind,source=$PWD/scripts/appimage/dependencies.sh,target=/dependencies.sh,readonly" --mount "type=bind,source=$PWD/build/appimage-runtime,target=/results" meshcore-appimage-runtime:ci env MESHCORE_APPIMAGE_DEPENDENCIES=/dependencies.sh timeout --verbose --signal=TERM --kill-after=15s 300s xvfb-run -a bash /test_runtime.sh /artifact.AppImage /results
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: linux-x86_64-appimage
@@ -117,7 +117,7 @@ jobs:
           version="$(sed -n 's/^version: *//p' pubspec.yaml)"
           mkdir -p dist
           cp build/linux/x64/release/meshcore-open-x86_64.AppImage "dist/meshcore-open-${version}-linux-x86_64.AppImage"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: startsWith(github.ref, 'refs/tags/')
         with:
           name: release-linux-x86_64
@@ -127,7 +127,7 @@ jobs:
   linux-arm64:
     runs-on: ubuntu-24.04-arm
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Read Flutter source pin
         id: flutter-arm
         run: echo "revision=$(jq -r '.flutter.source_revision' scripts/appimage-tools.json)" >> "$GITHUB_OUTPUT"
@@ -152,7 +152,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config jq libgtk-3-dev librsvg2-dev libgirepository1.0-dev libgtk-3-bin libgdk-pixbuf2.0-bin libgdk-pixbuf-2.0-dev dpkg-dev patchelf file desktop-file-utils xdg-user-dirs shellcheck libssl-dev libunwind-dev libvulkan-dev libgl1-mesa-dev libasound2-dev libsecret-1-dev libgpg-error0
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/meshcore-open/appimage
           key: linux-appimage-aarch64-${{ hashFiles('scripts/appimage-tools.json') }}
@@ -167,12 +167,12 @@ jobs:
             tail -n 200 build/linux-arm64-build.log
             exit 1
           fi
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
       - name: Read AppImage base image
         id: appimage-base
         run: echo "image=$(jq -r '.ubuntu' scripts/appimage-tools.json)" >> "$GITHUB_OUTPUT"
       - name: Build cached ARM64 runtime test image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: scripts
           file: scripts/appimage/Dockerfile
@@ -188,7 +188,7 @@ jobs:
         run: |
           mkdir -p build/appimage-runtime
           docker run --rm --stop-timeout 15 --platform linux/arm64 --user "$(id -u):$(id -g)" --mount "type=bind,source=$PWD/build/linux/arm64/release/meshcore-open-aarch64.AppImage,target=/artifact.AppImage,readonly" --mount "type=bind,source=$PWD/scripts/appimage/test_runtime.sh,target=/test_runtime.sh,readonly" --mount "type=bind,source=$PWD/scripts/appimage/dependencies.sh,target=/dependencies.sh,readonly" --mount "type=bind,source=$PWD/build/appimage-runtime,target=/results" meshcore-appimage-runtime-arm64:ci env MESHCORE_APPIMAGE_DEPENDENCIES=/dependencies.sh timeout --verbose --signal=TERM --kill-after=15s 300s xvfb-run -a bash /test_runtime.sh /artifact.AppImage /results
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: linux-arm64-appimage
@@ -206,7 +206,7 @@ jobs:
           version="$(sed -n 's/^version: *//p' pubspec.yaml)"
           mkdir -p dist
           cp build/linux/arm64/release/meshcore-open-aarch64.AppImage "dist/meshcore-open-${version}-linux-aarch64.AppImage"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: startsWith(github.ref, 'refs/tags/')
         with:
           name: release-linux-aarch64
@@ -216,7 +216,7 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The current windows-latest image no longer ships unzip, which
       # flutter-action's setup.sh needs to extract the SDK archive.
       - name: Install unzip
@@ -257,7 +257,7 @@ jobs:
           mkdir -p dist
           cp -r build/windows/x64/runner/Release "dist/${name}"
           (cd dist && 7z a -tzip "${name}.zip" "${name}" > /dev/null && rm -rf "${name}")
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: startsWith(github.ref, 'refs/tags/')
         with:
           name: release-windows-x64
@@ -267,7 +267,7 @@ jobs:
   macos:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: pubspec.yaml
@@ -281,7 +281,7 @@ jobs:
           version="$(sed -n 's/^version: *//p' pubspec.yaml)"
           mkdir -p dist
           ditto -c -k --sequesterRsrc --keepParent "build/macos/Build/Products/Release/MeshCore Open.app" "dist/meshcore-open-${version}-macos.zip"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: startsWith(github.ref, 'refs/tags/')
         with:
           name: release-macos
@@ -291,13 +291,13 @@ jobs:
   web:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: pubspec.yaml
           cache: true
       - run: flutter pub get
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: web/fallback-fonts
           key: web-fallback-fonts-${{ hashFiles('scripts/web-fallback-fonts.json', 'web/fallback-fonts/LICENSE.txt') }}
@@ -310,7 +310,7 @@ jobs:
           version="$(sed -n 's/^version: *//p' pubspec.yaml)"
           mkdir -p dist
           (cd build/web && zip -qr "$GITHUB_WORKSPACE/dist/meshcore-open-${version}-web.zip" .)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: startsWith(github.ref, 'refs/tags/')
         with:
           name: release-web
@@ -336,8 +336,8 @@ jobs:
       GH_REPO: ${{ github.repository }}
       TAG: ${{ github.ref_name }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           pattern: release-*
           path: dist
