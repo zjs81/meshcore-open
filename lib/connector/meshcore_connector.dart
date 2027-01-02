@@ -11614,6 +11614,9 @@ class MeshCoreConnector extends ChangeNotifier {
         lastSeen: lastSeen.isAfter(existing.lastSeen)
             ? lastSeen
             : existing.lastSeen,
+        // This position replaces the telemetry one, so the radio's next record
+        // may replace it again.
+        clearTelemetryFix: hasLocation,
         pathOverride: existing.pathOverride, // Preserve user's path choice
         pathOverrideBytes: existing.pathOverrideBytes,
       );
