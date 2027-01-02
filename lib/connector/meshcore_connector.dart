@@ -2654,8 +2654,10 @@ class MeshCoreConnector extends ChangeNotifier {
   /// storage.
   Future<void> reloadMessageHistory() async {
     forgetStoredHistoryCounts();
-    // Messages that arrived during the restore.
-    await flushPendingWrites();
+    // Messages that arrived during the restore, or while these are saved.
+    do {
+      await flushPendingWrites();
+    } while (_coalescedWrites.hasPending);
     final contactKeys = _loadedConversationKeys.toList();
     _clearLoadedHistory();
     notifyListeners();

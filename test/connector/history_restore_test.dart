@@ -117,5 +117,15 @@ void main() {
 
     const all = ['text 1', 'text 2', 'text 3'];
     expect(await stored(), [all, all]);
+
+    receive('text 4');
+    final reload = connector.reloadMessageHistory();
+    receive('text 5');
+    await reload;
+    await connector.flushPendingWrites();
+    expect(await stored(), [
+      [...all, 'text 4', 'text 5'],
+      [...all, 'text 4', 'text 5'],
+    ], reason: 'messages that arrive during the reload');
   });
 }
