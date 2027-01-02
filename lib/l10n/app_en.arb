@@ -688,6 +688,31 @@
   "appSettings_channelMessageNotificationsSubtitle": "Show notification when receiving channel messages",
   "appSettings_advertisementNotifications": "Advertisement Notifications",
   "appSettings_advertisementNotificationsSubtitle": "Show notification when new nodes are discovered",
+  "appLock_title": "App Lock",
+  "appLock_enable": "Lock MeshCore Open",
+  "appLock_enableSubtitle": "Ask for fingerprint, face or device code when you open the app",
+  "appLock_delay": "Lock After",
+  "appLock_immediately": "Immediately",
+  "appLock_afterMinutes": "{count, plural, one{{count} minute} other{{count} minutes}}",
+  "@appLock_afterMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appLock_afterHours": "{count, plural, one{{count} hour} other{{count} hours}}",
+  "@appLock_afterHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appLock_unlock": "Unlock",
+  "appLock_reason": "Unlock MeshCore Open",
+  "appLock_tooManyAttempts": "Too many attempts. Try again later.",
+  "appLock_noScreenLock": "Set up a screen lock on this device first.",
   "appSettings_messaging": "Messaging",
   "appSettings_clearPathOnMaxRetry": "Clear Path on Max Retry",
   "appSettings_clearPathOnMaxRetrySubtitle": "Reset the contact's saved path after every send attempt fails",

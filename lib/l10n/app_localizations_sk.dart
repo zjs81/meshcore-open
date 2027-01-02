@@ -1558,6 +1558,62 @@ class AppLocalizationsSk extends AppLocalizations {
       'Zobraziť upozornenie, keď sa objavia nové uzly.';
 
   @override
+  String get appLock_title => 'Zámok aplikácie';
+
+  @override
+  String get appLock_enable => 'Zamykať MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Pri otvorení vyžadovať odtlačok prsta, tvár alebo kód zariadenia';
+
+  @override
+  String get appLock_delay => 'Zamknúť po';
+
+  @override
+  String get appLock_immediately => 'Ihneď';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minútach',
+      many: '$count minútach',
+      few: '$count minútach',
+      one: '$count minúte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hodinách',
+      many: '$count hodinách',
+      few: '$count hodinách',
+      one: '$count hodine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Odomknúť';
+
+  @override
+  String get appLock_reason => 'Odomknúť MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts =>
+      'Príliš veľa pokusov. Skúste to neskôr.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Najprv na tomto zariadení nastavte zámok obrazovky.';
+
+  @override
   String get appSettings_messaging => 'Správy';
 
   @override

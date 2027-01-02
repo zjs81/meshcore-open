@@ -134,6 +134,10 @@ class AppSettings {
   final bool notifyOnNewMessage;
   final bool notifyOnNewChannelMessage;
   final bool notifyOnNewAdvert;
+  final bool appLockEnabled;
+
+  /// How long the app may be left before it locks.
+  final Duration appLockDelay;
   final bool autoSendZeroHopAdvertOnGpsUpdate;
   final int gpsIntervalSeconds;
   final bool autoRouteRotationEnabled;
@@ -319,6 +323,8 @@ class AppSettings {
     this.notifyOnNewMessage = true,
     this.notifyOnNewChannelMessage = true,
     this.notifyOnNewAdvert = true,
+    this.appLockEnabled = false,
+    this.appLockDelay = const Duration(minutes: 1),
     this.autoSendZeroHopAdvertOnGpsUpdate = false,
     this.gpsIntervalSeconds = 900,
     this.autoRouteRotationEnabled = true,
@@ -433,6 +439,8 @@ class AppSettings {
       'notify_on_new_message': notifyOnNewMessage,
       'notify_on_new_channel_message': notifyOnNewChannelMessage,
       'notify_on_new_advert': notifyOnNewAdvert,
+      'app_lock_enabled': appLockEnabled,
+      'app_lock_delay_seconds': appLockDelay.inSeconds,
       'auto_send_zero_hop_advert_on_gps_update':
           autoSendZeroHopAdvertOnGpsUpdate,
       'gps_interval_seconds': gpsIntervalSeconds,
@@ -582,6 +590,10 @@ class AppSettings {
       notifyOnNewChannelMessage:
           json['notify_on_new_channel_message'] as bool? ?? true,
       notifyOnNewAdvert: json['notify_on_new_advert'] as bool? ?? true,
+      appLockEnabled: json['app_lock_enabled'] as bool? ?? false,
+      appLockDelay: Duration(
+        seconds: (json['app_lock_delay_seconds'] as num?)?.toInt() ?? 60,
+      ),
       autoSendZeroHopAdvertOnGpsUpdate:
           json['auto_send_zero_hop_advert_on_gps_update'] as bool? ?? false,
       gpsIntervalSeconds:
@@ -771,6 +783,8 @@ class AppSettings {
     bool? notifyOnNewMessage,
     bool? notifyOnNewChannelMessage,
     bool? notifyOnNewAdvert,
+    bool? appLockEnabled,
+    Duration? appLockDelay,
     bool? autoSendZeroHopAdvertOnGpsUpdate,
     int? gpsIntervalSeconds,
     bool? autoRouteRotationEnabled,
@@ -868,6 +882,8 @@ class AppSettings {
       notifyOnNewChannelMessage:
           notifyOnNewChannelMessage ?? this.notifyOnNewChannelMessage,
       notifyOnNewAdvert: notifyOnNewAdvert ?? this.notifyOnNewAdvert,
+      appLockEnabled: appLockEnabled ?? this.appLockEnabled,
+      appLockDelay: appLockDelay ?? this.appLockDelay,
       autoSendZeroHopAdvertOnGpsUpdate:
           autoSendZeroHopAdvertOnGpsUpdate ??
           this.autoSendZeroHopAdvertOnGpsUpdate,

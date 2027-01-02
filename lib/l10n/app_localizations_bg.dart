@@ -1566,6 +1566,58 @@ class AppLocalizationsBg extends AppLocalizations {
       'Покажи известие, когато бъдат открити нови възли.';
 
   @override
+  String get appLock_title => 'Заключване на приложението';
+
+  @override
+  String get appLock_enable => 'Заключване на MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'При отваряне да се иска пръстов отпечатък, лице или код на устройството';
+
+  @override
+  String get appLock_delay => 'Заключване след';
+
+  @override
+  String get appLock_immediately => 'Веднага';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count минути',
+      one: '$count минута',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count часа',
+      one: '$count час',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Отключване';
+
+  @override
+  String get appLock_reason => 'Отключване на MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts =>
+      'Твърде много опити. Опитайте по-късно.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Първо задайте заключване на екрана на това устройство.';
+
+  @override
   String get appSettings_messaging => 'Съобщения';
 
   @override

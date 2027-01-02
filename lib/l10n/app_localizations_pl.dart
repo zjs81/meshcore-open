@@ -1574,6 +1574,62 @@ class AppLocalizationsPl extends AppLocalizations {
       'Wyświetl powiadomienie, gdy zostaną wykryte nowe węzły.';
 
   @override
+  String get appLock_title => 'Blokada aplikacji';
+
+  @override
+  String get appLock_enable => 'Blokuj MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Przy otwieraniu pytaj o odcisk palca, twarz lub kod urządzenia';
+
+  @override
+  String get appLock_delay => 'Blokuj po';
+
+  @override
+  String get appLock_immediately => 'Natychmiast';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutach',
+      many: '$count minutach',
+      few: '$count minutach',
+      one: '$count minucie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count godzinach',
+      many: '$count godzinach',
+      few: '$count godzinach',
+      one: '$count godzinie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Odblokuj';
+
+  @override
+  String get appLock_reason => 'Odblokuj MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts =>
+      'Zbyt wiele prób. Spróbuj ponownie później.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Najpierw ustaw blokadę ekranu na tym urządzeniu.';
+
+  @override
   String get appSettings_messaging => 'Wiadomości';
 
   @override

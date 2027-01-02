@@ -1564,6 +1564,58 @@ class AppLocalizationsFr extends AppLocalizations {
       'Afficher une notification lors de la découverte de nouveaux nœuds';
 
   @override
+  String get appLock_title => 'Verrouillage de l’application';
+
+  @override
+  String get appLock_enable => 'Verrouiller MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Demander l’empreinte, le visage ou le code de l’appareil à l’ouverture';
+
+  @override
+  String get appLock_delay => 'Verrouiller après';
+
+  @override
+  String get appLock_immediately => 'Immédiatement';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '$count minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count heures',
+      one: '$count heure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Déverrouiller';
+
+  @override
+  String get appLock_reason => 'Déverrouiller MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts =>
+      'Trop de tentatives. Réessayez plus tard.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Configurez d’abord un verrouillage d’écran sur cet appareil.';
+
+  @override
   String get appSettings_messaging => 'Messagerie';
 
   @override

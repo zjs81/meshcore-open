@@ -1562,6 +1562,58 @@ class AppLocalizationsPt extends AppLocalizations {
       'Mostrar notificação quando novos nós forem descobertos';
 
   @override
+  String get appLock_title => 'Bloqueio do aplicativo';
+
+  @override
+  String get appLock_enable => 'Bloquear o MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Pedir impressão digital, rosto ou código do dispositivo ao abrir';
+
+  @override
+  String get appLock_delay => 'Bloquear após';
+
+  @override
+  String get appLock_immediately => 'Imediatamente';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutos',
+      one: '$count minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count horas',
+      one: '$count hora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Desbloquear';
+
+  @override
+  String get appLock_reason => 'Desbloquear o MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts =>
+      'Muitas tentativas. Tente novamente mais tarde.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Configure primeiro um bloqueio de tela neste dispositivo.';
+
+  @override
   String get appSettings_messaging => 'Mensagens';
 
   @override
@@ -12907,6 +12959,58 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get appSettings_advertisementNotificationsSubtitle =>
       'Mostrar notificação quando são descobertos novos nós';
+
+  @override
+  String get appLock_title => 'Bloqueio da aplicação';
+
+  @override
+  String get appLock_enable => 'Bloquear o MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Pedir impressão digital, rosto ou código do dispositivo ao abrir';
+
+  @override
+  String get appLock_delay => 'Bloquear após';
+
+  @override
+  String get appLock_immediately => 'Imediatamente';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutos',
+      one: '$count minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count horas',
+      one: '$count hora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Desbloquear';
+
+  @override
+  String get appLock_reason => 'Desbloquear o MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts =>
+      'Demasiadas tentativas. Tente novamente mais tarde.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Configure primeiro um bloqueio de ecrã neste dispositivo.';
 
   @override
   String get appSettings_messaging => 'Mensagens';

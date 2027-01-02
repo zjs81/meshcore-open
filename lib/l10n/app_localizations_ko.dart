@@ -1486,6 +1486,55 @@ class AppLocalizationsKo extends AppLocalizations {
       '새 노드가 발견되었을 때 알림 표시';
 
   @override
+  String get appLock_title => '앱 잠금';
+
+  @override
+  String get appLock_enable => 'MeshCore Open 잠그기';
+
+  @override
+  String get appLock_enableSubtitle => '앱을 열 때 지문, 얼굴 또는 기기 비밀번호를 요청합니다';
+
+  @override
+  String get appLock_delay => '잠금까지의 시간';
+
+  @override
+  String get appLock_immediately => '즉시';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count분',
+      one: '1분',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count시간',
+      one: '1시간',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => '잠금 해제';
+
+  @override
+  String get appLock_reason => 'MeshCore Open 잠금 해제';
+
+  @override
+  String get appLock_tooManyAttempts => '시도 횟수가 너무 많습니다. 나중에 다시 시도하세요.';
+
+  @override
+  String get appLock_noScreenLock => '먼저 이 기기에서 화면 잠금을 설정하세요.';
+
+  @override
   String get appSettings_messaging => '메시징';
 
   @override

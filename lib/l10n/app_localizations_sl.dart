@@ -1559,6 +1559,62 @@ class AppLocalizationsSl extends AppLocalizations {
       'Pokaži obvestilo, ko so najdene nove naprave.';
 
   @override
+  String get appLock_title => 'Zaklep aplikacije';
+
+  @override
+  String get appLock_enable => 'Zakleni MeshCore Open';
+
+  @override
+  String get appLock_enableSubtitle =>
+      'Ob odprtju zahtevaj prstni odtis, obraz ali kodo naprave';
+
+  @override
+  String get appLock_delay => 'Zakleni po';
+
+  @override
+  String get appLock_immediately => 'Takoj';
+
+  @override
+  String appLock_afterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutah',
+      few: '$count minutah',
+      two: '$count minutah',
+      one: '$count minuti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appLock_afterHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count urah',
+      few: '$count urah',
+      two: '$count urah',
+      one: '$count uri',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appLock_unlock => 'Odkleni';
+
+  @override
+  String get appLock_reason => 'Odkleni MeshCore Open';
+
+  @override
+  String get appLock_tooManyAttempts =>
+      'Preveč poskusov. Poskusite znova pozneje.';
+
+  @override
+  String get appLock_noScreenLock =>
+      'Najprej na tej napravi nastavite zaklep zaslona.';
+
+  @override
   String get appSettings_messaging => 'Komuniciranje';
 
   @override

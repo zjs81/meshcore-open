@@ -2803,6 +2803,72 @@ abstract class AppLocalizations {
   /// **'Show notification when new nodes are discovered'**
   String get appSettings_advertisementNotificationsSubtitle;
 
+  /// No description provided for @appLock_title.
+  ///
+  /// In en, this message translates to:
+  /// **'App Lock'**
+  String get appLock_title;
+
+  /// No description provided for @appLock_enable.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock MeshCore Open'**
+  String get appLock_enable;
+
+  /// No description provided for @appLock_enableSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for fingerprint, face or device code when you open the app'**
+  String get appLock_enableSubtitle;
+
+  /// No description provided for @appLock_delay.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock After'**
+  String get appLock_delay;
+
+  /// No description provided for @appLock_immediately.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediately'**
+  String get appLock_immediately;
+
+  /// No description provided for @appLock_afterMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} minute} other{{count} minutes}}'**
+  String appLock_afterMinutes(int count);
+
+  /// No description provided for @appLock_afterHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} hour} other{{count} hours}}'**
+  String appLock_afterHours(int count);
+
+  /// No description provided for @appLock_unlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get appLock_unlock;
+
+  /// No description provided for @appLock_reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock MeshCore Open'**
+  String get appLock_reason;
+
+  /// No description provided for @appLock_tooManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again later.'**
+  String get appLock_tooManyAttempts;
+
+  /// No description provided for @appLock_noScreenLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a screen lock on this device first.'**
+  String get appLock_noScreenLock;
+
   /// No description provided for @appSettings_messaging.
   ///
   /// In en, this message translates to:

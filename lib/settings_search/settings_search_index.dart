@@ -21,6 +21,7 @@ import '../screens/privacy_settings_screen.dart';
 import '../screens/radio_settings_screen.dart';
 import '../screens/region_management_screen.dart';
 import '../screens/telemetry_screen.dart';
+import '../services/app_lock_service.dart';
 import '../services/app_settings_service.dart';
 import '../services/chat_text_scale_service.dart';
 import '../services/map_tile_cache_service.dart';
@@ -176,6 +177,7 @@ List<SettingsSearchEntry> settingsSearchEntries(BuildContext context) {
       rows(under(l10n.settings_appSettings, section), AppSettingsScreen.new);
   final appearance = app(l10n.appSettings_appearance);
   final notifications = app(l10n.appSettings_notifications);
+  final appLock = app(l10n.appLock_title);
   final messaging = app(l10n.appSettings_messaging);
   final routing = app(l10n.appSettings_routingSection);
   final repeaters = app(l10n.appSettings_repeatersAndRooms);
@@ -527,6 +529,18 @@ List<SettingsSearchEntry> settingsSearchEntries(BuildContext context) {
           description: l10n.appSettings_batteryOptimizationSubtitle,
           shownBy: l10n.appSettings_enableNotifications,
         ),
+    ],
+    if (context.read<AppLockService?>()?.isSupported ?? false) ...[
+      appLock(
+        Icons.lock_outline,
+        l10n.appLock_enable,
+        description: l10n.appLock_enableSubtitle,
+      ),
+      appLock(
+        Icons.timer_outlined,
+        l10n.appLock_delay,
+        shownBy: l10n.appLock_enable,
+      ),
     ],
     messaging(
       Icons.vertical_align_top,

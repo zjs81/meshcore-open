@@ -205,6 +205,14 @@ class AppSettingsService extends ChangeNotifier {
     await updateSettings(_settings.copyWith(notifyOnNewChannelMessage: value));
   }
 
+  Future<void> setAppLockEnabled(bool value) async {
+    await updateSettings(_settings.copyWith(appLockEnabled: value));
+  }
+
+  Future<void> setAppLockDelay(Duration value) async {
+    await updateSettings(_settings.copyWith(appLockDelay: value));
+  }
+
   Future<void> setNotifyOnNewAdvert(bool value) async {
     await updateSettings(_settings.copyWith(notifyOnNewAdvert: value));
   }

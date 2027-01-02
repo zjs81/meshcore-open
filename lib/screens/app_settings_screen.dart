@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
 import '../models/app_settings.dart';
+import '../services/app_lock_service.dart';
 import '../services/app_settings_service.dart';
 import '../services/background_service.dart';
 import '../services/image_codec_service.dart';
@@ -14,6 +15,7 @@ import '../services/map_tile_cache_service.dart';
 import '../services/notification_service.dart';
 import '../utils/platform_info.dart';
 import '../widgets/adaptive_app_bar_title.dart';
+import '../widgets/app_lock_settings_section.dart';
 import '../widgets/chat_text_size_setting.dart';
 import '../widgets/image_codec_models_section.dart';
 import '../widgets/confirm_clear_dialog.dart';
@@ -71,6 +73,15 @@ class AppSettingsScreen extends StatelessWidget {
                 const MeshCard(
                   padding: EdgeInsets.zero,
                   child: NotificationsSettingsSection(),
+                ),
+              ],
+
+              // APP LOCK: phones and tablets only.
+              if (context.read<AppLockService?>()?.isSupported ?? false) ...[
+                SectionHeader(context.l10n.appLock_title),
+                const MeshCard(
+                  padding: EdgeInsets.zero,
+                  child: AppLockSettingsSection(),
                 ),
               ],
 

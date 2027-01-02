@@ -5,6 +5,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
+import android.view.WindowManager
 import androidx.activity.enableEdgeToEdge
 import com.pravera.flutter_foreground_task.FlutterForegroundTaskLifecycleListener
 import com.pravera.flutter_foreground_task.FlutterForegroundTaskPlugin
@@ -16,7 +17,9 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.embedding.engine.FlutterShellArgs
 import io.flutter.embedding.engine.dart.DartExecutor
+import io.flutter.plugin.common.MethodChannel
 import io.flutter.util.ViewUtils
+import java.lang.ref.WeakReference
 
 // FlutterFragmentActivity (a ComponentActivity) so enableEdgeToEdge() works:
 // Android 15+ enforces edge-to-edge for apps targeting SDK 35, and the app
@@ -34,6 +37,11 @@ class MainActivity : FlutterFragmentActivity() {
         // Time the app gets after the service stops to finish its disconnect
         // and the writes it still has queued (the longest waits 5 s).
         const val REPLACE_DELAY_MS = 8_000L
+
+        // Whether the app lock hides the app from the recent apps. Kept here
+        // because a new activity must do the same.
+        var hidePreview = false
+        var current = WeakReference<MainActivity>(null)
 
         // MainActivity instances between onCreate and onDestroy.
         var liveActivities = 0
@@ -92,6 +100,8 @@ class MainActivity : FlutterFragmentActivity() {
         super.onCreate(savedInstanceState)
         // After super: FlutterFragmentActivity has created the decor view.
         imeInsets = ImeInsetReconciler(window.decorView).also { it.install() }
+        current = WeakReference(this)
+        applyPreview()
     }
 
     override fun onPostResume() {
@@ -113,6 +123,23 @@ class MainActivity : FlutterFragmentActivity() {
         val shellArgs = FlutterShellArgs.fromIntent(intent).toArray()
         val engine = FlutterEngine(applicationContext, shellArgs)
         engine.plugins.add(MeshcoreUsbFunctions())
+        // Here and not in configureFlutterEngine, which can run after the app
+        // has already asked.
+        MethodChannel(engine.dartExecutor.binaryMessenger, "meshcore_open/app_lock")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    // On Android 8 and older the system prompt needs an
+                    // AppCompat theme, which this activity does not have.
+                    "isSupported" ->
+                        result.success(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
+                    "hidePreview" -> {
+                        hidePreview = call.arguments as? Boolean ?: false
+                        current.get()?.applyPreview()
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
         ViewUtils.calculateMaximumDisplayMetrics(this, engine)
         engine.navigationChannel.setInitialRoute(initialRoute ?: "/")
         engine.dartExecutor.executeDartEntrypoint(
@@ -128,6 +155,17 @@ class MainActivity : FlutterFragmentActivity() {
 
     // Only onDestroy below may destroy the engine, not an intent extra.
     override fun shouldDestroyEngineWithHost(): Boolean = false
+
+    // Before Android 13 the only way also blocks screenshots.
+    private fun applyPreview() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            setRecentsScreenshotEnabled(!hidePreview)
+        } else if (hidePreview) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
