@@ -119,6 +119,7 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 31 | CMD_GET_CHANNEL | Get channel definition |
 | 32 | CMD_SET_CHANNEL | Set channel name and PSK |
 | 36 | CMD_SEND_TRACE_PATH | Request path trace |
+| 37 | CMD_SET_DEVICE_PIN | Save the Bluetooth PIN: `[37][pin uint32 LE]`, 0 (not fixed) or 100000 to 999999, else ERR. Used from the next start; `RESP_CODE_DEVICE_INFO` reports the saved PIN at once |
 | 38 | CMD_SET_OTHER_PARAMS | Set misc parameters |
 | 39 | CMD_SEND_TELEMETRY_REQ | Request sensor telemetry |
 | 40 | CMD_GET_CUSTOM_VAR | Get custom variables |

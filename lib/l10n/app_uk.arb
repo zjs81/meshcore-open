@@ -4710,5 +4710,16 @@
   "@telemetry_positions": {"placeholders": {"count": {"type": "int"}}},
   "telemetry_chartDescription": "{label}: відповідей: {count}, від {min} до {max}, останнє значення {latest}",
   "@telemetry_chartDescription": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}, "min": {"type": "String"}, "max": {"type": "String"}, "latest": {"type": "String"}}},
-  "backupRestore_telemetryHistory": "Історія телеметрії"
+  "backupRestore_telemetryHistory": "Історія телеметрії",
+  "settings_rebootToApply": "Радіо застосує збережені зміни після перезавантаження",
+  "settings_blePinSubtitle": "PIN, потрібний телефону для з'єднання в пару з радіо",
+  "blePin_info": "Радіо використовуватиме новий PIN після наступного перезавантаження.",
+  "blePin_fixed": "Фіксований PIN",
+  "blePin_fixedOnSubtitle": "Радіо завжди запитує цей PIN",
+  "blePin_fixedOffSubtitle": "Радіо з екраном показує новий PIN після кожного запуску, інші використовують PIN із прошивки, часто 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 цифр, перша не може бути 0",
+  "blePin_saved": "PIN збережено. Перезавантажте радіо, щоб він почав діяти.",
+  "blePin_pairingInfo": "Телефони, які вже з'єднані в пару, можуть підключатися й далі. Якщо після зміни з'єднати пару не вдається, видаліть радіо в налаштуваннях Bluetooth телефона та з'єднайте знову з новим PIN.",
+  "blePin_forgottenInfo": "Якщо ви забудете PIN, радіо з екраном його покаже. Для радіо без екрана потрібен USB-кабель, щоб задати новий."
 }

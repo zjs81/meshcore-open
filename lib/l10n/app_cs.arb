@@ -5334,5 +5334,16 @@
   "telemetry_visitsNote": "Přerušovaná čára označuje novou relaci.",
   "telemetry_positions": "{count, plural, =1{1 poloha} few{{count} polohy} many{{count} polohy} other{{count} poloh}}",
   "telemetry_chartDescription": "{label}: {count, plural, =1{1 odpověď} few{{count} odpovědi} many{{count} odpovědi} other{{count} odpovědí}}, od {min} do {max}, poslední {latest}",
-  "backupRestore_telemetryHistory": "Historie telemetrie"
+  "backupRestore_telemetryHistory": "Historie telemetrie",
+  "settings_rebootToApply": "Rádio použije uložené změny po restartu",
+  "settings_blePinSubtitle": "PIN, který telefon potřebuje ke spárování s rádiem",
+  "blePin_info": "Nový PIN začne platit po příštím restartu rádia.",
+  "blePin_fixed": "Pevný PIN",
+  "blePin_fixedOnSubtitle": "Rádio bude vždy vyžadovat tento PIN",
+  "blePin_fixedOffSubtitle": "Rádio s displejem ukáže po každém zapnutí nový PIN, ostatní používají PIN z firmwaru, často 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 číslic, první nesmí být 0",
+  "blePin_saved": "PIN uložen. Začne platit po restartu rádia.",
+  "blePin_pairingInfo": "Už spárované telefony se mohou připojovat dál. Pokud párování po změně selže, odeberte rádio v nastavení Bluetooth v telefonu a spárujte ho znovu s novým PINem.",
+  "blePin_forgottenInfo": "Když PIN zapomenete, rádio s displejem ho ukáže. U rádia bez displeje potřebujete k nastavení nového PINu USB kabel."
 }

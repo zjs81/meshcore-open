@@ -11457,4 +11457,44 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Історія телеметрії';
+
+  @override
+  String get settings_rebootToApply =>
+      'Радіо застосує збережені зміни після перезавантаження';
+
+  @override
+  String get settings_blePinSubtitle =>
+      'PIN, потрібний телефону для з\'єднання в пару з радіо';
+
+  @override
+  String get blePin_info =>
+      'Радіо використовуватиме новий PIN після наступного перезавантаження.';
+
+  @override
+  String get blePin_fixed => 'Фіксований PIN';
+
+  @override
+  String get blePin_fixedOnSubtitle => 'Радіо завжди запитує цей PIN';
+
+  @override
+  String get blePin_fixedOffSubtitle =>
+      'Радіо з екраном показує новий PIN після кожного запуску, інші використовують PIN із прошивки, часто 123456';
+
+  @override
+  String get blePin_field => 'PIN';
+
+  @override
+  String get blePin_rule => '6 цифр, перша не може бути 0';
+
+  @override
+  String get blePin_saved =>
+      'PIN збережено. Перезавантажте радіо, щоб він почав діяти.';
+
+  @override
+  String get blePin_pairingInfo =>
+      'Телефони, які вже з\'єднані в пару, можуть підключатися й далі. Якщо після зміни з\'єднати пару не вдається, видаліть радіо в налаштуваннях Bluetooth телефона та з\'єднайте знову з новим PIN.';
+
+  @override
+  String get blePin_forgottenInfo =>
+      'Якщо ви забудете PIN, радіо з екраном його покаже. Для радіо без екрана потрібен USB-кабель, щоб задати новий.';
 }

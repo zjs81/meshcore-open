@@ -11370,4 +11370,43 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Cronologia della telemetria';
+
+  @override
+  String get settings_rebootToApply =>
+      'La radio usa le modifiche salvate dopo un riavvio';
+
+  @override
+  String get settings_blePinSubtitle =>
+      'Il PIN che serve a un telefono per associarsi alla radio';
+
+  @override
+  String get blePin_info =>
+      'La radio usa un nuovo PIN dopo il prossimo riavvio.';
+
+  @override
+  String get blePin_fixed => 'PIN fisso';
+
+  @override
+  String get blePin_fixedOnSubtitle => 'La radio chiede sempre questo PIN';
+
+  @override
+  String get blePin_fixedOffSubtitle =>
+      'Una radio con schermo mostra un nuovo PIN a ogni avvio, le altre usano il PIN del firmware, spesso 123456';
+
+  @override
+  String get blePin_field => 'PIN';
+
+  @override
+  String get blePin_rule => '6 cifre, la prima non può essere 0';
+
+  @override
+  String get blePin_saved => 'PIN salvato. Riavvia la radio per usarlo.';
+
+  @override
+  String get blePin_pairingInfo =>
+      'I telefoni già associati possono continuare a connettersi. Se l\'associazione non riesce dopo la modifica, rimuovi la radio nelle impostazioni Bluetooth del telefono e associala di nuovo con il nuovo PIN.';
+
+  @override
+  String get blePin_forgottenInfo =>
+      'Se dimentichi il PIN, una radio con schermo lo mostra. Per una radio senza schermo serve un cavo USB per impostarne uno nuovo.';
 }

@@ -11393,4 +11393,43 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'História telemetrie';
+
+  @override
+  String get settings_rebootToApply =>
+      'Rádio použije uložené zmeny po reštarte';
+
+  @override
+  String get settings_blePinSubtitle =>
+      'PIN, ktorý telefón potrebuje na spárovanie s rádiom';
+
+  @override
+  String get blePin_info =>
+      'Nový PIN začne platiť po najbližšom reštarte rádia.';
+
+  @override
+  String get blePin_fixed => 'Pevný PIN';
+
+  @override
+  String get blePin_fixedOnSubtitle => 'Rádio si vždy vypýta tento PIN';
+
+  @override
+  String get blePin_fixedOffSubtitle =>
+      'Rádio s displejom ukáže po každom zapnutí nový PIN, ostatné používajú PIN z firmvéru, často 123456';
+
+  @override
+  String get blePin_field => 'PIN';
+
+  @override
+  String get blePin_rule => '6 číslic, prvá nesmie byť 0';
+
+  @override
+  String get blePin_saved => 'PIN uložený. Začne platiť po reštarte rádia.';
+
+  @override
+  String get blePin_pairingInfo =>
+      'Už spárované telefóny sa môžu pripájať ďalej. Ak párovanie po zmene zlyhá, odstráňte rádio v nastaveniach Bluetooth v telefóne a spárujte ho znova s novým PIN-om.';
+
+  @override
+  String get blePin_forgottenInfo =>
+      'Ak PIN zabudnete, rádio s displejom ho ukáže. Pri rádiu bez displeja potrebujete na nastavenie nového PIN-u USB kábel.';
 }

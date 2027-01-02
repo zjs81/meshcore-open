@@ -11278,4 +11278,45 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Telemetrihistorik';
+
+  @override
+  String get settings_rebootToApply =>
+      'Radion använder de sparade ändringarna efter en omstart';
+
+  @override
+  String get settings_blePinSubtitle =>
+      'PIN-koden som en telefon behöver för att parkopplas med radion';
+
+  @override
+  String get blePin_info =>
+      'Radion använder en ny PIN-kod efter nästa omstart.';
+
+  @override
+  String get blePin_fixed => 'Fast PIN-kod';
+
+  @override
+  String get blePin_fixedOnSubtitle =>
+      'Radion frågar alltid efter den här PIN-koden';
+
+  @override
+  String get blePin_fixedOffSubtitle =>
+      'En radio med skärm visar en ny PIN-kod efter varje start, andra använder PIN-koden från firmware, ofta 123456';
+
+  @override
+  String get blePin_field => 'PIN-kod';
+
+  @override
+  String get blePin_rule => '6 siffror, den första får inte vara 0';
+
+  @override
+  String get blePin_saved =>
+      'PIN-koden sparad. Starta om radion för att använda den.';
+
+  @override
+  String get blePin_pairingInfo =>
+      'Telefoner som redan är parkopplade kan fortsätta att ansluta. Om parkopplingen misslyckas efter ändringen tar du bort radion i telefonens Bluetooth-inställningar och parkopplar igen med den nya PIN-koden.';
+
+  @override
+  String get blePin_forgottenInfo =>
+      'Om du glömmer PIN-koden visar en radio med skärm den. En radio utan skärm behöver en USB-kabel för att få en ny.';
 }

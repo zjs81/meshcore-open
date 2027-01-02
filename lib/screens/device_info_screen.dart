@@ -39,6 +39,7 @@ import '../widgets/radio_stats_entry.dart';
 import '../widgets/stat_tile_grid.dart';
 import '../widgets/sync_progress_overlay.dart';
 import 'about_screen.dart';
+import 'bluetooth_pin_screen.dart';
 import 'channels_screen.dart';
 import 'contacts_screen.dart';
 import 'node_name_screen.dart';
@@ -462,6 +463,18 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
               l10n.deviceInfo_connection,
               _connectionCells(context, c),
               two,
+              tail: _isBluetoothLink(c) && c.blePin != null
+                  ? MeshNavTile(
+                      icon: Icons.pin_outlined,
+                      title: l10n.deviceInfo_blePin,
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const BluetoothPinScreen(),
+                        ),
+                      ),
+                    )
+                  : null,
             ),
             if (connected)
               ..._section(

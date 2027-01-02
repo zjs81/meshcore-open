@@ -30,6 +30,7 @@ import '../widgets/sync_progress_overlay.dart';
 import 'region_management_screen.dart';
 import 'backup_create_screen.dart';
 import 'backup_restore_screen.dart';
+import 'bluetooth_pin_screen.dart';
 import 'export_screen.dart';
 import '../utils/radio_actions.dart';
 import '../utils/radio_guard.dart';
@@ -105,6 +106,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   (c) => (
                     c.isConnected,
                     c.selfName,
+                    c.blePin != null,
                     c.supportsCompanionRadioStats,
                     c.supportsCompanionCli,
                     c.firmwareVerCode,
@@ -273,6 +275,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
           subtitle: connected ? l10n.settings_radioSettingsSubtitle : offline,
           onTap: connected
               ? () => _push(context, RadioSettingsScreen(connector: connector))
+              : null,
+        ),
+        const Divider(height: 1, indent: 16),
+        MeshNavTile(
+          icon: Icons.pin_outlined,
+          title: l10n.deviceInfo_blePin,
+          subtitle: connected ? l10n.settings_blePinSubtitle : offline,
+          onTap: connected && connector.blePin != null
+              ? () => _push(context, const BluetoothPinScreen())
               : null,
         ),
         const Divider(height: 1, indent: 16),

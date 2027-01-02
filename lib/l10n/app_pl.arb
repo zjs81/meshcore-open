@@ -4984,5 +4984,16 @@
   "telemetry_visitsNote": "Linia przerywana oznacza nową sesję.",
   "telemetry_positions": "{count, plural, =1{1 pozycja} few{{count} pozycje} many{{count} pozycji} other{{count} pozycji}}",
   "telemetry_chartDescription": "{label}: liczba odpowiedzi {count}, od {min} do {max}, ostatnia {latest}",
-  "backupRestore_telemetryHistory": "Historia telemetrii"
+  "backupRestore_telemetryHistory": "Historia telemetrii",
+  "settings_rebootToApply": "Radio użyje zapisanych zmian po restarcie",
+  "settings_blePinSubtitle": "PIN potrzebny telefonowi do sparowania z radiem",
+  "blePin_info": "Radio użyje nowego PIN-u po następnym restarcie.",
+  "blePin_fixed": "Stały PIN",
+  "blePin_fixedOnSubtitle": "Radio zawsze pyta o ten PIN",
+  "blePin_fixedOffSubtitle": "Radio z ekranem pokazuje nowy PIN po każdym uruchomieniu, inne używają PIN-u z firmware'u, często 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 cyfr, pierwsza nie może być 0",
+  "blePin_saved": "PIN zapisany. Zrestartuj radio, aby go używać.",
+  "blePin_pairingInfo": "Już sparowane telefony mogą się nadal łączyć. Jeśli parowanie po zmianie się nie powiedzie, usuń radio w ustawieniach Bluetooth telefonu i sparuj je ponownie z nowym PIN-em.",
+  "blePin_forgottenInfo": "Jeśli zapomnisz PIN-u, radio z ekranem go pokaże. W radiu bez ekranu do ustawienia nowego potrzebny jest kabel USB."
 }

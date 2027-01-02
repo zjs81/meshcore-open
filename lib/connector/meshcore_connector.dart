@@ -7230,6 +7230,15 @@ class MeshCoreConnector extends ChangeNotifier {
     await sendFrame(buildSetAdvertNameFrame(name));
   }
 
+  /// Saves the Bluetooth PIN on the radio, which uses it from its next start.
+  /// 0 goes back to the firmware's own PIN. Throws when the radio rejects it
+  /// or doesn't answer.
+  Future<void> setDevicePin(int pin) async {
+    await sendFrame(buildSetDevicePinFrame(pin), waitForGenericAck: true);
+    _blePin = pin;
+    notifyListeners();
+  }
+
   Future<void> setNodeLocation({
     required double lat,
     required double lon,

@@ -11380,4 +11380,45 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Telemetrieverlauf';
+
+  @override
+  String get settings_rebootToApply =>
+      'Das Funkgerät übernimmt die gespeicherten Änderungen nach einem Neustart';
+
+  @override
+  String get settings_blePinSubtitle =>
+      'Die PIN, die ein Telefon zum Koppeln mit dem Funkgerät braucht';
+
+  @override
+  String get blePin_info =>
+      'Das Funkgerät verwendet eine neue PIN nach dem nächsten Neustart.';
+
+  @override
+  String get blePin_fixed => 'Feste PIN';
+
+  @override
+  String get blePin_fixedOnSubtitle =>
+      'Das Funkgerät fragt immer nach dieser PIN';
+
+  @override
+  String get blePin_fixedOffSubtitle =>
+      'Ein Funkgerät mit Display zeigt nach jedem Start eine neue PIN, andere verwenden die PIN aus der Firmware, oft 123456';
+
+  @override
+  String get blePin_field => 'PIN';
+
+  @override
+  String get blePin_rule => '6 Ziffern, die erste darf nicht 0 sein';
+
+  @override
+  String get blePin_saved =>
+      'PIN gespeichert. Starten Sie das Funkgerät neu, um sie zu verwenden.';
+
+  @override
+  String get blePin_pairingInfo =>
+      'Bereits gekoppelte Telefone können sich weiter verbinden. Wenn das Koppeln nach der Änderung fehlschlägt, entfernen Sie das Funkgerät in den Bluetooth-Einstellungen des Telefons und koppeln Sie es mit der neuen PIN neu.';
+
+  @override
+  String get blePin_forgottenInfo =>
+      'Wenn Sie die PIN vergessen, zeigt ein Funkgerät mit Display sie an. Bei einem Funkgerät ohne Display brauchen Sie ein USB-Kabel, um eine neue festzulegen.';
 }

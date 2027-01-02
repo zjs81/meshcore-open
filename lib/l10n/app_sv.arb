@@ -4787,5 +4787,16 @@
   "@telemetry_positions": {"placeholders": {"count": {"type": "int"}}},
   "telemetry_chartDescription": "{label}: {count} svar, från {min} till {max}, senaste {latest}",
   "@telemetry_chartDescription": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}, "min": {"type": "String"}, "max": {"type": "String"}, "latest": {"type": "String"}}},
-  "backupRestore_telemetryHistory": "Telemetrihistorik"
+  "backupRestore_telemetryHistory": "Telemetrihistorik",
+  "settings_rebootToApply": "Radion använder de sparade ändringarna efter en omstart",
+  "settings_blePinSubtitle": "PIN-koden som en telefon behöver för att parkopplas med radion",
+  "blePin_info": "Radion använder en ny PIN-kod efter nästa omstart.",
+  "blePin_fixed": "Fast PIN-kod",
+  "blePin_fixedOnSubtitle": "Radion frågar alltid efter den här PIN-koden",
+  "blePin_fixedOffSubtitle": "En radio med skärm visar en ny PIN-kod efter varje start, andra använder PIN-koden från firmware, ofta 123456",
+  "blePin_field": "PIN-kod",
+  "blePin_rule": "6 siffror, den första får inte vara 0",
+  "blePin_saved": "PIN-koden sparad. Starta om radion för att använda den.",
+  "blePin_pairingInfo": "Telefoner som redan är parkopplade kan fortsätta att ansluta. Om parkopplingen misslyckas efter ändringen tar du bort radion i telefonens Bluetooth-inställningar och parkopplar igen med den nya PIN-koden.",
+  "blePin_forgottenInfo": "Om du glömmer PIN-koden visar en radio med skärm den. En radio utan skärm behöver en USB-kabel för att få en ny."
 }

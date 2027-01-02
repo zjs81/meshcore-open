@@ -31,7 +31,7 @@ The settings screen is a scrollable list of cards:
 8. [Debug](#debug)
 9. [About](#about)
 
-Every entry opens its own page. Settings stored on the radio (Node Name, Radio Settings, Location, Contact Settings, Privacy) are sent only when you tap **Save**, which appears once something changes. Leaving with unsaved changes asks to discard or save. While disconnected, the page stays open with a banner and Save is disabled. A failed save keeps your edits.
+Every entry opens its own page. Settings stored on the radio (Node Name, Radio Settings, Bluetooth PIN, Location, Contact Settings, Privacy) are sent only when you tap **Save**, which appears once something changes. Leaving with unsaved changes asks to discard or save. While disconnected, the page stays open with a banner and Save is disabled. A failed save keeps your edits.
 
 ---
 
@@ -48,7 +48,7 @@ Read-only information about the radio. Values the app doesn't know are hidden (t
 | Header | Name, status and link chips (tap them to open Node Name while connected), "Last connected" while disconnected, and the public key; tap the key to open Share Contact |
 | Status | Battery (% and voltage; alert icon at 15% or below; tap to open Telemetry), noise floor (tap to open Radio Stats; unknown until the radio has measured it), contacts and channels (used / max; tap to switch to that tab, which replaces the page history, so Back does not return), radio uptime (tap to reboot the radio), how long the link has been connected |
 | Device | Model, firmware, build date, storage (used / total), radio clock (how far ahead or behind the phone, and its time; tap to sync it) |
-| Connection | Link and its address (on iOS and macOS, Bluetooth shows an ID from the system instead), connected since (the time, and how long under it) or last connected; on Bluetooth, the signal (updated every 10 s; not shown on Windows and Linux) and the Bluetooth PIN |
+| Connection | Link and its address (on iOS and macOS, Bluetooth shows an ID from the system instead), connected since (the time, and how long under it) or last connected; on Bluetooth, the signal (updated every 10 s; not shown on Windows and Linux) and the Bluetooth PIN, with a row to its page |
 | Telemetry | Temperatures, humidity and pressure the radio reports, and a row to Telemetry |
 | Radio Settings | Frequency, bandwidth, spreading factor, coding rate, TX power, hash size, repeat, and a row to Radio Settings |
 | Airtime | Transmit and receive time since the radio started, and a row to Radio Stats |
@@ -93,6 +93,15 @@ Opens a page pre-populated with the radio's current settings.
 **Off-Grid Repeat Mode** (only shown when the firmware reports it): lets this radio repeat packets, for places without repeater coverage. It only works on the off-grid frequencies the radio reports (433.000, 869.495 or 918.000 MHz by default), so turning it on moves the frequency to the nearest one and likely disconnects you from the wider mesh. Nodes that talk to each other need the same frequency, bandwidth and SF; only CR can differ. Turning it off reverts to the previous frequency; if you can't reach the mesh afterwards, check the preset and parameters. Save is blocked with a warning on any other frequency.
 
 **Save** sends the settings and checks that the radio reports them back; if not, a snackbar says so and the edits stay.
+
+### Bluetooth PIN
+The PIN a phone needs to pair with the radio. It can be set over any connection, so also over USB or TCP. With **Fixed PIN** on, the radio always uses the PIN you enter: 6 digits, the first one not 0. With it off, a radio with a screen shows a new random PIN after each start; others use the PIN built into the firmware, often 123456. The PIN field is hidden until you tap the eye icon.
+
+**Save** stores the PIN on the radio, but the radio uses it only after a reboot; a **Reboot Device** row then appears on the page. The firmware keeps its existing pairings, so a new PIN does not lock out phones that are already paired. If pairing fails after a change, remove the radio in the phone's Bluetooth settings and pair again.
+
+A forgotten PIN: a radio with a screen shows it while no phone is connected. Without a screen, set a new one here over USB if the firmware has a USB connection, or use the firmware's USB console or flash the radio again if it only has Bluetooth.
+
+The PIN is never written to the Companion Debug Log, which marks such frames "secret hidden".
 
 ### Regions
 
@@ -289,7 +298,7 @@ Two log viewers accessible via list tiles:
 
 ### BLE Debug Log
 Two views (togglable via segmented button):
-- **Frames view**: Direction icon, description, hex preview, timestamp per frame. Long-press to copy hex.
+- **Frames view**: Direction icon, description, hex preview, timestamp per frame. Long-press to copy hex. The Bluetooth PIN and the radio's Wi-Fi password are left out; such frames say "secret hidden".
 - **Raw Log RX view**: Decoded LoRa packets with route type, payload type, path, and summary.
 - Copy-all and Clear buttons in the app bar.
 

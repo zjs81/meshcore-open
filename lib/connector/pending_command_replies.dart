@@ -65,6 +65,7 @@ int? replyCodeForCommand(Uint8List data) {
     case cmdImportContact:
     case cmdImportPrivateKey:
     case cmdSetChannel:
+    case cmdSetDevicePin:
     case cmdSetOtherParams:
     case cmdSetCustomVar:
     case cmdSetFloodScope:

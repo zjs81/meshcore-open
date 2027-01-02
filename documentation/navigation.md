@@ -108,6 +108,7 @@ Settings (push from any main screen)
   │     │           └─ [menu > Packets Heard] → push → PacketsHeardScreen
   │     ├─ [Contacts tile] → replace stack → ContactsScreen
   │     ├─ [Channels tile] → push → ChannelsScreen
+  │     ├─ [Bluetooth PIN row] → push → BluetoothPinScreen
   │     ├─ [Radio Settings row] → push → RadioSettingsScreen
   │     ├─ [Privacy Settings row] → push → PrivacySettingsScreen
   │     └─ [View as Text] → push → device info text page

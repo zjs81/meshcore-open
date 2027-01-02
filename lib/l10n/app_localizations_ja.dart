@@ -10873,4 +10873,40 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'テレメトリーの履歴';
+
+  @override
+  String get settings_rebootToApply => '保存した変更は、ラジオの再起動後に反映されます';
+
+  @override
+  String get settings_blePinSubtitle => 'スマートフォンとラジオのペアリングに必要な PIN';
+
+  @override
+  String get blePin_info => '新しい PIN は、ラジオの次の再起動後に有効になります。';
+
+  @override
+  String get blePin_fixed => '固定 PIN';
+
+  @override
+  String get blePin_fixedOnSubtitle => 'ラジオは常にこの PIN を求めます';
+
+  @override
+  String get blePin_fixedOffSubtitle =>
+      '画面付きのラジオは起動のたびに新しい PIN を表示し、それ以外はファームウェアの PIN (多くは 123456) を使います';
+
+  @override
+  String get blePin_field => 'PIN';
+
+  @override
+  String get blePin_rule => '6 桁の数字。先頭に 0 は使えません';
+
+  @override
+  String get blePin_saved => 'PIN を保存しました。使うにはラジオを再起動してください。';
+
+  @override
+  String get blePin_pairingInfo =>
+      'ペアリング済みのスマートフォンは引き続き接続できます。変更後にペアリングできない場合は、スマートフォンの Bluetooth 設定からラジオを削除し、新しい PIN でもう一度ペアリングしてください。';
+
+  @override
+  String get blePin_forgottenInfo =>
+      'PIN を忘れた場合、画面付きのラジオなら画面に表示されます。画面のないラジオで新しい PIN を設定するには USB ケーブルが必要です。';
 }

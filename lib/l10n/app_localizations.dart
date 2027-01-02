@@ -18337,6 +18337,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Telemetry History'**
   String get backupRestore_telemetryHistory;
+
+  /// Subtitle of the Reboot Device row shown after saving settings that need a reboot
+  ///
+  /// In en, this message translates to:
+  /// **'The radio uses the saved changes after a reboot'**
+  String get settings_rebootToApply;
+
+  /// Subtitle of the Bluetooth PIN row in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'The PIN a phone needs to pair with the radio'**
+  String get settings_blePinSubtitle;
+
+  /// Note at the top of the Bluetooth PIN page
+  ///
+  /// In en, this message translates to:
+  /// **'The radio uses a new PIN after its next reboot.'**
+  String get blePin_info;
+
+  /// Switch: use a PIN chosen by the user
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed PIN'**
+  String get blePin_fixed;
+
+  /// Subtitle of the Fixed PIN switch while on
+  ///
+  /// In en, this message translates to:
+  /// **'The radio always asks for this PIN'**
+  String get blePin_fixedOnSubtitle;
+
+  /// Subtitle of the Fixed PIN switch while off
+  ///
+  /// In en, this message translates to:
+  /// **'A radio with a screen shows a new PIN after each start, others use the PIN from the firmware, often 123456'**
+  String get blePin_fixedOffSubtitle;
+
+  /// Label of the PIN field
+  ///
+  /// In en, this message translates to:
+  /// **'PIN'**
+  String get blePin_field;
+
+  /// Helper and error text of the PIN field
+  ///
+  /// In en, this message translates to:
+  /// **'6 digits, the first one can\'t be 0'**
+  String get blePin_rule;
+
+  /// Shown after the PIN was saved on the radio
+  ///
+  /// In en, this message translates to:
+  /// **'PIN saved. Reboot the radio to use it.'**
+  String get blePin_saved;
+
+  /// What a new PIN means for phones already paired
+  ///
+  /// In en, this message translates to:
+  /// **'Phones that are already paired can keep connecting. If pairing fails after the change, remove the radio in the phone\'s Bluetooth settings and pair again with the new PIN.'**
+  String get blePin_pairingInfo;
+
+  /// What to do when the PIN is forgotten
+  ///
+  /// In en, this message translates to:
+  /// **'If you forget the PIN, a radio with a screen shows it. A radio without a screen needs a USB cable to set a new one.'**
+  String get blePin_forgottenInfo;
 }
 
 class _AppLocalizationsDelegate

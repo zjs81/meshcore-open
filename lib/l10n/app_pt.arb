@@ -4775,5 +4775,16 @@
   "telemetry_visitsNote": "Uma linha tracejada marca uma nova visita.",
   "telemetry_positions": "{count, plural, =1{1 posição} other{{count} posições}}",
   "telemetry_chartDescription": "{label}: {count} respostas, de {min} a {max}, mais recente {latest}",
-  "backupRestore_telemetryHistory": "Histórico de telemetria"
+  "backupRestore_telemetryHistory": "Histórico de telemetria",
+  "settings_rebootToApply": "O rádio usa as alterações salvas depois de reiniciar",
+  "settings_blePinSubtitle": "O PIN de que um telefone precisa para parear com o rádio",
+  "blePin_info": "O rádio usa um novo PIN depois da próxima reinicialização.",
+  "blePin_fixed": "PIN fixo",
+  "blePin_fixedOnSubtitle": "O rádio sempre pede este PIN",
+  "blePin_fixedOffSubtitle": "Um rádio com tela mostra um novo PIN a cada inicialização, os outros usam o PIN do firmware, geralmente 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 dígitos, o primeiro não pode ser 0",
+  "blePin_saved": "PIN salvo. Reinicie o rádio para usá-lo.",
+  "blePin_pairingInfo": "Os telefones já pareados podem continuar se conectando. Se o pareamento falhar depois da alteração, remova o rádio nas configurações de Bluetooth do telefone e pareie de novo com o novo PIN.",
+  "blePin_forgottenInfo": "Se você esquecer o PIN, um rádio com tela o mostra. Um rádio sem tela precisa de um cabo USB para definir um novo."
 }

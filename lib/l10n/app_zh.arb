@@ -4797,5 +4797,16 @@
   "@telemetry_positions": {"placeholders": {"count": {"type": "int"}}},
   "telemetry_chartDescription": "{label}：{count} 条回复，范围 {min} 至 {max}，最新 {latest}",
   "@telemetry_chartDescription": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}, "min": {"type": "String"}, "max": {"type": "String"}, "latest": {"type": "String"}}},
-  "backupRestore_telemetryHistory": "遥测历史记录"
+  "backupRestore_telemetryHistory": "遥测历史记录",
+  "settings_rebootToApply": "无线电重启后才会使用已保存的更改",
+  "settings_blePinSubtitle": "手机与无线电配对时需要的 PIN",
+  "blePin_info": "无线电在下次重启后使用新的 PIN。",
+  "blePin_fixed": "固定 PIN",
+  "blePin_fixedOnSubtitle": "无线电始终要求输入此 PIN",
+  "blePin_fixedOffSubtitle": "带屏幕的无线电每次启动后显示新的 PIN，其他无线电使用固件中的 PIN，通常是 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 位数字，第一位不能是 0",
+  "blePin_saved": "PIN 已保存。重启无线电后生效。",
+  "blePin_pairingInfo": "已配对的手机可以继续连接。如果更改后配对失败，请在手机的蓝牙设置中移除无线电，然后用新的 PIN 重新配对。",
+  "blePin_forgottenInfo": "如果忘记 PIN，带屏幕的无线电会显示它。没有屏幕的无线电需要用 USB 线设置新的 PIN。"
 }

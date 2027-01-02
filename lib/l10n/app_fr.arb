@@ -4847,5 +4847,16 @@
   "telemetry_visitsNote": "Une ligne pointillée marque une nouvelle session.",
   "telemetry_positions": "{count, plural, =1{1 position} other{{count} positions}}",
   "telemetry_chartDescription": "{label} : {count} réponses, de {min} à {max}, dernière valeur {latest}",
-  "backupRestore_telemetryHistory": "Historique de télémétrie"
+  "backupRestore_telemetryHistory": "Historique de télémétrie",
+  "settings_rebootToApply": "La radio applique les modifications enregistrées après un redémarrage",
+  "settings_blePinSubtitle": "Le code PIN dont un téléphone a besoin pour s'associer à la radio",
+  "blePin_info": "La radio utilise un nouveau code PIN après son prochain redémarrage.",
+  "blePin_fixed": "Code PIN fixe",
+  "blePin_fixedOnSubtitle": "La radio demande toujours ce code PIN",
+  "blePin_fixedOffSubtitle": "Une radio avec écran affiche un nouveau code PIN à chaque démarrage, les autres utilisent celui du firmware, souvent 123456",
+  "blePin_field": "Code PIN",
+  "blePin_rule": "6 chiffres, le premier ne peut pas être 0",
+  "blePin_saved": "Code PIN enregistré. Redémarrez la radio pour l'utiliser.",
+  "blePin_pairingInfo": "Les téléphones déjà associés peuvent continuer à se connecter. Si l'association échoue après le changement, supprimez la radio dans les réglages Bluetooth du téléphone et associez-la à nouveau avec le nouveau code PIN.",
+  "blePin_forgottenInfo": "Si vous oubliez le code PIN, une radio avec écran l'affiche. Une radio sans écran nécessite un câble USB pour en définir un nouveau."
 }
