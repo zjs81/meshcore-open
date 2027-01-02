@@ -29,6 +29,11 @@ class PathHistoryService extends ChangeNotifier {
 
   static const int _maxHistoryEntries = 100;
 
+  /// Most routes without any result that compete with one that has delivered.
+  /// Every heard copy of an advert adds such a route, and the best of many
+  /// random draws would beat the proven one.
+  static const int _maxUntriedRoutes = 3;
+
   /// A failing route is only deleted once it hasn't delivered for this long.
   static const Duration _forgetRouteAfter = Duration(days: 7);
 
@@ -628,6 +633,18 @@ class PathHistoryService extends ChangeNotifier {
     // hops has no bytes by definition (issue #643: rotation never tried it).
     final ranked = List<PathRecord>.from(history.recentPaths)
       ..removeWhere((p) => p.pathBytes.isEmpty && p.hopCount != 0);
+    if (ranked.any((p) => p.successCount > 0)) {
+      // recentPaths has the newest first, so these keep the newest ones.
+      var untried = 0;
+      ranked.removeWhere(
+        (p) =>
+            // There is only one direct route, so it can't crowd anything out.
+            p.hopCount != 0 &&
+            p.successCount == 0 &&
+            p.failureCount == 0 &&
+            ++untried > _maxUntriedRoutes,
+      );
+    }
     final now = _now();
     final fastest = fastestTripMs(ranked);
     final scores = {
