@@ -757,6 +757,20 @@ class MeshCoreConnector extends ChangeNotifier {
     );
   }
 
+  /// Returns the latest copy of [contact] held by the connector, including
+  /// pre-sync copies while a full contact sync is in flight, or [contact].
+  Contact resolveContact(Contact contact) {
+    for (final c in _contacts) {
+      if (c.publicKeyHex == contact.publicKeyHex) return c;
+    }
+    final stashed = _contactsStashedDuringSync[contact.publicKeyHex];
+    if (stashed != null) return stashed;
+    for (final c in _contactsBeforeSync) {
+      if (c.publicKeyHex == contact.publicKeyHex) return c;
+    }
+    return contact;
+  }
+
   List<Contact> get allContacts => List.unmodifiable([
     ..._contacts,
     ..._discoveredContacts.where(
@@ -1165,6 +1179,9 @@ class MeshCoreConnector extends ChangeNotifier {
   final Map<String, Contact> _contactsStashedDuringSync = {};
 
   void _stashContactsDuringSync() {
+    for (final c in _contactsBeforeSync) {
+      _contactsStashedDuringSync.putIfAbsent(c.publicKeyHex, () => c);
+    }
     for (final c in _contacts) {
       _contactsStashedDuringSync[c.publicKeyHex] = c;
     }
@@ -5582,10 +5599,11 @@ class MeshCoreConnector extends ChangeNotifier {
       '$_contactSyncReceived contacts',
       tag: 'Connector',
     );
-    // The partial list is not persisted so the stored contacts survive.
+    // The partial list is not persisted so the stored contacts survive; keep
+    // stashed pre-sync contacts until a subsequent full sync completes so
+    // unreceived contacts do not lose their local overrides on retry.
     _isLoadingContacts = false;
     _preserveContactsOnRefresh = false;
-    _contactsStashedDuringSync.clear();
     _contactSyncUsesSinceFilter = false;
     notifyListeners();
     _continueAfterContactSync();
@@ -6052,7 +6070,7 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   Future<PathSelection> preparePathForContactSend(Contact contact) async {
-    final liveContact = getContactByPubKeyHex(contact.publicKeyHex) ?? contact;
+    final liveContact = resolveContact(contact);
     PathSelection? autoSelection;
     final settings = _appSettingsService?.settings;
     final plan = SendAttemptPlan(

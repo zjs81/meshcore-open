@@ -793,8 +793,7 @@ class _NeighborsScreenState extends State<NeighborsScreen> {
         onLogin: (password, isAdmin) {
           if (!mounted) return;
           final connector = context.read<MeshCoreConnector>();
-          final liveRepeater =
-              connector.getContactByPubKeyHex(contact.publicKeyHex) ?? contact;
+          final liveRepeater = connector.resolveContact(contact);
           Navigator.push(
             context,
             MaterialPageRoute(

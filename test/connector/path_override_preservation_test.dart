@@ -234,6 +234,61 @@ void main() {
         expect(flood.pathOverride, -1);
       },
     );
+
+    testWidgets(
+      'overrides survive a stalled full sync followed by a retry sync',
+      (tester) async {
+        final connector = _TestConnector();
+        addTearDown(connector.dispose);
+
+        final firstKey = List<int>.generate(32, (i) => 15 + i);
+        final secondKey = List<int>.generate(32, (i) => 65 + i);
+
+        connector.handleFrameForTest(_contactFrame(firstKey, name: 'FirstRpt'));
+        connector.handleFrameForTest(
+          _contactFrame(secondKey, name: 'SecondRpt'),
+        );
+        await connector.setPathOverride(
+          connector.contacts[0],
+          pathLen: 0,
+          pathBytes: Uint8List(0),
+        );
+        await connector.setPathOverride(
+          connector.contacts[1],
+          pathLen: 1,
+          pathBytes: Uint8List.fromList([0x44]),
+        );
+
+        // First sync returns only FirstRpt and stalls past the 20s watchdog.
+        await connector.getContacts();
+        connector.handleFrameForTest([respCodeContactsStart, 2, 0, 0, 0]);
+        connector.handleFrameForTest(_contactFrame(firstKey, name: 'FirstRpt'));
+        await tester.pump(const Duration(seconds: 21));
+        expect(connector.isLoadingContacts, isFalse);
+
+        // Second full sync completes with both contacts.
+        await connector.getContacts();
+        connector.handleFrameForTest([respCodeContactsStart, 2, 0, 0, 0]);
+        connector.handleFrameForTest(_contactFrame(firstKey, name: 'FirstRpt'));
+        connector.handleFrameForTest(
+          _contactFrame(secondKey, name: 'SecondRpt'),
+        );
+        connector.handleFrameForTest([respCodeEndOfContacts]);
+
+        final first = connector.contacts.firstWhere(
+          (c) => c.name == 'FirstRpt',
+        );
+        final second = connector.contacts.firstWhere(
+          (c) => c.name == 'SecondRpt',
+        );
+        expect(first.pathOverride, 0);
+        expect(first.pathOverrideBytes, isEmpty);
+        expect(second.pathOverride, 1);
+        expect(second.pathOverrideBytes, [0x44]);
+
+        await tester.pump(const Duration(seconds: 1));
+      },
+    );
   });
 
   group('Overheard raw adverts', () {
@@ -386,6 +441,70 @@ void main() {
         expect(find.text(_l10n.chat_directForced), findsOneWidget);
         // Drain Connector's 750ms coalesced write timer before teardown.
         await tester.pump(const Duration(seconds: 1));
+      },
+    );
+
+    testWidgets(
+      'preparePathForContactSend and RepeaterHubScreen honor pre-sync override while full sync is in flight',
+      (tester) async {
+        final connector = _TestConnector();
+        final settings = AppSettingsService();
+        await settings.loadSettings();
+        addTearDown(connector.dispose);
+
+        final key = List<int>.generate(32, (i) => 180 + i);
+        connector.handleFrameForTest(
+          _contactFrame(key, name: 'SyncRpt', encodedPathLen: 0xFF),
+        );
+        final staleSnapshot = connector.contacts.single;
+
+        await connector.setPathOverride(
+          staleSnapshot,
+          pathLen: 0,
+          pathBytes: Uint8List(0),
+        );
+
+        // Start a full sync; _contacts is cleared while the radio has not yet
+        // resent SyncRpt.
+        await connector.getContacts();
+        connector.handleFrameForTest([respCodeContactsStart, 1, 0, 0, 0]);
+        expect(connector.contacts, isEmpty);
+        connector.sentFrames.clear();
+
+        final selection = await connector.preparePathForContactSend(
+          staleSnapshot,
+        );
+        expect(selection.useFlood, isFalse);
+        expect(selection.hopCount, 0);
+        expect(selection.pathBytes, isEmpty);
+        expect(
+          connector.sentFrames.map((f) => f[0]),
+          isNot(contains(cmdResetPath)),
+        );
+
+        connector.connected = false;
+        await tester.pumpWidget(
+          MultiProvider(
+            providers: [
+              ChangeNotifierProvider<MeshCoreConnector>.value(value: connector),
+              ChangeNotifierProvider<AppSettingsService>.value(value: settings),
+            ],
+            child: MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: RepeaterHubScreen(
+                repeater: staleSnapshot,
+                password: 'secret',
+                isAdmin: false,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text(_l10n.chat_directForced), findsOneWidget);
+        // Drain sync watchdog and coalesced write timers before teardown.
+        await tester.pump(const Duration(seconds: 21));
       },
     );
   });

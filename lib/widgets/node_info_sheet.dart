@@ -107,8 +107,7 @@ void showRepeaterLoginDialog(BuildContext context, Contact repeater) {
       repeater: repeater,
       onLogin: (password, isAdmin) {
         final connector = context.read<MeshCoreConnector>();
-        final liveRepeater =
-            connector.getContactByPubKeyHex(repeater.publicKeyHex) ?? repeater;
+        final liveRepeater = connector.resolveContact(repeater);
         Navigator.push(
           context,
           MaterialPageRoute(
@@ -137,8 +136,7 @@ void showRoomLoginDialog(
       room: room,
       onLogin: (password, isAdmin) {
         final connector = context.read<MeshCoreConnector>();
-        final liveRoom =
-            connector.getContactByPubKeyHex(room.publicKeyHex) ?? room;
+        final liveRoom = connector.resolveContact(room);
         final unread = connector.getUnreadCountForContactKey(room.publicKeyHex);
         connector.markContactRead(room.publicKeyHex);
         Navigator.push(

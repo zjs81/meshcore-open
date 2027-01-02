@@ -36,8 +36,7 @@ class RepeaterHubScreen extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final settingsService = context.watch<AppSettingsService>();
     final connector = context.watch<MeshCoreConnector>();
-    final liveRepeater =
-        connector.getContactByPubKeyHex(repeater.publicKeyHex) ?? repeater;
+    final liveRepeater = connector.resolveContact(repeater);
     final chemistry = settingsService.batteryChemistryForRepeater(
       liveRepeater.publicKeyHex,
     );
