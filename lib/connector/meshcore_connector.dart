@@ -1159,15 +1159,14 @@ class MeshCoreConnector extends ChangeNotifier {
     return _withTelemetryFix(existing, base) ?? base;
   }
 
-  /// Telemetry fixes held across a full contact sync, which clears the list
-  /// before the radio resends it.
-  final Map<String, Contact> _telemetryFixesDuringSync = {};
+  /// Contacts held across a full contact sync, which clears the list before
+  /// the radio resends it, so local-only state (path overrides, telemetry GPS
+  /// fixes, lastMessageAt) survives the sync.
+  final Map<String, Contact> _contactsStashedDuringSync = {};
 
-  void _stashTelemetryFixes() {
+  void _stashContactsDuringSync() {
     for (final c in _contacts) {
-      if (c.telemetryFixAt != null) {
-        _telemetryFixesDuringSync[c.publicKeyHex] = c;
-      }
+      _contactsStashedDuringSync[c.publicKeyHex] = c;
     }
   }
 
@@ -5551,7 +5550,7 @@ class MeshCoreConnector extends ChangeNotifier {
     if (!preserveExisting) {
       _hasLoadedContacts = false;
       _contactsBeforeSync = contactsDuringSync;
-      _stashTelemetryFixes();
+      _stashContactsDuringSync();
       _contacts.clear();
     }
     _armContactSyncWatchdog();
@@ -5586,6 +5585,7 @@ class MeshCoreConnector extends ChangeNotifier {
     // The partial list is not persisted so the stored contacts survive.
     _isLoadingContacts = false;
     _preserveContactsOnRefresh = false;
+    _contactsStashedDuringSync.clear();
     _contactSyncUsesSinceFilter = false;
     notifyListeners();
     _continueAfterContactSync();
@@ -6052,6 +6052,7 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   Future<PathSelection> preparePathForContactSend(Contact contact) async {
+    final liveContact = getContactByPubKeyHex(contact.publicKeyHex) ?? contact;
     PathSelection? autoSelection;
     final settings = _appSettingsService?.settings;
     final plan = SendAttemptPlan(
@@ -6061,23 +6062,26 @@ class MeshCoreConnector extends ChangeNotifier {
           settings?.floodRetries ?? SendAttemptPlan.defaultFloodRetries,
       rotateRoutes:
           settings?.autoRouteRotationEnabled == true &&
-          contact.pathOverride == null,
+          liveContact.pathOverride == null,
     );
     if (plan.rotateRoutes) {
       autoSelection = _selectAutoPathForAttempt(
-        contact.publicKeyHex,
+        liveContact.publicKeyHex,
         attemptIndex: 0,
         directRetries: plan.floodFromAttempt ?? (1 << 30),
       );
     }
 
-    final resolved = resolvePathSelection(contact, selection: autoSelection);
+    final resolved = resolvePathSelection(
+      liveContact,
+      selection: autoSelection,
+    );
 
     if (resolved.useFlood) {
-      await clearContactPath(contact);
+      await clearContactPath(liveContact);
     } else {
       await setContactPath(
-        contact,
+        liveContact,
         Uint8List.fromList(resolved.pathBytes),
         resolved.hopCount,
       );
@@ -7852,7 +7856,7 @@ class MeshCoreConnector extends ChangeNotifier {
       case respCodeContactsStart:
         debugPrint('Got CONTACTS_START');
         if (!_preserveContactsOnRefresh) {
-          _stashTelemetryFixes();
+          _stashContactsDuringSync();
           _contacts.clear();
         }
         _isLoadingContacts = true;
@@ -7939,7 +7943,7 @@ class MeshCoreConnector extends ChangeNotifier {
             ..addAll(_contacts.map((c) => c.publicKeyHex));
         }
         _preserveContactsOnRefresh = false;
-        _telemetryFixesDuringSync.clear();
+        _contactsStashedDuringSync.clear();
         _contactSyncUsesSinceFilter = false;
         unawaited(updateKnownDiscovered());
         notifyListeners();
@@ -8767,11 +8771,17 @@ class MeshCoreConnector extends ChangeNotifier {
           tag: 'Connector',
         );
       } else {
-        // A full sync cleared the list; restore a telemetry fix it held.
-        final stashed = _telemetryFixesDuringSync.remove(contact.publicKeyHex);
+        // A full sync cleared the list; restore local state (path overrides,
+        // telemetry GPS fixes, lastMessageAt) that the radio does not carry.
+        final stashed = _contactsStashedDuringSync.remove(contact.publicKeyHex);
         _contacts.add(
-          (stashed == null ? null : _withTelemetryFix(stashed, contact)) ??
-              contact,
+          stashed != null
+              ? _mergeRefreshedContact(
+                  stashed,
+                  contact,
+                  keepLocationWhenMissing: true,
+                )
+              : contact,
         );
         appLogger.info(
           'Added new contact ${contact.name}: pathLen=${contact.pathLength}',
@@ -11002,6 +11012,7 @@ class MeshCoreConnector extends ChangeNotifier {
       entry.timeout?.cancel();
     }
     _pendingRepeaterAcks.clear();
+    _contactsStashedDuringSync.clear();
 
     _selfPublicKey = null;
     _customVarsReceivedThisLink = false;
@@ -11599,25 +11610,31 @@ class MeshCoreConnector extends ChangeNotifier {
         tag: 'Connector',
       );
 
-      // CRITICAL: Preserve user's path override when contact is refreshed from device
+      final advertPath = _reversePathByHop(path, pathHashWidth);
+      final advertHops = path.length ~/ pathHashWidth;
+
+      // Preserve both the radio's stored path and the user's path override:
+      // raw overheard adverts (zero-hop or relayed copies) must not clobber
+      // the contact's active route; the radio reports its own path via
+      // PUSH_CODE_ADVERT / PUSH_CODE_PATH_UPDATED.
       _contacts[existingIndex] = existing.copyWith(
         latitude: hasLocation ? latitude : existing.latitude,
         longitude: hasLocation ? longitude : existing.longitude,
         name: hasName ? name : existing.name,
-        path: _reversePathByHop(path, pathHashWidth),
-        pathHashWidth: pathHashWidth,
-        pathLength: path.isEmpty ? -1 : (path.length ~/ pathHashWidth),
         lastMessageAt: mergedLastMessageAt,
         lastSeen: lastSeen,
         pathOverride: existing.pathOverride, // Preserve user's path choice
         pathOverrideBytes: existing.pathOverrideBytes,
       );
 
-      // Add path to history if we have a valid path
-      if (_pathHistoryService != null &&
-          _contacts[existingIndex].pathLength >= 0) {
+      // Record the observed advert route (including 0-hop direct) in history.
+      if (_pathHistoryService != null) {
         _pathHistoryService!.handlePathUpdated(
-          _contacts[existingIndex],
+          _contacts[existingIndex].copyWith(
+            path: advertPath,
+            pathHashWidth: pathHashWidth,
+            pathLength: advertHops,
+          ),
           initialWeight: _initialRouteWeight,
         );
       }

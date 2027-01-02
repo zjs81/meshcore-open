@@ -103,14 +103,17 @@ void showRepeaterLoginDialog(BuildContext context, Contact repeater) {
   if (!ensureRadioConnected(context)) return;
   showDialog(
     context: context,
-    builder: (context) => RepeaterLoginDialog(
+    builder: (dialogContext) => RepeaterLoginDialog(
       repeater: repeater,
       onLogin: (password, isAdmin) {
+        final connector = context.read<MeshCoreConnector>();
+        final liveRepeater =
+            connector.getContactByPubKeyHex(repeater.publicKeyHex) ?? repeater;
         Navigator.push(
           context,
           MaterialPageRoute(
             builder: (context) => RepeaterHubScreen(
-              repeater: repeater,
+              repeater: liveRepeater,
               password: password,
               isAdmin: isAdmin,
             ),
@@ -130,10 +133,12 @@ void showRoomLoginDialog(
   if (!ensureRadioConnected(context)) return;
   showDialog(
     context: context,
-    builder: (context) => RoomLoginDialog(
+    builder: (dialogContext) => RoomLoginDialog(
       room: room,
       onLogin: (password, isAdmin) {
         final connector = context.read<MeshCoreConnector>();
+        final liveRoom =
+            connector.getContactByPubKeyHex(room.publicKeyHex) ?? room;
         final unread = connector.getUnreadCountForContactKey(room.publicKeyHex);
         connector.markContactRead(room.publicKeyHex);
         Navigator.push(
@@ -141,11 +146,11 @@ void showRoomLoginDialog(
           MaterialPageRoute(
             builder: (context) => manage
                 ? RepeaterHubScreen(
-                    repeater: room,
+                    repeater: liveRoom,
                     password: password,
                     isAdmin: isAdmin,
                   )
-                : ChatScreen(contact: room, initialUnreadCount: unread),
+                : ChatScreen(contact: liveRoom, initialUnreadCount: unread),
           ),
         );
       },
