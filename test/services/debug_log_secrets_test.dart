@@ -95,6 +95,26 @@ void main() {
     expect(logged(reply, outgoing: false), reply.sublist(0, 16));
   });
 
+  test('a late reply stays hidden when another command went out', () {
+    for (final command in ['0A|get guest.password', '0B|get radio']) {
+      log.logFrame(buildSendCliCommandFrame(_node, command), outgoing: true);
+    }
+    final radio = _reply(_node, '0B|> 869.618');
+    expect(logged(radio, outgoing: false), radio);
+    final secret = _reply(_node, '0A|> hunter2');
+    expect(logged(secret, outgoing: false), secret.sublist(0, 16));
+    // Old firmware may leave the tag out.
+    final untagged = _reply(_node, '> hunter2');
+    expect(logged(untagged, outgoing: false), untagged.sublist(0, 16));
+
+    log.logFrame(
+      buildSendCliCommandFrame(_node, '0a|get name'),
+      outgoing: true,
+    );
+    final name = _reply(_node, '0A|> Relay');
+    expect(logged(name, outgoing: false), name, reason: 'the tag is reused');
+  });
+
   test('everything else is logged as it is', () {
     log.logFrame(
       buildSendCliCommandFrame(_node, 'get guest.password'),
@@ -105,9 +125,9 @@ void main() {
     final chat = _reply(_node, 'my password?', type: txtTypePlain);
     expect(logged(chat, outgoing: false), chat);
 
-    final command = buildSendCliCommandFrame(_node, 'get radio');
+    final command = buildSendCliCommandFrame(_node, '01|get radio');
     expect(logged(command, outgoing: true), command);
-    final reply = _reply(_node, '> 869.618');
+    final reply = _reply(_node, '01|> 869.618');
     expect(logged(reply, outgoing: false), reply);
   });
 
