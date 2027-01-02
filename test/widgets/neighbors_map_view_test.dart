@@ -12,6 +12,7 @@ import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/services/map_tile_cache_service.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
+import 'package:meshcore_open/widgets/mesh_ui.dart';
 import 'package:meshcore_open/widgets/neighbors_map_view.dart';
 
 Contact _repeater(int prefix, String name, double lat, double lon) => Contact(
@@ -58,11 +59,12 @@ void main() {
             home: Scaffold(
               body: NeighborsMapView(
                 repeater: _repeater(1, 'Hill', 33.46, -111.65),
+                spreadingFactor: 5,
                 links: [
                   NeighborLink(
                     neighbor: neighbor,
                     point: const LatLng(33.60, -112.02),
-                    snr: 6.25,
+                    snr: 0.5,
                     lastHeardSeconds: 46,
                     distanceMeters: 37000,
                   ),
@@ -76,6 +78,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(name), findsOneWidget);
       expect(find.textContaining('dB'), findsOneWidget);
+      final line = tester
+          .widget<PolylineLayer>(find.byType(PolylineLayer))
+          .polylines
+          .single;
+      expect(line.color.withValues(alpha: 1), MeshPalette.warn);
       expect(tester.takeException(), isNull);
 
       final l10n = lookupAppLocalizations(const Locale('en'));
@@ -92,6 +99,10 @@ void main() {
       await tester.tap(find.byIcon(Icons.router));
       await tester.pumpAndSettle();
       expect(heard, findsOneWidget);
+      expect(
+        tester.widget<SignalBars>(find.byType(SignalBars)).spreadingFactor,
+        5,
+      );
       expect(lineWidth(), greaterThan(thin));
       expect(tester.takeException(), isNull);
 

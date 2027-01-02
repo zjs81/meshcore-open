@@ -209,6 +209,12 @@ void main() {
     expect(_inCard('Ridge', find.text('6 of 8')), findsOneWidget);
     expect(_inCard('Harbour', find.text('25%')), findsOneWidget);
     expect(_inCard('Ridge', find.text('-3.0 dB')), findsOneWidget);
+    expect(
+      tester
+          .widget<SignalBars>(_inCard('Ridge', find.byType(SignalBars)))
+          .spreadingFactor,
+      radio.currentSf,
+    );
     final card = find.ancestor(
       of: find.text('Ridge'),
       matching: find.byType(MeshCard),
@@ -650,6 +656,19 @@ void main() {
     final both = _l10n.repeatersHeard_twoNames('Hilltop', 'Ridge');
     expect(row(both), findsOneWidget);
     expect(row('4.0 dB • 9m'), findsOneWidget);
+    expect(
+      tester
+          .widgetList<Icon>(
+            find.descendant(of: dialog, matching: find.byIcon(Icons.circle)),
+          )
+          .map((dot) => dot.color),
+      [
+        MeshPalette.signal,
+        MeshPalette.signal,
+        MeshPalette.signal,
+        MeshPalette.warn,
+      ],
+    );
     expect(row('3C'), findsWidgets);
     // Shared IDs get the hex ID as initials, not the names.
     expect(

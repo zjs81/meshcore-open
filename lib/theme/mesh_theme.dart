@@ -798,12 +798,34 @@ class MeshTheme {
     );
   }
 
+  /// The lowest SNR of tiers 0 to 3, by spreading factor. Packets sent at a
+  /// higher one can be read at a lower SNR.
+  static const _snrTiers = {
+    5: [4.0, 2.5, 1.0, -0.5],
+    6: [4.0, 1.0, -1.0, -3.0],
+    7: [4.0, -2.0, -4.0, -6.0],
+    8: [4.0, -4.0, -6.0, -8.0],
+    9: [4.0, -6.0, -8.0, -10.0],
+    10: [4.0, -8.0, -10.0, -13.0],
+    11: [4.0, -10.0, -12.5, -15.0],
+    12: [4.0, -12.5, -15.0, -18.0],
+  };
+
+  /// How good [snr] is at [spreadingFactor], from 0 (best) to 4 (worst);
+  /// null when either is unknown.
+  static int? snrTier(num? snr, int? spreadingFactor) {
+    final limits = _snrTiers[spreadingFactor];
+    if (snr == null || limits == null) return null;
+    return limits.where((limit) => snr < limit).length;
+  }
+
   /// Color-code an SNR value for consistency across the app.
-  static Color snrColor(num? snr, {required bool blocked}) {
-    if (blocked) return MeshPalette.alert;
-    if (snr == null) return MeshPalette.ink3;
-    if (snr > -5) return MeshPalette.signal;
-    if (snr > -12) return MeshPalette.warn;
-    return MeshPalette.alert;
+  static Color snrColor(num? snr, int? spreadingFactor) {
+    return switch (snrTier(snr, spreadingFactor)) {
+      null => MeshPalette.ink3,
+      < 2 => MeshPalette.signal,
+      < 4 => MeshPalette.warn,
+      _ => MeshPalette.alert,
+    };
   }
 }

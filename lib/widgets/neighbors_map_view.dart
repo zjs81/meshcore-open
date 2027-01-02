@@ -44,6 +44,7 @@ class NeighborLink {
 class NeighborsMapView extends StatefulWidget {
   final Contact repeater;
   final List<NeighborLink> links;
+  final int? spreadingFactor;
   final int hiddenCount;
 
   /// Optional banner shown over the map, e.g. a partial-fetch notice.
@@ -58,6 +59,7 @@ class NeighborsMapView extends StatefulWidget {
     super.key,
     required this.repeater,
     required this.links,
+    required this.spreadingFactor,
     required this.hiddenCount,
     this.notice,
     this.retryLabel,
@@ -386,7 +388,7 @@ class _NeighborsMapViewState extends State<NeighborsMapView> {
     strokeWidth: width,
     color: MeshTheme.snrColor(
       link.snr,
-      blocked: false,
+      widget.spreadingFactor,
     ).withValues(alpha: alpha),
   );
 
@@ -447,7 +449,7 @@ class _NeighborsMapViewState extends State<NeighborsMapView> {
               text: '${link.snr.toStringAsFixed(1)} dB',
               style: TextStyle(
                 fontWeight: FontWeight.w700,
-                color: MeshTheme.snrColor(link.snr, blocked: false),
+                color: MeshTheme.snrColor(link.snr, widget.spreadingFactor),
               ),
             ),
           ],
@@ -545,7 +547,10 @@ class _NeighborsMapViewState extends State<NeighborsMapView> {
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            SignalBars(snr: link.snr),
+                            SignalBars(
+                              snr: link.snr,
+                              spreadingFactor: widget.spreadingFactor,
+                            ),
                             const SizedBox(width: 4),
                             Text('${link.snr.toStringAsFixed(1)} dB'),
                           ],
@@ -647,7 +652,7 @@ class _NeighborsMapViewState extends State<NeighborsMapView> {
               child: SizedBox.square(
                 dimension: _neighborRadius * 2,
                 child: _MarkerBubble(
-                  color: MeshTheme.snrColor(link.snr, blocked: false),
+                  color: MeshTheme.snrColor(link.snr, widget.spreadingFactor),
                   icon: isRepeater ? Icons.router : Icons.person,
                   size: 18,
                 ),

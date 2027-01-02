@@ -562,7 +562,10 @@ class _RepeaterStatusScreenState extends State<RepeaterStatusScreen> {
               icon: Icons.waves,
               label: l10n.repeater_lastSnr,
               value: _formatSnr(_lastSnr),
-              color: MeshTheme.snrColor(_lastSnr, blocked: false),
+              color: MeshTheme.snrColor(
+                _lastSnr,
+                context.read<MeshCoreConnector>().currentSf,
+              ),
             ),
             _StatItem(
               icon: Icons.noise_control_off,

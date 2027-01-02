@@ -87,6 +87,8 @@ class _FakeRadio extends MeshCoreConnector {
   @override
   bool get isConnected => connected;
   @override
+  int? get currentSf => 10;
+  @override
   bool get supportsCompanionRadioStats => connected;
   @override
   CompanionRadioStats? get latestRadioStats => connected ? stats : null;

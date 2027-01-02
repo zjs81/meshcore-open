@@ -328,8 +328,16 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final semantics = tester.ensureSemantics();
-    await tester.pumpWidget(_app(_FakeRadio(), _Log(_kept)));
+    await tester.pumpWidget(_app(_FakeRadio()..sf = 8, _Log(_kept)));
     await tester.pump();
+
+    expect(
+      tester
+          .widgetList<SignalBars>(find.byType(SignalBars))
+          .map((bars) => bars.spreadingFactor)
+          .toSet(),
+      {8},
+    );
 
     // Stats over the 3 packets heard in 7 seconds, two to a row.
     expect(find.text('PACKETS (3)'), findsOneWidget);

@@ -229,7 +229,11 @@ class _NodeScanSheetState extends State<NodeScanSheet> {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      SignalBars(snr: response.snr, height: 16),
+                      SignalBars(
+                        snr: response.snr,
+                        spreadingFactor: widget.connector.currentSf,
+                        height: 16,
+                      ),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
