@@ -10367,16 +10367,21 @@ class MeshCoreConnector extends ChangeNotifier {
       // Check if we've already processed this exact reaction
       _processedContactReactions.putIfAbsent(pubKeyHex, () => {});
       final contact = getContactByPubKeyHex(pubKeyHex);
-      // A room hands on reactions of several people, so there the author
-      // counts. Our own stay without a name, like in sendMessage.
-      if (contact?.type == advTypeRoom &&
-          !message.isOutgoing &&
-          message.fourByteRoomContactKey.isNotEmpty) {
-        reactionInfo.senderName =
-            _resolveContactSenderName(message, contact, true) ??
-            '[${pubKeyToHex(message.fourByteRoomContactKey).toUpperCase()}]';
-      }
+      // A room hands on reactions of several people. Two of them can have the
+      // same name, so the author's key tells them apart. Our own stay without
+      // one, like in sendMessage.
+      final roomAuthor =
+          contact?.type == advTypeRoom &&
+              !message.isOutgoing &&
+              message.fourByteRoomContactKey.isNotEmpty
+          ? '[${pubKeyToHex(message.fourByteRoomContactKey).toUpperCase()}]'
+          : null;
+      reactionInfo.senderName = roomAuthor;
       final reactionIdentifier = reactionInfo.identifier();
+      if (roomAuthor != null) {
+        reactionInfo.senderName =
+            _resolveContactSenderName(message, contact, true) ?? roomAuthor;
+      }
       final isDuplicate = _processedContactReactions[pubKeyHex]!.contains(
         reactionIdentifier,
       );
