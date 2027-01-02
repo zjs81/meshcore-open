@@ -478,6 +478,7 @@ class MeshCoreConnector extends ChangeNotifier {
   bool _overwriteOldest = false;
   int? _autoAddMaxHops;
   bool _deviceConfigRequested = false;
+  bool _leftoverRegionCleared = false;
   List<RepeatFreqRange>? _allowedRepeatFreqRanges;
   bool _contactsStorageFull = false;
   final StreamController<void> _contactsFullController =
@@ -5450,8 +5451,10 @@ class MeshCoreConnector extends ChangeNotifier {
     }
     _deviceConfigRequested = true;
     // The radio keeps the region of a channel send until it is reset, so one
-    // that was cut off would also put it on direct messages and adverts.
-    if (supportsFloodScope) {
+    // that was cut off would also put it on direct messages and adverts. Only
+    // on a new connection: a refresh could hit a channel send.
+    if (supportsFloodScope && !_leftoverRegionCleared) {
+      _leftoverRegionCleared = true;
       unawaited(
         sendFrame(
           buildSetFloodScopeFrame(''),
@@ -11018,6 +11021,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
     _selfPublicKey = null;
     _customVarsReceivedThisLink = false;
+    _leftoverRegionCleared = false;
     _awaitingSelfInfo = false;
     _selfInfoRetryTimer?.cancel();
     _selfInfoRetryTimer = null;

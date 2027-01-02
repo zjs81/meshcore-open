@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
 import 'package:meshcore_open/connector/pending_command_replies.dart';
+import 'package:meshcore_open/review_mode/review_frames.dart';
 import 'package:meshcore_open/review_mode/review_radio.dart';
 import 'package:meshcore_open/services/message_retry_service.dart';
 import 'package:meshcore_open/services/notification_service.dart';
@@ -35,10 +36,17 @@ class _RecordingRadio extends ReviewRadio {
   /// SET_FLOOD_SCOPE frames sent while connecting, moved out of [sent].
   late final List<List<int>> scopeAtConnect;
 
+  /// Runs once, when a region is set.
+  void Function()? onRegionSet;
+
   @override
   void handle(Uint8List frame) {
     sent.add(Uint8List.fromList(frame));
     super.handle(frame);
+    if (frame[0] == cmdSetFloodScope && frame.length > 2) {
+      onRegionSet?.call();
+      onRegionSet = null;
+    }
   }
 
   Iterable<Uint8List> withCode(int code) =>
@@ -171,6 +179,36 @@ void main() {
     await connector.disconnect();
     final (_, older) = await _connect(7);
     expect(older.scopeAtConnect, isEmpty, reason: 'unknown to ver 7');
+    await connector.disconnect();
+    final (_, again) = await _connect(8);
+    expect(again.scopeAtConnect, hasLength(1), reason: 'every connection');
+  });
+
+  test('a refresh during a channel send keeps its region', () async {
+    final (connector, radio) = await _connect(11);
+    final channel = connector.channels.firstWhere((c) => !c.isEmpty);
+    await connector.setChannelRegion(channel.index, 'eu');
+    // A message just came in, so the send waits with the region already set.
+    connector.handleFrameForTest(
+      ReviewFrames.channelMessage(
+        channelIndex: channel.index,
+        sender: 'Sam',
+        message: 'hi',
+        timestampSecs: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      ),
+    );
+    late final Future<void> refresh;
+    radio.onRegionSet = () => refresh = connector.refreshDeviceInfo();
+    await connector.sendChannelMessage(channel, 'with a region');
+    await refresh;
+    final order = [
+      for (final f in radio.sent)
+        if (f[0] == cmdSetFloodScope)
+          f.length > 2 ? 'region' : 'reset'
+        else if (f[0] == cmdSendChannelTxtMsg)
+          'text',
+    ];
+    expect(order, ['region', 'text', 'reset']);
   });
 
   group('version gating', () {
