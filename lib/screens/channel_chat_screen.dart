@@ -94,6 +94,7 @@ import 'channel_message_path_screen.dart';
 import 'map_screen.dart';
 import 'region_management_screen.dart';
 import 'share_channel_screen.dart';
+import '../storage/draft_store.dart';
 import '../storage/region_store.dart';
 import '../utils/share_origin.dart';
 import '../services/chat_background_service.dart';
@@ -189,6 +190,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
   final _holidayWatcher = HolidayTriggerWatcher();
   final _messageAreaKey = GlobalKey();
   final TextEditingController _textController = TextEditingController();
+  ChatDraft? _draft;
   final ChatScrollController _scrollController = ChatScrollController();
   final FocusNode _textFieldFocusNode = FocusNode();
   bool _focusLostWhileAway = false;
@@ -276,6 +278,14 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _textFieldFocusNode.addListener(_onTextFieldFocusChange);
+    final channelId = widget.channel.storageId;
+    if (channelId != null) {
+      _draft = ChatDraft(
+        store: DraftStore(context.read<MeshCoreConnector>().storageKeyHex),
+        chatId: DraftStore.channelId(channelId),
+        controller: _textController,
+      );
+    }
     _scrollController.onScrollNearTop = _loadOlderMessages;
     _scrollController.showJumpToBottom.addListener(_clearDividerAtBottom);
     SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -519,6 +529,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     _scrollController.showJumpToBottom.removeListener(_clearDividerAtBottom);
     _textFieldFocusNode.removeListener(_onTextFieldFocusChange);
     _textFieldFocusNode.dispose();
+    _draft?.dispose();
     _textController.dispose();
     _searchController.dispose();
     _highlightTimer?.cancel();

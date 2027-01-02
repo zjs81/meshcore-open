@@ -78,6 +78,27 @@ void main() {
     await _tearDown(tester);
   });
 
+  testWidgets('unsent text is back when a chat is opened again', (
+    tester,
+  ) async {
+    final (connector, providers) = _shared ??= await _connect(tester);
+    final contact = connector.contacts.firstWhere((c) => c.type == advTypeChat);
+    final channel = connector.channels[0];
+    await _pump(tester, providers, ChatScreen(contact: contact));
+    await tester.enterText(find.byType(TextField), 'for the contact');
+    await _pump(tester, providers, ChannelChatScreen(channel: channel));
+    expect(find.text('for the contact'), findsNothing);
+    await tester.enterText(find.byType(TextField), 'for the channel');
+
+    await _pump(tester, providers, ChatScreen(contact: contact));
+    expect(find.text('for the contact'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '');
+    await _pump(tester, providers, ChannelChatScreen(channel: channel));
+    expect(find.text('for the channel'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '');
+    await _tearDown(tester);
+  });
+
   testWidgets('channel chat shows the same composer with the reply preview '
       'inside the bubble', (tester) async {
     final (connector, providers) = _shared ??= await _connect(tester);

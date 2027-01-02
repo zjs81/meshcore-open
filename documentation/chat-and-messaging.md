@@ -47,6 +47,7 @@ The top-right menu has a **Compression: Off**, **SMAZ** or **Cyr2Lat** item for 
 
 The composer is a rounded bubble at the bottom of the chat with one round button beside it. With a chat background set, the bubble floats over the background.
 
+- **Drafts**: text you have not sent stays in the composer of that chat, also after you leave the chat or restart the app. Drafts are kept per radio, are not part of a backup, and go when you remove the contact or delete the channel. A reply you started is not kept
 - **Round button** (right): shows **+** while the field is empty and **Send** once you type. **+** opens the send action menu: **Send GIF** (GIF picker bottom sheet), **Share my location**, **Share contact**, and, when set up, image uploads
 - **Share my location**: Sends your radio's current position (from the radio, not the phone's GPS) as a location pin. You're asked for a label (default: your node name) before sending; the keyboard's Send key confirms. If the radio reports no usable position (none set, or 0,0), the item is hidden and a snackbar says "Your radio has no location set". Location shares follow the same send cooldown as typed messages and are never sent as a reply. In channel chat the menu also holds **Send low-res image over radio** (not on web) when image messages are set up
 - **Text field**: Auto-capitalization, enforces the UTF-8 byte limit in real time. It grows to five lines (fewer with very large text while the keyboard is open), then scrolls
