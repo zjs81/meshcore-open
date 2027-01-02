@@ -395,6 +395,7 @@ Follow the same pattern for any new remote-value screen. Exception: the read-onl
 
 ## 10. Text and localization
 
+- Rules for the translations themselves (placeholders, plural forms, form of address) are in [Translations](translations.md).
 - All user-facing strings go through `context.l10n` (`lib/l10n/l10n.dart`). Add keys to `lib/l10n/app_en.arb` first. No string literals in widgets, including fallbacks.
 - Keep strings short: labels are a few words, subtitles one sentence.
 - Settings row titles use Title Case in English ("Radio Stats", "About the App"; short words like "the", "and", "of" stay lowercase unless first). Other locales follow their own capitalization. Row descriptions (subtitles) have no trailing full stop in any locale. The main Settings page follows this; apply it to new and changed settings rows.

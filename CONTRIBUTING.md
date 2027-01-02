@@ -28,6 +28,10 @@ Changes that are cosmetic in nature and do not add anything substantial to the
 stability, functionality, or testability of the application will generally not
 be accepted.
 
+### **Do you want to fix a translation?**
+
+* See [Translations](documentation/translations.md). You can do it on GitHub, without programming.
+
 ### **Do you intend to add a new feature or change an existing one?**
 
 * Suggest your change in a new issue as a feature request.
