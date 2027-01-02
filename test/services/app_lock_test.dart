@@ -153,6 +153,20 @@ void main() {
     expect(lock.isLocked, isTrue);
   });
 
+  test('locks when it was closed while Android kept it running', () async {
+    await start(delay: const Duration(hours: 1));
+    await lock.unlock(_l10n);
+    leave();
+    lock.didChangeAppLifecycleState(AppLifecycleState.detached);
+    comeBack();
+    expect(lock.isLocked, isTrue);
+
+    await lock.unlock(_l10n);
+    leave();
+    comeBack();
+    expect(lock.isLocked, isFalse, reason: 'only left, within the delay');
+  });
+
   test('the prompt itself does not count as leaving the app', () async {
     await start(delay: Duration.zero);
     system.whileOpen = leave;

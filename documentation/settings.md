@@ -164,7 +164,7 @@ Newer systems can lock any app themselves and then hide its notifications too. T
 If you turned on the app's own lock before such an update, it stays on until you turn it off. Everywhere else you get:
 
 - **Lock MeshCore Open**: asks for your fingerprint, face or device code when you open the app. The device needs a screen lock. Turning it on asks once, so you cannot lock yourself out
-- **Lock After**: how long you may leave the app before it locks: immediately, 1 minute (default), 5 minutes, 15 minutes or 1 hour. After a restart the app is always locked
+- **Lock After**: how long you may leave the app before it locks: immediately, 1 minute (default), 5 minutes, 15 minutes or 1 hour. After you close the app, for example by swiping it away, and after a restart it is always locked
 
 The lock covers the app's pages and hides them in the list of recent apps. On Android 12 and older this also blocks screenshots in the app. The radio stays connected, messages keep arriving and notifications still show what they show otherwise. The lock does not encrypt stored messages or keys. If you remove the device's screen lock, the app opens without asking.
 

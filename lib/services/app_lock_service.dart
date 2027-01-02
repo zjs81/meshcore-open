@@ -28,7 +28,9 @@ class _SystemAuthenticator implements AppLockAuthenticator {
         localizedReason: l10n.appLock_reason,
         // Opening the app needs no extra "Confirm" after the face was seen.
         sensitiveTransaction: false,
-        persistAcrossBackgrounding: true,
+        // Waiting for the app to come back would block every later check when
+        // it was closed instead.
+        persistAcrossBackgrounding: false,
       );
       return accepted ? AppLockAnswer.accepted : AppLockAnswer.refused;
     } on LocalAuthException catch (e) {
@@ -77,6 +79,9 @@ class AppLockService extends ChangeNotifier with WidgetsBindingObserver {
   bool? _previewHidden;
   bool _inBackground = false;
   DateTime? _leftAt;
+
+  /// Swiped away or closed, while Android kept the app running for the radio.
+  bool _closed = false;
   AppLockAnswer? _lastAnswer;
 
   AppLockService(
@@ -229,10 +234,16 @@ class AppLockService extends ChangeNotifier with WidgetsBindingObserver {
       case AppLifecycleState.resumed:
         final leftAt = _leftAt;
         _leftAt = null;
-        if (leftAt != null && !_locked) {
-          final away = _clock().difference(leftAt);
+        final closed = _closed;
+        _closed = false;
+        if (!_locked && (closed || leftAt != null)) {
+          final away = leftAt == null
+              ? Duration.zero
+              : _clock().difference(leftAt);
           // Negative after the clock was set back.
-          if (away.isNegative || away >= _settings.settings.appLockDelay) {
+          if (closed ||
+              away.isNegative ||
+              away >= _settings.settings.appLockDelay) {
             _locked = true;
             _lastAnswer = null;
             notifyListeners();
@@ -246,6 +257,7 @@ class AppLockService extends ChangeNotifier with WidgetsBindingObserver {
       case AppLifecycleState.hidden:
       case AppLifecycleState.paused:
       case AppLifecycleState.detached:
+        if (state == AppLifecycleState.detached) _closed = true;
         // The system's own prompt can pause the app; that is not leaving it.
         // `hidden` also comes on the way back, after the prompt has answered.
         if (!wasInBackground && !_asking) _leftAt ??= _clock();
