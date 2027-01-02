@@ -171,9 +171,16 @@ void main() async {
   notificationService.setPublicIpfsGateway(
     appSettingsService.settings.publicIpfsGateway,
   );
+  notificationService.setContent(
+    appSettingsService.settings.notificationContent,
+    atStartup: true,
+  );
   MessageUrlImageHelper.loadLinkImages.value =
       appSettingsService.settings.loadLinkImages;
   appSettingsService.addListener(() {
+    notificationService.setContent(
+      appSettingsService.settings.notificationContent,
+    );
     notificationService.setPublicIpfsGateway(
       appSettingsService.settings.publicIpfsGateway,
     );

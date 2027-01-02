@@ -1566,6 +1566,26 @@ class AppLocalizationsBg extends AppLocalizations {
       'Покажи известие, когато бъдат открити нови възли.';
 
   @override
+  String get appSettings_notificationContent => 'Показване в известията';
+
+  @override
+  String get appSettings_notificationContentFull => 'Име и съобщение';
+
+  @override
+  String get appSettings_notificationContentName => 'Само име';
+
+  @override
+  String get appSettings_notificationContentHidden =>
+      'Нито име, нито съобщение';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'Тогава можете да отговаряте само в приложението';
+
+  @override
+  String get notification_replySent => 'Отговорът е изпратен';
+
+  @override
   String get appSettings_messaging => 'Съобщения';
 
   @override

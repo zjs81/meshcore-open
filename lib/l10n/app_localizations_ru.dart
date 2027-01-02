@@ -1567,6 +1567,25 @@ class AppLocalizationsRu extends AppLocalizations {
       'Показывать уведомление при обнаружении новых нод';
 
   @override
+  String get appSettings_notificationContent => 'Показывать в уведомлениях';
+
+  @override
+  String get appSettings_notificationContentFull => 'Имя и сообщение';
+
+  @override
+  String get appSettings_notificationContentName => 'Только имя';
+
+  @override
+  String get appSettings_notificationContentHidden => 'Ни имени, ни сообщения';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'Тогда ответить можно только в приложении';
+
+  @override
+  String get notification_replySent => 'Ответ отправлен';
+
+  @override
   String get appSettings_messaging => 'Обмен сообщениями';
 
   @override

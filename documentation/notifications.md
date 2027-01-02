@@ -35,6 +35,20 @@ MeshCore Open provides both **system notifications** (push-style OS alerts) and 
 - Tap to re-launch the app
 - **Does not auto-start on reboot** — the user must re-open the app manually after a phone restart
 
+### What a Notification Shows
+
+**App Settings → Notifications → Show in notifications** sets how much a message notification reveals, for example on the lock screen:
+
+| Choice | Title | Text |
+|---|---|---|
+| **Name and message** (default) | Contact or channel | The message, in channels with the sender's name |
+| **Name only** | Contact or channel | "Received new message" |
+| **Neither name nor message** | MeshCore Open | "Received new message" |
+
+With the last two, no picture is downloaded for the notification. With the last one, **Reply** and **Mute channel** are missing, because you could not tell which chat they act on. Advertisement notifications then show only the kind of node, not its name, and the low battery warning leaves out the name of your radio.
+
+Switching to a choice that shows less removes the message notifications that are still on the screen.
+
 ### Replying from Notifications, Watches, and Android Auto (Android)
 
 Message notifications can be answered without opening the app, from the notification shade, a paired Wear OS or Galaxy watch, or Android Auto (which reads messages aloud and takes voice replies).

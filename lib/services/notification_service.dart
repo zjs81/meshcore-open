@@ -40,6 +40,57 @@ class NotificationService {
     _publicIpfsGateway = gateway.trim();
   }
 
+  NotificationContent _content = NotificationContent.full;
+
+  /// How much of a message its notification shows. Showing less removes the
+  /// message notifications posted before, except [atStartup], where the saved
+  /// choice is only loaded.
+  void setContent(NotificationContent content, {bool atStartup = false}) {
+    if (content == _content) return;
+    final showsLess = content.index > _content.index;
+    _content = content;
+    if (!showsLess || atStartup) return;
+    // A notification lists earlier messages again on each update, so those
+    // added under the old setting must not come back.
+    final posted = _conversations.keys.toList();
+    _conversations.clear();
+    // Nor may they stay on the lock screen, or be posted by a lookup that is
+    // still running.
+    _cancelAllGeneration++;
+    unawaited(_cancelPosted(posted));
+  }
+
+  Future<void> _cancelPosted(List<int> ids) async {
+    if (!await _ensureInitialized()) return;
+    try {
+      for (final id in {...ids, ...await _activeMessageIds()}) {
+        await _notifications.cancel(id: id);
+      }
+    } catch (e) {
+      debugPrint('Failed to cancel notifications: $e');
+    }
+  }
+
+  /// Message notifications the system still shows, also those from before the
+  /// app was restarted. Android reports their channel, the others the payload.
+  Future<List<int>> _activeMessageIds() async {
+    try {
+      return [
+        for (final active in await _notifications.getActiveNotifications())
+          if (active.id case final id?
+              when active.channelId == 'messages' ||
+                  active.channelId == 'channel_messages' ||
+                  (active.payload?.startsWith('message:') ?? false) ||
+                  (active.payload?.startsWith('channel:') ?? false))
+            id,
+      ];
+    } catch (e) {
+      // Android before 6 cannot list them.
+      debugPrint('Failed to read active notifications: $e');
+      return [];
+    }
+  }
+
   /// Set the locale for notification strings (call when app locale changes)
   void setLocale(Locale locale) {
     _locale = locale;
@@ -556,23 +607,25 @@ class NotificationService {
   }
 
   List<AndroidNotificationAction> _conversationActions(bool isChannel) => [
-    AndroidNotificationAction(
-      notificationReplyActionId,
-      _l10n.notification_actionReply,
-      inputs: [
-        AndroidNotificationActionInput(label: _l10n.notification_replyHint),
-      ],
-      semanticAction: SemanticAction.reply,
-      allowGeneratedReplies: true,
-      cancelNotification: false,
-    ),
+    // Without the name you could not tell whom you answer or mute.
+    if (_content != NotificationContent.hidden)
+      AndroidNotificationAction(
+        notificationReplyActionId,
+        _l10n.notification_actionReply,
+        inputs: [
+          AndroidNotificationActionInput(label: _l10n.notification_replyHint),
+        ],
+        semanticAction: SemanticAction.reply,
+        allowGeneratedReplies: true,
+        cancelNotification: false,
+      ),
     AndroidNotificationAction(
       notificationMarkReadActionId,
       _l10n.notification_actionMarkRead,
       semanticAction: SemanticAction.markAsRead,
       invisible: true,
     ),
-    if (isChannel)
+    if (isChannel && _content != NotificationContent.hidden)
       AndroidNotificationAction(
         notificationMuteActionId,
         _l10n.notification_actionMuteChannel,
@@ -588,7 +641,7 @@ class NotificationService {
       action: notificationMarkReadActionId,
       title: _l10n.notification_actionMarkRead,
     ),
-    if (isChannel)
+    if (isChannel && _content != NotificationContent.hidden)
       WebNotificationAction(
         action: notificationMuteActionId,
         title: _l10n.notification_actionMuteChannel,
@@ -669,13 +722,12 @@ class NotificationService {
 
     final imagePath = await _resolveNotificationImagePath(
       message,
-      urlImagesEnabled: urlImagesEnabled,
+      urlImagesEnabled:
+          urlImagesEnabled && _content == NotificationContent.full,
     );
     if (_clearGenerationOf(id) != generation) return;
-    final preview = formatNotificationText(message.trim(), _l10n);
-    final body = preview.isEmpty
-        ? _l10n.notification_receivedNewMessage
-        : preview;
+    if (_content == NotificationContent.hidden) title = _l10n.appTitle;
+    final body = _messageBody(message);
 
     final conversation =
         _conversations.putIfAbsent(
@@ -690,13 +742,10 @@ class NotificationService {
           ..badgeCount = badgeCount
           ..imagePath = imagePath;
     for (final prior in history) {
-      final priorPreview = formatNotificationText(prior.body.trim(), _l10n);
-      final priorSender = isChannel ? (prior.senderName ?? title) : title;
+      final priorSender = _senderLabel(title, isChannel, prior.senderName);
       conversation.add(
         Message(
-          priorPreview.isEmpty
-              ? _l10n.notification_receivedNewMessage
-              : priorPreview,
+          _messageBody(prior.body),
           DateTime.now(),
           Person(
             key: isChannel ? 'sender:$priorSender' : payload,
@@ -706,7 +755,7 @@ class NotificationService {
         _maxConversationMessages,
       );
     }
-    final sender = isChannel ? (senderName ?? title) : title;
+    final sender = _senderLabel(title, isChannel, senderName);
     conversation.add(
       Message(
         body,
@@ -751,11 +800,28 @@ class NotificationService {
     }
   }
 
+  String _messageBody(String message) {
+    if (_content != NotificationContent.full) {
+      return _l10n.notification_receivedNewMessage;
+    }
+    final preview = formatNotificationText(message.trim(), _l10n);
+    return preview.isEmpty ? _l10n.notification_receivedNewMessage : preview;
+  }
+
+  /// Name shown beside a message. With less than full content a channel
+  /// message goes under the channel's name, not its sender's.
+  String _senderLabel(String title, bool isChannel, String? senderName) =>
+      isChannel && _content == NotificationContent.full
+      ? senderName ?? title
+      : title;
+
   /// Text shown when the notification is collapsed. Channel messages keep
   /// the sender prefix, including after your own reply.
   String _collapsedBody(_Conversation conversation) {
     final last = conversation.messages.last;
-    if (!conversation.isChannel) return last.text;
+    if (!conversation.isChannel || _content != NotificationContent.full) {
+      return last.text;
+    }
     final sender = last.person?.name ?? _selfName ?? _l10n.notification_you;
     return '$sender: ${last.text}';
   }
@@ -782,7 +848,13 @@ class NotificationService {
     }
     conversation.badgeCount = badgeCount ?? conversation.badgeCount;
     conversation.add(
-      Message(text, DateTime.now(), null),
+      Message(
+        _content == NotificationContent.full
+            ? text
+            : _l10n.notification_replySent,
+        DateTime.now(),
+        null,
+      ),
       _maxConversationMessages,
     );
     await _repostConversation(id, conversation);
@@ -895,7 +967,7 @@ class NotificationService {
             ? 'advert:$contactId'.hashCode
             : DateTime.now().millisecondsSinceEpoch & 0x7FFFFFFF,
         title: _l10n.notification_newTypeDiscovered(contactType),
-        body: contactName,
+        body: _content == NotificationContent.hidden ? null : contactName,
         notificationDetails: notificationDetails,
         payload: 'advert:$contactId',
       );
@@ -944,7 +1016,9 @@ class NotificationService {
       await _notifications.show(
         id: _lowBatteryNotificationId(deviceKey, threshold),
         title: _l10n.notification_lowBatteryTitle,
-        body: _l10n.notification_lowBatteryBody(deviceName, batteryPercent),
+        body: _content == NotificationContent.hidden
+            ? '$batteryPercent%'
+            : _l10n.notification_lowBatteryBody(deviceName, batteryPercent),
         notificationDetails: notificationDetails,
         payload: 'low_battery',
       );

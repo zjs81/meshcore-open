@@ -1564,6 +1564,26 @@ class AppLocalizationsFr extends AppLocalizations {
       'Afficher une notification lors de la découverte de nouveaux nœuds';
 
   @override
+  String get appSettings_notificationContent =>
+      'Afficher dans les notifications';
+
+  @override
+  String get appSettings_notificationContentFull => 'Nom et message';
+
+  @override
+  String get appSettings_notificationContentName => 'Nom uniquement';
+
+  @override
+  String get appSettings_notificationContentHidden => 'Ni nom ni message';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'Vous ne pourrez alors répondre que dans l’application';
+
+  @override
+  String get notification_replySent => 'Réponse envoyée';
+
+  @override
   String get appSettings_messaging => 'Messagerie';
 
   @override

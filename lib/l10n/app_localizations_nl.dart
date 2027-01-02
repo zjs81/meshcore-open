@@ -1558,6 +1558,26 @@ class AppLocalizationsNl extends AppLocalizations {
       'Toon notificatie wanneer nieuwe nodes worden ontdekt';
 
   @override
+  String get appSettings_notificationContent => 'Tonen in meldingen';
+
+  @override
+  String get appSettings_notificationContentFull => 'Naam en bericht';
+
+  @override
+  String get appSettings_notificationContentName => 'Alleen naam';
+
+  @override
+  String get appSettings_notificationContentHidden =>
+      'Geen naam en geen bericht';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'Beantwoorden kan dan alleen in de app';
+
+  @override
+  String get notification_replySent => 'Antwoord verzonden';
+
+  @override
   String get appSettings_messaging => 'Berichten';
 
   @override

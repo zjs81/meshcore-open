@@ -1560,6 +1560,26 @@ class AppLocalizationsUk extends AppLocalizations {
       'Показувати сповіщення при виявленні нових вузлів';
 
   @override
+  String get appSettings_notificationContent => 'Показувати в сповіщеннях';
+
+  @override
+  String get appSettings_notificationContentFull => 'Ім’я та повідомлення';
+
+  @override
+  String get appSettings_notificationContentName => 'Лише ім’я';
+
+  @override
+  String get appSettings_notificationContentHidden =>
+      'Ні імені, ні повідомлення';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'Тоді відповісти можна лише в застосунку';
+
+  @override
+  String get notification_replySent => 'Відповідь надіслано';
+
+  @override
   String get appSettings_messaging => 'Обмін повідомленнями';
 
   @override

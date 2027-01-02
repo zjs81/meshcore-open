@@ -10,7 +10,8 @@ import '../models/holiday_schedule.dart';
 import '../models/image_codec_support.dart';
 import '../models/translation_support.dart';
 
-export '../models/app_settings.dart' show ChannelNotificationMode;
+export '../models/app_settings.dart'
+    show ChannelNotificationMode, NotificationContent;
 import '../storage/prefs_manager.dart';
 import '../utils/app_logger.dart';
 import '../helpers/cyr2lat.dart';
@@ -203,6 +204,10 @@ class AppSettingsService extends ChangeNotifier {
 
   Future<void> setNotifyOnNewChannelMessage(bool value) async {
     await updateSettings(_settings.copyWith(notifyOnNewChannelMessage: value));
+  }
+
+  Future<void> setNotificationContent(NotificationContent value) async {
+    await updateSettings(_settings.copyWith(notificationContent: value));
   }
 
   Future<void> setNotifyOnNewAdvert(bool value) async {

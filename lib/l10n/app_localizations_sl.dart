@@ -1559,6 +1559,25 @@ class AppLocalizationsSl extends AppLocalizations {
       'Pokaži obvestilo, ko so najdene nove naprave.';
 
   @override
+  String get appSettings_notificationContent => 'Prikaži v obvestilih';
+
+  @override
+  String get appSettings_notificationContentFull => 'Ime in sporočilo';
+
+  @override
+  String get appSettings_notificationContentName => 'Samo ime';
+
+  @override
+  String get appSettings_notificationContentHidden => 'Ne imena ne sporočila';
+
+  @override
+  String get appSettings_notificationContentHiddenNote =>
+      'Odgovorite lahko potem le v aplikaciji';
+
+  @override
+  String get notification_replySent => 'Odgovor poslan';
+
+  @override
   String get appSettings_messaging => 'Komuniciranje';
 
   @override
