@@ -11335,4 +11335,18 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Telemetria-előzmények';
+
+  @override
+  String get tcpSaved_header => 'Mentett kapcsolatok';
+
+  @override
+  String get tcpSaved_editTitle => 'Kapcsolat szerkesztése';
+
+  @override
+  String get tcpSaved_nameLabel => 'Név (nem kötelező)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Eltávolítva: $name';
+  }
 }

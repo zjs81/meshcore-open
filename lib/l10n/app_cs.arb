@@ -5334,5 +5334,9 @@
   "telemetry_visitsNote": "Přerušovaná čára označuje novou relaci.",
   "telemetry_positions": "{count, plural, =1{1 poloha} few{{count} polohy} many{{count} polohy} other{{count} poloh}}",
   "telemetry_chartDescription": "{label}: {count, plural, =1{1 odpověď} few{{count} odpovědi} many{{count} odpovědi} other{{count} odpovědí}}, od {min} do {max}, poslední {latest}",
-  "backupRestore_telemetryHistory": "Historie telemetrie"
+  "backupRestore_telemetryHistory": "Historie telemetrie",
+  "tcpSaved_header": "Uložená připojení",
+  "tcpSaved_editTitle": "Upravit připojení",
+  "tcpSaved_nameLabel": "Název (nepovinný)",
+  "tcpSaved_removed": "Odstraněno: {name}"
 }

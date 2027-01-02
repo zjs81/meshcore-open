@@ -18337,6 +18337,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Telemetry History'**
   String get backupRestore_telemetryHistory;
+
+  /// Section on the TCP tab: radios connected to before
+  ///
+  /// In en, this message translates to:
+  /// **'Saved connections'**
+  String get tcpSaved_header;
+
+  /// Dialog title: edit the name, host and port of a saved TCP connection
+  ///
+  /// In en, this message translates to:
+  /// **'Edit connection'**
+  String get tcpSaved_editTitle;
+
+  /// Field: a friendly name for the saved connection
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get tcpSaved_nameLabel;
+
+  /// After removing a saved TCP connection, next to Undo
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed'**
+  String tcpSaved_removed(String name);
 }
 
 class _AppLocalizationsDelegate

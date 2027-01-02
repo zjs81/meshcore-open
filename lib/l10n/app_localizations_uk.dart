@@ -11457,4 +11457,18 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Історія телеметрії';
+
+  @override
+  String get tcpSaved_header => 'Збережені підключення';
+
+  @override
+  String get tcpSaved_editTitle => 'Змінити підключення';
+
+  @override
+  String get tcpSaved_nameLabel => 'Назва (необов\'язково)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Видалено: $name';
+  }
 }

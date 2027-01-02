@@ -4797,5 +4797,9 @@
   "@telemetry_positions": {"placeholders": {"count": {"type": "int"}}},
   "telemetry_chartDescription": "{label}：{count} 条回复，范围 {min} 至 {max}，最新 {latest}",
   "@telemetry_chartDescription": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}, "min": {"type": "String"}, "max": {"type": "String"}, "latest": {"type": "String"}}},
-  "backupRestore_telemetryHistory": "遥测历史记录"
+  "backupRestore_telemetryHistory": "遥测历史记录",
+  "tcpSaved_header": "已保存的连接",
+  "tcpSaved_editTitle": "编辑连接",
+  "tcpSaved_nameLabel": "名称（可选）",
+  "tcpSaved_removed": "已移除 {name}"
 }

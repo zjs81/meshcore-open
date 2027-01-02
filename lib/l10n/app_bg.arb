@@ -4713,5 +4713,9 @@
   "telemetry_visitsNote": "Пунктирана линия отбелязва нова сесия.",
   "telemetry_positions": "{count, plural, =1{1 позиция} other{{count} позиции}}",
   "telemetry_chartDescription": "{label}: {count} отговора, от {min} до {max}, последно {latest}",
-  "backupRestore_telemetryHistory": "История на телеметрията"
+  "backupRestore_telemetryHistory": "История на телеметрията",
+  "tcpSaved_header": "Запазени връзки",
+  "tcpSaved_editTitle": "Редактиране на връзката",
+  "tcpSaved_nameLabel": "Име (по избор)",
+  "tcpSaved_removed": "Премахнато: {name}"
 }

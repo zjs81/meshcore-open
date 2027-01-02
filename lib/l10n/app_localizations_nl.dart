@@ -11328,4 +11328,18 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Telemetriegeschiedenis';
+
+  @override
+  String get tcpSaved_header => 'Opgeslagen verbindingen';
+
+  @override
+  String get tcpSaved_editTitle => 'Verbinding bewerken';
+
+  @override
+  String get tcpSaved_nameLabel => 'Naam (optioneel)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '$name verwijderd';
+  }
 }

@@ -10681,4 +10681,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => '遥测历史记录';
+
+  @override
+  String get tcpSaved_header => '已保存的连接';
+
+  @override
+  String get tcpSaved_editTitle => '编辑连接';
+
+  @override
+  String get tcpSaved_nameLabel => '名称（可选）';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '已移除 $name';
+  }
 }

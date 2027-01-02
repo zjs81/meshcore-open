@@ -6422,5 +6422,13 @@
   "@telemetry_positions": {"placeholders": {"count": {"type": "int"}}},
   "telemetry_chartDescription": "{label}: {count} replies, from {min} to {max}, latest {latest}",
   "@telemetry_chartDescription": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}, "min": {"type": "String"}, "max": {"type": "String"}, "latest": {"type": "String"}}},
-  "backupRestore_telemetryHistory": "Telemetry History"
+  "backupRestore_telemetryHistory": "Telemetry History",
+  "tcpSaved_header": "Saved connections",
+  "@tcpSaved_header": {"description": "Section on the TCP tab: radios connected to before"},
+  "tcpSaved_editTitle": "Edit connection",
+  "@tcpSaved_editTitle": {"description": "Dialog title: edit the name, host and port of a saved TCP connection"},
+  "tcpSaved_nameLabel": "Name (optional)",
+  "@tcpSaved_nameLabel": {"description": "Field: a friendly name for the saved connection"},
+  "tcpSaved_removed": "{name} removed",
+  "@tcpSaved_removed": {"description": "After removing a saved TCP connection, next to Undo", "placeholders": {"name": {"type": "String"}}}
 }

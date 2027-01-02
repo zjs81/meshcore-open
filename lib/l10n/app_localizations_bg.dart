@@ -11367,4 +11367,18 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'История на телеметрията';
+
+  @override
+  String get tcpSaved_header => 'Запазени връзки';
+
+  @override
+  String get tcpSaved_editTitle => 'Редактиране на връзката';
+
+  @override
+  String get tcpSaved_nameLabel => 'Име (по избор)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Премахнато: $name';
+  }
 }

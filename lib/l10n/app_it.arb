@@ -4847,5 +4847,9 @@
   "telemetry_visitsNote": "Una linea tratteggiata indica una nuova visita.",
   "telemetry_positions": "{count, plural, =1{1 posizione} other{{count} posizioni}}",
   "telemetry_chartDescription": "{label}: {count} risposte, da {min} a {max}, ultima {latest}",
-  "backupRestore_telemetryHistory": "Cronologia della telemetria"
+  "backupRestore_telemetryHistory": "Cronologia della telemetria",
+  "tcpSaved_header": "Connessioni salvate",
+  "tcpSaved_editTitle": "Modifica connessione",
+  "tcpSaved_nameLabel": "Nome (facoltativo)",
+  "tcpSaved_removed": "Rimosso: {name}"
 }

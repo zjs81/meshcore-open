@@ -5085,5 +5085,9 @@
   "telemetry_visitsNote": "破線は、ページを新たに開いた位置を示します。",
   "telemetry_positions": "{count, plural, =1{位置 1 件} other{位置 {count} 件}}",
   "telemetry_chartDescription": "{label}: 応答 {count} 件、{min}～{max}、最新 {latest}",
-  "backupRestore_telemetryHistory": "テレメトリーの履歴"
+  "backupRestore_telemetryHistory": "テレメトリーの履歴",
+  "tcpSaved_header": "保存した接続",
+  "tcpSaved_editTitle": "接続を編集",
+  "tcpSaved_nameLabel": "名前（任意）",
+  "tcpSaved_removed": "{name} を削除しました"
 }

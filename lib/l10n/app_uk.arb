@@ -4710,5 +4710,9 @@
   "@telemetry_positions": {"placeholders": {"count": {"type": "int"}}},
   "telemetry_chartDescription": "{label}: відповідей: {count}, від {min} до {max}, останнє значення {latest}",
   "@telemetry_chartDescription": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}, "min": {"type": "String"}, "max": {"type": "String"}, "latest": {"type": "String"}}},
-  "backupRestore_telemetryHistory": "Історія телеметрії"
+  "backupRestore_telemetryHistory": "Історія телеметрії",
+  "tcpSaved_header": "Збережені підключення",
+  "tcpSaved_editTitle": "Змінити підключення",
+  "tcpSaved_nameLabel": "Назва (необов'язково)",
+  "tcpSaved_removed": "Видалено: {name}"
 }

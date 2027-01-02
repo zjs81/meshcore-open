@@ -11278,4 +11278,18 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Telemetrihistorik';
+
+  @override
+  String get tcpSaved_header => 'Sparade anslutningar';
+
+  @override
+  String get tcpSaved_editTitle => 'Redigera anslutning';
+
+  @override
+  String get tcpSaved_nameLabel => 'Namn (valfritt)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '$name har tagits bort';
+  }
 }

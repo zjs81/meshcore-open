@@ -4775,5 +4775,9 @@
   "telemetry_visitsNote": "Uma linha tracejada marca uma nova visita.",
   "telemetry_positions": "{count, plural, =1{1 posição} other{{count} posições}}",
   "telemetry_chartDescription": "{label}: {count} respostas, de {min} a {max}, mais recente {latest}",
-  "backupRestore_telemetryHistory": "Histórico de telemetria"
+  "backupRestore_telemetryHistory": "Histórico de telemetria",
+  "tcpSaved_header": "Conexões salvas",
+  "tcpSaved_editTitle": "Editar conexão",
+  "tcpSaved_nameLabel": "Nome (opcional)",
+  "tcpSaved_removed": "Removido: {name}"
 }

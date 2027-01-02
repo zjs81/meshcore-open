@@ -10873,4 +10873,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'テレメトリーの履歴';
+
+  @override
+  String get tcpSaved_header => '保存した接続';
+
+  @override
+  String get tcpSaved_editTitle => '接続を編集';
+
+  @override
+  String get tcpSaved_nameLabel => '名前（任意）';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '$name を削除しました';
+  }
 }

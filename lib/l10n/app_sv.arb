@@ -4787,5 +4787,9 @@
   "@telemetry_positions": {"placeholders": {"count": {"type": "int"}}},
   "telemetry_chartDescription": "{label}: {count} svar, från {min} till {max}, senaste {latest}",
   "@telemetry_chartDescription": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}, "min": {"type": "String"}, "max": {"type": "String"}, "latest": {"type": "String"}}},
-  "backupRestore_telemetryHistory": "Telemetrihistorik"
+  "backupRestore_telemetryHistory": "Telemetrihistorik",
+  "tcpSaved_header": "Sparade anslutningar",
+  "tcpSaved_editTitle": "Redigera anslutning",
+  "tcpSaved_nameLabel": "Namn (valfritt)",
+  "tcpSaved_removed": "{name} har tagits bort"
 }
