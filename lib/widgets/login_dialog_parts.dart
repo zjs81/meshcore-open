@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -57,7 +59,7 @@ class LoginProblemMessage extends StatelessWidget {
   }
 }
 
-/// Auto or flood routing for [contact], its current path, and Manage Paths.
+/// Routing mode controls for [contact], its current path, and Manage Paths.
 class LoginRoutingControls extends StatelessWidget {
   final Contact contact;
 
@@ -68,7 +70,9 @@ class LoginRoutingControls extends StatelessWidget {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final connector = context.watch<MeshCoreConnector>();
+    final isAutoMode = contact.pathOverride == null;
     final isFloodMode = contact.pathOverride == -1;
+    final isDirectMode = contact.pathOverride == 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -84,20 +88,40 @@ class LoginRoutingControls extends StatelessWidget {
               ),
             ),
             PopupMenuButton<String>(
-              icon: Icon(isFloodMode ? Icons.waves : Icons.route),
-              tooltip: l10n.login_routingMode,
-              onSelected: (mode) => connector.setPathOverride(
-                contact,
-                pathLen: mode == 'flood' ? -1 : null,
+              icon: Icon(
+                isFloodMode
+                    ? Icons.waves
+                    : isDirectMode
+                    ? Icons.near_me
+                    : Icons.route,
               ),
+              tooltip: l10n.login_routingMode,
+              onSelected: (mode) => switch (mode) {
+                'flood' => connector.setPathOverride(contact, pathLen: -1),
+                'direct' => connector.setPathOverride(
+                  contact,
+                  pathLen: 0,
+                  pathBytes: Uint8List(0),
+                ),
+                _ => connector.setPathOverride(contact, pathLen: null),
+              },
               itemBuilder: (context) => [
                 PopupMenuItem(
                   value: 'auto',
                   child: MeshMenuItemRow(
                     icon: Icons.auto_mode,
                     label: l10n.login_autoUseSavedPath,
-                    iconColor: !isFloodMode ? scheme.primary : null,
-                    selected: !isFloodMode,
+                    iconColor: isAutoMode ? scheme.primary : null,
+                    selected: isAutoMode,
+                  ),
+                ),
+                PopupMenuItem(
+                  value: 'direct',
+                  child: MeshMenuItemRow(
+                    icon: Icons.near_me,
+                    label: l10n.routing_modeDirect,
+                    iconColor: isDirectMode ? scheme.primary : null,
+                    selected: isDirectMode,
                   ),
                 ),
                 PopupMenuItem(

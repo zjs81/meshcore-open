@@ -36,15 +36,16 @@ class RepeaterHubScreen extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final settingsService = context.watch<AppSettingsService>();
     final connector = context.watch<MeshCoreConnector>();
+    final liveRepeater = connector.resolveContact(repeater);
     final chemistry = settingsService.batteryChemistryForRepeater(
-      repeater.publicKeyHex,
+      liveRepeater.publicKeyHex,
     );
-    final showDeviceInfo = repeater.type != advTypeRoom || isAdmin;
+    final showDeviceInfo = liveRepeater.type != advTypeRoom || isAdmin;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          repeater.type == advTypeRepeater
+          liveRepeater.type == advTypeRepeater
               ? (isAdmin ? l10n.repeater_management : l10n.repeater_guest)
               : (isAdmin ? l10n.room_management : l10n.room_guest),
         ),
@@ -57,8 +58,8 @@ class RepeaterHubScreen extends StatelessWidget {
           children: [
             const RadioDisconnectedBanner(),
             // Reads 'ver' once so telemetry label profiles can auto-apply.
-            if (isAdmin && repeater.type == advTypeRepeater)
-              RepeaterVersionProbeOnOpen(repeater: repeater),
+            if (isAdmin && liveRepeater.type == advTypeRepeater)
+              RepeaterVersionProbeOnOpen(repeater: liveRepeater),
             // ── Identity card ─────────────────────────────────────────────
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
@@ -68,7 +69,7 @@ class RepeaterHubScreen extends StatelessWidget {
                 child: Row(
                   children: [
                     AvatarCircle(
-                      name: repeater.name,
+                      name: liveRepeater.name,
                       size: 52,
                       color: MeshPalette.warn,
                       icon: Icons.cell_tower,
@@ -79,7 +80,7 @@ class RepeaterHubScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            repeater.name,
+                            liveRepeater.name,
                             style: Theme.of(context).textTheme.titleMedium
                                 ?.copyWith(fontWeight: FontWeight.w700),
                             maxLines: 1,
@@ -87,7 +88,7 @@ class RepeaterHubScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            repeater.shortPubKeyHex,
+                            liveRepeater.shortPubKeyHex,
                             style: MeshTheme.mono(
                               fontSize: 13,
                               color: scheme.onSurfaceVariant,
@@ -95,14 +96,14 @@ class RepeaterHubScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            repeater.pathLabel(
+                            liveRepeater.pathLabel(
                               l10n,
                               pathHashByteWidth: connector.pathHashByteWidth,
                             ),
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(color: scheme.onSurfaceVariant),
                           ),
-                          if (repeater.hasLocation) ...[
+                          if (liveRepeater.hasLocation) ...[
                             const SizedBox(height: 2),
                             Row(
                               children: [
@@ -114,8 +115,8 @@ class RepeaterHubScreen extends StatelessWidget {
                                 const SizedBox(width: 3),
                                 Expanded(
                                   child: Text(
-                                    '${repeater.latitude?.toStringAsFixed(4)}, '
-                                    '${repeater.longitude?.toStringAsFixed(4)}',
+                                    '${liveRepeater.latitude?.toStringAsFixed(4)}, '
+                                    '${liveRepeater.longitude?.toStringAsFixed(4)}',
                                     style: MeshTheme.mono(
                                       fontSize: 13,
                                       color: scheme.onSurfaceVariant,
@@ -156,7 +157,7 @@ class RepeaterHubScreen extends StatelessWidget {
                   onChanged: (value) {
                     if (value == null) return;
                     settingsService.setBatteryChemistryForRepeater(
-                      repeater.publicKeyHex,
+                      liveRepeater.publicKeyHex,
                       value,
                     );
                   },
@@ -203,7 +204,7 @@ class RepeaterHubScreen extends StatelessWidget {
                     context,
                     MaterialPageRoute(
                       builder: (context) => RepeaterDeviceInfoScreen(
-                        repeater: repeater,
+                        repeater: liveRepeater,
                         isAdmin: isAdmin,
                       ),
                     ),
@@ -223,7 +224,7 @@ class RepeaterHubScreen extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (context) => RepeaterStatusScreen(
-                      repeater: repeater,
+                      repeater: liveRepeater,
                       password: password,
                     ),
                   ),
@@ -242,13 +243,14 @@ class RepeaterHubScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => TelemetryScreen(contact: repeater),
+                    builder: (context) =>
+                        TelemetryScreen(contact: liveRepeater),
                   ),
                 );
               },
             ),
 
-            if (repeater.type != advTypeRoom)
+            if (liveRepeater.type != advTypeRoom)
               _HubActionTile(
                 index: 3,
                 icon: Icons.group,
@@ -261,7 +263,7 @@ class RepeaterHubScreen extends StatelessWidget {
                     context,
                     MaterialPageRoute(
                       builder: (context) => NeighborsScreen(
-                        repeater: repeater,
+                        repeater: liveRepeater,
                         password: password,
                       ),
                     ),
@@ -282,7 +284,7 @@ class RepeaterHubScreen extends StatelessWidget {
                     context,
                     MaterialPageRoute(
                       builder: (context) => RepeaterCliScreen(
-                        repeater: repeater,
+                        repeater: liveRepeater,
                         password: password,
                       ),
                     ),
@@ -301,7 +303,7 @@ class RepeaterHubScreen extends StatelessWidget {
                     context,
                     MaterialPageRoute(
                       builder: (context) => RepeaterSettingsScreen(
-                        repeater: repeater,
+                        repeater: liveRepeater,
                         password: password,
                       ),
                     ),
