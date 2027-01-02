@@ -137,7 +137,7 @@ The connection screen shows a link to buy a MeshCore device from Seeed Studio. T
 
 ### URL Image Previews and Custom Model URLs
 
-When URL images are enabled for a contact or channel, supported links in messages can cause requests to the referenced image host, sharing-page provider, or IPFS gateway. These services receive the requested URL and normal connection information, including your IP address. Requests may occur when chat content is displayed rather than only after tapping the link. Disable URL images in the contact/channel settings to disable this preview feature.
+When URL images are enabled for a contact or channel, supported links in messages can cause requests to the referenced image host, sharing-page provider, or IPFS gateway. These services receive the requested URL and normal connection information, including your IP address. Requests may occur when chat content is displayed or when a message arrives and its notification shows the picture, rather than only after tapping the link. Disable URL images in the contact/channel settings to disable this preview feature.
 
 If you choose a custom model URL, model requests go to that host rather than only Hugging Face. Translation and mesh-image inference run locally after model installation; message content and selected photos are not sent to the model host for inference.
 

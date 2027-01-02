@@ -98,6 +98,40 @@ class _ImageProviderOf extends ImageProvider<_ImageProviderOf> {
 }
 
 void main() {
+  group('limitImagePixels', () {
+    Future<ui.Codec> decode(ui.ImmutableBuffer buffer, {int? maxPixels}) {
+      final limited = limitImagePixels(
+        ui.instantiateImageCodecWithSize,
+        maxPixels: maxPixels ?? maxLinkImagePixels,
+      );
+      return limited(buffer);
+    }
+
+    Future<ui.ImmutableBuffer> png() async {
+      final image = await _solid(20, 10);
+      final data = await image.toByteData(format: ui.ImageByteFormat.png);
+      image.dispose();
+      return ui.ImmutableBuffer.fromUint8List(data!.buffer.asUint8List());
+    }
+
+    testWidgets('keeps the size of an image within the limit', (tester) async {
+      await tester.runAsync(() async {
+        final codec = await decode(await png(), maxPixels: 200);
+        final frame = await codec.getNextFrame();
+        expect((frame.image.width, frame.image.height), (20, 10));
+        frame.image.dispose();
+        codec.dispose();
+      });
+    });
+
+    testWidgets('refuses an image above the limit', (tester) async {
+      await tester.runAsync(() async {
+        final buffer = await png();
+        await expectLater(decode(buffer, maxPixels: 199), throwsStateError);
+      });
+    });
+  });
+
   test('urlImagePreviewSize keeps aspect ratio and caps height', () {
     expect(urlImagePreviewSize(400, 100, 280), const Size(280, 70));
     expect(urlImagePreviewSize(300, 300, 280), const Size(280, 280));
@@ -127,6 +161,8 @@ void main() {
     final image = await tester.runAsync(() => _solid(640, 320));
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
