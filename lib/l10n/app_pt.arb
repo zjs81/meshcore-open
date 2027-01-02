@@ -688,6 +688,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{{count} nó oculto, não ouvido recentemente} other{{count} nós ocultos, não ouvidos recentemente}}",
   "map_pinsCount": "Pinos: {count}",
   "@map_pinsCount": {
     "placeholders": {

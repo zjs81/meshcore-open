@@ -3061,6 +3061,16 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String map_oldNodesHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'しばらく受信のないノード $count 件を非表示',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String map_pinsCount(int count) {
     return 'ピン: $count';
   }

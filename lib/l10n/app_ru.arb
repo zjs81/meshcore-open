@@ -470,6 +470,7 @@
   "map_noNodesWithLocation": "Нет нод с данными о местоположении",
   "map_nodesNeedGps": "Ноды должны передавать свои GPS-координаты, чтобы отображаться на карте",
   "map_nodesCount": "Нод: {count}",
+  "map_oldNodesHidden": "{count, plural, one{Скрыта {count} нода, давно не слышна} few{Скрыто {count} ноды, давно не слышны} many{Скрыто {count} нод, давно не слышны} other{Скрыто {count} ноды, давно не слышны}}",
   "map_pinsCount": "Меток: {count}",
   "map_chat": "Чат",
   "map_repeater": "Репитер",

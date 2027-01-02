@@ -689,6 +689,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{{count} nod dold, inte hörd på ett tag} other{{count} noder dolda, inte hörda på ett tag}}",
   "map_pinsCount": "Markörer: {count}",
   "@map_pinsCount": {
     "placeholders": {

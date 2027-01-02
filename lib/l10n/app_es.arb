@@ -710,6 +710,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{{count} nodo oculto, sin señales recientes} other{{count} nodos ocultos, sin señales recientes}}",
   "map_pinsCount": "Pines: {count}",
   "@map_pinsCount": {
     "placeholders": {

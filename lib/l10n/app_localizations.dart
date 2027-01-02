@@ -5521,6 +5521,12 @@ abstract class AppLocalizations {
   /// **'Nodes: {count}'**
   String map_nodesCount(int count);
 
+  /// On the map: the last-seen time filter hides this many nodes
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} node hidden, not heard lately} other{{count} nodes hidden, not heard lately}}'**
+  String map_oldNodesHidden(int count);
+
   /// No description provided for @map_pinsCount.
   ///
   /// In en, this message translates to:

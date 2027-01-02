@@ -716,6 +716,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, other{已隐藏 {count} 个近期未收到的节点}}",
   "map_pinsCount": "标记：{count}",
   "@map_pinsCount": {
     "placeholders": {

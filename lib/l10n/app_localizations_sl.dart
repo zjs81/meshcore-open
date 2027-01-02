@@ -3215,6 +3215,19 @@ class AppLocalizationsSl extends AppLocalizations {
   }
 
   @override
+  String map_oldNodesHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vozlišč skritih, dolgo niso bila slišana',
+      few: '$count vozlišča skrita, dolgo niso bila slišana',
+      two: '$count vozlišči skriti, dolgo nista bili slišani',
+      one: '$count vozlišče skrito, dolgo ni bilo slišano',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String map_pinsCount(int count) {
     return 'Žigovi: $count';
   }

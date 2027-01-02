@@ -688,6 +688,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{{count} vozlišče skrito, dolgo ni bilo slišano} two{{count} vozlišči skriti, dolgo nista bili slišani} few{{count} vozlišča skrita, dolgo niso bila slišana} other{{count} vozlišč skritih, dolgo niso bila slišana}}",
   "map_pinsCount": "Žigovi: {count}",
   "@map_pinsCount": {
     "placeholders": {

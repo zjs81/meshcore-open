@@ -3229,6 +3229,19 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String map_oldNodesHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Приховано $count вузла, давно не чути',
+      many: 'Приховано $count вузлів, давно не чути',
+      few: 'Приховано $count вузли, давно не чути',
+      one: 'Приховано $count вузол, давно не чути',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String map_pinsCount(int count) {
     return 'Мітки: $count';
   }

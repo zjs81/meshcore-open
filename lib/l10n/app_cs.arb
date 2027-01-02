@@ -1354,6 +1354,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{{count} skrytý uzel, dlouho neslyšený} few{{count} skryté uzly, dlouho neslyšené} many{{count} skrytého uzlu, dlouho neslyšeného} other{{count} skrytých uzlů, dlouho neslyšených}}",
   "map_pinsCount": "Špendlíky: {count}",
   "@map_pinsCount": {
     "placeholders": {

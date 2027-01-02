@@ -700,6 +700,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{Приховано {count} вузол, давно не чути} few{Приховано {count} вузли, давно не чути} many{Приховано {count} вузлів, давно не чути} other{Приховано {count} вузла, давно не чути}}",
   "map_pinsCount": "Мітки: {count}",
   "@map_pinsCount": {
     "placeholders": {

@@ -1691,6 +1691,8 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{{count} node hidden, not heard lately} other{{count} nodes hidden, not heard lately}}",
+  "@map_oldNodesHidden": {"description": "On the map: the last-seen time filter hides this many nodes", "placeholders": {"count": {"type": "int"}}},
   "map_pinsCount": "Pins: {count}",
   "@map_pinsCount": {
     "placeholders": {

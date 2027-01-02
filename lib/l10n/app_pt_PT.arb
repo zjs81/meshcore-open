@@ -866,6 +866,7 @@
   "map_noNodesLocationHint": "Nenhum nó com localização recente. Alargue o filtro de tempo ou defina a sua localização nas Definições.",
   "map_nodesNeedGps": "Os nós têm de partilhar as suas coordenadas GPS\npara aparecerem no mapa",
   "map_nodesCount": "Nós: {count}",
+  "map_oldNodesHidden": "{count, plural, one{{count} nó oculto, não ouvido recentemente} other{{count} nós ocultos, não ouvidos recentemente}}",
   "map_pinsCount": "Marcadores: {count}",
   "map_chat": "Chat",
   "map_repeater": "Repetidor",
