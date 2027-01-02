@@ -11,6 +11,7 @@ import 'package:meshcore_open/models/channel.dart';
 import 'package:meshcore_open/models/channel_message.dart';
 import 'package:meshcore_open/models/chat_compression_mode.dart';
 import 'package:meshcore_open/models/contact.dart';
+import 'package:meshcore_open/models/mesh_event.dart';
 import 'package:meshcore_open/models/message.dart';
 import 'package:meshcore_open/models/message_filter.dart';
 import 'package:meshcore_open/models/message_reply.dart';
@@ -308,6 +309,28 @@ void main() {
             (m) => m.text == 'On my way' && m.status == MessageStatus.delivered,
           ),
     );
+  });
+
+  test('event listeners get the whole text once, never its unreadable '
+      'start', () async {
+    final events = <MeshEvent>[];
+    final subscription = connector.meshEvents.listen(events.add);
+    addTearDown(subscription.cancel);
+    final onChannel = _long('Heard by listeners.');
+    final direct = _long('Sent to listeners.');
+    for (final packet in packetsFor(onChannel)) {
+      hearChannel(packet, clock);
+      hearChannel(packet, clock, hop: 2);
+    }
+    for (final packet in packetsFor(direct)) {
+      hearDirect(packet, clock);
+      hearDirect(packet, clock);
+    }
+    await _settle();
+    expect(events.whereType<ChannelTextEvent>().map((e) => e.text), [
+      onChannel,
+    ]);
+    expect(events.whereType<DirectTextEvent>().map((e) => e.text), [direct]);
   });
 
   group('sending a direct message', () {
