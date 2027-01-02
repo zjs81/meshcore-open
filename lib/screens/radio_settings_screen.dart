@@ -222,6 +222,25 @@ class _RadioSettingsScreenState extends State<RadioSettingsScreen> {
     return RadioSettings.presets[index].$1.startsWith('Off-Grid ');
   }
 
+  bool _isUsCanadaNarrowPresetIndex(int? index) {
+    if (index == null) return false;
+    final preset = RadioSettings.presets[index].$2;
+    return preset.frequencyHz == 910525 &&
+        preset.bandwidth == LoRaBandwidth.bw62_5 &&
+        preset.spreadingFactor == LoRaSpreadingFactor.sf7;
+  }
+
+  /// Whether the current parameters match the USA/Canada 62.5 kHz preset,
+  /// even when off-grid repeat has shifted the frequency.
+  bool get _isUsCanadaNarrowSelected {
+    return _isUsCanadaNarrowPresetIndex(_selectedPresetIndex) ||
+        _isUsCanadaNarrowPresetIndex(
+          _findMatchingPresetIndexForSnapshot(
+            _lastNonRepeatSnapshot ?? _currentSnapshot(),
+          ),
+        );
+  }
+
   double _offGridFrequencyForBaseFrequency(double baseFrequencyMHz) {
     final baseKHz = (baseFrequencyMHz * 1000).round();
     final ranges = widget.connector.allowedRepeatFreqRanges;
@@ -632,7 +651,18 @@ class _RadioSettingsScreenState extends State<RadioSettingsScreen> {
       onSave: _saveSettings,
       children: [
         SectionHeader(l10n.settings_radioParameters),
-        MeshCard(child: _buildPresetField(context)),
+        MeshCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildPresetField(context),
+              if (_isUsCanadaNarrowSelected) ...[
+                const SizedBox(height: 10),
+                _usCanadaNarrowWarning(context),
+              ],
+            ],
+          ),
+        ),
         MeshCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -664,6 +694,15 @@ class _RadioSettingsScreenState extends State<RadioSettingsScreen> {
             ),
           ),
         ],
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+          child: Text(
+            l10n.settings_complianceModeNote,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -707,6 +746,27 @@ class _RadioSettingsScreenState extends State<RadioSettingsScreen> {
           _applyPreset(index);
         }
       },
+    );
+  }
+
+  /// Red regulatory warning shown only while the USA/Canada 62.5 kHz
+  /// preset is selected.
+  Widget _usCanadaNarrowWarning(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(Icons.warning_amber_rounded, size: 20, color: scheme.error),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            context.l10n.settings_narrowPresetWarning,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: scheme.error),
+          ),
+        ),
+      ],
     );
   }
 
