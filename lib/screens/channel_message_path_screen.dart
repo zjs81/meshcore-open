@@ -1503,9 +1503,7 @@ class _ChannelMessagePathMapScreenState
 
   /// Orients recorded path bytes in the direction the packet traveled.
   Uint8List _orientPath(Uint8List bytes, int hashByteWidth) {
-    final reverse =
-        (!widget.message.isOutgoing && !widget.channelMessage) ||
-        (widget.message.isOutgoing && widget.channelMessage);
+    final reverse = !widget.message.isOutgoing && !widget.channelMessage;
     return _orientPathBytes(bytes, hashByteWidth, reverse: reverse);
   }
 
