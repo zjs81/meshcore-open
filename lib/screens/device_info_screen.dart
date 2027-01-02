@@ -14,6 +14,7 @@ import '../helpers/cayenne_lpp.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../helpers/telemetry_values.dart';
 import '../l10n/app_localizations.dart';
+import '../l10n/hop_limit_label.dart';
 import '../l10n/l10n.dart';
 import '../models/app_settings.dart';
 import '../models/companion_radio_stats.dart';
@@ -1179,10 +1180,7 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
         );
       }
       if (c.autoAddMaxHops case final hops?) {
-        line(
-          l10n.contactsSettings_hopLimit,
-          l10n.contactsSettings_hopLimitOption(hops),
-        );
+        line(l10n.contactsSettings_hopLimit, hopLimitLabel(l10n, hops));
       }
     }
 

@@ -128,13 +128,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String messageStatus_heardRepeatedCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count',
-      one: '1',
-    );
-    return 'Почуто повторів: $_temp0. Найближчі ретранслятори передали повідомлення далі.';
+    return 'Почуто повторів: $count. Найближчі ретранслятори передали повідомлення далі.';
   }
 
   @override
@@ -1451,8 +1445,10 @@ class AppLocalizationsUk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count разів',
-      one: '1 разу',
+      other: '$count разу',
+      many: '$count разів',
+      few: '$count разів',
+      one: '$count разу',
     );
     return 'Повторювати до $_temp0';
   }
@@ -6639,7 +6635,7 @@ class AppLocalizationsUk extends AppLocalizations {
       other: '$count переходів',
       many: '$count переходів',
       few: '$count переходи',
-      one: '1 перехід',
+      one: '$count перехід',
     );
     return '$_temp0';
   }
@@ -6669,7 +6665,7 @@ class AppLocalizationsUk extends AppLocalizations {
           '$count переходів не мають геопозиції — показаний шлях є частковим',
       many: '$count переходів не мають геопозиції — показаний шлях є частковим',
       few: '$count переходи не мають геопозиції — показаний шлях є частковим',
-      one: '1 перехід не має геопозиції — показаний шлях є частковим',
+      one: '$count перехід не має геопозиції — показаний шлях є частковим',
     );
     return '$_temp0';
   }
@@ -10474,12 +10470,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String repeatersHeard_moreNames(String first, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$first або ще $count',
-    );
-    return '$_temp0';
+    return '$first або ще $count';
   }
 
   @override

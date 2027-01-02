@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
 import '../helpers/snack_bar_builder.dart';
+import '../l10n/hop_limit_label.dart';
 import '../l10n/l10n.dart';
 import '../services/app_settings_service.dart';
 import '../theme/theme_icons.dart';
@@ -200,7 +201,7 @@ class _ContactSettingsScreenState extends State<ContactSettingsScreen> {
                             DropdownMenuItem(
                               value: hops,
                               child: Text(
-                                l10n.contactsSettings_hopLimitOption(hops),
+                                hopLimitLabel(l10n, hops),
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),

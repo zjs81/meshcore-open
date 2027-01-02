@@ -622,7 +622,7 @@
   "chat_pathHistoryFull": "História ciest je plná. Odstráňte záznamy, aby ste mohli pridať nové.",
   "chat_hopSingular": "skok",
   "chat_hopPlural": "skoky",
-  "chat_hopsCount": "{count} {count, plural, =1{skok} other{skoky}}",
+  "chat_hopsCount": "{count} {count, plural, =1{skok} few{skoky} other{skokov}}",
   "@chat_hopsCount": {
     "placeholders": {
       "count": {
@@ -643,7 +643,7 @@
   "chat_floodModeEnabled": "Flood režim je zapnutý. Vypnite ho znova cez ikonu routovania v hornom paneli.",
   "chat_fullPath": "Celá cesta",
   "chat_pathDetailsNotAvailable": "Podrobnosti o ceste zatiaľ dostupné nie sú. Skúste poslať správu na obnovenie.",
-  "chat_pathSetHops": "Cesta nastavená: {hopCount} {hopCount, plural, =1{hop} other{hops}} - {status}",
+  "chat_pathSetHops": "Cesta nastavená: {hopCount} {hopCount, plural, =1{skok} few{skoky} other{skokov}} - {status}",
   "@chat_pathSetHops": {
     "placeholders": {
       "hopCount": {
@@ -973,7 +973,7 @@
       }
     }
   },
-  "path_usingHopsPath": "Používa {count} {count, plural, =1{hop} other{hops}} cestu",
+  "path_usingHopsPath": "Používa cestu ({count} {count, plural, =1{skok} few{skoky} other{skokov}})",
   "@path_usingHopsPath": {
     "placeholders": {
       "count": {
@@ -3175,8 +3175,8 @@
   "imageSend_viewOriginal": "Originál",
   "imageSend_viewReconstruction": "Čo vidia príjemcovia",
   "imageSend_reconstructionUnavailable": "Toto zariadenie nedokáže zobraziť náhľad rekonštrukcie.",
-  "receivedImage_packetEchoes": "Paket {number}: {count, plural, =0{nezachytil ho žiadny opakovač} =1{zopakovaný raz} other{zopakovaný {count}-krát}}",
-  "receivedImage_recoveryPacketEchoes": "Záchranný paket: {count, plural, =0{nezachytil ho žiadny opakovač} =1{zopakovaný raz} other{zopakovaný {count}-krát}}",
+  "receivedImage_packetEchoes": "Paket {number}: {count, plural, =0{nezachytil ho žiadny opakovač} =1{zopakovaný raz} few{zopakovaný {count}-krát} other{zopakovaný {count}-krát}}",
+  "receivedImage_recoveryPacketEchoes": "Záchranný paket: {count, plural, =0{nezachytil ho žiadny opakovač} =1{zopakovaný raz} few{zopakovaný {count}-krát} other{zopakovaný {count}-krát}}",
   "imageSend_preparingPreview": "Pripravuje sa náhľad…",
   "imageSend_tryAnother": "Skúsiť inú verziu",
   "imageSend_versionsHint": "Každá verzia je zrekonštruovaná trochu inak. Vyberte tú, ktorá sa najviac podobá na vašu fotku.",

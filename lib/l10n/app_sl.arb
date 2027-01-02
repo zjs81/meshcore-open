@@ -605,7 +605,7 @@
   "chat_pathHistoryFull": "Zapiske o poti so popolni. Izbriši vnose, da dodaš nove.",
   "chat_hopSingular": "skok",
   "chat_hopPlural": "skokov",
-  "chat_hopsCount": "{count} {count, plural, =1{skok} other{skoki}}",
+  "chat_hopsCount": "{count} {count, plural, one{skok} two{skoka} few{skoki} other{skokov}}",
   "@chat_hopsCount": {
     "placeholders": {
       "count": {
@@ -626,7 +626,7 @@
   "chat_floodModeEnabled": "Flood način je vklopljen. Preklopite nazaj z ikono usmerjanja v menijski vrstici.",
   "chat_fullPath": "Polna pot",
   "chat_pathDetailsNotAvailable": "Podrobnosti poti zaenkrat niso na voljo. Poskusite poslati sporočilo za osvežitev.",
-  "chat_pathSetHops": "Pot nastavljen: {hopCount} {hopCount, plural, =1{hop} other{hops}} - {status}",
+  "chat_pathSetHops": "Pot nastavljena: {hopCount} {hopCount, plural, one{skok} two{skoka} few{skoki} other{skokov}} - {status}",
   "@chat_pathSetHops": {
     "placeholders": {
       "hopCount": {
@@ -956,7 +956,7 @@
       }
     }
   },
-  "path_usingHopsPath": "Uporablja {count} {count, plural, =1{hop} other{hops}} pot",
+  "path_usingHopsPath": "Uporablja pot ({count} {count, plural, one{skok} two{skoka} few{skoki} other{skokov}})",
   "@path_usingHopsPath": {
     "placeholders": {
       "count": {
@@ -2579,7 +2579,7 @@
       }
     }
   },
-  "pathMap_partialAnimation": "{count, plural, =1{1 skok nima lokacije — prikazana pot je delna} =2{2 skoka nimata lokacije — prikazana pot je delna} few{{count} skoki nimajo lokacije — prikazana pot je delna} other{{count} skokov nima lokacije — prikazana pot je delna}}",
+  "pathMap_partialAnimation": "{count, plural, one{{count} skok nima lokacije — prikazana pot je delna} two{{count} skoka nimata lokacije — prikazana pot je delna} few{{count} skoki nimajo lokacije — prikazana pot je delna} other{{count} skokov nima lokacije — prikazana pot je delna}}",
   "@pathMap_partialAnimation": {
     "placeholders": {
       "count": {
@@ -2587,7 +2587,7 @@
       }
     }
   },
-  "pathMap_hopCount": "{count, plural, =1{1 skok} =2{2 skoka} few{{count} skoki} other{{count} skokov}}",
+  "pathMap_hopCount": "{count, plural, one{{count} skok} two{{count} skoka} few{{count} skoki} other{{count} skokov}}",
   "@pathMap_hopCount": {
     "placeholders": {
       "count": {
@@ -2906,7 +2906,7 @@
   },
   "messageStatus_sentChannel": "Poslano. Kanali ne potrjujejo dostave, zato to pomeni le, da je vaše radio poslalo sporočilo.",
   "messageStatus_sentDirect": "Poslano. Čaka se na potrditev stika.",
-  "messageStatus_heardRepeatedCount": "Slišano večkrat {count, plural, =1{1-krat} =2{2-krat} few{{count}-krat} other{{count}-krat}}. Bližnji ponovitelji so sporočilo posredovali naprej.",
+  "messageStatus_heardRepeatedCount": "Slišano {count}-krat. Bližnji ponovitelji so sporočilo posredovali naprej.",
   "@messageStatus_heardRepeatedCount": {
     "placeholders": {
       "count": {
@@ -2960,7 +2960,7 @@
       }
     }
   },
-  "appSettings_channelMinHopsRetries": "Pošlite največ {count, plural, =1{1-krat} few{{count}-krat} other{{count}-krat}}",
+  "appSettings_channelMinHopsRetries": "Pošlite največ {count}-krat",
   "@appSettings_channelMinHopsRetries": {
     "placeholders": {
       "count": {
@@ -3085,7 +3085,7 @@
   "settings_regionRadioDefaultUpdated": "Privzeta regija radia je posodobljena",
   "settings_regionRadioDefaultFailed": "Privzete regije radia ni bilo mogoče posodobiti",
   "appSettings_channelMinHopsCountRepeaters": "Štej tudi različne repetitore v bližini",
-  "appSettings_channelMinHopsCountRepeatersSubtitle": "Sporočilo štej za poslano, ko ga ponovi {count, plural, =1{1 repetitor v bližini} two{{count} različna repetitora v bližini} few{{count} različni repetitori v bližini} other{{count} različnih repetitorjev v bližini}}, tudi če ne slišite, da potuje naprej.",
+  "appSettings_channelMinHopsCountRepeatersSubtitle": "Sporočilo štej za poslano, ko ga ponovi {count, plural, one{{count} repetitor v bližini} two{{count} različna repetitora v bližini} few{{count} različni repetitori v bližini} other{{count} različnih repetitorjev v bližini}}, tudi če ne slišite, da potuje naprej.",
   "appSettings_regionOnHopsLine": "Regija ob številu skokov",
   "appSettings_regionOnHopsLineSubtitle": "Regijo sporočila kanala prikaži v isti vrstici kot število skokov, ne pod njim.",
   "channels_regionRadioDefaultSuffix": "(privzeto za radio)",
@@ -3095,7 +3095,7 @@
   "discoveredContacts_scanTitle": "Vozlišča v bližini",
   "discoveredContacts_scanExplanation": "Vozlišča v neposrednem dosegu radia prosi, naj se predstavijo. Odgovorijo ponovitelji in senzorji. Strežniki sob in spremljevalci običajno ne.",
   "discoveredContacts_scanning": "Iskanje …",
-  "discoveredContacts_scanFound": "{count, plural, =1{Najdeno 1 vozlišče} two{Najdeni {count} vozlišči} few{Najdena {count} vozlišča} other{Najdenih {count} vozlišč}}",
+  "discoveredContacts_scanFound": "{count, plural, one{Najdeno {count} vozlišče} two{Najdeni {count} vozlišči} few{Najdena {count} vozlišča} other{Najdenih {count} vozlišč}}",
   "discoveredContacts_scanNoResults": "Nobeno vozlišče ni odgovorilo. Ponovitelji omejujejo pogostost odgovorov, zato poskusite znova čez minuto.",
   "discoveredContacts_scanAgain": "Išči znova",
   "discoveredContacts_scanFailed": "Zahtevka za iskanje ni bilo mogoče poslati.",
@@ -3747,7 +3747,7 @@
   "@messageFilter_ghostSingleExpanded": {
     "description": "Header above one revealed filtered message; tapping it hides the message again"
   },
-  "messageFilter_ghostManyExpanded": "{count, plural, =1{Prikazano 1 skrito sporočilo · Dotaknite se za skritje} two{Prikazani {count} skriti sporočili · Dotaknite se za skritje} few{Prikazana {count} skrita sporočila · Dotaknite se za skritje} other{Prikazanih {count} skritih sporočil · Dotaknite se za skritje}}",
+  "messageFilter_ghostManyExpanded": "{count, plural, one{Prikazano {count} skrito sporočilo · Dotaknite se za skritje} two{Prikazani {count} skriti sporočili · Dotaknite se za skritje} few{Prikazana {count} skrita sporočila · Dotaknite se za skritje} other{Prikazanih {count} skritih sporočil · Dotaknite se za skritje}}",
   "@messageFilter_ghostManyExpanded": {
     "description": "Header above a revealed run of filtered messages; tapping it hides them again",
     "placeholders": {
@@ -4189,13 +4189,13 @@
   "settings_exportBookmarksSubtitle": "Deli ali shrani sporočila z zaznamki kot datoteko Markdown.",
   "settings_exportBookmarksSuccess": "Zaznamki so izvoženi.",
   "settings_exportBookmarksNoBookmarks": "Ni zaznamkov za izvoz.",
-  "receivedImage_packetEchoes": "Paket {number}: {count, plural, =0{noben repetitor ni slišal} =1{ponovljen enkrat} two{ponovljen {count}-krat} few{ponovljen {count}-krat} other{ponovljen {count}-krat}}",
-  "receivedImage_recoveryPacketEchoes": "Obnovitveni paket: {count, plural, =0{noben repetitor ni slišal} =1{ponovljen enkrat} two{ponovljen {count}-krat} few{ponovljen {count}-krat} other{ponovljen {count}-krat}}",
+  "receivedImage_packetEchoes": "Paket {number}: {count, plural, =0{noben repetitor ni slišal} one{ponovljen {count}-krat} two{ponovljen {count}-krat} few{ponovljen {count}-krat} other{ponovljen {count}-krat}}",
+  "receivedImage_recoveryPacketEchoes": "Obnovitveni paket: {count, plural, =0{noben repetitor ni slišal} one{ponovljen {count}-krat} two{ponovljen {count}-krat} few{ponovljen {count}-krat} other{ponovljen {count}-krat}}",
   "imageSend_preparingPreview": "Priprava predogleda…",
   "imageSend_tryAnother": "Poskusi drugo različico",
   "imageSend_versionsHint": "Vsaka različica je rekonstruirana nekoliko drugače. Izberite tisto, ki je najbolj podobna vaši fotografiji.",
   "imageSend_versionLabel": "Različica {number}",
-  "imageSend_versionPackets": "{count, plural, =1{1 paket} two{{count} paketa} few{{count} paketi} other{{count} paketov}}",
+  "imageSend_versionPackets": "{count, plural, one{{count} paket} two{{count} paketa} few{{count} paketi} other{{count} paketov}}",
   "chatCompression_title": "Stiskanje",
   "chatCompression_label": "Stiskanje: {mode}",
   "chatCompression_off": "Izklopljeno",
@@ -4747,9 +4747,9 @@
   "repeatersHeard_listTitle": "Ponovitelji ({count})",
   "repeatersHeard_sortButton": "Razvrsti: {order}",
   "repeatersHeard_countOfTotal": "{count} od {total}",
-  "repeatersHeard_countOfTotalLabel": "{total, plural, one{{count} od {total} paketa} other{{count} od {total} paketov}}",
+  "repeatersHeard_countOfTotalLabel": "{total, plural, one{{count} od {total} paketa} two{{count} od {total} paketov} few{{count} od {total} paketov} other{{count} od {total} paketov}}",
   "repeatersHeard_twoNames": "{first} ali {second}",
-  "repeatersHeard_moreNames": "{count, plural, other{{first} ali še {count}}}",
+  "repeatersHeard_moreNames": "{first} ali še {count}",
   "repeatersHeard_chooserTitle": "Kateri?",
   "repeatersHeard_chooserInfo": "Ti stiki si delijo ID {id}, zato aplikacija ne more vedeti, katerega je slišal vaš radio",
   "repeatersHeard_identifyTitle": "Prepoznaj ponovitelje",
@@ -4824,7 +4824,7 @@
   "packetsHeard_dataType": "Vrsta podatkov {type}",
   "packetsHeard_confirmsYours": "Potrjuje vaše sporočilo",
   "packetsHeard_moreParts": "še {count} {count, plural, one{del} two{dela} few{deli} other{delov}}",
-  "packetsHeard_traceProgress": "{done} od {total} {total, plural, one{skoka} other{skokov}}",
+  "packetsHeard_traceProgress": "{done} od {total} {total, plural, one{skoka} two{skokov} few{skokov} other{skokov}}",
   "packetsHeard_traceDone": "končano",
   "packetsHeard_discoverRequest": "Zahteva za odkrivanje",
   "packetsHeard_discoverAnswer": "Odgovor na odkrivanje",

@@ -128,13 +128,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String messageStatus_heardRepeatedCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count',
-      one: '1',
-    );
-    return 'Услышано повторений: $_temp0. Ближние ретрансляторы передали сообщение дальше.';
+    return 'Услышано повторений: $count. Ближние ретрансляторы передали сообщение дальше.';
   }
 
   @override
@@ -1456,8 +1450,10 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count раз',
-      one: '1 раза',
+      other: '$count раза',
+      many: '$count раз',
+      few: '$count раз',
+      one: '$count раза',
     );
     return 'Повторять до $_temp0';
   }
@@ -10464,12 +10460,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String repeatersHeard_moreNames(String first, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$first или ещё $count',
-    );
-    return '$_temp0';
+    return '$first или ещё $count';
   }
 
   @override

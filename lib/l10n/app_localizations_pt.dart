@@ -132,7 +132,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count vezes',
-      one: 'uma vez',
+      one: '$count vez',
     );
     return 'Ouvido $_temp0. Os repetidores próximos repassaram-no.';
   }
@@ -608,7 +608,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count bytes disponíveis',
-      one: '1 byte disponível',
+      one: '$count byte disponível',
     );
     return '$_temp0';
   }
@@ -619,7 +619,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count bytes acima do limite',
-      one: '1 byte acima do limite',
+      one: '$count byte acima do limite',
     );
     return '$_temp0';
   }
@@ -917,7 +917,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count contatos removidos',
-      one: '1 contato removido',
+      one: '$count contato removido',
     );
     return '$_temp0';
   }
@@ -1454,7 +1454,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count vezes',
-      one: '1 vez',
+      one: '$count vez',
     );
     return 'Reenviar até $_temp0';
   }
@@ -1469,7 +1469,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count repetidores próximos diferentes',
-      one: '1 repetidor próximo',
+      one: '$count repetidor próximo',
     );
     return 'Considerar a mensagem como enviada quando $_temp0 a repetirem, mesmo que você não a ouça avançar mais.';
   }
@@ -2465,7 +2465,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count resultados',
-      one: '1 resultado',
+      one: '$count resultado',
     );
     return '$_temp0';
   }
@@ -2588,7 +2588,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Excluir $count mensagens deste dispositivo?',
-      one: 'Excluir 1 mensagem deste dispositivo?',
+      one: 'Excluir $count mensagem deste dispositivo?',
     );
     return '$_temp0';
   }
@@ -2599,7 +2599,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count mensagens excluídas',
-      one: '1 mensagem excluída',
+      one: '$count mensagem excluída',
     );
     return '$_temp0';
   }
@@ -2610,7 +2610,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count mensagens marcadas como spam',
-      one: '1 mensagem marcada como spam',
+      one: '$count mensagem marcada como spam',
     );
     return '$_temp0';
   }
@@ -2621,7 +2621,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count mensagens marcadas como não spam',
-      one: '1 mensagem marcada como não spam',
+      one: '$count mensagem marcada como não spam',
     );
     return '$_temp0';
   }
@@ -6244,7 +6244,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count nós encontrados',
-      one: '1 nó encontrado',
+      one: '$count nó encontrado',
     );
     return '$_temp0';
   }
@@ -6595,7 +6595,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count saltos',
-      one: '1 salto',
+      one: '$count salto',
     );
     return '$_temp0';
   }
@@ -6622,7 +6622,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count saltos não têm localização — o caminho mostrado é parcial',
-      one: '1 salto não tem localização — o caminho mostrado é parcial',
+      one: '$count salto não tem localização — o caminho mostrado é parcial',
     );
     return '$_temp0';
   }
@@ -6724,7 +6724,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count pacotes',
-      one: '1 pacote',
+      one: '$count pacote',
     );
     return '$_temp0';
   }
@@ -7821,7 +7821,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count regras excluídas',
-      one: '1 regra excluída',
+      one: '$count regra excluída',
     );
     return '$_temp0';
   }
@@ -7835,7 +7835,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Excluir $count regras do filtro de mensagens?',
-      one: 'Excluir 1 regra do filtro de mensagens?',
+      one: 'Excluir $count regra do filtro de mensagens?',
     );
     return '$_temp0';
   }
@@ -7846,7 +7846,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count regras ativadas',
-      one: '1 regra ativada',
+      one: '$count regra ativada',
     );
     return '$_temp0';
   }
@@ -7857,7 +7857,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count regras desativadas',
-      one: '1 regra desativada',
+      one: '$count regra desativada',
     );
     return '$_temp0';
   }
@@ -7968,7 +7968,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Mostrando $count mensagens ocultas · Toque para ocultar',
-      one: 'Mostrando 1 mensagem oculta · Toque para ocultar',
+      one: 'Mostrando $count mensagem oculta · Toque para ocultar',
     );
     return '$_temp0';
   }
@@ -9023,7 +9023,7 @@ class AppLocalizationsPt extends AppLocalizations {
       days,
       locale: localeName,
       other: '$days dias',
-      one: '1 dia',
+      one: '$days dia',
     );
     String _temp1 = intl.Intl.pluralLogic(
       hours,
@@ -9041,7 +9041,7 @@ class AppLocalizationsPt extends AppLocalizations {
       days,
       locale: localeName,
       other: '$days dias',
-      one: '1 dia',
+      one: '$days dia',
     );
     return '$_temp0';
   }
@@ -10324,7 +10324,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$countString pacotes',
-      one: '1 pacote',
+      one: '$countString pacote',
     );
     return '$_temp0';
   }
@@ -10375,7 +10375,7 @@ class AppLocalizationsPt extends AppLocalizations {
       total,
       locale: localeName,
       other: '$countString de $totalString pacotes',
-      one: '$countString de 1 pacote',
+      one: '$countString de $totalString pacote',
     );
     return '$_temp0';
   }
@@ -10449,7 +10449,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count novos',
-      one: '1 novo',
+      one: '$count novo',
     );
     return '$_temp0';
   }
@@ -10460,7 +10460,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Mostrar $count pacotes novos',
-      one: 'Mostrar 1 pacote novo',
+      one: 'Mostrar $count pacote novo',
     );
     return '$_temp0';
   }
@@ -10772,7 +10772,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: 'faltam $count saltos',
-      one: 'falta 1 salto',
+      one: 'falta $count salto',
     );
     return '$_temp0';
   }
@@ -10926,7 +10926,7 @@ class AppLocalizationsPt extends AppLocalizations {
       width,
       locale: localeName,
       other: 'IDs de $width bytes',
-      one: 'IDs de 1 byte',
+      one: 'IDs de $width byte',
     );
     return '$_temp0';
   }
@@ -11134,7 +11134,7 @@ class AppLocalizationsPt extends AppLocalizations {
       packets,
       locale: localeName,
       other: '$packets pacotes',
-      one: '1 pacote',
+      one: '$packets pacote',
     );
     return '$used / $max · $_temp0';
   }
@@ -11197,7 +11197,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count solicitações',
-      one: '1 solicitação',
+      one: '$count solicitação',
     );
     return 'A cada ${seconds}s, $_temp0';
   }
@@ -11216,7 +11216,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count respostas desde $time',
-      one: '1 resposta desde $time',
+      one: '$count resposta desde $time',
     );
     return '$_temp0';
   }
@@ -11260,7 +11260,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Isto exclui $count respostas salvas deste nó.',
-      one: 'Isto exclui 1 resposta salva deste nó.',
+      one: 'Isto exclui $count resposta salva deste nó.',
     );
     return '$_temp0';
   }
@@ -11274,7 +11274,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Desativar isto exclui $count respostas salvas deste nó.',
-      one: 'Desativar isto exclui 1 resposta salva deste nó.',
+      one: 'Desativar isto exclui $count resposta salva deste nó.',
     );
     return '$_temp0';
   }
@@ -11291,7 +11291,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count dias',
-      one: '1 dia',
+      one: '$count dia',
     );
     return '$_temp0';
   }
@@ -11333,7 +11333,7 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count posições',
-      one: '1 posição',
+      one: '$count posição',
     );
     return '$_temp0';
   }

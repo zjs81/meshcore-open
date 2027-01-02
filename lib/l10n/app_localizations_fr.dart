@@ -128,13 +128,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String messageStatus_heardRepeatedCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count fois',
-      one: 'une fois',
-    );
-    return 'Entendu $_temp0. Les répéteurs proches l\'ont relayé.';
+    return 'Entendu $count fois. Les répéteurs proches l\'ont relayé.';
   }
 
   @override
@@ -918,7 +912,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count contacts supprimés',
-      one: '1 contact supprimé',
+      one: '$count contact supprimé',
     );
     return '$_temp0';
   }
@@ -1452,13 +1446,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String appSettings_channelMinHopsRetries(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count fois',
-      one: '1 fois',
-    );
-    return 'Renvoyer jusqu\'à $_temp0';
+    return 'Renvoyer jusqu\'à $count fois';
   }
 
   @override
@@ -1471,7 +1459,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count répéteurs proches différents',
-      one: '1 répéteur proche',
+      one: '$count répéteur proche',
     );
     return 'Considérer le message comme envoyé quand $_temp0 le répètent, même si vous ne l\'entendez pas aller plus loin.';
   }
@@ -2472,7 +2460,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count résultats',
-      one: '1 résultat',
+      one: '$count résultat',
     );
     return '$_temp0';
   }
@@ -2595,7 +2583,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Supprimer $count messages de cet appareil ?',
-      one: 'Supprimer 1 message de cet appareil ?',
+      one: 'Supprimer $count message de cet appareil ?',
     );
     return '$_temp0';
   }
@@ -2606,7 +2594,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count messages supprimés',
-      one: '1 message supprimé',
+      one: '$count message supprimé',
     );
     return '$_temp0';
   }
@@ -2617,7 +2605,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count messages marqués comme spam',
-      one: '1 message marqué comme spam',
+      one: '$count message marqué comme spam',
     );
     return '$_temp0';
   }
@@ -2628,7 +2616,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count messages marqués comme pas un spam',
-      one: '1 message marqué comme pas un spam',
+      one: '$count message marqué comme pas un spam',
     );
     return '$_temp0';
   }
@@ -6620,7 +6608,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count sauts',
-      one: '1 saut',
+      one: '$count saut',
     );
     return '$_temp0';
   }
@@ -6648,7 +6636,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count sauts n\'ont pas de localisation — le chemin indiqué est partiel',
-      one: 'Un saut n\'a pas de localisation — le chemin indiqué est partiel',
+      one:
+          '$count saut n\'a pas de localisation — le chemin indiqué est partiel',
     );
     return '$_temp0';
   }
@@ -6750,7 +6739,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count paquets',
-      one: '1 paquet',
+      one: '$count paquet',
     );
     return '$_temp0';
   }
@@ -7852,7 +7841,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count règles supprimées',
-      one: '1 règle supprimée',
+      one: '$count règle supprimée',
     );
     return '$_temp0';
   }
@@ -7866,7 +7855,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Supprimer $count règles du filtre de messages ?',
-      one: 'Supprimer 1 règle du filtre de messages ?',
+      one: 'Supprimer $count règle du filtre de messages ?',
     );
     return '$_temp0';
   }
@@ -7877,7 +7866,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count règles activées',
-      one: '1 règle activée',
+      one: '$count règle activée',
     );
     return '$_temp0';
   }
@@ -7888,7 +7877,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count règles désactivées',
-      one: '1 règle désactivée',
+      one: '$count règle désactivée',
     );
     return '$_temp0';
   }
@@ -8000,7 +7989,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count messages masqués affichés · Appuyez pour masquer',
-      one: '1 message masqué affiché · Appuyez pour masquer',
+      one: '$count message masqué affiché · Appuyez pour masquer',
     );
     return '$_temp0';
   }
@@ -10415,7 +10404,7 @@ class AppLocalizationsFr extends AppLocalizations {
       total,
       locale: localeName,
       other: '$countString sur $totalString paquets',
-      one: '$countString sur 1 paquet',
+      one: '$countString sur $totalString paquet',
     );
     return '$_temp0';
   }
@@ -11175,7 +11164,7 @@ class AppLocalizationsFr extends AppLocalizations {
       packets,
       locale: localeName,
       other: '$packets paquets',
-      one: '1 paquet',
+      one: '$packets paquet',
     );
     return '$used / $max · $_temp0';
   }
@@ -11238,7 +11227,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count requêtes',
-      one: '1 requête',
+      one: '$count requête',
     );
     return 'Toutes les ${seconds}s, $_temp0';
   }
@@ -11257,7 +11246,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count réponses depuis $time',
-      one: '1 réponse depuis $time',
+      one: '$count réponse depuis $time',
     );
     return '$_temp0';
   }
@@ -11301,7 +11290,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Cela supprime $count réponses enregistrées de ce nœud.',
-      one: 'Cela supprime 1 réponse enregistrée de ce nœud.',
+      one: 'Cela supprime $count réponse enregistrée de ce nœud.',
     );
     return '$_temp0';
   }
@@ -11317,7 +11306,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           'Désactiver cette option supprime $count réponses enregistrées de ce nœud.',
-      one: 'Désactiver cette option supprime 1 réponse enregistrée de ce nœud.',
+      one:
+          'Désactiver cette option supprime $count réponse enregistrée de ce nœud.',
     );
     return '$_temp0';
   }
@@ -11376,7 +11366,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count positions',
-      one: '1 position',
+      one: '$count position',
     );
     return '$_temp0';
   }
