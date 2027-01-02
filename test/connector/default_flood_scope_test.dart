@@ -32,6 +32,9 @@ class _RecordingRadio extends ReviewRadio {
 
   final List<Uint8List> sent = [];
 
+  /// SET_FLOOD_SCOPE frames sent while connecting, moved out of [sent].
+  late final List<List<int>> scopeAtConnect;
+
   @override
   void handle(Uint8List frame) {
     sent.add(Uint8List.fromList(frame));
@@ -58,6 +61,10 @@ Future<(MeshCoreConnector, _RecordingRadio)> _connect(int verCode) async {
   );
   // Let the version-gated config queries go out.
   await Future<void>.delayed(const Duration(milliseconds: 200));
+  radio.scopeAtConnect = [
+    for (final frame in radio.withCode(cmdSetFloodScope)) frame.toList(),
+  ];
+  radio.sent.removeWhere((f) => f.isNotEmpty && f[0] == cmdSetFloodScope);
   return (connector, radio);
 }
 
@@ -153,6 +160,17 @@ void main() {
         respCodeOk,
       );
     });
+  });
+
+  // The radio keeps the region of a channel send that was cut off.
+  test('connecting clears a region left on the radio', () async {
+    final (connector, radio) = await _connect(8);
+    expect(radio.scopeAtConnect, [
+      [cmdSetFloodScope, 0],
+    ]);
+    await connector.disconnect();
+    final (_, older) = await _connect(7);
+    expect(older.scopeAtConnect, isEmpty, reason: 'unknown to ver 7');
   });
 
   group('version gating', () {

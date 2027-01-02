@@ -970,6 +970,9 @@ class MeshCoreConnector extends ChangeNotifier {
   /// CMD_SET_PATH_HASH_MODE exists from ver code 10 (v1.14.0).
   bool get supportsPathHashMode => (_firmwareVerCode ?? 0) >= 10;
 
+  /// CMD_SET_FLOOD_SCOPE exists from ver code 8.
+  bool get supportsFloodScope => (_firmwareVerCode ?? 0) >= 8;
+
   /// CMD_GET/SET_DEFAULT_FLOOD_SCOPE exist from ver code 11 (v1.15.0).
   bool get supportsDefaultFloodScope => (_firmwareVerCode ?? 0) >= 11;
 
@@ -5446,6 +5449,16 @@ class MeshCoreConnector extends ChangeNotifier {
       return;
     }
     _deviceConfigRequested = true;
+    // The radio keeps the region of a channel send until it is reset, so one
+    // that was cut off would also put it on direct messages and adverts.
+    if (supportsFloodScope) {
+      unawaited(
+        sendFrame(
+          buildSetFloodScopeFrame(''),
+          expectsGenericAck: true,
+        ).catchError(_logTimerSendError),
+      );
+    }
     if (supportsAutoAddConfig) {
       unawaited(
         sendFrame(buildGetAutoAddFlagsFrame()).catchError(_logTimerSendError),
