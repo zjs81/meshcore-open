@@ -670,7 +670,7 @@
   "chat_pathSavedLocally": "Lokal Gespeichert. Bitte Verbinden zum Synchronisieren.",
   "chat_pathDeviceConfirmed": "Gerät bestätigt.",
   "chat_pathDeviceNotConfirmed": "Gerät noch nicht bestätigt.",
-  "chat_type": "Gebe ein",
+  "chat_type": "Typ",
   "chat_path": "Pfad",
   "chat_publicKey": "Öffentlicher Schlüssel",
   "chat_compressOutgoingMessages": "Komprimieren ausgehender Nachrichten",
@@ -732,7 +732,7 @@
   "map_sensor": "Sensor",
   "map_pinDm": "Pin (Kontakt)",
   "map_pinPrivate": "Pin (Channel)",
-  "map_pinPublic": "Kennzeichnung (Öffentlich)",
+  "map_pinPublic": "Pin (Öffentlich)",
   "map_lastSeen": "Zuletzt gesehen",
   "map_from": "Von",
   "map_source": "Quelle",
@@ -1205,10 +1205,10 @@
   "repeater_loopDetectHelper": "Flood-Pakete verwerfen, die wie Routing-Schleifen aussehen",
   "repeater_loopDetectOff": "Aus",
   "repeater_loopDetectMinimal": "Minimal",
-  "repeater_loopDetectModerate": "mäßig",
+  "repeater_loopDetectModerate": "Mäßig",
   "repeater_loopDetectStrict": "Streng",
   "repeater_dutyCycle": "Duty-Cycle",
-  "repeater_dutyCycleHelper": "Höchster zulässiger Prozentsatz der Sendefläche",
+  "repeater_dutyCycleHelper": "Höchster Anteil der Sendezeit in Prozent",
   "repeater_dutyCyclePercent": "{percent}%",
   "@repeater_dutyCyclePercent": {
     "placeholders": {
@@ -1326,7 +1326,7 @@
   "repeater_cliHelpPassword": "Legt ein neues Administrator-Passwort für das Gerät fest.",
   "repeater_cliHelpVersion": "Zeigt die Geräteversion und das Datum des Firmware-Builds an.",
   "repeater_cliHelpClearStats": "Setzt verschiedene Statistikberechnungen auf Null zurück.",
-  "repeater_cliHelpSetAf": "Legt den Luftzeitfaktor fest.",
+  "repeater_cliHelpSetAf": "Legt den Airtime-Faktor fest.",
   "repeater_cliHelpSetTx": "Legt die LoRa-Sendeleistung in dBm fest. (Neustart erforderlich, um die Änderungen anzuwenden)",
   "repeater_cliHelpSetRepeat": "Aktiviert oder deaktiviert die Repeater-Rolle für diesen Knoten.",
   "repeater_cliHelpSetAllowReadOnly": "(Raumspeicher) Wenn 'an', dann wird die Anmeldung mit einem leeren Passwort erlaubt sein, aber es kann nicht in den Raum gesendet werden. (nur lesen möglich).",
@@ -1513,7 +1513,7 @@
   "telemetry_voltageLabel": "Spannung",
   "telemetry_mcuTemperatureLabel": "MCU Temperatur",
   "telemetry_temperatureLabel": "Temperatur",
-  "telemetry_currentLabel": "Aktuell",
+  "telemetry_currentLabel": "Strom",
   "telemetry_batteryValue": "{percent}% / {volts}V",
   "@telemetry_batteryValue": {
     "placeholders": {
@@ -1652,12 +1652,12 @@
   },
   "channelPath_noHopDetailsAvailable": "Keine Informationen zu dieser Paketroute verfügbar.",
   "channelPath_unknownRepeater": "Unbekannter Repeater",
-  "listFilter_tooltip": "Filteren und sortieren",
-  "listFilter_sortBy": "Sortiere nach",
+  "listFilter_tooltip": "Filtern und sortieren",
+  "listFilter_sortBy": "Sortieren nach",
   "listFilter_latestMessages": "Letzte Nachrichten",
   "listFilter_heardRecently": "Kürzlich gehört",
   "listFilter_az": "Von A bis Z",
-  "listFilter_filters": "Filtere",
+  "listFilter_filters": "Filter",
   "listFilter_all": "Alle",
   "listFilter_favorites": "Favoriten",
   "listFilter_addToFavorites": "Zu Favoriten hinzufügen",
@@ -1738,10 +1738,10 @@
   "contacts_manageRoom": "Raumserver verwalten",
   "room_management": "Raum-Server-Verwaltung",
   "common_ok": "OK",
-  "community_create": "Erstelle Community",
+  "community_create": "Community erstellen",
   "community_createDesc": "Erstelle eine neue Community und teile sie über den QR-Code.",
   "community_join": "Beitreten",
-  "community_joinTitle": "Tritt der Community bei",
+  "community_joinTitle": "Community beitreten",
   "community_joinConfirmation": "Möchten Sie sich der Community \"{name}\" anschließen?",
   "@community_joinConfirmation": {
     "placeholders": {
@@ -1750,12 +1750,12 @@
       }
     }
   },
-  "community_scanQr": "Scannen Sie die Community QR-Code",
+  "community_scanQr": "Community-QR-Code scannen",
   "community_scanInstructions": "Richten Sie die Kamera auf einen Community-QR-Code.",
-  "community_showQr": "Zeige QR-Code",
+  "community_showQr": "QR-Code anzeigen",
   "community_publicChannel": "Community Öffentlich",
   "community_enterName": "Bitte Community-Name eingeben",
-  "community_title": "Gemeinschaft",
+  "community_title": "Community",
   "community_created": "Community \"{name}\" wurde erstellt",
   "@community_created": {
     "placeholders": {
@@ -1772,7 +1772,7 @@
       }
     }
   },
-  "community_qrTitle": "Teile Community",
+  "community_qrTitle": "Community teilen",
   "community_qrInstructions": "Scannen Sie diesen QR-Code, um sich \"{name}\" anzuschließen.",
   "@community_qrInstructions": {
     "placeholders": {
@@ -1782,10 +1782,10 @@
     }
   },
   "community_hashtagPrivacyHint": "Community-Hashtag-Kanäle können nur von Mitgliedern der Community betreten werden",
-  "community_hashtagChannel": "Gemeinschaftlicher Hashtag",
-  "community_name": "Name der Gemeinde",
+  "community_hashtagChannel": "Community-Hashtag",
+  "community_name": "Name der Community",
   "community_invalidQrCode": "Ungültiger Community-QR-Code",
-  "community_alreadyMember": "Bereits registriert",
+  "community_alreadyMember": "Bereits Mitglied",
   "community_alreadyMemberMessage": "Sie sind bereits Mitglied von \"{name}\".",
   "@community_alreadyMemberMessage": {
     "placeholders": {
@@ -1798,8 +1798,8 @@
   "community_addPublicChannelHint": "Automatisch den öffentlichen Kanal für diese Community hinzufügen",
   "community_noCommunities": "Noch keiner Community beigetreten",
   "community_scanOrCreate": "Scannen Sie einen QR-Code oder eine Community erstellen, um loszulegen.",
-  "community_manageCommunities": "Verwalten von Communities",
-  "community_delete": "Verlasse Community",
+  "community_manageCommunities": "Communitys verwalten",
+  "community_delete": "Community verlassen",
   "community_deleteConfirm": "\"{name}\" verlassen?",
   "@community_deleteConfirm": {
     "placeholders": {
@@ -1838,9 +1838,9 @@
       }
     }
   },
-  "community_communityHashtag": "Gemeinschaftlicher Hashtag",
+  "community_communityHashtag": "Community-Hashtag",
   "community_regenerate": "Neu generieren",
-  "community_secretRegenerated": "Wiederherstellung des Schlüssels für \"{name}\" erfolgreich",
+  "community_secretRegenerated": "Schlüssel für \"{name}\" neu generiert",
   "@community_secretRegenerated": {
     "placeholders": {
       "name": {
@@ -1848,7 +1848,7 @@
       }
     }
   },
-  "community_regenerateSecretConfirm": "Nehmen Sie den geheimen Schlüssel für \"{name}\" neu auf? Alle Mitglieder müssen den neuen QR-Code scannen, um die Kommunikation fortzusetzen.",
+  "community_regenerateSecretConfirm": "Geheimen Schlüssel für \"{name}\" neu generieren? Alle Mitglieder müssen den neuen QR-Code scannen, um weiter kommunizieren zu können.",
   "@community_regenerateSecretConfirm": {
     "placeholders": {
       "name": {
@@ -1856,7 +1856,7 @@
       }
     }
   },
-  "community_regenerateSecret": "Neugenerierung des Schlüssels",
+  "community_regenerateSecret": "Schlüssel neu generieren",
   "community_secretUpdated": "Schlüssel für \"{name}\" aktualisiert",
   "@community_secretUpdated": {
     "placeholders": {
@@ -1873,7 +1873,7 @@
       }
     }
   },
-  "community_updateSecret": "Aktualisieren Sie den Schlüssel",
+  "community_updateSecret": "Schlüssel aktualisieren",
   "pathTrace_refreshTooltip": "Path Trace aktualisieren.",
   "pathTrace_you": "Du",
   "pathTrace_failed": "Pfadverfolgung fehlgeschlagen.",
@@ -2041,8 +2041,8 @@
       }
     }
   },
-  "losClearAllPoints": "Löschen Sie alle Punkte",
-  "losRunToViewElevationProfile": "Führen Sie LOS aus, um das Höhenprofil anzuzeigen",
+  "losClearAllPoints": "Alle Punkte löschen",
+  "losRunToViewElevationProfile": "LOS berechnen, um das Höhenprofil anzuzeigen",
   "losMenuTitle": "LOS-Menü",
   "losMenuSubtitle": "Tippen Sie auf Knoten oder drücken Sie lange auf die Karte, um benutzerdefinierte Punkte anzuzeigen",
   "losShowDisplayNodes": "Anzeigeknoten anzeigen",
@@ -2079,7 +2079,7 @@
       }
     }
   },
-  "losRun": "Führen Sie LOS aus",
+  "losRun": "LOS berechnen",
   "losNoElevationData": "Keine Höhendaten",
   "losProfileClear": "{distance} {distanceUnit}, freie Sichtlinie, Mindestabstand {clearance} {heightUnit}",
   "@losProfileClear": {
@@ -2136,7 +2136,7 @@
   },
   "losErrorElevationUnavailable": "Für eine oder mehrere Proben sind keine Höhendaten verfügbar.",
   "losErrorInvalidInput": "Ungültige Punkte/Höhendaten für die LOS-Berechnung.",
-  "losRenameCustomPoint": "Benennen Sie den benutzerdefinierten Punkt um",
+  "losRenameCustomPoint": "Benutzerdefinierten Punkt umbenennen",
   "losPointName": "Punktname",
   "losShowPanelTooltip": "LOS-Panel anzeigen",
   "losHidePanelTooltip": "LOS-Panel ausblenden",
@@ -2319,7 +2319,7 @@
   "tcpHostHint": "192.168.40.10 / example.com",
   "tcpPortLabel": "Port",
   "tcpPortHint": "5000",
-  "tcpErrorHostRequired": "Ein Endpunkt ist erforderlich.",
+  "tcpErrorHostRequired": "Ein Host ist erforderlich.",
   "tcpErrorPortInvalid": "Die Portnummer muss zwischen 1 und 65535 liegen.",
   "tcpErrorUnsupported": "TCP wird auf dieser Plattform nicht unterstützt.",
   "tcpErrorTimedOut": "Die TCP-Verbindung ist abgelaufen.",
@@ -2353,7 +2353,7 @@
   "contact_telemetry": "Telemetrie",
   "contact_teleEnv": "Telemetrieumgebung",
   "contact_lastSeen": "Zuletzt gesehen",
-  "contact_clearChat": "Chat löschen",
+  "contact_clearChat": "Chatverlauf leeren",
   "contact_teleEnvSubtitle": "Teilen von Umgebungsensordaten zulassen",
   "appSettings_maxMessageRetries": "Maximale Anzahl an Wiederholungsversuchen",
   "appSettings_maxMessageRetriesSubtitle": "Anzahl der Versuche, eine Nachricht erneut zu senden, bevor sie als fehlgeschlagen markiert wird.",
@@ -2410,18 +2410,18 @@
   "radioStats_stripWaiting": "Abrufen von Radiostatus…",
   "radioStats_settingsTile": "Senderinformationen",
   "translation_title": "Übersetzung",
-  "translation_composerTitle": "Übersetzen Sie vor dem Versenden",
-  "translation_enableSubtitle": "Nachrichten empfangen und übersetzen sowie die Möglichkeit bieten, Nachrichten vor dem Versenden zu übersetzen.",
-  "translation_enableTitle": "Aktivieren Sie die Übersetzung",
-  "translation_composerSubtitle": "Steuert den Standardzustand des Icons für die Übersetzung des Komponisten.",
+  "translation_composerTitle": "Vor dem Senden übersetzen",
+  "translation_enableSubtitle": "Empfangene Nachrichten übersetzen und Übersetzung vor dem Senden erlauben.",
+  "translation_enableTitle": "Übersetzung aktivieren",
+  "translation_composerSubtitle": "Legt fest, ob die Übersetzung im Eingabefeld standardmäßig eingeschaltet ist.",
   "translation_autoIncomingTitle": "Nachrichten automatisch übersetzen",
   "translation_autoIncomingSubtitle": "Übersetzt Nachrichten für Benachrichtigungen sowie für Chats oder Kanäle automatisch.",
   "translation_translateMessage": "Nachricht übersetzen",
   "translation_targetLanguage": "Zielsprache",
-  "translation_useAppLanguage": "Verwenden Sie die App-Sprache",
+  "translation_useAppLanguage": "App-Sprache verwenden",
   "translation_downloadedModelLabel": "Heruntergeladenes Modell",
-  "translation_presetModelLabel": "Vordefinierter Hugging Face-Modell",
-  "translation_manualUrlLabel": "URL für das manuelle Modell",
+  "translation_presetModelLabel": "Vordefiniertes Hugging-Face-Modell",
+  "translation_manualUrlLabel": "Eigene Modell-URL",
   "translation_downloadModel": "Modell herunterladen",
   "translation_downloading": "Herunterladen...",
   "translation_working": "Arbeiten...",
@@ -2429,7 +2429,7 @@
   "translation_mergingChunks": "Zusammenführen der heruntergeladenen Teile in die finale Datei...",
   "translation_downloadedModels": "Heruntergeladene Modelle",
   "translation_deleteModel": "Modell löschen",
-  "translation_modelDownloaded": "Übersetzungsmotor heruntergeladen.",
+  "translation_modelDownloaded": "Übersetzungsmodell heruntergeladen.",
   "translation_downloadStopped": "Herunterladen abgebrochen.",
   "translation_downloadFailed": "Download fehlgeschlagen: {error}",
   "@translation_downloadFailed": {
@@ -2442,9 +2442,9 @@
   "translation_enterUrlFirst": "Geben Sie zunächst die URL eines Modells ein.",
   "translation_messageTranslation": "Nachricht übersetzen",
   "translation_composerEnabledHint": "Die Nachrichten werden vor dem Versenden übersetzt.",
-  "translation_translateBeforeSending": "Übersetzen Sie vor dem Versenden",
+  "translation_translateBeforeSending": "Vor dem Senden übersetzen",
   "translation_composerDisabledHint": "Nachrichten in der ursprünglichen, getippten Sprache senden.",
-  "translation_translateTo": "Übersetzen Sie auf {language}",
+  "translation_translateTo": "Auf {language} übersetzen",
   "@translation_translateTo": {
     "placeholders": {
       "language": {
@@ -2598,10 +2598,10 @@
   },
   "chat_score": "Punktzahl",
   "settings_multiAck": "Mehrfach-ACKs",
-  "map_sharedAt": "Geteilt am",
-  "losBlockedSpotsTitle": "Reservierte Plätze",
-  "losSelectedObstructionTitle": "Ausgewählte Behinderung",
-  "losBlockedSpotChip": "{distance} • {distanceUnit} • {obstruction} {heightUnit}",
+  "map_sharedAt": "Geteilt",
+  "losBlockedSpotsTitle": "Blockierte Stellen",
+  "losSelectedObstructionTitle": "Ausgewähltes Hindernis",
+  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
   "@losBlockedSpotChip": {
     "placeholders": {
       "distance": {
@@ -2618,8 +2618,8 @@
       }
     }
   },
-  "losBlockedSpotsHint": "Klicken Sie auf einen blockierten Bereich, um ihn auf der Karte hervorzuheben.",
-  "losSelectedObstructionDetails": "Blockiert durch {obstruction} in einer Höhe von {heightUnit}, {distanceFromA} von A und {distanceFromB} von B ({distanceUnit}).",
+  "losBlockedSpotsHint": "Tippen Sie auf eine blockierte Stelle, um sie auf der Karte hervorzuheben.",
+  "losSelectedObstructionDetails": "Blockiert durch {obstruction} {heightUnit}, {distanceFromA} von A und {distanceFromB} von B ({distanceUnit}).",
   "@losSelectedObstructionDetails": {
     "placeholders": {
       "obstruction": {
@@ -2684,7 +2684,7 @@
   "contacts_moreOptions": "Weitere Optionen",
   "contacts_searchOpen": "Suche öffnen",
   "contacts_searchClose": "Suche schließen",
-  "routing_title": "Routenplanung",
+  "routing_title": "Routing",
   "routing_modeAuto": "Auto",
   "routing_modeFlood": "Flood",
   "routing_modeManual": "Manuell",
@@ -2914,7 +2914,7 @@
   "@chat_imagePickFailed": {
     "description": "Shown when picking or reading a photo to send fails"
   },
-  "chat_receivedGif": "Erhalten eines GIF",
+  "chat_receivedGif": "GIF empfangen",
   "repeater_keySettings": "Identitätsschlüssel ändern",
   "repeater_keySettingsSubtitle": "Ändern Sie das öffentliche/private Schlüsselpaar",
   "repeater_prvKey": "Privatschlüssel",

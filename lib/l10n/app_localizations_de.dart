@@ -190,7 +190,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tcpPortHint => '5000';
 
   @override
-  String get tcpErrorHostRequired => 'Ein Endpunkt ist erforderlich.';
+  String get tcpErrorHostRequired => 'Ein Host ist erforderlich.';
 
   @override
   String get tcpErrorPortInvalid =>
@@ -2114,7 +2114,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get contact_lastSeen => 'Zuletzt gesehen';
 
   @override
-  String get contact_clearChat => 'Chat löschen';
+  String get contact_clearChat => 'Chatverlauf leeren';
 
   @override
   String get contact_teleBase => 'Telemetriebasis';
@@ -2710,7 +2710,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chat_imagePickFailed => 'Konnte dieses Bild nicht öffnen.';
 
   @override
-  String get chat_receivedGif => 'Erhalten eines GIF';
+  String get chat_receivedGif => 'GIF empfangen';
 
   @override
   String get chat_reply => 'Antworten';
@@ -2883,7 +2883,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chat_fullPath => 'Vollständiger Pfad';
 
   @override
-  String get routing_title => 'Routenplanung';
+  String get routing_title => 'Routing';
 
   @override
   String get routing_modeAuto => 'Auto';
@@ -3033,7 +3033,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chat_pathDeviceNotConfirmed => 'Gerät noch nicht bestätigt.';
 
   @override
-  String get chat_type => 'Gebe ein';
+  String get chat_type => 'Typ';
 
   @override
   String get chat_path => 'Pfad';
@@ -3241,7 +3241,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get map_pinPrivate => 'Pin (Channel)';
 
   @override
-  String get map_pinPublic => 'Kennzeichnung (Öffentlich)';
+  String get map_pinPublic => 'Pin (Öffentlich)';
 
   @override
   String get map_lastSeen => 'Zuletzt gesehen';
@@ -3375,7 +3375,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get map_sharedPin => 'Gemeinsamer Pin';
 
   @override
-  String get map_sharedAt => 'Geteilt am';
+  String get map_sharedAt => 'Geteilt';
 
   @override
   String get map_joinRoom => 'Raum beitreten';
@@ -4116,7 +4116,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get repeater_loopDetectMinimal => 'Minimal';
 
   @override
-  String get repeater_loopDetectModerate => 'mäßig';
+  String get repeater_loopDetectModerate => 'Mäßig';
 
   @override
   String get repeater_loopDetectStrict => 'Streng';
@@ -4126,7 +4126,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get repeater_dutyCycleHelper =>
-      'Höchster zulässiger Prozentsatz der Sendefläche';
+      'Höchster Anteil der Sendezeit in Prozent';
 
   @override
   String repeater_dutyCyclePercent(int percent) {
@@ -4392,7 +4392,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Setzt verschiedene Statistikberechnungen auf Null zurück.';
 
   @override
-  String get repeater_cliHelpSetAf => 'Legt den Luftzeitfaktor fest.';
+  String get repeater_cliHelpSetAf => 'Legt den Airtime-Faktor fest.';
 
   @override
   String get repeater_cliHelpSetTx =>
@@ -5081,7 +5081,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get telemetry_temperatureLabel => 'Temperatur';
 
   @override
-  String get telemetry_currentLabel => 'Aktuell';
+  String get telemetry_currentLabel => 'Strom';
 
   @override
   String telemetry_batteryValue(int percent, String volts) {
@@ -5422,10 +5422,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get channelPath_unknownRepeater => 'Unbekannter Repeater';
 
   @override
-  String get community_title => 'Gemeinschaft';
+  String get community_title => 'Community';
 
   @override
-  String get community_create => 'Erstelle Community';
+  String get community_create => 'Community erstellen';
 
   @override
   String get community_createDesc =>
@@ -5435,7 +5435,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get community_join => 'Beitreten';
 
   @override
-  String get community_joinTitle => 'Tritt der Community bei';
+  String get community_joinTitle => 'Community beitreten';
 
   @override
   String community_joinConfirmation(String name) {
@@ -5443,23 +5443,23 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get community_scanQr => 'Scannen Sie die Community QR-Code';
+  String get community_scanQr => 'Community-QR-Code scannen';
 
   @override
   String get community_scanInstructions =>
       'Richten Sie die Kamera auf einen Community-QR-Code.';
 
   @override
-  String get community_showQr => 'Zeige QR-Code';
+  String get community_showQr => 'QR-Code anzeigen';
 
   @override
   String get community_publicChannel => 'Community Öffentlich';
 
   @override
-  String get community_hashtagChannel => 'Gemeinschaftlicher Hashtag';
+  String get community_hashtagChannel => 'Community-Hashtag';
 
   @override
-  String get community_name => 'Name der Gemeinde';
+  String get community_name => 'Name der Community';
 
   @override
   String get community_enterName => 'Bitte Community-Name eingeben';
@@ -5475,7 +5475,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get community_qrTitle => 'Teile Community';
+  String get community_qrTitle => 'Community teilen';
 
   @override
   String community_qrInstructions(String name) {
@@ -5490,7 +5490,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get community_invalidQrCode => 'Ungültiger Community-QR-Code';
 
   @override
-  String get community_alreadyMember => 'Bereits registriert';
+  String get community_alreadyMember => 'Bereits Mitglied';
 
   @override
   String community_alreadyMemberMessage(String name) {
@@ -5513,10 +5513,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Scannen Sie einen QR-Code oder eine Community erstellen, um loszulegen.';
 
   @override
-  String get community_manageCommunities => 'Verwalten von Communities';
+  String get community_manageCommunities => 'Communitys verwalten';
 
   @override
-  String get community_delete => 'Verlasse Community';
+  String get community_delete => 'Community verlassen';
 
   @override
   String community_deleteConfirm(String name) {
@@ -5534,11 +5534,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get community_regenerateSecret => 'Neugenerierung des Schlüssels';
+  String get community_regenerateSecret => 'Schlüssel neu generieren';
 
   @override
   String community_regenerateSecretConfirm(String name) {
-    return 'Nehmen Sie den geheimen Schlüssel für \"$name\" neu auf? Alle Mitglieder müssen den neuen QR-Code scannen, um die Kommunikation fortzusetzen.';
+    return 'Geheimen Schlüssel für \"$name\" neu generieren? Alle Mitglieder müssen den neuen QR-Code scannen, um weiter kommunizieren zu können.';
   }
 
   @override
@@ -5546,11 +5546,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String community_secretRegenerated(String name) {
-    return 'Wiederherstellung des Schlüssels für \"$name\" erfolgreich';
+    return 'Schlüssel für \"$name\" neu generiert';
   }
 
   @override
-  String get community_updateSecret => 'Aktualisieren Sie den Schlüssel';
+  String get community_updateSecret => 'Schlüssel aktualisieren';
 
   @override
   String community_secretUpdated(String name) {
@@ -5581,7 +5581,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Öffentlicher Hashtag (jeder kann teilnehmen)';
 
   @override
-  String get community_communityHashtag => 'Gemeinschaftlicher Hashtag';
+  String get community_communityHashtag => 'Community-Hashtag';
 
   @override
   String get community_communityHashtagDesc =>
@@ -5593,10 +5593,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get listFilter_tooltip => 'Filteren und sortieren';
+  String get listFilter_tooltip => 'Filtern und sortieren';
 
   @override
-  String get listFilter_sortBy => 'Sortiere nach';
+  String get listFilter_sortBy => 'Sortieren nach';
 
   @override
   String get listFilter_latestMessages => 'Letzte Nachrichten';
@@ -5608,7 +5608,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get listFilter_az => 'Von A bis Z';
 
   @override
-  String get listFilter_filters => 'Filtere';
+  String get listFilter_filters => 'Filter';
 
   @override
   String get listFilter_all => 'Alle';
@@ -5666,11 +5666,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get losClearAllPoints => 'Löschen Sie alle Punkte';
+  String get losClearAllPoints => 'Alle Punkte löschen';
 
   @override
   String get losRunToViewElevationProfile =>
-      'Führen Sie LOS aus, um das Höhenprofil anzuzeigen';
+      'LOS berechnen, um das Höhenprofil anzuzeigen';
 
   @override
   String get losMenuTitle => 'LOS-Menü';
@@ -5707,7 +5707,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get losRun => 'Führen Sie LOS aus';
+  String get losRun => 'LOS berechnen';
 
   @override
   String get losNoElevationData => 'Keine Höhendaten';
@@ -5752,8 +5752,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ungültige Punkte/Höhendaten für die LOS-Berechnung.';
 
   @override
-  String get losRenameCustomPoint =>
-      'Benennen Sie den benutzerdefinierten Punkt um';
+  String get losRenameCustomPoint => 'Benutzerdefinierten Punkt umbenennen';
 
   @override
   String get losPointName => 'Punktname';
@@ -5777,11 +5776,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get losLegendTerrain => 'Gelände';
 
   @override
-  String get losBlockedSpotsTitle => 'Reservierte Plätze';
+  String get losBlockedSpotsTitle => 'Blockierte Stellen';
 
   @override
   String get losBlockedSpotsHint =>
-      'Klicken Sie auf einen blockierten Bereich, um ihn auf der Karte hervorzuheben.';
+      'Tippen Sie auf eine blockierte Stelle, um sie auf der Karte hervorzuheben.';
 
   @override
   String losBlockedSpotChip(
@@ -5790,11 +5789,11 @@ class AppLocalizationsDe extends AppLocalizations {
     String obstruction,
     String heightUnit,
   ) {
-    return '$distance • $distanceUnit • $obstruction $heightUnit';
+    return '$distance $distanceUnit • $obstruction $heightUnit';
   }
 
   @override
-  String get losSelectedObstructionTitle => 'Ausgewählte Behinderung';
+  String get losSelectedObstructionTitle => 'Ausgewähltes Hindernis';
 
   @override
   String losSelectedObstructionDetails(
@@ -5804,7 +5803,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String distanceUnit,
     String distanceFromB,
   ) {
-    return 'Blockiert durch $obstruction in einer Höhe von $heightUnit, $distanceFromA von A und $distanceFromB von B ($distanceUnit).';
+    return 'Blockiert durch $obstruction $heightUnit, $distanceFromA von A und $distanceFromB von B ($distanceUnit).';
   }
 
   @override
@@ -6388,18 +6387,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jedes Bild sofort beim Eintreffen rekonstruieren. Benötigt dafür jeweils etwa 2 GB Arbeitsspeicher für eine Sekunde. Ausgeschaltet lassen, um stattdessen durch Antippen zu rekonstruieren.';
 
   @override
-  String get translation_enableTitle => 'Aktivieren Sie die Übersetzung';
+  String get translation_enableTitle => 'Übersetzung aktivieren';
 
   @override
   String get translation_enableSubtitle =>
-      'Nachrichten empfangen und übersetzen sowie die Möglichkeit bieten, Nachrichten vor dem Versenden zu übersetzen.';
+      'Empfangene Nachrichten übersetzen und Übersetzung vor dem Senden erlauben.';
 
   @override
-  String get translation_composerTitle => 'Übersetzen Sie vor dem Versenden';
+  String get translation_composerTitle => 'Vor dem Senden übersetzen';
 
   @override
   String get translation_composerSubtitle =>
-      'Steuert den Standardzustand des Icons für die Übersetzung des Komponisten.';
+      'Legt fest, ob die Übersetzung im Eingabefeld standardmäßig eingeschaltet ist.';
 
   @override
   String get translation_autoIncomingTitle =>
@@ -6416,17 +6415,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get translation_targetLanguage => 'Zielsprache';
 
   @override
-  String get translation_useAppLanguage => 'Verwenden Sie die App-Sprache';
+  String get translation_useAppLanguage => 'App-Sprache verwenden';
 
   @override
   String get translation_downloadedModelLabel => 'Heruntergeladenes Modell';
 
   @override
   String get translation_presetModelLabel =>
-      'Vordefinierter Hugging Face-Modell';
+      'Vordefiniertes Hugging-Face-Modell';
 
   @override
-  String get translation_manualUrlLabel => 'URL für das manuelle Modell';
+  String get translation_manualUrlLabel => 'Eigene Modell-URL';
 
   @override
   String get translation_downloadModel => 'Modell herunterladen';
@@ -6452,7 +6451,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get translation_modelDownloaded =>
-      'Übersetzungsmotor heruntergeladen.';
+      'Übersetzungsmodell heruntergeladen.';
 
   @override
   String get translation_downloadStopped => 'Herunterladen abgebrochen.';
@@ -6484,8 +6483,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get translation_messageTranslation => 'Nachricht übersetzen';
 
   @override
-  String get translation_translateBeforeSending =>
-      'Übersetzen Sie vor dem Versenden';
+  String get translation_translateBeforeSending => 'Vor dem Senden übersetzen';
 
   @override
   String get translation_composerEnabledHint =>
@@ -6497,7 +6495,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String translation_translateTo(String language) {
-    return 'Übersetzen Sie auf $language';
+    return 'Auf $language übersetzen';
   }
 
   @override
