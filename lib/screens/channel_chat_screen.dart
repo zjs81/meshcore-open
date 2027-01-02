@@ -2269,8 +2269,12 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         IconButton(
-          icon: Icon(Icons.location_on_outlined, color: scheme.primary),
-          tooltip: context.l10n.contacts_showOnMap,
+          // A tooltip would take the long press that opens the message menu.
+          icon: Icon(
+            Icons.location_on_outlined,
+            color: scheme.primary,
+            semanticLabel: context.l10n.contacts_showOnMap,
+          ),
           padding: EdgeInsets.zero,
           constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
           onPressed: () {
