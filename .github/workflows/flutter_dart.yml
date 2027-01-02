@@ -6,6 +6,11 @@ on:
     branches:
       - main
 
+# A new push to a pull request replaces the run for the previous one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   analyze:
     runs-on: ubuntu-latest
@@ -17,6 +22,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           flutter-version-file: pubspec.yaml
+          cache: true
 
       - name: Check Flutter pins agree
         run: |
@@ -41,11 +47,36 @@ jobs:
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed .
 
-      - name: Run tests
-        run: flutter test -r github
-
-      - name: Analyze and test without ONNX Runtime
+      - name: Analyze without ONNX Runtime
         run: |
           scripts/onnx.sh off
           flutter analyze --fatal-infos --fatal-warnings
-          flutter test -r github
+
+  test:
+    name: test (onnx ${{ matrix.onnx }}, part ${{ matrix.part }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        onnx: ["on", "off"]
+        part: [0, 1]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+
+      - name: Install dependencies
+        run: scripts/onnx.sh ${{ matrix.onnx }}
+
+      # Split by file: --total-shards would still compile every file in
+      # every part.
+      - name: Run tests
+        run: |
+          find test -name '*_test.dart' | sort | awk 'NR % 2 == ${{ matrix.part }}' > tests.txt
+          test -s tests.txt
+          xargs flutter test -r github < tests.txt

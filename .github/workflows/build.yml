@@ -12,6 +12,11 @@ on:
       - 'v*'
   pull_request:
 
+# A new push to a pull request replaces the run for the previous one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 env:
   # ONNX Runtime for the Linux jobs ("on" or "off", see scripts/onnx.sh).
   # Set to "off" if the github.com/microsoft/onnxruntime Linux downloads
