@@ -2190,6 +2190,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
   void _dropContactFromLists(String contactKeyHex) {
     _contacts.removeWhere((c) => c.publicKeyHex == contactKeyHex);
+    _contactsStashedDuringSync.remove(contactKeyHex);
     _contactsBeforeSync = [
       for (final c in _contactsBeforeSync)
         if (c.publicKeyHex != contactKeyHex) c,
@@ -2779,6 +2780,8 @@ class MeshCoreConnector extends ChangeNotifier {
 
   Future<void> loadContactCache() async {
     _contactUrlImagesEnabled.clear();
+    _contactsStashedDuringSync.clear();
+    _contactsBeforeSync = const [];
     final cached = await _contactStore.loadContacts();
     _knownContactKeys
       ..clear()
@@ -5877,27 +5880,56 @@ class MeshCoreConnector extends ChangeNotifier {
           pathHashWidth: width,
         );
         notifyListeners();
+      } else {
+        var updatedPending = false;
+        final stashed = _contactsStashedDuringSync[contact.publicKeyHex];
+        if (stashed != null) {
+          _contactsStashedDuringSync[contact.publicKeyHex] = stashed.copyWith(
+            pathLength: pathLen,
+            path: customPath,
+            pathHashWidth: width,
+          );
+          updatedPending = true;
+        }
+        final beforeIdx = _contactsBeforeSync.indexWhere(
+          (c) => c.publicKeyHex == contact.publicKeyHex,
+        );
+        if (beforeIdx != -1) {
+          _contactsBeforeSync = [
+            for (var i = 0; i < _contactsBeforeSync.length; i++)
+              i == beforeIdx
+                  ? _contactsBeforeSync[i].copyWith(
+                      pathLength: pathLen,
+                      path: customPath,
+                      pathHashWidth: width,
+                    )
+                  : _contactsBeforeSync[i],
+          ];
+          updatedPending = true;
+        }
+        if (updatedPending) {
+          notifyListeners();
+        }
       }
     } finally {
       completer.complete();
     }
   }
 
-  /// Whether [contact] is still in the radio's contact list. The firmware's
+  /// Whether [contact] is still in the radio's contact list (including pending
+  /// pre-sync copies while a full contact sync is in flight). The firmware's
   /// CMD_ADD_UPDATE_CONTACT adds unknown keys, so path/flag writes for a
   /// removed contact (e.g. a repeater screen still open after its old key was
   /// deleted) would re-create it on the radio.
   bool _isKnownContact(Contact contact) =>
-      _contacts.any((c) => c.publicKeyHex == contact.publicKeyHex);
+      _contacts.any((c) => c.publicKeyHex == contact.publicKeyHex) ||
+      _contactsStashedDuringSync.containsKey(contact.publicKeyHex) ||
+      _contactsBeforeSync.any((c) => c.publicKeyHex == contact.publicKeyHex);
 
   /// The advert timestamp the firmware holds for [contact] (Contact.lastSeen
   /// is parsed from that field); the stored copy is freshest.
-  DateTime _deviceLastAdvert(Contact contact) {
-    for (final c in _contacts) {
-      if (c.publicKeyHex == contact.publicKeyHex) return c.lastSeen;
-    }
-    return contact.lastSeen;
-  }
+  DateTime _deviceLastAdvert(Contact contact) =>
+      resolveContact(contact).lastSeen;
 
   Future<void> setContactFlags(
     Contact contact, {
@@ -7954,6 +7986,7 @@ class MeshCoreConnector extends ChangeNotifier {
         _hasLoadedContacts = true;
         if (!_preserveContactsOnRefresh && !_contactSyncUsesSinceFilter) {
           _contactsBeforeSync = const [];
+          _contactsStashedDuringSync.clear();
           // A full sync replaced _contacts; drop keys the radio no longer
           // holds so removed nodes reappear in discovery.
           _knownContactKeys
@@ -7961,7 +7994,6 @@ class MeshCoreConnector extends ChangeNotifier {
             ..addAll(_contacts.map((c) => c.publicKeyHex));
         }
         _preserveContactsOnRefresh = false;
-        _contactsStashedDuringSync.clear();
         _contactSyncUsesSinceFilter = false;
         unawaited(updateKnownDiscovered());
         notifyListeners();

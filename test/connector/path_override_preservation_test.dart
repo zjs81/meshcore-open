@@ -289,6 +289,58 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
       },
     );
+
+    testWidgets(
+      'incremental refresh after a stalled full sync preserves stashed overrides for later GET_CONTACT_BY_KEY',
+      (tester) async {
+        final connector = _TestConnector();
+        addTearDown(connector.dispose);
+
+        final firstKey = List<int>.generate(32, (i) => 25 + i);
+        final secondKey = List<int>.generate(32, (i) => 75 + i);
+
+        connector.handleFrameForTest(_contactFrame(firstKey, name: 'FirstRpt'));
+        connector.handleFrameForTest(
+          _contactFrame(secondKey, name: 'SecondRpt'),
+        );
+        await connector.setPathOverride(
+          connector.contacts[0],
+          pathLen: 0,
+          pathBytes: Uint8List(0),
+        );
+        await connector.setPathOverride(
+          connector.contacts[1],
+          pathLen: 1,
+          pathBytes: Uint8List.fromList([0x55]),
+        );
+
+        // Full sync receives only FirstRpt and stalls past the 20s watchdog.
+        await connector.getContacts();
+        connector.handleFrameForTest([respCodeContactsStart, 2, 0, 0, 0]);
+        connector.handleFrameForTest(_contactFrame(firstKey, name: 'FirstRpt'));
+        await tester.pump(const Duration(seconds: 21));
+        expect(connector.isLoadingContacts, isFalse);
+
+        // Incremental refresh completes without returning unchanged SecondRpt.
+        await connector.refreshContactsSinceLastmod();
+        connector.handleFrameForTest([respCodeContactsStart, 2, 0, 0, 0]);
+        connector.handleFrameForTest([respCodeEndOfContacts]);
+
+        // Later GET_CONTACT_BY_KEY arrives for SecondRpt and must still merge
+        // its stashed Manual override.
+        connector.handleFrameForTest(
+          _contactFrame(secondKey, name: 'SecondRpt', encodedPathLen: 0xFF),
+        );
+
+        final second = connector.contacts.firstWhere(
+          (c) => c.name == 'SecondRpt',
+        );
+        expect(second.pathOverride, 1);
+        expect(second.pathOverrideBytes, [0x55]);
+
+        await tester.pump(const Duration(seconds: 1));
+      },
+    );
   });
 
   group('Overheard raw adverts', () {
@@ -477,6 +529,10 @@ void main() {
         expect(selection.useFlood, isFalse);
         expect(selection.hopCount, 0);
         expect(selection.pathBytes, isEmpty);
+        expect(
+          connector.sentFrames.map((f) => f[0]),
+          contains(cmdAddUpdateContact),
+        );
         expect(
           connector.sentFrames.map((f) => f[0]),
           isNot(contains(cmdResetPath)),
