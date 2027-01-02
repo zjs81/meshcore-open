@@ -5,6 +5,10 @@ import 'dart:typed_data';
 /// History loading does not produce these; only traffic that crossed the radio
 /// while the app was running (including the radio's offline queue as it is
 /// drained on connect) does.
+///
+/// A long message that comes in two packets is one event once both are here.
+/// A half that reads as plain text is also emitted when it arrives, because
+/// its other half may never come.
 sealed class MeshEvent {
   final DateTime receivedAt;
 

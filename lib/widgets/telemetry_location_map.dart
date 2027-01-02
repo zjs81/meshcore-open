@@ -11,6 +11,8 @@ import '../models/app_settings.dart';
 import '../models/contact.dart';
 import '../services/app_settings_service.dart';
 import '../services/map_tile_cache_service.dart';
+import '../screens/coordinate_map_screen.dart';
+import '../theme/mesh_theme.dart';
 
 class TelemetryLocationMap extends StatefulWidget {
   final double latitude;
@@ -19,6 +21,13 @@ class TelemetryLocationMap extends StatefulWidget {
   final int contactType;
   final String contactPublicKeyHex;
 
+  /// Earlier positions, each drawn as a dot (History, with saved replies).
+  final List<LatLng> dots;
+
+  /// Earlier positions, oldest first, drawn as a line to the current one
+  /// (Join the Dots).
+  final List<LatLng> track;
+
   const TelemetryLocationMap({
     super.key,
     required this.latitude,
@@ -26,6 +35,8 @@ class TelemetryLocationMap extends StatefulWidget {
     required this.label,
     required this.contactType,
     required this.contactPublicKeyHex,
+    this.dots = const [],
+    this.track = const [],
   });
 
   @override
@@ -41,6 +52,26 @@ class _TelemetryLocationMapState extends State<TelemetryLocationMap> {
 
   LatLng get _position => LatLng(widget.latitude, widget.longitude);
 
+  /// Fits the earlier positions with the current one; without any, the
+  /// map centres on the current one.
+  CameraFit? get _fit => widget.dots.isEmpty
+      ? null
+      : CameraFit.bounds(
+          bounds: LatLngBounds.fromPoints([...widget.dots, _position]),
+          // Clear of the buttons on both sides.
+          padding: const EdgeInsets.fromLTRB(72, 28, 72, 28),
+          maxZoom: _initialZoom,
+        );
+
+  void _recenter() {
+    final fit = _fit;
+    if (fit == null) {
+      _mapController.move(_position, _initialZoom);
+    } else {
+      _mapController.fitCamera(fit);
+    }
+  }
+
   @override
   void dispose() {
     _mapController.dispose();
@@ -51,14 +82,13 @@ class _TelemetryLocationMapState extends State<TelemetryLocationMap> {
   void didUpdateWidget(covariant TelemetryLocationMap oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.latitude == widget.latitude &&
-        oldWidget.longitude == widget.longitude) {
+        oldWidget.longitude == widget.longitude &&
+        listEquals(oldWidget.dots, widget.dots)) {
       return;
     }
-
+    // A new fix or another range of replies: show it all again.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        _mapController.move(_position, _initialZoom);
-      }
+      if (mounted) _recenter();
     });
   }
 
@@ -71,101 +101,100 @@ class _TelemetryLocationMapState extends State<TelemetryLocationMap> {
     final contacts = _filteredContacts(connector, settings);
     final isDesktop = _isDesktopPlatform(defaultTargetPlatform);
 
-    return Padding(
-      padding: const EdgeInsets.only(top: 8, bottom: 4),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final maxHeight = MediaQuery.sizeOf(context).height * 0.75;
-            final squareHeight = constraints.maxWidth.isFinite
-                ? constraints.maxWidth
-                : maxHeight;
-            // Prefer square sizing by width, but cap only the height so the map
-            // remains usable on wide screens without growing past the viewport.
-            final mapHeight = squareHeight > maxHeight
-                ? maxHeight
-                : squareHeight;
-
-            return SizedBox(
-              width: double.infinity,
-              height: mapHeight,
-              child: Stack(
-                children: [
-                  FlutterMap(
-                    mapController: _mapController,
-                    options: MapOptions(
-                      initialCenter: _position,
-                      initialZoom: _initialZoom,
-                      minZoom: _minZoom,
-                      maxZoom: _maxZoom,
-                      interactionOptions: InteractionOptions(
-                        flags: ~InteractiveFlag.rotate,
-                        scrollZoomOptions: ScrollZoomOptions.snap(
-                          zoomRate: isDesktop ? 0.012 : 0.005,
-                        ),
-                        cursorKeyboardRotationOptions:
-                            CursorKeyboardRotationOptions.disabled(),
-                        keyboardOptions: isDesktop
-                            ? const KeyboardOptions(
-                                enableArrowKeysPanning: true,
-                                enableWASDPanning: true,
-                                enableRFZooming: true,
-                              )
-                            : const KeyboardOptions.disabled(),
-                      ),
-                    ),
-                    children: [
-                      tileCache.buildTileLayer(context),
-                      MarkerLayer(
-                        markers: [
-                          ...contacts.map(_buildContactMarker),
-                          _buildTelemetryMarker(),
-                          _buildLabelMarker(_position, widget.label),
-                        ],
+    // A strip rather than a square, so the values around it stay in view;
+    // tall enough for the three buttons.
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(MeshRadii.sm),
+      child: SizedBox(
+        width: double.infinity,
+        height: 200,
+        child: Stack(
+          children: [
+            FlutterMap(
+              mapController: _mapController,
+              options: MapOptions(
+                initialCenter: _position,
+                initialZoom: _initialZoom,
+                initialCameraFit: _fit,
+                minZoom: _minZoom,
+                maxZoom: _maxZoom,
+                interactionOptions: InteractionOptions(
+                  flags: ~InteractiveFlag.rotate,
+                  scrollZoomOptions: ScrollZoomOptions.snap(
+                    zoomRate: isDesktop ? 0.012 : 0.005,
+                  ),
+                  cursorKeyboardRotationOptions:
+                      CursorKeyboardRotationOptions.disabled(),
+                  keyboardOptions: isDesktop
+                      ? const KeyboardOptions(
+                          enableArrowKeysPanning: true,
+                          enableWASDPanning: true,
+                          enableRFZooming: true,
+                        )
+                      : const KeyboardOptions.disabled(),
+                ),
+              ),
+              children: [
+                tileCache.buildTileLayer(context),
+                if (widget.track.isNotEmpty)
+                  PolylineLayer(
+                    polylines: [
+                      Polyline(
+                        points: [...widget.track, _position],
+                        strokeWidth: 3,
+                        color: MapPalette.batteryLow,
+                        borderStrokeWidth: 1.5,
+                        borderColor: MapPalette.markerOutline,
                       ),
                     ],
                   ),
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: _MapButton(
-                      icon: Icons.filter_list,
-                      tooltip: context.l10n.map_filterNodes,
-                      onPressed: () =>
-                          _showFilterDialog(context, settingsService),
-                    ),
+                MarkerLayer(
+                  markers: [
+                    ...widget.dots.map(_buildDotMarker),
+                    ...contacts.map(_buildContactMarker),
+                    _buildTelemetryMarker(),
+                    _buildLabelMarker(_position, widget.label),
+                  ],
+                ),
+              ],
+            ),
+            // Same places as the other maps: zoom and centre at the
+            // top right, the filter at the top left.
+            Positioned(
+              top: 12,
+              left: 12,
+              child: CoordinateMapControlButton(
+                icon: Icons.filter_list,
+                tooltip: context.l10n.map_filterNodes,
+                onPressed: () => _showFilterDialog(context, settingsService),
+              ),
+            ),
+            Positioned(
+              top: 12,
+              right: 12,
+              child: Column(
+                children: [
+                  CoordinateMapControlButton(
+                    icon: Icons.add,
+                    tooltip: context.l10n.map_zoomIn,
+                    onPressed: () => _zoomBy(1),
                   ),
-                  Positioned(
-                    left: 8,
-                    top: 8,
-                    child: Column(
-                      children: [
-                        _MapButton(
-                          icon: Icons.add,
-                          tooltip: context.l10n.map_zoomIn,
-                          onPressed: () => _zoomBy(1),
-                        ),
-                        const SizedBox(height: 6),
-                        _MapButton(
-                          icon: Icons.remove,
-                          tooltip: context.l10n.map_zoomOut,
-                          onPressed: () => _zoomBy(-1),
-                        ),
-                        const SizedBox(height: 6),
-                        _MapButton(
-                          icon: Icons.my_location,
-                          tooltip: context.l10n.map_centerMap,
-                          onPressed: () =>
-                              _mapController.move(_position, _initialZoom),
-                        ),
-                      ],
-                    ),
+                  const SizedBox(height: 8),
+                  CoordinateMapControlButton(
+                    icon: Icons.remove,
+                    tooltip: context.l10n.map_zoomOut,
+                    onPressed: () => _zoomBy(-1),
+                  ),
+                  const SizedBox(height: 8),
+                  CoordinateMapControlButton(
+                    icon: Icons.my_location,
+                    tooltip: context.l10n.map_centerMap,
+                    onPressed: _recenter,
                   ),
                 ],
               ),
-            );
-          },
+            ),
+          ],
         ),
       ),
     );
@@ -198,6 +227,25 @@ class _TelemetryLocationMapState extends State<TelemetryLocationMap> {
           color: Colors.red,
           icon: _getNodeIcon(widget.contactType),
           size: 24,
+        ),
+      ),
+    );
+  }
+
+  Marker _buildDotMarker(LatLng point) {
+    return Marker(
+      point: point,
+      width: 12,
+      height: 12,
+      child: const IgnorePointer(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: MapPalette.batteryLow,
+            shape: BoxShape.circle,
+            border: Border.fromBorderSide(
+              BorderSide(color: MapPalette.markerOutline, width: 1.5),
+            ),
+          ),
         ),
       ),
     );
@@ -389,36 +437,6 @@ class _MarkerBubble extends StatelessWidget {
       ),
       alignment: Alignment.center,
       child: Icon(icon, color: Colors.white, size: size),
-    );
-  }
-}
-
-class _MapButton extends StatelessWidget {
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onPressed;
-
-  const _MapButton({
-    required this.icon,
-    required this.tooltip,
-    required this.onPressed,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Theme.of(context).colorScheme.surface,
-      elevation: 3,
-      borderRadius: BorderRadius.circular(8),
-      clipBehavior: Clip.antiAlias,
-      child: IconButton(
-        icon: Icon(icon),
-        tooltip: tooltip,
-        onPressed: onPressed,
-        constraints: const BoxConstraints.tightFor(width: 40, height: 40),
-        padding: EdgeInsets.zero,
-        iconSize: 20,
-      ),
     );
   }
 }

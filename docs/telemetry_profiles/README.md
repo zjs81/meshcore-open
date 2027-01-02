@@ -27,13 +27,15 @@ only: parsing never changes.
 | `scale` | `raw * multiply + offset`, rounded to `decimals` |
 | `format` | `duration` (seconds as "1 h 5 m", two largest units) or `boolean` (0 = No) |
 | `hide` | hides the field |
-| `note` | shown when the row is long-pressed |
+| `note` | not shown inline: the info button beside the value shows it |
 | `match.firmwareVersionRegex` | auto-applies the profile when the node's `ver` reply matches |
 
 A label with none of `unit`, `valueWords`, `scale` or `format` keeps the app's
 own value text (battery %, °C/°F, etc.) and only changes the name and group.
 
 Explicit `channels` entries win over `sensorRules` for the same channel and type.
+When a type repeats in one channel, `lppType` matches its first value; the
+second keeps the app's label ("Temperature 2").
 Rules are tried in order; the first whose range and types fit claims the channel.
 
 ## Versions

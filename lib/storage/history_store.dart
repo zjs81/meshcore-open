@@ -18,6 +18,7 @@ abstract class HistoryStore {
       key.startsWith('messages_') ||
       key.startsWith('channel_messages_') ||
       key.startsWith('path_history_') ||
+      key.startsWith('telemetry_history_') ||
       key.startsWith('mcoimg_messages_');
 
   static bool isSequenceKey(String key) =>

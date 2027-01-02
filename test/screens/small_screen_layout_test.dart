@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:meshcore_open/chats/chats_screen.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
 import 'package:meshcore_open/games/chess/chess_game.dart';
@@ -20,10 +21,12 @@ import 'package:meshcore_open/games/chess/ui/chess_game_screen.dart';
 import 'package:meshcore_open/games/chess/ui/chess_games_sheet.dart';
 import 'package:meshcore_open/games/hash_chain.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
+import 'package:meshcore_open/l10n/app_localizations_en.dart';
 import 'package:meshcore_open/models/channel.dart';
 import 'package:meshcore_open/models/channel_message.dart';
 import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/models/message_filter.dart';
+import 'package:meshcore_open/models/telemetry_reply.dart';
 import 'package:meshcore_open/review_mode/review_radio.dart';
 import 'package:meshcore_open/screens/about_screen.dart';
 import 'package:meshcore_open/screens/add_contact_screen.dart';
@@ -36,7 +39,10 @@ import 'package:meshcore_open/screens/channel_chat_screen.dart';
 import 'package:meshcore_open/screens/channel_message_path_screen.dart';
 import 'package:meshcore_open/screens/channels_screen.dart';
 import 'package:meshcore_open/screens/chat_screen.dart';
+import 'package:meshcore_open/models/companion_radio_stats.dart';
 import 'package:meshcore_open/screens/companion_radio_stats_screen.dart';
+import 'package:meshcore_open/screens/packets_heard_screen.dart';
+import 'package:meshcore_open/screens/repeaters_heard_screen.dart';
 import 'package:meshcore_open/screens/contact_settings_screen.dart';
 import 'package:meshcore_open/screens/contacts_screen.dart';
 import 'package:meshcore_open/screens/coordinate_map_screen.dart';
@@ -65,9 +71,12 @@ import 'package:meshcore_open/screens/repeater_status_screen.dart';
 import 'package:meshcore_open/screens/connect_screen.dart';
 import 'package:meshcore_open/screens/scanner_screen.dart';
 import 'package:meshcore_open/screens/settings_screen.dart';
+import 'package:meshcore_open/screens/share_channel_screen.dart';
 import 'package:meshcore_open/screens/share_contact_screen.dart';
 import 'package:meshcore_open/screens/tcp_screen.dart';
 import 'package:meshcore_open/screens/telemetry_screen.dart';
+import 'package:meshcore_open/screens/telemetry_history_screen.dart';
+import 'package:meshcore_open/services/telemetry_session.dart';
 import 'package:meshcore_open/screens/usb_screen.dart';
 import 'package:meshcore_open/services/app_debug_log_service.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
@@ -86,8 +95,10 @@ import 'package:meshcore_open/services/timeout_prediction_service.dart';
 import 'package:meshcore_open/services/translation_service.dart';
 import 'package:meshcore_open/services/ui_view_state_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
+import 'package:meshcore_open/storage/telemetry_history_store.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
 import 'package:meshcore_open/widgets/routing_sheet.dart';
+import 'package:meshcore_open/widgets/telemetry_location_map.dart';
 
 /// Renders every screen on a small phone (320x568, the narrowest common
 /// width) at several text scales, plus a desktop window, and fails on any
@@ -181,6 +192,74 @@ Future<_Env> _connect(WidgetTester tester) async {
   return env;
 }
 
+/// Ten minutes of radio stats and heard packets, for the charts.
+void _seedRadioStats(MeshCoreConnector c) {
+  final now = DateTime.now();
+  for (var i = 19; i >= 0; i--) {
+    final at = now.subtract(Duration(seconds: 30 * i));
+    c.radioStatsHistory.recordStats(
+      CompanionRadioStats(
+        noiseFloorDbm: -112,
+        lastRssiDbm: -90,
+        lastSnrDb: 6.5,
+        txAirSecs: 20 - i,
+        rxAirSecs: 3 * (20 - i),
+        receivedAt: at,
+      ),
+      now: at,
+    );
+    c.radioStatsHistory.recordPacket(rssi: -100 + i, now: at);
+  }
+}
+
+/// Twelve repeaters heard just now, one of them a named contact, so the app
+/// bar signal icon shows its widest text. Packets age, so each test adds
+/// them again.
+void _seedHeardRepeaters(MeshCoreConnector c) {
+  final named = _contactOfType(c, advTypeRepeater).publicKeyHex;
+  final ids = [
+    '5E19C2',
+    named.substring(0, 4).toUpperCase(),
+    'A3',
+    for (var i = 0; i < 9; i++) (0x10 + i).toRadixString(16).toUpperCase(),
+  ];
+  for (final (i, id) in ids.indexed) {
+    for (var n = 0; n < 3 - i.clamp(0, 2); n++) {
+      c.heardRepeaters.record(idHex: id, snr: -6.25 - i);
+    }
+  }
+}
+
+/// Heard packets of several types: a channel message through two
+/// repeaters, a named advert, a direct message, an ACK and a trace.
+BleDebugLogService _heardLog() {
+  final log = BleDebugLogService();
+  void heard(int type, int route, List<int> path, List<int> payload) =>
+      log.logFrame(
+        Uint8List.fromList([
+          pushCodeLogRxData,
+          26,
+          (-97) & 0xFF,
+          (type << 2) | route,
+          path.length,
+          ...path,
+          ...payload,
+        ]),
+        outgoing: false,
+      );
+  heard(payloadTypeGRPTXT, 1, [0xA3, 0x19], List<int>.filled(40, 7));
+  heard(payloadTypeADVERT, 1, [], [
+    ...List<int>.filled(32, 0x42),
+    ...List<int>.filled(68, 0),
+    0x80 | advTypeRepeater,
+    ...'Ridge Repeater on the Long Hill'.codeUnits,
+  ]);
+  heard(payloadTypeTXTMSG, 2, [0x19], [0x4F, 0x9C, 0, 0, 1, 2]);
+  heard(payloadTypeACK, 2, [], [1, 2, 3, 4]);
+  heard(payloadTypeTRACE, 2, [34, 24], [1, 2, 3, 4, 5, 6, 7, 8, 0, 0xA3, 0x19]);
+  return log;
+}
+
 const _chessGameId = 77;
 
 /// A game in progress (long names, a few moves) and an open invite.
@@ -265,6 +344,27 @@ Contact _contactOfType(MeshCoreConnector c, int type) => c.contacts.firstWhere(
   orElse: () => c.contacts.first,
 );
 
+/// A telemetry reply with a position, a value that repeats, and a value
+/// History only shows in a table.
+List<int> _telemetryReply(int step) => [
+  1, 116, 1, 142 + step, // battery
+  1, 103, 0, 200 + step, // temperature
+  1, 136, 7, 36, 44 + step, 1, 65, 81, 0, 0, 100, // position
+  2, 103, 0, 180 + step, // temperature
+  2, 103, 0, 190 + step, // a second temperature
+  2, 104, 90 + step, // humidity
+  2, 115, 39, 100 + step, // pressure
+  2, 113, 0, 10, 0, 20, 3, 232, // accelerometer
+];
+
+/// Answers the telemetry request of the chat contact on screen.
+void _answerTelemetry(MeshCoreConnector c, int step) => c.handleFrameForTest([
+  pushCodeTelemetryResponse,
+  0,
+  ..._contactOfType(c, advTypeChat).publicKey.sublist(0, 6),
+  ..._telemetryReply(step),
+]);
+
 _Env? _shared;
 
 typedef _ScreenBuilder = Widget Function(MeshCoreConnector c);
@@ -297,9 +397,101 @@ _interactions = {
       ),
     );
   },
+  // The Autorefresh settings opened, and the values with a map.
+  'Telemetry values': (t, c) async {
+    _answerTelemetry(c, 1);
+    await t.pump(const Duration(milliseconds: 100));
+    await t.tap(find.text(AppLocalizationsEn().common_autoRefresh));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text(AppLocalizationsEn().telemetry_start), findsOneWidget);
+    await t.dragUntilVisible(
+      find.byType(TelemetryLocationMap),
+      find.byType(ListView),
+      const Offset(0, -200),
+    );
+    await t.drag(find.byType(ListView), const Offset(0, -3000));
+  },
+  // The range chips, the charts, one section as a table, and the map.
+  'TelemetryHistory values': (t, c) async {
+    final l10n = AppLocalizationsEn();
+    _answerTelemetry(c, 3);
+    _answerTelemetry(c, 4);
+    await t.pump(const Duration(milliseconds: 100));
+    final history = find.text(l10n.telemetry_history);
+    await t.dragUntilVisible(
+      history,
+      find.byType(ListView),
+      const Offset(0, -100),
+    );
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(history);
+    for (var i = 0; i < 5; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    final list = find.descendant(
+      of: find.byType(TelemetryHistoryScreen),
+      matching: find.byType(ListView),
+    );
+    // Scrolls until [finder] is built: the list builds what is in view.
+    Future<void> reach(Finder finder) async {
+      for (var i = 0; i < 30 && finder.evaluate().isEmpty; i++) {
+        await t.drag(list, const Offset(0, -100));
+        await t.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    await reach(find.byType(ChoiceChip));
+    expect(find.byType(ChoiceChip), findsNWidgets(4));
+    final table = find.text(l10n.telemetry_table);
+    await reach(table);
+    await t.ensureVisible(table.first);
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(table.first);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text(l10n.telemetry_charts), findsWidgets);
+    await reach(find.byType(TelemetryLocationMap));
+    expect(find.byType(TelemetryLocationMap), findsOneWidget);
+    await t.drag(list, const Offset(0, -3000));
+  },
   // Lays out the sections below the first screen.
   'DeviceInfo scrolled': (t, _) async {
     await t.drag(find.byType(ListView), const Offset(0, -3000));
+  },
+  'CompanionRadioStats scrolled': (t, _) async {
+    await t.drag(find.byType(ListView), const Offset(0, -3000));
+  },
+  // Opens every packet in place.
+  'PacketsHeard expanded': (t, _) async {
+    for (var i = 0; i < 5; i++) {
+      final row = find.byIcon(Icons.expand_more);
+      if (row.evaluate().isEmpty) break;
+      await t.ensureVisible(row.first);
+      await t.pump();
+      await t.tap(row.first);
+      await t.pump();
+    }
+  },
+  // Three contacts with one ID, one with a long name.
+  'RepeatersHeard chooser': (t, _) async {
+    Contact node(int b, String name, int type) => Contact(
+      publicKey: Uint8List.fromList([0xC5, b, ...List.filled(30, 7)]),
+      name: name,
+      type: type,
+      pathLength: 0,
+      path: Uint8List(0),
+      lastSeen: DateTime.now().subtract(const Duration(hours: 5)),
+    );
+    unawaited(
+      showHeardRepeaterChooser(
+        t.element(find.byType(RepeatersHeardScreen)),
+        'C5',
+        [
+          node(1, 'Ridge Repeater on the Long Hill', advTypeRepeater),
+          node(2, 'Hilltop', advTypeRepeater),
+          node(3, 'Harbour', advTypeRoom),
+        ],
+      ),
+    );
   },
   'Routing sheet': (t, c) async {
     unawaited(
@@ -360,6 +552,7 @@ final Map<String, _ScreenBuilder> _screens = {
   'Scanner': (_) => const ScannerScreen(),
   'Tcp': (_) => const TcpScreen(),
   'Usb': (_) => const UsbScreen(),
+  'Chats': (_) => const ChatsScreen(),
   'Contacts': (_) => const ContactsScreen(),
   'Channels': (_) => const ChannelsScreen(),
   'Settings': (_) => const SettingsScreen(),
@@ -369,6 +562,7 @@ final Map<String, _ScreenBuilder> _screens = {
     name: c.deviceDisplayName,
     publicKeyHex: c.selfPublicKeyHex,
   ),
+  'ShareChannel': (c) => ShareChannelScreen(channel: c.channels.first),
   'AppSettings': (_) => const AppSettingsScreen(),
   'NodeName': (_) => const NodeNameScreen(),
   'RadioSettings': (c) => RadioSettingsScreen(connector: c),
@@ -397,6 +591,21 @@ final Map<String, _ScreenBuilder> _screens = {
   'RegionManagement': (_) => const RegionManagementScreen(),
   'MapCache': (_) => const MapCacheScreen(),
   'CompanionRadioStats': (_) => const CompanionRadioStatsScreen(),
+  'CompanionRadioStats scrolled': (c) {
+    _seedRadioStats(c);
+    return const CompanionRadioStatsScreen();
+  },
+  'RepeatersHeard': (_) => const RepeatersHeardScreen(),
+  'RepeatersHeard chooser': (_) => const RepeatersHeardScreen(),
+  'PacketsHeard': (_) => ChangeNotifierProvider<BleDebugLogService>.value(
+    value: _heardLog(),
+    child: const PacketsHeardScreen(),
+  ),
+  'PacketsHeard expanded': (_) =>
+      ChangeNotifierProvider<BleDebugLogService>.value(
+        value: _heardLog(),
+        child: const PacketsHeardScreen(),
+      ),
   'AppDebugLog': (_) => const AppDebugLogScreen(),
   'BleDebugLog': (_) => const BleDebugLogScreen(),
   'Map': (_) => const MapScreen(),
@@ -412,6 +621,33 @@ final Map<String, _ScreenBuilder> _screens = {
     return ChannelMessagePathScreen(message: msgs.last);
   },
   'Telemetry': (c) => TelemetryScreen(contact: _contactOfType(c, advTypeChat)),
+  'TelemetryHistory': (c) => TelemetryHistoryScreen(
+    session: TelemetrySession(
+      connector: c,
+      contact: _contactOfType(c, advTypeRepeater),
+      isSelf: false,
+    ),
+  ),
+  'Telemetry values': (c) =>
+      TelemetryScreen(contact: _contactOfType(c, advTypeChat)),
+  'TelemetryHistory values': (c) {
+    final contact = _contactOfType(c, advTypeChat);
+    // Replies of earlier days, so the range chips show.
+    unawaited(
+      TelemetryHistoryStore(
+        radioKeyHex: c.storageKeyHex,
+        nodeKeyHex: contact.publicKeyHex,
+      ).save([
+        for (var day = 1; day <= 2; day++)
+          TelemetryReply(
+            DateTime.now().subtract(Duration(days: day)),
+            Uint8List.fromList(_telemetryReply(day)),
+          ),
+      ]),
+    );
+    // History is opened from Telemetry, which owns the session.
+    return TelemetryScreen(contact: contact);
+  },
   'RepeaterHub': (c) => RepeaterHubScreen(
     repeater: _contactOfType(c, advTypeRepeater),
     password: '',
@@ -502,6 +738,8 @@ void main() {
             'ChessGame',
             'Settings',
             'DeviceInfo',
+            'CompanionRadioStats',
+            'PacketsHeard',
             'NodeName',
             'RadioSettings',
             'LocationSettings',
@@ -523,6 +761,7 @@ void main() {
           addTearDown(tester.view.reset);
 
           final shared = _shared ??= await _connect(tester);
+          _seedHeardRepeaters(shared.connector);
           final env = offline
               ? _Env(shared.connector, [
                   ChangeNotifierProvider.value(value: MeshCoreConnector()),
@@ -581,6 +820,11 @@ void main() {
             }
           }
           await tester.pumpWidget(const SizedBox());
+          // Radio Stats sets the stats poll back to 30 s as it closes;
+          // restart it on the real clock, as the poll runs while connected.
+          await tester.runAsync(
+            () async => shared.connector.setPollingInterval(30),
+          );
           // Let one-shot timers (scan and request timeouts) run out.
           await tester.pump(const Duration(minutes: 1));
 

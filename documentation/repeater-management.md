@@ -15,10 +15,11 @@ From the Contacts screen:
 ### Login Dialog
 
 - Password field with show/hide toggle. It accepts up to 20 characters so longer passwords from a password manager can be pasted, but MeshCore firmware only uses the first 15 characters of a login password (and stores only 15 when a password is set), so the first 15 must match
-- "Save password" checkbox (persists for future logins). If a saved password exists, it is pre-filled and the checkbox is pre-checked, making login one-tap
+- "Save password" checkbox (persists for future logins). If a saved password exists, it is pre-filled and the checkbox is pre-checked, and the login starts by itself when the dialog opens with a radio connected. It shows "Logging in with your saved password…"; **Cancel** goes back to the form with the password filled in, so you can use another one, and so does a failed login. It is sent only once each time the dialog opens, without retries
 - Saved passwords are stored as plain text in the app's preferences on the device (the browser's local storage on web). They are included in App Settings backups and can be included in the device's own backups
-- Routing mode selector and "Manage Paths" link are available directly in the dialog (configure routing before login)
-- Auto-retries up to 5 times on timeout, showing progress ("Attempt 2 of 5"). A wrong password (explicit failure response) stops immediately — only timeouts trigger retries
+- Routing mode selector and "Manage Paths" link are available directly in the dialog under **Advanced** (configure routing before login)
+- After you tap **Login**, auto-retries up to 5 times on timeout, showing progress ("Attempt 2 of 5"). A wrong password (explicit failure response) stops immediately — only timeouts trigger retries
+- A failed login says which: the password was not accepted, nothing answered, or the login could not be sent. Repeater firmware sends no reply to a wrong password, so "No answer" mentions the password too. It also shows the routing mode and **Manage Paths** right under the message
 - CLI commands to a repeater are matched to their reply by a short prefix. A reply that arrives late for an earlier attempt still completes the command, and no further attempts are sent
 - If clock sync on login is on for this repeater, a `clock sync` command is sent automatically on successful login. The repeater's choice is Default, On, or Off. Default follows **Sync repeater clock on login** in App Settings → Repeaters and Rooms, which is off unless you turn it on
 
@@ -144,20 +145,42 @@ The in-app help reference (help icon) documents all known commands. Categories:
 
 ## Telemetry
 
+Opened from Settings, Device Info (Battery tile and Telemetry row) and the Radio Stats app bar for your own radio, from the Repeater hub, and from the [contact actions](contacts.md#contact-actions) of every saved contact (long-press or right-click in Contacts and Chats, the chat's **⋮** menu, the map's node **Details**).
+
 ### What the User Sees
 
-A list of Cayenne LPP sensor channel cards:
+- **Header card**, the same on Telemetry and History: a row with the node's name, its type and the time of the last reply, then one **Autorefresh** row with the saved settings ("Every 20s, 10 requests") and an arrow. A tap on the row opens, under it, Interval and Requests, each with - and + buttons, and **Start**; another tap closes them. They are closed each time Telemetry opens, and History shows them as Telemetry left them. A tap on a number opens a field for any value (10-300 s, 1-10 requests; saved per node). Interval steps are 10, 15, 20, 30, 45, 60, 90, 120, 180, 240 and 300 s. While it runs, the row's icon turns, in the accent colour (it only changes colour when animations are turned off), and the row shows "Request 3 of 10 · Next in 14s" (or "Waiting…"); opened, Interval and Requests stay in view but greyed, since they can't change during a run, with a bar for the requests that have ended, and **Stop** in place of Start. When an autorefresh request gets no reply, a line under the row says so ("No reply to the last request"), with the section open or closed, until the next reply or the next run. At large text the arrow moves under the text.
+- **History** row.
+- **One section per channel**, one row per value: the label, then the value in mono at the end of the row (under the label when the two don't fit one line). A channel-1 voltage is the battery (percent and volts). A channel-1 temperature is "MCU Temperature" only when it is the channel's one temperature and only the battery and GPS sit beside it; boards whose own channel-1 sensors add another value there (T1000-E, Wio-E5, MeshTracker X1) keep the plain "Temperature". The label is a guess: a board sensor that reports a temperature alone on channel 1 can't be told from the MCU's, and shows as "MCU Temperature" too. A type that repeats in one channel keeps every value: "Temperature", "Temperature 2".
+- **Label profiles**: the label button in the app bar opens the label sheet (Automatic, None or an imported profile for this contact; import from a file or pasted JSON, copy or save the active one). A profile renames values, changes their text and units, hides some and groups them into its own cards; a chip "Labels: <name>" above the History row shows the active one and opens the sheet. A profile's note opens from the info button beside its value. A profile that hides a GPS value hides its map too, and History's Location section leaves that value out. When a type repeats in one channel, a profile labels its first value; the second keeps "Temperature 2". History uses the profile's names and leaves out the values it hides; its charts keep the app's own numbers. Example profiles: `docs/telemetry_profiles/`.
+- **Power**: where a channel also carries voltage and current, power is shown as V×I ("412 mW" under 1 W), with the sensor's whole-watt value only when it can't be that reading rounded down; History charts it the same way. Voltage shows 0.01 V and current 0.001 A.
+- **Location**: a GPS row shows latitude, longitude and altitude. Each one with a valid position opens the Location page (Copy, Open in maps) and has, under it in the same card, a 200 dp map with the other nodes, the filter button at the top left and zoom and centre at the top right, as on the other maps.
+- Under the History row, where the values go: before the first reply, a spinner; no reply, "No reply" with the reason (timed out, or not sent) and Retry. With [saved replies](#history), the newest one shows straight away, until a reply arrives.
+- Offline: the disconnected banner, no request on open (the newest saved reply shows, if any, else "No telemetry data available."), and refresh and Start are disabled. History opens as usual. The ways in from the contact actions, Settings, Device Info and Radio Stats are disabled or hidden; the card in a Repeater hub that is already open still works.
 
-- **Channel 1** (special): Battery voltage (shown as percentage or raw mV) and MCU temperature
-- **Other channels**: Raw sensor values with appropriate labels
+### History
 
-Shows "No data" until a response arrives from the repeater.
+- **Remember Replies** (off by default, per node and per radio): keeps the last 100 replies from the node on this device, GPS positions included. Its subtitle says so while it is off ("Last 100 replies, with GPS"), and how many are saved and since when while it is on ("32 saved, since Dec 18"). Turning it on also saves the replies already received on this visit; turning it off asks first and deletes the saved replies. Under it, while it is on, **Clear Saved Replies** is a link row in the normal colours with only its bin icon in red; it asks first, with a red Clear button, and keeps remembering.
+- With saved replies from earlier visits, chips choose how far back to go: **This Visit**, **3 Days**, **7 Days** or **All**. It starts on All while this visit has fewer than 2 replies. Replies more than 10 minutes apart are different visits: a dashed line marks the change and no line joins them. "Temperature" and "Temperature 2" are named by their place in the channel, so a reply whose channel carries a different number of readings of that type than the newest one (a sensor that didn't answer) is left out of those charts, and their Min, Avg and Max, rather than joining two sensors. The x axis counts replies, not time.
+- One section per heading of the Telemetry page (a channel, or a group of a label profile), so the same value on two channels can be told apart. Each heading has a **Table** / **Charts** button for that section.
+- **Charts**: one per value that is a single number that rises and falls, in the unit shown on the page: temperature, humidity, pressure, altitude, voltage, current, power, energy, light, distance, frequency, percentage, concentration and analog values. Each chart card has the value's name and its newest value at the top, and Min, Avg and Max under the chart.
+- **Table**: every reply, newest first, with one column per reading of the section, under day headings when the replies span more than today. The time column and the column names stay in view while the values scroll, with a scrollbar under the rows when the columns are wider than the screen; past about 320 dp the rows scroll inside the table, and at either end the page takes over. Values with no chart are here only: on/off values (switch, presence, digital input and output), direction (it wraps at 360°), values with several numbers (accelerometer, gyrometer, colour, GPS), time, and generic, which the app can't interpret. A section with nothing to chart, and every section while there are fewer than 2 replies, is a table.
+- **Location**: one GPS source, the newest GPS value with a valid position that the label profile doesn't hide. Its newest fix is on the map, with a dot at each earlier position that differs from it. With at least one, a **Join the Dots** switch under the map, with the number of positions, draws a line through the earlier positions in order; it is off at first, and the choice is kept for the whole app. A node that stayed in one place shows only its marker.
+- With fewer than 2 replies, a note explains that charts start with the second reply.
 
 ### Key Interactions
-- Auto-queries on open
-- Pull-to-refresh
-- Temperature respects metric/imperial setting
-- Battery readings are stored for the repeater's battery snapshot
+- Asks on open; pull to refresh and the refresh button ask again while connected and Autorefresh isn't running. The button is also disabled while a request is out
+- The top bar moves for every request, autorefresh included
+- Autorefresh starts the next request only after the reply or the timeout, and stops when Telemetry closes; History opens on top of it, so a run goes on while moving between the two
+- Opening History sends nothing; refresh and Autorefresh work there as on Telemetry
+- Temperature, altitude and distance follow the metric/imperial setting, charts included
+- Battery readings are stored for the repeater's battery snapshot; a GPS fix updates the node on the map
+
+### Saved replies and storage
+- Saved replies are filed per radio (the first 10 hex characters of the connected radio's key, or offline of the radio whose data is shown) and per node; after a switch to another radio, that radio's saved replies show. Each is kept as its time and the raw Cayenne LPP bytes, which the app reads each time it loads them. About 250 bytes per reply at most.
+- Native apps keep them in the history database with the message and route histories. **Web** keeps them in browser storage (preferences), which shares about 5 MB with everything else; the automatic trim there removes only old messages, never saved telemetry ([local history storage](performance-profiling.md#local-history-storage)).
+- Backups include them as **Telemetry History** (Contacts group), restored into the selected radio's scope. Review mode clears them with the rest of the simulated radio's data.
+- Removing a contact deletes its saved replies with its chat history (and keeps them when the chat history is kept). **Delete All Telemetry History** in Settings empties the saved replies of every node of the radio whose data is shown; nodes that remember replies go on doing so.
 
 ---
 
@@ -171,7 +194,9 @@ A card titled "Repeater's Neighbors - N" listing each neighbor as:
 - SNR quality icon with color coding and label
 
 ### Key Interactions
-- Auto-queries up to 15 neighbors on open
+- Loads all neighbors on open, a page at a time. Each page is tried up to three times, and a late reply still counts
+- Search by name or hex key prefix; closest matches come first
+- The Map tab draws a line to each neighbor with a location, in the colour of its SNR. Tap a neighbor to highlight its line and see its distance, SNR and when it was last heard
 - Matches public key prefixes against known contacts to show names
 - Pull-to-refresh
 

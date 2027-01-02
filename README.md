@@ -22,7 +22,7 @@ Use the [installation website](https://meshcoreopen.org/) for available download
 2. Open the app, scan for BLE devices or select USB/TCP, and connect.
 3. After synchronization, open a channel to broadcast or open Contacts to send a direct message. Peers need compatible radio settings; channels need the same PSK.
 
-See the [user documentation](documentation/README.md), [connection guide](documentation/scanner-and-connection.md), and [troubleshooting](documentation/troubleshooting.md).
+See the [user documentation](documentation/README.md), [connection guide](documentation/scanner-and-connection.md), [video tutorials](documentation/video-tutorials.md), and [troubleshooting](documentation/troubleshooting.md).
 
 ## Screenshots
 
@@ -369,6 +369,7 @@ assets.
 ```
 lib/
 ├── main.dart                    # App entry point
+├── chats/                       # Chats home screen: all conversations, search
 ├── connector/
 │   ├── meshcore_connector.dart  # BLE communication & state management
 │   ├── meshcore_protocol.dart   # Protocol definitions & frame parsing
@@ -378,7 +379,7 @@ lib/
 │   ├── scanner_screen.dart      # Bluetooth tab: device scanning
 │   ├── contacts_screen.dart     # Contact list
 │   ├── chat_screen.dart         # Direct messaging
-│   ├── channels_screen.dart     # Public channels
+│   ├── channels_screen.dart     # Channel management
 │   ├── map_screen.dart          # Network visualization map
 │   ├── settings_screen.dart     # Device settings
 │   └── repeater_hub_screen.dart # Repeater management

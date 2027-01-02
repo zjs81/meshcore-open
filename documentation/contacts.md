@@ -6,7 +6,7 @@ The Contacts screen is the primary hub for managing mesh nodes your radio has a 
 
 ## How to Access
 
-- QuickSwitchBar tab 0 (leftmost) from Channels or Map screens (Channels is shown first after connecting)
+- QuickSwitchBar tab 1 (middle) from the Chats or Map screens ([Chats](navigation.md#chats) is shown first after connecting)
 - Back navigation from Chat or Settings screens
 
 ## Contact Types
@@ -45,7 +45,9 @@ A toolbar at the top provides:
 **Sort options**:
 - Latest Messages (by most recent message)
 - Heard Recently (by last seen / last message)
-- A–Z (alphabetical)
+- A–Z (alphabetical, the default)
+
+Favorites come first in every sort.
 
 **Filter options**:
 - All, Favorites, Users, Repeaters, Room Servers, Unread Only
@@ -73,25 +75,34 @@ The group editor lists **Current members (N)** first, each with a remove button.
 | Repeater | Shows password login dialog → opens RepeaterHubScreen |
 | Room | Shows password login dialog → opens ChatScreen for room chat |
 
-## Long-Press / Right-Click Menu
+## Contact Actions
+
+Long-press or right-click a contact to open its actions. The same list, with the same names and order, is in the chat's **⋮** menu and in the map's node **Details** sheet; each place leaves out what makes no sense there (Open Chat inside the chat, Contact Info and Show on map in the map's Details).
 
 | Action | Availability | Description |
 |---|---|---|
-| Ping | Repeaters only | Opens PathTraceMapScreen targeting the repeater |
-| Path Trace | Rooms (always); Chat/Sensor only if `pathLength > 0` | Opens PathTraceMapScreen. For rooms, label shows "Ping" when no path bytes are known, "Path Trace" when path bytes are available |
-| Manage Repeater | Repeaters only | Login dialog → RepeaterHubScreen |
-| Room Login | Rooms only | Login dialog → ChatScreen |
-| Room Management | Rooms only | Login dialog → RepeaterHubScreen (management mode) |
-| Add/Remove Favorite | All types | Toggles the favorite flag |
-| Share Contact | All types | Requests advert from device → copies `meshcore://<hex>` URI to clipboard |
-| Share Contact Zero-Hop | All types | Broadcasts the contact's advertisement one hop |
-| Delete Contact | All types | Confirmation dialog → removes from device and clears messages. If auto-add is on for that type, the radio adds it back the next time it advertises; the dialog warns about this. The map node card offers the same action for a saved contact |
+| Open Chat | Chat, sensor | Opens the chat |
+| Join Room | Rooms | Login dialog → room chat |
+| Manage Repeater | Repeaters | Login dialog → RepeaterHubScreen |
+| Room Server Management | Rooms | Login dialog → RepeaterHubScreen (management mode) |
+| Contact Info | All types | Type, path, location, last seen and public key |
+| Show on map | Contacts with a location | Opens the map centred on the contact |
+| Routing | Saved contacts | Opens the routing sheet |
+| Path Trace | Repeaters and rooms; chat/sensor only with a known path | Opens PathTraceMapScreen. With no known hops, a repeater or room is traced directly (a ping) |
+| Telemetry | Saved contacts | Opens the Telemetry screen. A repeater or room may only answer after you have logged in to it |
+| Add/Remove Favorite | Saved contacts | Toggles the favorite flag |
+| Copy contact to Clipboard | Saved contacts | Requests advert from device → copies `meshcore://<hex>` URI to clipboard |
+| Share contact by advert | Saved contacts | Broadcasts the contact's advertisement one hop |
+| Remove from contacts | Saved contacts | Confirmation dialog → removes from device and deletes its chat history and [saved telemetry replies](repeater-management.md#saved-replies-and-storage), unless **Keep chat history** is chosen. If auto-add is on for that type, the radio adds it back the next time it advertises; the dialog warns about this |
+
+Without a radio, only Open Chat, Contact Info, Show on map and Routing stay enabled. Nodes that were heard but not added have no saved-contact actions.
 
 ## App Bar Menus
 
 The Contacts screen has a single **three-dot overflow menu** (`⋮`) in the app bar:
 
 - Add Contact — opens the Add Contact page
+- My code — shows your own QR code for others to scan (works offline for the last radio)
 - Discovered Contacts — opens the DiscoveryScreen
 - Bookmarks — opens the Bookmarks screen showing all saved messages
 - *(divider)*
@@ -117,18 +128,20 @@ Open **Add Contact** from the Contacts overflow menu or the person-add floating 
   On web, if the browser refuses clipboard access, a message asks you to allow it in the browser and try again.
 - **Add from Discovered Contacts**: Opens the Discovered Contacts screen.
 - **Scan QR Code**: Opens the QR scanner.
+- **My code**: Shows your own QR code, so the other person can add you.
 
 ### Import from Discovered Contacts
 Overflow menu → "Discovered Contacts". Shows nodes heard passively that haven't been added yet. Tap to immediately import (no confirmation dialog), or long-press for more options (Copy URI, Delete). The Discovery screen has its own search bar, type filters (Users, Repeaters, Rooms), and sort options (Last Seen, A-Z). Its overflow menu has **Export discovered contacts**, **Import discovered contacts**, and "Delete All".
 
 ### Scan for Nearby Nodes
 
-On the Discovered Contacts screen, tap the radar icon (**Scan for nearby nodes**) to ask nodes within direct radio range to identify themselves, instead of waiting for their next advert. The button appears only while connected to firmware with version code 8 or newer.
+On the Discovered Contacts screen, tap the radar icon (**Scan for nearby nodes**; on Repeaters Heard and Packets Heard, from Radio Stats, it is in the menu at the top) to ask nodes within direct radio range to identify themselves, instead of waiting for their next advert. The radar icon appears only while connected to firmware with version code 8 or newer (v1.10); in those menus the item is disabled otherwise.
 
 - Repeaters and sensors answer. Room servers and companions usually don't.
 - Results appear live for about 12 seconds, sorted by signal. Each shows the node type, signal strength, how well the node heard you ("they heard us at … dB"), and either **Already in contacts** or an add button.
 - A node you haven't heard an advert from yet is added with a placeholder name; its real name appears after its next advert.
 - Repeaters limit how often they reply. If nothing answers, wait a minute and tap **Scan again**.
+- Repeaters that answer are also listed on Repeaters Heard, and answers help it name repeaters that share an ID.
 
 ### Export and Import Discovered Contacts
 

@@ -39,7 +39,7 @@ For complete observed paths, hop count is `pathBytes.length ~/ width`. Some disp
 
 Contact response frames place packed path metadata at offset **35** and the 64-byte path area at offsets **36–99**, counting the response code as byte 0. See [contact frame layout](ble-protocol.md#contact).
 
-Channel text payloads contain sender text, not an encrypted hop chain. Observed channel paths come from the raw packet header/path associated with `PUSH_CODE_LOG_RX_DATA`. Direct-message frame metadata and path updates likewise need their format-specific decoding.
+Channel text payloads contain sender text, not an encrypted hop chain. Observed channel paths come from the raw packet header/path associated with `PUSH_CODE_LOG_RX_DATA`. The radio skips that frame for packets over 173 bytes, so a long channel message that travelled many hops shows its hop count but no hops, and Packet Path says it was too long. Direct-message frame metadata and path updates likewise need their format-specific decoding.
 
 Short prefixes can match several known nodes. An unresolved or ambiguous hop is not proof of a particular repeater identity. Map positions derived from paths are estimates, not GPS fixes.
 

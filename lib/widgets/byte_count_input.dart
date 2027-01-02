@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../helpers/utf8_length_limiter.dart';
+import '../l10n/l10n.dart';
 
 /// A [TextField] that displays a live UTF-8 byte counter.
 ///
@@ -57,6 +58,10 @@ class ByteCountedTextField extends StatelessWidget {
   /// If provided, byte limits and counters will use the encoded text length.
   final String Function(String)? encoder;
 
+  /// Bytes that fit in one packet. When [maxBytes] is higher, longer text goes
+  /// out in two packets and the counter says how many it takes.
+  final int? packetBytes;
+
   /// Optional byte count above which [softLimitNote] is shown next to the
   /// counter (the text is still allowed up to [maxBytes]).
   final int? softLimitBytes;
@@ -86,6 +91,7 @@ class ByteCountedTextField extends StatelessWidget {
     this.errorThreshold = 0.9,
     this.hideCounterWhenEmpty = true,
     this.encoder,
+    this.packetBytes,
     this.softLimitBytes,
     this.softLimitNote,
     this.maxLines,
@@ -102,10 +108,14 @@ class ByteCountedTextField extends StatelessWidget {
             : value.text;
         final usedBytes = utf8.encode(effectiveText).length;
         final ratio = maxBytes > 0 ? usedBytes / maxBytes : 0.0;
+        final packetBytes = this.packetBytes ?? maxBytes;
+        final maySplit = packetBytes < maxBytes;
         final showCounter = counterOnlyNearLimit
-            ? ratio > warningThreshold
+            ? ratio > warningThreshold ||
+                  maySplit && usedBytes > packetBytes * warningThreshold
             : !(hideCounterWhenEmpty && value.text.isEmpty);
         final showSoftLimitNote =
+            !maySplit &&
             softLimitNote != null &&
             softLimitBytes != null &&
             usedBytes > softLimitBytes!;
@@ -126,7 +136,13 @@ class ByteCountedTextField extends StatelessWidget {
               )
             : null;
         final counter = Text(
-          '$usedBytes / $maxBytes',
+          maySplit
+              ? context.l10n.chat_byteCountPackets(
+                  usedBytes,
+                  maxBytes,
+                  usedBytes > packetBytes ? 2 : 1,
+                )
+              : '$usedBytes / $maxBytes',
           style: TextStyle(fontSize: 12, color: counterColor),
         );
 

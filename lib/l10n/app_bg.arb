@@ -31,8 +31,6 @@
   "common_retry": "Опитай отново",
   "common_hide": "Скрий",
   "common_remove": "Изтрий",
-  "common_enable": "Активирай",
-  "common_disable": "Деактивирай",
   "common_autoRefresh": "Автоматично обновяване",
   "common_interval": "Интервал",
   "common_reboot": "Рестартирай",
@@ -116,9 +114,12 @@
   "settings_deleteAllPaths": "Изтрий всички пътища",
   "settings_deleteAllPathsSubtitle": "Изчисти историята на пътищата в приложението за всички контакти",
   "settings_allPathsDeleted": "Пътищата са изтрити",
+  "settings_deleteAllTelemetry": "Изтрий цялата история на телеметрията",
+  "settings_deleteAllTelemetrySubtitle": "Изтрий запазените телеметрични отговори за всички възли",
+  "settings_allTelemetryDeleted": "Историята на телеметрията е изтрита",
   "settings_deleteAllContacts": "Изтрий всички контакти",
   "settings_deleteAllContactsSubtitle": "Премахни всеки контакт, записан на радиото",
-  "settings_deleteAllContactsConfirm": "Всеки контакт ще бъде премахнат от радиото, историята на чата ще бъде изтрита и това не може да бъде отменено.",
+  "settings_deleteAllContactsConfirm": "Всеки контакт ще бъде премахнат от радиото, историята на чата и телеметрията ще бъдат изтрити и това не може да бъде отменено.",
   "settings_deleteAllContactsProgress": "Премахване на {done} от {total}",
   "settings_allContactsDeleted": "{count, plural, one{1 контакт е премахнат} other{{count} контакта са премахнати}}",
   "settings_contactsRefreshed": "Контактите са презаредени",
@@ -1032,7 +1033,6 @@
   "repeater_received": "Получено",
   "repeater_duplicates": "Дубликати",
   "repeater_daysHoursMinsSecs": "{days} дни {hours}ч {minutes}м {seconds}с",
-  "repeater_hoursMinsSecs": "{hours}ч {minutes}м {seconds}с",
   "@repeater_daysHoursMinsSecs": {
     "placeholders": {
       "days": {
@@ -1049,6 +1049,7 @@
       }
     }
   },
+  "repeater_hoursMinsSecs": "{hours}ч {minutes}м {seconds}с",
   "repeater_packetTxTotal": "Общо: {total}, Flood: {flood}, Директно: {direct}",
   "@repeater_packetTxTotal": {
     "placeholders": {
@@ -1364,14 +1365,6 @@
   "repeater_gpsNote": "GPS командата е въведена, за да управлява теми, свързани с местоположението.",
   "telemetry_receivedData": "Получени телеметрични данни",
   "telemetry_requestTimeout": "Заявката за телеметрия е прекъсната.",
-  "telemetry_errorLoading": "Грешка при зареждане на телеметрията: {error}",
-  "@telemetry_errorLoading": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "telemetry_digitalInputLabel": "Цифров вход",
   "telemetry_digitalOutputLabel": "Цифров изход",
   "telemetry_analogInputLabel": "Аналогов вход",
@@ -1407,7 +1400,6 @@
   "telemetry_concentrationValue": "{ppm} ppm",
   "telemetry_percentageValue": "{percent}%",
   "telemetry_analogValue": "{value}",
-  "telemetry_autoFetchQuantity": "Брой заявки",
   "telemetry_error": "Неуспешно получаване на данни",
   "telemetry_noData": "Няма налични данни за телеметрията.",
   "telemetry_channelTitle": "Канал {channel}",
@@ -1466,11 +1458,19 @@
   "channelPath_otherObservedPaths": "Други Наблюдавани Пътища",
   "channelPath_repeaterHops": "Повтарящи се скокове",
   "channelPath_noHopDetails": "Детайлите за пакета не са предоставени.",
+  "channelPath_tooLongForRoute": "Това съобщение беше твърде дълго, за да може радиото да предаде пътя му.",
   "channelPath_messageDetails": "Подробности на съобщението",
   "channelPath_senderLabel": "Изпращач",
   "channelPath_timeLabel": "Време",
   "channelPath_repeatsLabel": "Повтаря",
   "channelPath_pathLabel": "Път {index}",
+  "@channelPath_pathLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "channelPath_observedLabel": "Наблюдавано",
   "channelPath_observedPathTitle": "Наблюдаван път {index} • {hops}",
   "@channelPath_observedPathTitle": {
@@ -1538,13 +1538,6 @@
       }
     }
   },
-  "@channelPath_pathLabel": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
   "channelPath_pathLabelTitle": "Пътеки",
   "channelPath_observedPathHeader": "Наблюдаван път",
   "channelPath_selectedPathLabel": "{label} • {prefixes}",
@@ -1572,6 +1565,11 @@
   "listFilter_roomServers": "Сървъри на стая",
   "listFilter_unreadOnly": "Само непрочетените",
   "listFilter_newGroup": "Нова група",
+  "repeater_neighborsSubtitle": "Преглед на съседни възли с нулев скок.",
+  "repeater_neighbors": "Съседи",
+  "neighbors_receivedData": "Получени данни за съседи",
+  "neighbors_requestTimedOut": "Съседите поискат изтичане на време.",
+  "neighbors_errorLoading": "Грешка при зареждане на съседи: {error}",
   "@neighbors_errorLoading": {
     "placeholders": {
       "error": {
@@ -1579,11 +1577,6 @@
       }
     }
   },
-  "repeater_neighborsSubtitle": "Преглед на съседни възли с нулев скок.",
-  "repeater_neighbors": "Съседи",
-  "neighbors_receivedData": "Получени данни за съседи",
-  "neighbors_requestTimedOut": "Съседите поискат изтичане на време.",
-  "neighbors_errorLoading": "Грешка при зареждане на съседи: {error}",
   "neighbors_repeatersNeighbors": "Повторители Съседи",
   "neighbors_noData": "Няма налични данни за съседи.",
   "channels_createPrivateChannel": "Създай Частен Канал",
@@ -1619,13 +1612,7 @@
   },
   "channels_enterHashtag": "Въведете хаштаг",
   "channels_hashtagHint": "напр. #отбор",
-  "@neighbors_unknownContact": {
-    "placeholders": {
-      "pubkey": {
-        "type": "String"
-      }
-    }
-  },
+  "neighbors_heardAgo": "Слушано преди {time}.",
   "@neighbors_heardAgo": {
     "placeholders": {
       "time": {
@@ -1633,8 +1620,14 @@
       }
     }
   },
-  "neighbors_heardAgo": "Слушано преди {time}.",
   "neighbors_unknownContact": "Неизвестна {pubkey}",
+  "@neighbors_unknownContact": {
+    "placeholders": {
+      "pubkey": {
+        "type": "String"
+      }
+    }
+  },
   "settings_locationIntervalSec": "Интервал на актуализиране (секунди)",
   "settings_locationIntervalHelper": "от 60 до 86399 секунди",
   "settings_locationGPSEnable": "Активиране на GPS",
@@ -1642,6 +1635,12 @@
   "settings_locationIntervalInvalid": "Интервалът трябва да бъде поне 60 секунди и по-малко от 86400 секунди.",
   "room_management": "Управление на сървъра за стая",
   "contacts_manageRoom": "Управление на сървър за стая",
+  "community_title": "Общност",
+  "common_ok": "Добре",
+  "community_createDesc": "Създайте нова общност и я споделете чрез QR код.",
+  "community_create": "Създай общност",
+  "community_joinTitle": "Присъедини се към общността",
+  "community_joinConfirmation": "Искате ли да се присъедините към общността \"{name}\"?",
   "@community_joinConfirmation": {
     "placeholders": {
       "name": {
@@ -1649,61 +1648,6 @@
       }
     }
   },
-  "@community_created": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_joined": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_qrInstructions": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_alreadyMemberMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_deleteConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_deleted": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_forCommunity": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "community_title": "Общност",
-  "common_ok": "Добре",
-  "community_createDesc": "Създайте нова общност и я споделете чрез QR код.",
-  "community_create": "Създай общност",
-  "community_joinTitle": "Присъедини се към общността",
-  "community_joinConfirmation": "Искате ли да се присъедините към общността \"{name}\"?",
   "community_scanQr": "Сканирайте QR кода на общността",
   "community_scanInstructions": "Насочете камерата към QR код на общността",
   "community_showQr": "Покажи QR код",
@@ -1712,14 +1656,42 @@
   "community_name": "Име на общността",
   "community_enterName": "Въведете име на общността",
   "community_created": "Общността \"{name}\" е създадена",
+  "@community_created": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_joined": "Присъединено общност \"{name}\"",
+  "@community_joined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_qrTitle": "Споделяне в общността",
   "community_join": "Присъедини се",
   "community_qrInstructions": "Сканирайте този QR код, за да се присъедините към {name}.",
+  "@community_qrInstructions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_hashtagPrivacyHint": "Хаштаг каналите на общността са достъпни само за членове на общността",
   "community_invalidQrCode": "Невалиден QR код на общността",
   "community_alreadyMember": "Вече съм член",
   "community_alreadyMemberMessage": "Вие вече сте член на \"{name}\".",
+  "@community_alreadyMemberMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_addPublicChannel": "Добави публичен общностен канал",
   "community_addPublicChannelHint": "Автоматично добавете публичния канал за тази общност.",
   "community_noCommunities": "Няма присъединени общности още.",
@@ -1727,6 +1699,13 @@
   "community_manageCommunities": "Управление на общности",
   "community_delete": "Напусни общността",
   "community_deleteConfirm": "Напускате \"{name}\"?",
+  "@community_deleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_deleteChannelsWarning": "Това ще изтрие също {count} канал(а) и техните съобщения.",
   "@community_deleteChannelsWarning": {
     "placeholders": {
@@ -1736,6 +1715,13 @@
     }
   },
   "community_deleted": "Остави общността \"{name}\"",
+  "@community_deleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_addHashtagChannel": "Добави общностен хаштаг",
   "community_addHashtagChannelDesc": "Добавете хаштаг канал за тази общност",
   "community_selectCommunity": "Изберете общност",
@@ -1744,28 +1730,7 @@
   "community_communityHashtag": "Общностен хаштаг",
   "community_communityHashtagDesc": "Само за членове на общността",
   "community_forCommunity": "За {name}",
-  "@community_regenerateSecretConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_secretRegenerated": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_secretUpdated": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_scanToUpdateSecret": {
+  "@community_forCommunity": {
     "placeholders": {
       "name": {
         "type": "String"
@@ -1773,13 +1738,34 @@
     }
   },
   "community_regenerateSecretConfirm": "Регенерация на секретния ключ за \"{name}\"? Всички членове ще трябва да сканират новия QR код, за да продължат комуникацията.",
+  "@community_regenerateSecretConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_secretRegenerated": "Секретно презареждане за \"{name}\"",
+  "@community_secretRegenerated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_regenerateSecret": "Регенерейрай секрет",
   "community_regenerate": "Регенерация",
   "community_updateSecret": "Актуализирай тайна",
   "community_scanToUpdateSecret": "Сканьорвайте новия QR код, за да актуализирате секрета за \"{name}\"",
+  "@community_scanToUpdateSecret": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_secretUpdated": "Секретно обновено за \"{name}\"",
-  "@contacts_pathTraceTo": {
+  "@community_secretUpdated": {
     "placeholders": {
       "name": {
         "type": "String"
@@ -1798,6 +1784,13 @@
   "contacts_roomPathTrace": "Трасиране на път до съ",
   "contacts_roomPing": "Ping на сървъра на стаята",
   "contacts_pathTraceTo": "Проследи маршрут към {name}",
+  "@contacts_pathTraceTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "appSettings_languageUk": "Украински",
   "contacts_clipboardEmpty": "Клипборда е празна.",
   "contacts_clipboardReadFailed": "Клипбордът не може да бъде прочетен. Разрешете достъпа до клипборда в браузъра и опитайте отново.",
@@ -1865,8 +1858,8 @@
   "export_locationsDescription": "Контакти с известно местоположение, запазени като файл GPX за приложения с карти.",
   "settings_gpxExportRepeaters": "Повторители и стаи",
   "settings_gpxExportContacts": "Потребители / Компаньони",
-  "settings_gpxExportSuccess": "Успешно изlexport на файл GPX.",
-  "settings_gpxExportNoContacts": "Няма контакти за изlexport.",
+  "settings_gpxExportSuccess": "GPX файлът е експортиран успешно.",
+  "settings_gpxExportNoContacts": "Няма контакти за експортиране.",
   "settings_gpxExportChat": "Местоположения на спътници",
   "settings_gpxExportError": "Възникна грешка при изнасяне.",
   "settings_gpxExportRepeatersRoom": "Местоположения на повторител и сървър на стаята",
@@ -1891,7 +1884,6 @@
   "scanner_browserCannotConnect": "Този браузър не може да се свърже с радио",
   "scanner_browserCannotConnectMessage": "Отворете тази страница през HTTPS в Chrome или Edge на компютър или в Chrome на Android. Или използвайте приложението MeshCore Open.",
   "snrIndicator_lastSeen": "Последно видян",
-  "snrIndicator_nearByRepeaters": "Близки повторители",
   "chat_ShowAllPaths": "Покажи всички пътища",
   "settings_clientRepeatFreqWarning": "За повторение извън мрежата са необходими честоти от 433, 869 или 918 MHz.",
   "settings_clientRepeat": "Режим на повторение извън мрежата",
@@ -2046,6 +2038,7 @@
   "listFilter_removeFromFavorites": "Премахване от списъка с любими",
   "listFilter_addToFavorites": "Добави към любими",
   "listFilter_favorites": "Любими",
+  "contacts_searchFavorites": "Търсене на {number}{str} любими...",
   "@contacts_searchFavorites": {
     "placeholders": {
       "number": {
@@ -2056,26 +2049,7 @@
       }
     }
   },
-  "@contacts_searchUsers": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
-  "@contacts_searchRepeaters": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
+  "contacts_searchRoomServers": "Търсене на {number}{str} сървъри в стаята...",
   "@contacts_searchRoomServers": {
     "placeholders": {
       "number": {
@@ -2086,12 +2060,30 @@
       }
     }
   },
-  "contacts_searchFavorites": "Търсене на {number}{str} любими...",
-  "contacts_searchRoomServers": "Търсене на {number}{str} сървъри в стаята...",
   "contacts_unread": "Непрочетено",
   "contacts_searchRepeaters": "Търсене на {number}{str} повтарящи се...",
+  "@contacts_searchRepeaters": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_searchContactsNoNumber": "Търси контакти...",
   "contacts_searchUsers": "Търсене на {number}{str} потребители...",
+  "@contacts_searchUsers": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
   "contactsSettings_title": "Настройки на контактите",
   "contactsSettings_autoAddTitle": "Автоматично добавяне на контакти",
   "contactsSettings_autoAddDescription": "Чутите за първи път възли от тези типове се добавят към контактите на радиото. Останалите можете да добавите по-късно от „Открити контакти“.",
@@ -2185,6 +2177,7 @@
   "usbErrorNoDeviceSelected": "Няма избран USB устройство.",
   "usbErrorPortClosed": "USB връзката не е активна.",
   "usbFallbackDeviceName": "Устройство за четене на уеб серийни данни",
+  "usbConnectionFailed": "Неуспешно свързване през USB: {error}",
   "@usbConnectionFailed": {
     "placeholders": {
       "error": {
@@ -2192,16 +2185,8 @@
       }
     }
   },
-  "usbConnectionFailed": "Неуспешно свързване през USB: {error}",
   "usbStatus_searching": "Търсене на USB устройства...",
   "usbErrorConnectTimedOut": "Връзката прекъсна. Уверете се, че устройството има софтуер за USB връзка.",
-  "@tcpConnectionFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "tcpHostHint": "192.168.40.10",
   "connectionChoiceTcpLabel": "TCP",
   "tcpHostLabel": "IP адрес",
@@ -2212,18 +2197,15 @@
   "tcpErrorUnsupported": "Транспортът чрез TCP не се поддържа на тази платформа.",
   "tcpErrorTimedOut": "Връзката TCP изтекла.",
   "tcpConnectionFailed": "Неуспешно е установено TCP връзката: {error}",
-  "map_showDiscoveryContacts": "Покажи контакти за откриване",
-  "map_setAsMyLocation": "Задайте като моя местоположение",
-  "@path_routeWeight": {
+  "@tcpConnectionFailed": {
     "placeholders": {
-      "weight": {
-        "type": "String"
-      },
-      "max": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "map_showDiscoveryContacts": "Покажи контакти за откриване",
+  "map_setAsMyLocation": "Задайте като моя местоположение",
   "settings_denyAll": "Откажи всичко",
   "settings_allowAll": "Позволи всичко",
   "settings_allowByContact": "Позволи по флагове за контакт",
@@ -2265,51 +2247,19 @@
   "appSettings_uploadIpfsApiKey": "API ключ за качване",
   "appSettings_ipfsImageLinksDescription": "Публичният шлюз изтегля изображения във формат ipfs:. Шлюзът за качване се използва за създаване на линкове за споделяне на качени изображения или файлове по URL.",
   "path_routeWeight": "{weight}/{max}",
-  "settings_telemetryModeUpdated": "Режим на телеметрията е обновен",
-  "map_showOverlaps": "Покриване на ключа на повтаряча",
-  "map_runTraceWithReturnPath": "Върни се по същия път.",
-  "@radioStats_noiseFloor": {
+  "@path_routeWeight": {
     "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
+      "weight": {
+        "type": "String"
+      },
+      "max": {
         "type": "String"
       }
     }
   },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_stripNoise": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
+  "settings_telemetryModeUpdated": "Режим на телеметрията е обновен",
+  "map_showOverlaps": "Покриване на ключа на повтаряча",
+  "map_runTraceWithReturnPath": "Върни се по същия път.",
   "chat_sendCooldown": "Моля, изчакайте малко, преди да изпратите отново.",
   "appSettings_languageHu": "Унгарски",
   "appSettings_jumpToOldestUnread": "Преминете към най-старата непочетена статия",
@@ -2320,26 +2270,18 @@
   "appSettings_languageKo": "Корейски",
   "radioStats_tooltip": "Статистика за радио и мрежа",
   "radioStats_screenTitle": "Статистически данни за радиопредаванията",
-  "radioStats_notConnected": "Свържете се с устройство, за да видите статистически данни за радиопредаване.",
-  "radioStats_firmwareTooOld": "Статистиката на радиостанцията изисква съвместимо софтуерно решение версия 8 или по-нова.",
+  "radioStats_firmwareTooOld": "Статистиката на радиостанцията изисква съвместимо софтуерно решение версия 1.11 или по-нова.",
   "radioStats_waiting": "Изчакване на данни…",
-  "radioStats_noiseFloor": "Ниво на шума: {noiseDbm} dBm",
-  "radioStats_lastRssi": "Последен RSSI: {rssiDbm} dBm",
-  "radioStats_lastSnr": "Последна стойност на SNR: {snr} dB",
-  "radioStats_txAir": "Време на въздух (общо): {seconds} секунди",
-  "radioStats_rxAir": "Общо време на използване на RX (в секунди): {seconds} с",
-  "radioStats_chartCaption": "Ниво на шума (dBm) за последните измервания.",
   "radioStats_stripNoise": "Ниво на шума: {noiseDbm} dBm",
-  "radioStats_stripWaiting": "Извличане на данни за радиото…",
-  "radioStats_settingsTile": "Статистически данни за радиостанции",
-  "radioStats_settingsSubtitle": "Ниво на шума, RSSI, SNR и време на пренос",
-  "@translation_downloadFailed": {
+  "@radioStats_stripNoise": {
     "placeholders": {
-      "error": {
-        "type": "String"
+      "noiseDbm": {
+        "type": "int"
       }
     }
   },
+  "radioStats_stripWaiting": "Извличане на данни за радиото…",
+  "radioStats_settingsTile": "Статистически данни за радиостанции",
   "translation_enableTitle": "Активирайте превода",
   "translation_title": "Превод",
   "translation_composerTitle": "Преведете преди да изпратите",
@@ -2363,14 +2305,19 @@
   "translation_modelDownloaded": "Моделът за превод е изтеглен.",
   "translation_downloadStopped": "Изтеглянето беше прекъснато.",
   "translation_downloadFailed": "Не успях да изтегля: {error}",
-  "translation_enterUrlFirst": "Въведете първо URL адрес на модела.",
-  "@scanner_linuxPairingPinPrompt": {
+  "@translation_downloadFailed": {
     "placeholders": {
-      "deviceName": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "translation_enterUrlFirst": "Въведете първо URL адрес на модела.",
+  "translation_composerDisabledHint": "Изпращайте съобщения на оригиналния въведен език.",
+  "translation_translateBeforeSending": "Преведете преди да изпратите",
+  "translation_messageTranslation": "Превод на съобщението",
+  "translation_composerEnabledHint": "Съобщенията ще бъдат преведени, преди да бъдат изпратени.",
+  "translation_translateTo": "Превеждане на {language}",
   "@translation_translateTo": {
     "placeholders": {
       "language": {
@@ -2378,27 +2325,29 @@
       }
     }
   },
-  "translation_composerDisabledHint": "Изпращайте съобщения на оригиналния въведен език.",
-  "translation_translateBeforeSending": "Преведете преди да изпратите",
-  "translation_messageTranslation": "Превод на съобщението",
-  "translation_composerEnabledHint": "Съобщенията ще бъдат преведени, преди да бъдат изпратени.",
-  "translation_translateTo": "Превеждане на {language}",
   "translation_translationOptions": "Опции за превод",
   "translation_systemLanguage": "Език на системата",
   "scanner_linuxPairingPinTitle": "PIN за съвпадение чрез Bluetooth",
   "scanner_linuxPairingPinPrompt": "Въведете PIN кода за {deviceName} (оставете празно, ако няма такъв).",
+  "@scanner_linuxPairingPinPrompt": {
+    "placeholders": {
+      "deviceName": {
+        "type": "String"
+      }
+    }
+  },
   "scanner_linuxPairingHidePin": "Скриване на PIN кода",
   "scanner_linuxPairingShowPin": "Покажи PIN",
   "repeater_cliQuickClockSync": "Синхронизация на часовника",
   "repeater_cliQuickDiscovery": "Открий Съседи",
-  "@repeater_clockSyncAfterLogin": {
-    "description": "Repeater setting: auto sync device clock after successful login"
-  },
+  "repeater_clockSyncAfterLoginSubtitle": "По подразбиране следва „Повторители и стаи“ в настройките. Вкл. и Изкл. важат само за този повторител.",
   "@repeater_clockSyncAfterLoginSubtitle": {
     "description": "Repeater setting subtitle: describes the clock sync after login behavior"
   },
-  "repeater_clockSyncAfterLoginSubtitle": "По подразбиране следва „Повторители и стаи“ в настройките. Вкл. и Изкл. важат само за този повторител.",
   "repeater_clockSyncAfterLogin": "Синхронизиране на часовника след влизане",
+  "@repeater_clockSyncAfterLogin": {
+    "description": "Repeater setting: auto sync device clock after successful login"
+  },
   "chat_sendMessage": "Изпратете съобщение",
   "room_guest": "Информация за сървъра на стаята",
   "repeater_guest": "Информация за ретранслаторите",
@@ -2516,6 +2465,8 @@
   "chat_score": "Оценка",
   "settings_multiAck": "Множество ACK",
   "map_sharedAt": "Споделено",
+  "losSelectedObstructionTitle": "Избрано препятствие",
+  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
   "@losBlockedSpotChip": {
     "placeholders": {
       "distance": {
@@ -2532,6 +2483,9 @@
       }
     }
   },
+  "losBlockedSpotsHint": "Кликнете върху блокираната точка, за да я отбележите на картата.",
+  "losBlockedSpotsTitle": "Ограничени места",
+  "losSelectedObstructionDetails": "Блокирано от {obstruction} {heightUnit}, {distanceFromA} от A и {distanceFromB} от B ({distanceUnit}).",
   "@losSelectedObstructionDetails": {
     "placeholders": {
       "obstruction": {
@@ -2551,54 +2505,11 @@
       }
     }
   },
-  "losSelectedObstructionTitle": "Избрано препятствие",
-  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
-  "losBlockedSpotsHint": "Кликнете върху блокираната точка, за да я отбележите на картата.",
-  "losBlockedSpotsTitle": "Ограничени места",
-  "losSelectedObstructionDetails": "Блокирано от {obstruction} {heightUnit}, {distanceFromA} от A и {distanceFromB} от B ({distanceUnit}).",
   "chat_markAsUnread": "Отбелязване като непрочетено",
   "settings_companionDebugLogSubtitle": "Команди, отговори и сурови данни за протоколите BLE/TCP/USB",
   "chat_newMessages": "Нови съобщения",
   "settings_companionDebugLog": "Дневник за отстраняване на грешки на придружаващото приложение",
   "repeater_chanUtil": "Използване на канала",
-  "@routing_lastWorked": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "@routing_deliveryCounts": {
-    "placeholders": {
-      "successes": {
-        "type": "int"
-      },
-      "failures": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_hopCounter": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_invalidTokens": {
-    "placeholders": {
-      "tokens": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_communityShortId": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "messageStatus_pending": "Изпраща се",
   "common_undo": "Отмени",
   "messageStatus_delivered": "Доставено",
@@ -2634,6 +2545,13 @@
   "routing_floodDelivery": "Доставка чрез Flood",
   "pathEditor_title": "Създаване на път",
   "pathEditor_hopCounter": "{count} от 64 скока",
+  "@pathEditor_hopCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_noHops": "Все още няма добавени скокове. Можете да използвате бутоните по-долу, за да ги добавите по ред, или да запазите пътя без скокове, за да го изпратите директно.",
   "pathEditor_addHops": "Добавете скоковете в посочения ред.",
   "pathEditor_searchRepeaters": "Търсене на повторители",
@@ -2641,8 +2559,32 @@
   "pathEditor_hexLabel": "Шестнадесетични префикси",
   "pathEditor_hexHelper": "{count} шестнадесетични идентификатора на скок, разделени със запетаи",
   "pathEditor_invalidTokens": "Невалидни: {tokens}",
+  "@pathEditor_invalidTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "routing_lastWorked": "последно работил {when}",
+  "@routing_lastWorked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "routing_deliveryCounts": "{successes} доставени, {failures} неуспешни",
+  "@routing_deliveryCounts": {
+    "placeholders": {
+      "successes": {
+        "type": "int"
+      },
+      "failures": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_tooManyHops": "Максимум 64 скока",
   "pathEditor_usePath": "Използвай този маршрут.",
   "pathEditor_removeHop": "Премахни скока",
@@ -2651,63 +2593,15 @@
   "map_zoomOut": "Намали мащаба",
   "map_centerMap": "Центрирай картата",
   "channels_communityShortId": "Идентификационен номер: {id}...",
+  "@channels_communityShortId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "pathTrace_legendGpsConfirmed": "GPS потвърдено",
   "pathTrace_legendInferred": "Извлечена позиция",
-  "@pathMap_hopOf": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_observedPaths": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_alternate": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_hopCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_gpsCount": {
-    "placeholders": {
-      "confirmed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_sharedNodeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_partialAnimation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "map_searchHint": "Търсене по име или идентификатор на възел",
   "map_activity": "Дейност",
   "map_online": "Онлайн",
@@ -2734,14 +2628,59 @@
   "pathMap_animationOn": "Показвай анимацията на пакета",
   "pathMap_animationOff": "Скрий анимацията на пакета",
   "pathMap_hopOf": "Стъпка {current} от {total}",
+  "@pathMap_hopOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_observedPaths": "Наблюдавани пътища: {count}",
+  "@pathMap_observedPaths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_primary": "Основен",
   "pathMap_alternate": "Алтернативен {index}",
+  "@pathMap_alternate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_hopCount": "{count, plural, =1{1 скок} other{{count} скока}}",
+  "@pathMap_hopCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_legendShared": "Споделена секция",
   "pathMap_legendEstimated": "Очаквана стойност на сегмента",
   "pathMap_sharedNodeCount": "Използвани от {count} пътища",
+  "@pathMap_sharedNodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_partialAnimation": "{count, plural, =1{1 скок няма определено местоположение — показаният път е непълен} other{{count} скока нямат определено местоположение — показаният път е непълен}}",
+  "@pathMap_partialAnimation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_showAllPaths": "Покажи всички пътища",
   "pathMap_hidePath": "Скрий пътя",
   "pathMap_showPath": "Покажи пътя",
@@ -2751,130 +2690,13 @@
   "pathMap_followPacket": "Проследи пакета",
   "pathMap_unfollowPacket": "Спри проследяването на пакета",
   "pathMap_gpsCount": "{confirmed}/{total} GPS",
-  "@settings_deleteRegionConfirm": {
+  "@pathMap_gpsCount": {
     "placeholders": {
-      "region": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_regionSetTo": {
-    "placeholders": {
-      "region": {
-        "type": "String",
-        "example": "de-mitte"
-      }
-    }
-  },
-  "@chat_imagePickFailed": {
-    "description": "Shown when picking or reading a photo to send fails"
-  },
-  "@repeater_pubKeyPrefixHelper": {
-    "placeholders": {
-      "tries": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_packetsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_range": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_longSendBody": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sentConfirmation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_sendFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sendingProgress": {
-    "placeholders": {
-      "sent": {
+      "confirmed": {
         "type": "int"
       },
       "total": {
         "type": "int"
-      }
-    }
-  },
-  "@receivedImage_senderPrefix": {
-    "placeholders": {
-      "prefix": {
-        "type": "String"
-      }
-    }
-  },
-  "@receivedImage_incoming": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_incomplete": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_awaiting": {
-    "placeholders": {
-      "bytes": {
-        "type": "int"
-      },
-      "packets": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_secondsValue": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_minutesSecondsValue": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      },
-      "seconds": {
-        "type": "String"
       }
     }
   },
@@ -2890,6 +2712,13 @@
   "settings_regionDeleted": "Регион отстранен",
   "settings_deleteRegion": "Удаляне на регион",
   "settings_deleteRegionConfirm": "Състрясна: отпиште \"{region}\" от списка региони?",
+  "@settings_deleteRegionConfirm": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "settings_infoFirmware": "Фърмуер",
   "repeater_pathHashModeOption0": "0 - 1 байт",
   "repeater_pathHashModeOption1": "1 - 2 байта",
@@ -2909,10 +2738,18 @@
   "appSettings_batteryFullReferenceClearTitle": "Изчистване на референцията за пълен заряд",
   "appSettings_batteryFullReferenceClearConfirm": "Да се изчисти ли референцията? Нова може да се вземе само веднага след пълно зареждане.",
   "channels_regionSetTo": "Регион: {region}",
+  "@channels_regionSetTo": {
+    "placeholders": {
+      "region": {
+        "type": "String",
+        "example": "de-mitte"
+      }
+    }
+  },
   "channels_regionNotSet": "Регион: ние",
   "channels_regionSelect_Title": "Выберете регион",
   "channels_clearRegion": "Чиста зона",
-  "chat_sendImageLora": "Изпращане на изображение чрез MeshCore",
+  "chat_sendImageLora": "Изпрати изображение с ниска резолюция по радиото",
   "chat_sendImageIpfs": "Изпращане на изображение или файл през IPFS",
   "chat_ipfsUploadFailed": "Качването в IPFS е неуспешно: {error}",
   "@chat_ipfsUploadFailed": {
@@ -2936,7 +2773,10 @@
   "@chat_ipfsLinkOverLimit": {
     "description": "Shown after an IPFS upload when the link plus the draft no longer fits the message size limit"
   },
-  "chat_imagePickFailed": "Не мог да откривам та изображин",
+  "chat_imagePickFailed": "Изображението не можа да се отвори",
+  "@chat_imagePickFailed": {
+    "description": "Shown when picking or reading a photo to send fails"
+  },
   "chat_receivedGif": "Получил GIF",
   "repeater_keySettings": "Изменяне на идентичности ключа",
   "repeater_keySettingsSubtitle": "Замени ключовият пар от публични/частни",
@@ -2948,69 +2788,171 @@
   "repeater_pubKeyHelper": "Та е публичната ключ, която се свързува с генериранта приватна ключ. Трябва да не настройте тоа напрямо.",
   "repeater_pubKeyPrefix": "Желата префикс",
   "repeater_pubKeyPrefixHelper": "Наискате публична ключ, който почева с този шестнадатницил. Ожидавани проби: {tries}.",
-  "imageMessages_enableTitle": "Абilitiraм изображените сообщения",
-  "imageMessages_enableSubtitle": "Изправате изображения чрез сетката. Треба е одноразовна загрузка модел на изображение.",
-  "imageMessages_modelSectionTitle": "Изображени модель",
-  "imageMessages_downloadModel": "Скачане",
-  "imageMessages_cancelDownload": "Отмена",
-  "imageMessages_removeModel": "Удалете модель",
+  "@repeater_pubKeyPrefixHelper": {
+    "placeholders": {
+      "tries": {
+        "type": "int"
+      }
+    }
+  },
+  "imageMessages_enableTitle": "Включване на съобщения с изображения",
+  "imageMessages_enableSubtitle": "Изпращайте изображения по мрежата. Изисква еднократно изтегляне на модела за изображения.",
+  "imageMessages_modelSectionTitle": "Модел за изображения",
+  "imageMessages_downloadModel": "Изтегли",
+  "imageMessages_cancelDownload": "Отказ",
+  "imageMessages_removeModel": "Изтрий модела",
   "imageMessages_modelReady": "Готов",
-  "imageMessages_modelNotPublished": "Еще не опубликовано — тази версия не може да скане.",
-  "imageMessages_downloadFailed": "Модел за изображение не може да бъде скачан.",
-  "imageMessages_autoProcessTitle": "Автоматически обрабатвате изображения",
-  "imageMessages_autoProcessSubtitle": "Катализиране на всята изображение сразу по пришествие. Използване на около 2 ГБ на втора пъти; откажете от реконструкцията чаке при натискане.",
-  "imageSend_title": "Изпрати изображение",
-  "imageSend_cropNote": "Масштабиран до 512 × 512 · соотношение сторон не съхранясе",
+  "imageMessages_modelNotPublished": "Още не е публикуван – тази версия не може да го изтегли.",
+  "imageMessages_downloadFailed": "Моделът за изображения не можа да се изтегли.",
+  "imageMessages_autoProcessTitle": "Автоматична обработка на изображения",
+  "imageMessages_autoProcessSubtitle": "Възстановява всяко изображение веднага щом пристигне. Всеки път използва около 2 GB памет за секунда; оставете изключено, за да възстановявате с докосване.",
+  "imageSend_title": "Изпращане на изображение",
+  "imageSend_cropNote": "Преоразмерено до 512 × 512 · пропорциите не се запазват",
   "imageSend_originalSize": "Оригинал",
   "imageSend_onAirSize": "В ефир",
   "imageSend_quality": "Качество",
-  "imageSend_qualityStandard": "Стандарт",
-  "imageSend_qualityHigh": "Высок",
+  "imageSend_qualityStandard": "Стандартно",
+  "imageSend_qualityHigh": "Високо",
   "imageSend_packetsLabel": "Пакети",
-  "imageSend_airtimeLabel": "Времето на изкъсване",
-  "imageSend_sizeLabel": "Баланса",
+  "imageSend_airtimeLabel": "Време в ефир",
+  "imageSend_sizeLabel": "Данни",
   "imageSend_packetsCount": "{count} {count, plural, =1{пакет} other{пакета}}",
-  "imageSend_range": "{min}–{max}",
-  "imageSend_unknownValue": "—",
-  "imageSend_radioUnknownTitle": "Настройки на радио неизвестни",
-  "imageSend_radioUnknownBody": "Усредете се с устройство, за да се отработа часът на изстъпане.",
-  "imageSend_longSendTitle": "Долга пресилка",
-  "imageSend_longSendBody": "Тази буде поддержива открит отряд на около {duration}.",
-  "imageSend_floodNote": "Flood маршрутизация: всеки повторител в обхват препредава всеки пакет, затова каналът остава зает по-дълго от посоченото тук време.",
-  "imageSend_parityTitle": "Возобновителен пакет",
-  "imageSend_paritySubtitle": "Едно дополително пакет. Групни извещания не принимаются, след това разбирателят едно пакетто, какщо е пропущен един пакет.",
-  "imageSend_send": "Отправляй",
-  "imageSend_cancel": "Отмена",
-  "imageSend_encodeFailed": "Тази изображение не може да бъде кодирано.",
-  "imageSend_codecDownloading": "Модел на изображение еще разгрузира.",
-  "imageSend_codecUnavailable": "Изглед отправа не е доступен на този устройство.",
-  "imageSend_codecDisabled": "Изображенията на извещенията е отключена в настройките.",
-  "imageSend_deviceUnsupported": "Та радиота не може да пресылава изображени пакети. Подключите устройство, който работи с компанионски прошивка 13 или новия.",
-  "imageSend_directMessagesUnsupported": "Изображенията се превозводя се как групова информация, следато да се отправят единствено на канал — не в лична вестка.",
-  "imageSend_tooLarge": "Таата изображение е кодирано в по-числа пакети, отгоре както формат на сетта разрешава.",
-  "imageSend_sentConfirmation": "Изображението е изпратено като {count} {count, plural, =1{пакет} other{пакета}}.",
-  "imageSend_sendFailed": "Изображение не може да бъде отправено: {error}",
-  "imageSend_sendingProgress": "Отправка наизображение — пакет {sent} от {total}",
-  "receivedImage_senderPrefix": "Узъдето {prefix}",
-  "receivedImage_incoming": "{received} от {total} пакета",
-  "receivedImage_queued": "Ожидането за декодиране",
-  "receivedImage_tapToDecode": "Натискнете за декодиране",
-  "receivedImage_decoding": "Повторно… за приблизително 1 секунда",
-  "receivedImage_incomplete": "Изображение неполно — {received} от {total} пакети отправили",
-  "receivedImage_corrupt": "Изображение не може да бъде воссоздано",
-  "receivedImage_decoderMissing": "Получена изображение — разгадка на изображение е вреjan",
-  "receivedImage_evicted": "Изображение не е хранитено",
-  "receivedImage_retry": "Повтори",
-  "receivedImage_decodeAgain": "Правилейте заново",
-  "receivedImage_openSettings": "Настройте",
-  "receivedImage_tapToProcess": "Натискнете за обработка",
-  "receivedImage_awaiting": "{bytes} байта · {packets} {packets, plural, =1{пакет} other{пакета}}",
-  "imageSend_secondsValue": "{seconds} секунди",
-  "imageSend_minutesSecondsValue": "{minutes} мин {seconds} сек",
-  "@chat_longMessageRetryNote": {
+  "@imageSend_packetsCount": {
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "imageSend_range": "{min}–{max}",
+  "@imageSend_range": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSend_unknownValue": "—",
+  "imageSend_radioUnknownTitle": "Неизвестни настройки на радиото",
+  "imageSend_radioUnknownBody": "Свържете се с устройство, за да се изчисли времето в ефир.",
+  "imageSend_longSendTitle": "Дълго предаване",
+  "imageSend_longSendBody": "Това ще заеме канала за около {duration}.",
+  "@imageSend_longSendBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSend_floodNote": "Flood маршрутизация: всеки повторител в обхват препредава всеки пакет, затова каналът остава зает по-дълго от посоченото тук време.",
+  "imageSend_parityTitle": "Добавяне на пакет за възстановяване",
+  "imageSend_paritySubtitle": "Един допълнителен пакет. Груповите съобщения не се потвърждават, затова така получателят може да възстанови изображението, ако се загуби един пакет.",
+  "imageSend_send": "Изпрати",
+  "imageSend_cancel": "Отказ",
+  "imageSend_encodeFailed": "Това изображение не може да бъде кодирано.",
+  "imageSend_codecDownloading": "Моделът за изображения още се изтегля.",
+  "imageSend_codecUnavailable": "Изпращането на изображения не е налично на това устройство.",
+  "imageSend_codecDisabled": "Съобщенията с изображения са изключени в настройките.",
+  "imageSend_deviceUnsupported": "Това радио не може да изпраща пакети с изображения. Свържете устройство с companion фърмуер 13 или по-нов.",
+  "imageSend_directMessagesUnsupported": "Изображенията се предават като групови данни, затова могат да се изпращат само в канал, а не в лично съобщение.",
+  "imageSend_tooLarge": "Това изображение се кодира в повече пакети, отколкото форматът на мрежата позволява.",
+  "imageSend_sentConfirmation": "Изображението е изпратено като {count} {count, plural, =1{пакет} other{пакета}}.",
+  "@imageSend_sentConfirmation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "imageSend_sendFailed": "Изображението не можа да бъде изпратено: {error}",
+  "@imageSend_sendFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSend_sendingProgress": "Изпращане на изображение – пакет {sent} от {total}",
+  "@imageSend_sendingProgress": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receivedImage_senderPrefix": "Възел {prefix}",
+  "@receivedImage_senderPrefix": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "receivedImage_incoming": "{received} от {total} пакета",
+  "@receivedImage_incoming": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receivedImage_queued": "Изчаква декодиране",
+  "receivedImage_tapToDecode": "Натиснете за декодиране",
+  "receivedImage_decoding": "Възстановяване… около 1 сек",
+  "receivedImage_incomplete": "Непълно изображение – пристигнаха {received} от {total} пакета",
+  "@receivedImage_incomplete": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receivedImage_corrupt": "Изображението не можа да бъде възстановено",
+  "receivedImage_decoderMissing": "Получено изображение – декодирането на изображения е изключено",
+  "receivedImage_evicted": "Изображението вече не се пази",
+  "receivedImage_retry": "Опитай отново",
+  "receivedImage_decodeAgain": "Декодирай отново",
+  "receivedImage_openSettings": "Настройка",
+  "receivedImage_tapToProcess": "Натискнете за обработка",
+  "receivedImage_awaiting": "{bytes} байта · {packets} {packets, plural, =1{пакет} other{пакета}}",
+  "@receivedImage_awaiting": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      },
+      "packets": {
+        "type": "int"
+      }
+    }
+  },
+  "imageSend_secondsValue": "{seconds} секунди",
+  "@imageSend_secondsValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSend_minutesSecondsValue": "{minutes} мин {seconds} сек",
+  "@imageSend_minutesSecondsValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
       }
     }
   },
@@ -3042,6 +2984,13 @@
   "repeater_cliHelpGetRadioFemTxGain": "Показва дали TX усилването на LoRa предния модул е включено.",
   "repeater_bridgeNote": "Налично само за прошивка с мост (RS232 или ESP-NOW).",
   "chat_longMessageRetryNote": "Над 158 байта: изпраща се най-много {count} пъти",
+  "@chat_longMessageRetryNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "messageStatus_failedChannel": "Вашето радио не успя да изпрати съобщението.",
   "messageStatus_resending": "Още не е чуто през достатъчно повторители. Изпратено повторно {resends} от {maxResends} пъти.",
   "@messageStatus_resending": {
@@ -3133,7 +3082,7 @@
   "appSettings_batteryOptimizationSubtitle": "Задайтете за MeshCore Open стойност „Не оптимизирай“ в настройките на батерията, за да продължават да пристигат съобщения във фона",
   "contacts_storageFull": "Паметта за контакти на възела е запълнена. Нови възли не могат да се добавят, докато контактите не бъдат премахнати.",
   "contacts_removeFromContacts": "Премахни от контактите",
-  "contacts_removeFromContactsConfirm": "{contactName} ще бъде преместен в „Открити контакти“. Историята на чата ще бъде изтрита.",
+  "contacts_removeFromContactsConfirm": "{contactName} ще бъде преместен в „Открити контакти“. Историята на чата и телеметрията ще бъдат изтрити.",
   "@contacts_removeFromContactsConfirm": {
     "placeholders": {
       "contactName": {
@@ -3198,7 +3147,6 @@
   "notification_replyUnavailable": "Този разговор вече не е налични в свързаното радио.",
   "notification_replySendFailed": "Възможно отговорът ви да не е изпратен. Проверете в MeshCore Open и опитайте отново.",
   "notification_replyAppNotRunning": "MeshCore Open не работи. Отворете го и изпратете отговора си повторно.",
-  "snrIndicator_nearByRepeatersDescription": "Повторители, чути от вашето радио пряко, първо най-скорошните.",
   "snrIndicator_unknownRepeater": "Неизвестен повторител",
   "snrIndicator_unknownRepeaterHint": "Този повторител още не е във вашите контакти. Името, местоположението и опциите му се появяват, когато радиото ви получи неговия advert.",
   "radioStats_sectionSignal": "Сигнал",
@@ -3719,7 +3667,6 @@
   "manualTrace_errorMixedWidths": "Всички хешове трябва да са с еднаква дължина",
   "manualTrace_errorUnsupportedWidth": "Хешовете трябва да са 1, 2 или 3 байта (2, 4 или 6 шестнадесетични знаци)",
   "manualTrace_errorTooManyHops": "Пътят е твърде дълъг (максимум {max} байта)",
-  "manualTrace_errorTraceTooLong": "Твърде много хопове за трасиране в една заявка. Премахнете няколко хопа или изберете „Както е въведено“.",
   "@manualTrace_errorTooManyHops": {
     "placeholders": {
       "max": {
@@ -3727,6 +3674,7 @@
       }
     }
   },
+  "manualTrace_errorTraceTooLong": "Твърде много хопове за трасиране в една заявка. Премахнете няколко хопа или изберете „Както е въведено“.",
   "chatSearch_jumpFailed": "Съобщението не беше намерено в чата",
   "chat_clearSelection": "Изчисти избора",
   "chat_deleteSelectedConfirm": "{count, plural, one{Да се изтрие ли 1 съобщение от това устройство?} other{Да се изтрият ли {count} съобщения от това устройство?}}",
@@ -4423,5 +4371,347 @@
   "channels_gameNoticesDefault": "По настройката на приложението",
   "chess_moveConfirmTitle": "Да изиграете ли този ход?",
   "chess_moveConfirmBody": "Сигурни ли сте, че искате да изиграете {move}?",
-  "chess_moveConfirmPlay": "Изиграй хода"
+  "chess_moveConfirmPlay": "Изиграй хода",
+  "telemetryProfile_title": "Етикети за телеметрия",
+  "telemetryProfile_activeLabel": "Етикети: {name}",
+  "telemetryProfile_firmware": "Фърмуер: {version}",
+  "telemetryProfile_firmwareUnknown": "Фърмуерът още не е прочетен. Чете се след вход като администратор.",
+  "telemetryProfile_automatic": "Автоматично",
+  "telemetryProfile_automaticMatched": "Отговаря на този фърмуер: {name}",
+  "telemetryProfile_automaticNoMatch": "Няма профил за този фърмуер",
+  "telemetryProfile_none": "Без",
+  "telemetryProfile_noneSubtitle": "Обикновени етикети на каналите",
+  "telemetryProfile_empty": "Още няма профили с етикети: Отворете файл или поставете JSON",
+  "telemetryProfile_importFile": "Отвори файл",
+  "telemetryProfile_importFailed": "Неуспешно импортиране: {error}",
+  "telemetryProfile_exportFile": "Запази файл",
+  "telemetryProfile_saved": "Запазен {file}",
+  "telemetryProfile_saveFailed": "Неуспешно запазване: {error}",
+  "telemetryProfile_import": "Постави JSON",
+  "telemetryProfile_importHint": "Поставете профил с етикети за телеметрия (JSON)",
+  "telemetryProfile_imported": "Импортиран {name}",
+  "telemetryProfile_export": "Копирай JSON",
+  "telemetryProfile_exported": "{name} е копиран като JSON",
+  "telemetryProfile_importedTag": "Импортиран",
+  "telemetryProfile_remove": "Премахни импортирания профил",
+  "telemetry_powerReportedDiffers": "{power} (сензорът изпрати {reported} W)",
+  "messageFilter_futureTimestamps": "Час на съобщение в бъдещето",
+  "messageFilter_futureTimestampsSubtitle": "Изпратени с час над 5 минути напред. Скрива и хора с грешен часовник на радиото.",
+  "messageFilter_reasonFutureTimestamp": "Филтрирано: изпратено с час в бъдещето",
+  "repeater_regionsChildOf": "Подрегион на {parent}",
+  "repeater_regionsHasChildren": "има подрегиони. Първо премахнете тях",
+  "repeater_regionsParent": "Родителски регион",
+  "repeater_regionsParentHelper": "По избор. Поставя новия регион под съществуващ",
+  "repeaterInfo_basedOn": "Базиран на MeshCore {version}",
+  "repeaterInfo_buildId": "Компилация {id}",
+  "companionCli_title": "CLI на радиото",
+  "companionCli_noReply": "Не е получен отговор.",
+  "companionCli_requiresFirmware": "Изисква фърмуер v1.18+ (ver code 14+)",
+  "settings_companionCliSubtitle": "Изпълнявайте команди на това радио",
+  "settings_contactsAndPrivacy": "Контакти и поверителност",
+  "appSettings_chatTextSize": "Размер на текста в чата: {percent}%",
+  "appSettings_chatTextSizeSubtitle": "Можете и да щипнете с два пръста в чата",
+  "appSettings_chatTextSizeSample": "Така ще изглеждат вашите съобщения.",
+  "appSettings_chatTextSizeReset": "Върни размера по подразбиране",
+  "chat_messagePrivately": "Лично съобщение",
+  "chat_senderNotHeard": "Още няма обява от {name}, затова не можете да пишете лично.",
+  "chat_addSenderTitle": "Добавяне в контактите?",
+  "chat_addSenderToMessage": "{name} не е в контактите ви. Да го добавите ли, за да изпратите лично съобщение?",
+  "chat_pickSenderTitle": "Кой {name}?",
+  "chat_pickSenderSubtitle": "Повече от един възел използва това име",
+  "chat_contactsFullTitle": "Контактите са пълни ({count}/{max})",
+  "chat_contactsFullSubtitle": "Изберете контакт, който да замените с {name}",
+  "chat_contactsFullNoRoom": "Контактите са пълни и всички са любими. Първо премахнете един.",
+  "chat_leastRecentlyActive": "най-отдавна неактивен",
+  "chat_replaceContactTitle": "Замяна на контакт?",
+  "chat_replaceContactMessage": "Да се премахне ли {oldName} от контактите на радиото и да се добави {newName}? Историята на чата с {oldName} се запазва.",
+  "chat_replaceContactConfirm": "Замени",
+  "shareChannel_title": "Споделяне на канала",
+  "shareChannel_scanHint": "Сканирайте кода, за да се присъедините към канала",
+  "shareChannel_warning": "Всеки с този код може да чете и пише в канала. Споделяйте го само с хора, на които имате доверие.",
+  "shareChannel_copyLink": "Копирай връзката",
+  "shareChannel_linkCopied": "Връзката към канала е копирана",
+  "shareChannel_shareFailed": "Каналът не можа да бъде споделен",
+  "channelSender_options": "Опции за {name}",
+  "scanner_noRadiosTitle": "Няма намерени радиа",
+  "scanner_checkRadioOn": "Радиото включено ли е и наблизо ли е?",
+  "scanner_checkNotInUse": "Свързано ли е вече с друг телефон или приложение? Първо го прекъснете там.",
+  "scanner_checkBluetoothAllowed": "Включен ли е Bluetooth и разрешено ли е на приложението да го ползва?",
+  "scanner_scanFailedTitle": "Сканирането не успя",
+  "scanner_scanFailedMessage": "Изключете и включете Bluetooth, после натиснете Сканирай.",
+  "scanner_locationOffMessage": "Тази версия на Android изисква Местоположение, за да открива Bluetooth устройства. Включете Местоположение и натиснете Сканирай.",
+  "scanner_notAllowedTitle": "Приложението няма разрешение за Bluetooth",
+  "scanner_notAllowedMessage": "Отворете настройките на устройството, разрешете Bluetooth за това приложение и натиснете Сканирай отново.",
+  "scanner_notAllowedAndroidMessage": "Отворете настройките на Android, после Приложения, това приложение и Разрешения. Разрешете Устройства в близост (при Android 11 или по-стар разрешете Местоположение) и натиснете Сканирай отново.",
+  "login_passwordRejected": "Паролата не беше приета. Проверете я и опитайте отново.",
+  "login_noAnswer": "Няма отговор. Може да е изключен или извън обхват, или паролата да е грешна: при грешна парола често няма отговор. Проверете паролата или сменете маршрута тук и опитайте отново.",
+  "login_notSent": "Входът не можа да бъде изпратен. Проверете дали радиото още е свързано и опитайте отново.",
+  "login_usingSavedPassword": "Вход със запазената парола…",
+  "snrIndicator_about": "Тази икона показва колко добре радиото ви чува близките повторители. Повече чертички означават по-силен сигнал.",
+  "snrIndicator_noneHeard": "Радиото ви още не е чуло директно повторител. Когато чуе, сигналът се показва тук и можете да го натиснете, за да видите списъка.",
+  "contacts_showOnMap": "Покажи на картата",
+  "contacts_myCode": "Моят код",
+  "nav_chats": "Чатове",
+  "chats_search": "Търсене в чатове и съобщения",
+  "chats_filterPeople": "Хора",
+  "chats_noUnread": "Няма непрочетени",
+  "chats_noPeople": "Още няма съобщения с хора",
+  "chats_noPeopleHint": "Изберете контакт, на когото да пишете. Разговорите ви ще се появят тук.",
+  "chats_empty": "Още няма чатове",
+  "chats_emptyHint": "Натиснете +, за да пишете на някого или да добавите канал. Разговорите ви се появяват тук.",
+  "chats_new": "Нов чат или канал",
+  "chats_messageContact": "Пиши на контакт",
+  "chats_noContactsHint": "Първо добавете контакт, после можете да му пишете.",
+  "chats_manageChannels": "Управление на каналите",
+  "chats_pin": "Закачи най-горе",
+  "chats_unpin": "Откачи",
+  "chats_pinned": "Закачени",
+  "chats_markAllReadConfirm": "Да се отбележат ли всички чатове и канали като прочетени? Това не може да се отмени.",
+  "chats_previewFrom": "{name}: {message}",
+  "chats_messages": "Съобщения",
+  "chats_nothingFound": "Нищо не е намерено",
+  "chats_showAll": "Покажи всички ({count})",
+  "chats_moreMatches": "Показани са най-новите съобщения: {count}. Напишете още, за да стесните търсенето.",
+  "radioStats_dotHint": "Точката в горната лента мига, докато радиото изпраща или приема.",
+  "pathTrace_notAvailableHint": "Възел по маршрута може да е извън обхват или изключен.",
+  "settingsSearch_hint": "Търсене в настройките",
+  "settingsSearch_noResults": "Няма намерени настройки",
+  "settingsSearch_wordsNodeName": "моето име, потребителско име, прякор, преименуване, псевдоним",
+  "settingsSearch_wordsRadio": "LoRa, честота, обхват, предварителни настройки, честотна лента",
+  "settingsSearch_wordsTxPower": "мощност на предаване, сила на сигнала, обхват, предавател",
+  "settingsSearch_wordsLocation": "позиция, GPS, координати, къде съм, локация",
+  "settingsSearch_wordsShareLocation": "споделяне на локация, скриване на локация, позиция, проследяване, къде съм",
+  "settingsSearch_wordsTelemetry": "сензори, температура, батерия, измервания, данни от сензори",
+  "settingsSearch_wordsAutoAdd": "добавяне на хора, нови приятели, запазване на контакти, автоматично приемане, нови хора",
+  "settingsSearch_wordsTheme": "тъмен режим, нощен режим, светъл режим, външен вид, изглед",
+  "settingsSearch_wordsColorTheme": "цветове, цвят, стил, фон, оцветяване",
+  "settingsSearch_wordsTextSize": "шрифт, по-голям текст, едри букви, увеличаване, мащаб",
+  "settingsSearch_wordsLanguage": "смяна на езика, английски, български, превключване на език",
+  "settingsSearch_wordsNotifications": "известия, нотификации, звуци, звук, без звук, заглушаване",
+  "settingsSearch_wordsImages": "снимки, снимка, картинки, фотоапарат, камера",
+  "settingsSearch_wordsBattery": "процент на батерията, грешно ниво на батерията, заряд, зареждане, акумулатор",
+  "settingsSearch_wordsUnits": "километри, мили, разстояние, метри, футове",
+  "settingsSearch_wordsOfflineMap": "изтегляне на карта, сваляне на карта, запазване на карта, без интернет",
+  "settingsSearch_wordsMapType": "сателит, сателитна карта, стил на картата, вид карта, топографска, релеф",
+  "settingsSearch_wordsFilter": "спам, блокиране, скриване на съобщения, нежелани, боклук, забранени думи",
+  "settingsSearch_wordsTranslation": "преведи, преводач, чужд език, превеждане на чат",
+  "settingsSearch_wordsBackup": "архив, запазване на данните, прехвърляне, нов телефон, импорт, експорт",
+  "settingsSearch_wordsReboot": "ресет, рестарт, замръзнало, не реагира, забило",
+  "settingsSearch_wordsDelete": "премахване, изчистване, нулиране, триене",
+  "settingsSearch_wordsClock": "часовник, грешен час, дата, сверяване, час",
+  "settingsSearch_wordsLogs": "доклад за проблем, отстраняване на проблеми, диагностика, грешки, бъг",
+  "settingsSearch_wordsAbout": "версия на приложението, лицензи, помощ, информация",
+  "radioStats_noRepeaters": "Няма през последните 30 минути",
+  "radioStats_packetCount": "{count, plural, =1{1 пакет} other{{count} пакета}}",
+  "repeatersHeard_title": "Чути повторители",
+  "repeatersHeard_info": "Повторители, чути от радиото ви през последните 30 минути (обяви, Flood пакети и отговори на сканиране)",
+  "repeatersHeard_listTitle": "Повторители ({count})",
+  "repeatersHeard_sortButton": "Сортиране: {order}",
+  "repeatersHeard_countOfTotal": "{count} от {total}",
+  "repeatersHeard_countOfTotalLabel": "{total, plural, =1{{count} от 1 пакет} other{{count} от {total} пакета}}",
+  "repeatersHeard_twoNames": "{first} или {second}",
+  "repeatersHeard_moreNames": "{count, plural, other{{first} или още {count}}}",
+  "repeatersHeard_chooserTitle": "Кой от тях?",
+  "repeatersHeard_chooserInfo": "Тези контакти имат общ ID {id}, затова приложението не знае кой от тях е чуло радиото ви",
+  "repeatersHeard_identifyTitle": "Идентифициране на повторители",
+  "repeatersHeard_identifyDescription": "Моли повторителите в обхват да се идентифицират, за да се покажат и тихите и да се разпознаят общите ID",
+  "repeatersHeard_identifySend": "Изпрати заявка",
+  "repeatersHeard_identifySent": "Заявката е изпратена. Отговорите може да пристигнат след няколко секунди.",
+  "repeatersHeard_sortPackets": "Пакети",
+  "repeatersHeard_sortLastHeard": "Последно чут",
+  "repeatersHeard_shareBelow": "<{percent}",
+  "packetsHeard_title": "Чути пакети",
+  "packetsHeard_description": "Най-новите първо. Приложението пази последните {count}",
+  "packetsHeard_empty": "Тук се показват пакетите, които радиото ви чува",
+  "packetsHeard_noMatches": "Няма пакети, отговарящи на филтъра",
+  "packetsHeard_newPackets": "{count, plural, =1{1 нов} other{{count} нови}}",
+  "packetsHeard_showNewPackets": "{count, plural, =1{Покажи 1 нов пакет} other{Покажи {count} нови пакета}}",
+  "packetsHeard_packets": "Пакети",
+  "packetsHeard_listTitle": "Пакети ({count})",
+  "packetsHeard_listTitleFiltered": "Пакети ({shown} от {total})",
+  "packetsHeard_inMinutes": "за {minutes} мин",
+  "packetsHeard_inDuration": "за {duration}",
+  "packetsHeard_duplicates": "Дубликати",
+  "packetsHeard_duplicateShare": "{percent}% от {total}",
+  "packetsHeard_duplicatesHint": "Покажи само пакети, чути повече от веднъж",
+  "packetsHeard_averageHops": "Ср. скокове",
+  "packetsHeard_maxHops": "макс. {count}",
+  "packetsHeard_perMinute": "На минута",
+  "packetsHeard_average": "ср.",
+  "packetsHeard_types": "Типове",
+  "packetsHeard_tapToFilter": "Докоснете за филтър",
+  "packetsHeard_typeCode": "{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}",
+  "packetsHeard_typeCodeOther": "T{number}",
+  "packetsHeard_clearFilter": "Изчисти филтъра",
+  "packetsHeard_typeAdvert": "Обява",
+  "packetsHeard_typeChannelMessage": "Съобщение в канал",
+  "packetsHeard_typeChannelData": "Данни в канал",
+  "packetsHeard_typeDirectMessage": "Лично съобщение",
+  "packetsHeard_typeAck": "ACK",
+  "packetsHeard_typePath": "Път",
+  "packetsHeard_typeTrace": "Трасиране",
+  "packetsHeard_typeRequest": "Заявка",
+  "packetsHeard_typeResponse": "Отговор",
+  "packetsHeard_typeAnonRequest": "Анонимна заявка",
+  "packetsHeard_typeControl": "Управление",
+  "packetsHeard_typeMultipart": "Многочастен",
+  "packetsHeard_typeRaw": "Сурови данни",
+  "packetsHeard_typeOther": "Тип {number}",
+  "packetsHeard_typeUnreadable": "Нечетим",
+  "packetsHeard_db": "{value}dB",
+  "packetsHeard_dbm": "{value}dBm",
+  "packetsHeard_byteCount": "{count}B",
+  "packetsHeard_ms": "{ms}мс",
+  "packetsHeard_seconds": "{seconds}с",
+  "packetsHeard_snrLabel": "SNR {value} dB",
+  "packetsHeard_rssiLabel": "RSSI {value} dBm",
+  "packetsHeard_copyMark": "{number}/{total}",
+  "packetsHeard_heardOf": "Чут {number} от {total}",
+  "packetsHeard_duplicateNumber": "Дубликат {number}",
+  "packetsHeard_copyNumber": "#{number}",
+  "packetsHeard_after": "+{time}",
+  "packetsHeard_via": "през",
+  "packetsHeard_moreHops": "още {count}",
+  "packetsHeard_markYours": "Ваш",
+  "packetsHeard_markYourScan": "Ваше сканиране",
+  "packetsHeard_markNew": "Нов",
+  "packetsHeard_markBadSignature": "Грешен подпис",
+  "packetsHeard_otherChannel": "Друг канал",
+  "packetsHeard_channelHash": "Канал {hash}",
+  "packetsHeard_encrypted": "шифрован",
+  "packetsHeard_picturePart": "Изображение от {sender} · част {part} от {total}",
+  "packetsHeard_pictureRepairPart": "Изображение от {sender} · част за възстановяване",
+  "packetsHeard_picture": "Изображение",
+  "packetsHeard_dataType": "Тип данни {type}",
+  "packetsHeard_confirmsYours": "Потвърждава ваше съобщение",
+  "packetsHeard_moreParts": "Още {count} {count, plural, =1{част} other{части}}",
+  "packetsHeard_traceProgress": "{done} от {total} {total, plural, =1{скок} other{скока}}",
+  "packetsHeard_traceDone": "завършено",
+  "packetsHeard_discoverRequest": "Заявка за откриване",
+  "packetsHeard_discoverAnswer": "Отговор за откриване",
+  "packetsHeard_tag": "таг {tag}",
+  "packetsHeard_heardYouAt": "чу ви с {snr}",
+  "packetsHeard_time": "Време",
+  "packetsHeard_path": "Път",
+  "packetsHeard_pathZeroHop": "Чут директно от подателя",
+  "packetsHeard_route": "Маршрут",
+  "packetsHeard_hopsToGo": "Още {count} {count, plural, =1{скок} other{скока}}",
+  "packetsHeard_regionNamed": "регион {name}",
+  "packetsHeard_regionUnknown": "Неизвестен регион",
+  "packetsHeard_regionNowhere": "Не се препраща",
+  "packetsHeard_allRegions": "всички региони",
+  "packetsHeard_signal": "Сигнал",
+  "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_firstHeard": "Първо чут",
+  "packetsHeard_sentAt": "Изпратено в",
+  "packetsHeard_compression": "Компресия",
+  "packetsHeard_smaz": "SMAZ",
+  "packetsHeard_hash": "Хеш",
+  "packetsHeard_key": "Ключ",
+  "packetsHeard_name": "Име",
+  "packetsHeard_location": "Местоположение",
+  "packetsHeard_locationNotShared": "Не е споделено",
+  "packetsHeard_signedAt": "Подписано в",
+  "packetsHeard_snrPerHop": "SNR по скокове",
+  "packetsHeard_bytes": "Байтове",
+  "packetsHeard_sizeBytes": "{count} {count, plural, =1{байт} other{байта}}",
+  "packetsHeard_airtimeMs": "около {ms} мс в ефир",
+  "packetsHeard_airtimeSeconds": "около {seconds} с в ефир",
+  "packetsHeard_field": "{field, select, header{Заглавка} transportCodes{Транспортни кодове} pathLength{Дължина на пътя} path{Път} snrs{SNR} destination{Получател} source{Подател} senderKey{Ключ на подателя} mac{MAC} encrypted{Шифровано} channelHash{Хеш на канала} publicKey{Публичен ключ} timestamp{Времеви печат} signature{Подпис} flags{Флагове} location{Местоположение} features{Функции} name{Име} ackCode{ACK код} multipart{Части} tag{Таг} authCode{Код за удостоверяване} traceFlags{Флагове} traceRoute{Маршрут} controlType{Подтип} typeFilter{Филтър по тип} since{От} snr{SNR} key{Ключ} other{Данни}}",
+  "packetsHeard_routeType": "{route, select, transportFlood{Транспортен Flood} flood{Flood} direct{Директен} other{Транспортен директен}}",
+  "packetsHeard_headerValue": "{route} · {type} · v{version}",
+  "packetsHeard_pathLengthValue": "{count} x {width} {width, plural, =1{байт} other{байта}}",
+  "packetsHeard_idBytes": "{width}-байтови ID",
+  "packetsHeard_decrypted": "дешифрирано",
+  "packetsHeard_signatureValid": "Съвпада с ключа",
+  "packetsHeard_sinceAny": "По всяко време",
+  "packetsHeard_copyAll": "Копирай всичко",
+  "packetsHeard_copyValue": "Копирай {name}",
+  "packetsHeard_valueCopied": "Копирано: {name}",
+  "packetsHeard_bytesCopied": "Байтовете на пакета са копирани",
+  "packetsHeard_openContact": "Отвори контакта",
+  "packetsHeard_viewPath": "Покажи пътя",
+  "radioStats_sectionRepeaters": "Видени повторители",
+  "radioStats_settingsSummary": "Сигнал, пакети, повторители и ефирно време",
+  "radioStats_noReply": "Още няма отговор от радиото. Статистиката изисква companion фърмуер v1.11 или по-нов",
+  "radioStats_signalDescription": "Ниво на шума и пакетите, чути от радиото ви, {span}",
+  "radioStats_signalChart": "Ниво на шума и RSSI на пакетите, {span}",
+  "radioStats_noiseRange": "Ниво на шума от {min} до {max} dBm",
+  "radioStats_rssiRange": "RSSI на пакетите от {min} до {max} dBm",
+  "radioStats_legendNoise": "Ниво на шума",
+  "radioStats_legendPackets": "RSSI на пакетите",
+  "radioStats_axisMinutes": "{minutes}мин",
+  "radioStats_axisSeconds": "{seconds}с",
+  "radioStats_axisNow": "сега",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "пакети в минута",
+  "radioStats_axisSecondsPerMinute": "секунди в ефир в минута",
+  "radioStats_sectionPackets": "Последни пакети",
+  "radioStats_packetsDescription": "Пакети, чути от радиото ви, {span}",
+  "radioStats_lastPacket": "Последен пакет",
+  "radioStats_secondsAgo": "преди {seconds}с",
+  "radioStats_heard": "Чути",
+  "radioStats_perMinutes": "/ {minutes} мин",
+  "radioStats_packetsChart": "Чути пакети всяка минута, {span}",
+  "radioStats_mostInMinute": "Най-много за минута: {count}",
+  "radioStats_noRepeatersIn": "Няма през последните {minutes} мин",
+  "radioStats_repeatersDescription": "Повторители, чути от радиото ви, {span}",
+  "radioStats_moreRepeaters": "+{count} още",
+  "radioStats_timeOnAir": "Време в ефир",
+  "radioStats_averageOver": "средно за {minutes} мин",
+  "radioStats_averageSinceStart": "средно, от старта",
+  "radioStats_airtimeDescription": "Време, в което радиото ви предава и приема, {span}",
+  "radioStats_sectionSinceStart": "Ефирно време от старта",
+  "radioStats_sinceStartDescription": "Общо от старта на радиото ви преди {duration}",
+  "radioStats_lastMinutes": "последните {minutes} мин",
+  "radioStats_lastSeconds": "последните {seconds} с",
+  "radioStats_accuracyNote": "Данните са най-подробни, докато този прозорец е отворен (четене на всяка 1с вместо на 30с във фонов режим)",
+  "radioStats_airtimeChart": "Секунди в ефир всяка минута, {span}",
+  "radioStats_airtimeTotals": "Предаване {tx} с, приемане {rx} с",
+  "packetsHeard_noiseFloor": "ниво на шума {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 пакет} other{{packets} пакета}}",
+  "telemetry_repeatedLabel": "{label} {number}",
+  "telemetry_requests": "Заявки",
+  "telemetry_intervalValue": "{seconds}с",
+  "telemetry_shorterInterval": "По-кратък интервал",
+  "telemetry_longerInterval": "По-дълъг интервал",
+  "telemetry_fewerRequests": "По-малко заявки",
+  "telemetry_moreRequests": "Повече заявки",
+  "telemetry_valueRange": "Въведете число от {min} до {max}",
+  "telemetry_start": "Старт",
+  "telemetry_stop": "Спрете",
+  "telemetry_autoProgress": "Заявка {current} от {total}",
+  "telemetry_autoNext": "Следваща след {seconds}с",
+  "telemetry_autoWaiting": "Изчакване…",
+  "telemetry_autoNoReply": "Няма отговор на последната заявка",
+  "telemetry_autoSummary": "На всеки {seconds}с, {count, plural, =1{1 заявка} other{{count} заявки}}",
+  "telemetry_updated": "Обновено {time}",
+  "telemetry_history": "История",
+  "telemetry_historySubtitle": "{count, plural, =1{1 отговор от {time}} other{{count} отговора от {time}}}",
+  "telemetry_chartsNeedTwo": "Графиките започват от втория отговор",
+  "telemetry_moreRepliesHint": "Графиките започват от втория отговор. Стартирайте автоматичното обновяване или обновете, за да съберете още.",
+  "telemetry_noReplyTitle": "Няма отговор",
+  "telemetry_rememberReplies": "Запомняне на отговорите",
+  "telemetry_rememberDescription": "Последните {count} отговора, с GPS",
+  "telemetry_nothingSaved": "Все още няма нищо запазено",
+  "telemetry_savedSince": "Запазени: {count}, от {date}",
+  "telemetry_clearSaved": "Изчисти запазените отговори",
+  "telemetry_clearSavedTitle": "Да се изчистят ли запазените отговори?",
+  "telemetry_clearSavedBody": "{count, plural, =1{Това изтрива 1 запазен отговор от този възел.} other{Това изтрива {count} запазени отговора от този възел.}}",
+  "telemetry_stopRememberingTitle": "Да се спре ли запомнянето на отговорите?",
+  "telemetry_stopRememberingBody": "{count, plural, =1{Изключването изтрива 1 запазен отговор от този възел.} other{Изключването изтрива {count} запазени отговора от този възел.}}",
+  "telemetry_turnOff": "Изключи",
+  "telemetry_rangeVisit": "Тази сесия",
+  "telemetry_rangeDays": "{count, plural, one{{count} ден} other{{count} дни}}",
+  "telemetry_rangeAll": "Всички",
+  "telemetry_table": "Таблица",
+  "telemetry_charts": "Графики",
+  "telemetry_joinDots": "Свързване на точките",
+  "telemetry_min": "Мин. {value}",
+  "telemetry_avg": "Ср. {value}",
+  "telemetry_max": "Макс. {value}",
+  "telemetry_visitsNote": "Пунктирана линия отбелязва нова сесия.",
+  "telemetry_positions": "{count, plural, =1{1 позиция} other{{count} позиции}}",
+  "telemetry_chartDescription": "{label}: {count} отговора, от {min} до {max}, последно {latest}",
+  "backupRestore_telemetryHistory": "История на телеметрията"
 }

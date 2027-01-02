@@ -289,18 +289,6 @@ abstract class AppLocalizations {
   /// **'Remove'**
   String get common_remove;
 
-  /// No description provided for @common_enable.
-  ///
-  /// In en, this message translates to:
-  /// **'Enable'**
-  String get common_enable;
-
-  /// No description provided for @common_disable.
-  ///
-  /// In en, this message translates to:
-  /// **'Disable'**
-  String get common_disable;
-
   /// No description provided for @common_undo.
   ///
   /// In en, this message translates to:
@@ -1651,6 +1639,24 @@ abstract class AppLocalizations {
   /// **'Paths deleted'**
   String get settings_allPathsDeleted;
 
+  /// No description provided for @settings_deleteAllTelemetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete All Telemetry History'**
+  String get settings_deleteAllTelemetry;
+
+  /// No description provided for @settings_deleteAllTelemetrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the telemetry replies saved for every node'**
+  String get settings_deleteAllTelemetrySubtitle;
+
+  /// No description provided for @settings_allTelemetryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Telemetry history deleted'**
+  String get settings_allTelemetryDeleted;
+
   /// No description provided for @settings_deleteAllContacts.
   ///
   /// In en, this message translates to:
@@ -1666,7 +1672,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_deleteAllContactsConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Every contact will be removed from the radio, its chat history will be deleted, and this can\'t be undone.'**
+  /// **'Every contact will be removed from the radio, its chat history and telemetry will be deleted, and this can\'t be undone.'**
   String get settings_deleteAllContactsConfirm;
 
   /// No description provided for @settings_deleteAllContactsProgress.
@@ -3460,7 +3466,7 @@ abstract class AppLocalizations {
   /// No description provided for @contacts_removeFromContactsConfirm.
   ///
   /// In en, this message translates to:
-  /// **'{contactName} will move to Discovered contacts. Chat history will be deleted.'**
+  /// **'{contactName} will move to Discovered contacts. Chat history and telemetry will be deleted.'**
   String contacts_removeFromContactsConfirm(String contactName);
 
   /// No description provided for @contacts_keepChatHistory.
@@ -8447,12 +8453,6 @@ abstract class AppLocalizations {
   /// **'Telemetry request timed out.'**
   String get telemetry_requestTimeout;
 
-  /// No description provided for @telemetry_errorLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Error loading telemetry: {error}'**
-  String telemetry_errorLoading(String error);
-
   /// No description provided for @telemetry_noData.
   ///
   /// In en, this message translates to:
@@ -8867,12 +8867,6 @@ abstract class AppLocalizations {
   /// **'{value}'**
   String telemetry_analogValue(String value);
 
-  /// No description provided for @telemetry_autoFetchQuantity.
-  ///
-  /// In en, this message translates to:
-  /// **'Requests quantity'**
-  String get telemetry_autoFetchQuantity;
-
   /// No description provided for @telemetry_error.
   ///
   /// In en, this message translates to:
@@ -9028,6 +9022,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hop details are not provided for this packet.'**
   String get channelPath_noHopDetails;
+
+  /// No description provided for @channelPath_tooLongForRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'This message was too long for the radio to report its route.'**
+  String get channelPath_tooLongForRoute;
 
   /// No description provided for @channelPath_loadingOnlineMap.
   ///
@@ -10313,23 +10313,11 @@ abstract class AppLocalizations {
   /// **'meshcore-open GPX map data export'**
   String get settings_gpxExportShareSubject;
 
-  /// No description provided for @snrIndicator_nearByRepeaters.
-  ///
-  /// In en, this message translates to:
-  /// **'Nearby Repeaters'**
-  String get snrIndicator_nearByRepeaters;
-
   /// No description provided for @snrIndicator_lastSeen.
   ///
   /// In en, this message translates to:
   /// **'Last seen'**
   String get snrIndicator_lastSeen;
-
-  /// No description provided for @snrIndicator_nearByRepeatersDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Repeaters your radio heard directly, most recently heard first.'**
-  String get snrIndicator_nearByRepeatersDescription;
 
   /// No description provided for @snrIndicator_unknownRepeater.
   ///
@@ -10610,7 +10598,7 @@ abstract class AppLocalizations {
   /// No description provided for @radioStats_screenTitle.
   ///
   /// In en, this message translates to:
-  /// **'Radio stats'**
+  /// **'Radio Stats'**
   String get radioStats_screenTitle;
 
   /// No description provided for @radioStats_sectionSignal.
@@ -10625,59 +10613,17 @@ abstract class AppLocalizations {
   /// **'Airtime'**
   String get radioStats_sectionAirtime;
 
-  /// No description provided for @radioStats_notConnected.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect to a device to view radio statistics.'**
-  String get radioStats_notConnected;
-
   /// No description provided for @radioStats_firmwareTooOld.
   ///
   /// In en, this message translates to:
-  /// **'Radio statistics require companion firmware v8 or newer.'**
+  /// **'Radio Stats needs companion firmware v1.11 or newer'**
   String get radioStats_firmwareTooOld;
 
   /// No description provided for @radioStats_waiting.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for data…'**
+  /// **'Waiting for data'**
   String get radioStats_waiting;
-
-  /// No description provided for @radioStats_noiseFloor.
-  ///
-  /// In en, this message translates to:
-  /// **'Noise floor: {noiseDbm} dBm'**
-  String radioStats_noiseFloor(int noiseDbm);
-
-  /// No description provided for @radioStats_lastRssi.
-  ///
-  /// In en, this message translates to:
-  /// **'Last RSSI: {rssiDbm} dBm'**
-  String radioStats_lastRssi(int rssiDbm);
-
-  /// No description provided for @radioStats_lastSnr.
-  ///
-  /// In en, this message translates to:
-  /// **'Last SNR: {snr} dB'**
-  String radioStats_lastSnr(String snr);
-
-  /// No description provided for @radioStats_txAir.
-  ///
-  /// In en, this message translates to:
-  /// **'TX airtime (total): {seconds} s'**
-  String radioStats_txAir(int seconds);
-
-  /// No description provided for @radioStats_rxAir.
-  ///
-  /// In en, this message translates to:
-  /// **'RX airtime (total): {seconds} s'**
-  String radioStats_rxAir(int seconds);
-
-  /// No description provided for @radioStats_chartCaption.
-  ///
-  /// In en, this message translates to:
-  /// **'Noise floor (dBm) over recent samples.'**
-  String get radioStats_chartCaption;
 
   /// No description provided for @radioStats_stripNoise.
   ///
@@ -10696,12 +10642,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Radio Stats'**
   String get radioStats_settingsTile;
-
-  /// No description provided for @radioStats_settingsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Noise floor, RSSI, SNR, and airtime'**
-  String get radioStats_settingsSubtitle;
 
   /// No description provided for @translation_title.
   ///
@@ -16555,6 +16495,1848 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run commands on this companion radio'**
   String get settings_companionCliSubtitle;
+
+  /// Settings screen: header above the Contact Settings and Privacy Settings rows
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts & Privacy'**
+  String get settings_contactsAndPrivacy;
+
+  /// App Settings: title of the chat text size slider
+  ///
+  /// In en, this message translates to:
+  /// **'Chat text size: {percent}%'**
+  String appSettings_chatTextSize(int percent);
+
+  /// App Settings: hint under the chat text size title
+  ///
+  /// In en, this message translates to:
+  /// **'You can also pinch with two fingers in a chat'**
+  String get appSettings_chatTextSizeSubtitle;
+
+  /// App Settings: sample chat message shown at the chosen text size
+  ///
+  /// In en, this message translates to:
+  /// **'This is how your messages will look.'**
+  String get appSettings_chatTextSizeSample;
+
+  /// App Settings: button that sets the chat text size back to 100%
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default size'**
+  String get appSettings_chatTextSizeReset;
+
+  /// No description provided for @chat_messagePrivately.
+  ///
+  /// In en, this message translates to:
+  /// **'Message privately'**
+  String get chat_messagePrivately;
+
+  /// No description provided for @chat_senderNotHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'No advert heard from {name} yet, so they can\'t be messaged privately.'**
+  String chat_senderNotHeard(String name);
+
+  /// No description provided for @chat_addSenderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to contacts?'**
+  String get chat_addSenderTitle;
+
+  /// No description provided for @chat_addSenderToMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} isn\'t in your contacts. Add them to send a private message?'**
+  String chat_addSenderToMessage(String name);
+
+  /// No description provided for @chat_pickSenderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which {name}?'**
+  String chat_pickSenderTitle(String name);
+
+  /// No description provided for @chat_pickSenderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More than one node uses this name'**
+  String get chat_pickSenderSubtitle;
+
+  /// No description provided for @chat_contactsFullTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts full ({count}/{max})'**
+  String chat_contactsFullTitle(int count, int max);
+
+  /// No description provided for @chat_contactsFullSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a contact to replace with {name}'**
+  String chat_contactsFullSubtitle(String name);
+
+  /// No description provided for @chat_contactsFullNoRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts are full and every contact is a favorite. Remove one first.'**
+  String get chat_contactsFullNoRoom;
+
+  /// No description provided for @chat_leastRecentlyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'least recently active'**
+  String get chat_leastRecentlyActive;
+
+  /// No description provided for @chat_replaceContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace contact?'**
+  String get chat_replaceContactTitle;
+
+  /// No description provided for @chat_replaceContactMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {oldName} from the radio\'s contacts and add {newName}? Chat history with {oldName} is kept.'**
+  String chat_replaceContactMessage(String oldName, String newName);
+
+  /// No description provided for @chat_replaceContactConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get chat_replaceContactConfirm;
+
+  /// No description provided for @shareChannel_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Share channel'**
+  String get shareChannel_title;
+
+  /// No description provided for @shareChannel_scanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this code to join the channel'**
+  String get shareChannel_scanHint;
+
+  /// No description provided for @shareChannel_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with this code can read and write in this channel. Share it only with people you trust.'**
+  String get shareChannel_warning;
+
+  /// No description provided for @shareChannel_copyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get shareChannel_copyLink;
+
+  /// No description provided for @shareChannel_linkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel link copied'**
+  String get shareChannel_linkCopied;
+
+  /// No description provided for @shareChannel_shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t share the channel'**
+  String get shareChannel_shareFailed;
+
+  /// Screen reader label of the sender's picture beside a channel message; opens message privately and add to contacts
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String channelSender_options(String name);
+
+  /// No description provided for @scanner_noRadiosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No radios found'**
+  String get scanner_noRadiosTitle;
+
+  /// No description provided for @scanner_checkRadioOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the radio switched on and close by?'**
+  String get scanner_checkRadioOn;
+
+  /// No description provided for @scanner_checkNotInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it already connected to another phone or app? Disconnect it there first.'**
+  String get scanner_checkNotInUse;
+
+  /// No description provided for @scanner_checkBluetoothAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Is Bluetooth on, and is this app allowed to use it?'**
+  String get scanner_checkBluetoothAllowed;
+
+  /// No description provided for @scanner_scanFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The scan didn\'t work'**
+  String get scanner_scanFailedTitle;
+
+  /// No description provided for @scanner_scanFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn Bluetooth off and on again, then tap Scan.'**
+  String get scanner_scanFailedMessage;
+
+  /// No description provided for @scanner_locationOffMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This version of Android needs Location to find Bluetooth devices. Turn on Location, then tap Scan.'**
+  String get scanner_locationOffMessage;
+
+  /// No description provided for @scanner_notAllowedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This app isn\'t allowed to use Bluetooth'**
+  String get scanner_notAllowedTitle;
+
+  /// No description provided for @scanner_notAllowedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your device\'s settings, allow Bluetooth for this app, then tap Scan again.'**
+  String get scanner_notAllowedMessage;
+
+  /// No description provided for @scanner_notAllowedAndroidMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Android settings, then Apps, then this app, then Permissions. Allow Nearby devices (on Android 11 or older, allow Location), then tap Scan again.'**
+  String get scanner_notAllowedAndroidMessage;
+
+  /// No description provided for @login_passwordRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'That password was not accepted. Check it and try again.'**
+  String get login_passwordRejected;
+
+  /// No description provided for @login_noAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer. It may be off or out of range, or the password may be wrong: a wrong password often gets no reply. Check the password, or change the routing here, then try again.'**
+  String get login_noAnswer;
+
+  /// No description provided for @login_notSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The login could not be sent. Check that your radio is still connected, then try again.'**
+  String get login_notSent;
+
+  /// No description provided for @login_usingSavedPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Logging in with your saved password…'**
+  String get login_usingSavedPassword;
+
+  /// No description provided for @snrIndicator_about.
+  ///
+  /// In en, this message translates to:
+  /// **'This icon shows how well your radio hears nearby repeaters. More bars mean a stronger signal.'**
+  String get snrIndicator_about;
+
+  /// No description provided for @snrIndicator_noneHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Your radio has not heard a repeater directly yet. When it does, the signal shows here and you can tap it to see the list.'**
+  String get snrIndicator_noneHeard;
+
+  /// No description provided for @contacts_showOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on map'**
+  String get contacts_showOnMap;
+
+  /// No description provided for @contacts_myCode.
+  ///
+  /// In en, this message translates to:
+  /// **'My code'**
+  String get contacts_myCode;
+
+  /// No description provided for @nav_chats.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats'**
+  String get nav_chats;
+
+  /// No description provided for @chats_search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search chats and messages'**
+  String get chats_search;
+
+  /// No description provided for @chats_filterPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get chats_filterPeople;
+
+  /// No description provided for @chats_noUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing unread'**
+  String get chats_noUnread;
+
+  /// No description provided for @chats_noPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages with people yet'**
+  String get chats_noPeople;
+
+  /// No description provided for @chats_noPeopleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a contact to write to. Your conversations then show up here.'**
+  String get chats_noPeopleHint;
+
+  /// No description provided for @chats_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No chats yet'**
+  String get chats_empty;
+
+  /// No description provided for @chats_emptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + to write to someone or add a channel. Your conversations show up here.'**
+  String get chats_emptyHint;
+
+  /// No description provided for @chats_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat or channel'**
+  String get chats_new;
+
+  /// No description provided for @chats_messageContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Message a contact'**
+  String get chats_messageContact;
+
+  /// No description provided for @chats_noContactsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a contact first, then you can write to them.'**
+  String get chats_noContactsHint;
+
+  /// No description provided for @chats_manageChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage channels'**
+  String get chats_manageChannels;
+
+  /// No description provided for @chats_pin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin to top'**
+  String get chats_pin;
+
+  /// No description provided for @chats_unpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get chats_unpin;
+
+  /// No description provided for @chats_pinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get chats_pinned;
+
+  /// No description provided for @chats_markAllReadConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark every chat and channel as read? This cannot be undone.'**
+  String get chats_markAllReadConfirm;
+
+  /// No description provided for @chats_previewFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {message}'**
+  String chats_previewFrom(String name, String message);
+
+  /// No description provided for @chats_messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get chats_messages;
+
+  /// No description provided for @chats_nothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get chats_nothingFound;
+
+  /// No description provided for @chats_showAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({count})'**
+  String chats_showAll(int count);
+
+  /// No description provided for @chats_moreMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the newest {count} messages. Type more to narrow the search.'**
+  String chats_moreMatches(int count);
+
+  /// No description provided for @radioStats_dotHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The dot in the top bar blinks while your radio is sending or receiving.'**
+  String get radioStats_dotHint;
+
+  /// No description provided for @pathTrace_notAvailableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A node on the route may be out of range or switched off.'**
+  String get pathTrace_notAvailableHint;
+
+  /// No description provided for @settingsSearch_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search settings'**
+  String get settingsSearch_hint;
+
+  /// No description provided for @settingsSearch_noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching settings'**
+  String get settingsSearch_noResults;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Node Name; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'my name, username, nickname, rename'**
+  String get settingsSearch_wordsNodeName;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Radio Settings; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'LoRa, preset, range'**
+  String get settingsSearch_wordsRadio;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting TX Power; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'transmit power, signal strength, range'**
+  String get settingsSearch_wordsTxPower;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Location; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'position, GPS, coordinates, where I am'**
+  String get settingsSearch_wordsLocation;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Advert Location; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'share my location, hide my location, position, tracking'**
+  String get settingsSearch_wordsShareLocation;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Telemetry; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'sensors, temperature, battery'**
+  String get settingsSearch_wordsTelemetry;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Auto-add contacts; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'add people automatically, new contacts'**
+  String get settingsSearch_wordsAutoAdd;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Theme; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'dark mode, night mode, light mode, appearance'**
+  String get settingsSearch_wordsTheme;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Color theme; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'colors, style, background'**
+  String get settingsSearch_wordsColorTheme;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Chat text size; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'font size, bigger text, larger letters, zoom'**
+  String get settingsSearch_wordsTextSize;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Language; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'change language, English'**
+  String get settingsSearch_wordsLanguage;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Enable Notifications; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'alerts, sounds, mute, silence'**
+  String get settingsSearch_wordsNotifications;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Enable image messages; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'pictures, photos, camera'**
+  String get settingsSearch_wordsImages;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Battery Chemistry; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'battery percentage, wrong battery level, charge'**
+  String get settingsSearch_wordsBattery;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Units; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'kilometers, miles, distance, meters, feet'**
+  String get settingsSearch_wordsUnits;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Offline Map Cache; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'download map, save map, no internet'**
+  String get settingsSearch_wordsOfflineMap;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting map tile source; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'satellite, map style, map type, topographic'**
+  String get settingsSearch_wordsMapType;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Message Filter; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'spam, block, hide messages, junk, mute words'**
+  String get settingsSearch_wordsFilter;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Translation; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'translate messages, foreign language'**
+  String get settingsSearch_wordsTranslation;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Create Backup and Restore Backup; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'save my data, transfer, new phone, import, export'**
+  String get settingsSearch_wordsBackup;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Reboot Device; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'restart, reset, frozen, not responding'**
+  String get settingsSearch_wordsReboot;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Delete All Contacts / Paths; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'remove, clear, erase, reset'**
+  String get settingsSearch_wordsDelete;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Sync Time; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'clock, wrong time, date'**
+  String get settingsSearch_wordsClock;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting debug logs; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'report a problem, troubleshooting, diagnostics, errors'**
+  String get settingsSearch_wordsLogs;
+
+  /// Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting About the App; add natural synonyms in your language rather than translating word for word.
+  ///
+  /// In en, this message translates to:
+  /// **'app version, licenses, help'**
+  String get settingsSearch_wordsAbout;
+
+  /// Empty repeater list on Repeaters Heard
+  ///
+  /// In en, this message translates to:
+  /// **'None in the last 30 minutes'**
+  String get radioStats_noRepeaters;
+
+  /// No description provided for @radioStats_packetCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 packet} other{{count} packets}}'**
+  String radioStats_packetCount(int count);
+
+  /// No description provided for @repeatersHeard_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeaters Heard'**
+  String get repeatersHeard_title;
+
+  /// Info box on Repeaters Heard and in the signal icon popup; scan answers are replies to Scan for nearby nodes or Send Request
+  ///
+  /// In en, this message translates to:
+  /// **'Repeaters your radio heard in the last 30 minutes (adverts, flood packets and scan answers)'**
+  String get repeatersHeard_info;
+
+  /// Label above the list, with how many repeaters it shows
+  ///
+  /// In en, this message translates to:
+  /// **'Repeaters ({count})'**
+  String repeatersHeard_listTitle(int count);
+
+  /// {order} is the Packets or Last Heard sort name
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: {order}'**
+  String repeatersHeard_sortButton(String order);
+
+  /// This repeater's packets out of all listed, e.g. 20 of 50
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total}'**
+  String repeatersHeard_countOfTotal(int count, int total);
+
+  /// Screen reader text for the visible "20 of 50"
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =1{{count} of 1 packet} other{{count} of {total} packets}}'**
+  String repeatersHeard_countOfTotalLabel(int count, int total);
+
+  /// A repeater's name when two contacts share its ID, e.g. Hilltop or Ridge
+  ///
+  /// In en, this message translates to:
+  /// **'{first} or {second}'**
+  String repeatersHeard_twoNames(String first, String second);
+
+  /// A repeater's name when three or more contacts share its ID, e.g. Hilltop or 2 more
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{first} or {count} more}}'**
+  String repeatersHeard_moreNames(String first, int count);
+
+  /// Title of a sheet listing the repeater and room contacts that share one ID; the user picks one
+  ///
+  /// In en, this message translates to:
+  /// **'Which one?'**
+  String get repeatersHeard_chooserTitle;
+
+  /// {id} is a hex ID such as 5E
+  ///
+  /// In en, this message translates to:
+  /// **'These contacts share the ID {id}, so the app can\'t tell which one your radio heard'**
+  String repeatersHeard_chooserInfo(String id);
+
+  /// Section title above the Send Request button; the button asks nearby repeaters to identify themselves
+  ///
+  /// In en, this message translates to:
+  /// **'Identify Repeaters'**
+  String get repeatersHeard_identifyTitle;
+
+  /// Under Identify Repeaters; quiet ones are repeaters in range that passed on no packets; ID means the short hex ID shown on each repeater card
+  ///
+  /// In en, this message translates to:
+  /// **'Asks the repeaters in range to identify themselves, so quiet ones are listed and shared IDs can be named'**
+  String get repeatersHeard_identifyDescription;
+
+  /// Button that sends one nearby node discovery request; disabled for 30 seconds after
+  ///
+  /// In en, this message translates to:
+  /// **'Send Request'**
+  String get repeatersHeard_identifySend;
+
+  /// Snackbar after Send Request; keep both full stops
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. Answers can take a few seconds to arrive.'**
+  String get repeatersHeard_identifySent;
+
+  /// No description provided for @repeatersHeard_sortPackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Packets'**
+  String get repeatersHeard_sortPackets;
+
+  /// No description provided for @repeatersHeard_sortLastHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Heard'**
+  String get repeatersHeard_sortLastHeard;
+
+  /// A repeater's share of the packets when it is above 0 but under {percent}; {percent} is 0.1% formatted for the language
+  ///
+  /// In en, this message translates to:
+  /// **'<{percent}'**
+  String repeatersHeard_shareBelow(String percent);
+
+  /// Title of the page that lists every packet the radio heard
+  ///
+  /// In en, this message translates to:
+  /// **'Packets Heard'**
+  String get packetsHeard_title;
+
+  /// Description under the packet list header; count is how many packets the app keeps
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first. The app keeps the last {count}'**
+  String packetsHeard_description(int count);
+
+  /// Shown while no packet was heard
+  ///
+  /// In en, this message translates to:
+  /// **'Packets your radio hears appear here'**
+  String get packetsHeard_empty;
+
+  /// Shown when a packet type or Duplicates filter hides every packet
+  ///
+  /// In en, this message translates to:
+  /// **'No packets match your filter'**
+  String get packetsHeard_noMatches;
+
+  /// Button floating at the top of the packet list while a card is open: how many packets were heard since then and are not shown yet. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new} other{{count} new}}'**
+  String packetsHeard_newPackets(int count);
+
+  /// Screen reader label of the button with the number of new packets (packetsHeard_newPackets)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Show 1 new packet} other{Show {count} new packets}}'**
+  String packetsHeard_showNewPackets(int count);
+
+  /// Label of the tile with the number of packets heard, and of the list header
+  ///
+  /// In en, this message translates to:
+  /// **'Packets'**
+  String get packetsHeard_packets;
+
+  /// Header of the packet list with how many packets it shows
+  ///
+  /// In en, this message translates to:
+  /// **'Packets ({count})'**
+  String packetsHeard_listTitle(int count);
+
+  /// Header of the packet list while a filter is on: how many packets are shown out of all
+  ///
+  /// In en, this message translates to:
+  /// **'Packets ({shown} of {total})'**
+  String packetsHeard_listTitleFiltered(int shown, int total);
+
+  /// Unit after the packet count: the minutes from the first packet shown to the last
+  ///
+  /// In en, this message translates to:
+  /// **'in {minutes} min'**
+  String packetsHeard_inMinutes(int minutes);
+
+  /// Unit after the packet count from an hour up: the time from the first packet shown to the last, such as 2h 28m
+  ///
+  /// In en, this message translates to:
+  /// **'in {duration}'**
+  String packetsHeard_inDuration(String duration);
+
+  /// Packets Heard tile: how many packets were heard again (the same packet through another repeater); MeshCore calls these duplicates
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicates'**
+  String get packetsHeard_duplicates;
+
+  /// Under the Duplicates count: the duplicates as a share of every packet heard, and that total
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of {total}'**
+  String packetsHeard_duplicateShare(int percent, int total);
+
+  /// Screen reader hint for the Duplicates tile, which filters the list
+  ///
+  /// In en, this message translates to:
+  /// **'Show only packets heard more than once'**
+  String get packetsHeard_duplicatesHint;
+
+  /// Packets Heard tile: average number of repeaters flood packets came through. Keep it short, abbreviated like packetsHeard_average
+  ///
+  /// In en, this message translates to:
+  /// **'Avg Hops'**
+  String get packetsHeard_averageHops;
+
+  /// Under Average Hops: the most hops any flood packet came through
+  ///
+  /// In en, this message translates to:
+  /// **'max {count}'**
+  String packetsHeard_maxHops(int count);
+
+  /// Label of the tile with the average number of packets per minute
+  ///
+  /// In en, this message translates to:
+  /// **'Per Minute'**
+  String get packetsHeard_perMinute;
+
+  /// Short for average, the unit after the packets per minute
+  ///
+  /// In en, this message translates to:
+  /// **'avg'**
+  String get packetsHeard_average;
+
+  /// Label of the card with a bar of the packet types heard
+  ///
+  /// In en, this message translates to:
+  /// **'Types'**
+  String get packetsHeard_types;
+
+  /// Hint beside the Types label: tapping a type shows only packets of that type
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to filter'**
+  String get packetsHeard_tapToFilter;
+
+  /// Short codes of packet types in the type bar legend, after the firmware names (GRP_TXT, ADVERT, TXT_MSG...); keep them 3 to 5 characters. bad is a packet too short or broken to read
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}'**
+  String packetsHeard_typeCode(String type);
+
+  /// Short code in the type bar legend for a packet type this app does not know, by its number
+  ///
+  /// In en, this message translates to:
+  /// **'T{number}'**
+  String packetsHeard_typeCodeOther(int number);
+
+  /// Button beside the packet list header that shows every packet again
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Filter'**
+  String get packetsHeard_clearFilter;
+
+  /// Packet type: a node announcing itself
+  ///
+  /// In en, this message translates to:
+  /// **'Advert'**
+  String get packetsHeard_typeAdvert;
+
+  /// Packet type: a message on a channel
+  ///
+  /// In en, this message translates to:
+  /// **'Channel Message'**
+  String get packetsHeard_typeChannelMessage;
+
+  /// Packet type: data on a channel, such as a picture part
+  ///
+  /// In en, this message translates to:
+  /// **'Channel Data'**
+  String get packetsHeard_typeChannelData;
+
+  /// Packet type: a message between two nodes
+  ///
+  /// In en, this message translates to:
+  /// **'Direct Message'**
+  String get packetsHeard_typeDirectMessage;
+
+  /// Packet type: confirms a message was received
+  ///
+  /// In en, this message translates to:
+  /// **'ACK'**
+  String get packetsHeard_typeAck;
+
+  /// Packet type: a route sent back to a node
+  ///
+  /// In en, this message translates to:
+  /// **'Path'**
+  String get packetsHeard_typePath;
+
+  /// Packet type: a route test that collects the SNR at each repeater
+  ///
+  /// In en, this message translates to:
+  /// **'Trace'**
+  String get packetsHeard_typeTrace;
+
+  /// Packet type: a request to a node (status, telemetry, login)
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get packetsHeard_typeRequest;
+
+  /// Packet type: the answer to a request
+  ///
+  /// In en, this message translates to:
+  /// **'Response'**
+  String get packetsHeard_typeResponse;
+
+  /// Packet type: a request carrying the sender key, such as a login
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous Request'**
+  String get packetsHeard_typeAnonRequest;
+
+  /// Packet type: control packets such as node discovery
+  ///
+  /// In en, this message translates to:
+  /// **'Control'**
+  String get packetsHeard_typeControl;
+
+  /// Packet type: one of several parts
+  ///
+  /// In en, this message translates to:
+  /// **'Multipart'**
+  String get packetsHeard_typeMultipart;
+
+  /// Packet type: data defined by an app
+  ///
+  /// In en, this message translates to:
+  /// **'Raw'**
+  String get packetsHeard_typeRaw;
+
+  /// Packet type this app does not know, by its number
+  ///
+  /// In en, this message translates to:
+  /// **'Type {number}'**
+  String packetsHeard_typeOther(int number);
+
+  /// Label of a packet too short or broken to read
+  ///
+  /// In en, this message translates to:
+  /// **'Unreadable'**
+  String get packetsHeard_typeUnreadable;
+
+  /// SNR value with its unit, no space (compact list)
+  ///
+  /// In en, this message translates to:
+  /// **'{value}dB'**
+  String packetsHeard_db(String value);
+
+  /// RSSI value with its unit, no space (compact list)
+  ///
+  /// In en, this message translates to:
+  /// **'{value}dBm'**
+  String packetsHeard_dbm(int value);
+
+  /// A size in bytes, short, no space
+  ///
+  /// In en, this message translates to:
+  /// **'{count}B'**
+  String packetsHeard_byteCount(int count);
+
+  /// Airtime in milliseconds, short, no space
+  ///
+  /// In en, this message translates to:
+  /// **'{ms}ms'**
+  String packetsHeard_ms(int ms);
+
+  /// Airtime in seconds, short, no space
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s'**
+  String packetsHeard_seconds(String seconds);
+
+  /// Screen reader label of the SNR of a packet
+  ///
+  /// In en, this message translates to:
+  /// **'SNR {value} dB'**
+  String packetsHeard_snrLabel(String value);
+
+  /// Screen reader label of the RSSI of a packet
+  ///
+  /// In en, this message translates to:
+  /// **'RSSI {value} dBm'**
+  String packetsHeard_rssiLabel(int value);
+
+  /// Copy mark on a packet heard more than once: which copy of how many
+  ///
+  /// In en, this message translates to:
+  /// **'{number}/{total}'**
+  String packetsHeard_copyMark(int number, int total);
+
+  /// Screen reader label for the 1/3 mark: which arrival of the same packet this is
+  ///
+  /// In en, this message translates to:
+  /// **'Heard {number} of {total}'**
+  String packetsHeard_heardOf(int number, int total);
+
+  /// Screen reader label of a later arrival of a packet heard before (shown as packetsHeard_copyNumber); number counts the arrivals, the first being 1
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate {number}'**
+  String packetsHeard_duplicateNumber(int number);
+
+  /// Short number on a later arrival of a packet heard before, such as #2; screen readers hear packetsHeard_duplicateNumber instead. Keep the # form
+  ///
+  /// In en, this message translates to:
+  /// **'#{number}'**
+  String packetsHeard_copyNumber(int number);
+
+  /// How long after the first copy a later copy was heard, such as +3s
+  ///
+  /// In en, this message translates to:
+  /// **'+{time}'**
+  String packetsHeard_after(String time);
+
+  /// Before the ID of the repeater a copy came through
+  ///
+  /// In en, this message translates to:
+  /// **'via'**
+  String get packetsHeard_via;
+
+  /// Screen reader label of the ellipsis between the first and last repeater IDs
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more'**
+  String packetsHeard_moreHops(int count);
+
+  /// Mark on a packet your radio sent, heard back after a repeater passed it on
+  ///
+  /// In en, this message translates to:
+  /// **'Yours'**
+  String get packetsHeard_markYours;
+
+  /// Mark on an answer to a nearby node scan this app sent
+  ///
+  /// In en, this message translates to:
+  /// **'Your Scan'**
+  String get packetsHeard_markYourScan;
+
+  /// Mark on an advert from a node that is not in your contacts
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get packetsHeard_markNew;
+
+  /// Mark on an advert whose signature does not match its key; the app ignores it
+  ///
+  /// In en, this message translates to:
+  /// **'Bad Signature'**
+  String get packetsHeard_markBadSignature;
+
+  /// Channel of a channel packet that is not one of yours
+  ///
+  /// In en, this message translates to:
+  /// **'Other channel'**
+  String get packetsHeard_otherChannel;
+
+  /// A channel you do not have, by its 1-byte hash in hex
+  ///
+  /// In en, this message translates to:
+  /// **'Channel {hash}'**
+  String packetsHeard_channelHash(String hash);
+
+  /// Screen reader label of the lock before the size of an encrypted packet
+  ///
+  /// In en, this message translates to:
+  /// **'encrypted'**
+  String get packetsHeard_encrypted;
+
+  /// A part of a picture sent on a channel; sender is the ID of the sending node
+  ///
+  /// In en, this message translates to:
+  /// **'Picture from {sender} · part {part} of {total}'**
+  String packetsHeard_picturePart(String sender, int part, int total);
+
+  /// The extra part of a picture that lets the receiver rebuild one lost part
+  ///
+  /// In en, this message translates to:
+  /// **'Picture from {sender} · repair part'**
+  String packetsHeard_pictureRepairPart(String sender);
+
+  /// Channel data that is a picture
+  ///
+  /// In en, this message translates to:
+  /// **'Picture'**
+  String get packetsHeard_picture;
+
+  /// Channel data of another kind, by its type number in hex
+  ///
+  /// In en, this message translates to:
+  /// **'Data type {type}'**
+  String packetsHeard_dataType(String type);
+
+  /// An ACK for one of your messages
+  ///
+  /// In en, this message translates to:
+  /// **'Confirms your message'**
+  String get packetsHeard_confirmsYours;
+
+  /// How many parts follow a multipart packet
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more {count, plural, =1{part} other{parts}}'**
+  String packetsHeard_moreParts(int count);
+
+  /// How far a trace got along its route
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} {total, plural, =1{hop} other{hops}}'**
+  String packetsHeard_traceProgress(int done, int total);
+
+  /// A trace that passed every repeater on its route
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get packetsHeard_traceDone;
+
+  /// A node scan asking nearby nodes to answer
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Request'**
+  String get packetsHeard_discoverRequest;
+
+  /// A node answering a node scan
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Answer'**
+  String get packetsHeard_discoverAnswer;
+
+  /// The tag of a scan or trace, in hex
+  ///
+  /// In en, this message translates to:
+  /// **'tag {tag}'**
+  String packetsHeard_tag(String tag);
+
+  /// The SNR at which the answering node heard your scan
+  ///
+  /// In en, this message translates to:
+  /// **'heard you at {snr}'**
+  String packetsHeard_heardYouAt(String snr);
+
+  /// Detail label: when the packet was heard
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get packetsHeard_time;
+
+  /// Detail label: the repeaters of the packet, by ID
+  ///
+  /// In en, this message translates to:
+  /// **'Path'**
+  String get packetsHeard_path;
+
+  /// Path of a packet no repeater passed on
+  ///
+  /// In en, this message translates to:
+  /// **'Heard straight from the sender'**
+  String get packetsHeard_pathZeroHop;
+
+  /// Detail label: flood or direct, hops and region
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get packetsHeard_route;
+
+  /// Repeaters a direct packet must still pass
+  ///
+  /// In en, this message translates to:
+  /// **'{count} {count, plural, =1{hop} other{hops}} to go'**
+  String packetsHeard_hopsToGo(int count);
+
+  /// The region a packet was sent to; name is a saved region name
+  ///
+  /// In en, this message translates to:
+  /// **'region {name}'**
+  String packetsHeard_regionNamed(String name);
+
+  /// A region flood sent to a region this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown region'**
+  String get packetsHeard_regionUnknown;
+
+  /// A packet whose transport codes are 0, 0: firmware means send to nowhere, so repeaters do not pass it on
+  ///
+  /// In en, this message translates to:
+  /// **'Not passed on'**
+  String get packetsHeard_regionNowhere;
+
+  /// A flood packet sent to every region
+  ///
+  /// In en, this message translates to:
+  /// **'all regions'**
+  String get packetsHeard_allRegions;
+
+  /// Detail label: SNR, RSSI and noise floor
+  ///
+  /// In en, this message translates to:
+  /// **'Signal'**
+  String get packetsHeard_signal;
+
+  /// SNR and RSSI of a packet, units without a space
+  ///
+  /// In en, this message translates to:
+  /// **'SNR {snr}dB · RSSI {rssi}dBm'**
+  String packetsHeard_signalValue(String snr, int rssi);
+
+  /// Detail label of a later copy: when and through which repeater the first copy was heard
+  ///
+  /// In en, this message translates to:
+  /// **'First Heard'**
+  String get packetsHeard_firstHeard;
+
+  /// Detail label: the time on the sender clock inside a channel message
+  ///
+  /// In en, this message translates to:
+  /// **'Sent At'**
+  String get packetsHeard_sentAt;
+
+  /// Packets Heard details label: how a channel message's text was compressed by its sender
+  ///
+  /// In en, this message translates to:
+  /// **'Compression'**
+  String get packetsHeard_compression;
+
+  /// Name of the SMAZ text compression; usually kept as is
+  ///
+  /// In en, this message translates to:
+  /// **'SMAZ'**
+  String get packetsHeard_smaz;
+
+  /// Detail label: the packet hash, the same for every copy
+  ///
+  /// In en, this message translates to:
+  /// **'Hash'**
+  String get packetsHeard_hash;
+
+  /// Detail label: a public key
+  ///
+  /// In en, this message translates to:
+  /// **'Key'**
+  String get packetsHeard_key;
+
+  /// Packets Heard details label: the node's name, from its own advert or a known node with the same full key
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get packetsHeard_name;
+
+  /// Detail label: where an advert says the node is
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get packetsHeard_location;
+
+  /// An advert without a location
+  ///
+  /// In en, this message translates to:
+  /// **'Not shared'**
+  String get packetsHeard_locationNotShared;
+
+  /// Detail label: when the node signed its advert, by its own clock
+  ///
+  /// In en, this message translates to:
+  /// **'Signed At'**
+  String get packetsHeard_signedAt;
+
+  /// Detail label: the SNR each repeater on a trace heard it with
+  ///
+  /// In en, this message translates to:
+  /// **'SNR per Hop'**
+  String get packetsHeard_snrPerHop;
+
+  /// Label of the folded row with every byte of the packet; keep it one short word
+  ///
+  /// In en, this message translates to:
+  /// **'Bytes'**
+  String get packetsHeard_bytes;
+
+  /// A size in bytes
+  ///
+  /// In en, this message translates to:
+  /// **'{count} {count, plural, =1{byte} other{bytes}}'**
+  String packetsHeard_sizeBytes(int count);
+
+  /// Screen reader text: the estimated airtime of the packet
+  ///
+  /// In en, this message translates to:
+  /// **'about {ms} ms on air'**
+  String packetsHeard_airtimeMs(int ms);
+
+  /// Screen reader text: the estimated airtime of the packet
+  ///
+  /// In en, this message translates to:
+  /// **'about {seconds} s on air'**
+  String packetsHeard_airtimeSeconds(String seconds);
+
+  /// Names of the fields of a packet in the byte view
+  ///
+  /// In en, this message translates to:
+  /// **'{field, select, header{Header} transportCodes{Transport Codes} pathLength{Path Length} path{Path} snrs{SNRs} destination{Destination} source{Source} senderKey{Sender Key} mac{MAC} encrypted{Encrypted} channelHash{Channel Hash} publicKey{Public Key} timestamp{Timestamp} signature{Signature} flags{Flags} location{Location} features{Features} name{Name} ackCode{ACK Code} multipart{Parts} tag{Tag} authCode{Auth Code} traceFlags{Flags} traceRoute{Route} controlType{Subtype} typeFilter{Type Filter} since{Since} snr{SNR} key{Key} other{Data}}'**
+  String packetsHeard_field(String field);
+
+  /// Route type in the packet header
+  ///
+  /// In en, this message translates to:
+  /// **'{route, select, transportFlood{Transport Flood} flood{Flood} direct{Direct} other{Transport Direct}}'**
+  String packetsHeard_routeType(String route);
+
+  /// Meaning of the header byte: route type, packet type and payload version
+  ///
+  /// In en, this message translates to:
+  /// **'{route} · {type} · v{version}'**
+  String packetsHeard_headerValue(String route, String type, int version);
+
+  /// Meaning of the path length byte: how many IDs of how many bytes
+  ///
+  /// In en, this message translates to:
+  /// **'{count} x {width} {width, plural, =1{byte} other{bytes}}'**
+  String packetsHeard_pathLengthValue(int count, int width);
+
+  /// Meaning of a trace flags byte: the size of the IDs on its route
+  ///
+  /// In en, this message translates to:
+  /// **'{width}-byte IDs'**
+  String packetsHeard_idBytes(int width);
+
+  /// The encrypted part was read with your channel key
+  ///
+  /// In en, this message translates to:
+  /// **'decrypted'**
+  String get packetsHeard_decrypted;
+
+  /// An advert signature that matches its key
+  ///
+  /// In en, this message translates to:
+  /// **'Matches the key'**
+  String get packetsHeard_signatureValid;
+
+  /// A node scan asking for nodes heard at any time
+  ///
+  /// In en, this message translates to:
+  /// **'Any time'**
+  String get packetsHeard_sinceAny;
+
+  /// Button that copies every byte of the packet
+  ///
+  /// In en, this message translates to:
+  /// **'Copy All'**
+  String get packetsHeard_copyAll;
+
+  /// Tooltip of a copy button; name is the label of what it copies, such as Path or Hash
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {name}'**
+  String packetsHeard_copyValue(String name);
+
+  /// Shown after copying a value; name is the label of what was copied
+  ///
+  /// In en, this message translates to:
+  /// **'{name} copied'**
+  String packetsHeard_valueCopied(String name);
+
+  /// Shown after copying every byte of the packet
+  ///
+  /// In en, this message translates to:
+  /// **'Packet bytes copied'**
+  String get packetsHeard_bytesCopied;
+
+  /// Button that opens the contact of an advert
+  ///
+  /// In en, this message translates to:
+  /// **'Open Contact'**
+  String get packetsHeard_openContact;
+
+  /// Button that draws the path on a map, sending nothing
+  ///
+  /// In en, this message translates to:
+  /// **'View Path'**
+  String get packetsHeard_viewPath;
+
+  /// No description provided for @radioStats_sectionRepeaters.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeaters Seen'**
+  String get radioStats_sectionRepeaters;
+
+  /// Subtitle of the Radio Stats row in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Signal, packets, repeaters, and airtime'**
+  String get radioStats_settingsSummary;
+
+  /// No description provided for @radioStats_noReply.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply from the radio yet. Radio Stats needs companion firmware v1.11 or newer'**
+  String get radioStats_noReply;
+
+  /// No description provided for @radioStats_signalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise floor and the packets your radio heard, {span}'**
+  String radioStats_signalDescription(String span);
+
+  /// No description provided for @radioStats_signalChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise floor and packet RSSI, {span}'**
+  String radioStats_signalChart(String span);
+
+  /// No description provided for @radioStats_noiseRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise floor {min} to {max} dBm'**
+  String radioStats_noiseRange(int min, int max);
+
+  /// No description provided for @radioStats_rssiRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Packet RSSI {min} to {max} dBm'**
+  String radioStats_rssiRange(int min, int max);
+
+  /// No description provided for @radioStats_legendNoise.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise floor'**
+  String get radioStats_legendNoise;
+
+  /// No description provided for @radioStats_legendPackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Packet RSSI'**
+  String get radioStats_legendPackets;
+
+  /// No description provided for @radioStats_axisMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}min'**
+  String radioStats_axisMinutes(int minutes);
+
+  /// No description provided for @radioStats_axisSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s'**
+  String radioStats_axisSeconds(int seconds);
+
+  /// No description provided for @radioStats_axisNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get radioStats_axisNow;
+
+  /// No description provided for @radioStats_axisDbm.
+  ///
+  /// In en, this message translates to:
+  /// **'dBm'**
+  String get radioStats_axisDbm;
+
+  /// No description provided for @radioStats_axisPacketsPerMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'packets per minute'**
+  String get radioStats_axisPacketsPerMinute;
+
+  /// No description provided for @radioStats_axisSecondsPerMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'seconds on air per minute'**
+  String get radioStats_axisSecondsPerMinute;
+
+  /// No description provided for @radioStats_sectionPackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Packets'**
+  String get radioStats_sectionPackets;
+
+  /// No description provided for @radioStats_packetsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Packets your radio heard, {span}'**
+  String radioStats_packetsDescription(String span);
+
+  /// No description provided for @radioStats_lastPacket.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Packet'**
+  String get radioStats_lastPacket;
+
+  /// No description provided for @radioStats_secondsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s ago'**
+  String radioStats_secondsAgo(int seconds);
+
+  /// No description provided for @radioStats_heard.
+  ///
+  /// In en, this message translates to:
+  /// **'Heard'**
+  String get radioStats_heard;
+
+  /// Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'/ {minutes} min'**
+  String radioStats_perMinutes(int minutes);
+
+  /// No description provided for @radioStats_packetsChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Packets heard each minute, {span}'**
+  String radioStats_packetsChart(String span);
+
+  /// No description provided for @radioStats_mostInMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'Most in one minute: {count}'**
+  String radioStats_mostInMinute(int count);
+
+  /// Empty Repeaters Seen list on Radio Stats, for the same minutes as the section's description ('last 10 min'). Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'None in the last {minutes} min'**
+  String radioStats_noRepeatersIn(int minutes);
+
+  /// No description provided for @radioStats_repeatersDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeaters your radio heard, {span}'**
+  String radioStats_repeatersDescription(String span);
+
+  /// No description provided for @radioStats_moreRepeaters.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String radioStats_moreRepeaters(int count);
+
+  /// No description provided for @radioStats_timeOnAir.
+  ///
+  /// In en, this message translates to:
+  /// **'Time on Air'**
+  String get radioStats_timeOnAir;
+
+  /// Unit under the Time on Air percentage: how many minutes the average is over, the same minutes as the Heard tile. Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'average over {minutes} min'**
+  String radioStats_averageOver(int minutes);
+
+  /// No description provided for @radioStats_averageSinceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'average, since start'**
+  String get radioStats_averageSinceStart;
+
+  /// No description provided for @radioStats_airtimeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Time your radio spent sending and receiving, {span}'**
+  String radioStats_airtimeDescription(String span);
+
+  /// No description provided for @radioStats_sectionSinceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Airtime Since Start'**
+  String get radioStats_sectionSinceStart;
+
+  /// No description provided for @radioStats_sinceStartDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals since your radio started {duration} ago'**
+  String radioStats_sinceStartDescription(String duration);
+
+  /// Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'last {minutes} min'**
+  String radioStats_lastMinutes(int minutes);
+
+  /// Keep the non-breaking space between the number and the unit
+  ///
+  /// In en, this message translates to:
+  /// **'last {seconds} s'**
+  String radioStats_lastSeconds(int seconds);
+
+  /// No description provided for @radioStats_accuracyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Data is most detailed when this window is open (read every 1s instead of 30s in the background)'**
+  String get radioStats_accuracyNote;
+
+  /// No description provided for @radioStats_airtimeChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Seconds on air each minute, {span}'**
+  String radioStats_airtimeChart(String span);
+
+  /// No description provided for @radioStats_airtimeTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'Transmit {tx} s, receive {rx} s'**
+  String radioStats_airtimeTotals(int tx, int rx);
+
+  /// The noise floor when the packet was heard
+  ///
+  /// In en, this message translates to:
+  /// **'noise floor {dbm}dBm'**
+  String packetsHeard_noiseFloor(int dbm);
+
+  /// Counter under the message field when compression is on: bytes used, most bytes allowed, and the radio packets the message takes (1 or 2)
+  ///
+  /// In en, this message translates to:
+  /// **'{used} / {max} · {packets, plural, =1{1 packet} other{{packets} packets}}'**
+  String chat_byteCountPackets(int used, int max, int packets);
+
+  /// No description provided for @telemetry_repeatedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} {number}'**
+  String telemetry_repeatedLabel(String label, int number);
+
+  /// No description provided for @telemetry_requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get telemetry_requests;
+
+  /// No description provided for @telemetry_intervalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s'**
+  String telemetry_intervalValue(int seconds);
+
+  /// No description provided for @telemetry_shorterInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorter interval'**
+  String get telemetry_shorterInterval;
+
+  /// No description provided for @telemetry_longerInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Longer interval'**
+  String get telemetry_longerInterval;
+
+  /// No description provided for @telemetry_fewerRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer requests'**
+  String get telemetry_fewerRequests;
+
+  /// No description provided for @telemetry_moreRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'More requests'**
+  String get telemetry_moreRequests;
+
+  /// No description provided for @telemetry_valueRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from {min} to {max}'**
+  String telemetry_valueRange(int min, int max);
+
+  /// No description provided for @telemetry_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get telemetry_start;
+
+  /// No description provided for @telemetry_stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get telemetry_stop;
+
+  /// No description provided for @telemetry_autoProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Request {current} of {total}'**
+  String telemetry_autoProgress(int current, int total);
+
+  /// No description provided for @telemetry_autoNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next in {seconds}s'**
+  String telemetry_autoNext(int seconds);
+
+  /// No description provided for @telemetry_autoWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting…'**
+  String get telemetry_autoWaiting;
+
+  /// No description provided for @telemetry_autoNoReply.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply to the last request'**
+  String get telemetry_autoNoReply;
+
+  /// No description provided for @telemetry_autoSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {seconds}s, {count, plural, =1{1 request} other{{count} requests}}'**
+  String telemetry_autoSummary(int seconds, int count);
+
+  /// No description provided for @telemetry_updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {time}'**
+  String telemetry_updated(String time);
+
+  /// No description provided for @telemetry_history.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get telemetry_history;
+
+  /// No description provided for @telemetry_historySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 reply since {time}} other{{count} replies since {time}}}'**
+  String telemetry_historySubtitle(int count, String time);
+
+  /// No description provided for @telemetry_chartsNeedTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts start with the second reply'**
+  String get telemetry_chartsNeedTwo;
+
+  /// No description provided for @telemetry_moreRepliesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts start with the second reply. Start Autorefresh, or refresh, to collect more.'**
+  String get telemetry_moreRepliesHint;
+
+  /// No description provided for @telemetry_noReplyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply'**
+  String get telemetry_noReplyTitle;
+
+  /// No description provided for @telemetry_rememberReplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember Replies'**
+  String get telemetry_rememberReplies;
+
+  /// No description provided for @telemetry_rememberDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {count} replies, with GPS'**
+  String telemetry_rememberDescription(int count);
+
+  /// No description provided for @telemetry_nothingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet'**
+  String get telemetry_nothingSaved;
+
+  /// No description provided for @telemetry_savedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} saved, since {date}'**
+  String telemetry_savedSince(int count, String date);
+
+  /// No description provided for @telemetry_clearSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Saved Replies'**
+  String get telemetry_clearSaved;
+
+  /// No description provided for @telemetry_clearSavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear saved replies?'**
+  String get telemetry_clearSavedTitle;
+
+  /// No description provided for @telemetry_clearSavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This deletes 1 saved reply from this node.} other{This deletes {count} saved replies from this node.}}'**
+  String telemetry_clearSavedBody(int count);
+
+  /// No description provided for @telemetry_stopRememberingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop remembering replies?'**
+  String get telemetry_stopRememberingTitle;
+
+  /// No description provided for @telemetry_stopRememberingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Turning this off deletes 1 saved reply from this node.} other{Turning this off deletes {count} saved replies from this node.}}'**
+  String telemetry_stopRememberingBody(int count);
+
+  /// No description provided for @telemetry_turnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn Off'**
+  String get telemetry_turnOff;
+
+  /// No description provided for @telemetry_rangeVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'This Visit'**
+  String get telemetry_rangeVisit;
+
+  /// No description provided for @telemetry_rangeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 Day} other{{count} Days}}'**
+  String telemetry_rangeDays(int count);
+
+  /// No description provided for @telemetry_rangeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get telemetry_rangeAll;
+
+  /// No description provided for @telemetry_table.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get telemetry_table;
+
+  /// No description provided for @telemetry_charts.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts'**
+  String get telemetry_charts;
+
+  /// No description provided for @telemetry_joinDots.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the Dots'**
+  String get telemetry_joinDots;
+
+  /// No description provided for @telemetry_min.
+  ///
+  /// In en, this message translates to:
+  /// **'Min {value}'**
+  String telemetry_min(String value);
+
+  /// No description provided for @telemetry_avg.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg {value}'**
+  String telemetry_avg(String value);
+
+  /// No description provided for @telemetry_max.
+  ///
+  /// In en, this message translates to:
+  /// **'Max {value}'**
+  String telemetry_max(String value);
+
+  /// No description provided for @telemetry_visitsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A dashed line marks a new visit.'**
+  String get telemetry_visitsNote;
+
+  /// No description provided for @telemetry_positions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 position} other{{count} positions}}'**
+  String telemetry_positions(int count);
+
+  /// No description provided for @telemetry_chartDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {count} replies, from {min} to {max}, latest {latest}'**
+  String telemetry_chartDescription(
+    String label,
+    int count,
+    String min,
+    String max,
+    String latest,
+  );
+
+  /// No description provided for @backupRestore_telemetryHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Telemetry History'**
+  String get backupRestore_telemetryHistory;
 }
 
 class _AppLocalizationsDelegate

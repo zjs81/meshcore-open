@@ -9,10 +9,12 @@ MeshCore Open is an open-source Flutter client for MeshCore LoRa mesh networking
 3. For scoped floods, configure [regions](regions.md). For image packets, install the [image model](image-messages.md).
 4. If a device or feature is unavailable, use [troubleshooting](troubleshooting.md).
 
+Prefer to watch? The [video tutorials](video-tutorials.md) cover the basics in 11 short episodes.
+
 ## Table of Contents
 
 1. [Scanner & Connection](scanner-and-connection.md) - BLE scanning, USB serial, and TCP connection with automatic reconnect
-2. [Navigation](navigation.md) - App flow, device screen, and quick-switch navigation
+2. [Navigation](navigation.md) - App flow, the Chats home screen, and quick-switch navigation
 3. [Contacts](contacts.md) - Contact management, groups, discovery, nearby-node scan, discovered-contact import/export, and sharing
 4. [Chat & Messaging](chat-and-messaging.md) - Direct messages, location sharing, message status, reactions, and retries
 5. [Channels](channels.md) - Broadcast channels, communities, channel chat, and auto-resend
@@ -25,7 +27,7 @@ MeshCore Open is an open-source Flutter client for MeshCore LoRa mesh networking
 12. [BLE Protocol & Data Layer](ble-protocol.md) - Technical reference for the communication protocol and data architecture
 13. [Regions](regions.md) - App and radio default regions, unscoped sends, message labels, and reply regions
 14. [Image Messages](image-messages.md) - Model setup, mesh image sending, recovery, and reconstruction
-15. [Companion Radio Statistics](radio-statistics.md) - Noise, signal metrics, and airtime
+15. [Companion Radio Statistics](radio-statistics.md) - Noise, signal metrics, airtime, and the packets and repeaters heard
 16. [Troubleshooting](troubleshooting.md) - BLE, USB, browser, and firmware issues
 17. [Review Mode](review-mode.md) - Simulated radio and reviewer instructions for Google Play and App Store review
 18. [Network Map](network-map.md) - Online repeater map, adding and managing repeaters from it, opt-in uploads, and hiding a repeater
@@ -36,6 +38,7 @@ MeshCore Open is an open-source Flutter client for MeshCore LoRa mesh networking
 23. [Performance Profiling](performance-profiling.md) - Contributor reference: frame and memory baselines, HTTP capture retention, and resetting diagnostic recordings
 24. [Chess](games.md) - Play and watch chess games on a channel: invites, challenges, time per move, and how moves are sent and checked
 25. [App Name and Icon](app-name-and-icon.md) - Contributor reference: every file per platform that holds the shown app name or the icon, identifiers that stay the same, and how to regenerate icons
+26. [Video Tutorials](video-tutorials.md) - Community video series: getting started, maps, regions and backups, and managing repeaters
 
 ## App Overview
 

@@ -12,6 +12,7 @@ import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
 import '../helpers/cayenne_lpp.dart';
 import '../helpers/snack_bar_builder.dart';
+import '../helpers/telemetry_values.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n.dart';
 import '../models/app_settings.dart';
@@ -20,6 +21,7 @@ import '../services/app_settings_service.dart';
 import '../storage/last_radio_store.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/app_logger.dart';
+import '../utils/compact_duration.dart';
 import '../utils/file_save.dart';
 import '../utils/radio_actions.dart';
 import '../utils/platform_info.dart';
@@ -34,6 +36,7 @@ import '../widgets/mesh_ui.dart';
 import '../widgets/node_info_sheet.dart';
 import '../widgets/radio_disconnected_banner.dart';
 import '../widgets/radio_stats_entry.dart';
+import '../widgets/stat_tile_grid.dart';
 import '../widgets/sync_progress_overlay.dart';
 import 'about_screen.dart';
 import 'channels_screen.dart';
@@ -103,35 +106,11 @@ String? _linkAddress(MeshCoreConnector c) {
 bool _isBluetoothLink(MeshCoreConnector c) =>
     c.isConnected && c.activeTransport == MeshCoreTransportType.bluetooth;
 
-/// "3d 4h", "2h 28m", "5m 12s" or "42s".
-String _compactDuration(AppLocalizations l10n, Duration duration) {
-  final d = duration.isNegative ? Duration.zero : duration;
-  if (d.inDays >= 1) {
-    return l10n.deviceInfo_durationDays(d.inDays, d.inHours % 24);
-  }
-  if (d.inHours >= 1) {
-    return l10n.deviceInfo_durationHours(d.inHours, d.inMinutes % 60);
-  }
-  if (d.inMinutes >= 1) {
-    return l10n.deviceInfo_durationMinutes(d.inMinutes, d.inSeconds % 60);
-  }
-  return l10n.deviceInfo_durationSeconds(d.inSeconds);
-}
-
-/// [formatChatTime] with seconds.
-String _timeWithSeconds(BuildContext context, DateTime time) {
-  final locale = Localizations.localeOf(context).toString();
-  final format = MediaQuery.alwaysUse24HourFormatOf(context)
-      ? DateFormat.Hms(locale)
-      : DateFormat.jms(locale);
-  return format.format(time);
-}
-
 /// "2s behind", "2s ahead" or "In sync", for radio clock minus phone clock.
 String _clockText(AppLocalizations l10n, Duration offset) {
   final seconds = (offset.inMilliseconds / 1000).round();
   if (seconds == 0) return l10n.deviceInfo_clockInSync;
-  final amount = _compactDuration(l10n, Duration(seconds: seconds.abs()));
+  final amount = compactDuration(l10n, Duration(seconds: seconds.abs()));
   return seconds < 0
       ? l10n.deviceInfo_clockBehind(amount)
       : l10n.deviceInfo_clockAhead(amount);
@@ -445,12 +424,8 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
     final imperial = context.select<AppSettingsService, bool>(
       (s) => s.settings.unitSystem == UnitSystem.imperial,
     );
-    // Detail columns: two side by side unless the text is large for the
-    // width (about 1.5x on a phone, 1.3x on a 320dp one).
-    final two =
-        (MediaQuery.sizeOf(context).width - 32) /
-            MediaQuery.textScalerOf(context).scale(1) >=
-        240;
+    // Detail columns: two side by side unless the text is large.
+    final two = StatTileGrid.twoColumnsFor(context);
     final connected = c.isConnected;
     final stats = connected && c.supportsCompanionRadioStats
         ? c.latestRadioStats
@@ -478,7 +453,10 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
             const SizedBox(height: 8),
             _header(c),
             SectionHeader(l10n.settings_infoStatus),
-            _TileGrid(tiles: _statusTiles(context, c, stats), twoColumns: two),
+            StatTileGrid(
+              tiles: _statusTiles(context, c, stats),
+              twoColumns: two,
+            ),
             ..._section(l10n.deviceInfo_device, _deviceCells(context, c), two),
             ..._section(
               l10n.deviceInfo_connection,
@@ -519,11 +497,11 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
                 [
                   DetailCell(
                     l10n.deviceInfo_transmit,
-                    _compactDuration(l10n, Duration(seconds: stats.txAirSecs)),
+                    compactDuration(l10n, Duration(seconds: stats.txAirSecs)),
                   ),
                   DetailCell(
                     l10n.deviceInfo_receive,
-                    _compactDuration(l10n, Duration(seconds: stats.rxAirSecs)),
+                    compactDuration(l10n, Duration(seconds: stats.rxAirSecs)),
                   ),
                 ],
                 two,
@@ -696,7 +674,10 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
         StatTile(
           icon: Icons.noise_aware,
           label: l10n.deviceInfo_noiseFloor,
-          value: l10n.deviceInfo_dbm(stats.noiseFloorDbm),
+          value: switch (stats.measuredNoiseFloorDbm) {
+            final noise? => l10n.deviceInfo_dbm(noise),
+            null => l10n.common_notAvailable,
+          },
           onTap: () => pushCompanionRadioStatsScreen(context),
           hint: l10n.radioStats_settingsTile,
         ),
@@ -722,18 +703,16 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
         unit: connected
             ? l10n.deviceInfo_ofMax(grouped.format(c.maxChannels))
             : null,
-        onTap: () => Navigator.of(context).pushAndRemoveUntil(
-          buildQuickSwitchRoute<void>(
-            const ChannelsScreen(hideBackButton: true),
-          ),
-          (_) => false,
-        ),
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const ChannelsScreen())),
+        hint: l10n.chats_manageChannels,
       ),
       if (startedAt != null)
         StatTile(
           icon: Icons.restart_alt,
           label: l10n.repeater_uptime,
-          value: _compactDuration(l10n, now.difference(startedAt)),
+          value: compactDuration(l10n, now.difference(startedAt)),
           onTap: _reboot,
           hint: l10n.settings_rebootDevice,
           busy: _rebooting,
@@ -742,7 +721,7 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
         StatTile(
           icon: Icons.timer,
           label: l10n.common_connected,
-          value: _compactDuration(l10n, now.difference(connectedAt)),
+          value: compactDuration(l10n, now.difference(connectedAt)),
         ),
     ];
   }
@@ -774,7 +753,7 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
         DetailCell(
           l10n.deviceInfo_radioClock,
           _clockText(l10n, offset),
-          sub: _timeWithSeconds(context, DateTime.now().add(offset)),
+          sub: formatChatTimeWithSeconds(context, DateTime.now().add(offset)),
           onTap: _syncTime,
           hint: l10n.settings_syncTime,
         ),
@@ -901,30 +880,32 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
     final grouped = NumberFormat.decimalPattern(
       Localizations.localeOf(context).toString(),
     )..maximumFractionDigits = 1;
-    return [
-      for (final channel in _telemetry ?? const <Map<String, dynamic>>[])
-        if (channel['values'] case final Map<String, dynamic> values) ...[
-          if (values['temperature'] case final num celsius)
-            DetailCell(
-              channel['channel'] == 1
-                  ? l10n.telemetry_mcuTemperatureLabel
-                  : l10n.telemetry_temperatureLabel,
-              imperial
-                  ? '${(celsius * 9 / 5 + 32).toStringAsFixed(1)}°F'
-                  : '${celsius.toStringAsFixed(1)}°C',
-            ),
-          if (values['humidity'] case final num humidity)
-            DetailCell(
-              l10n.telemetry_humidityLabel,
-              l10n.common_percentValue(humidity.round()),
-            ),
-          if (values['pressure'] case final num pressure)
-            DetailCell(
-              l10n.telemetry_pressureLabel,
-              l10n.telemetry_pressureValue(grouped.format(pressure)),
-            ),
-        ],
-    ];
+    // Labels as on Telemetry: "MCU Temperature" only when sure, and a second
+    // value of a type in a channel as "Temperature 2".
+    final format = TelemetryFormat(
+      l10n: l10n,
+      imperial: imperial,
+      batteryChemistry: '',
+    );
+    final cells = <DetailCell>[];
+    for (final channel in _telemetry ?? const <Map<String, dynamic>>[]) {
+      final number = channel['channel'];
+      final values = channel['values'];
+      if (number is! int || values is! Map<String, dynamic>) continue;
+      for (final MapEntry(:key, :value) in values.entries) {
+        if (value is! num) continue;
+        final text = switch (telemetryBaseKey(key)) {
+          'temperature' => format.value(number, key, value),
+          'humidity' => l10n.common_percentValue(value.round()),
+          'pressure' => l10n.telemetry_pressureValue(grouped.format(value)),
+          _ => null,
+        };
+        if (text != null) {
+          cells.add(DetailCell(format.label(number, key, values), text));
+        }
+      }
+    }
+    return cells;
   }
 
   /// The page as plain text in the same sections, plus what else the app
@@ -957,7 +938,7 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
         DateFormat.yMMMd(
           Localizations.localeOf(context).toString(),
         ).format(now),
-        _timeWithSeconds(context, now),
+        formatChatTimeWithSeconds(context, now),
       ),
     );
 
@@ -994,13 +975,13 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
     if (startedAt != null) {
       line(
         l10n.repeater_uptime,
-        _compactDuration(l10n, now.difference(startedAt)),
+        compactDuration(l10n, now.difference(startedAt)),
       );
     }
     if (connectedAt != null) {
       line(
         l10n.common_connected,
-        _compactDuration(l10n, now.difference(connectedAt)),
+        compactDuration(l10n, now.difference(connectedAt)),
       );
     }
 
@@ -1029,7 +1010,7 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
       line(
         l10n.deviceInfo_radioClock,
         detail(
-          _timeWithSeconds(context, now.add(offset)),
+          formatChatTimeWithSeconds(context, now.add(offset)),
           _clockText(l10n, offset),
         ),
       );
@@ -1114,16 +1095,15 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
       heading(l10n.radioStats_settingsTile);
       line(
         l10n.deviceInfo_transmit,
-        _compactDuration(l10n, Duration(seconds: stats.txAirSecs)),
+        compactDuration(l10n, Duration(seconds: stats.txAirSecs)),
       );
       line(
         l10n.deviceInfo_receive,
-        _compactDuration(l10n, Duration(seconds: stats.rxAirSecs)),
+        compactDuration(l10n, Duration(seconds: stats.rxAirSecs)),
       );
-      line(
-        l10n.deviceInfo_noiseFloor,
-        l10n.deviceInfo_dbm(stats.noiseFloorDbm),
-      );
+      if (stats.measuredNoiseFloorDbm case final noise?) {
+        line(l10n.deviceInfo_noiseFloor, l10n.deviceInfo_dbm(noise));
+      }
       line(l10n.deviceInfo_lastRssi, l10n.deviceInfo_dbm(stats.lastRssiDbm));
       line(
         l10n.deviceInfo_lastSnr,
@@ -1234,43 +1214,6 @@ class _DeviceInfoScreenState extends State<DeviceInfoScreen> {
               .join('\n');
         })
         .join('\n\n');
-  }
-}
-
-/// [StatTile]s two to a row (one at large text); a last odd tile spans.
-class _TileGrid extends StatelessWidget {
-  final List<Widget> tiles;
-  final bool twoColumns;
-
-  const _TileGrid({required this.tiles, required this.twoColumns});
-
-  @override
-  Widget build(BuildContext context) {
-    final step = twoColumns ? 2 : 1;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (var i = 0; i < tiles.length; i += step) ...[
-            if (i > 0) const SizedBox(height: 8),
-            if (step == 1 || i + 1 == tiles.length)
-              tiles[i]
-            else
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(child: tiles[i]),
-                    const SizedBox(width: 8),
-                    Expanded(child: tiles[i + 1]),
-                  ],
-                ),
-              ),
-          ],
-        ],
-      ),
-    );
   }
 }
 

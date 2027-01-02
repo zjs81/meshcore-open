@@ -87,12 +87,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get common_remove => 'Távolítsa el';
 
   @override
-  String get common_enable => 'Engedélyezés';
-
-  @override
-  String get common_disable => 'Letiltás';
-
-  @override
   String get common_undo => 'Visszavonás';
 
   @override
@@ -885,6 +879,17 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settings_allPathsDeleted => 'Elérési utak törölve';
 
   @override
+  String get settings_deleteAllTelemetry =>
+      'Az összes telemetriai előzmény törlése';
+
+  @override
+  String get settings_deleteAllTelemetrySubtitle =>
+      'Az összes csomópont mentett telemetriai válaszainak törlése';
+
+  @override
+  String get settings_allTelemetryDeleted => 'Telemetriai előzmények törölve';
+
+  @override
   String get settings_deleteAllContacts => 'Az összes névjegy törlése';
 
   @override
@@ -893,7 +898,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Minden névjegy törlődik a rádióról, a csevegési előzmények törlődnek, és ezt nem lehet visszavonni.';
+      'Minden névjegy törlődik a rádióról, a csevegési előzmények és a telemetria törlődnek, és ezt nem lehet visszavonni.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {
@@ -1661,7 +1666,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get appSettings_loadLinkImagesSubtitle =>
-      'A hivatkozásokban lévő képek megjelenítése az üzenetekben. A kép betöltése megosztja az IP-címedet a képet tároló webhellyel.';
+      'A hivatkozásokban lévő képek megjelenítése az üzenetekben. A kép betöltése megosztja az IP-címét a képet tároló webhellyel.';
 
   @override
   String get appSettings_showLinkImagesByDefault =>
@@ -1669,7 +1674,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get appSettings_showLinkImagesByDefaultSubtitle =>
-      'A hivatkozott képek betöltése minden csevegésben, ha ott nem kapcsoltad ki. Ez minden csevegésben megosztja az IP-címedet a képtárolókkal.';
+      'A hivatkozott képek betöltése minden csevegésben, ha ott nem kapcsolta ki. Ez minden csevegésben megosztja az IP-címét a képtárolókkal.';
 
   @override
   String get appSettings_publicIpfsGateway => 'Nyilvános átjáró';
@@ -1688,7 +1693,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get appSettings_uploadIpfsGatewaySubtitle =>
-      'Átjáró a kép vagy fájl URL-hivatkozásként való megosztásához. Hagyd üresen az ipfs: formátumhoz, amelyet más kliensek esetleg nem tudnak megnyitni.';
+      'Átjáró a kép vagy fájl URL-hivatkozásként való megosztásához. Hagyja üresen az ipfs: formátumhoz, amelyet más kliensek esetleg nem tudnak megnyitni.';
 
   @override
   String get appSettings_uploadIpfsEndpoint => 'Feltöltési végpont';
@@ -1958,7 +1963,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String contacts_removeFromContactsConfirm(String contactName) {
-    return '$contactName átkerül a Felfedezett kapcsolatok közé. A csevegési előzmények törlődnek.';
+    return '$contactName átkerül a Felfedezett kapcsolatok közé. A csevegési előzmények és a telemetria törlődnek.';
   }
 
   @override
@@ -2648,7 +2653,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chat_cancelReply => 'Válasz visszavonása';
 
   @override
-  String get chat_sendImageLora => 'Kép küldése MeshCore-on keresztül';
+  String get chat_sendImageLora => 'Kis felbontású kép küldése rádión';
 
   @override
   String get chat_sendImageIpfs => 'Kép vagy fájl küldése IPFS-en';
@@ -2660,37 +2665,37 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get chat_ipfsUploadNotConfigured =>
-      'Először állíts be egy IPFS-feltöltési szolgáltatót az Alkalmazásbeállításokban.';
+      'Először állítson be egy IPFS-feltöltési szolgáltatót az Alkalmazásbeállításokban.';
 
   @override
   String get chat_ipfsSelectedFileEmpty => 'A kiválasztott fájl üres.';
 
   @override
   String get chat_ipfsEndpointInvalid =>
-      'Az IPFS-feltöltési végpontnak teljes http:// vagy https:// címnek kell lennie. Ellenőrizd az Alkalmazásbeállításokban.';
+      'Az IPFS-feltöltési végpontnak teljes http:// vagy https:// címnek kell lennie. Ellenőrizze az Alkalmazásbeállításokban.';
 
   @override
   String get chat_ipfsPinataTokenMissing =>
-      'A Pinatához API-kulcs vagy JWT szükséges. Add meg az Alkalmazásbeállításokban.';
+      'A Pinatához API-kulcs vagy JWT szükséges. Adja meg az Alkalmazásbeállításokban.';
 
   @override
   String get chat_ipfsFilebaseTokenMissing =>
-      'A Filebase-hez API-token szükséges. Add meg az Alkalmazásbeállításokban.';
+      'A Filebase-hez API-token szükséges. Adja meg az Alkalmazásbeállításokban.';
 
   @override
   String get chat_ipfsKuboPathInvalid =>
-      'A Kubo feltöltési végpontnak /api/v0/add-ra kell végződnie. Ellenőrizd az Alkalmazásbeállításokban.';
+      'A Kubo feltöltési végpontnak /api/v0/add-ra kell végződnie. Ellenőrizze az Alkalmazásbeállításokban.';
 
   @override
   String get chat_ipfsLinkNoRoom =>
-      'Nincs elég hely a képhivatkozásnak. Rövidítsd az üzenetet, majd próbáld újra.';
+      'Nincs elég hely a képhivatkozásnak. Rövidítse az üzenetet, majd próbálja újra.';
 
   @override
   String get chat_ipfsLinkOverLimit =>
-      'A képhivatkozás hozzáadva, de az üzenet túl hosszú lett. Küldés előtt rövidítsd.';
+      'A képhivatkozás hozzáadva, de az üzenet túl hosszú lett. Küldés előtt rövidítse le.';
 
   @override
-  String get chat_imagePickFailed => 'Nem tudtam ezt a fenti fényre kapni';
+  String get chat_imagePickFailed => 'Ezt a képet nem sikerült megnyitni';
 
   @override
   String get chat_receivedGif => 'GIF-ot kapott';
@@ -4947,19 +4952,14 @@ class AppLocalizationsHu extends AppLocalizations {
       'A telemetriai kérés időtúllépése lejárt.';
 
   @override
-  String telemetry_errorLoading(String error) {
-    return 'Hiba a telemetria betöltésekor: $error';
-  }
-
-  @override
   String get telemetry_noData => 'Nincsenek telemetriai adatok.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'Telemetria-címkék';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return 'Címkék: $name';
   }
 
   @override
@@ -4969,80 +4969,80 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'A firmware még nincs beolvasva. Rendszergazdai bejelentkezés után olvassa be.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => 'Automatikus';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'Ehhez a firmware-hez illik: $name';
   }
 
   @override
   String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+      'Egy profil sem illik ehhez a firmware-hez';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'Nincs';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => 'Egyszerű csatornacímkék';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'Még nincs címkeprofil: nyisson meg fájlt vagy illesszen be JSON-t';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'Fájl megnyitása';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return 'Az importálás nem sikerült: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'Fájl mentése';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return 'Mentve: $file';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return 'A mentés nem sikerült: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'JSON beillesztése';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'Illesszen be egy telemetria-címkeprofilt (JSON)';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return 'Importálva: $name';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'JSON másolása';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name JSON-ként másolva';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => 'Importált';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => 'Importált profil eltávolítása';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (az érzékelő ezt küldte: $reported W)';
   }
 
   @override
@@ -5213,9 +5213,6 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get telemetry_autoFetchQuantity => 'Mennyiséget kér';
-
-  @override
   String get telemetry_error => 'Nem sikerült lekérni az adatokat';
 
   @override
@@ -5311,6 +5308,10 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get channelPath_noHopDetails =>
       'Ennél a csomagnál az ugrásrészletek nincsenek megadva.';
+
+  @override
+  String get channelPath_tooLongForRoute =>
+      'Ez az üzenet túl hosszú volt ahhoz, hogy a rádió jelenteni tudja az útvonalát.';
 
   @override
   String get channelPath_loadingOnlineMap =>
@@ -6122,14 +6123,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'meshcore-open GPX térképadatok exportálása';
 
   @override
-  String get snrIndicator_nearByRepeaters => 'Közeli átjátszók';
-
-  @override
   String get snrIndicator_lastSeen => 'Utoljára látott';
-
-  @override
-  String get snrIndicator_nearByRepeatersDescription =>
-      'Azok az átjátszók, amelyeket a rádió közvetlenül hallott, a legutóbb hallottak elöl.';
 
   @override
   String get snrIndicator_unknownRepeater => 'Ismeretlen átjátszó';
@@ -6319,44 +6313,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get radioStats_sectionAirtime => 'Műsoridő';
 
   @override
-  String get radioStats_notConnected =>
-      'Csatlakozzon egy eszközhöz a rádióstatisztikák megtekintéséhez.';
-
-  @override
   String get radioStats_firmwareTooOld =>
-      'A rádióstatisztikákhoz v8-as vagy újabb firmware szükséges.';
+      'A rádióstatisztikákhoz v1.11-es vagy újabb firmware szükséges.';
 
   @override
   String get radioStats_waiting => 'Várakozás az adatokra…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return 'Zajszint: $noiseDbm dBm';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return 'Utolsó RSSI: $rssiDbm dBm';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return 'Utolsó SNR: $snr dB';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'TX műsoridő (összesen): $seconds s';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'RX műsoridő (összesen): $seconds s';
-  }
-
-  @override
-  String get radioStats_chartCaption =>
-      'Zajszint (dBm) a legutóbbi mintákhoz képest.';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -6370,47 +6331,44 @@ class AppLocalizationsHu extends AppLocalizations {
   String get radioStats_settingsTile => 'Rádió statisztika';
 
   @override
-  String get radioStats_settingsSubtitle => 'Zajszint, RSSI, SNR és műsoridő';
-
-  @override
   String get translation_title => 'Fordítás';
 
   @override
-  String get imageMessages_enableTitle => 'Fenti hírüket biztosítani';
+  String get imageMessages_enableTitle => 'Képüzenetek engedélyezése';
 
   @override
   String get imageMessages_enableSubtitle =>
-      'Fényokat a hálózatban küldd el. Egyértelmű fénymodell hozzáadásra kell.';
+      'Képek küldése a mesh hálózaton. A képmodellt egyszer le kell tölteni.';
 
   @override
   String get imageMessages_modelSectionTitle => 'Képmodell';
 
   @override
-  String get imageMessages_downloadModel => 'Hozzáladás';
+  String get imageMessages_downloadModel => 'Letöltés';
 
   @override
-  String get imageMessages_cancelDownload => 'Színviselés';
+  String get imageMessages_cancelDownload => 'Mégsem';
 
   @override
-  String get imageMessages_removeModel => 'Kisnövezdés';
+  String get imageMessages_removeModel => 'Modell törlése';
 
   @override
-  String get imageMessages_modelReady => 'Hozzá';
+  String get imageMessages_modelReady => 'Kész';
 
   @override
   String get imageMessages_modelNotPublished =>
-      'Érkeztetve nem — ez a építési módszert nem lehet lejobbítani.';
+      'Még nem jelent meg — ez a verzió nem tudja letölteni.';
 
   @override
-  String get imageMessages_downloadFailed => 'Életmódelmát nem tudtam hozni.';
+  String get imageMessages_downloadFailed =>
+      'A képmodellt nem sikerült letölteni.';
 
   @override
-  String get imageMessages_autoProcessTitle =>
-      'Automatikusan kínaltatja fénybetek';
+  String get imageMessages_autoProcessTitle => 'Képek automatikus feldolgozása';
 
   @override
   String get imageMessages_autoProcessSubtitle =>
-      'Minden fenti image-t kiválasztsa meg, amikor érkezik. Minden más esetben 2 GB fényre kell szükséges; megoldja a rekonstruálisi a támogatásra egy klikkel.';
+      'Minden kép helyreállítása, amint megérkezik. Ez alkalmanként egy másodpercig kb. 2 GB memóriát használ; hagyja kikapcsolva, ha inkább koppintással állítaná helyre.';
 
   @override
   String get translation_enableTitle => 'Fordítás engedélyezése';
@@ -6699,15 +6657,15 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pathMap_unfollowPacket => 'A nézet feloldása a csomagból';
 
   @override
-  String get imageSend_title => 'Felhasználj az image';
+  String get imageSend_title => 'Kép küldése';
 
   @override
   String get imageSend_cropNote =>
-      '512 × 512 órák számára megosztva · képszöget nem biztosítva';
+      'Átméretezve 512 × 512-re · a képarány nem marad meg';
 
   @override
   String imageSend_lossyNote(int bytes) {
-    return 'Tömörítve körülbelül $bytes bájtra. A címzett modellje rekonstruálja, így a részletek eltérnek.';
+    return 'Tömörítve körülbelül $bytes bájtra. A címzett modellje állítja helyre, így a részletek eltérnek majd.';
   }
 
   @override
@@ -6718,15 +6676,15 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get imageSend_reconstructionUnavailable =>
-      'Ezen az eszközön nem jeleníthető meg a rekonstrukció előnézete.';
+      'Ezen az eszközön nem lehet előre megnézni a helyreállított képet.';
 
   @override
   String receivedImage_packetEchoes(int number, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count-szor ismételték',
-      one: 'egyszer ismételték',
+      other: '$count-szor ismételték meg',
+      one: 'egyszer ismételték meg',
       zero: 'egy átjátszó sem hallotta',
     );
     return '$number. csomag: $_temp0';
@@ -6737,8 +6695,8 @@ class AppLocalizationsHu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count-szor ismételték',
-      one: 'egyszer ismételték',
+      other: '$count-szor ismételték meg',
+      one: 'egyszer ismételték meg',
       zero: 'egy átjátszó sem hallotta',
     );
     return 'Helyreállító csomag: $_temp0';
@@ -6752,7 +6710,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get imageSend_versionsHint =>
-      'Minden változat kissé másként van rekonstruálva. Válassza azt, amelyik leginkább hasonlít a fényképére.';
+      'Minden változat kissé másként áll helyre. Válassza azt, amelyik leginkább hasonlít a fényképére.';
 
   @override
   String imageSend_versionLabel(int number) {
@@ -6772,31 +6730,31 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get imageSend_modelNotDownloaded =>
-      'A képmodell még nincs letöltve. Töltse le a Beállításokban a képek küldéséhez.';
+      'A képmodell még nincs letöltve. Képek küldéséhez töltse le a Beállításokban.';
 
   @override
   String get imageSend_originalSize => 'Eredeti';
 
   @override
-  String get imageSend_onAirSize => 'Erőben';
+  String get imageSend_onAirSize => 'Elküldve';
 
   @override
-  String get imageSend_quality => 'Hosszú Képesség';
+  String get imageSend_quality => 'Minőség';
 
   @override
-  String get imageSend_qualityStandard => 'Standard';
+  String get imageSend_qualityStandard => 'Normál';
 
   @override
-  String get imageSend_qualityHigh => 'High: Magas';
+  String get imageSend_qualityHigh => 'Magas';
 
   @override
-  String get imageSend_packetsLabel => 'Paketek';
+  String get imageSend_packetsLabel => 'Csomagok';
 
   @override
-  String get imageSend_airtimeLabel => 'Kiválasztás a fent';
+  String get imageSend_airtimeLabel => 'Adásidő';
 
   @override
-  String get imageSend_sizeLabel => 'Kártya';
+  String get imageSend_sizeLabel => 'Adatméret';
 
   @override
   String imageSend_packetsCount(int count) {
@@ -6818,83 +6776,83 @@ class AppLocalizationsHu extends AppLocalizations {
   String get imageSend_unknownValue => '—';
 
   @override
-  String get imageSend_radioUnknownTitle => 'Radiooldalok nem tudom';
+  String get imageSend_radioUnknownTitle => 'A rádió beállításai ismeretlenek';
 
   @override
   String get imageSend_radioUnknownBody =>
-      'Kizárdhoz kapcsolódd a rendszert, hogy a súly az az álló időt lehet elismerni.';
+      'Csatlakozzon egy eszközhöz, hogy az adásidő kiszámítható legyen.';
 
   @override
-  String get imageSend_longSendTitle => 'Uzun hírás';
+  String get imageSend_longSendTitle => 'Hosszú adás';
 
   @override
   String imageSend_longSendBody(String duration) {
-    return 'Ez megbízható a kanal $duration-n.';
+    return 'Ez körülbelül ennyi ideig foglalja a csatornát: $duration.';
   }
 
   @override
   String get imageSend_floodNote =>
-      'Flood útválasztás: a hatótávolságon belüli minden átjátszó minden csomagot újra sugároz, ezért a csatorna ennél tovább foglalt marad.';
+      'Elárasztásos útválasztás: a hatótávolságon belüli minden átjátszó minden csomagot újra elküld, ezért a csatorna ennél tovább foglalt marad.';
 
   @override
-  String get imageSend_parityTitle => 'Korzolás paksa';
+  String get imageSend_parityTitle => 'Helyreállító csomag hozzáadása';
 
   @override
   String get imageSend_paritySubtitle =>
-      'Egy kibőbbes kapszula. Gruppos hírselek nem érkezik, ezért az empfangó nem kell elismerni a jel, ha egy egyes kapszula kaland, hogy nem teljesen érkezz.';
+      'Egy további csomag. A csoportos üzeneteket nem igazolják vissza, így ha egyetlen csomag elvész, a címzett akkor is helyre tudja állítani a képet.';
 
   @override
-  String get imageSend_send => 'Keresés';
+  String get imageSend_send => 'Küldés';
 
   @override
-  String get imageSend_cancel => 'Színviselés';
+  String get imageSend_cancel => 'Mégsem';
 
   @override
-  String get imageSend_encodeFailed => 'Ez a fényet nem tudtam kódolni.';
+  String get imageSend_encodeFailed => 'Ezt a képet nem sikerült kódolni.';
 
   @override
   String get imageSend_codecDownloading =>
-      'Érdekesz az image model megstálása még van.';
+      'A képmodell letöltése még folyamatban van.';
 
   @override
   String get imageSend_codecUnavailable =>
-      'Felhasználó észintje nem kapható ezen a rendszert.';
+      'Ezen az eszközön nem lehet képet küldeni.';
 
   @override
   String get imageSend_codecDisabled =>
-      'Image hírletek belsőoldal elkalmáznak a konfigurációban.';
+      'A képüzenetek ki vannak kapcsolva a beállításokban.';
 
   @override
   String get imageSend_deviceUnsupported =>
-      'Ez a radio nem tudja verseni színekfájltakat. Habilítd a kompatibilis firmware 13 vagy újabb versionot kapcsált eszközet.';
+      'Ez a rádió nem tud képcsomagokat küldeni. Csatlakoztasson 13-as vagy újabb companion firmware-t futtató eszközt.';
 
   @override
   String get imageSend_directMessagesUnsupported =>
-      'Fényiak gyakorolják grupos adatban, ezért nem lehetek versenek egy hozzáfűzésre, csak egy kanalra.';
+      'A képek csoportos adatként utaznak, ezért csak csatornára küldhetők — közvetlen üzenetben nem.';
 
   @override
   String get imageSend_tooLarge =>
-      'A figyelmetes fentet nem kínálhat a körközlettel ismétálás elterjesztésére.';
+      'A kódolt kép több csomagból állna, mint amennyit a mesh formátum enged.';
 
   @override
   String imageSend_sentConfirmation(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'csomagként',
-      one: 'csomagként',
+      other: 'csomagban',
+      one: 'csomagban',
     );
     return 'Kép elküldve $count $_temp0.';
   }
 
   @override
   String imageSend_sendFailed(String error) {
-    return 'Fentami nem tűnik: $error';
+    return 'A képet nem sikerült elküldeni: $error';
   }
 
   @override
   String imageSend_sendingProgress(int sent, int total) {
-    return 'Felhasználó: Lehet a következőkét kifejezetet – $sent paket $total';
+    return 'Kép küldése — $sent. csomag, összesen: $total';
   }
 
   @override
@@ -6904,66 +6862,66 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String receivedImage_incoming(int received, int total) {
-    return 'Kulcsfontosságú: Kiválasztja meg a $received $total paketot';
+    return '$received/$total csomag';
   }
 
   @override
-  String get receivedImage_queued => 'Kódoláshoz küldőzve';
+  String get receivedImage_queued => 'Dekódolásra vár';
 
   @override
-  String get receivedImage_tapToDecode => 'Kódoláshoz klikd el';
+  String get receivedImage_tapToDecode => 'Koppintson a dekódoláshoz';
 
   @override
-  String get receivedImage_decoding => 'Korlátozás… egy 1 perc után';
+  String get receivedImage_decoding => 'Helyreállítás… kb. 1 mp';
 
   @override
   String receivedImage_incomplete(int received, int total) {
-    return 'Kérem, az $received $total paketet kapottak.';
+    return 'Hiányos kép — $received/$total csomag érkezett meg';
   }
 
   @override
-  String get receivedImage_corrupt => 'Fény nem tudtam megrealítani';
+  String get receivedImage_corrupt => 'A képet nem sikerült helyreállítani';
 
   @override
   String get receivedImage_decoderMissing =>
-      'Kezd az image — image decodálás nem kapható';
+      'Kép érkezett — a képdekódolás ki van kapcsolva';
 
   @override
-  String get receivedImage_evicted => 'Fény nem tartalmazva';
+  String get receivedImage_evicted => 'A kép már nincs tárolva';
 
   @override
-  String get receivedImage_retry => 'Kérem kell próbálni';
+  String get receivedImage_retry => 'Próbálja újra';
 
   @override
-  String get receivedImage_decodeAgain => 'Kodoldó';
+  String get receivedImage_decodeAgain => 'Újradekódolás';
 
   @override
-  String get receivedImage_openSettings => 'Jelzése';
+  String get receivedImage_openSettings => 'Beállítás';
 
   @override
-  String get receivedImage_tapToProcess => 'Klikd a feljelenítést';
+  String get receivedImage_tapToProcess => 'Koppintson a feldolgozáshoz';
 
   @override
   String get receivedImage_save => 'Kép mentése';
 
   @override
   String receivedImage_shareCaption(int bytes) {
-    return 'AI-jel rekonstruálva $bytes bájtból; a finom részletek generáltak, nem továbbítottak.';
+    return 'MI által helyreállítva $bytes bájtból; a finom részleteket a modell hozta létre, nem lettek elküldve.';
   }
 
   @override
-  String get receivedImage_syntheticBadge => 'MI által rekonstruálva';
+  String get receivedImage_syntheticBadge => 'MI-rekonstrukció';
 
   @override
   String get receivedImage_packetInfo => 'Csomag adatai';
 
   @override
   String get receivedImage_parityRecovered =>
-      'Egy csomag újra lett építve a helyreállító csomagból.';
+      'Egy csomag a helyreállító csomagból lett pótolva.';
 
   @override
   String receivedImage_decodeTime(int ms) {
-    return '$ms ms alatt rekonstruálva';
+    return 'Helyreállítva $ms ms alatt';
   }
 
   @override
@@ -7945,11 +7903,11 @@ class AppLocalizationsHu extends AppLocalizations {
       'Ugyanazon karakter hosszú sorozata, például „aaaaaaaaaaaaaaaaaaaa”';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => 'Jövőbeli üzenetidők';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      'Több mint 5 perccel előre időzítve küldték. Azokat is elrejti, akiknek rosszul jár a rádió órája.';
 
   @override
   String get messageFilter_learning => 'Tanulás a spambejelentésekből';
@@ -8038,7 +7996,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+      'Kiszűrve: jövőbeli idővel küldték';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8757,7 +8715,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return '$parent alrégiója';
   }
 
   @override
@@ -8787,7 +8745,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+      'alrégiói vannak. Előbb távolítsa el azokat';
 
   @override
   String get repeater_regionsHome => 'Saját régió';
@@ -8806,11 +8764,11 @@ class AppLocalizationsHu extends AppLocalizations {
       'Koppintson a frissítésre a régiók ismétlőről való betöltéséhez';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => 'Szülőrégió';
 
   @override
   String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+      'Nem kötelező. Az új régiót egy meglévő alá helyezi';
 
   @override
   String get repeater_regionsRefresh => 'Régiók frissítése';
@@ -9173,12 +9131,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'Alapja: MeshCore $version';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return 'Build: $id';
   }
 
   @override
@@ -9338,10 +9296,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mcoimg_useInEditor => 'Használat a szerkesztőben';
 
   @override
-  String get mcoimg_transportChannelData => 'Csatorna adat';
+  String get mcoimg_transportChannelData => 'Csatornaadat';
 
   @override
-  String get mcoimg_transportChannelText => 'Csatorna szöveg';
+  String get mcoimg_transportChannelText => 'Csatornaszöveg';
 
   @override
   String get mcoimg_transportDirectMessage => 'Közvetlen üzenet';
@@ -9427,7 +9385,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mcoimg_toolEllipse => 'Ellipszis';
 
   @override
-  String get mcoimg_redo => 'Mégis';
+  String get mcoimg_redo => 'Újra';
 
   @override
   String mcoimg_bytesOver(int bytes) {
@@ -9443,7 +9401,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get mcoimg_compressingFurther =>
-      'Kisebb kódolást keres. Már most elküldheti.';
+      'Kisebb kódolás keresése folyik. Már most elküldheti.';
 
   @override
   String get mcoimg_senderNameUnknown =>
@@ -9984,13 +9942,1397 @@ class AppLocalizationsHu extends AppLocalizations {
   String get companionCli_title => 'Companion CLI';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => 'Nem érkezett válasz.';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'v1.18+ firmware szükséges (ver code 14+)';
 
   @override
   String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+      'Parancsok futtatása ezen a companion rádión';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Kapcsolatok és adatvédelem';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Csevegés szövegmérete: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'A csevegésben két ujjal is nagyíthat';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'Így fognak kinézni az üzenetei.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Alapméret visszaállítása';
+
+  @override
+  String get chat_messagePrivately => 'Privát üzenet';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return '$name hirdetése még nem érkezett meg, ezért nem küldhet neki privát üzenetet.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Hozzáadja a kapcsolatokhoz?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name nincs a kapcsolatai között. Hozzáadja, hogy privát üzenetet küldhessen?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Melyik $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle =>
+      'Több csomópont is ezt a nevet használja';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Kapcsolatok megteltek ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Válasszon kapcsolatot, amelyet erre cserél: $name';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'A kapcsolatlista tele van, és mind kedvenc. Előbb távolítson el egyet.';
+
+  @override
+  String get chat_leastRecentlyActive => 'legrégebben aktív';
+
+  @override
+  String get chat_replaceContactTitle => 'Lecseréli a kapcsolatot?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return 'Eltávolítja $oldName kapcsolatot a rádióról, és hozzáadja ezt: $newName? A(z) $oldName csevegési előzményei megmaradnak.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Csere';
+
+  @override
+  String get shareChannel_title => 'Csatorna megosztása';
+
+  @override
+  String get shareChannel_scanHint =>
+      'Olvassa be a kódot a csatornához való csatlakozáshoz';
+
+  @override
+  String get shareChannel_warning =>
+      'A kód birtokában bárki olvashat és írhat ebben a csatornában. Csak megbízható emberekkel ossza meg.';
+
+  @override
+  String get shareChannel_copyLink => 'Link másolása';
+
+  @override
+  String get shareChannel_linkCopied => 'Csatornalink másolva';
+
+  @override
+  String get shareChannel_shareFailed => 'A csatornát nem sikerült megosztani';
+
+  @override
+  String channelSender_options(String name) {
+    return 'Lehetőségek: $name';
+  }
+
+  @override
+  String get scanner_noRadiosTitle => 'Nem található rádió';
+
+  @override
+  String get scanner_checkRadioOn =>
+      'Be van kapcsolva a rádió, és a közelben van?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Nem csatlakozik már másik telefonhoz vagy alkalmazáshoz? Előbb ott válassza le.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Be van kapcsolva a Bluetooth, és használhatja ez az alkalmazás?';
+
+  @override
+  String get scanner_scanFailedTitle => 'A keresés nem sikerült';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Kapcsolja ki, majd be a Bluetooth-t, aztán koppintson a Keresés gombra.';
+
+  @override
+  String get scanner_locationOffMessage =>
+      'Az Android ezen verziójának a Helyadatokra van szüksége a Bluetooth-eszközök megkereséséhez. Kapcsolja be a Helyadatokat, majd koppintson a Keresés gombra.';
+
+  @override
+  String get scanner_notAllowedTitle =>
+      'Az alkalmazás nem használhatja a Bluetooth-t';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Nyissa meg az eszköz beállításait, engedélyezze a Bluetooth-t ennek az alkalmazásnak, majd koppintson újra a Keresés gombra.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Nyissa meg az Android beállításait, majd az Alkalmazások, ez az alkalmazás, Engedélyek menüt. Engedélyezze a Közeli eszközöket (Android 11 vagy régebbi esetén a Helyet), majd koppintson újra a Keresés gombra.';
+
+  @override
+  String get login_passwordRejected =>
+      'A jelszót nem fogadta el. Ellenőrizze, és próbálja újra.';
+
+  @override
+  String get login_noAnswer =>
+      'Nincs válasz. Lehet kikapcsolva, hatótávon kívül, vagy hibás a jelszó: hibás jelszóra gyakran nem jön válasz. Ellenőrizze a jelszót, vagy módosítsa itt az útválasztást, majd próbálja újra.';
+
+  @override
+  String get login_notSent =>
+      'A bejelentkezést nem sikerült elküldeni. Ellenőrizze, hogy a rádió még csatlakozik-e, majd próbálja újra.';
+
+  @override
+  String get login_usingSavedPassword => 'Bejelentkezés a mentett jelszóval…';
+
+  @override
+  String get snrIndicator_about =>
+      'Ez az ikon mutatja, milyen jól hallja a rádiója a közeli átjátszókat. Több vonal erősebb jelet jelent.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'A rádiója még nem hallott közvetlenül átjátszót. Amikor hall, itt megjelenik a jel, és rákoppintva láthatja a listát.';
+
+  @override
+  String get contacts_showOnMap => 'Mutatás a térképen';
+
+  @override
+  String get contacts_myCode => 'Saját kódom';
+
+  @override
+  String get nav_chats => 'Csevegések';
+
+  @override
+  String get chats_search => 'Keresés csevegésekben és üzenetekben';
+
+  @override
+  String get chats_filterPeople => 'Emberek';
+
+  @override
+  String get chats_noUnread => 'Nincs olvasatlan';
+
+  @override
+  String get chats_noPeople => 'Még nincs üzenetváltás senkivel';
+
+  @override
+  String get chats_noPeopleHint =>
+      'Válasszon egy kapcsolatot, akinek írna. A beszélgetései ezután itt jelennek meg.';
+
+  @override
+  String get chats_empty => 'Még nincs csevegés';
+
+  @override
+  String get chats_emptyHint =>
+      'Koppintson a + gombra, hogy írjon valakinek vagy csatornát adjon hozzá. A beszélgetései itt jelennek meg.';
+
+  @override
+  String get chats_new => 'Új csevegés vagy csatorna';
+
+  @override
+  String get chats_messageContact => 'Üzenet egy kapcsolatnak';
+
+  @override
+  String get chats_noContactsHint =>
+      'Előbb adjon hozzá egy kapcsolatot, utána írhat neki.';
+
+  @override
+  String get chats_manageChannels => 'Csatornák kezelése';
+
+  @override
+  String get chats_pin => 'Rögzítés felülre';
+
+  @override
+  String get chats_unpin => 'Feloldás';
+
+  @override
+  String get chats_pinned => 'Rögzítve';
+
+  @override
+  String get chats_markAllReadConfirm =>
+      'Minden csevegést és csatornát olvasottnak jelöl? Ez nem vonható vissza.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'Üzenetek';
+
+  @override
+  String get chats_nothingFound => 'Nincs találat';
+
+  @override
+  String chats_showAll(int count) {
+    return 'Összes mutatása ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return 'A legújabb $count üzenet látható. A szűkítéshez írjon be többet.';
+  }
+
+  @override
+  String get radioStats_dotHint =>
+      'A felső sávban lévő pont villog, amíg a rádió ad vagy vesz.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Előfordulhat, hogy az útvonal egyik csomópontja hatótávon kívül van vagy ki van kapcsolva.';
+
+  @override
+  String get settingsSearch_hint => 'Keresés a beállításokban';
+
+  @override
+  String get settingsSearch_noResults => 'Nincs egyező beállítás';
+
+  @override
+  String get settingsSearch_wordsNodeName =>
+      'saját nevem, felhasználónév, becenév, átnevezés, név módosítása';
+
+  @override
+  String get settingsSearch_wordsRadio =>
+      'LoRa, frekvencia, hatótáv, előbeállítás, sáv';
+
+  @override
+  String get settingsSearch_wordsTxPower =>
+      'adóteljesítmény, jelerősség, hatótáv, adó';
+
+  @override
+  String get settingsSearch_wordsLocation =>
+      'pozíció, GPS, koordináták, hol vagyok, helyzet';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      'helyzet megosztása, helyzet elrejtése, pozíció, követés, hol vagyok';
+
+  @override
+  String get settingsSearch_wordsTelemetry =>
+      'szenzorok, érzékelők, hőmérséklet, akkumulátor, mérések';
+
+  @override
+  String get settingsSearch_wordsAutoAdd =>
+      'emberek hozzáadása, új névjegyek, ismerősök mentése, automatikus elfogadás';
+
+  @override
+  String get settingsSearch_wordsTheme =>
+      'sötét mód, éjszakai mód, világos mód, megjelenés, kinézet';
+
+  @override
+  String get settingsSearch_wordsColorTheme => 'színek, szín, stílus, háttér';
+
+  @override
+  String get settingsSearch_wordsTextSize =>
+      'betűméret, nagyobb szöveg, nagy betűk, nagyítás, zoom';
+
+  @override
+  String get settingsSearch_wordsLanguage =>
+      'nyelv váltása, magyar, angol, átállítás';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'riasztások, figyelmeztetések, hangok, hang, némítás, csend';
+
+  @override
+  String get settingsSearch_wordsImages => 'képek, kép, fotók, fénykép, kamera';
+
+  @override
+  String get settingsSearch_wordsBattery =>
+      'akku százalék, rossz töltöttségi szint, töltés, töltöttség, elem';
+
+  @override
+  String get settingsSearch_wordsUnits =>
+      'kilométer, mérföld, távolság, méter, láb';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      'térkép letöltése, térkép mentése, nincs internet, internet nélkül';
+
+  @override
+  String get settingsSearch_wordsMapType =>
+      'műhold, műholdas, térképstílus, térkép típusa, domborzati, turistatérkép';
+
+  @override
+  String get settingsSearch_wordsFilter =>
+      'spam, tiltás, üzenetek elrejtése, kéretlen, szemét, tiltott szavak';
+
+  @override
+  String get settingsSearch_wordsTranslation =>
+      'lefordítás, fordító, idegen nyelv, üzenetek fordítása';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'adatok mentése, átvitel, új telefon, importálás, exportálás, biztonsági másolat';
+
+  @override
+  String get settingsSearch_wordsReboot =>
+      'újraindítás, alaphelyzet, lefagyott, nem válaszol, akadozik';
+
+  @override
+  String get settingsSearch_wordsDelete =>
+      'eltávolítás, törlés, kiürítés, takarítás, nullázás';
+
+  @override
+  String get settingsSearch_wordsClock =>
+      'óra, rossz idő, dátum, pontos idő, óra beállítása';
+
+  @override
+  String get settingsSearch_wordsLogs =>
+      'hiba jelentése, hibaelhárítás, diagnosztika, hibák, probléma';
+
+  @override
+  String get settingsSearch_wordsAbout =>
+      'alkalmazás verziója, licencek, súgó, segítség, névjegy';
+
+  @override
+  String get radioStats_noRepeaters => 'Egy sem az elmúlt 30 percben';
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString csomag',
+      one: '1 csomag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => 'Hallott átjátszók';
+
+  @override
+  String get repeatersHeard_info =>
+      'A rádió által az elmúlt 30 percben hallott átjátszók (hirdetések, flood csomagok és keresési válaszok)';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Átjátszók ($countString)';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return 'Rendezés: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString / $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$totalString csomagból $countString',
+      one: '1 csomagból $countString',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first vagy $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first vagy még $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => 'Melyik?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return 'Ezeknek a névjegyeknek közös az azonosítója ($id), így az alkalmazás nem tudja, melyiket hallotta a rádió';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => 'Átjátszók azonosítása';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      'Felkéri a hatótávon belüli átjátszókat, hogy azonosítsák magukat, így a csendesek is listázódnak, és a közös azonosítók nevet kaphatnak';
+
+  @override
+  String get repeatersHeard_identifySend => 'Kérés küldése';
+
+  @override
+  String get repeatersHeard_identifySent =>
+      'Kérés elküldve. A válaszok néhány másodperc múlva érkezhetnek.';
+
+  @override
+  String get repeatersHeard_sortPackets => 'Csomagok';
+
+  @override
+  String get repeatersHeard_sortLastHeard => 'Utoljára hallva';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
+
+  @override
+  String get packetsHeard_title => 'Hallott csomagok';
+
+  @override
+  String packetsHeard_description(int count) {
+    return 'Legújabb elöl. Az alkalmazás az utolsó $count csomagot őrzi meg';
+  }
+
+  @override
+  String get packetsHeard_empty =>
+      'A rádió által hallott csomagok itt jelennek meg';
+
+  @override
+  String get packetsHeard_noMatches => 'Egy csomag sem felel meg a szűrőnek';
+
+  @override
+  String packetsHeard_newPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count új',
+      one: '1 új',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_showNewPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count új csomag megjelenítése',
+      one: '1 új csomag megjelenítése',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_packets => 'Csomagok';
+
+  @override
+  String packetsHeard_listTitle(int count) {
+    return 'Csomagok ($count)';
+  }
+
+  @override
+  String packetsHeard_listTitleFiltered(int shown, int total) {
+    return 'Csomagok ($shown / $total)';
+  }
+
+  @override
+  String packetsHeard_inMinutes(int minutes) {
+    return '$minutes perc alatt';
+  }
+
+  @override
+  String packetsHeard_inDuration(String duration) {
+    return '$duration alatt';
+  }
+
+  @override
+  String get packetsHeard_duplicates => 'Ismétlődések';
+
+  @override
+  String packetsHeard_duplicateShare(int percent, int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$totalString közül $percent%';
+  }
+
+  @override
+  String get packetsHeard_duplicatesHint =>
+      'Csak a többször hallott csomagok megjelenítése';
+
+  @override
+  String get packetsHeard_averageHops => 'Átl. ugrásszám';
+
+  @override
+  String packetsHeard_maxHops(int count) {
+    return 'max. $count';
+  }
+
+  @override
+  String get packetsHeard_perMinute => 'Percenként';
+
+  @override
+  String get packetsHeard_average => 'átl.';
+
+  @override
+  String get packetsHeard_types => 'Típusok';
+
+  @override
+  String get packetsHeard_tapToFilter => 'Koppintson a szűréshez';
+
+  @override
+  String packetsHeard_typeCode(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'grp': 'GRP',
+      'dat': 'DAT',
+      'adv': 'ADV',
+      'dm': 'DM',
+      'ack': 'ACK',
+      'multi': 'MULTI',
+      'pth': 'PTH',
+      'req': 'REQ',
+      'rsp': 'RSP',
+      'anon': 'ANON',
+      'trc': 'TRC',
+      'ctl': 'CTL',
+      'raw': 'RAW',
+      'bad': 'BAD',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_typeCodeOther(int number) {
+    return 'T$number';
+  }
+
+  @override
+  String get packetsHeard_clearFilter => 'Szűrő törlése';
+
+  @override
+  String get packetsHeard_typeAdvert => 'Hirdetés';
+
+  @override
+  String get packetsHeard_typeChannelMessage => 'Csatornaüzenet';
+
+  @override
+  String get packetsHeard_typeChannelData => 'Csatornaadat';
+
+  @override
+  String get packetsHeard_typeDirectMessage => 'Közvetlen üzenet';
+
+  @override
+  String get packetsHeard_typeAck => 'ACK';
+
+  @override
+  String get packetsHeard_typePath => 'Útvonal';
+
+  @override
+  String get packetsHeard_typeTrace => 'Nyomkövetés';
+
+  @override
+  String get packetsHeard_typeRequest => 'Kérés';
+
+  @override
+  String get packetsHeard_typeResponse => 'Válasz';
+
+  @override
+  String get packetsHeard_typeAnonRequest => 'Névtelen kérés';
+
+  @override
+  String get packetsHeard_typeControl => 'Vezérlés';
+
+  @override
+  String get packetsHeard_typeMultipart => 'Többrészes';
+
+  @override
+  String get packetsHeard_typeRaw => 'Nyers';
+
+  @override
+  String packetsHeard_typeOther(int number) {
+    return 'Típus $number';
+  }
+
+  @override
+  String get packetsHeard_typeUnreadable => 'Olvashatatlan';
+
+  @override
+  String packetsHeard_db(String value) {
+    return '${value}dB';
+  }
+
+  @override
+  String packetsHeard_dbm(int value) {
+    return '${value}dBm';
+  }
+
+  @override
+  String packetsHeard_byteCount(int count) {
+    return '${count}B';
+  }
+
+  @override
+  String packetsHeard_ms(int ms) {
+    return '${ms}ms';
+  }
+
+  @override
+  String packetsHeard_seconds(String seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String packetsHeard_snrLabel(String value) {
+    return 'SNR $value dB';
+  }
+
+  @override
+  String packetsHeard_rssiLabel(int value) {
+    return 'RSSI $value dBm';
+  }
+
+  @override
+  String packetsHeard_copyMark(int number, int total) {
+    return '$number/$total';
+  }
+
+  @override
+  String packetsHeard_heardOf(int number, int total) {
+    return 'Hallva: $number / $total';
+  }
+
+  @override
+  String packetsHeard_duplicateNumber(int number) {
+    return 'Ismétlődés $number';
+  }
+
+  @override
+  String packetsHeard_copyNumber(int number) {
+    return '#$number';
+  }
+
+  @override
+  String packetsHeard_after(String time) {
+    return '+$time';
+  }
+
+  @override
+  String get packetsHeard_via => 'via';
+
+  @override
+  String packetsHeard_moreHops(int count) {
+    return 'még $count';
+  }
+
+  @override
+  String get packetsHeard_markYours => 'Saját';
+
+  @override
+  String get packetsHeard_markYourScan => 'Saját keresés';
+
+  @override
+  String get packetsHeard_markNew => 'Új';
+
+  @override
+  String get packetsHeard_markBadSignature => 'Hibás aláírás';
+
+  @override
+  String get packetsHeard_otherChannel => 'Más csatorna';
+
+  @override
+  String packetsHeard_channelHash(String hash) {
+    return 'Csatorna $hash';
+  }
+
+  @override
+  String get packetsHeard_encrypted => 'titkosított';
+
+  @override
+  String packetsHeard_picturePart(String sender, int part, int total) {
+    return 'Kép: $sender · $part/$total. rész';
+  }
+
+  @override
+  String packetsHeard_pictureRepairPart(String sender) {
+    return 'Kép: $sender · javítórész';
+  }
+
+  @override
+  String get packetsHeard_picture => 'Kép';
+
+  @override
+  String packetsHeard_dataType(String type) {
+    return 'Adattípus $type';
+  }
+
+  @override
+  String get packetsHeard_confirmsYours => 'Nyugtázza az üzenetét';
+
+  @override
+  String packetsHeard_moreParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'rész',
+      one: 'rész',
+    );
+    return 'még $count $_temp0';
+  }
+
+  @override
+  String packetsHeard_traceProgress(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'ugrás',
+      one: 'ugrás',
+    );
+    return '$done / $total $_temp0';
+  }
+
+  @override
+  String get packetsHeard_traceDone => 'kész';
+
+  @override
+  String get packetsHeard_discoverRequest => 'Felfedezési kérés';
+
+  @override
+  String get packetsHeard_discoverAnswer => 'Felfedezési válasz';
+
+  @override
+  String packetsHeard_tag(String tag) {
+    return 'címke $tag';
+  }
+
+  @override
+  String packetsHeard_heardYouAt(String snr) {
+    return '$snr jellel hallott minket';
+  }
+
+  @override
+  String get packetsHeard_time => 'Idő';
+
+  @override
+  String get packetsHeard_path => 'Útvonal';
+
+  @override
+  String get packetsHeard_pathZeroHop => 'Közvetlenül a feladótól hallva';
+
+  @override
+  String get packetsHeard_route => 'Útválasztás';
+
+  @override
+  String packetsHeard_hopsToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ugrás',
+      one: 'ugrás',
+    );
+    return 'még $count $_temp0 van hátra';
+  }
+
+  @override
+  String packetsHeard_regionNamed(String name) {
+    return 'régió: $name';
+  }
+
+  @override
+  String get packetsHeard_regionUnknown => 'Ismeretlen régió';
+
+  @override
+  String get packetsHeard_regionNowhere => 'Nem továbbítják';
+
+  @override
+  String get packetsHeard_allRegions => 'minden régió';
+
+  @override
+  String get packetsHeard_signal => 'Jel';
+
+  @override
+  String packetsHeard_signalValue(String snr, int rssi) {
+    return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String get packetsHeard_firstHeard => 'Először hallva';
+
+  @override
+  String get packetsHeard_sentAt => 'Küldés ideje';
+
+  @override
+  String get packetsHeard_compression => 'Tömörítés';
+
+  @override
+  String get packetsHeard_smaz => 'SMAZ';
+
+  @override
+  String get packetsHeard_hash => 'Hash';
+
+  @override
+  String get packetsHeard_key => 'Kulcs';
+
+  @override
+  String get packetsHeard_name => 'Név';
+
+  @override
+  String get packetsHeard_location => 'Hely';
+
+  @override
+  String get packetsHeard_locationNotShared => 'Nincs megosztva';
+
+  @override
+  String get packetsHeard_signedAt => 'Aláírás ideje';
+
+  @override
+  String get packetsHeard_snrPerHop => 'SNR ugrásonként';
+
+  @override
+  String get packetsHeard_bytes => 'Bájtok';
+
+  @override
+  String packetsHeard_sizeBytes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'bájt',
+      one: 'bájt',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String packetsHeard_airtimeMs(int ms) {
+    return 'kb. $ms ms adásidő';
+  }
+
+  @override
+  String packetsHeard_airtimeSeconds(String seconds) {
+    return 'kb. $seconds s adásidő';
+  }
+
+  @override
+  String packetsHeard_field(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'header': 'Fejléc',
+      'transportCodes': 'Átviteli kódok',
+      'pathLength': 'Útvonalhossz',
+      'path': 'Útvonal',
+      'snrs': 'SNR-ek',
+      'destination': 'Cél',
+      'source': 'Forrás',
+      'senderKey': 'Feladó kulcsa',
+      'mac': 'MAC',
+      'encrypted': 'Titkosított',
+      'channelHash': 'Csatorna-hash',
+      'publicKey': 'Nyilvános kulcs',
+      'timestamp': 'Időbélyeg',
+      'signature': 'Aláírás',
+      'flags': 'Jelzők',
+      'location': 'Hely',
+      'features': 'Funkciók',
+      'name': 'Név',
+      'ackCode': 'ACK-kód',
+      'multipart': 'Részek',
+      'tag': 'Címke',
+      'authCode': 'Hitelesítési kód',
+      'traceFlags': 'Jelzők',
+      'traceRoute': 'Útvonal',
+      'controlType': 'Altípus',
+      'typeFilter': 'Típusszűrő',
+      'since': 'Mióta',
+      'snr': 'SNR',
+      'key': 'Kulcs',
+      'other': 'Adat',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_routeType(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {
+      'transportFlood': 'Transport Flood',
+      'flood': 'Flood',
+      'direct': 'Közvetlen',
+      'other': 'Transport közvetlen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_headerValue(String route, String type, int version) {
+    return '$route · $type · v$version';
+  }
+
+  @override
+  String packetsHeard_pathLengthValue(int count, int width) {
+    String _temp0 = intl.Intl.pluralLogic(
+      width,
+      locale: localeName,
+      other: 'bájt',
+      one: 'bájt',
+    );
+    return '$count x $width $_temp0';
+  }
+
+  @override
+  String packetsHeard_idBytes(int width) {
+    return '$width bájtos azonosítók';
+  }
+
+  @override
+  String get packetsHeard_decrypted => 'visszafejtve';
+
+  @override
+  String get packetsHeard_signatureValid => 'Egyezik a kulccsal';
+
+  @override
+  String get packetsHeard_sinceAny => 'Bármikor';
+
+  @override
+  String get packetsHeard_copyAll => 'Összes másolása';
+
+  @override
+  String packetsHeard_copyValue(String name) {
+    return '$name másolása';
+  }
+
+  @override
+  String packetsHeard_valueCopied(String name) {
+    return '$name másolva';
+  }
+
+  @override
+  String get packetsHeard_bytesCopied => 'Csomag bájtjai másolva';
+
+  @override
+  String get packetsHeard_openContact => 'Névjegy megnyitása';
+
+  @override
+  String get packetsHeard_viewPath => 'Útvonal megtekintése';
+
+  @override
+  String get radioStats_sectionRepeaters => 'Látott átjátszók';
+
+  @override
+  String get radioStats_settingsSummary =>
+      'Jel, csomagok, átjátszók és adásidő';
+
+  @override
+  String get radioStats_noReply =>
+      'Még nincs válasz a rádiótól. A Rádió statisztikához v1.11-es vagy újabb companion firmware szükséges';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'Zajszint és a rádió által hallott csomagok, $span';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'Zajszint és csomag-RSSI, $span';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'Zajszint $min és $max dBm között';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'Csomag-RSSI $min és $max dBm között';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'Zajszint';
+
+  @override
+  String get radioStats_legendPackets => 'Csomag-RSSI';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '${minutes}min';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get radioStats_axisNow => 'most';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => 'csomag percenként';
+
+  @override
+  String get radioStats_axisSecondsPerMinute =>
+      'adásban töltött másodperc percenként';
+
+  @override
+  String get radioStats_sectionPackets => 'Legutóbbi csomagok';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'A rádió által hallott csomagok, $span';
+  }
+
+  @override
+  String get radioStats_lastPacket => 'Utolsó csomag';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return '$seconds mp-e';
+  }
+
+  @override
+  String get radioStats_heard => 'Hallott';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes perc';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return 'Percenként hallott csomagok, $span';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return 'Legtöbb egy perc alatt: $count';
+  }
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return 'Egy sem az elmúlt $minutes percben';
+  }
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'A rádió által hallott átjátszók, $span';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString további';
+  }
+
+  @override
+  String get radioStats_timeOnAir => 'Adásidő';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return '$minutes perces átlag';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => 'átlag, indulás óta';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'A rádió adással és vétellel töltött ideje, $span';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => 'Adásidő indulás óta';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return 'Összesítés a rádió indulása óta ($duration ezelőtt)';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return 'utolsó $minutes perc';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return 'utolsó $seconds mp';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'Az adatok akkor a legrészletesebbek, ha ez az ablak nyitva van (1 mp-enként olvas, háttérben 30 mp-enként)';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return 'Percenként adásban töltött másodpercek, $span';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return 'Adás $tx s, vétel $rx s';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'zajszint ${dbm}dBm';
+  }
+
+  @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets csomag',
+      one: '1 csomag',
+    );
+    return '$used / $max · $_temp0';
+  }
+
+  @override
+  String telemetry_repeatedLabel(String label, int number) {
+    return '$label $number';
+  }
+
+  @override
+  String get telemetry_requests => 'Kérések';
+
+  @override
+  String telemetry_intervalValue(int seconds) {
+    return '${seconds}mp';
+  }
+
+  @override
+  String get telemetry_shorterInterval => 'Rövidebb intervallum';
+
+  @override
+  String get telemetry_longerInterval => 'Hosszabb intervallum';
+
+  @override
+  String get telemetry_fewerRequests => 'Kevesebb kérés';
+
+  @override
+  String get telemetry_moreRequests => 'Több kérés';
+
+  @override
+  String telemetry_valueRange(int min, int max) {
+    return 'Adjon meg egy számot $min és $max között';
+  }
+
+  @override
+  String get telemetry_start => 'Indítás';
+
+  @override
+  String get telemetry_stop => 'Leállítás';
+
+  @override
+  String telemetry_autoProgress(int current, int total) {
+    return 'Kérés: $current/$total';
+  }
+
+  @override
+  String telemetry_autoNext(int seconds) {
+    return 'Következő ${seconds}mp múlva';
+  }
+
+  @override
+  String get telemetry_autoWaiting => 'Várakozás…';
+
+  @override
+  String get telemetry_autoNoReply => 'Nem jött válasz az utolsó kérésre';
+
+  @override
+  String telemetry_autoSummary(int seconds, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kérés',
+      one: '1 kérés',
+    );
+    return '${seconds}mp-enként, $_temp0';
+  }
+
+  @override
+  String telemetry_updated(String time) {
+    return 'Frissítve: $time';
+  }
+
+  @override
+  String get telemetry_history => 'Előzmények';
+
+  @override
+  String telemetry_historySubtitle(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count válasz $time óta',
+      one: '1 válasz $time óta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_chartsNeedTwo =>
+      'A grafikonok a második választól jelennek meg';
+
+  @override
+  String get telemetry_moreRepliesHint =>
+      'A grafikonok a második választól jelennek meg. Indítsa el az automatikus frissítést, vagy frissítsen, hogy több választ gyűjtsön.';
+
+  @override
+  String get telemetry_noReplyTitle => 'Nincs válasz';
+
+  @override
+  String get telemetry_rememberReplies => 'Válaszok megőrzése';
+
+  @override
+  String telemetry_rememberDescription(int count) {
+    return 'Utolsó $count válasz, GPS-szel';
+  }
+
+  @override
+  String get telemetry_nothingSaved => 'Még nincs mentett válasz';
+
+  @override
+  String telemetry_savedSince(int count, String date) {
+    return '$count mentve, $date óta';
+  }
+
+  @override
+  String get telemetry_clearSaved => 'Mentett válaszok törlése';
+
+  @override
+  String get telemetry_clearSavedTitle => 'Törli a mentett válaszokat?';
+
+  @override
+  String telemetry_clearSavedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ezzel törli a csomópont $count mentett válaszát.',
+      one: 'Ezzel törli a csomópont 1 mentett válaszát.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_stopRememberingTitle =>
+      'Leállítja a válaszok megőrzését?';
+
+  @override
+  String telemetry_stopRememberingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A kikapcsolás törli a csomópont $count mentett válaszát.',
+      one: 'A kikapcsolás törli a csomópont 1 mentett válaszát.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_turnOff => 'Kikapcsolás';
+
+  @override
+  String get telemetry_rangeVisit => 'Ez a látogatás';
+
+  @override
+  String telemetry_rangeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nap',
+      one: '$count nap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_rangeAll => 'Összes';
+
+  @override
+  String get telemetry_table => 'Táblázat';
+
+  @override
+  String get telemetry_charts => 'Grafikonok';
+
+  @override
+  String get telemetry_joinDots => 'Pontok összekötése';
+
+  @override
+  String telemetry_min(String value) {
+    return 'Min. $value';
+  }
+
+  @override
+  String telemetry_avg(String value) {
+    return 'Átl. $value';
+  }
+
+  @override
+  String telemetry_max(String value) {
+    return 'Max. $value';
+  }
+
+  @override
+  String get telemetry_visitsNote => 'A szaggatott vonal új látogatást jelöl.';
+
+  @override
+  String telemetry_positions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pozíció',
+      one: '1 pozíció',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String telemetry_chartDescription(
+    String label,
+    int count,
+    String min,
+    String max,
+    String latest,
+  ) {
+    return '$label: $count válasz, $min és $max között, legutóbbi $latest';
+  }
+
+  @override
+  String get backupRestore_telemetryHistory => 'Telemetria-előzmények';
 }

@@ -3,9 +3,19 @@
 ## How to Access
 
 - From the Device Screen: tap the tune/sliders icon in the app bar
-- From Contacts or Channels: overflow menu (three-dot) → Settings
+- From Chats, Contacts, Channels or Map: overflow menu (three-dot) → Settings
 
 Settings opens while disconnected too; rows that need the radio are disabled or show what the app remembers.
+
+## Search Settings
+
+The search field at the top of Settings finds settings on this screen and on Radio Settings, Location, Contact Settings, Privacy, App Settings and Message Filter.
+
+- It matches titles, descriptions, section names and everyday words, so "font size" finds **Chat text size** and "dark mode" finds **Theme**. Small misspellings work when nothing matches exactly.
+- Each result shows where the setting is. Tapping it opens that page, scrolls to the setting and outlines it for a moment. If the setting is hidden until a switch is on, the switch is shown instead.
+- Actions such as **Reboot Device** and **Delete All Contacts** are only shown in the list, not run.
+- Settings that need the radio are listed but disabled while disconnected.
+- Going back returns to the results. The clear button, or going back again, returns to the full list.
 
 ## Settings Screen Layout
 
@@ -14,11 +24,12 @@ The settings screen is a scrollable list of cards:
 1. [Device Info](#device-info)
 2. [Node Settings](#node-settings)
 3. [Location](#location)
-4. [App Settings](#app-settings) (link to sub-screen)
-5. [Actions](#actions)
-6. [Backup & Restore and Export Data](#backup--restore-and-export-data)
-7. [Debug](#debug)
-8. [About](#about)
+4. [Contacts & Privacy](#contacts--privacy)
+5. [App Settings](#app-settings) (link to sub-screen)
+6. [Actions](#actions)
+7. [Backup & Restore and Export Data](#backup--restore-and-export-data)
+8. [Debug](#debug)
+9. [About](#about)
 
 Every entry opens its own page. Settings stored on the radio (Node Name, Radio Settings, Location, Contact Settings, Privacy) are sent only when you tap **Save**, which appears once something changes. Leaving with unsaved changes asks to discard or save. While disconnected, the page stays open with a banner and Save is disabled. A failed save keeps your edits.
 
@@ -35,7 +46,7 @@ Read-only information about the radio. Values the app doesn't know are hidden (t
 | Section | Shows |
 |---|---|
 | Header | Name, status and link chips (tap them to open Node Name while connected), "Last connected" while disconnected, and the public key; tap the key to open Share Contact |
-| Status | Battery (% and voltage; alert icon at 15% or below; tap to open Telemetry), noise floor (tap to open Radio Stats), contacts and channels (used / max; tap to switch to that tab, which replaces the page history, so Back does not return), radio uptime (tap to reboot the radio), how long the link has been connected |
+| Status | Battery (% and voltage; alert icon at 15% or below; tap to open Telemetry), noise floor (tap to open Radio Stats; unknown until the radio has measured it), contacts and channels (used / max; tap to switch to that tab, which replaces the page history, so Back does not return), radio uptime (tap to reboot the radio), how long the link has been connected |
 | Device | Model, firmware, build date, storage (used / total), radio clock (how far ahead or behind the phone, and its time; tap to sync it) |
 | Connection | Link and its address (on iOS and macOS, Bluetooth shows an ID from the system instead), connected since (the time, and how long under it) or last connected; on Bluetooth, the signal (updated every 10 s; not shown on Windows and Linux) and the Bluetooth PIN |
 | Telemetry | Temperatures, humidity and pressure the radio reports, and a row to Telemetry |
@@ -87,8 +98,8 @@ Opens a page pre-populated with the radio's current settings.
 
 Open region management to add/fetch names and select a default flood scope. Channel chat can override it; clearing an override inherits the default. See [Regions](regions.md), including message labels and temporary reply-region choices.
 
-### Radio stats
-Opens the radio statistics screen for the paired radio: noise floor, last RSSI, last SNR, and total TX/RX airtime. Only enabled when connected to a device that supports companion radio stats (firmware code 8+). See the [radio-statistics guide](radio-statistics.md).
+### Radio Stats
+Opens Radio Stats for the connected radio: signal (last SNR, last RSSI, noise floor and a chart of up to 3 minutes), recent packets with a row to Packets Heard, the repeaters seen with a row to Repeaters Heard, airtime, and airtime since the radio started. Only enabled when the connected radio reports version code 8 or newer: firmware v1.11 or newer, and v1.10, which reports the same code but has no stats (the page then says so). See the [radio-statistics guide](radio-statistics.md).
 
 ---
 
@@ -102,6 +113,10 @@ The location is shown on the map, used when you share your location, and sent in
 - With GPS hardware (`gps` custom variable): **Enable GPS** keeps the location updated from the radio's GPS; **Update interval** (60-86399 s, default 900)
 
 **Save** validates all fields, then sends the GPS switch (if changed), the interval and the coordinates.
+
+---
+
+## Contacts & Privacy
 
 ### Contact Settings
 - **Auto-add contacts**: users, repeaters, room servers and sensors. Newly heard nodes of the enabled types are added to the radio's contacts; others can be added later from Discovered Contacts
@@ -124,9 +139,10 @@ A dedicated sub-screen for app-level preferences (nothing here is sent to the de
 ### Appearance
 - **Theme**: System / Light / Dark, the brightness of the standard MeshCore theme. While a custom, preset, or holiday theme is active, no option is selected; tapping one returns to the standard theme
 - **Color theme**: Opens the Themes screen: the standard MeshCore theme, built-in presets, holiday themes, and your own themes (create, edit, share codes, `.jsonl` import/export). See [Themes](themes.md)
+- **Chat text size**: slider from 80% to 180% with a sample message that changes as you drag. It is the same setting as pinching with two fingers in a chat. **Reset to default size** returns to 100%
 - **Automatic holiday themes** (on by default, toggled on the Themes screen as **Switch automatically**): Shows the Halloween, Thanksgiving, Christmas, or New Year's theme from 17 days before each holiday through the day itself, then restores your own theme. Picking any theme or Light/Dark keeps your choice for the rest of that holiday; turn the toggle off to stop it entirely. See [Automatic holiday themes](themes.md#automatic-holiday-themes)
 - **Holiday message animations** (on by default): Plays a short animation when a holiday greeting arrives in or is sent from an open chat. See [Holiday message animations](themes.md#holiday-message-animations)
-- **Language**: System default or one of 19 languages (English, French, Spanish, German, Polish, Slovenian, Portuguese, Italian, Chinese, Swedish, Dutch, Slovak, Czech, Bulgarian, Russian, Ukrainian, Hungarian, Japanese, Korean). System default uses the first of the system's preferred languages the app supports, or English when it supports none (on iOS and macOS, a device region set to Portugal picks Portuguese (Portugal) instead)
+- **Language**: System default or one of 19 languages, each listed by its own name whatever language the app is in (English, French, Spanish, German, Polish, Slovenian, Portuguese, Italian, Chinese, Swedish, Dutch, Slovak, Czech, Bulgarian, Russian, Ukrainian, Hungarian, Japanese, Korean). System default uses the first of the system's preferred languages the app supports, or English when it supports none (on iOS and macOS, a device region set to Portugal picks Portuguese (Portugal) instead)
 
 ### Notifications
 - **Master enable/disable**: Requests OS permission when enabling. On web it asks the browser; when the browser has blocked the site, the row says to allow notifications in the browser settings instead. A browser without the Notification API or service workers does not show this section. See [Notifications on web](notifications.md#web)
@@ -227,7 +243,8 @@ One-tap device operations. While an action waits for the radio, its row shows a 
 | Refresh Contacts | Re-requests the full contact list |
 | Reboot Device | Confirmation dialog → reboots the device; a message confirms the command was sent (shown in warning color). The row is disabled, without the warning color, while the radio is offline |
 | Delete All Paths | Confirmation dialog → clears the app's path history for all contacts, not the paths stored on the radio (shown in error color) |
-| Delete All Contacts | Confirmation dialog warns that every contact is removed from the radio and its chat history is deleted → removes every contact stored on the radio, and the app's messages and other local state for each (shown in error color). The row is disabled, without the error color, while the radio is offline. A message reports how many contacts were removed |
+| Delete All Telemetry History | Confirmation dialog → empties the telemetry replies saved for every node of this radio ([Remember Replies](repeater-management.md#history)); nodes that remember replies go on doing so. Works offline (shown in error color) |
+| Delete All Contacts | Confirmation dialog warns that every contact is removed from the radio and its chat history and saved telemetry are deleted → removes every contact stored on the radio, and the app's messages and other local state for each (shown in error color). The row is disabled, without the error color, while the radio is offline. A message reports how many contacts were removed |
 
 ---
 
@@ -241,7 +258,7 @@ Both backup pages open without a radio and show a banner while it is disconnecte
 
 A password protects the backup file. Leave the password blank to create an unprotected file. Backups may contain your radio's private key, channel keys, messages and saved repeater and room passwords (part of App Settings), so store them carefully.
 
-Choose individual items to include, or tap **Select All** to include everything. Location settings include the saved coordinates, GPS enable state and interval, contact discovery options, and privacy/adverts settings. The private-key option is off by default because it changes the radio's identity when restored. Some radios do not allow identity backup or restore, and the app will let you know if this feature is unavailable.
+Choose individual items to include, or tap **Select All** to include everything. Location settings include the saved coordinates, GPS enable state and interval, contact discovery options, and privacy/adverts settings. **Telemetry History** (in the Contacts group) holds the telemetry replies saved with Remember Replies on a node's History page. The private-key option is off by default because it changes the radio's identity when restored. Some radios do not allow identity backup or restore, and the app will let you know if this feature is unavailable.
 
 Model settings are backed up, but model files are not. Received image files and cached map tiles are not included.
 

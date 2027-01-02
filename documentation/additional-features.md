@@ -30,6 +30,7 @@ English, French, Spanish, German, Polish, Slovenian, Portuguese, Italian, Chines
 
 ### How It Works
 - All UI strings go through Flutter's ARB localization system
+- The picker lists each language by its own name (Deutsch, Українська, 中文)
 - Language can follow the system locale or be explicitly overridden
 - A system language the app does not support falls back to English (see the Language setting for an iOS and macOS exception)
 - Changes take effect immediately
@@ -74,6 +75,7 @@ Sends your text exactly as typed. Every app can read it.
 - "Compress only if smaller": a message is sent compressed only when the encoded result is shorter. Otherwise the original text is sent, so turning SMAZ on does not compress every message
 - Compressed messages are sent as `s:` followed by base64 data. MeshCore Open decodes them back to exactly the original text. **Apps that do not understand SMAZ** show the `s:...` text instead
 - The codec works on ASCII. Non-English text rarely benefits and may grow
+- A message that is still too long for one packet can go out in two; see [Two-packet messages](chat-and-messaging.md#two-packet-messages). This also works with Cyr2Lat
 
 ### Cyr2Lat (character substitution)
 - Replaces some Cyrillic letters with lookalike Latin ones (for example `А→A`, `З→3`, `Ь→b`). Many Cyrillic letters take two bytes in UTF-8 and Latin ones take one, so some Cyrillic messages get shorter
@@ -87,7 +89,7 @@ Both are off by default. Settings saved before this selector existed are kept.
 ## Channel and Community QR Scanner
 
 ### How to Access
-From Channels screen → "+" FAB → "Scan a QR Code"
+From Chats → "+" → Add Channel, or Channels screen → "+" FAB → "Scan a QR Code"
 
 ### What the User Sees
 A live QR scanner view with instruction text overlay. The picture button in the app bar (**Scan QR from Gallery**) reads a QR code from a saved picture and handles it like a camera scan. On Windows and Linux there is no camera: the screen says so and offers the same picture button. See [Import from a QR Code](contacts.md#import-from-a-qr-code) for how each platform reads QR codes.
@@ -246,15 +248,15 @@ Exports contacts with GPS coordinates to a `.gpx` file: the share sheet on phone
 
 ---
 
-## Pinch-to-Zoom Chat Text
+## Chat Text Size
 
 ### What It Does
-Users can pinch to scale all chat text up or down within a session.
+Makes all chat text larger or smaller: pinch with two fingers in a chat, or use the **Chat text size** slider in App Settings → Appearance. Double-tap in a chat, or tap **Reset to default size**, to go back to 100%.
 
 ### How It Works
-- Implemented via `ChatTextScaleService` and `ChatZoomWrapper`
+- Implemented via `ChatTextScaleService`, `ChatZoomWrapper` (pinch) and `ChatTextSizeSetting` (slider)
 - Scale range: 0.8× to 1.8×
-- The chosen scale persists across the session via the service
+- The chosen size is saved and kept after a restart
 
 ---
 
@@ -275,7 +277,7 @@ On Android, a foreground service (`background_service.dart`) keeps the connectio
 
 ## URL Image Previews
 
-Enable URL images per contact in Chat → overflow → Contact Settings, or per channel in Channels → long-press (or right-click in a desktop app or desktop browser) → Edit. Supported references include direct PNG/JPEG/WebP URLs, pyx.li links, ibb.co sharing pages, and IPFS references/gateway URLs.
+Enable URL images per contact in Chat → overflow → Contact Settings, or per channel in Chats or Channels → long-press (or right-click in a desktop app or desktop browser) → Edit. Supported references include direct PNG/JPEG/WebP URLs, pyx.li links, ibb.co sharing pages, and IPFS references/gateway URLs.
 
 The message sends a reference; image retrieval needs internet access and makes requests to the relevant host or gateway. This differs from [image packets transmitted over the mesh](image-messages.md). With previews disabled, the chat may indicate that a message contains a possible image URL.
 

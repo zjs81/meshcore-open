@@ -31,8 +31,6 @@
   "common_retry": "Nogmaals proberen",
   "common_hide": "Verbergen",
   "common_remove": "Verwijderen",
-  "common_enable": "Inschakelen",
-  "common_disable": "Uitschakelen",
   "common_autoRefresh": "Automatisch vernieuwen",
   "common_interval": "Tijdsinterval",
   "common_reboot": "Herstarten",
@@ -116,9 +114,12 @@
   "settings_deleteAllPaths": "Alle paden verwijderen",
   "settings_deleteAllPathsSubtitle": "Wis de padgeschiedenis van de app voor alle contacten",
   "settings_allPathsDeleted": "Paden verwijderd",
+  "settings_deleteAllTelemetry": "Alle telemetriegeschiedenis verwijderen",
+  "settings_deleteAllTelemetrySubtitle": "Verwijder de opgeslagen telemetrie-antwoorden van alle nodes",
+  "settings_allTelemetryDeleted": "Telemetriegeschiedenis verwijderd",
   "settings_deleteAllContacts": "Alle contacten verwijderen",
   "settings_deleteAllContactsSubtitle": "Alle op de radio opgeslagen contacten verwijderen",
-  "settings_deleteAllContactsConfirm": "Alle contacten worden van de radio verwijderd, de chatgeschiedenis wordt verwijderd en dit kan niet ongedaan worden gemaakt.",
+  "settings_deleteAllContactsConfirm": "Alle contacten worden van de radio verwijderd, de chatgeschiedenis en telemetrie worden verwijderd en dit kan niet ongedaan worden gemaakt.",
   "settings_deleteAllContactsProgress": "{done} van {total} verwijderen",
   "settings_allContactsDeleted": "{count, plural, =1{1 contact verwijderd} other{{count} contacten verwijderd}}",
   "settings_contactsRefreshed": "Contacten vernieuwd",
@@ -304,7 +305,7 @@
     }
   },
   "contacts_removeFromContacts": "Verwijderen uit contacten",
-  "contacts_removeFromContactsConfirm": "{contactName} wordt verplaatst naar Ontdekte contacten. De chatgeschiedenis wordt verwijderd.",
+  "contacts_removeFromContactsConfirm": "{contactName} wordt verplaatst naar Ontdekte contacten. De chatgeschiedenis en telemetrie worden verwijderd.",
   "contacts_keepChatHistory": "Chatgeschiedenis behouden",
   "contacts_remove": "Verwijderen",
   "contacts_removeAutoAddNote": "Je radio voegt dit contacttype automatisch toe, dus het komt terug zodra het weer een advert verstuurt. Zet automatisch toevoegen uit in de Contactinstellingen om het verwijderd te houden.",
@@ -1058,7 +1059,6 @@
   "repeater_received": "Ontvangen",
   "repeater_duplicates": "Duplicaten",
   "repeater_daysHoursMinsSecs": "{days} dagen {hours} uur {minutes} minuten {seconds} seconden",
-  "repeater_hoursMinsSecs": "{hours} uur {minutes} minuten {seconds} seconden",
   "@repeater_daysHoursMinsSecs": {
     "placeholders": {
       "days": {
@@ -1075,6 +1075,7 @@
       }
     }
   },
+  "repeater_hoursMinsSecs": "{hours} uur {minutes} minuten {seconds} seconden",
   "repeater_packetTxTotal": "Totaal: {total}, Flood: {flood}, Direct: {direct}",
   "@repeater_packetTxTotal": {
     "placeholders": {
@@ -1393,14 +1394,6 @@
   "repeater_gpsNote": "Het gps-commando is geïntroduceerd om locatiegerelateerde zaken te beheren.",
   "telemetry_receivedData": "Ontvangen Telemetriedata",
   "telemetry_requestTimeout": "Time-out bij telemetrieverzoek.",
-  "telemetry_errorLoading": "Fout bij het laden van de telemetrie: {error}",
-  "@telemetry_errorLoading": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "telemetry_digitalInputLabel": "Digitale ingang",
   "telemetry_digitalOutputLabel": "Digitale uitgang",
   "telemetry_analogInputLabel": "Analoge ingang",
@@ -1436,7 +1429,6 @@
   "telemetry_concentrationValue": "{ppm} ppm",
   "telemetry_percentageValue": "{percent}%",
   "telemetry_analogValue": "{value}",
-  "telemetry_autoFetchQuantity": "Aantal aanvragen",
   "telemetry_error": "Kan gegevens niet ophalen",
   "telemetry_noData": "Geen telemetriedata beschikbaar.",
   "telemetry_channelTitle": "Kanaal {channel}",
@@ -1495,11 +1487,19 @@
   "channelPath_otherObservedPaths": "Overige Waargenomen Paden",
   "channelPath_repeaterHops": "Repeater-hops",
   "channelPath_noHopDetails": "Voor dit pakket zijn geen hopdetails beschikbaar.",
+  "channelPath_tooLongForRoute": "Dit bericht was te lang, waardoor de radio het pad niet kon doorgeven.",
   "channelPath_messageDetails": "Details Bericht",
   "channelPath_senderLabel": "Afzender",
   "channelPath_timeLabel": "Tijd",
   "channelPath_repeatsLabel": "Herhalingen",
   "channelPath_pathLabel": "Pad {index}",
+  "@channelPath_pathLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "channelPath_observedLabel": "Waargenomen",
   "channelPath_observedPathTitle": "Waargenomen pad {index} • {hops}",
   "@channelPath_observedPathTitle": {
@@ -1567,13 +1567,6 @@
       }
     }
   },
-  "@channelPath_pathLabel": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
   "channelPath_pathLabelTitle": "Pad",
   "channelPath_observedPathHeader": "Waargenomen Pad",
   "channelPath_selectedPathLabel": "{label} • {prefixes}",
@@ -1601,6 +1594,11 @@
   "listFilter_roomServers": "Roomservers",
   "listFilter_unreadOnly": "Alleen ongelezen",
   "listFilter_newGroup": "Nieuwe groep",
+  "repeater_neighbors": "Buren",
+  "repeater_neighborsSubtitle": "Bekijk zero-hop-buren.",
+  "neighbors_receivedData": "Ontvangen burengegevens",
+  "neighbors_requestTimedOut": "Time-out bij burenverzoek.",
+  "neighbors_errorLoading": "Fout bij het laden van buren: {error}",
   "@neighbors_errorLoading": {
     "placeholders": {
       "error": {
@@ -1608,11 +1606,6 @@
       }
     }
   },
-  "repeater_neighbors": "Buren",
-  "repeater_neighborsSubtitle": "Bekijk zero-hop-buren.",
-  "neighbors_receivedData": "Ontvangen burengegevens",
-  "neighbors_requestTimedOut": "Time-out bij burenverzoek.",
-  "neighbors_errorLoading": "Fout bij het laden van buren: {error}",
   "neighbors_repeatersNeighbors": "Buren van repeaters",
   "neighbors_noData": "Geen gegevens van buren beschikbaar.",
   "channels_createPrivateChannelDesc": "Beveiligd met een geheime sleutel.",
@@ -1648,6 +1641,7 @@
   },
   "channels_enterHashtag": "Voer hashtag in",
   "channels_hashtagHint": "bijv. #team",
+  "neighbors_unknownContact": "Onbekende {pubkey}",
   "@neighbors_unknownContact": {
     "placeholders": {
       "pubkey": {
@@ -1655,6 +1649,7 @@
       }
     }
   },
+  "neighbors_heardAgo": "Gehoord: {time} geleden",
   "@neighbors_heardAgo": {
     "placeholders": {
       "time": {
@@ -1662,8 +1657,6 @@
       }
     }
   },
-  "neighbors_unknownContact": "Onbekende {pubkey}",
-  "neighbors_heardAgo": "Gehoord: {time} geleden",
   "settings_locationGPSEnable": "GPS inschakelen",
   "settings_locationGPSEnableSubtitle": "Houdt de locatie bijgewerkt via de GPS van de radio.",
   "settings_locationIntervalSec": "Update-interval (seconden)",
@@ -1671,62 +1664,6 @@
   "settings_locationIntervalInvalid": "Het interval moet minstens 60 seconden en minder dan 86400 seconden zijn.",
   "contacts_manageRoom": "Roomserver beheren",
   "room_management": "Roomserverbeheer",
-  "@community_joinConfirmation": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_created": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_joined": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_qrInstructions": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_alreadyMemberMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_deleteConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_deleted": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_forCommunity": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "community_title": "Community",
   "common_ok": "OK",
   "community_createDesc": "Maak een nieuwe community en deel deze via QR-code.",
@@ -1734,6 +1671,13 @@
   "community_join": "Deelnemen",
   "community_joinTitle": "Deelnemen aan community",
   "community_joinConfirmation": "Wil je je aansluiten bij de community \"{name}\"?",
+  "@community_joinConfirmation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_scanQr": "Community-QR scannen",
   "community_scanInstructions": "Richt de camera op een community-QR-code",
   "community_showQr": "Toon QR-code",
@@ -1742,13 +1686,41 @@
   "community_name": "Communitynaam",
   "community_enterName": "Voer de communitynaam in",
   "community_created": "Community \"{name}\" aangemaakt",
+  "@community_created": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_joined": "Deelgenomen aan community \"{name}\"",
+  "@community_joined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_qrTitle": "Community delen",
   "community_qrInstructions": "Scan deze QR-code om deel te nemen aan \"{name}\"",
+  "@community_qrInstructions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_hashtagPrivacyHint": "Community hashtag-kanalen zijn alleen toegankelijk voor leden van de community",
   "community_invalidQrCode": "Ongeldige community QR-code",
   "community_alreadyMember": "Al lid",
   "community_alreadyMemberMessage": "Je bent al lid van \"{name}\".",
+  "@community_alreadyMemberMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_addPublicChannel": "Openbaar communitykanaal toevoegen",
   "community_addPublicChannelHint": "Voeg automatisch het openbare kanaal van deze community toe",
   "community_noCommunities": "Nog geen communities",
@@ -1756,6 +1728,13 @@
   "community_manageCommunities": "Communities beheren",
   "community_delete": "Community verlaten",
   "community_deleteConfirm": "\"{name}\" verlaten?",
+  "@community_deleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_deleteChannelsWarning": "Dit verwijdert ook {count} kanaal/kanalen en hun berichten.",
   "@community_deleteChannelsWarning": {
     "placeholders": {
@@ -1765,6 +1744,13 @@
     }
   },
   "community_deleted": "Community \"{name}\" verlaten",
+  "@community_deleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_addHashtagChannel": "Voeg Community Hashtag toe",
   "community_addHashtagChannelDesc": "Voeg een hashtag-kanaal toe aan deze community",
   "community_selectCommunity": "Community selecteren",
@@ -1773,28 +1759,7 @@
   "community_communityHashtag": "Community-hashtag",
   "community_communityHashtagDesc": "Alleen zichtbaar voor leden van de community",
   "community_forCommunity": "Voor {name}",
-  "@community_regenerateSecretConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_secretRegenerated": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_secretUpdated": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_scanToUpdateSecret": {
+  "@community_forCommunity": {
     "placeholders": {
       "name": {
         "type": "String"
@@ -1802,13 +1767,34 @@
     }
   },
   "community_secretRegenerated": "Geheim opnieuw gegenereerd voor \"{name}\"",
+  "@community_secretRegenerated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_regenerateSecret": "Geheim opnieuw genereren",
   "community_regenerateSecretConfirm": "De geheime sleutel voor \"{name}\" opnieuw genereren? Alle leden moeten de nieuwe QR-code scannen om te blijven communiceren.",
+  "@community_regenerateSecretConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_regenerate": "Opnieuw genereren",
   "community_updateSecret": "Geheim bijwerken",
   "community_secretUpdated": "Geheim gewijzigd voor \"{name}\"",
+  "@community_secretUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_scanToUpdateSecret": "Scan de nieuwe QR-code om het geheim voor \"{name}\" bij te werken",
-  "@contacts_pathTraceTo": {
+  "@community_scanToUpdateSecret": {
     "placeholders": {
       "name": {
         "type": "String"
@@ -1827,6 +1813,13 @@
   "contacts_roomPing": "Ping roomserver",
   "contacts_chatTraceRoute": "Route traceren",
   "contacts_pathTraceTo": "Route traceren naar {name}",
+  "@contacts_pathTraceTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "appSettings_languageUk": "Oekraïens",
   "contacts_invalidAdvertFormat": "Ongeldige contactgegevens",
   "contacts_contactImportFailed": "Contact kon niet geïmporteerd worden.",
@@ -1925,10 +1918,8 @@
   "scanner_browserCannotConnectMessage": "Open deze pagina via HTTPS in Chrome of Edge op een computer, of in Chrome op Android. Of gebruik de MeshCore Open-app.",
   "scanner_bluetoothOff": "Bluetooth is uitgeschakeld",
   "snrIndicator_lastSeen": "Laatst gezien",
-  "snrIndicator_nearByRepeatersDescription": "Repeaters die je radio rechtstreeks heeft gehoord, meest recent gehoord eerst.",
   "snrIndicator_unknownRepeater": "Onbekende repeater",
   "snrIndicator_unknownRepeaterHint": "Deze repeater staat nog niet in je contacten. Naam, locatie en opties verschijnen zodra je radio zijn advert ontvangt.",
-  "snrIndicator_nearByRepeaters": "Repeaters in de buurt",
   "chat_ShowAllPaths": "Toon alle paden",
   "settings_clientRepeat": "Off-Grid Herhaalmodus",
   "settings_clientRepeatDescription": "Laat dit apparaat pakketten herhalen. Bedoeld voor plekken zonder repeaterdekking.\n\nDeze modus gebruikt een beperkte set frequenties. Zet je hem AAN, dan verlies je waarschijnlijk de verbinding met de rest van de mesh. Alle nodes waarmee je communiceert moeten dezelfde frequentie, bandbreedte en spreadingfactor (SF) gebruiken. Alleen de coding rate (CR) mag verschillen.",
@@ -2084,26 +2075,8 @@
   "listFilter_removeFromFavorites": "Verwijderen uit favorieten",
   "listFilter_favorites": "Favorieten",
   "listFilter_addToFavorites": "Toevoegen aan favorieten",
-  "@contacts_searchFavorites": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
-  "@contacts_searchUsers": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
+  "contacts_unread": "Ongelezen",
+  "contacts_searchRepeaters": "Zoek {number}{str} Repeaters...",
   "@contacts_searchRepeaters": {
     "placeholders": {
       "number": {
@@ -2114,6 +2087,30 @@
       }
     }
   },
+  "contacts_searchContactsNoNumber": "Zoek contacten...",
+  "contacts_searchUsers": "Zoek {number}{str} gebruikers...",
+  "@contacts_searchUsers": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts_searchFavorites": "Zoek {number}{str} favorieten...",
+  "@contacts_searchFavorites": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts_searchRoomServers": "Zoek {number}{str} Room servers...",
   "@contacts_searchRoomServers": {
     "placeholders": {
       "number": {
@@ -2124,12 +2121,6 @@
       }
     }
   },
-  "contacts_unread": "Ongelezen",
-  "contacts_searchRepeaters": "Zoek {number}{str} Repeaters...",
-  "contacts_searchContactsNoNumber": "Zoek contacten...",
-  "contacts_searchUsers": "Zoek {number}{str} gebruikers...",
-  "contacts_searchFavorites": "Zoek {number}{str} favorieten...",
-  "contacts_searchRoomServers": "Zoek {number}{str} Room servers...",
   "contactsSettings_autoAddUsersTitle": "Gebruikers",
   "contactsSettings_title": "Instellingen voor contacten",
   "settings_contactSettings": "Contactinstellingen",
@@ -2226,6 +2217,7 @@
   "usbErrorNoDeviceSelected": "Geen USB-apparaat is geselecteerd.",
   "usbErrorPortClosed": "De USB-verbinding is niet actief.",
   "usbFallbackDeviceName": "Web Serial-apparaat",
+  "usbConnectionFailed": "Fout bij de USB-verbinding: {error}",
   "@usbConnectionFailed": {
     "placeholders": {
       "error": {
@@ -2233,16 +2225,8 @@
       }
     }
   },
-  "usbConnectionFailed": "Fout bij de USB-verbinding: {error}",
   "usbStatus_searching": "Zoeken naar USB-apparaten...",
   "usbErrorConnectTimedOut": "Time-out bij verbinden. Zorg dat het apparaat USB Companion-firmware heeft.",
-  "@tcpConnectionFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "tcpHostLabel": "Eindpunt",
   "tcpHostHint": "192.168.40.10 / example.com",
   "connectionChoiceTcpLabel": "TCP",
@@ -2253,18 +2237,15 @@
   "tcpErrorUnsupported": "TCP-transport wordt niet ondersteund op dit platform.",
   "tcpErrorTimedOut": "Time-out bij TCP-verbinding.",
   "tcpConnectionFailed": "Verbinding met TCP mislukt: {error}",
-  "map_showDiscoveryContacts": "Ontdekte contacten tonen",
-  "map_setAsMyLocation": "Stel dit in als mijn locatie",
-  "@path_routeWeight": {
+  "@tcpConnectionFailed": {
     "placeholders": {
-      "weight": {
-        "type": "String"
-      },
-      "max": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "map_showDiscoveryContacts": "Ontdekte contacten tonen",
+  "map_setAsMyLocation": "Stel dit in als mijn locatie",
   "settings_privacy": "Privacyinstellingen",
   "settings_privacySubtitle": "Beheer welke informatie wordt gedeeld",
   "settings_telemetryLocationMode": "Wie mag mijn locatie opvragen",
@@ -2307,53 +2288,21 @@
   "appSettings_uploadIpfsApiKey": "Upload-API-sleutel",
   "appSettings_ipfsImageLinksDescription": "De publieke gateway downloadt afbeeldingen in ipfs:-formaat. De uploadgateway maakt deellinks voor geüploade afbeeldingen of bestanden.",
   "path_routeWeight": "{weight}/{max}",
+  "@path_routeWeight": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "settings_telemetryModeUpdated": "Telemetrie-modus bijgewerkt",
   "settings_multiAck": "Multi-ACKs",
   "settings_multiAckSubtitle": "Stuur 2 bevestigingen (ACKs) in plaats van 1 wanneer de bevestiging via een direct pad teruggaat. Betrouwbaarder, maar gebruikt meer zendtijd.",
   "map_showOverlaps": "Overlappende repeatersleutels",
   "map_runTraceWithReturnPath": "Terugkeren op hetzelfde pad.",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_stripNoise": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
   "appSettings_jumpToOldestUnread": "Ga naar het oudste ongelezen bericht",
   "appSettings_jumpToOldestUnreadSubtitle": "Bij het openen van een chat met ongelezen berichten, scroll dan naar het eerste ongelezen bericht, in plaats van naar het meest recente.",
   "appSettings_autoFetchRepeaterSettings": "Repeaterinstellingen automatisch ophalen",
@@ -2366,26 +2315,18 @@
   "radioStats_screenTitle": "Radiostatistieken",
   "radioStats_sectionSignal": "Signaal",
   "radioStats_sectionAirtime": "Zendtijd",
-  "radioStats_notConnected": "Verbind met een apparaat om radio-statistieken te bekijken.",
-  "radioStats_firmwareTooOld": "Radiostatistieken vereisen companion-firmware v8 of nieuwer.",
+  "radioStats_firmwareTooOld": "Radiostatistieken vereisen companion-firmware v1.11 of nieuwer.",
   "radioStats_waiting": "Wachten op gegevens…",
-  "radioStats_noiseFloor": "Ruisvloer: {noiseDbm} dBm",
-  "radioStats_lastRssi": "Laatste RSSI-waarde: {rssiDbm} dBm",
-  "radioStats_lastSnr": "Laatste SNR: {snr} dB",
-  "radioStats_txAir": "TX-zendtijd (totaal): {seconds} s",
-  "radioStats_rxAir": "RX-tijd (totaal): {seconds} s",
-  "radioStats_chartCaption": "Ruisvloer (dBm) over recente metingen.",
   "radioStats_stripNoise": "Ruisvloer: {noiseDbm} dBm",
-  "radioStats_stripWaiting": "Radio-statistieken ophalen…",
-  "radioStats_settingsTile": "Radiostatistieken",
-  "radioStats_settingsSubtitle": "Ruisvloer, RSSI, SNR en zendtijd",
-  "@translation_downloadFailed": {
+  "@radioStats_stripNoise": {
     "placeholders": {
-      "error": {
-        "type": "String"
+      "noiseDbm": {
+        "type": "int"
       }
     }
   },
+  "radioStats_stripWaiting": "Radio-statistieken ophalen…",
+  "radioStats_settingsTile": "Radiostatistieken",
   "translation_enableSubtitle": "Vertaal inkomende berichten en maak het mogelijk om berichten vooraf te vertalen.",
   "translation_enableTitle": "Activeer vertaling",
   "translation_title": "Vertaling",
@@ -2409,21 +2350,14 @@
   "translation_modelDownloaded": "Vertaalmodel gedownload.",
   "translation_downloadStopped": "Download is afgebroken.",
   "translation_downloadFailed": "Download mislukt: {error}",
+  "@translation_downloadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "translation_enterUrlFirst": "Voer eerst een URL van een model in.",
-  "@scanner_linuxPairingPinPrompt": {
-    "placeholders": {
-      "deviceName": {
-        "type": "String"
-      }
-    }
-  },
-  "@translation_translateTo": {
-    "placeholders": {
-      "language": {
-        "type": "String"
-      }
-    }
-  },
   "translation_composerDisabledHint": "Stuur berichten in de oorspronkelijke, getypte taal.",
   "translation_translateBeforeSending": "Vertaal voor verzending",
   "translation_composerEnabledHint": "De berichten worden vertaald voordat ze verzonden worden.",
@@ -2431,20 +2365,34 @@
   "translation_translationOptions": "Opties voor vertaling",
   "translation_systemLanguage": "Taal van het systeem",
   "translation_translateTo": "Vertalen naar {language}",
+  "@translation_translateTo": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
   "scanner_linuxPairingShowPin": "Toon PIN",
   "scanner_linuxPairingHidePin": "PIN verbergen",
   "scanner_linuxPairingPinPrompt": "Voer PIN in voor {deviceName} (laat leeg als er geen is).",
+  "@scanner_linuxPairingPinPrompt": {
+    "placeholders": {
+      "deviceName": {
+        "type": "String"
+      }
+    }
+  },
   "scanner_linuxPairingPinTitle": "Bluetooth‑koppelings‑PIN",
   "repeater_cliQuickDiscovery": "Ontdek Buren",
   "repeater_cliQuickClockSync": "Kloksynchronisatie",
-  "@repeater_clockSyncAfterLogin": {
-    "description": "Repeater setting: auto sync device clock after successful login"
-  },
+  "repeater_clockSyncAfterLoginSubtitle": "Standaard volgt Repeaters en rooms in de app-instellingen. Aan en Uit gelden alleen voor deze repeater.",
   "@repeater_clockSyncAfterLoginSubtitle": {
     "description": "Repeater setting subtitle: describes the clock sync after login behavior"
   },
-  "repeater_clockSyncAfterLoginSubtitle": "Standaard volgt Repeaters en rooms in de app-instellingen. Aan en Uit gelden alleen voor deze repeater.",
   "repeater_clockSyncAfterLogin": "Na het inloggen, klok synchroniseren",
+  "@repeater_clockSyncAfterLogin": {
+    "description": "Repeater setting: auto sync device clock after successful login"
+  },
   "repeater_guestTools": "Gastenfuncties",
   "repeater_roleAdmin": "ADMIN",
   "repeater_roleGuest": "GAST",
@@ -2563,6 +2511,10 @@
   "channels_via": "via {path}",
   "chat_score": "Score",
   "map_sharedAt": "Gedeeld",
+  "losSelectedObstructionTitle": "Geselecteerd obstakel",
+  "losBlockedSpotsHint": "Tik op een geblokkeerd punt om het op de kaart te markeren.",
+  "losBlockedSpotsTitle": "Geblokkeerde punten",
+  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
   "@losBlockedSpotChip": {
     "placeholders": {
       "distance": {
@@ -2579,6 +2531,7 @@
       }
     }
   },
+  "losSelectedObstructionDetails": "Geblokkeerd door {obstruction} {heightUnit}, {distanceFromA} van A en {distanceFromB} van B ({distanceUnit}).",
   "@losSelectedObstructionDetails": {
     "placeholders": {
       "obstruction": {
@@ -2598,11 +2551,6 @@
       }
     }
   },
-  "losSelectedObstructionTitle": "Geselecteerd obstakel",
-  "losBlockedSpotsHint": "Tik op een geblokkeerd punt om het op de kaart te markeren.",
-  "losBlockedSpotsTitle": "Geblokkeerde punten",
-  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
-  "losSelectedObstructionDetails": "Geblokkeerd door {obstruction} {heightUnit}, {distanceFromA} van A en {distanceFromB} van B ({distanceUnit}).",
   "settings_companionDebugLog": "Companion-debuglog",
   "chat_newMessages": "Nieuwe berichten",
   "chat_today": "Vandaag",
@@ -2610,44 +2558,6 @@
   "chat_markAsUnread": "Markeer als ongelezen",
   "settings_companionDebugLogSubtitle": "BLE/TCP/USB commando's, antwoorden en ruwe data",
   "repeater_chanUtil": "Kanaalbezetting",
-  "@routing_lastWorked": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "@routing_deliveryCounts": {
-    "placeholders": {
-      "successes": {
-        "type": "int"
-      },
-      "failures": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_hopCounter": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_invalidTokens": {
-    "placeholders": {
-      "tokens": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_communityShortId": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "messageStatus_sent": "Verzonden",
   "common_undo": "Ongedaan maken",
   "messageStatus_delivered": "Afgeleverd. Het contact heeft de ontvangst bevestigd.",
@@ -2687,9 +2597,26 @@
   "routing_qualityUntested": "Niet getest",
   "routing_neverWorked": "nooit bevestigd",
   "routing_deliveryCounts": "{successes} afgeleverd, {failures} mislukt",
+  "@routing_deliveryCounts": {
+    "placeholders": {
+      "successes": {
+        "type": "int"
+      },
+      "failures": {
+        "type": "int"
+      }
+    }
+  },
   "routing_floodDelivery": "Flood-levering",
   "pathEditor_title": "Pad samenstellen",
   "pathEditor_hopCounter": "{count} van 64 hops",
+  "@pathEditor_hopCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_noHops": "Nog geen hops. Tik hieronder op repeaters om ze op volgorde toe te voegen, of sla op zonder hops om direct te verzenden.",
   "pathEditor_addHops": "Hops op volgorde toevoegen",
   "pathEditor_searchRepeaters": "Repeaters zoeken",
@@ -2697,72 +2624,38 @@
   "pathEditor_hexLabel": "Hex-prefixen",
   "pathEditor_hexHelper": "{count} hex-tekens per hop, gescheiden door komma's",
   "pathEditor_invalidTokens": "Ongeldig: {tokens}",
+  "@pathEditor_invalidTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "pathEditor_tooManyHops": "Maximaal 64 hops",
   "pathEditor_usePath": "Dit pad gebruiken",
   "pathEditor_removeHop": "Hop verwijderen",
   "pathEditor_unknownHop": "Onbekende repeater",
   "map_zoomIn": "Inzoomen",
   "routing_lastWorked": "werkte {when}",
+  "@routing_lastWorked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "map_zoomOut": "Uitzoomen",
   "map_centerMap": "Kaart centreren",
   "channels_communityShortId": "ID: {id}...",
+  "@channels_communityShortId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "pathTrace_legendGpsConfirmed": "GPS-locatie bevestigd",
   "pathTrace_legendInferred": "Afgeleide positie",
-  "@pathMap_hopOf": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_observedPaths": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_alternate": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_hopCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_gpsCount": {
-    "placeholders": {
-      "confirmed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_sharedNodeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_partialAnimation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "map_activity": "Activiteit",
   "map_searchHint": "Zoek op nodenaam of ID",
   "scanner_bluetoothWebUnsupported": "Bluetooth is niet beschikbaar in deze browser of op dit apparaat. Maak in plaats daarvan verbinding via USB.",
@@ -2790,14 +2683,59 @@
   "pathMap_animationOn": "Pakketanimatie tonen",
   "pathMap_animationOff": "Pakketanimatie verbergen",
   "pathMap_hopOf": "Hop {current} van {total}",
+  "@pathMap_hopOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_observedPaths": "Waargenomen paden: {count}",
+  "@pathMap_observedPaths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_primary": "Primair",
   "pathMap_alternate": "Alternatief {index}",
+  "@pathMap_alternate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_hopCount": "{count, plural, =1{1 hop} other{{count} hops}}",
+  "@pathMap_hopCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_legendShared": "Gedeeld segment",
   "pathMap_legendEstimated": "Geschat segment",
   "pathMap_sharedNodeCount": "Gebruikt door {count} paden",
+  "@pathMap_sharedNodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_partialAnimation": "{count, plural, =1{1 hop heeft geen locatie — het weergegeven pad is onvolledig} other{{count} hops hebben geen locatie — het weergegeven pad is onvolledig}}",
+  "@pathMap_partialAnimation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_showAllPaths": "Toon alles",
   "pathMap_hidePath": "Verberg pad",
   "pathMap_showPath": "Toon pad",
@@ -2807,130 +2745,13 @@
   "pathMap_followPacket": "Weergave vergrendelen op pakket",
   "pathMap_unfollowPacket": "Weergave ontgrendelen van pakket",
   "pathMap_gpsCount": "{confirmed}/{total} GPS",
-  "@settings_deleteRegionConfirm": {
+  "@pathMap_gpsCount": {
     "placeholders": {
-      "region": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_regionSetTo": {
-    "placeholders": {
-      "region": {
-        "type": "String",
-        "example": "de-mitte"
-      }
-    }
-  },
-  "@chat_imagePickFailed": {
-    "description": "Shown when picking or reading a photo to send fails"
-  },
-  "@repeater_pubKeyPrefixHelper": {
-    "placeholders": {
-      "tries": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_packetsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_range": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_longSendBody": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sentConfirmation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_sendFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sendingProgress": {
-    "placeholders": {
-      "sent": {
+      "confirmed": {
         "type": "int"
       },
       "total": {
         "type": "int"
-      }
-    }
-  },
-  "@receivedImage_senderPrefix": {
-    "placeholders": {
-      "prefix": {
-        "type": "String"
-      }
-    }
-  },
-  "@receivedImage_incoming": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_incomplete": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_awaiting": {
-    "placeholders": {
-      "bytes": {
-        "type": "int"
-      },
-      "packets": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_secondsValue": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_minutesSecondsValue": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      },
-      "seconds": {
-        "type": "String"
       }
     }
   },
@@ -2951,6 +2772,13 @@
   "settings_regionDeleted": "Regio verwijderd",
   "settings_deleteRegion": "Regio verwijderen",
   "settings_deleteRegionConfirm": "Verwijder \"{region}\" uit de regio-lijst?",
+  "@settings_deleteRegionConfirm": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "settings_infoFirmware": "Firmware",
   "repeater_pathHashModeOption0": "1 byte",
   "repeater_pathHashModeOption1": "2 bytes",
@@ -2976,6 +2804,14 @@
   "appSettings_batteryFullReferenceClearTitle": "Referentie volle lading wissen",
   "appSettings_batteryFullReferenceClearConfirm": "Referentie wissen? Een nieuwe kan alleen direct na een volledige lading worden vastgelegd.",
   "channels_regionSetTo": "Regio: {region}",
+  "@channels_regionSetTo": {
+    "placeholders": {
+      "region": {
+        "type": "String",
+        "example": "de-mitte"
+      }
+    }
+  },
   "channels_regionNotSet": "Regio: geen",
   "channels_regionSelect_Title": "Kies een regio",
   "channels_clearRegion": "Regio wissen",
@@ -3008,6 +2844,9 @@
     "description": "Shown after an IPFS upload when the link plus the draft no longer fits the message size limit"
   },
   "chat_imagePickFailed": "Kon die afbeelding niet openen",
+  "@chat_imagePickFailed": {
+    "description": "Shown when picking or reading a photo to send fails"
+  },
   "chat_receivedGif": "GIF ontvangen",
   "repeater_keySettings": "Identiteitssleutels wijzigen",
   "repeater_keySettingsSubtitle": "Wijzig het openbare/privé-sleutelpaar",
@@ -3019,10 +2858,17 @@
   "repeater_pubKeyHelper": "Dit is de openbare sleutel die bij de gegenereerde privésleutel hoort. Je kunt deze niet direct instellen.",
   "repeater_pubKeyPrefix": "Gewenst prefix",
   "repeater_pubKeyPrefixHelper": "Zoek een openbare sleutel die begint met deze hexadecimale cijfers. Verwacht aantal pogingen: {tries}.",
+  "@repeater_pubKeyPrefixHelper": {
+    "placeholders": {
+      "tries": {
+        "type": "int"
+      }
+    }
+  },
   "imageMessages_enableTitle": "Afbeeldingsberichten inschakelen",
   "imageMessages_enableSubtitle": "Verstuur afbeeldingen via de mesh. Vereist een eenmalige download van een afbeeldingsmodel.",
   "imageMessages_modelSectionTitle": "Afbeeldingsmodel",
-  "imageMessages_downloadModel": "Download",
+  "imageMessages_downloadModel": "Downloaden",
   "imageMessages_cancelDownload": "Annuleren",
   "imageMessages_removeModel": "Model verwijderen",
   "imageMessages_modelReady": "Klaar",
@@ -3044,14 +2890,38 @@
   "imageSend_qualityHigh": "Hoog",
   "imageSend_packetsLabel": "Pakketten",
   "imageSend_airtimeLabel": "Zendtijd",
-  "imageSend_sizeLabel": "Payload",
+  "imageSend_sizeLabel": "Gegevens",
   "imageSend_packetsCount": "{count} {count, plural, =1{pakket} other{pakketten}}",
+  "@imageSend_packetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_range": "{min}–{max}",
+  "@imageSend_range": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_unknownValue": "—",
   "imageSend_radioUnknownTitle": "Radio-instellingen onbekend",
-  "imageSend_radioUnknownBody": "Verbinding maken met een apparaat zodat de uitzendtijd kan worden berekend.",
+  "imageSend_radioUnknownBody": "Verbind met een apparaat, zodat de zendtijd kan worden berekend.",
   "imageSend_longSendTitle": "Lange transmissie",
   "imageSend_longSendBody": "Dit bezet het kanaal ongeveer {duration}.",
+  "@imageSend_longSendBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_floodNote": "Flood-routing: elke repeater binnen bereik herzendt elk pakket, waardoor het kanaal langer bezet blijft dan dit.",
   "imageSend_parityTitle": "Herstelpakket toevoegen",
   "imageSend_paritySubtitle": "Eén extra pakket. Groepsberichten worden niet bevestigd, dus zo kan de ontvanger de afbeelding herstellen als één pakket verloren gaat.",
@@ -3065,14 +2935,65 @@
   "imageSend_directMessagesUnsupported": "Afbeeldingen worden verzonden als groepsgegevens, dus ze kunnen alleen naar een kanaal worden gestuurd — niet in een direct bericht.",
   "imageSend_tooLarge": "Die afbeelding werd gecodeerd in meer pakketten dan het mesh-formaat toelaat.",
   "imageSend_sentConfirmation": "Afbeelding verzonden als {count} {count, plural, =1{pakket} other{pakketten}}.",
+  "@imageSend_sentConfirmation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_sendFailed": "De afbeelding kon niet worden verzonden: {error}",
+  "@imageSend_sendFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_sendingProgress": "Afbeelding verzenden — pakket {sent} van {total}",
+  "@imageSend_sendingProgress": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_senderPrefix": "Node {prefix}",
+  "@receivedImage_senderPrefix": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
   "receivedImage_incoming": "{received} van {total} pakketten",
+  "@receivedImage_incoming": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_queued": "Wachten op decoderen",
   "receivedImage_tapToDecode": "Tik om te decoderen",
   "receivedImage_decoding": "Reconstrueren… ongeveer 1 s",
   "receivedImage_incomplete": "Afbeelding onvolledig — {received} van {total} pakketten ontvangen",
+  "@receivedImage_incomplete": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_corrupt": "Afbeelding kon niet worden gereconstrueerd",
   "receivedImage_decoderMissing": "Afbeelding ontvangen — afbeeldingsdecodering staat uit",
   "receivedImage_evicted": "Afbeelding niet langer opgeslagen",
@@ -3087,8 +3008,35 @@
   "receivedImage_decodeTime": "Gereconstrueerd in {ms} ms",
   "receivedImage_saveFailed": "Kon de afbeelding niet opslaan",
   "receivedImage_awaiting": "{bytes} bytes · {packets} {packets, plural, =1{pakket} other{pakketten}}",
+  "@receivedImage_awaiting": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      },
+      "packets": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_secondsValue": "{seconds} s",
+  "@imageSend_secondsValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_minutesSecondsValue": "{minutes} m {seconds} s",
+  "@imageSend_minutesSecondsValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "channels_noFreeSlots": "Alle kanaalslots zijn bezet",
   "chat_longMessageRetryNote": "Meer dan 158 bytes: maximaal {count} keer verzonden",
   "@chat_longMessageRetryNote": {
@@ -3620,7 +3568,6 @@
   "manualTrace_errorMixedWidths": "Alle hashes moeten even lang zijn",
   "manualTrace_errorUnsupportedWidth": "Hashes moeten 1, 2 of 3 bytes zijn (2, 4 of 6 hex-tekens)",
   "manualTrace_errorTooManyHops": "Pad is te lang (maximaal {max} bytes)",
-  "manualTrace_errorTraceTooLong": "Te veel hops om in één verzoek te tracen. Verwijder enkele hops of kies „Zoals ingevoerd”.",
   "@manualTrace_errorTooManyHops": {
     "placeholders": {
       "max": {
@@ -3628,6 +3575,7 @@
       }
     }
   },
+  "manualTrace_errorTraceTooLong": "Te veel hops om in één verzoek te tracen. Verwijder enkele hops of kies „Zoals ingevoerd”.",
   "chatSearch_jumpFailed": "Dat bericht is niet gevonden in de chat",
   "chat_clearSelection": "Selectie wissen",
   "chat_deleteSelectedConfirm": "{count, plural, =1{1 bericht van dit apparaat verwijderen?} other{{count} berichten van dit apparaat verwijderen?}}",
@@ -4324,5 +4272,347 @@
   "channels_gameNoticesDefault": "Volgens de app-instelling",
   "chess_moveConfirmTitle": "Deze zet spelen?",
   "chess_moveConfirmBody": "Weet je zeker dat je {move} wilt spelen?",
-  "chess_moveConfirmPlay": "Zet spelen"
+  "chess_moveConfirmPlay": "Zet spelen",
+  "telemetryProfile_title": "Telemetrielabels",
+  "telemetryProfile_activeLabel": "Labels: {name}",
+  "telemetryProfile_firmware": "Firmware: {version}",
+  "telemetryProfile_firmwareUnknown": "Firmware nog niet uitgelezen. Dat gebeurt na een admin-login.",
+  "telemetryProfile_automatic": "Automatisch",
+  "telemetryProfile_automaticMatched": "Past bij deze firmware: {name}",
+  "telemetryProfile_automaticNoMatch": "Geen profiel past bij deze firmware",
+  "telemetryProfile_none": "Geen",
+  "telemetryProfile_noneSubtitle": "Gewone kanaallabels",
+  "telemetryProfile_empty": "Nog geen labelprofielen: open een bestand of plak JSON",
+  "telemetryProfile_importFile": "Bestand openen",
+  "telemetryProfile_importFailed": "Importeren mislukt: {error}",
+  "telemetryProfile_exportFile": "Bestand opslaan",
+  "telemetryProfile_saved": "{file} opgeslagen",
+  "telemetryProfile_saveFailed": "Opslaan mislukt: {error}",
+  "telemetryProfile_import": "JSON plakken",
+  "telemetryProfile_importHint": "Plak een profiel met telemetrielabels (JSON)",
+  "telemetryProfile_imported": "{name} geïmporteerd",
+  "telemetryProfile_export": "JSON kopiëren",
+  "telemetryProfile_exported": "{name} gekopieerd als JSON",
+  "telemetryProfile_importedTag": "Geïmporteerd",
+  "telemetryProfile_remove": "Geïmporteerd profiel verwijderen",
+  "telemetry_powerReportedDiffers": "{power} (sensor stuurde {reported} W)",
+  "messageFilter_futureTimestamps": "Tijden in de toekomst",
+  "messageFilter_futureTimestampsSubtitle": "Verzonden met een tijd meer dan 5 minuten vooruit. Verbergt ook mensen bij wie de radioklok verkeerd staat.",
+  "messageFilter_reasonFutureTimestamp": "Gefilterd: verzonden met een tijd in de toekomst",
+  "repeater_regionsChildOf": "Subregio van {parent}",
+  "repeater_regionsHasChildren": "er zijn subregio's. Verwijder die eerst",
+  "repeater_regionsParent": "Bovenliggende regio",
+  "repeater_regionsParentHelper": "Optioneel. Plaatst de nieuwe regio onder een bestaande",
+  "repeaterInfo_basedOn": "Gebaseerd op MeshCore {version}",
+  "repeaterInfo_buildId": "Build {id}",
+  "companionCli_title": "Companion-CLI",
+  "companionCli_noReply": "Geen antwoord ontvangen.",
+  "companionCli_requiresFirmware": "Vereist firmware v1.18+ (ver code 14+)",
+  "settings_companionCliSubtitle": "Opdrachten uitvoeren op deze companion-radio",
+  "settings_contactsAndPrivacy": "Contacten en privacy",
+  "appSettings_chatTextSize": "Tekstgrootte in chats: {percent}%",
+  "appSettings_chatTextSizeSubtitle": "Je kunt ook met twee vingers knijpen in een chat",
+  "appSettings_chatTextSizeSample": "Zo zien je berichten eruit.",
+  "appSettings_chatTextSizeReset": "Standaardgrootte herstellen",
+  "chat_messagePrivately": "Privé bericht sturen",
+  "chat_senderNotHeard": "Nog geen advert van {name} ontvangen, dus je kunt geen privébericht sturen.",
+  "chat_addSenderTitle": "Aan contacten toevoegen?",
+  "chat_addSenderToMessage": "{name} staat niet in je contacten. Toevoegen om een privébericht te sturen?",
+  "chat_pickSenderTitle": "Welke {name}?",
+  "chat_pickSenderSubtitle": "Meer dan één node gebruikt deze naam",
+  "chat_contactsFullTitle": "Contacten vol ({count}/{max})",
+  "chat_contactsFullSubtitle": "Kies een contact om te vervangen door {name}",
+  "chat_contactsFullNoRoom": "De contacten zijn vol en allemaal favoriet. Verwijder er eerst een.",
+  "chat_leastRecentlyActive": "langst niet actief",
+  "chat_replaceContactTitle": "Contact vervangen?",
+  "chat_replaceContactMessage": "{oldName} uit de contacten van de radio verwijderen en {newName} toevoegen? De chatgeschiedenis met {oldName} blijft bewaard.",
+  "chat_replaceContactConfirm": "Vervangen",
+  "shareChannel_title": "Kanaal delen",
+  "shareChannel_scanHint": "Scan deze code om mee te doen met het kanaal",
+  "shareChannel_warning": "Iedereen met deze code kan in dit kanaal lezen en schrijven. Deel hem alleen met mensen die je vertrouwt.",
+  "shareChannel_copyLink": "Link kopiëren",
+  "shareChannel_linkCopied": "Kanaallink gekopieerd",
+  "shareChannel_shareFailed": "Kanaal delen is niet gelukt",
+  "channelSender_options": "Opties voor {name}",
+  "scanner_noRadiosTitle": "Geen radio's gevonden",
+  "scanner_checkRadioOn": "Staat de radio aan en is hij dichtbij?",
+  "scanner_checkNotInUse": "Is hij al verbonden met een andere telefoon of app? Verbreek daar eerst de verbinding.",
+  "scanner_checkBluetoothAllowed": "Staat Bluetooth aan en mag deze app het gebruiken?",
+  "scanner_scanFailedTitle": "Het scannen is niet gelukt",
+  "scanner_scanFailedMessage": "Zet Bluetooth uit en weer aan en tik dan op Scannen.",
+  "scanner_locationOffMessage": "Deze Android-versie heeft Locatie nodig om Bluetooth-apparaten te vinden. Zet Locatie aan en tik dan op Scannen.",
+  "scanner_notAllowedTitle": "Deze app mag Bluetooth niet gebruiken",
+  "scanner_notAllowedMessage": "Open de instellingen van je apparaat, sta Bluetooth toe voor deze app en tik dan weer op Scannen.",
+  "scanner_notAllowedAndroidMessage": "Open de Android-instellingen, dan Apps, deze app en Rechten. Sta Apparaten in de buurt toe (op Android 11 of ouder: Locatie) en tik dan weer op Scannen.",
+  "login_passwordRejected": "Dat wachtwoord is niet geaccepteerd. Controleer het en probeer opnieuw.",
+  "login_noAnswer": "Geen antwoord. Misschien staat het uit of is het buiten bereik, of is het wachtwoord fout: dan komt er vaak geen antwoord. Controleer het wachtwoord of wijzig hier de routering en probeer opnieuw.",
+  "login_notSent": "De login kon niet worden verzonden. Controleer of je radio nog verbonden is en probeer opnieuw.",
+  "login_usingSavedPassword": "Inloggen met je opgeslagen wachtwoord…",
+  "snrIndicator_about": "Dit pictogram laat zien hoe goed je radio repeaters in de buurt hoort. Meer streepjes betekent een sterker signaal.",
+  "snrIndicator_noneHeard": "Je radio heeft nog geen repeater rechtstreeks gehoord. Gebeurt dat, dan zie je hier het signaal en kun je erop tikken voor de lijst.",
+  "contacts_showOnMap": "Op kaart tonen",
+  "contacts_myCode": "Mijn code",
+  "nav_chats": "Chats",
+  "chats_search": "Zoek in chats en berichten",
+  "chats_filterPeople": "Mensen",
+  "chats_noUnread": "Niets ongelezen",
+  "chats_noPeople": "Nog geen berichten met mensen",
+  "chats_noPeopleHint": "Kies een contact om te schrijven. Je gesprekken verschijnen dan hier.",
+  "chats_empty": "Nog geen chats",
+  "chats_emptyHint": "Tik op + om iemand te schrijven of een kanaal toe te voegen. Je gesprekken verschijnen hier.",
+  "chats_new": "Nieuwe chat of kanaal",
+  "chats_messageContact": "Bericht aan een contact",
+  "chats_noContactsHint": "Voeg eerst een contact toe, dan kun je dat schrijven.",
+  "chats_manageChannels": "Kanalen beheren",
+  "chats_pin": "Bovenaan vastzetten",
+  "chats_unpin": "Losmaken",
+  "chats_pinned": "Vastgezet",
+  "chats_markAllReadConfirm": "Alle chats en kanalen als gelezen markeren? Dit kan niet ongedaan worden gemaakt.",
+  "chats_previewFrom": "{name}: {message}",
+  "chats_messages": "Berichten",
+  "chats_nothingFound": "Niets gevonden",
+  "chats_showAll": "Alles tonen ({count})",
+  "chats_moreMatches": "De nieuwste berichten worden getoond: {count}. Typ meer om verder te zoeken.",
+  "radioStats_dotHint": "De stip in de bovenbalk knippert terwijl je radio zendt of ontvangt.",
+  "pathTrace_notAvailableHint": "Een knooppunt op de route is mogelijk buiten bereik of uitgeschakeld.",
+  "settingsSearch_hint": "Instellingen zoeken",
+  "settingsSearch_noResults": "Geen overeenkomende instellingen",
+  "settingsSearch_wordsNodeName": "mijn naam, gebruikersnaam, bijnaam, hernoemen, naam wijzigen",
+  "settingsSearch_wordsRadio": "LoRa, frequentie, bereik, voorinstelling, band",
+  "settingsSearch_wordsTxPower": "zendvermogen, signaalsterkte, bereik, zender",
+  "settingsSearch_wordsLocation": "positie, GPS, coördinaten, waar ik ben, plek",
+  "settingsSearch_wordsShareLocation": "mijn locatie delen, mijn locatie verbergen, positie, volgen, tracking",
+  "settingsSearch_wordsTelemetry": "sensoren, temperatuur, batterij, accu, metingen",
+  "settingsSearch_wordsAutoAdd": "mensen toevoegen, nieuwe contacten, personen opslaan, automatisch accepteren",
+  "settingsSearch_wordsTheme": "donkere modus, nachtmodus, lichte modus, uiterlijk, weergave",
+  "settingsSearch_wordsColorTheme": "kleuren, kleur, stijl, achtergrond",
+  "settingsSearch_wordsTextSize": "lettergrootte, grotere tekst, grote letters, vergroten, zoom",
+  "settingsSearch_wordsLanguage": "taal wijzigen, Nederlands, Engels, spraak",
+  "settingsSearch_wordsNotifications": "meldingen, geluiden, geluid, dempen, stil",
+  "settingsSearch_wordsImages": "foto's, foto, plaatjes, afbeelding, camera",
+  "settingsSearch_wordsBattery": "batterijpercentage, verkeerd batterijniveau, lading, opladen, accu",
+  "settingsSearch_wordsUnits": "kilometers, mijlen, afstand, meters, voet",
+  "settingsSearch_wordsOfflineMap": "kaart downloaden, kaart opslaan, geen internet, zonder bereik",
+  "settingsSearch_wordsMapType": "satelliet, kaartstijl, kaarttype, topografisch, terrein",
+  "settingsSearch_wordsFilter": "spam, blokkeren, berichten verbergen, rommel, reclame, woorden dempen",
+  "settingsSearch_wordsTranslation": "vertalen, vertaler, vreemde taal, berichten vertalen",
+  "settingsSearch_wordsBackup": "gegevens opslaan, overzetten, nieuwe telefoon, importeren, exporteren, reservekopie",
+  "settingsSearch_wordsReboot": "herstarten, resetten, vastgelopen, bevroren, reageert niet",
+  "settingsSearch_wordsDelete": "verwijderen, wissen, leegmaken, opschonen, resetten",
+  "settingsSearch_wordsClock": "klok, verkeerde tijd, datum, klok gelijkzetten",
+  "settingsSearch_wordsLogs": "probleem melden, problemen oplossen, diagnose, fouten, bug",
+  "settingsSearch_wordsAbout": "appversie, licenties, hulp, info",
+  "radioStats_noRepeaters": "Geen in de laatste 30 minuten",
+  "radioStats_packetCount": "{count, plural, =1{1 pakket} other{{count} pakketten}}",
+  "repeatersHeard_title": "Gehoorde repeaters",
+  "repeatersHeard_info": "Repeaters die je radio in de laatste 30 minuten hoorde (adverts, flood-pakketten en zoekantwoorden)",
+  "repeatersHeard_listTitle": "Repeaters ({count})",
+  "repeatersHeard_sortButton": "Sorteren: {order}",
+  "repeatersHeard_countOfTotal": "{count} van {total}",
+  "repeatersHeard_countOfTotalLabel": "{total, plural, =1{{count} van 1 pakket} other{{count} van {total} pakketten}}",
+  "repeatersHeard_twoNames": "{first} of {second}",
+  "repeatersHeard_moreNames": "{count, plural, other{{first} of {count} meer}}",
+  "repeatersHeard_chooserTitle": "Welke?",
+  "repeatersHeard_chooserInfo": "Deze contacten delen de ID {id}, dus de app kan niet zien welke je radio hoorde",
+  "repeatersHeard_identifyTitle": "Repeaters identificeren",
+  "repeatersHeard_identifyDescription": "Vraagt repeaters binnen bereik zich bekend te maken, zodat stille repeaters in de lijst komen en gedeelde ID's een naam krijgen",
+  "repeatersHeard_identifySend": "Verzoek verzenden",
+  "repeatersHeard_identifySent": "Verzoek verzonden. Antwoorden kunnen een paar seconden duren.",
+  "repeatersHeard_sortPackets": "Pakketten",
+  "repeatersHeard_sortLastHeard": "Laatst gehoord",
+  "repeatersHeard_shareBelow": "<{percent}",
+  "packetsHeard_title": "Gehoorde pakketten",
+  "packetsHeard_description": "Nieuwste eerst. De app bewaart de laatste {count}",
+  "packetsHeard_empty": "Pakketten die je radio hoort, verschijnen hier",
+  "packetsHeard_noMatches": "Geen pakketten komen overeen met je filter",
+  "packetsHeard_newPackets": "{count, plural, =1{1 nieuw} other{{count} nieuw}}",
+  "packetsHeard_showNewPackets": "{count, plural, =1{1 nieuw pakket tonen} other{{count} nieuwe pakketten tonen}}",
+  "packetsHeard_packets": "Pakketten",
+  "packetsHeard_listTitle": "Pakketten ({count})",
+  "packetsHeard_listTitleFiltered": "Pakketten ({shown} van {total})",
+  "packetsHeard_inMinutes": "in {minutes} min",
+  "packetsHeard_inDuration": "in {duration}",
+  "packetsHeard_duplicates": "Duplicaten",
+  "packetsHeard_duplicateShare": "{percent}% van {total}",
+  "packetsHeard_duplicatesHint": "Alleen pakketten tonen die meer dan eens zijn gehoord",
+  "packetsHeard_averageHops": "Gem. hops",
+  "packetsHeard_maxHops": "max. {count}",
+  "packetsHeard_perMinute": "Per minuut",
+  "packetsHeard_average": "gem.",
+  "packetsHeard_types": "Types",
+  "packetsHeard_tapToFilter": "Tik om te filteren",
+  "packetsHeard_typeCode": "{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}",
+  "packetsHeard_typeCodeOther": "T{number}",
+  "packetsHeard_clearFilter": "Filter wissen",
+  "packetsHeard_typeAdvert": "Advert",
+  "packetsHeard_typeChannelMessage": "Kanaalbericht",
+  "packetsHeard_typeChannelData": "Kanaaldata",
+  "packetsHeard_typeDirectMessage": "Direct bericht",
+  "packetsHeard_typeAck": "ACK",
+  "packetsHeard_typePath": "Pad",
+  "packetsHeard_typeTrace": "Trace",
+  "packetsHeard_typeRequest": "Verzoek",
+  "packetsHeard_typeResponse": "Antwoord",
+  "packetsHeard_typeAnonRequest": "Anoniem verzoek",
+  "packetsHeard_typeControl": "Besturing",
+  "packetsHeard_typeMultipart": "Meerdelig",
+  "packetsHeard_typeRaw": "Ruw",
+  "packetsHeard_typeOther": "Type {number}",
+  "packetsHeard_typeUnreadable": "Onleesbaar",
+  "packetsHeard_db": "{value}dB",
+  "packetsHeard_dbm": "{value}dBm",
+  "packetsHeard_byteCount": "{count}B",
+  "packetsHeard_ms": "{ms}ms",
+  "packetsHeard_seconds": "{seconds}s",
+  "packetsHeard_snrLabel": "SNR {value} dB",
+  "packetsHeard_rssiLabel": "RSSI {value} dBm",
+  "packetsHeard_copyMark": "{number}/{total}",
+  "packetsHeard_heardOf": "Gehoord {number} van {total}",
+  "packetsHeard_duplicateNumber": "Duplicaat {number}",
+  "packetsHeard_copyNumber": "#{number}",
+  "packetsHeard_after": "+{time}",
+  "packetsHeard_via": "via",
+  "packetsHeard_moreHops": "{count} meer",
+  "packetsHeard_markYours": "Van jou",
+  "packetsHeard_markYourScan": "Jouw zoekactie",
+  "packetsHeard_markNew": "Nieuw",
+  "packetsHeard_markBadSignature": "Ongeldige handtekening",
+  "packetsHeard_otherChannel": "Ander kanaal",
+  "packetsHeard_channelHash": "Kanaal {hash}",
+  "packetsHeard_encrypted": "versleuteld",
+  "packetsHeard_picturePart": "Afbeelding van {sender} · deel {part} van {total}",
+  "packetsHeard_pictureRepairPart": "Afbeelding van {sender} · hersteldeel",
+  "packetsHeard_picture": "Afbeelding",
+  "packetsHeard_dataType": "Datatype {type}",
+  "packetsHeard_confirmsYours": "Bevestigt je bericht",
+  "packetsHeard_moreParts": "nog {count} {count, plural, =1{deel} other{delen}}",
+  "packetsHeard_traceProgress": "{done} van {total} {total, plural, =1{hop} other{hops}}",
+  "packetsHeard_traceDone": "klaar",
+  "packetsHeard_discoverRequest": "Zoekverzoek",
+  "packetsHeard_discoverAnswer": "Zoekantwoord",
+  "packetsHeard_tag": "tag {tag}",
+  "packetsHeard_heardYouAt": "hoorde je met {snr}",
+  "packetsHeard_time": "Tijd",
+  "packetsHeard_path": "Pad",
+  "packetsHeard_pathZeroHop": "Rechtstreeks van de afzender gehoord",
+  "packetsHeard_route": "Route",
+  "packetsHeard_hopsToGo": "nog {count} {count, plural, =1{hop} other{hops}}",
+  "packetsHeard_regionNamed": "regio {name}",
+  "packetsHeard_regionUnknown": "Onbekende regio",
+  "packetsHeard_regionNowhere": "Niet doorgestuurd",
+  "packetsHeard_allRegions": "alle regio's",
+  "packetsHeard_signal": "Signaal",
+  "packetsHeard_signalValue": "SNR {snr}dB · RSSI {rssi}dBm",
+  "packetsHeard_firstHeard": "Eerst gehoord",
+  "packetsHeard_sentAt": "Verzonden om",
+  "packetsHeard_compression": "Compressie",
+  "packetsHeard_smaz": "SMAZ",
+  "packetsHeard_hash": "Hash",
+  "packetsHeard_key": "Sleutel",
+  "packetsHeard_name": "Naam",
+  "packetsHeard_location": "Locatie",
+  "packetsHeard_locationNotShared": "Niet gedeeld",
+  "packetsHeard_signedAt": "Ondertekend om",
+  "packetsHeard_snrPerHop": "SNR per hop",
+  "packetsHeard_bytes": "Bytes",
+  "packetsHeard_sizeBytes": "{count} {count, plural, =1{byte} other{bytes}}",
+  "packetsHeard_airtimeMs": "ongeveer {ms} ms zendtijd",
+  "packetsHeard_airtimeSeconds": "ongeveer {seconds} s zendtijd",
+  "packetsHeard_field": "{field, select, header{Header} transportCodes{Transportcodes} pathLength{Padlengte} path{Pad} snrs{SNR's} destination{Bestemming} source{Bron} senderKey{Afzendersleutel} mac{MAC} encrypted{Versleuteld} channelHash{Kanaalhash} publicKey{Openbare sleutel} timestamp{Tijdstempel} signature{Handtekening} flags{Vlaggen} location{Locatie} features{Functies} name{Naam} ackCode{ACK-code} multipart{Delen} tag{Tag} authCode{Auth-code} traceFlags{Vlaggen} traceRoute{Route} controlType{Subtype} typeFilter{Typefilter} since{Sinds} snr{SNR} key{Sleutel} other{Data}}",
+  "packetsHeard_routeType": "{route, select, transportFlood{Transport-flood} flood{Flood} direct{Direct} other{Transport-direct}}",
+  "packetsHeard_headerValue": "{route} · {type} · v{version}",
+  "packetsHeard_pathLengthValue": "{count} x {width} {width, plural, =1{byte} other{bytes}}",
+  "packetsHeard_idBytes": "{width}-byte-ID's",
+  "packetsHeard_decrypted": "ontsleuteld",
+  "packetsHeard_signatureValid": "Komt overeen met de sleutel",
+  "packetsHeard_sinceAny": "Altijd",
+  "packetsHeard_copyAll": "Alles kopiëren",
+  "packetsHeard_copyValue": "{name} kopiëren",
+  "packetsHeard_valueCopied": "{name} gekopieerd",
+  "packetsHeard_bytesCopied": "Pakketbytes gekopieerd",
+  "packetsHeard_openContact": "Contact openen",
+  "packetsHeard_viewPath": "Pad bekijken",
+  "radioStats_sectionRepeaters": "Geziene repeaters",
+  "radioStats_settingsSummary": "Signaal, pakketten, repeaters en zendtijd",
+  "radioStats_noReply": "Nog geen antwoord van de radio. Radiostatistieken vereisen companion-firmware v1.11 of nieuwer",
+  "radioStats_signalDescription": "Ruisvloer en de pakketten die je radio hoorde, {span}",
+  "radioStats_signalChart": "Ruisvloer en pakket-RSSI, {span}",
+  "radioStats_noiseRange": "Ruisvloer {min} tot {max} dBm",
+  "radioStats_rssiRange": "Pakket-RSSI {min} tot {max} dBm",
+  "radioStats_legendNoise": "Ruisvloer",
+  "radioStats_legendPackets": "Pakket-RSSI",
+  "radioStats_axisMinutes": "{minutes}min",
+  "radioStats_axisSeconds": "{seconds}s",
+  "radioStats_axisNow": "nu",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "pakketten per minuut",
+  "radioStats_axisSecondsPerMinute": "seconden zendtijd per minuut",
+  "radioStats_sectionPackets": "Recente pakketten",
+  "radioStats_packetsDescription": "Pakketten die je radio hoorde, {span}",
+  "radioStats_lastPacket": "Laatste pakket",
+  "radioStats_secondsAgo": "{seconds}s geleden",
+  "radioStats_heard": "Gehoord",
+  "radioStats_perMinutes": "/ {minutes} min",
+  "radioStats_packetsChart": "Gehoorde pakketten per minuut, {span}",
+  "radioStats_mostInMinute": "Meeste in één minuut: {count}",
+  "radioStats_noRepeatersIn": "Geen in de laatste {minutes} min",
+  "radioStats_repeatersDescription": "Repeaters die je radio hoorde, {span}",
+  "radioStats_moreRepeaters": "+{count} meer",
+  "radioStats_timeOnAir": "Time on Air",
+  "radioStats_averageOver": "gemiddeld over {minutes} min",
+  "radioStats_averageSinceStart": "gemiddeld, sinds start",
+  "radioStats_airtimeDescription": "Tijd die je radio zond en ontving, {span}",
+  "radioStats_sectionSinceStart": "Zendtijd sinds start",
+  "radioStats_sinceStartDescription": "Totalen sinds je radio {duration} geleden startte",
+  "radioStats_lastMinutes": "laatste {minutes} min",
+  "radioStats_lastSeconds": "laatste {seconds} s",
+  "radioStats_accuracyNote": "Gegevens zijn het meest gedetailleerd als dit venster open is (elke 1s uitgelezen in plaats van elke 30s op de achtergrond)",
+  "radioStats_airtimeChart": "Seconden zendtijd per minuut, {span}",
+  "radioStats_airtimeTotals": "Zenden {tx} s, ontvangen {rx} s",
+  "packetsHeard_noiseFloor": "ruisvloer {dbm}dBm",
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 pakket} other{{packets} pakketten}}",
+  "telemetry_repeatedLabel": "{label} {number}",
+  "telemetry_requests": "Aanvragen",
+  "telemetry_intervalValue": "{seconds}s",
+  "telemetry_shorterInterval": "Korter interval",
+  "telemetry_longerInterval": "Langer interval",
+  "telemetry_fewerRequests": "Minder aanvragen",
+  "telemetry_moreRequests": "Meer aanvragen",
+  "telemetry_valueRange": "Voer een getal in van {min} tot {max}",
+  "telemetry_start": "Starten",
+  "telemetry_stop": "Stoppen",
+  "telemetry_autoProgress": "Aanvraag {current} van {total}",
+  "telemetry_autoNext": "Volgende over {seconds}s",
+  "telemetry_autoWaiting": "Wachten…",
+  "telemetry_autoNoReply": "Geen antwoord op de laatste aanvraag",
+  "telemetry_autoSummary": "Elke {seconds}s, {count, plural, =1{1 aanvraag} other{{count} aanvragen}}",
+  "telemetry_updated": "Bijgewerkt: {time}",
+  "telemetry_history": "Geschiedenis",
+  "telemetry_historySubtitle": "{count, plural, =1{1 antwoord sinds {time}} other{{count} antwoorden sinds {time}}}",
+  "telemetry_chartsNeedTwo": "Grafieken beginnen bij het tweede antwoord",
+  "telemetry_moreRepliesHint": "Grafieken beginnen bij het tweede antwoord. Start automatisch vernieuwen of vernieuw handmatig om meer antwoorden te verzamelen.",
+  "telemetry_noReplyTitle": "Geen antwoord",
+  "telemetry_rememberReplies": "Antwoorden onthouden",
+  "telemetry_rememberDescription": "Laatste {count} antwoorden, met GPS",
+  "telemetry_nothingSaved": "Nog niets opgeslagen",
+  "telemetry_savedSince": "{count} opgeslagen, sinds {date}",
+  "telemetry_clearSaved": "Opgeslagen antwoorden wissen",
+  "telemetry_clearSavedTitle": "Opgeslagen antwoorden wissen?",
+  "telemetry_clearSavedBody": "{count, plural, =1{Hiermee wordt 1 opgeslagen antwoord van deze node verwijderd.} other{Hiermee worden {count} opgeslagen antwoorden van deze node verwijderd.}}",
+  "telemetry_stopRememberingTitle": "Antwoorden niet meer onthouden?",
+  "telemetry_stopRememberingBody": "{count, plural, =1{Als je dit uitzet, wordt 1 opgeslagen antwoord van deze node verwijderd.} other{Als je dit uitzet, worden {count} opgeslagen antwoorden van deze node verwijderd.}}",
+  "telemetry_turnOff": "Uitzetten",
+  "telemetry_rangeVisit": "Dit bezoek",
+  "telemetry_rangeDays": "{count, plural, one{{count} dag} other{{count} dagen}}",
+  "telemetry_rangeAll": "Alle",
+  "telemetry_table": "Tabel",
+  "telemetry_charts": "Grafieken",
+  "telemetry_joinDots": "Punten verbinden",
+  "telemetry_min": "Min. {value}",
+  "telemetry_avg": "Gem. {value}",
+  "telemetry_max": "Max. {value}",
+  "telemetry_visitsNote": "Een stippellijn markeert een nieuw bezoek.",
+  "telemetry_positions": "{count, plural, =1{1 positie} other{{count} posities}}",
+  "telemetry_chartDescription": "{label}: {count} antwoorden, van {min} tot {max}, laatste {latest}",
+  "backupRestore_telemetryHistory": "Telemetriegeschiedenis"
 }

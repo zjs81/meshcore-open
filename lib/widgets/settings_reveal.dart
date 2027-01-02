@@ -76,6 +76,10 @@ class SettingsValueSlider extends StatelessWidget {
   final int value;
   final int min;
   final int max;
+
+  /// How the drag bubble and screen readers give the value, such as '120%'.
+  /// Defaults to the plain number.
+  final String Function(int value)? valueLabel;
   final ValueChanged<int> onChanged;
 
   const SettingsValueSlider({
@@ -86,12 +90,14 @@ class SettingsValueSlider extends StatelessWidget {
     required this.value,
     required this.min,
     required this.max,
+    this.valueLabel,
     required this.onChanged,
   });
 
   @override
   Widget build(BuildContext context) {
     final clamped = value.clamp(min, max);
+    String format(int value) => valueLabel?.call(value) ?? '$value';
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       leading: Icon(icon, size: 24),
@@ -105,9 +111,9 @@ class SettingsValueSlider extends StatelessWidget {
             min: min.toDouble(),
             max: max.toDouble(),
             divisions: max > min ? max - min : null,
-            label: '$clamped',
+            label: format(clamped),
             // Without this, screen readers read the value as a percentage.
-            semanticFormatterCallback: (next) => '${next.round()}',
+            semanticFormatterCallback: (next) => format(next.round()),
             onChanged: (next) => onChanged(next.round()),
           ),
         ],

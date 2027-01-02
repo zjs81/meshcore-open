@@ -184,6 +184,10 @@ class BackupItemList extends StatelessWidget {
         Icons.chat_bubble_outline,
         l10n.backupRestore_contactHistory,
       ),
+      BackupItem.telemetryHistory: (
+        Icons.show_chart,
+        l10n.backupRestore_telemetryHistory,
+      ),
       BackupItem.channelHistory: (
         Icons.forum_outlined,
         l10n.backupRestore_channelHistory,
@@ -233,6 +237,7 @@ class BackupItemList extends StatelessWidget {
           BackupItem.discoveredContacts,
           BackupItem.contactGroups,
           BackupItem.perContactSettings,
+          BackupItem.telemetryHistory,
         ],
       ),
       (

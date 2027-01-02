@@ -391,6 +391,56 @@ void main() {
       );
     },
   );
+  test('backup carries saved telemetry under Telemetry History only', () async {
+    final source = _BackupConnector('a' * 64);
+    final destination = _BackupConnector('b' * 64);
+    final settings = AppSettingsService();
+    addTearDown(source.dispose);
+    addTearDown(destination.dispose);
+    addTearDown(settings.dispose);
+    const saved = '{"v":1,"replies":[{"t":1,"d":"AXQBjg=="}]}';
+    await store.setString('telemetry_history_aaaaaaaaaa_c1', saved);
+    const service = BackupService();
+    final withoutItem = jsonDecode(
+      await service.createBackup(
+        items: {BackupItem.contactHistory, BackupItem.appSettings},
+        connector: source,
+        settings: AppSettings(),
+        password: '',
+      ),
+    );
+    expect(jsonEncode(withoutItem), isNot(contains('telemetry_history_')));
+    final backup = await service.createBackup(
+      items: {BackupItem.telemetryHistory},
+      connector: source,
+      settings: AppSettings(),
+      password: '',
+    );
+    await service.restoreBackup(
+      contents: backup,
+      password: '',
+      items: {BackupItem.telemetryHistory},
+      connector: destination,
+      appSettingsService: settings,
+    );
+    expect(
+      jsonDecode((await store.getString('telemetry_history_bbbbbbbbbb_c1'))!),
+      jsonDecode(saved),
+    );
+    // Not before the radio's key is known: there is nothing to file it under.
+    final unknown = _BackupConnector('');
+    addTearDown(unknown.dispose);
+    await expectLater(
+      service.restoreBackup(
+        contents: backup,
+        password: '',
+        items: {BackupItem.telemetryHistory},
+        connector: unknown,
+        appSettingsService: settings,
+      ),
+      throwsStateError,
+    );
+  });
   test(
     'failed preference cleanup leaves source and import version available for retry',
     () async {

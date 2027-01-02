@@ -30,12 +30,17 @@ const List<String> _contactPreferencePrefixes = [
   'path_history_',
 ];
 
+// Its own section: older versions reject keys they don't know inside a
+// section they restore, but skip sections they don't know.
+const List<String> _telemetryPreferencePrefixes = ['telemetry_history_'];
+
 const List<String> _channelPreferencePrefixes = [
   'channels',
   'channel_slot_ids_',
   'channel_messages_',
   'mcoimg_messages_',
   'channel_order_',
+  'channel_pins_',
   'channel_smaz_',
   'channel_cyr2lat_',
   'channel_url_images_',
@@ -48,6 +53,7 @@ const List<String> _channelPreferencePrefixes = [
 const List<String> _scopedPreferencePrefixes = [
   ..._contactPreferencePrefixes,
   ..._channelPreferencePrefixes,
+  ..._telemetryPreferencePrefixes,
   'discovered_contacts',
   'message_bookmarks_',
 ];
@@ -59,6 +65,7 @@ enum BackupSection {
   contacts,
   discoveredContacts,
   channels,
+  telemetryHistory,
 }
 
 enum BackupItem {
@@ -75,6 +82,7 @@ enum BackupItem {
   perContactSettings,
   contactGroups,
   contactHistory,
+  telemetryHistory,
   discoveredContacts,
   bookmarks,
   channels,
@@ -332,7 +340,9 @@ class BackupService {
     }
     if (selectedItems.any(_requiresRadioConnection)) {
       _requireConnected(connector);
-      if ((restoreContacts || restoreChannels) &&
+      if ((restoreContacts ||
+              restoreChannels ||
+              selectedItems.contains(BackupItem.telemetryHistory)) &&
           destinationPublicKey.length < 10) {
         throw StateError('Wait for radio identity to finish loading');
       }
@@ -1041,6 +1051,7 @@ class BackupService {
     BackupItem.perContactSettings ||
     BackupItem.contactGroups ||
     BackupItem.contactHistory => BackupSection.contacts,
+    BackupItem.telemetryHistory => BackupSection.telemetryHistory,
     BackupItem.discoveredContacts ||
     BackupItem.bookmarks => BackupSection.discoveredContacts,
     BackupItem.channels ||
@@ -1092,6 +1103,10 @@ class BackupService {
             key.startsWith('contact_unread_count$devicePrefix'))) {
       return true;
     }
+    if (items.contains(BackupItem.telemetryHistory) &&
+        key.startsWith('telemetry_history_$devicePrefix')) {
+      return true;
+    }
     if (items.contains(BackupItem.discoveredContacts) &&
         key.startsWith('discovered_contacts$devicePrefix')) {
       return true;
@@ -1115,7 +1130,8 @@ class BackupService {
             key.startsWith('channel_url_images_$devicePrefix') ||
             key.startsWith('channel_region_$devicePrefix') ||
             key.startsWith('default_region_$devicePrefix') ||
-            key.startsWith('channel_order_$devicePrefix'))) {
+            key.startsWith('channel_order_$devicePrefix') ||
+            key.startsWith('channel_pins_$devicePrefix'))) {
       return true;
     }
     if (items.contains(BackupItem.communities) &&
@@ -1158,6 +1174,12 @@ class BackupService {
               _channelPreferencePrefixes,
               devicePrefix,
             );
+      case BackupSection.telemetryHistory:
+        return _startsWithScopedPrefix(
+          key,
+          _telemetryPreferencePrefixes,
+          devicePrefix,
+        );
       case BackupSection.appSettings:
         return !key.startsWith('flutter.') &&
             key != 'regions' &&
@@ -1347,6 +1369,7 @@ class BackupService {
         'message_bookmarks_',
       ],
       BackupSection.channels => _channelPreferencePrefixes,
+      BackupSection.telemetryHistory => _telemetryPreferencePrefixes,
       _ => const <String>[],
     };
     for (final prefix in prefixes) {
@@ -1375,6 +1398,7 @@ class BackupService {
         'message_bookmarks_',
       ],
       BackupSection.channels => _channelPreferencePrefixes,
+      BackupSection.telemetryHistory => _telemetryPreferencePrefixes,
       _ => const <String>[],
     };
     return prefixes.any((prefix) => key.startsWith('$prefix$devicePrefix'));

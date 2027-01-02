@@ -87,12 +87,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get common_remove => 'Odebrat';
 
   @override
-  String get common_enable => 'Povolit';
-
-  @override
-  String get common_disable => 'Zakázat';
-
-  @override
   String get common_undo => 'Zpět';
 
   @override
@@ -880,6 +874,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settings_allPathsDeleted => 'Cesty smazány';
 
   @override
+  String get settings_deleteAllTelemetry => 'Smazat celou historii telemetrie';
+
+  @override
+  String get settings_deleteAllTelemetrySubtitle =>
+      'Smazat uložené odpovědi telemetrie pro všechny uzly';
+
+  @override
+  String get settings_allTelemetryDeleted => 'Historie telemetrie smazána';
+
+  @override
   String get settings_deleteAllContacts => 'Smazat všechny kontakty';
 
   @override
@@ -888,7 +892,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Všechny kontakty budou odebrány z rádia, historie chatu bude smazána a tuto akci nelze vrátit.';
+      'Všechny kontakty budou odebrány z rádia, historie chatu a telemetrie budou smazány a tuto akci nelze vrátit.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {
@@ -1657,7 +1661,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get appSettings_ipfsImageLinksSubtitle =>
-      'Nahrávání obrázků (nebo souborů) z URL přes poskytovatele IPFS a výchozí brána pro příjem';
+      'Nahrávání obrázků (nebo souborů) pro odkazy URL přes poskytovatele IPFS a výchozí brána pro příjem';
 
   @override
   String get appSettings_loadLinkImages => 'Načítat obrázky z odkazů';
@@ -1705,7 +1709,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get appSettings_ipfsImageLinksDescription =>
-      'Veřejná brána stahuje obrázky ve formátu ipfs:. Brána pro nahrávání slouží k vytváření odkazů ke sdílení nahraných obrázků nebo souborů z URL.';
+      'Veřejná brána stahuje obrázky ve formátu ipfs:. Brána pro nahrávání slouží k vytváření odkazů ke sdílení nahraných URL obrázků nebo souborů.';
 
   @override
   String get appSettings_battery => 'Baterie';
@@ -1957,7 +1961,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String contacts_removeFromContactsConfirm(String contactName) {
-    return '$contactName se přesune mezi objevené kontakty. Historie chatu bude smazána.';
+    return '$contactName se přesune mezi objevené kontakty. Historie chatu a telemetrie budou smazány.';
   }
 
   @override
@@ -4941,19 +4945,14 @@ class AppLocalizationsCs extends AppLocalizations {
   String get telemetry_requestTimeout => 'Požadavek na telemetrii vypršel.';
 
   @override
-  String telemetry_errorLoading(String error) {
-    return 'Chyba při načítání telemetrie: $error';
-  }
-
-  @override
   String get telemetry_noData => 'Žádná telemetrická data nejsou k dispozici.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'Popisky telemetrie';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return 'Popisky: $name';
   }
 
   @override
@@ -4963,80 +4962,80 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'Firmware zatím nebyl načten. Načte se po přihlášení správce.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => 'Automaticky';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'Odpovídá tomuto firmwaru: $name';
   }
 
   @override
   String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+      'Tomuto firmwaru neodpovídá žádný profil';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'Žádný';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => 'Obyčejné popisky kanálů';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'Zatím žádné profily popisků: Otevřete soubor nebo vložte JSON';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'Otevřít soubor';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return 'Import se nezdařil: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'Uložit soubor';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return 'Uloženo: $file';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return 'Uložení se nezdařilo: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'Vložit JSON';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'Vložte profil popisků telemetrie (JSON)';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return 'Importováno: $name';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'Kopírovat JSON';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name zkopírováno jako JSON';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => 'Importováno';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => 'Odebrat importovaný profil';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (senzor poslal $reported W)';
   }
 
   @override
@@ -5207,9 +5206,6 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get telemetry_autoFetchQuantity => 'Počet požadavků';
-
-  @override
   String get telemetry_error => 'Data se nepodařilo načíst';
 
   @override
@@ -5304,6 +5300,10 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get channelPath_noHopDetails =>
       'Podrobnosti o skocích nejsou pro tento paket k dispozici.';
+
+  @override
+  String get channelPath_tooLongForRoute =>
+      'Tato zpráva byla příliš dlouhá na to, aby rádio mohlo nahlásit její cestu.';
 
   @override
   String get channelPath_loadingOnlineMap =>
@@ -6111,14 +6111,7 @@ class AppLocalizationsCs extends AppLocalizations {
       'Export mapových dat GPX z meshcore-open';
 
   @override
-  String get snrIndicator_nearByRepeaters => 'Opakovače v okolí';
-
-  @override
   String get snrIndicator_lastSeen => 'Naposledy zaznamenán';
-
-  @override
-  String get snrIndicator_nearByRepeatersDescription =>
-      'Opakovače, které vaše rádio slyšelo přímo, nejnověji slyšené první.';
 
   @override
   String get snrIndicator_unknownRepeater => 'Neznámý opakovač';
@@ -6306,44 +6299,11 @@ class AppLocalizationsCs extends AppLocalizations {
   String get radioStats_sectionAirtime => 'Airtime';
 
   @override
-  String get radioStats_notConnected =>
-      'Pro zobrazení statistik rádia se připojte k zařízení.';
-
-  @override
   String get radioStats_firmwareTooOld =>
-      'Statistiky rádia vyžadují firmware companionu verze 8 nebo novější.';
+      'Statistiky rádia vyžadují firmware companionu verze 1.11 nebo novější.';
 
   @override
   String get radioStats_waiting => 'Čekání na data…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return 'Úroveň šumu: $noiseDbm dBm';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return 'Poslední RSSI: $rssiDbm dBm';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return 'Poslední SNR: $snr dB';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'Airtime TX (celkem): $seconds s';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'Airtime RX (celkem): $seconds s';
-  }
-
-  @override
-  String get radioStats_chartCaption =>
-      'Úroveň šumu (dBm) v posledních vzorcích.';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -6355,9 +6315,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get radioStats_settingsTile => 'Statistiky rádia';
-
-  @override
-  String get radioStats_settingsSubtitle => 'Úroveň šumu, RSSI, SNR a airtime';
 
   @override
   String get translation_title => 'Překlad';
@@ -6958,7 +6915,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get receivedImage_syntheticBadge => 'Rekonstruováno AI';
 
   @override
-  String get receivedImage_packetInfo => 'Informace o paketech';
+  String get receivedImage_packetInfo => 'Informace o paketu';
 
   @override
   String get receivedImage_parityRecovered =>
@@ -7949,11 +7906,11 @@ class AppLocalizationsCs extends AppLocalizations {
       'Dlouhé řady jednoho znaku, například \"aaaaaaaaaaaaaaaaaaaa\"';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => 'Budoucí čas zpráv';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      'Zprávy s časem o více než 5 minut napřed. Skryje i lidi, kterým jdou hodiny rádia špatně.';
 
   @override
   String get messageFilter_learning => 'Učit se z nahlášení spamu';
@@ -8045,7 +8002,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+      'Filtrováno: odesláno s časem v budoucnosti';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8765,7 +8722,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return 'Podřízený regionu $parent';
   }
 
   @override
@@ -8795,7 +8752,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+      'má podřízené regiony. Nejprve je odeberte';
 
   @override
   String get repeater_regionsHome => 'Domovský region';
@@ -8814,11 +8771,11 @@ class AppLocalizationsCs extends AppLocalizations {
       'Klepnutím na Obnovit načtete regiony z opakovače';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => 'Nadřazený region';
 
   @override
   String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+      'Nepovinné. Umístí nový region pod existující';
 
   @override
   String get repeater_regionsRefresh => 'Obnovit regiony';
@@ -9190,12 +9147,12 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'Vychází z MeshCore $version';
   }
 
   @override
   String repeaterInfo_buildId(String id) {
-    return 'Build $id';
+    return 'Sestavení $id';
   }
 
   @override
@@ -10002,16 +9959,1437 @@ class AppLocalizationsCs extends AppLocalizations {
   String get chess_moveConfirmPlay => 'Zahrát tah';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'CLI rádia';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => 'Nepřišla žádná odpověď.';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'Vyžaduje firmware v1.18+ (ver code 14+)';
 
   @override
-  String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+  String get settings_companionCliSubtitle => 'Spouštět příkazy na tomto rádiu';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Kontakty a soukromí';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Velikost textu v chatu: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'V chatu můžete také roztáhnout dvěma prsty';
+
+  @override
+  String get appSettings_chatTextSizeSample =>
+      'Takto budou vypadat vaše zprávy.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Obnovit výchozí velikost';
+
+  @override
+  String get chat_messagePrivately => 'Napsat soukromě';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return 'Od $name zatím nepřišel žádný advert, proto nelze psát soukromě.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Přidat do kontaktů?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name není ve vašich kontaktech. Přidat a poslat soukromou zprávu?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Který $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => 'Toto jméno používá více uzlů';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Kontakty jsou plné ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Vyberte kontakt, který nahradí $name';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'Kontakty jsou plné a všechny jsou oblíbené. Nejprve některý odeberte.';
+
+  @override
+  String get chat_leastRecentlyActive => 'nejdéle neaktivní';
+
+  @override
+  String get chat_replaceContactTitle => 'Nahradit kontakt?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return 'Odebrat $oldName z kontaktů v rádiu a přidat $newName? Historie chatu s $oldName zůstane.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Nahradit';
+
+  @override
+  String get shareChannel_title => 'Sdílet kanál';
+
+  @override
+  String get shareChannel_scanHint =>
+      'Naskenujte tento kód a připojte se ke kanálu';
+
+  @override
+  String get shareChannel_warning =>
+      'Kdokoli s tímto kódem může v kanálu číst a psát. Sdílejte ho jen s lidmi, kterým věříte.';
+
+  @override
+  String get shareChannel_copyLink => 'Kopírovat odkaz';
+
+  @override
+  String get shareChannel_linkCopied => 'Odkaz na kanál zkopírován';
+
+  @override
+  String get shareChannel_shareFailed => 'Kanál se nepodařilo sdílet';
+
+  @override
+  String channelSender_options(String name) {
+    return 'Možnosti pro $name';
+  }
+
+  @override
+  String get scanner_noRadiosTitle => 'Nenalezena žádná rádia';
+
+  @override
+  String get scanner_checkRadioOn => 'Je rádio zapnuté a poblíž?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Není už připojené k jinému telefonu nebo aplikaci? Nejprve ho tam odpojte.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Je Bluetooth zapnutý a smí ho tato aplikace používat?';
+
+  @override
+  String get scanner_scanFailedTitle => 'Skenování se nezdařilo';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Vypněte a znovu zapněte Bluetooth a potom klepněte na Skenovat.';
+
+  @override
+  String get scanner_locationOffMessage =>
+      'Tato verze Androidu potřebuje k vyhledávání zařízení Bluetooth Polohu. Zapněte Polohu a potom klepněte na Skenovat.';
+
+  @override
+  String get scanner_notAllowedTitle =>
+      'Aplikace nemá povolení používat Bluetooth';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Otevřete nastavení zařízení, povolte této aplikaci Bluetooth a znovu klepněte na Skenovat.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Otevřete nastavení Androidu, pak Aplikace, tuto aplikaci a Oprávnění. Povolte Zařízení v okolí (v Androidu 11 a starším povolte Poloha) a znovu klepněte na Skenovat.';
+
+  @override
+  String get login_passwordRejected =>
+      'Heslo nebylo přijato. Zkontrolujte ho a zkuste to znovu.';
+
+  @override
+  String get login_noAnswer =>
+      'Žádná odpověď. Může být vypnutý nebo mimo dosah, nebo je špatné heslo: na špatné heslo často nepřijde odpověď. Zkontrolujte heslo nebo tady změňte směrování a zkuste to znovu.';
+
+  @override
+  String get login_notSent =>
+      'Přihlášení se nepodařilo odeslat. Zkontrolujte, že je rádio stále připojené, a zkuste to znovu.';
+
+  @override
+  String get login_usingSavedPassword => 'Přihlašování s uloženým heslem…';
+
+  @override
+  String get snrIndicator_about =>
+      'Tato ikona ukazuje, jak dobře vaše rádio slyší blízké opakovače. Více čárek znamená silnější signál.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Vaše rádio zatím žádný opakovač přímo neslyšelo. Až ho uslyší, signál se zobrazí tady a klepnutím uvidíte seznam.';
+
+  @override
+  String get contacts_showOnMap => 'Zobrazit na mapě';
+
+  @override
+  String get contacts_myCode => 'Můj kód';
+
+  @override
+  String get nav_chats => 'Chaty';
+
+  @override
+  String get chats_search => 'Hledat chaty a zprávy';
+
+  @override
+  String get chats_filterPeople => 'Lidé';
+
+  @override
+  String get chats_noUnread => 'Nic nepřečteného';
+
+  @override
+  String get chats_noPeople => 'Zatím žádné zprávy s lidmi';
+
+  @override
+  String get chats_noPeopleHint =>
+      'Vyberte kontakt a napište mu. Vaše konverzace se pak zobrazí tady.';
+
+  @override
+  String get chats_empty => 'Zatím žádné chaty';
+
+  @override
+  String get chats_emptyHint =>
+      'Klepnutím na + někomu napíšete nebo přidáte kanál. Vaše konverzace se zobrazí tady.';
+
+  @override
+  String get chats_new => 'Nový chat nebo kanál';
+
+  @override
+  String get chats_messageContact => 'Napsat kontaktu';
+
+  @override
+  String get chats_noContactsHint =>
+      'Nejprve přidejte kontakt, pak mu můžete psát.';
+
+  @override
+  String get chats_manageChannels => 'Spravovat kanály';
+
+  @override
+  String get chats_pin => 'Připnout nahoru';
+
+  @override
+  String get chats_unpin => 'Odepnout';
+
+  @override
+  String get chats_pinned => 'Připnuté';
+
+  @override
+  String get chats_markAllReadConfirm =>
+      'Označit všechny chaty a kanály jako přečtené? Tuto akci nelze vrátit.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'Zprávy';
+
+  @override
+  String get chats_nothingFound => 'Nic nenalezeno';
+
+  @override
+  String chats_showAll(int count) {
+    return 'Zobrazit vše ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return 'Zobrazeny nejnovější zprávy: $count. Pište dál a hledání zúžíte.';
+  }
+
+  @override
+  String get radioStats_dotHint =>
+      'Tečka v horní liště bliká, když vaše rádio vysílá nebo přijímá.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Některý uzel na trase může být mimo dosah nebo vypnutý.';
+
+  @override
+  String get settingsSearch_hint => 'Hledat v nastavení';
+
+  @override
+  String get settingsSearch_noResults => 'Žádné odpovídající nastavení';
+
+  @override
+  String get settingsSearch_wordsNodeName =>
+      'moje jméno, uživatelské jméno, přezdívka, přejmenovat, změnit jméno';
+
+  @override
+  String get settingsSearch_wordsRadio =>
+      'LoRa, frekvence, dosah, předvolba, kanál pásma';
+
+  @override
+  String get settingsSearch_wordsTxPower =>
+      'vysílací výkon, síla signálu, dosah, vysílač';
+
+  @override
+  String get settingsSearch_wordsLocation =>
+      'pozice, GPS, souřadnice, kde jsem, lokace';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      'sdílet polohu, skrýt polohu, pozice, sledování, kde jsem';
+
+  @override
+  String get settingsSearch_wordsTelemetry =>
+      'senzory, čidla, teplota, baterie, měření';
+
+  @override
+  String get settingsSearch_wordsAutoAdd =>
+      'přidat lidi, nové kontakty, ukládat kontakty, automaticky přijímat, noví lidé';
+
+  @override
+  String get settingsSearch_wordsTheme =>
+      'tmavý režim, noční režim, světlý režim, vzhled, tmavé téma';
+
+  @override
+  String get settingsSearch_wordsColorTheme =>
+      'barvy, barva, styl, pozadí, obarvení';
+
+  @override
+  String get settingsSearch_wordsTextSize =>
+      'velikost písma, větší text, větší písmena, zvětšit, lupa';
+
+  @override
+  String get settingsSearch_wordsLanguage =>
+      'změnit jazyk, čeština, angličtina, řeč';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'upozornění, zvuky, zvuk, ztlumit, ticho';
+
+  @override
+  String get settingsSearch_wordsImages =>
+      'obrázky, obrázek, fotky, fotografie, foťák, kamera';
+
+  @override
+  String get settingsSearch_wordsBattery =>
+      'procenta baterie, špatný stav baterie, nabití, nabíjení, akumulátor';
+
+  @override
+  String get settingsSearch_wordsUnits =>
+      'kilometry, míle, vzdálenost, metry, stopy';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      'stáhnout mapu, uložit mapu, bez internetu, mapa bez signálu';
+
+  @override
+  String get settingsSearch_wordsMapType =>
+      'satelit, satelitní, letecká, styl mapy, typ mapy, turistická, topografická';
+
+  @override
+  String get settingsSearch_wordsFilter =>
+      'spam, blokovat, skrýt zprávy, nevyžádané, otravné, zakázaná slova';
+
+  @override
+  String get settingsSearch_wordsTranslation =>
+      'přeložit, překladač, cizí jazyk, překlad zpráv';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'uložit data, přenos, nový telefon, import, export, záloha dat';
+
+  @override
+  String get settingsSearch_wordsReboot =>
+      'restart, reset, zaseklé, zamrzlé, nereaguje';
+
+  @override
+  String get settingsSearch_wordsDelete =>
+      'odstranit, vymazat, promazat, vyčistit, reset';
+
+  @override
+  String get settingsSearch_wordsClock =>
+      'hodiny, špatný čas, datum, seřídit hodiny';
+
+  @override
+  String get settingsSearch_wordsLogs =>
+      'nahlásit problém, řešení potíží, diagnostika, chyby, chyba';
+
+  @override
+  String get settingsSearch_wordsAbout =>
+      'verze aplikace, licence, nápověda, pomoc, informace';
+
+  @override
+  String get radioStats_noRepeaters => 'Žádné za posledních 30 minut';
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString paketů',
+      many: '$countString paketu',
+      few: '$countString pakety',
+      one: '1 paket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => 'Slyšené opakovače';
+
+  @override
+  String get repeatersHeard_info =>
+      'Opakovače, které rádio slyšelo za posledních 30 minut (adverty, flood pakety a odpovědi na skenování)';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Opakovače ($countString)';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return 'Řadit: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString z $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$countString z $totalString paketů',
+      many: '$countString z $totalString paketu',
+      few: '$countString z $totalString paketů',
+      one: '$countString z 1 paketu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first nebo $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first nebo $count dalších',
+      many: '$first nebo $count dalších',
+      few: '$first nebo $count další',
+      one: '$first nebo $count další',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => 'Který z nich?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return 'Tyto kontakty sdílejí ID $id, takže aplikace nepozná, který z nich rádio slyšelo';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => 'Identifikovat opakovače';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      'Vyzve opakovače v dosahu, aby se identifikovaly, takže se zobrazí i tiché a sdílená ID lze pojmenovat';
+
+  @override
+  String get repeatersHeard_identifySend => 'Odeslat požadavek';
+
+  @override
+  String get repeatersHeard_identifySent =>
+      'Požadavek odeslán. Odpovědi mohou přijít až za několik sekund.';
+
+  @override
+  String get repeatersHeard_sortPackets => 'Pakety';
+
+  @override
+  String get repeatersHeard_sortLastHeard => 'Naposledy slyšen';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
+
+  @override
+  String get packetsHeard_title => 'Slyšené pakety';
+
+  @override
+  String packetsHeard_description(int count) {
+    return 'Nejnovější nahoře. Aplikace uchovává posledních $count';
+  }
+
+  @override
+  String get packetsHeard_empty => 'Zde se zobrazí pakety, které rádio uslyší';
+
+  @override
+  String get packetsHeard_noMatches => 'Filtru neodpovídají žádné pakety';
+
+  @override
+  String packetsHeard_newPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nových',
+      many: '$count nového',
+      few: '$count nové',
+      one: '1 nový',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_showNewPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zobrazit $count nových paketů',
+      many: 'Zobrazit $count nového paketu',
+      few: 'Zobrazit $count nové pakety',
+      one: 'Zobrazit 1 nový paket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_packets => 'Pakety';
+
+  @override
+  String packetsHeard_listTitle(int count) {
+    return 'Pakety ($count)';
+  }
+
+  @override
+  String packetsHeard_listTitleFiltered(int shown, int total) {
+    return 'Pakety ($shown z $total)';
+  }
+
+  @override
+  String packetsHeard_inMinutes(int minutes) {
+    return 'za $minutes min';
+  }
+
+  @override
+  String packetsHeard_inDuration(String duration) {
+    return 'za $duration';
+  }
+
+  @override
+  String get packetsHeard_duplicates => 'Duplicity';
+
+  @override
+  String packetsHeard_duplicateShare(int percent, int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$percent % z $totalString';
+  }
+
+  @override
+  String get packetsHeard_duplicatesHint =>
+      'Zobrazit jen pakety slyšené víckrát';
+
+  @override
+  String get packetsHeard_averageHops => 'Prům. skoky';
+
+  @override
+  String packetsHeard_maxHops(int count) {
+    return 'max. $count';
+  }
+
+  @override
+  String get packetsHeard_perMinute => 'Za minutu';
+
+  @override
+  String get packetsHeard_average => 'prům.';
+
+  @override
+  String get packetsHeard_types => 'Typy';
+
+  @override
+  String get packetsHeard_tapToFilter => 'Klepnutím filtrujte';
+
+  @override
+  String packetsHeard_typeCode(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'grp': 'GRP',
+      'dat': 'DAT',
+      'adv': 'ADV',
+      'dm': 'DM',
+      'ack': 'ACK',
+      'multi': 'MULTI',
+      'pth': 'PTH',
+      'req': 'REQ',
+      'rsp': 'RSP',
+      'anon': 'ANON',
+      'trc': 'TRC',
+      'ctl': 'CTL',
+      'raw': 'RAW',
+      'bad': 'BAD',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_typeCodeOther(int number) {
+    return 'T$number';
+  }
+
+  @override
+  String get packetsHeard_clearFilter => 'Zrušit filtr';
+
+  @override
+  String get packetsHeard_typeAdvert => 'Advert';
+
+  @override
+  String get packetsHeard_typeChannelMessage => 'Zpráva v kanálu';
+
+  @override
+  String get packetsHeard_typeChannelData => 'Data kanálu';
+
+  @override
+  String get packetsHeard_typeDirectMessage => 'Přímá zpráva';
+
+  @override
+  String get packetsHeard_typeAck => 'ACK';
+
+  @override
+  String get packetsHeard_typePath => 'Cesta';
+
+  @override
+  String get packetsHeard_typeTrace => 'Trasování';
+
+  @override
+  String get packetsHeard_typeRequest => 'Požadavek';
+
+  @override
+  String get packetsHeard_typeResponse => 'Odpověď';
+
+  @override
+  String get packetsHeard_typeAnonRequest => 'Anonymní požadavek';
+
+  @override
+  String get packetsHeard_typeControl => 'Řízení';
+
+  @override
+  String get packetsHeard_typeMultipart => 'Vícedílný';
+
+  @override
+  String get packetsHeard_typeRaw => 'Surová data';
+
+  @override
+  String packetsHeard_typeOther(int number) {
+    return 'Typ $number';
+  }
+
+  @override
+  String get packetsHeard_typeUnreadable => 'Nečitelný';
+
+  @override
+  String packetsHeard_db(String value) {
+    return '${value}dB';
+  }
+
+  @override
+  String packetsHeard_dbm(int value) {
+    return '${value}dBm';
+  }
+
+  @override
+  String packetsHeard_byteCount(int count) {
+    return '${count}B';
+  }
+
+  @override
+  String packetsHeard_ms(int ms) {
+    return '${ms}ms';
+  }
+
+  @override
+  String packetsHeard_seconds(String seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String packetsHeard_snrLabel(String value) {
+    return 'SNR $value dB';
+  }
+
+  @override
+  String packetsHeard_rssiLabel(int value) {
+    return 'RSSI $value dBm';
+  }
+
+  @override
+  String packetsHeard_copyMark(int number, int total) {
+    return '$number/$total';
+  }
+
+  @override
+  String packetsHeard_heardOf(int number, int total) {
+    return 'Slyšeno $number z $total';
+  }
+
+  @override
+  String packetsHeard_duplicateNumber(int number) {
+    return 'Duplicita $number';
+  }
+
+  @override
+  String packetsHeard_copyNumber(int number) {
+    return '#$number';
+  }
+
+  @override
+  String packetsHeard_after(String time) {
+    return '+$time';
+  }
+
+  @override
+  String get packetsHeard_via => 'přes';
+
+  @override
+  String packetsHeard_moreHops(int count) {
+    return 'ještě $count';
+  }
+
+  @override
+  String get packetsHeard_markYours => 'Váš';
+
+  @override
+  String get packetsHeard_markYourScan => 'Váš sken';
+
+  @override
+  String get packetsHeard_markNew => 'Nový';
+
+  @override
+  String get packetsHeard_markBadSignature => 'Chybný podpis';
+
+  @override
+  String get packetsHeard_otherChannel => 'Jiný kanál';
+
+  @override
+  String packetsHeard_channelHash(String hash) {
+    return 'Kanál $hash';
+  }
+
+  @override
+  String get packetsHeard_encrypted => 'šifrováno';
+
+  @override
+  String packetsHeard_picturePart(String sender, int part, int total) {
+    return 'Obrázek od $sender · část $part z $total';
+  }
+
+  @override
+  String packetsHeard_pictureRepairPart(String sender) {
+    return 'Obrázek od $sender · opravná část';
+  }
+
+  @override
+  String get packetsHeard_picture => 'Obrázek';
+
+  @override
+  String packetsHeard_dataType(String type) {
+    return 'Typ dat $type';
+  }
+
+  @override
+  String get packetsHeard_confirmsYours => 'Potvrzuje vaši zprávu';
+
+  @override
+  String packetsHeard_moreParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dalších částí',
+      many: 'další části',
+      few: 'další části',
+      one: 'další část',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String packetsHeard_traceProgress(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'skoků',
+      many: 'skoku',
+      few: 'skoků',
+      one: 'skoku',
+    );
+    return '$done z $total $_temp0';
+  }
+
+  @override
+  String get packetsHeard_traceDone => 'hotovo';
+
+  @override
+  String get packetsHeard_discoverRequest => 'Požadavek na objevení';
+
+  @override
+  String get packetsHeard_discoverAnswer => 'Odpověď na objevení';
+
+  @override
+  String packetsHeard_tag(String tag) {
+    return 'tag $tag';
+  }
+
+  @override
+  String packetsHeard_heardYouAt(String snr) {
+    return 'slyšel vás s $snr';
+  }
+
+  @override
+  String get packetsHeard_time => 'Čas';
+
+  @override
+  String get packetsHeard_path => 'Cesta';
+
+  @override
+  String get packetsHeard_pathZeroHop => 'Slyšeno přímo od odesílatele';
+
+  @override
+  String get packetsHeard_route => 'Trasa';
+
+  @override
+  String packetsHeard_hopsToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'skoků',
+      many: 'skoku',
+      few: 'skoky',
+      one: 'skok',
+    );
+    return 'ještě $count $_temp0';
+  }
+
+  @override
+  String packetsHeard_regionNamed(String name) {
+    return 'region $name';
+  }
+
+  @override
+  String get packetsHeard_regionUnknown => 'Neznámý region';
+
+  @override
+  String get packetsHeard_regionNowhere => 'Nepředává se dál';
+
+  @override
+  String get packetsHeard_allRegions => 'všechny regiony';
+
+  @override
+  String get packetsHeard_signal => 'Signál';
+
+  @override
+  String packetsHeard_signalValue(String snr, int rssi) {
+    return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String get packetsHeard_firstHeard => 'Poprvé slyšeno';
+
+  @override
+  String get packetsHeard_sentAt => 'Odesláno';
+
+  @override
+  String get packetsHeard_compression => 'Komprese';
+
+  @override
+  String get packetsHeard_smaz => 'SMAZ';
+
+  @override
+  String get packetsHeard_hash => 'Hash';
+
+  @override
+  String get packetsHeard_key => 'Klíč';
+
+  @override
+  String get packetsHeard_name => 'Název';
+
+  @override
+  String get packetsHeard_location => 'Poloha';
+
+  @override
+  String get packetsHeard_locationNotShared => 'Nesdílena';
+
+  @override
+  String get packetsHeard_signedAt => 'Podepsáno';
+
+  @override
+  String get packetsHeard_snrPerHop => 'SNR na skok';
+
+  @override
+  String get packetsHeard_bytes => 'Bajty';
+
+  @override
+  String packetsHeard_sizeBytes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'bajtů',
+      many: 'bajtu',
+      few: 'bajty',
+      one: 'bajt',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String packetsHeard_airtimeMs(int ms) {
+    return 'asi $ms ms v éteru';
+  }
+
+  @override
+  String packetsHeard_airtimeSeconds(String seconds) {
+    return 'asi $seconds s v éteru';
+  }
+
+  @override
+  String packetsHeard_field(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'header': 'Hlavička',
+      'transportCodes': 'Transportní kódy',
+      'pathLength': 'Délka cesty',
+      'path': 'Cesta',
+      'snrs': 'SNR',
+      'destination': 'Cíl',
+      'source': 'Zdroj',
+      'senderKey': 'Klíč odesílatele',
+      'mac': 'MAC',
+      'encrypted': 'Šifrováno',
+      'channelHash': 'Hash kanálu',
+      'publicKey': 'Veřejný klíč',
+      'timestamp': 'Časové razítko',
+      'signature': 'Podpis',
+      'flags': 'Příznaky',
+      'location': 'Poloha',
+      'features': 'Funkce',
+      'name': 'Název',
+      'ackCode': 'Kód ACK',
+      'multipart': 'Části',
+      'tag': 'Tag',
+      'authCode': 'Ověřovací kód',
+      'traceFlags': 'Příznaky',
+      'traceRoute': 'Trasa',
+      'controlType': 'Podtyp',
+      'typeFilter': 'Filtr typů',
+      'since': 'Od',
+      'snr': 'SNR',
+      'key': 'Klíč',
+      'other': 'Data',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_routeType(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {
+      'transportFlood': 'Transportní flood',
+      'flood': 'Flood',
+      'direct': 'Přímá',
+      'other': 'Transportní přímá',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_headerValue(String route, String type, int version) {
+    return '$route · $type · v$version';
+  }
+
+  @override
+  String packetsHeard_pathLengthValue(int count, int width) {
+    String _temp0 = intl.Intl.pluralLogic(
+      width,
+      locale: localeName,
+      other: 'bajtů',
+      many: 'bajtu',
+      few: 'bajty',
+      one: 'bajt',
+    );
+    return '$count x $width $_temp0';
+  }
+
+  @override
+  String packetsHeard_idBytes(int width) {
+    return '${width}bajtová ID';
+  }
+
+  @override
+  String get packetsHeard_decrypted => 'dešifrováno';
+
+  @override
+  String get packetsHeard_signatureValid => 'Odpovídá klíči';
+
+  @override
+  String get packetsHeard_sinceAny => 'Kdykoli';
+
+  @override
+  String get packetsHeard_copyAll => 'Kopírovat vše';
+
+  @override
+  String packetsHeard_copyValue(String name) {
+    return 'Kopírovat: $name';
+  }
+
+  @override
+  String packetsHeard_valueCopied(String name) {
+    return 'Zkopírováno: $name';
+  }
+
+  @override
+  String get packetsHeard_bytesCopied => 'Bajty paketu zkopírovány';
+
+  @override
+  String get packetsHeard_openContact => 'Otevřít kontakt';
+
+  @override
+  String get packetsHeard_viewPath => 'Zobrazit cestu';
+
+  @override
+  String get radioStats_sectionRepeaters => 'Viděné opakovače';
+
+  @override
+  String get radioStats_settingsSummary =>
+      'Signál, pakety, opakovače a vysílací čas';
+
+  @override
+  String get radioStats_noReply =>
+      'Rádio zatím neodpovídá. Statistiky rádia vyžadují firmware companionu v1.11 nebo novější';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'Úroveň šumu a pakety, které rádio slyšelo, $span';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'Úroveň šumu a RSSI paketů, $span';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'Úroveň šumu $min až $max dBm';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'RSSI paketů $min až $max dBm';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'Úroveň šumu';
+
+  @override
+  String get radioStats_legendPackets => 'RSSI paketů';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '${minutes}min';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get radioStats_axisNow => 'teď';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => 'pakety za minutu';
+
+  @override
+  String get radioStats_axisSecondsPerMinute => 'sekundy v éteru za minutu';
+
+  @override
+  String get radioStats_sectionPackets => 'Poslední pakety';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'Pakety, které rádio slyšelo, $span';
+  }
+
+  @override
+  String get radioStats_lastPacket => 'Poslední paket';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return 'před $seconds s';
+  }
+
+  @override
+  String get radioStats_heard => 'Slyšeno';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes min';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return 'Pakety slyšené každou minutu, $span';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return 'Nejvíce za minutu: $count';
+  }
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return 'Žádné za posledních $minutes min';
+  }
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'Opakovače, které rádio slyšelo, $span';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString další';
+  }
+
+  @override
+  String get radioStats_timeOnAir => 'Čas v éteru';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return 'průměr za $minutes min';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => 'průměr od spuštění';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'Čas, který rádio strávilo vysíláním a příjmem, $span';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => 'Airtime od spuštění';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return 'Součty od spuštění rádia před $duration';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return 'posledních $minutes min';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return 'posledních $seconds s';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'Data jsou nejpodrobnější, když je toto okno otevřené (čtení každou 1 s místo 30 s na pozadí)';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return 'Sekundy v éteru za minutu, $span';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return 'Vysílání $tx s, příjem $rx s';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'úroveň šumu ${dbm}dBm';
+  }
+
+  @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets paketů',
+      few: '$packets pakety',
+      one: '1 paket',
+    );
+    return '$used / $max · $_temp0';
+  }
+
+  @override
+  String telemetry_repeatedLabel(String label, int number) {
+    return '$label $number';
+  }
+
+  @override
+  String get telemetry_requests => 'Požadavky';
+
+  @override
+  String telemetry_intervalValue(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get telemetry_shorterInterval => 'Kratší interval';
+
+  @override
+  String get telemetry_longerInterval => 'Delší interval';
+
+  @override
+  String get telemetry_fewerRequests => 'Méně požadavků';
+
+  @override
+  String get telemetry_moreRequests => 'Více požadavků';
+
+  @override
+  String telemetry_valueRange(int min, int max) {
+    return 'Zadejte číslo od $min do $max';
+  }
+
+  @override
+  String get telemetry_start => 'Spustit';
+
+  @override
+  String get telemetry_stop => 'Zastavit';
+
+  @override
+  String telemetry_autoProgress(int current, int total) {
+    return 'Požadavek $current z $total';
+  }
+
+  @override
+  String telemetry_autoNext(int seconds) {
+    return 'Další za ${seconds}s';
+  }
+
+  @override
+  String get telemetry_autoWaiting => 'Čekání…';
+
+  @override
+  String get telemetry_autoNoReply => 'Na poslední požadavek nepřišla odpověď';
+
+  @override
+  String telemetry_autoSummary(int seconds, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count požadavků',
+      many: '$count požadavku',
+      few: '$count požadavky',
+      one: '1 požadavek',
+    );
+    return 'Každých ${seconds}s, $_temp0';
+  }
+
+  @override
+  String telemetry_updated(String time) {
+    return 'Aktualizováno $time';
+  }
+
+  @override
+  String get telemetry_history => 'Historie';
+
+  @override
+  String telemetry_historySubtitle(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count odpovědí od $time',
+      many: '$count odpovědi od $time',
+      few: '$count odpovědi od $time',
+      one: '1 odpověď od $time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_chartsNeedTwo => 'Grafy začínají druhou odpovědí';
+
+  @override
+  String get telemetry_moreRepliesHint =>
+      'Grafy začínají druhou odpovědí. Další získáte spuštěním automatického obnovení nebo obnovením.';
+
+  @override
+  String get telemetry_noReplyTitle => 'Bez odpovědi';
+
+  @override
+  String get telemetry_rememberReplies => 'Ukládat odpovědi';
+
+  @override
+  String telemetry_rememberDescription(int count) {
+    return 'Posledních $count odpovědí, s GPS';
+  }
+
+  @override
+  String get telemetry_nothingSaved => 'Zatím nic není uloženo';
+
+  @override
+  String telemetry_savedSince(int count, String date) {
+    return 'Uloženo: $count, od $date';
+  }
+
+  @override
+  String get telemetry_clearSaved => 'Vymazat uložené odpovědi';
+
+  @override
+  String get telemetry_clearSavedTitle => 'Vymazat uložené odpovědi?';
+
+  @override
+  String telemetry_clearSavedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tím smažete $count uložených odpovědí z tohoto uzlu.',
+      many: 'Tím smažete $count uložené odpovědi z tohoto uzlu.',
+      few: 'Tím smažete $count uložené odpovědi z tohoto uzlu.',
+      one: 'Tím smažete 1 uloženou odpověď z tohoto uzlu.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_stopRememberingTitle => 'Přestat ukládat odpovědi?';
+
+  @override
+  String telemetry_stopRememberingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vypnutím smažete $count uložených odpovědí z tohoto uzlu.',
+      many: 'Vypnutím smažete $count uložené odpovědi z tohoto uzlu.',
+      few: 'Vypnutím smažete $count uložené odpovědi z tohoto uzlu.',
+      one: 'Vypnutím smažete 1 uloženou odpověď z tohoto uzlu.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_turnOff => 'Vypnout';
+
+  @override
+  String get telemetry_rangeVisit => 'Tato relace';
+
+  @override
+  String telemetry_rangeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dní',
+      many: '$count dne',
+      few: '$count dny',
+      one: '$count den',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_rangeAll => 'Všechny';
+
+  @override
+  String get telemetry_table => 'Tabulka';
+
+  @override
+  String get telemetry_charts => 'Grafy';
+
+  @override
+  String get telemetry_joinDots => 'Spojit body';
+
+  @override
+  String telemetry_min(String value) {
+    return 'Min. $value';
+  }
+
+  @override
+  String telemetry_avg(String value) {
+    return 'Prům. $value';
+  }
+
+  @override
+  String telemetry_max(String value) {
+    return 'Max. $value';
+  }
+
+  @override
+  String get telemetry_visitsNote => 'Přerušovaná čára označuje novou relaci.';
+
+  @override
+  String telemetry_positions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count poloh',
+      many: '$count polohy',
+      few: '$count polohy',
+      one: '1 poloha',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String telemetry_chartDescription(
+    String label,
+    int count,
+    String min,
+    String max,
+    String latest,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count odpovědí',
+      many: '$count odpovědi',
+      few: '$count odpovědi',
+      one: '1 odpověď',
+    );
+    return '$label: $_temp0, od $min do $max, poslední $latest';
+  }
+
+  @override
+  String get backupRestore_telemetryHistory => 'Historie telemetrie';
 }

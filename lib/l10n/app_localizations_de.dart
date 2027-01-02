@@ -87,12 +87,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get common_remove => 'Entfernen';
 
   @override
-  String get common_enable => 'Aktivieren';
-
-  @override
-  String get common_disable => 'Deaktivieren';
-
-  @override
   String get common_undo => 'Rückgängig machen';
 
   @override
@@ -889,6 +883,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settings_allPathsDeleted => 'Pfade gelöscht';
 
   @override
+  String get settings_deleteAllTelemetry =>
+      'Gesamten Telemetrieverlauf löschen';
+
+  @override
+  String get settings_deleteAllTelemetrySubtitle =>
+      'Gespeicherte Telemetrie-Antworten aller Knoten löschen';
+
+  @override
+  String get settings_allTelemetryDeleted => 'Telemetrieverlauf gelöscht';
+
+  @override
   String get settings_deleteAllContacts => 'Alle Kontakte löschen';
 
   @override
@@ -897,7 +902,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settings_deleteAllContactsConfirm =>
-      'Alle Kontakte werden vom Radio entfernt, der Chatverlauf wird gelöscht und das kann nicht rückgängig gemacht werden.';
+      'Alle Kontakte werden vom Radio entfernt, der Chatverlauf und die Telemetrie werden gelöscht und das kann nicht rückgängig gemacht werden.';
 
   @override
   String settings_deleteAllContactsProgress(int done, int total) {
@@ -1966,7 +1971,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String contacts_removeFromContactsConfirm(String contactName) {
-    return '$contactName wird zu „Entdeckte Kontakte“ verschoben. Der Chatverlauf wird gelöscht.';
+    return '$contactName wird zu „Entdeckte Kontakte“ verschoben. Der Chatverlauf und die Telemetrie werden gelöscht.';
   }
 
   @override
@@ -2659,7 +2664,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chat_cancelReply => 'Antwort abbrechen';
 
   @override
-  String get chat_sendImageLora => 'Bild über MeshCore senden';
+  String get chat_sendImageLora =>
+      'Bild in niedriger Auflösung über Funk senden';
 
   @override
   String get chat_sendImageIpfs => 'Bild oder Datei über IPFS senden';
@@ -4964,19 +4970,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Telemetry-Anfrage hat zu lange gedauert.';
 
   @override
-  String telemetry_errorLoading(String error) {
-    return 'Fehler beim Laden der Telemetrie: $error';
-  }
-
-  @override
   String get telemetry_noData => 'Keine Telemetriedaten verfügbar.';
 
   @override
-  String get telemetryProfile_title => 'Telemetry labels';
+  String get telemetryProfile_title => 'Telemetrie-Beschriftungen';
 
   @override
   String telemetryProfile_activeLabel(String name) {
-    return 'Labels: $name';
+    return 'Beschriftungen: $name';
   }
 
   @override
@@ -4986,80 +4987,80 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get telemetryProfile_firmwareUnknown =>
-      'Firmware not read yet. It is read after an admin login.';
+      'Firmware noch nicht ausgelesen. Das geschieht nach einer Admin-Anmeldung.';
 
   @override
-  String get telemetryProfile_automatic => 'Automatic';
+  String get telemetryProfile_automatic => 'Automatisch';
 
   @override
   String telemetryProfile_automaticMatched(String name) {
-    return 'Matches this firmware: $name';
+    return 'Passt zu dieser Firmware: $name';
   }
 
   @override
   String get telemetryProfile_automaticNoMatch =>
-      'No profile matches this firmware';
+      'Kein Profil passt zu dieser Firmware';
 
   @override
-  String get telemetryProfile_none => 'None';
+  String get telemetryProfile_none => 'Keines';
 
   @override
-  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+  String get telemetryProfile_noneSubtitle => 'Einfache Kanalbeschriftungen';
 
   @override
   String get telemetryProfile_empty =>
-      'No label profiles yet: Open file or Paste JSON';
+      'Noch keine Profile: Datei öffnen oder JSON einfügen';
 
   @override
-  String get telemetryProfile_importFile => 'Open file';
+  String get telemetryProfile_importFile => 'Datei öffnen';
 
   @override
   String telemetryProfile_importFailed(String error) {
-    return 'Could not import: $error';
+    return 'Import fehlgeschlagen: $error';
   }
 
   @override
-  String get telemetryProfile_exportFile => 'Save file';
+  String get telemetryProfile_exportFile => 'Datei speichern';
 
   @override
   String telemetryProfile_saved(String file) {
-    return 'Saved $file';
+    return '$file gespeichert';
   }
 
   @override
   String telemetryProfile_saveFailed(String error) {
-    return 'Could not save: $error';
+    return 'Speichern fehlgeschlagen: $error';
   }
 
   @override
-  String get telemetryProfile_import => 'Paste JSON';
+  String get telemetryProfile_import => 'JSON einfügen';
 
   @override
   String get telemetryProfile_importHint =>
-      'Paste a telemetry label profile (JSON)';
+      'Profil für Telemetrie-Beschriftungen einfügen (JSON)';
 
   @override
   String telemetryProfile_imported(String name) {
-    return 'Imported $name';
+    return '$name importiert';
   }
 
   @override
-  String get telemetryProfile_export => 'Copy JSON';
+  String get telemetryProfile_export => 'JSON kopieren';
 
   @override
   String telemetryProfile_exported(String name) {
-    return '$name copied as JSON';
+    return '$name als JSON kopiert';
   }
 
   @override
-  String get telemetryProfile_importedTag => 'Imported';
+  String get telemetryProfile_importedTag => 'Importiert';
 
   @override
-  String get telemetryProfile_remove => 'Remove imported profile';
+  String get telemetryProfile_remove => 'Importiertes Profil entfernen';
 
   @override
   String telemetry_powerReportedDiffers(String power, String reported) {
-    return '$power (sensor sent $reported W)';
+    return '$power (Sensor sendete $reported W)';
   }
 
   @override
@@ -5230,9 +5231,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get telemetry_autoFetchQuantity => 'Anzahl der Anfragen';
-
-  @override
   String get telemetry_error => 'Daten konnten nicht abgerufen werden';
 
   @override
@@ -5327,6 +5325,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get channelPath_noHopDetails =>
       'Die Detailangaben für dieses Paket sind nicht verfügbar.';
+
+  @override
+  String get channelPath_tooLongForRoute =>
+      'Diese Nachricht war zu lang, als dass das Funkgerät ihren Pfad hätte melden können.';
 
   @override
   String get channelPath_loadingOnlineMap =>
@@ -6140,14 +6142,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'GPX-Kartendaten aus meshcore-open exportieren';
 
   @override
-  String get snrIndicator_nearByRepeaters => 'In der Nähe befindliche Repeater';
-
-  @override
   String get snrIndicator_lastSeen => 'Zuletzt gesehen';
-
-  @override
-  String get snrIndicator_nearByRepeatersDescription =>
-      'Repeater, die Ihr Funkgerät direkt gehört hat, zuletzt gehört zuerst.';
 
   @override
   String get snrIndicator_unknownRepeater => 'Unbekannter Repeater';
@@ -6335,44 +6330,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get radioStats_sectionAirtime => 'Sendezeit';
 
   @override
-  String get radioStats_notConnected =>
-      'Verbinden Sie ein Gerät, um Radiostatistiken anzuzeigen.';
-
-  @override
   String get radioStats_firmwareTooOld =>
-      'Für die Verwendung der Funkstatistiken ist die Firmware-Version 8 oder höher erforderlich.';
+      'Für die Verwendung der Funkstatistiken ist die Firmware-Version 1.11 oder höher erforderlich.';
 
   @override
   String get radioStats_waiting => 'Warte auf Daten…';
-
-  @override
-  String radioStats_noiseFloor(int noiseDbm) {
-    return 'Rauschpegel: $noiseDbm dBm';
-  }
-
-  @override
-  String radioStats_lastRssi(int rssiDbm) {
-    return 'Letzter RSSI-Wert: $rssiDbm dBm';
-  }
-
-  @override
-  String radioStats_lastSnr(String snr) {
-    return 'Letzter SNR: $snr dB';
-  }
-
-  @override
-  String radioStats_txAir(int seconds) {
-    return 'Gesamt-TX-Zeit: $seconds s';
-  }
-
-  @override
-  String radioStats_rxAir(int seconds) {
-    return 'Gesamt-RX-Zeit: $seconds s';
-  }
-
-  @override
-  String get radioStats_chartCaption =>
-      'Rauschpegel (dBm) basierend auf den letzten Messwerten.';
 
   @override
   String radioStats_stripNoise(int noiseDbm) {
@@ -6386,10 +6348,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get radioStats_settingsTile => 'Senderinformationen';
 
   @override
-  String get radioStats_settingsSubtitle =>
-      'Rauschpegel, RSSI, Signal-Rausch-Verhältnis (SNR) und Nutzzeit';
-
-  @override
   String get translation_title => 'Übersetzung';
 
   @override
@@ -6397,7 +6355,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get imageMessages_enableSubtitle =>
-      'Bilder über das Netzwerk senden. Einmaliges Herunterladen eines Bildmodells erforderlich.';
+      'Bilder über das Mesh senden. Erfordert einmaliges Herunterladen eines Bildmodells.';
 
   @override
   String get imageMessages_modelSectionTitle => 'Bildmodell';
@@ -6406,7 +6364,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get imageMessages_downloadModel => 'Herunterladen';
 
   @override
-  String get imageMessages_cancelDownload => 'Stornieren';
+  String get imageMessages_cancelDownload => 'Abbrechen';
 
   @override
   String get imageMessages_removeModel => 'Modell entfernen';
@@ -6423,11 +6381,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das Bildmodell konnte nicht heruntergeladen werden.';
 
   @override
-  String get imageMessages_autoProcessTitle => 'Automatisch Bilder verarbeiten';
+  String get imageMessages_autoProcessTitle => 'Bilder automatisch verarbeiten';
 
   @override
   String get imageMessages_autoProcessSubtitle =>
-      'Rekonstruiere jedes Bild sofort nach dem Eintreffen. Verbraucht etwa 2 GB Arbeitsspeicher für jede zweite Wiederherstellung; deaktiviere die automatische Rekonstruktion mit einem Tippen.';
+      'Jedes Bild sofort beim Eintreffen rekonstruieren. Benötigt dafür jeweils etwa 2 GB Arbeitsspeicher für eine Sekunde. Ausgeschaltet lassen, um stattdessen durch Antippen zu rekonstruieren.';
 
   @override
   String get translation_enableTitle => 'Aktivieren Sie die Übersetzung';
@@ -6724,7 +6682,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get imageSend_cropNote =>
-      'Für 512 × 512 skaliert · Seitenverhältnis nicht erhalten';
+      'Auf 512 × 512 skaliert · Seitenverhältnis nicht erhalten';
 
   @override
   String imageSend_lossyNote(int bytes) {
@@ -6839,36 +6797,36 @@ class AppLocalizationsDe extends AppLocalizations {
   String get imageSend_unknownValue => '—';
 
   @override
-  String get imageSend_radioUnknownTitle => 'Radioeinstellungen unbekannt';
+  String get imageSend_radioUnknownTitle => 'Funkeinstellungen unbekannt';
 
   @override
   String get imageSend_radioUnknownBody =>
-      'Verbinden Sie das Gerät, damit die Sendezeit berechnet werden kann.';
+      'Verbinden Sie sich mit einem Gerät, damit die Sendezeit berechnet werden kann.';
 
   @override
   String get imageSend_longSendTitle => 'Lange Übertragung';
 
   @override
   String imageSend_longSendBody(String duration) {
-    return 'Dies hält den Kanal für etwa $duration.';
+    return 'Dies belegt den Kanal etwa $duration lang.';
   }
 
   @override
   String get imageSend_floodNote =>
-      'Flood-Weiterleitung: Jeder Repeater im Bereich leitet jedes Paket weiter, wodurch der Kanal länger als dieser Zeitraum beschäftigt bleibt.';
+      'Flood-Weiterleitung: Jeder Repeater in Reichweite sendet jedes Paket erneut, daher bleibt der Kanal länger als angegeben belegt.';
 
   @override
-  String get imageSend_parityTitle => 'Wiederherstellungspaket';
+  String get imageSend_parityTitle => 'Wiederherstellungspaket hinzufügen';
 
   @override
   String get imageSend_paritySubtitle =>
-      'Ein zusätzliches Paket. Gruppen-Nachrichten werden nicht bestätigt, daher kann der Empfänger das Bild rekonstruieren, falls ein Paket verloren geht.';
+      'Ein zusätzliches Paket. Gruppennachrichten werden nicht bestätigt, daher kann der Empfänger so das Bild wiederherstellen, falls ein Paket verloren geht.';
 
   @override
   String get imageSend_send => 'Senden';
 
   @override
-  String get imageSend_cancel => 'Stornieren';
+  String get imageSend_cancel => 'Abbrechen';
 
   @override
   String get imageSend_encodeFailed =>
@@ -6888,7 +6846,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get imageSend_deviceUnsupported =>
-      'Dieses Radio kann keine Bildpakete senden. Verbinden Sie ein Gerät mit der Companion-Firmware-Version 13 oder neuer.';
+      'Dieses Funkgerät kann keine Bildpakete senden. Verbinden Sie ein Gerät mit der Companion-Firmware-Version 13 oder neuer.';
 
   @override
   String get imageSend_directMessagesUnsupported =>
@@ -6903,10 +6861,10 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pakete',
+      other: 'Paketen',
       one: 'Paket',
     );
-    return 'Bild gesendet als $count $_temp0.';
+    return 'Bild in $count $_temp0 gesendet.';
   }
 
   @override
@@ -6930,10 +6888,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get receivedImage_queued => 'Warten auf die Entschlüsselung';
+  String get receivedImage_queued => 'Warten auf Dekodierung';
 
   @override
-  String get receivedImage_tapToDecode => 'Tippen Sie, um zu entschlüsseln';
+  String get receivedImage_tapToDecode => 'Zum Dekodieren tippen';
 
   @override
   String get receivedImage_decoding => 'Rekonstruktion… ca. 1 s';
@@ -6949,22 +6907,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get receivedImage_decoderMissing =>
-      'Bild empfangen — Bilddekodierung fehlgeschlagen';
+      'Bild empfangen — Bilddekodierung ist aus';
 
   @override
   String get receivedImage_evicted => 'Bild nicht mehr gespeichert';
 
   @override
-  String get receivedImage_retry => 'Versuchen Sie es erneut';
+  String get receivedImage_retry => 'Erneut versuchen';
 
   @override
-  String get receivedImage_decodeAgain => 'Entschlüsseln Sie es erneut';
+  String get receivedImage_decodeAgain => 'Erneut dekodieren';
 
   @override
   String get receivedImage_openSettings => 'Einrichten';
 
   @override
-  String get receivedImage_tapToProcess => 'Klicken Sie, um fortzufahren';
+  String get receivedImage_tapToProcess => 'Zum Verarbeiten tippen';
 
   @override
   String get receivedImage_save => 'Bild speichern';
@@ -7011,7 +6969,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String imageSend_minutesSecondsValue(String minutes, String seconds) {
-    return '$minutes Min $seconds Sek';
+    return '$minutes min $seconds s';
   }
 
   @override
@@ -7972,11 +7930,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Lange Folgen desselben Zeichens, z. B. „aaaaaaaaaaaaaaaaaaaa“';
 
   @override
-  String get messageFilter_futureTimestamps => 'Future Message Times';
+  String get messageFilter_futureTimestamps => 'Zeiten in der Zukunft';
 
   @override
   String get messageFilter_futureTimestampsSubtitle =>
-      'Sent with a time more than 5 minutes ahead. Also hides people whose radio clock is wrong.';
+      'Mehr als 5 Minuten voraus gesendet. Blendet auch Personen aus, deren Funkgeräteuhr falsch geht.';
 
   @override
   String get messageFilter_learning => 'Aus Spam-Meldungen lernen';
@@ -8068,7 +8026,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get messageFilter_reasonFutureTimestamp =>
-      'Filtered: sent with a time in the future';
+      'Gefiltert: mit einer Zeit in der Zukunft gesendet';
 
   @override
   String get messageFilter_reasonLearned =>
@@ -8794,7 +8752,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String repeater_regionsChildOf(String parent) {
-    return 'Child of $parent';
+    return 'Unterregion von $parent';
   }
 
   @override
@@ -8824,7 +8782,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get repeater_regionsHasChildren =>
-      'it has child regions. Remove them first';
+      'sie hat Unterregionen. Entfernen Sie diese zuerst';
 
   @override
   String get repeater_regionsHome => 'Heimatregion';
@@ -8843,11 +8801,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Auf Aktualisieren tippen, um Regionen vom Repeater zu laden';
 
   @override
-  String get repeater_regionsParent => 'Parent region';
+  String get repeater_regionsParent => 'Übergeordnete Region';
 
   @override
   String get repeater_regionsParentHelper =>
-      'Optional. Places the new region under an existing one';
+      'Optional. Ordnet die neue Region einer vorhandenen unter';
 
   @override
   String get repeater_regionsRefresh => 'Regionen aktualisieren';
@@ -9213,7 +9171,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String repeaterInfo_basedOn(String version) {
-    return 'Based on MeshCore $version';
+    return 'Basiert auf MeshCore $version';
   }
 
   @override
@@ -10026,16 +9984,1400 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chess_moveConfirmPlay => 'Zug spielen';
 
   @override
-  String get companionCli_title => 'Companion CLI';
+  String get companionCli_title => 'Companion-CLI';
 
   @override
-  String get companionCli_noReply => 'No reply received.';
+  String get companionCli_noReply => 'Keine Antwort erhalten.';
 
   @override
   String get companionCli_requiresFirmware =>
-      'Requires firmware v1.18+ (ver code 14+)';
+      'Benötigt Firmware v1.18+ (ver code 14+)';
 
   @override
   String get settings_companionCliSubtitle =>
-      'Run commands on this companion radio';
+      'Befehle auf diesem Companion-Funkgerät ausführen';
+
+  @override
+  String get settings_contactsAndPrivacy => 'Kontakte & Datenschutz';
+
+  @override
+  String appSettings_chatTextSize(int percent) {
+    return 'Textgröße im Chat: $percent%';
+  }
+
+  @override
+  String get appSettings_chatTextSizeSubtitle =>
+      'Sie können im Chat auch mit zwei Fingern zoomen';
+
+  @override
+  String get appSettings_chatTextSizeSample => 'So sehen Ihre Nachrichten aus.';
+
+  @override
+  String get appSettings_chatTextSizeReset => 'Standardgröße wiederherstellen';
+
+  @override
+  String get chat_messagePrivately => 'Privat schreiben';
+
+  @override
+  String chat_senderNotHeard(String name) {
+    return 'Noch keine Ankündigung von $name empfangen, daher ist keine private Nachricht möglich.';
+  }
+
+  @override
+  String get chat_addSenderTitle => 'Zu Kontakten hinzufügen?';
+
+  @override
+  String chat_addSenderToMessage(String name) {
+    return '$name ist nicht in Ihren Kontakten. Hinzufügen, um privat zu schreiben?';
+  }
+
+  @override
+  String chat_pickSenderTitle(String name) {
+    return 'Welches $name?';
+  }
+
+  @override
+  String get chat_pickSenderSubtitle => 'Mehrere Knoten verwenden diesen Namen';
+
+  @override
+  String chat_contactsFullTitle(int count, int max) {
+    return 'Kontakte voll ($count/$max)';
+  }
+
+  @override
+  String chat_contactsFullSubtitle(String name) {
+    return 'Wählen Sie einen Kontakt, der durch $name ersetzt wird';
+  }
+
+  @override
+  String get chat_contactsFullNoRoom =>
+      'Die Kontakte sind voll und alle sind Favoriten. Entfernen Sie zuerst einen.';
+
+  @override
+  String get chat_leastRecentlyActive => 'am längsten inaktiv';
+
+  @override
+  String get chat_replaceContactTitle => 'Kontakt ersetzen?';
+
+  @override
+  String chat_replaceContactMessage(String oldName, String newName) {
+    return '$oldName aus den Kontakten des Funkgeräts entfernen und $newName hinzufügen? Der Chatverlauf mit $oldName bleibt erhalten.';
+  }
+
+  @override
+  String get chat_replaceContactConfirm => 'Ersetzen';
+
+  @override
+  String get shareChannel_title => 'Kanal teilen';
+
+  @override
+  String get shareChannel_scanHint => 'Code scannen, um dem Kanal beizutreten';
+
+  @override
+  String get shareChannel_warning =>
+      'Jeder mit diesem Code kann in diesem Kanal lesen und schreiben. Teilen Sie ihn nur mit Personen, denen Sie vertrauen.';
+
+  @override
+  String get shareChannel_copyLink => 'Link kopieren';
+
+  @override
+  String get shareChannel_linkCopied => 'Kanal-Link kopiert';
+
+  @override
+  String get shareChannel_shareFailed => 'Kanal konnte nicht geteilt werden';
+
+  @override
+  String channelSender_options(String name) {
+    return 'Optionen für $name';
+  }
+
+  @override
+  String get scanner_noRadiosTitle => 'Keine Funkgeräte gefunden';
+
+  @override
+  String get scanner_checkRadioOn =>
+      'Ist das Funkgerät eingeschaltet und in der Nähe?';
+
+  @override
+  String get scanner_checkNotInUse =>
+      'Ist es schon mit einem anderen Telefon oder einer anderen App verbunden? Trennen Sie es dort zuerst.';
+
+  @override
+  String get scanner_checkBluetoothAllowed =>
+      'Ist Bluetooth an, und darf diese App es nutzen?';
+
+  @override
+  String get scanner_scanFailedTitle => 'Die Suche hat nicht geklappt';
+
+  @override
+  String get scanner_scanFailedMessage =>
+      'Schalten Sie Bluetooth aus und wieder ein und tippen Sie dann auf Scannen.';
+
+  @override
+  String get scanner_locationOffMessage =>
+      'Diese Android-Version benötigt den Standort, um Bluetooth-Geräte zu finden. Schalten Sie den Standort ein und tippen Sie dann auf Scannen.';
+
+  @override
+  String get scanner_notAllowedTitle => 'Diese App darf Bluetooth nicht nutzen';
+
+  @override
+  String get scanner_notAllowedMessage =>
+      'Öffnen Sie die Geräteeinstellungen, erlauben Sie Bluetooth für diese App und tippen Sie erneut auf Scannen.';
+
+  @override
+  String get scanner_notAllowedAndroidMessage =>
+      'Öffnen Sie die Android-Einstellungen, dann Apps, diese App und Berechtigungen. Erlauben Sie Geräte in der Nähe (bei Android 11 oder älter Standort) und tippen Sie erneut auf Scannen.';
+
+  @override
+  String get login_passwordRejected =>
+      'Das Passwort wurde nicht angenommen. Prüfen Sie es und versuchen Sie es erneut.';
+
+  @override
+  String get login_noAnswer =>
+      'Keine Antwort. Das Gerät ist vielleicht aus oder außer Reichweite, oder das Passwort ist falsch: Darauf kommt oft keine Antwort. Prüfen Sie das Passwort oder ändern Sie hier das Routing und versuchen Sie es erneut.';
+
+  @override
+  String get login_notSent =>
+      'Die Anmeldung konnte nicht gesendet werden. Prüfen Sie, ob Ihr Funkgerät noch verbunden ist, und versuchen Sie es erneut.';
+
+  @override
+  String get login_usingSavedPassword =>
+      'Anmeldung mit gespeichertem Passwort…';
+
+  @override
+  String get snrIndicator_about =>
+      'Dieses Symbol zeigt, wie gut Ihr Funkgerät Repeater in der Nähe empfängt. Mehr Balken bedeuten ein stärkeres Signal.';
+
+  @override
+  String get snrIndicator_noneHeard =>
+      'Ihr Funkgerät hat noch keinen Repeater direkt empfangen. Sobald das passiert, erscheint hier das Signal, und Sie können darauf tippen, um die Liste zu sehen.';
+
+  @override
+  String get contacts_showOnMap => 'Auf Karte zeigen';
+
+  @override
+  String get contacts_myCode => 'Mein Code';
+
+  @override
+  String get nav_chats => 'Chats';
+
+  @override
+  String get chats_search => 'Chats und Nachrichten suchen';
+
+  @override
+  String get chats_filterPeople => 'Personen';
+
+  @override
+  String get chats_noUnread => 'Nichts Ungelesenes';
+
+  @override
+  String get chats_noPeople => 'Noch keine Nachrichten mit Personen';
+
+  @override
+  String get chats_noPeopleHint =>
+      'Wählen Sie einen Kontakt, dem Sie schreiben möchten. Ihre Unterhaltungen erscheinen dann hier.';
+
+  @override
+  String get chats_empty => 'Noch keine Chats';
+
+  @override
+  String get chats_emptyHint =>
+      'Tippen Sie auf +, um jemandem zu schreiben oder einen Kanal hinzuzufügen. Ihre Unterhaltungen erscheinen hier.';
+
+  @override
+  String get chats_new => 'Neuer Chat oder Kanal';
+
+  @override
+  String get chats_messageContact => 'Kontakt anschreiben';
+
+  @override
+  String get chats_noContactsHint =>
+      'Fügen Sie zuerst einen Kontakt hinzu, dann können Sie ihm schreiben.';
+
+  @override
+  String get chats_manageChannels => 'Kanäle verwalten';
+
+  @override
+  String get chats_pin => 'Oben anheften';
+
+  @override
+  String get chats_unpin => 'Lösen';
+
+  @override
+  String get chats_pinned => 'Angeheftet';
+
+  @override
+  String get chats_markAllReadConfirm =>
+      'Alle Chats und Kanäle als gelesen markieren? Das kann nicht rückgängig gemacht werden.';
+
+  @override
+  String chats_previewFrom(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String get chats_messages => 'Nachrichten';
+
+  @override
+  String get chats_nothingFound => 'Nichts gefunden';
+
+  @override
+  String chats_showAll(int count) {
+    return 'Alle zeigen ($count)';
+  }
+
+  @override
+  String chats_moreMatches(int count) {
+    return 'Die neuesten Nachrichten werden angezeigt: $count. Tippen Sie mehr ein, um die Suche einzugrenzen.';
+  }
+
+  @override
+  String get radioStats_dotHint =>
+      'Der Punkt in der oberen Leiste blinkt, während dein Funkgerät sendet oder empfängt.';
+
+  @override
+  String get pathTrace_notAvailableHint =>
+      'Ein Knoten auf der Route ist möglicherweise außer Reichweite oder ausgeschaltet.';
+
+  @override
+  String get settingsSearch_hint => 'Einstellungen durchsuchen';
+
+  @override
+  String get settingsSearch_noResults => 'Keine passenden Einstellungen';
+
+  @override
+  String get settingsSearch_wordsNodeName =>
+      'mein Name, Benutzername, Spitzname, umbenennen, Gerätename';
+
+  @override
+  String get settingsSearch_wordsRadio =>
+      'LoRa, Frequenz, Reichweite, Voreinstellung, Preset';
+
+  @override
+  String get settingsSearch_wordsTxPower =>
+      'Sendestärke, Signalstärke, Reichweite, Sender, TX';
+
+  @override
+  String get settingsSearch_wordsLocation =>
+      'Position, GPS, Koordinaten, wo ich bin, Ort';
+
+  @override
+  String get settingsSearch_wordsShareLocation =>
+      'Standort teilen, Standort verbergen, Position, Tracking, Ortung';
+
+  @override
+  String get settingsSearch_wordsTelemetry =>
+      'Sensoren, Temperatur, Batterie, Akku, Messwerte';
+
+  @override
+  String get settingsSearch_wordsAutoAdd =>
+      'Leute hinzufügen, neue Kontakte, automatisch speichern, neue Personen';
+
+  @override
+  String get settingsSearch_wordsTheme =>
+      'dunkler Modus, Dunkelmodus, Nachtmodus, heller Modus, Aussehen, Erscheinungsbild';
+
+  @override
+  String get settingsSearch_wordsColorTheme =>
+      'Farben, Farbe, Stil, Hintergrund, Aussehen';
+
+  @override
+  String get settingsSearch_wordsTextSize =>
+      'Schriftgröße, größere Schrift, große Buchstaben, vergrößern, Zoom';
+
+  @override
+  String get settingsSearch_wordsLanguage =>
+      'Sprache ändern, Deutsch, Englisch, umstellen';
+
+  @override
+  String get settingsSearch_wordsNotifications =>
+      'Mitteilungen, Töne, Ton, stumm, lautlos, Klingelton';
+
+  @override
+  String get settingsSearch_wordsImages => 'Bilder, Bild, Fotos, Foto, Kamera';
+
+  @override
+  String get settingsSearch_wordsBattery =>
+      'Akkustand, Batterieanzeige falsch, Prozent, Ladestand, Akku, laden';
+
+  @override
+  String get settingsSearch_wordsUnits =>
+      'Kilometer, Meilen, Entfernung, Meter, Fuß';
+
+  @override
+  String get settingsSearch_wordsOfflineMap =>
+      'Karte herunterladen, Karte speichern, ohne Internet, kein Netz';
+
+  @override
+  String get settingsSearch_wordsMapType =>
+      'Satellit, Satellitenbild, Kartenstil, Kartentyp, topografisch, Gelände';
+
+  @override
+  String get settingsSearch_wordsFilter =>
+      'Spam, blockieren, Nachrichten ausblenden, Müll, Werbung, Wörter sperren';
+
+  @override
+  String get settingsSearch_wordsTranslation =>
+      'übersetzen, Übersetzer, Fremdsprache, Nachrichten übersetzen';
+
+  @override
+  String get settingsSearch_wordsBackup =>
+      'Daten speichern, übertragen, neues Handy, Import, Export, Backup';
+
+  @override
+  String get settingsSearch_wordsReboot =>
+      'Neustart, zurücksetzen, hängt, eingefroren, reagiert nicht';
+
+  @override
+  String get settingsSearch_wordsDelete =>
+      'entfernen, löschen, leeren, zurücksetzen, bereinigen';
+
+  @override
+  String get settingsSearch_wordsClock =>
+      'Uhr, Uhrzeit, falsche Zeit, Datum, Uhr stellen';
+
+  @override
+  String get settingsSearch_wordsLogs =>
+      'Problem melden, Fehlersuche, Diagnose, Fehler, Logdatei';
+
+  @override
+  String get settingsSearch_wordsAbout => 'App-Version, Lizenzen, Hilfe, Info';
+
+  @override
+  String get radioStats_noRepeaters => 'Keine in den letzten 30 Minuten';
+
+  @override
+  String radioStats_packetCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Pakete',
+      one: '1 Paket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_title => 'Gehörte Repeater';
+
+  @override
+  String get repeatersHeard_info =>
+      'Repeater, die Ihr Funkgerät in den letzten 30 Minuten gehört hat (Ankündigungen, Flood-Pakete und Suchantworten)';
+
+  @override
+  String repeatersHeard_listTitle(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Repeater ($countString)';
+  }
+
+  @override
+  String repeatersHeard_sortButton(String order) {
+    return 'Sortierung: $order';
+  }
+
+  @override
+  String repeatersHeard_countOfTotal(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString von $totalString';
+  }
+
+  @override
+  String repeatersHeard_countOfTotalLabel(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$countString von $totalString Paketen',
+      one: '$countString von 1 Paket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatersHeard_twoNames(String first, String second) {
+    return '$first oder $second';
+  }
+
+  @override
+  String repeatersHeard_moreNames(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$first oder $count weitere',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatersHeard_chooserTitle => 'Welcher?';
+
+  @override
+  String repeatersHeard_chooserInfo(String id) {
+    return 'Diese Kontakte teilen die ID $id, daher kann die App nicht erkennen, welchen Ihr Funkgerät gehört hat';
+  }
+
+  @override
+  String get repeatersHeard_identifyTitle => 'Repeater identifizieren';
+
+  @override
+  String get repeatersHeard_identifyDescription =>
+      'Bittet Repeater in Reichweite, sich zu melden, damit auch stille aufgelistet und geteilte IDs benannt werden können';
+
+  @override
+  String get repeatersHeard_identifySend => 'Anfrage senden';
+
+  @override
+  String get repeatersHeard_identifySent =>
+      'Anfrage gesendet. Antworten können einige Sekunden dauern.';
+
+  @override
+  String get repeatersHeard_sortPackets => 'Pakete';
+
+  @override
+  String get repeatersHeard_sortLastHeard => 'Zuletzt gehört';
+
+  @override
+  String repeatersHeard_shareBelow(String percent) {
+    return '<$percent';
+  }
+
+  @override
+  String get packetsHeard_title => 'Gehörte Pakete';
+
+  @override
+  String packetsHeard_description(int count) {
+    return 'Neueste zuerst. Die App behält die letzten $count';
+  }
+
+  @override
+  String get packetsHeard_empty =>
+      'Pakete, die Ihr Funkgerät hört, erscheinen hier';
+
+  @override
+  String get packetsHeard_noMatches => 'Keine Pakete passen zu Ihrem Filter';
+
+  @override
+  String packetsHeard_newPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count neue',
+      one: '1 neues',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_showNewPackets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count neue Pakete anzeigen',
+      one: '1 neues Paket anzeigen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packetsHeard_packets => 'Pakete';
+
+  @override
+  String packetsHeard_listTitle(int count) {
+    return 'Pakete ($count)';
+  }
+
+  @override
+  String packetsHeard_listTitleFiltered(int shown, int total) {
+    return 'Pakete ($shown von $total)';
+  }
+
+  @override
+  String packetsHeard_inMinutes(int minutes) {
+    return 'in $minutes min';
+  }
+
+  @override
+  String packetsHeard_inDuration(String duration) {
+    return 'in $duration';
+  }
+
+  @override
+  String get packetsHeard_duplicates => 'Duplikate';
+
+  @override
+  String packetsHeard_duplicateShare(int percent, int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$percent% von $totalString';
+  }
+
+  @override
+  String get packetsHeard_duplicatesHint =>
+      'Nur mehrfach gehörte Pakete anzeigen';
+
+  @override
+  String get packetsHeard_averageHops => 'Ø Hops';
+
+  @override
+  String packetsHeard_maxHops(int count) {
+    return 'max. $count';
+  }
+
+  @override
+  String get packetsHeard_perMinute => 'Pro Minute';
+
+  @override
+  String get packetsHeard_average => 'Ø';
+
+  @override
+  String get packetsHeard_types => 'Typen';
+
+  @override
+  String get packetsHeard_tapToFilter => 'Zum Filtern tippen';
+
+  @override
+  String packetsHeard_typeCode(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'grp': 'GRP',
+      'dat': 'DAT',
+      'adv': 'ADV',
+      'dm': 'DM',
+      'ack': 'ACK',
+      'multi': 'MULTI',
+      'pth': 'PTH',
+      'req': 'REQ',
+      'rsp': 'RSP',
+      'anon': 'ANON',
+      'trc': 'TRC',
+      'ctl': 'CTL',
+      'raw': 'RAW',
+      'bad': 'BAD',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_typeCodeOther(int number) {
+    return 'T$number';
+  }
+
+  @override
+  String get packetsHeard_clearFilter => 'Filter entfernen';
+
+  @override
+  String get packetsHeard_typeAdvert => 'Ankündigung';
+
+  @override
+  String get packetsHeard_typeChannelMessage => 'Kanalnachricht';
+
+  @override
+  String get packetsHeard_typeChannelData => 'Kanaldaten';
+
+  @override
+  String get packetsHeard_typeDirectMessage => 'Direktnachricht';
+
+  @override
+  String get packetsHeard_typeAck => 'ACK';
+
+  @override
+  String get packetsHeard_typePath => 'Pfad';
+
+  @override
+  String get packetsHeard_typeTrace => 'Trace';
+
+  @override
+  String get packetsHeard_typeRequest => 'Anfrage';
+
+  @override
+  String get packetsHeard_typeResponse => 'Antwort';
+
+  @override
+  String get packetsHeard_typeAnonRequest => 'Anonyme Anfrage';
+
+  @override
+  String get packetsHeard_typeControl => 'Steuerung';
+
+  @override
+  String get packetsHeard_typeMultipart => 'Mehrteilig';
+
+  @override
+  String get packetsHeard_typeRaw => 'Rohdaten';
+
+  @override
+  String packetsHeard_typeOther(int number) {
+    return 'Typ $number';
+  }
+
+  @override
+  String get packetsHeard_typeUnreadable => 'Unlesbar';
+
+  @override
+  String packetsHeard_db(String value) {
+    return '${value}dB';
+  }
+
+  @override
+  String packetsHeard_dbm(int value) {
+    return '${value}dBm';
+  }
+
+  @override
+  String packetsHeard_byteCount(int count) {
+    return '${count}B';
+  }
+
+  @override
+  String packetsHeard_ms(int ms) {
+    return '${ms}ms';
+  }
+
+  @override
+  String packetsHeard_seconds(String seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String packetsHeard_snrLabel(String value) {
+    return 'SNR $value dB';
+  }
+
+  @override
+  String packetsHeard_rssiLabel(int value) {
+    return 'RSSI $value dBm';
+  }
+
+  @override
+  String packetsHeard_copyMark(int number, int total) {
+    return '$number/$total';
+  }
+
+  @override
+  String packetsHeard_heardOf(int number, int total) {
+    return 'Empfang $number von $total';
+  }
+
+  @override
+  String packetsHeard_duplicateNumber(int number) {
+    return 'Duplikat $number';
+  }
+
+  @override
+  String packetsHeard_copyNumber(int number) {
+    return '#$number';
+  }
+
+  @override
+  String packetsHeard_after(String time) {
+    return '+$time';
+  }
+
+  @override
+  String get packetsHeard_via => 'über';
+
+  @override
+  String packetsHeard_moreHops(int count) {
+    return '$count weitere';
+  }
+
+  @override
+  String get packetsHeard_markYours => 'Eigenes';
+
+  @override
+  String get packetsHeard_markYourScan => 'Ihre Suche';
+
+  @override
+  String get packetsHeard_markNew => 'Neu';
+
+  @override
+  String get packetsHeard_markBadSignature => 'Ungültige Signatur';
+
+  @override
+  String get packetsHeard_otherChannel => 'Anderer Kanal';
+
+  @override
+  String packetsHeard_channelHash(String hash) {
+    return 'Kanal $hash';
+  }
+
+  @override
+  String get packetsHeard_encrypted => 'verschlüsselt';
+
+  @override
+  String packetsHeard_picturePart(String sender, int part, int total) {
+    return 'Bild von $sender · Teil $part von $total';
+  }
+
+  @override
+  String packetsHeard_pictureRepairPart(String sender) {
+    return 'Bild von $sender · Reparaturteil';
+  }
+
+  @override
+  String get packetsHeard_picture => 'Bild';
+
+  @override
+  String packetsHeard_dataType(String type) {
+    return 'Datentyp $type';
+  }
+
+  @override
+  String get packetsHeard_confirmsYours => 'Bestätigt Ihre Nachricht';
+
+  @override
+  String packetsHeard_moreParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'weitere Teile',
+      one: 'weiterer Teil',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String packetsHeard_traceProgress(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'Hops',
+      one: 'Hop',
+    );
+    return '$done von $total $_temp0';
+  }
+
+  @override
+  String get packetsHeard_traceDone => 'fertig';
+
+  @override
+  String get packetsHeard_discoverRequest => 'Suchanfrage';
+
+  @override
+  String get packetsHeard_discoverAnswer => 'Suchantwort';
+
+  @override
+  String packetsHeard_tag(String tag) {
+    return 'Tag $tag';
+  }
+
+  @override
+  String packetsHeard_heardYouAt(String snr) {
+    return 'hörte Sie mit $snr';
+  }
+
+  @override
+  String get packetsHeard_time => 'Zeit';
+
+  @override
+  String get packetsHeard_path => 'Pfad';
+
+  @override
+  String get packetsHeard_pathZeroHop => 'Direkt vom Absender gehört';
+
+  @override
+  String get packetsHeard_route => 'Route';
+
+  @override
+  String packetsHeard_hopsToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hops',
+      one: 'Hop',
+    );
+    return 'noch $count $_temp0';
+  }
+
+  @override
+  String packetsHeard_regionNamed(String name) {
+    return 'Region $name';
+  }
+
+  @override
+  String get packetsHeard_regionUnknown => 'Unbekannte Region';
+
+  @override
+  String get packetsHeard_regionNowhere => 'Nicht weitergeleitet';
+
+  @override
+  String get packetsHeard_allRegions => 'alle Regionen';
+
+  @override
+  String get packetsHeard_signal => 'Signal';
+
+  @override
+  String packetsHeard_signalValue(String snr, int rssi) {
+    return 'SNR ${snr}dB · RSSI ${rssi}dBm';
+  }
+
+  @override
+  String get packetsHeard_firstHeard => 'Zuerst gehört';
+
+  @override
+  String get packetsHeard_sentAt => 'Gesendet um';
+
+  @override
+  String get packetsHeard_compression => 'Komprimierung';
+
+  @override
+  String get packetsHeard_smaz => 'SMAZ';
+
+  @override
+  String get packetsHeard_hash => 'Hash';
+
+  @override
+  String get packetsHeard_key => 'Schlüssel';
+
+  @override
+  String get packetsHeard_name => 'Name';
+
+  @override
+  String get packetsHeard_location => 'Standort';
+
+  @override
+  String get packetsHeard_locationNotShared => 'Nicht geteilt';
+
+  @override
+  String get packetsHeard_signedAt => 'Signiert um';
+
+  @override
+  String get packetsHeard_snrPerHop => 'SNR pro Hop';
+
+  @override
+  String get packetsHeard_bytes => 'Bytes';
+
+  @override
+  String packetsHeard_sizeBytes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bytes',
+      one: 'Byte',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String packetsHeard_airtimeMs(int ms) {
+    return 'etwa $ms ms Sendezeit';
+  }
+
+  @override
+  String packetsHeard_airtimeSeconds(String seconds) {
+    return 'etwa $seconds s Sendezeit';
+  }
+
+  @override
+  String packetsHeard_field(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'header': 'Header',
+      'transportCodes': 'Transportcodes',
+      'pathLength': 'Pfadlänge',
+      'path': 'Pfad',
+      'snrs': 'SNRs',
+      'destination': 'Ziel',
+      'source': 'Quelle',
+      'senderKey': 'Absenderschlüssel',
+      'mac': 'MAC',
+      'encrypted': 'Verschlüsselt',
+      'channelHash': 'Kanal-Hash',
+      'publicKey': 'Öffentlicher Schlüssel',
+      'timestamp': 'Zeitstempel',
+      'signature': 'Signatur',
+      'flags': 'Flags',
+      'location': 'Standort',
+      'features': 'Funktionen',
+      'name': 'Name',
+      'ackCode': 'ACK-Code',
+      'multipart': 'Teile',
+      'tag': 'Tag',
+      'authCode': 'Auth-Code',
+      'traceFlags': 'Flags',
+      'traceRoute': 'Route',
+      'controlType': 'Untertyp',
+      'typeFilter': 'Typfilter',
+      'since': 'Seit',
+      'snr': 'SNR',
+      'key': 'Schlüssel',
+      'other': 'Daten',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_routeType(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {
+      'transportFlood': 'Transport-Flood',
+      'flood': 'Flood',
+      'direct': 'Direkt',
+      'other': 'Transport-Direkt',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String packetsHeard_headerValue(String route, String type, int version) {
+    return '$route · $type · v$version';
+  }
+
+  @override
+  String packetsHeard_pathLengthValue(int count, int width) {
+    String _temp0 = intl.Intl.pluralLogic(
+      width,
+      locale: localeName,
+      other: 'Bytes',
+      one: 'Byte',
+    );
+    return '$count x $width $_temp0';
+  }
+
+  @override
+  String packetsHeard_idBytes(int width) {
+    return '$width-Byte-IDs';
+  }
+
+  @override
+  String get packetsHeard_decrypted => 'entschlüsselt';
+
+  @override
+  String get packetsHeard_signatureValid => 'Passt zum Schlüssel';
+
+  @override
+  String get packetsHeard_sinceAny => 'Jederzeit';
+
+  @override
+  String get packetsHeard_copyAll => 'Alles kopieren';
+
+  @override
+  String packetsHeard_copyValue(String name) {
+    return '$name kopieren';
+  }
+
+  @override
+  String packetsHeard_valueCopied(String name) {
+    return '$name kopiert';
+  }
+
+  @override
+  String get packetsHeard_bytesCopied => 'Paket-Bytes kopiert';
+
+  @override
+  String get packetsHeard_openContact => 'Kontakt öffnen';
+
+  @override
+  String get packetsHeard_viewPath => 'Pfad anzeigen';
+
+  @override
+  String get radioStats_sectionRepeaters => 'Gesehene Repeater';
+
+  @override
+  String get radioStats_settingsSummary =>
+      'Signal, Pakete, Repeater und Sendezeit';
+
+  @override
+  String get radioStats_noReply =>
+      'Noch keine Antwort vom Funkgerät. Senderinformationen erfordern Companion-Firmware v1.11 oder neuer';
+
+  @override
+  String radioStats_signalDescription(String span) {
+    return 'Rauschpegel und die von Ihrem Funkgerät gehörten Pakete, $span';
+  }
+
+  @override
+  String radioStats_signalChart(String span) {
+    return 'Rauschpegel und Paket-RSSI, $span';
+  }
+
+  @override
+  String radioStats_noiseRange(int min, int max) {
+    return 'Rauschpegel $min bis $max dBm';
+  }
+
+  @override
+  String radioStats_rssiRange(int min, int max) {
+    return 'Paket-RSSI $min bis $max dBm';
+  }
+
+  @override
+  String get radioStats_legendNoise => 'Rauschpegel';
+
+  @override
+  String get radioStats_legendPackets => 'Paket-RSSI';
+
+  @override
+  String radioStats_axisMinutes(int minutes) {
+    return '${minutes}min';
+  }
+
+  @override
+  String radioStats_axisSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get radioStats_axisNow => 'jetzt';
+
+  @override
+  String get radioStats_axisDbm => 'dBm';
+
+  @override
+  String get radioStats_axisPacketsPerMinute => 'Pakete pro Minute';
+
+  @override
+  String get radioStats_axisSecondsPerMinute => 'Sekunden Sendezeit pro Minute';
+
+  @override
+  String get radioStats_sectionPackets => 'Letzte Pakete';
+
+  @override
+  String radioStats_packetsDescription(String span) {
+    return 'Von Ihrem Funkgerät gehörte Pakete, $span';
+  }
+
+  @override
+  String get radioStats_lastPacket => 'Letztes Paket';
+
+  @override
+  String radioStats_secondsAgo(int seconds) {
+    return 'vor ${seconds}s';
+  }
+
+  @override
+  String get radioStats_heard => 'Gehört';
+
+  @override
+  String radioStats_perMinutes(int minutes) {
+    return '/ $minutes min';
+  }
+
+  @override
+  String radioStats_packetsChart(String span) {
+    return 'Gehörte Pakete pro Minute, $span';
+  }
+
+  @override
+  String radioStats_mostInMinute(int count) {
+    return 'Maximum pro Minute: $count';
+  }
+
+  @override
+  String radioStats_noRepeatersIn(int minutes) {
+    return 'Keine in den letzten $minutes min';
+  }
+
+  @override
+  String radioStats_repeatersDescription(String span) {
+    return 'Von Ihrem Funkgerät gehörte Repeater, $span';
+  }
+
+  @override
+  String radioStats_moreRepeaters(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString weitere';
+  }
+
+  @override
+  String get radioStats_timeOnAir => 'Time on Air';
+
+  @override
+  String radioStats_averageOver(int minutes) {
+    return 'Mittel über $minutes min';
+  }
+
+  @override
+  String get radioStats_averageSinceStart => 'Mittel seit Start';
+
+  @override
+  String radioStats_airtimeDescription(String span) {
+    return 'Zeit, in der Ihr Funkgerät gesendet und empfangen hat, $span';
+  }
+
+  @override
+  String get radioStats_sectionSinceStart => 'Sendezeit seit Start';
+
+  @override
+  String radioStats_sinceStartDescription(String duration) {
+    return 'Summen seit dem Start Ihres Funkgeräts vor $duration';
+  }
+
+  @override
+  String radioStats_lastMinutes(int minutes) {
+    return 'letzte $minutes min';
+  }
+
+  @override
+  String radioStats_lastSeconds(int seconds) {
+    return 'letzte $seconds s';
+  }
+
+  @override
+  String get radioStats_accuracyNote =>
+      'Die Daten sind am genauesten, solange dieses Fenster offen ist (Abfrage jede 1s statt alle 30s im Hintergrund)';
+
+  @override
+  String radioStats_airtimeChart(String span) {
+    return 'Sekunden Sendezeit pro Minute, $span';
+  }
+
+  @override
+  String radioStats_airtimeTotals(int tx, int rx) {
+    return 'Senden $tx s, Empfangen $rx s';
+  }
+
+  @override
+  String packetsHeard_noiseFloor(int dbm) {
+    return 'Rauschpegel ${dbm}dBm';
+  }
+
+  @override
+  String chat_byteCountPackets(int used, int max, int packets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packets,
+      locale: localeName,
+      other: '$packets Pakete',
+      one: '1 Paket',
+    );
+    return '$used / $max · $_temp0';
+  }
+
+  @override
+  String telemetry_repeatedLabel(String label, int number) {
+    return '$label $number';
+  }
+
+  @override
+  String get telemetry_requests => 'Anfragen';
+
+  @override
+  String telemetry_intervalValue(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get telemetry_shorterInterval => 'Kürzeres Intervall';
+
+  @override
+  String get telemetry_longerInterval => 'Längeres Intervall';
+
+  @override
+  String get telemetry_fewerRequests => 'Weniger Anfragen';
+
+  @override
+  String get telemetry_moreRequests => 'Mehr Anfragen';
+
+  @override
+  String telemetry_valueRange(int min, int max) {
+    return 'Geben Sie eine Zahl von $min bis $max ein';
+  }
+
+  @override
+  String get telemetry_start => 'Starten';
+
+  @override
+  String get telemetry_stop => 'Stopp';
+
+  @override
+  String telemetry_autoProgress(int current, int total) {
+    return 'Anfrage $current von $total';
+  }
+
+  @override
+  String telemetry_autoNext(int seconds) {
+    return 'Nächste in ${seconds}s';
+  }
+
+  @override
+  String get telemetry_autoWaiting => 'Warten…';
+
+  @override
+  String get telemetry_autoNoReply => 'Keine Antwort auf die letzte Anfrage';
+
+  @override
+  String telemetry_autoSummary(int seconds, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Anfragen',
+      one: '1 Anfrage',
+    );
+    return 'Alle ${seconds}s, $_temp0';
+  }
+
+  @override
+  String telemetry_updated(String time) {
+    return 'Aktualisiert $time';
+  }
+
+  @override
+  String get telemetry_history => 'Verlauf';
+
+  @override
+  String telemetry_historySubtitle(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Antworten seit $time',
+      one: '1 Antwort seit $time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_chartsNeedTwo =>
+      'Diagramme beginnen mit der zweiten Antwort';
+
+  @override
+  String get telemetry_moreRepliesHint =>
+      'Diagramme beginnen mit der zweiten Antwort. Starten Sie die automatische Aktualisierung oder aktualisieren Sie, um mehr zu sammeln.';
+
+  @override
+  String get telemetry_noReplyTitle => 'Keine Antwort';
+
+  @override
+  String get telemetry_rememberReplies => 'Antworten speichern';
+
+  @override
+  String telemetry_rememberDescription(int count) {
+    return 'Letzte $count Antworten, mit GPS';
+  }
+
+  @override
+  String get telemetry_nothingSaved => 'Noch nichts gespeichert';
+
+  @override
+  String telemetry_savedSince(int count, String date) {
+    return '$count gespeichert, seit $date';
+  }
+
+  @override
+  String get telemetry_clearSaved => 'Gespeicherte Antworten löschen';
+
+  @override
+  String get telemetry_clearSavedTitle => 'Gespeicherte Antworten löschen?';
+
+  @override
+  String telemetry_clearSavedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Dadurch werden $count gespeicherte Antworten dieses Knotens gelöscht.',
+      one: 'Dadurch wird 1 gespeicherte Antwort dieses Knotens gelöscht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_stopRememberingTitle =>
+      'Antworten nicht mehr speichern?';
+
+  @override
+  String telemetry_stopRememberingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Beim Deaktivieren werden $count gespeicherte Antworten dieses Knotens gelöscht.',
+      one:
+          'Beim Deaktivieren wird 1 gespeicherte Antwort dieses Knotens gelöscht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_turnOff => 'Deaktivieren';
+
+  @override
+  String get telemetry_rangeVisit => 'Diese Sitzung';
+
+  @override
+  String telemetry_rangeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get telemetry_rangeAll => 'Alle';
+
+  @override
+  String get telemetry_table => 'Tabelle';
+
+  @override
+  String get telemetry_charts => 'Diagramme';
+
+  @override
+  String get telemetry_joinDots => 'Punkte verbinden';
+
+  @override
+  String telemetry_min(String value) {
+    return 'Min. $value';
+  }
+
+  @override
+  String telemetry_avg(String value) {
+    return 'Mittel $value';
+  }
+
+  @override
+  String telemetry_max(String value) {
+    return 'Max. $value';
+  }
+
+  @override
+  String get telemetry_visitsNote =>
+      'Eine gestrichelte Linie markiert eine neue Sitzung.';
+
+  @override
+  String telemetry_positions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Positionen',
+      one: '1 Position',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String telemetry_chartDescription(
+    String label,
+    int count,
+    String min,
+    String max,
+    String latest,
+  ) {
+    return '$label: $count Antworten, von $min bis $max, zuletzt $latest';
+  }
+
+  @override
+  String get backupRestore_telemetryHistory => 'Telemetrieverlauf';
 }

@@ -109,7 +109,7 @@ Other effects of filtering:
 
 - Filtered messages never count as **unread** and never send a **notification**. This includes a message you mark as spam while it is still being translated: it won't notify when translation finishes. In a channel where filtering is off, earlier-filtered messages show and count as ordinary messages.
 - They are not **auto-translated**.
-- They are not used as the **last-message preview** in the Channels list; the newest message that was not hidden is shown instead.
+- They are not used as the **last-message preview** in the Chats and Channels lists; the newest message that was not hidden is shown instead.
 - If someone replies to a hidden message, the quoted text in the reply is concealed ("Hidden message · Tap to view") until the original is opened.
 
 ## Settings
