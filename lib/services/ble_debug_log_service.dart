@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import '../connector/meshcore_protocol.dart';
 import '../connector/raw_packet.dart';
+import 'debug_log_secrets.dart';
 
 class BleDebugLogEntry {
   final DateTime timestamp;
@@ -77,6 +78,7 @@ class BleDebugLogService extends ChangeNotifier {
 
   /// Copies heard on this link of each packet still kept, with the newest.
   final Map<String, (int, BleRawLogRxEntry)> _copies = {};
+  final DebugLogSecrets _secrets = DebugLogSecrets();
   int _link = 0;
   bool _notifyScheduled = false;
 
@@ -104,6 +106,11 @@ class BleDebugLogService extends ChangeNotifier {
   }) {
     if (frame.isEmpty) return;
     final code = frame[0];
+    final redacted = _secrets.withoutSecrets(frame, outgoing: outgoing);
+    if (redacted != null) {
+      frame = redacted;
+      note = 'secret hidden';
+    }
     final description = _describeFrame(code, frame, outgoing, note);
     _entries.add(
       BleDebugLogEntry(
