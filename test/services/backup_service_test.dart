@@ -132,6 +132,37 @@ void main() {
       },
     );
 
+    test('leaves drafts alone, in the file and on the phone', () async {
+      const drafts = 'chat_drafts_aabbccddee';
+      SharedPreferences.setMockInitialValues({
+        'app_settings': jsonEncode({'theme_mode': 'dark'}),
+        drafts: jsonEncode({'contact:1': 'not sent yet'}),
+      });
+      PrefsManager.reset();
+      await PrefsManager.initialize();
+      addTearDown(PrefsManager.reset);
+      final connector = MeshCoreConnector();
+      addTearDown(connector.dispose);
+      final settings = AppSettingsService();
+      addTearDown(settings.dispose);
+      const items = {BackupItem.appSettings};
+      final backup = await const BackupService().createBackup(
+        items: items,
+        connector: connector,
+        settings: AppSettings(),
+        password: '',
+      );
+      expect(backup, isNot(contains('not sent yet')));
+      await const BackupService().restoreBackup(
+        contents: backup,
+        password: '',
+        items: items,
+        connector: connector,
+        appSettingsService: settings,
+      );
+      expect(PrefsManager.instance.getString(drafts), contains('not sent yet'));
+    });
+
     test('keeps contact added times out of app settings', () async {
       SharedPreferences.setMockInitialValues({
         'app_settings': jsonEncode({'theme_mode': 'dark'}),
