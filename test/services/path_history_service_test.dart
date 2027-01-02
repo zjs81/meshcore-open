@@ -250,6 +250,44 @@ void main() {
       expect(counts['a1'] ?? 0, greaterThan(0));
     });
 
+    test('a proven route is not crowded out by untried ones', () async {
+      final pubKey = _hex('crowd');
+      await _seed(svc, pubKey, pathBytes: [0xA1], hopCount: 1);
+      for (var i = 0; i < 5; i++) {
+        svc.recordPathResult(
+          pubKey,
+          const PathSelection(pathBytes: [0xA1], hopCount: 1, useFlood: false),
+          success: true,
+        );
+      }
+      for (var i = 0; i < 30; i++) {
+        svc.handlePathUpdated(
+          _makeContact(publicKeyHex: pubKey, pathLength: 2, path: [i, 0xEE]),
+        );
+      }
+      await _flush();
+
+      final counts = tally(pubKey);
+      expect(counts['a1']!, greaterThan(200));
+      // The newest untried ones still get a turn.
+      final others = counts.keys.toSet()..remove('a1');
+      expect(others, isNotEmpty);
+      expect({'1b,ee', '1c,ee', '1d,ee'}, containsAll(others));
+      // The rest stay in the history, for when the proven route fails.
+      expect(svc.getRecentPaths(pubKey), hasLength(31));
+    });
+
+    test('without a proven route all untried ones compete', () async {
+      final pubKey = _hex('open');
+      for (var i = 0; i < 10; i++) {
+        svc.handlePathUpdated(
+          _makeContact(publicKeyHex: pubKey, pathLength: 2, path: [i, 0xEE]),
+        );
+        await _flush();
+      }
+      expect(tally(pubKey).keys, hasLength(10));
+    });
+
     // Issue #643: the direct path (zero hops, no bytes) must be a rotation
     // candidate alongside saved multi-hop routes.
     test('direct path is a candidate alongside other routes', () async {
