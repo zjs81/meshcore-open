@@ -13,6 +13,7 @@ import '../connector/meshcore_connector.dart';
 import '../helpers/network_map_fill.dart';
 import '../helpers/path_hop_resolver.dart';
 import '../services/map_tile_cache_service.dart';
+import '../widgets/map_attribution.dart';
 import '../services/app_settings_service.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n.dart';
@@ -1140,6 +1141,7 @@ class _ChannelMessagePathMapScreenState
                         return MarkerLayer(markers: markers);
                       },
                     ),
+                    const MapAttribution(),
                     // Last, so it also covers the markers.
                     const RightClickMenuArea(
                       behavior: HitTestBehavior.translucent,
