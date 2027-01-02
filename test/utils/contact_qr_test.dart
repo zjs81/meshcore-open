@@ -78,6 +78,14 @@ void main() {
       expect(result, isNull);
     });
 
+    test('malformed percent-encoding is rejected without throwing', () {
+      final result = parseContactQr(
+        'meshcore://contact/add?name=%FF&public_key=${'ab' * 32}',
+      );
+
+      expect(result, isNull);
+    });
+
     test('missing name defaults to empty string', () {
       final key = 'ab' * 32;
       final result = parseContactQr('meshcore://contact/add?public_key=$key');

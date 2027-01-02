@@ -80,7 +80,14 @@ ScannedContact? parseContactQr(String data) {
 }
 
 ScannedContact? _parseContactCard(Uri uri) {
-  final params = uri.queryParameters;
+  // Decoding throws on malformed percent-encoding (e.g. `name=%FF`); the
+  // scanner calls this from its validator, so treat that as not a contact.
+  final Map<String, String> params;
+  try {
+    params = uri.queryParameters;
+  } on FormatException {
+    return null;
+  }
   final publicKeyHex = params['public_key'];
   if (publicKeyHex == null) return null;
 
