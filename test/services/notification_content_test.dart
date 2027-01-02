@@ -15,12 +15,14 @@ void main() {
   final service = NotificationService();
   final shown = <Map<Object?, Object?>>[];
   final cancelled = <Object?>[];
+  var active = <Map<String, Object?>>[];
 
   setUp(() async {
     service.resetForTest();
     service.permissionCheckerForTest = () async => true;
     shown.clear();
     cancelled.clear();
+    active = [];
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     AndroidFlutterLocalNotificationsPlugin.registerWith();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -29,6 +31,7 @@ void main() {
           if (call.method == 'cancel') {
             cancelled.add((call.arguments as Map)['id']);
           }
+          if (call.method == 'getActiveNotifications') return active;
           return call.method == 'initialize' ? true : null;
         });
     await service.initialize();
@@ -127,6 +130,29 @@ void main() {
     service.setContent(NotificationContent.full);
     await pumpEventQueue();
     expect(cancelled, isEmpty, reason: 'showing more hides nothing');
+  });
+
+  test('showing less also removes messages from before a restart', () async {
+    active = [
+      {'id': 1, 'channelId': 'messages'},
+      {'id': 2, 'channelId': 'channel_messages'},
+      {'id': 3, 'payload': 'message:ab12cd'},
+      {'id': 4, 'payload': 'channel:4'},
+      {'id': 5, 'channelId': 'adverts', 'payload': 'advert:ab12cd'},
+    ];
+    service.setContent(NotificationContent.nameOnly);
+    await pumpEventQueue();
+    expect(cancelled, [1, 2, 3, 4]);
+  });
+
+  test('loading the saved choice removes nothing', () async {
+    active = [
+      {'id': 1, 'channelId': 'messages'},
+    ];
+    service.setContent(NotificationContent.nameOnly, atStartup: true);
+    await pumpEventQueue();
+    expect(cancelled, isEmpty);
+    expect('${await show(inChannel: false)}', isNot(contains('spare key')));
   });
 
   test('your own reply is not repeated either', () async {

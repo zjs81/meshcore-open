@@ -42,8 +42,10 @@ class NotificationService {
 
   NotificationContent _content = NotificationContent.full;
 
-  /// How much of a message its notification shows.
-  void setContent(NotificationContent content) {
+  /// How much of a message its notification shows. Showing less removes the
+  /// message notifications posted before, except [atStartup], where the saved
+  /// choice is only loaded.
+  void setContent(NotificationContent content, {bool atStartup = false}) {
     if (content == _content) return;
     final showsLess = content.index > _content.index;
     _content = content;
@@ -51,7 +53,7 @@ class NotificationService {
     // added under the old setting must not come back.
     final posted = _conversations.keys.toList();
     _conversations.clear();
-    if (!showsLess) return;
+    if (!showsLess || atStartup) return;
     // Nor may they stay on the lock screen, or be posted by a lookup that is
     // still running.
     _cancelAllGeneration++;
@@ -59,13 +61,33 @@ class NotificationService {
   }
 
   Future<void> _cancelPosted(List<int> ids) async {
-    if (ids.isEmpty || !await _ensureInitialized()) return;
+    if (!await _ensureInitialized()) return;
     try {
-      for (final id in ids) {
+      for (final id in {...ids, ...await _activeMessageIds()}) {
         await _notifications.cancel(id: id);
       }
     } catch (e) {
       debugPrint('Failed to cancel notifications: $e');
+    }
+  }
+
+  /// Message notifications the system still shows, also those from before the
+  /// app was restarted. Android reports their channel, the others the payload.
+  Future<List<int>> _activeMessageIds() async {
+    try {
+      return [
+        for (final active in await _notifications.getActiveNotifications())
+          if (active.id case final id?
+              when active.channelId == 'messages' ||
+                  active.channelId == 'channel_messages' ||
+                  (active.payload?.startsWith('message:') ?? false) ||
+                  (active.payload?.startsWith('channel:') ?? false))
+            id,
+      ];
+    } catch (e) {
+      // Android before 6 cannot list them.
+      debugPrint('Failed to read active notifications: $e');
+      return [];
     }
   }
 

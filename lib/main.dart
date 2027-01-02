@@ -173,6 +173,7 @@ void main() async {
   );
   notificationService.setContent(
     appSettingsService.settings.notificationContent,
+    atStartup: true,
   );
   MessageUrlImageHelper.loadLinkImages.value =
       appSettingsService.settings.loadLinkImages;

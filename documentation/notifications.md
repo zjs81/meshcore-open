@@ -47,6 +47,8 @@ MeshCore Open provides both **system notifications** (push-style OS alerts) and 
 
 With the last two, no picture is downloaded for the notification. With the last one, **Reply** and **Mute channel** are missing, because you could not tell which chat they act on. Advertisement notifications always show the node's name.
 
+Switching to a choice that shows less removes the message notifications that are still on the screen.
+
 ### Replying from Notifications, Watches, and Android Auto (Android)
 
 Message notifications can be answered without opening the app, from the notification shade, a paired Wear OS or Galaxy watch, or Android Auto (which reads messages aloud and takes voice replies).
