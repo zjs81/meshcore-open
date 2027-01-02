@@ -717,6 +717,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{{count} node verborgen, al een tijd niet gehoord} other{{count} nodes verborgen, al een tijd niet gehoord}}",
   "map_pinsCount": "Pins: {count}",
   "@map_pinsCount": {
     "placeholders": {

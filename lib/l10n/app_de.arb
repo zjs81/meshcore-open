@@ -718,6 +718,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{{count} Knoten ausgeblendet, länger nicht gehört} other{{count} Knoten ausgeblendet, länger nicht gehört}}",
   "map_pinsCount": "Nadeln: {count}",
   "@map_pinsCount": {
     "placeholders": {

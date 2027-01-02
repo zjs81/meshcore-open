@@ -3234,6 +3234,19 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String map_oldNodesHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Скрыто $count ноды, давно не слышны',
+      many: 'Скрыто $count нод, давно не слышны',
+      few: 'Скрыто $count ноды, давно не слышны',
+      one: 'Скрыта $count нода, давно не слышна',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String map_pinsCount(int count) {
     return 'Меток: $count';
   }

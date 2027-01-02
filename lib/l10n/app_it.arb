@@ -755,6 +755,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{{count} nodo nascosto, non sentito di recente} other{{count} nodi nascosti, non sentiti di recente}}",
   "map_pinsCount": "Pin: {count}",
   "@map_pinsCount": {
     "placeholders": {

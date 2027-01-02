@@ -705,6 +705,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{{count} skrytý uzol, dlho nepočutý} few{{count} skryté uzly, dlho nepočuté} many{{count} skrytého uzla, dlho nepočutého} other{{count} skrytých uzlov, dlho nepočutých}}",
   "map_pinsCount": "Krúžky: {count}",
   "@map_pinsCount": {
     "placeholders": {

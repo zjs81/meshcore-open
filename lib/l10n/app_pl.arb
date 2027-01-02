@@ -706,6 +706,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{{count} ukryty węzeł, dawno niesłyszany} few{{count} ukryte węzły, dawno niesłyszane} many{{count} ukrytych węzłów, dawno niesłyszanych} other{{count} ukrytego węzła, dawno niesłyszanego}}",
   "map_pinsCount": "Pinezki: {count}",
   "@map_pinsCount": {
     "placeholders": {

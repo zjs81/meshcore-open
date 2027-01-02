@@ -710,6 +710,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{{count} nœud masqué, non entendu récemment} other{{count} nœuds masqués, non entendus récemment}}",
   "map_pinsCount": "Épingles : {count}",
   "@map_pinsCount": {
     "placeholders": {

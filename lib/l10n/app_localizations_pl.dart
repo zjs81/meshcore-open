@@ -3251,6 +3251,19 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String map_oldNodesHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ukrytego węzła, dawno niesłyszanego',
+      many: '$count ukrytych węzłów, dawno niesłyszanych',
+      few: '$count ukryte węzły, dawno niesłyszane',
+      one: '$count ukryty węzeł, dawno niesłyszany',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String map_pinsCount(int count) {
     return 'Pinezki: $count';
   }

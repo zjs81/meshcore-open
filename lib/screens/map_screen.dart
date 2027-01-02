@@ -645,22 +645,19 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
 
         // Filter by time
         final now = DateTime.now();
-        final filteredByTime = settings.mapTimeFilterHours == 0
-            ? contacts
-            : contacts.where((c) {
-                final hoursSinceLastSeen = now.difference(c.lastHeard).inHours;
-                return hoursSinceLastSeen <= settings.mapTimeFilterHours;
-              }).toList();
+        bool passesTime(Contact c) =>
+            settings.mapTimeFilterHours == 0 ||
+            now.difference(c.lastHeard).inHours <= settings.mapTimeFilterHours;
 
         // Quick activity filter (search bar chips)
         final filteredByFreshness = switch (_freshness) {
-          _Freshness.all => filteredByTime,
+          _Freshness.all => contacts,
           _Freshness.online =>
-            filteredByTime.where((c) => _ageOf(c) == _NodeAge.online).toList(),
+            contacts.where((c) => _ageOf(c) == _NodeAge.online).toList(),
           _Freshness.recent =>
-            filteredByTime.where((c) => _ageOf(c) != _NodeAge.stale).toList(),
+            contacts.where((c) => _ageOf(c) != _NodeAge.stale).toList(),
           _Freshness.stale =>
-            filteredByTime.where((c) => _ageOf(c) == _NodeAge.stale).toList(),
+            contacts.where((c) => _ageOf(c) == _NodeAge.stale).toList(),
         };
 
         // Filter by key prefix
@@ -673,9 +670,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                 );
               }).toList()
             : filteredByFreshness;
+        final filteredByTime = filteredByKeyPrefix.where(passesTime).toList();
 
         // Filter by location
-        final contactsWithLocation = filteredByKeyPrefix.where((c) {
+        final contactsWithLocation = filteredByTime.where((c) {
           return c.hasLocation;
         }).toList();
 
@@ -688,7 +686,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         // Guessed markers represent the same node types as known-location
         // markers, so apply the node-type filters before estimating positions.
         final guessCandidates = _filterContactsBySettings(
-          filteredByKeyPrefix,
+          filteredByTime,
           settings,
           noLocations: true,
         );
@@ -817,6 +815,22 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           settings,
           showGuessedLocations: settings.mapShowGuessedLocations,
         );
+        final oldNodesHidden = settings.mapTimeFilterHours == 0
+            ? 0
+            : _countOldNodesHidden(
+                local: showLocal
+                    ? _filterContactsBySettings(filteredByKeyPrefix, settings)
+                    : const [],
+                localShown: showLocal ? visibleContacts : const [],
+                online: showOnline
+                    ? _filterOnlineRepeatersBySettings(
+                        _online.repeaters,
+                        settings.copyWith(mapTimeFilterHours: 0),
+                        showGuessedLocations: settings.mapShowGuessedLocations,
+                      )
+                    : const [],
+                onlineShown: showOnline ? visibleOnlineRepeaters : const [],
+              );
         Contact? selectedContact;
         if (_selectedKey != null) {
           for (final c in allContacts) {
@@ -1159,6 +1173,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                     (_online.state == NetworkMapLoadState.zoomIn ||
                         _online.state == NetworkMapLoadState.error))
                   _buildOnlineHint(context, _online.state)
+                else if (oldNodesHidden > 0 &&
+                    selectedContact == null &&
+                    !_isBuildingPathTrace)
+                  _buildOldNodesHint(context, settingsService, oldNodesHidden)
                 else if (showLocal &&
                     contactsWithLocation.isEmpty &&
                     selectedContact == null &&
@@ -1561,6 +1579,23 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           keyPrefix.isEmpty ||
           repeater.key.toLowerCase().startsWith(keyPrefix);
     }).toList();
+  }
+
+  /// Nodes only the last-seen filter keeps off the map. One that is both a
+  /// contact and on the online map counts once.
+  int _countOldNodesHidden({
+    required List<Contact> local,
+    required List<Contact> localShown,
+    required List<NetworkMapRepeater> online,
+    required List<NetworkMapRepeater> onlineShown,
+  }) {
+    final hidden = {
+      for (final c in local) c.publicKeyHex.toLowerCase(),
+      for (final r in online) r.key,
+    };
+    hidden.removeAll(localShown.map((c) => c.publicKeyHex.toLowerCase()));
+    hidden.removeAll(onlineShown.map((r) => r.key));
+    return hidden.length;
   }
 
   List<Marker> _buildNodeMarkers(
@@ -2305,6 +2340,59 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           HapticFeedback.selectionClick();
           _setMapSource(selection.first);
         },
+      ),
+    );
+  }
+
+  /// Says how many nodes the last-seen filter hides, so a repeater that went
+  /// quiet doesn't just vanish from the map.
+  Widget _buildOldNodesHint(
+    BuildContext context,
+    AppSettingsService settingsService,
+    int count,
+  ) {
+    return Positioned(
+      // Between the zoom buttons and the filter button, so it covers neither.
+      left: 72,
+      right: 88,
+      bottom: 16,
+      child: Align(
+        alignment: Alignment.bottomLeft,
+        child: Material(
+          color: _overlayPanelColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(MeshRadii.md),
+            side: BorderSide(color: _overlayBorderColor),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 8, 8, 0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.l10n.map_oldNodesHidden(count),
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: _overlayPrimaryTextColor,
+                  ),
+                ),
+                TextButton(
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(48, 48),
+                    foregroundColor: readableAccent(
+                      _overlayScheme.primary,
+                      _overlayPanelColor,
+                    ),
+                  ),
+                  onPressed: () => settingsService.setMapTimeFilterHours(0),
+                  child: Text(context.l10n.appSettings_timeFilterShowAll),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

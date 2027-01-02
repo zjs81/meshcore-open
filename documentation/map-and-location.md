@@ -111,7 +111,9 @@ Shows a bottom sheet (also on right-click in a desktop app or desktop browser) w
 Toggle visibility of: chat nodes, repeaters, other nodes, guessed locations, discovery contacts, overlapping markers (stacked markers at similar coordinates), and shared map pins (flag markers).
 Additional filters:
 - **Key prefix filter**: Show only contacts whose public key starts with a given prefix
-- **Last-seen time slider**: Exponential scale from near-zero to 6 months, with "all time" at the top end
+- **Last-seen time slider**: Exponential scale from near-zero to 6 months, with "all time" at the top end. The default is 7 days
+
+When the last-seen filter hides nodes, a note at the bottom of the map says how many. **Show all nodes** in it sets the filter to "all time". Nodes that another filter hides, or that have no location, are not counted.
 
 ### Legend Card (Top-Right)
 Shows node count and pin count. Tappable to expand a legend of all marker types.

@@ -696,6 +696,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{{count} скрит възел, отдавна не е чуван} other{{count} скрити възела, отдавна не са чувани}}",
   "map_pinsCount": "Пинове: {count}",
   "@map_pinsCount": {
     "placeholders": {

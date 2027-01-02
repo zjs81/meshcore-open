@@ -3218,6 +3218,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String map_oldNodesHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Knoten ausgeblendet, länger nicht gehört',
+      one: '$count Knoten ausgeblendet, länger nicht gehört',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String map_pinsCount(int count) {
     return 'Nadeln: $count';
   }

@@ -3173,6 +3173,17 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String map_oldNodesHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count noder dolda, inte hörda på ett tag',
+      one: '$count nod dold, inte hörd på ett tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String map_pinsCount(int count) {
     return 'Markörer: $count';
   }

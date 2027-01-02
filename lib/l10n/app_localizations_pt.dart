@@ -3207,6 +3207,17 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String map_oldNodesHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nós ocultos, não ouvidos recentemente',
+      one: '$count nó oculto, não ouvido recentemente',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String map_pinsCount(int count) {
     return 'Pinos: $count';
   }
@@ -14546,6 +14557,17 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String map_nodesCount(int count) {
     return 'Nós: $count';
+  }
+
+  @override
+  String map_oldNodesHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nós ocultos, não ouvidos recentemente',
+      one: '$count nó oculto, não ouvido recentemente',
+    );
+    return '$_temp0';
   }
 
   @override

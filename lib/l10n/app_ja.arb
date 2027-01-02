@@ -870,6 +870,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, other{しばらく受信のないノード {count} 件を非表示}}",
   "map_pinsCount": "ピン: {count}",
   "@map_pinsCount": {
     "placeholders": {

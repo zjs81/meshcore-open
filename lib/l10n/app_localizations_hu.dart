@@ -3200,6 +3200,17 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String map_oldNodesHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rejtett csomópont, régóta nem hallható',
+      one: '$count rejtett csomópont, régóta nem hallható',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String map_pinsCount(int count) {
     return 'Pins: $count';
   }

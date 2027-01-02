@@ -897,6 +897,7 @@
       }
     }
   },
+  "map_oldNodesHidden": "{count, plural, one{{count} rejtett csomópont, régóta nem hallható} other{{count} rejtett csomópont, régóta nem hallható}}",
   "map_pinsCount": "Pins: {count}",
   "@map_pinsCount": {
     "placeholders": {

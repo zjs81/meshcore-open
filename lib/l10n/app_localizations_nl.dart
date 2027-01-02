@@ -3198,6 +3198,17 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String map_oldNodesHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nodes verborgen, al een tijd niet gehoord',
+      one: '$count node verborgen, al een tijd niet gehoord',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String map_pinsCount(int count) {
     return 'Pins: $count';
   }
