@@ -11608,7 +11608,15 @@ class MeshCoreConnector extends ChangeNotifier {
         pathHashWidth: pathHashWidth,
         pathLength: path.isEmpty ? -1 : (path.length ~/ pathHashWidth),
         lastMessageAt: mergedLastMessageAt,
-        lastSeen: lastSeen,
+        // The radio ignores an older advert and keeps the newer time as its
+        // replay guard. _deviceLastAdvert writes lastSeen back to it, so it
+        // must not go back here either.
+        lastSeen: lastSeen.isAfter(existing.lastSeen)
+            ? lastSeen
+            : existing.lastSeen,
+        // This position replaces the telemetry one, so the radio's next record
+        // may replace it again.
+        clearTelemetryFix: hasLocation,
         pathOverride: existing.pathOverride, // Preserve user's path choice
         pathOverrideBytes: existing.pathOverrideBytes,
       );

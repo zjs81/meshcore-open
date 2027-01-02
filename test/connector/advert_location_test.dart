@@ -171,6 +171,35 @@ void main() {
       connector.handleFrameForTest(_record(respCodeContact, _t2, _mountain));
       expect(_onMap(connector), _isAt(_mountain));
     });
+
+    test('the radio also corrects it after a telemetry fix', () async {
+      final connector = MeshCoreConnector();
+      connector.handleFrameForTest(_record(respCodeContact, _t2, _mountain));
+      connector.updateContactLocationFromTelemetry(
+        _onMap(connector).publicKeyHex,
+        45.6,
+        -122.5,
+      );
+      await _hear(connector, await _advert(_t1, _home));
+      connector.handleFrameForTest(_record(respCodeContact, _t2, _mountain));
+      expect(_onMap(connector), _isAt(_mountain));
+    });
+
+    test('an advert with an earlier time keeps the newer time', () async {
+      final connector = MeshCoreConnector();
+      connector.handleFrameForTest(_record(respCodeContact, _t2, _mountain));
+      await _hear(connector, await _advert(_t1, _home));
+      expect(
+        connector.contacts.single.lastSeen,
+        DateTime.fromMillisecondsSinceEpoch(_t2 * 1000),
+      );
+
+      await _hear(connector, await _advert(_t2 + 60, _home));
+      expect(
+        connector.contacts.single.lastSeen,
+        DateTime.fromMillisecondsSinceEpoch((_t2 + 60) * 1000),
+      );
+    });
   });
 
   group('discovered-only node', () {
