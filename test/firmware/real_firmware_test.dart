@@ -1,3 +1,7 @@
+// Longer than _waitFor, whose message says what did not happen.
+@Timeout(Duration(minutes: 3))
+library;
+
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -126,6 +130,11 @@ void main() {
         await connect();
         await _waitFor('channels', () => connector.channelMapConfirmed);
         await _waitFor('the contacts', () => contact('Bob') != null);
+        // The stored messages load after the contact is there.
+        await _waitFor(
+          'the messages',
+          () => connector.getMessages(bob).length >= before.length,
+        );
         expect(connector.getMessages(bob).map((m) => m.text), before);
         expect(before, isNotEmpty);
       });

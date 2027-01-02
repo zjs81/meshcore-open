@@ -89,6 +89,11 @@
       "NoiseFigureDB": 6
     }
   ],
+  "links": [
+    { "a": "Alice", "b": "Bob", "loss_db": 100 },
+    { "a": "Alice", "b": "Relay", "loss_db": 100 },
+    { "a": "Bob", "b": "Relay", "loss_db": 100 }
+  ],
   "sends": [
     {
       "node": "Bob",
