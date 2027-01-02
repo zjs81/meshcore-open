@@ -19,13 +19,13 @@ One person can be all three. Writing messages is the first tab, so it comes firs
 An open-source client for MeshCore companion radios over Bluetooth, USB and TCP. It works when:
 
 - a message can be written, sent and followed without knowing how the mesh works,
-- the state of a message is what the radio reported, never a guess,
-- what is saved for the last radio stays readable when none is connected ([offline mode](offline-mode.md)),
+- the state of a message is what the radio reported; "failed" only means that no confirmation arrived in time,
+- chats, contacts and channels of the last radio stay readable when none is connected ([offline mode](offline-mode.md)),
 - radio messaging needs no internet ([what does](README.md#what-needs-internet)).
 
 ## Constraints
 
-- **Airtime is shared and slow.** Everybody nearby uses the same channel, and a frame holds at most 172 bytes. A feature that sends says so, and nothing sends often or in the background without the user's choice.
+- **Airtime is shared and slow.** Everybody nearby uses the same channel, and a message holds at most 160 bytes. A feature that sends says so, and nothing sends often or in the background without the user's choice.
 - **The radio is the source of truth** for contacts, channels and radio settings. A change counts as saved once the radio has confirmed it.
 - **Radios, firmware versions and platforms differ.** A feature that is missing says why instead of failing.
 - **Older radios and other apps stay compatible.** Protocol changes are described in [ble-protocol.md](ble-protocol.md).
