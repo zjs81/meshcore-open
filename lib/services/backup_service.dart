@@ -489,6 +489,10 @@ class BackupService {
       }
     }
 
+    final restoreHistory =
+        selectedItems.contains(BackupItem.contactHistory) ||
+        selectedItems.contains(BackupItem.channelHistory);
+    if (restoreHistory) connector.forgetStoredHistoryCounts();
     for (final section in BackupSection.values) {
       final sectionItems = selectedItems
           .where((item) => _sectionForItem(item) == section)
@@ -509,6 +513,7 @@ class BackupService {
         );
       }
     }
+    if (restoreHistory) await connector.reloadMessageHistory();
     if (selectedItems.contains(BackupItem.appSettings)) {
       await appSettingsService.loadSettings();
     }
