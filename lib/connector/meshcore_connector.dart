@@ -9067,6 +9067,13 @@ class MeshCoreConnector extends ChangeNotifier {
       if (contact != null) {
         _updateContactLastMessageAt(contact.publicKeyHex, message.timestamp);
       }
+      // Replies to repeater commands can hold passwords. The screen that sent
+      // the command reads them from the frame, so they don't go into the saved
+      // history.
+      if (message.isCli && contact != null && contact.type != advTypeChat) {
+        notifyListeners();
+        return;
+      }
       var replaced = const <Message>[];
       if (contact?.type == advTypeChat &&
           !message.isCli &&

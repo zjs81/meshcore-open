@@ -115,6 +115,7 @@ A terminal-style interface for sending commands directly to the repeater.
 - Overflow menu: **Copy transcript** copies the command history as plain text, each command (prefixed by `> `) followed by its reply. **Share transcript** shares the same text with the repeater name in the subject. On Linux, and on web without the Web Share API, Share opens an email draft instead. Both are disabled while the history is empty
 - Help icon: Opens a scrollable reference of all known CLI commands. Tapping any command populates the input field immediately
 - Clear icon: Wipes the command/response history
+- Commands and responses are kept only while the screen is open. They are not part of the saved messages or a backup
 - Failed/timed-out commands are automatically retried once
 
 ### Available CLI Commands
