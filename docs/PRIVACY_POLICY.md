@@ -28,7 +28,7 @@ The App stores the following data **locally on your device**:
 - **App Settings**: Your preferences (theme, language, notification settings)
 - **Channel Settings**: Configuration for mesh network channels
 - **Message History**: Path history for message routing
-- **Debug Logs**: Optional BLE and app debug logs (if enabled by user)
+- **Debug Logs**: The last 500 frames between the App and the radio, kept in memory only and without passwords and keys, and an optional app debug log (if enabled by user)
 - **Cached Map Tiles**: Offline map data for the mapping feature
 - **Images and Models**: Received image bitstreams, reconstructed images, and downloaded translation/image model files
 - **Communities and Credentials**: Community secrets and repeater passwords when you choose to save them
