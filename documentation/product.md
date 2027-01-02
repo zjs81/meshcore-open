@@ -20,7 +20,7 @@ An open-source client for MeshCore companion radios over Bluetooth, USB and TCP.
 
 - a message can be written, sent and followed without knowing how the mesh works,
 - the state of a message is what the radio reported, never a guess,
-- everything stored stays readable when no radio is connected ([offline mode](offline-mode.md)),
+- what is saved for the last radio stays readable when none is connected ([offline mode](offline-mode.md)),
 - radio messaging needs no internet ([what does](README.md#what-needs-internet)).
 
 ## Constraints
