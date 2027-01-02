@@ -49,11 +49,11 @@ class NotificationService {
     if (content == _content) return;
     final showsLess = content.index > _content.index;
     _content = content;
+    if (!showsLess || atStartup) return;
     // A notification lists earlier messages again on each update, so those
     // added under the old setting must not come back.
     final posted = _conversations.keys.toList();
     _conversations.clear();
-    if (!showsLess || atStartup) return;
     // Nor may they stay on the lock screen, or be posted by a lookup that is
     // still running.
     _cancelAllGeneration++;

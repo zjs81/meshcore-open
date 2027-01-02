@@ -170,6 +170,23 @@ void main() {
     expect('${shown.last}', isNot(contains('on my way')));
   });
 
+  test('a reply still updates the notification after showing more', () async {
+    service.setContent(NotificationContent.nameOnly);
+    await show(inChannel: false);
+    service.setContent(NotificationContent.full);
+    await service.showOwnReply(
+      NotificationReply.parse(
+        actionId: notificationReplyActionId,
+        payload: 'message:ab12cd',
+        input: 'I am on my way',
+      )!,
+      'I am on my way',
+    );
+    expect(cancelled, isEmpty);
+    expect('${shown.last}', contains('on my way'));
+    expect('${shown.last}', isNot(contains('spare key')));
+  });
+
   test('the choice survives a restart and unknown values', () {
     final saved = AppSettings(
       notificationContent: NotificationContent.nameOnly,
