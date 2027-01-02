@@ -10,6 +10,7 @@ import '../models/app_settings.dart';
 import 'app_settings_service.dart';
 import '../storage/channel_store.dart';
 import '../storage/contact_store.dart';
+import '../storage/draft_store.dart';
 import '../storage/prefs_manager.dart';
 import '../storage/history_store.dart';
 
@@ -1183,6 +1184,7 @@ class BackupService {
       case BackupSection.appSettings:
         return !key.startsWith('flutter.') &&
             key != 'regions' &&
+            !key.startsWith(DraftStore.keyPrefix) &&
             !_startsWithAny(key, _scopedPreferencePrefixes);
     }
   }

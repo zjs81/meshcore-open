@@ -84,6 +84,7 @@ import '../storage/contact_added_at_store.dart';
 import '../storage/contact_discovery_store.dart';
 import '../storage/contact_settings_store.dart';
 import '../storage/contact_store.dart';
+import '../storage/draft_store.dart';
 import '../storage/last_radio_store.dart';
 import '../storage/message_store.dart';
 import '../storage/telemetry_history_store.dart';
@@ -6828,6 +6829,11 @@ class MeshCoreConnector extends ChangeNotifier {
     _dropContactUnreadCount(contact.publicKeyHex);
     if (!keepMessages) {
       _messageStore.clearMessages(contact.publicKeyHex);
+      unawaited(
+        DraftStore(
+          storageKeyHex,
+        ).write(DraftStore.contactId(contact.publicKeyHex), ''),
+      );
       // Its saved telemetry replies go with its chat history. Not for a
       // contact with the radio's own key, which shares the radio's record.
       if (storageKeyHex.isNotEmpty &&
@@ -7810,6 +7816,7 @@ class MeshCoreConnector extends ChangeNotifier {
     await _receivedImageStore?.deleteImagesForChannelId(channelId);
     await _onChannelStorageCleared?.call(channelId);
     await ChannelPinStore(storageKeyHex).setPinned(channelId, false);
+    await DraftStore(storageKeyHex).write(DraftStore.channelId(channelId), '');
     if (_channelOrder.remove(channelId)) {
       await _channelOrderStore.saveChannelOrder(_channelOrder);
     }
