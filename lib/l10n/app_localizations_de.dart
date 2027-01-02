@@ -1444,7 +1444,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get appSettings_channelMinHopsSubtitle =>
-      'Wenn deine Nachricht nicht über genügend Repeater zurückgehört wird, sende sie erneut. Erhöht die Sendezeit.';
+      'Wird deine Nachricht nicht von genügend Repeatern wiederholt, sendet die App sie erneut. Erhöht die Sendezeit.';
 
   @override
   String appSettings_channelMinHopsCount(int count) {
@@ -1471,10 +1471,10 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count verschiedene Repeater in der Nähe',
-      one: '1 Repeater in der Nähe',
+      other: '$count verschiedene Repeater in der Nähe sie wiederholen',
+      one: '1 Repeater in der Nähe sie wiederholt',
     );
-    return 'Die Nachricht als gesendet betrachten, wenn $_temp0 sie wiederholen, auch wenn du nicht hörst, wie sie weiterläuft.';
+    return 'Die Nachricht gilt als gesendet, wenn $_temp0, auch wenn du nicht hörst, wie sie weiterläuft.';
   }
 
   @override
@@ -3678,11 +3678,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get login_repeaterDescription =>
-      'Gib das Repeater-Passwort ein, um auf Einstellungen und Status zuzugreifen.';
+      'Das Admin-Passwort öffnet Einstellungen und CLI. Mit einem Gastpasswort (oder ohne) siehst du nur den Status.';
 
   @override
   String get login_roomDescription =>
-      'Gib das Raumkennwort ein, um auf die Einstellungen und den Status zuzugreifen.';
+      'Gib das Raumpasswort für Gast- oder Admin-Zugriff ein.';
 
   @override
   String get login_advanced => 'Erweitert';
@@ -4743,7 +4743,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get repeater_cliHelpSetOwnerInfo =>
-      'Definiert den String mit den Kontaktinformationen des Eigentümers, der in den Anzeigen enthalten ist. Verwende \'|\' für Zeilenumbrüche.';
+      'Legt die Kontaktinfo des Besitzers fest, die in Adverts enthalten ist. Verwende \'|\' für Zeilenumbrüche.';
 
   @override
   String get repeater_cliHelpSetPathHashMode =>
@@ -5671,7 +5671,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get losMenuSubtitle =>
-      'Tippe auf Knoten oder drücke lange auf die Karte, um benutzerdefinierte Punkte anzuzeigen';
+      'Tippe auf Knoten oder halte die Karte gedrückt, um eigene Punkte zu setzen';
 
   @override
   String get losShowDisplayNodes => 'Anzeigeknoten anzeigen';
