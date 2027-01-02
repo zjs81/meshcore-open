@@ -11,7 +11,7 @@ import '../models/app_settings.dart';
 
 /// Most pixels a linked image may have. Decoding takes 4 bytes a pixel, so a
 /// small file with huge dimensions could use up the memory.
-const int maxLinkImagePixels = 64 * 1000 * 1000;
+const int maxLinkImagePixels = 70 * 1000 * 1000;
 
 /// Wraps [decode] to fail on images above [maxPixels], before any pixel is
 /// decoded.
