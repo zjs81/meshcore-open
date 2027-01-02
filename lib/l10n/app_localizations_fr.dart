@@ -375,7 +375,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settings_title => 'Paramètres';
 
   @override
-  String get settings_deviceInfo => 'Informations du périphérique';
+  String get settings_deviceInfo => 'Informations de l\'appareil';
 
   @override
   String get settings_appSettings => 'Paramètres de l\'application';
@@ -677,7 +677,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get settings_regionNoRegion => 'Aucune région (sans portée)';
+  String get settings_regionNoRegion => 'Sans région';
 
   @override
   String get settings_regionRadioDefault => 'Région par défaut de la radio';
@@ -1813,7 +1813,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Utiliser la position des répéteurs de la carte en ligne pour reconstituer les chemins des messages';
 
   @override
-  String get appSettings_timeFilter => 'Filtre du temps';
+  String get appSettings_timeFilter => 'Filtre temporel';
 
   @override
   String get appSettings_timeFilterShowAll => 'Afficher tous les nœuds';
@@ -3163,7 +3163,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get map_recent => 'Récents';
 
   @override
-  String get map_stale => 'Rancide';
+  String get map_stale => 'Ancien';
 
   @override
   String get map_visible => 'Visible';
@@ -3352,7 +3352,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Afficher les emplacements estimés des nœuds';
 
   @override
-  String get map_clusterNodes => 'Grouper les nœuds à proximité';
+  String get map_clusterNodes => 'Grouper les nœuds proches';
 
   @override
   String get map_groupChip => 'Grouper';
@@ -3390,7 +3390,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Appuyez sur les nœuds pour les ajouter au chemin.';
 
   @override
-  String get map_runTrace => 'Exécuter la traçage de chemin';
+  String get map_runTrace => 'Tracer le chemin';
 
   @override
   String get map_runTraceWithReturnPath => 'Revenir sur le même chemin.';
@@ -3399,11 +3399,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get map_removeLast => 'Supprimer le dernier';
 
   @override
-  String get map_pathTraceCancelled => 'Traçage de chemin annulé';
+  String get map_pathTraceCancelled => 'Tracé du chemin annulé';
 
   @override
   String get map_pathTraceAddMoreHint =>
-      'Touchez d\'autres nœuds pour ajouter des sauts, choisissez le retour de la trace, puis touchez Lancer le traçage de chemin.';
+      'Touchez d\'autres nœuds pour ajouter des sauts, choisissez le retour de la trace, puis touchez Tracer le chemin.';
 
   @override
   String get map_pathTraceModeRoundTrip => 'Aller-retour';
@@ -3423,7 +3423,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get map_pathTraceViewLast => 'Voir le dernier résultat';
 
   @override
-  String get manualTrace_menuItem => 'Traçage de chemin par hachages';
+  String get manualTrace_menuItem => 'Tracer le chemin par hachages';
 
   @override
   String get manualTrace_inputLabel => 'Hachages des répéteurs';
@@ -3445,7 +3445,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get manualTrace_enterHashes => 'Saisissez les hachages';
 
   @override
-  String get manualTrace_run => 'Lancer le traçage de chemin';
+  String get manualTrace_run => 'Tracer le chemin';
 
   @override
   String get manualTrace_notConnected =>
@@ -3709,7 +3709,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String login_attempt(int current, int max) {
-    return 'Essayer $current/$max';
+    return 'Tentative $current/$max';
   }
 
   @override
@@ -3841,7 +3841,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get repeater_clockAtLogin => 'Horloge (au démarrage)';
 
   @override
-  String get repeater_uptime => 'Disponibilité';
+  String get repeater_uptime => 'Temps de fonctionnement';
 
   @override
   String get repeater_queueLength => 'Longueur de la file d\'attente';
@@ -4035,7 +4035,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get repeater_dangerZone => 'Zone dangereuse';
 
   @override
-  String get repeater_rebootRepeater => 'Redémarrer Répéteur';
+  String get repeater_rebootRepeater => 'Redémarrer le répéteur';
 
   @override
   String get repeater_rebootRepeaterSubtitle =>
@@ -4624,7 +4624,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get repeater_cliHelpSetFloodMaxUnscoped =>
-      'Définit le nombre maximal de sauts pour la retransmission des paquets flood sans portée régionale (0-64).';
+      'Définit le nombre maximal de sauts pour la retransmission des paquets flood sans région (0-64).';
 
   @override
   String get repeater_cliHelpSetFloodMaxAdvert =>
@@ -4632,7 +4632,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get repeater_cliHelpGetFloodMaxUnscoped =>
-      'Affiche le nombre maximal de sauts pour les paquets flood sans portée régionale.';
+      'Affiche le nombre maximal de sauts pour les paquets flood sans région.';
 
   @override
   String get repeater_cliHelpGetFloodMaxAdvert =>
@@ -5605,7 +5605,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get listFilter_latestMessages => 'Derniers messages';
 
   @override
-  String get listFilter_heardRecently => 'Écoute récemment';
+  String get listFilter_heardRecently => 'Entendus récemment';
 
   @override
   String get listFilter_az => 'A à Z';
@@ -5830,7 +5830,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get contacts_pathTrace => 'Traçage de chemin';
+  String get contacts_pathTrace => 'Tracer le chemin';
 
   @override
   String get contacts_ping => 'Ping';
@@ -5842,7 +5842,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contacts_repeaterPing => 'Pinguer le répéteur';
 
   @override
-  String get contacts_roomPathTrace => 'Traçage du chemin vers le room server';
+  String get contacts_roomPathTrace => 'Tracer le chemin vers le room server';
 
   @override
   String get contacts_roomPing => 'Pinguer le room server';
@@ -6303,7 +6303,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get appSettings_jumpToOldestUnreadSubtitle =>
-      'Lorsque vous ouvrez une conversation contenant des messages non lus, faites défiler la page jusqu\'au premier message non lu, plutôt que jusqu\'au dernier.';
+      'À l\'ouverture d\'une conversation contenant des messages non lus, faire défiler la page jusqu\'au premier message non lu plutôt que jusqu\'au dernier.';
 
   @override
   String get appSettings_autoFetchRepeaterSettings =>
@@ -7038,7 +7038,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get repeater_floodMaxUnscopedHelper =>
-      'Nombre maximal de sauts pour les floods sans portée régionale (0-64, 64 par défaut). Une valeur faible comme 3 garde le trafic sans région local.';
+      'Nombre maximal de sauts pour les floods sans région (0-64, 64 par défaut). Une valeur faible comme 3 garde le trafic sans région local.';
 
   @override
   String get repeater_floodMaxUnscopedUnset => 'Comme le maximum en flood';
@@ -8838,10 +8838,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get repeater_regionsTitle => 'Régions';
 
   @override
-  String get repeater_regionsWildcard => 'Sans portée (*)';
+  String get repeater_regionsWildcard => 'Sans région (*)';
 
   @override
-  String get repeater_startOta => 'Démarrer OTA';
+  String get repeater_startOta => 'Lancer l\'OTA';
 
   @override
   String get repeater_startOtaConfirm =>
@@ -9004,10 +9004,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deviceInfo_viewAsText => 'Afficher en texte';
 
   @override
-  String get deviceInfo_copied => 'Informations du périphérique copiées';
+  String get deviceInfo_copied => 'Informations de l\'appareil copiées';
 
   @override
-  String get deviceInfo_saved => 'Informations du périphérique enregistrées';
+  String get deviceInfo_saved => 'Informations de l\'appareil enregistrées';
 
   @override
   String get deviceInfo_reportGenerated => 'Généré';
