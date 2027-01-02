@@ -70,8 +70,8 @@ class _MessageHoverActionsState extends State<MessageHoverActions> {
 
   @override
   Widget build(BuildContext context) {
-    // Screen readers reach the buttons in desktop apps and all browsers; the
-    // phone apps keep their semantics as they were.
+    // Screen readers reach the buttons in desktop apps and all browsers. In the
+    // phone apps they hold the bubble instead.
     final screenReader = PlatformInfo.usesDesktopInput || PlatformInfo.isWeb;
     final enabled = widget.onMoreOptions != null;
     // The desktop apps never report a screen reader, so a button with
@@ -149,6 +149,14 @@ class _MessageHoverActionsState extends State<MessageHoverActions> {
       bubble = Semantics(
         container: true,
         sortKey: const OrdinalSortKey(0),
+        child: bubble,
+      );
+    } else if (enabled) {
+      // Screen readers turn "double tap and hold" into a touch in the middle
+      // of what they read, so that must be the bubble and not the whole row.
+      bubble = Semantics(
+        container: true,
+        onLongPress: widget.onMoreOptions,
         child: bubble,
       );
     }
