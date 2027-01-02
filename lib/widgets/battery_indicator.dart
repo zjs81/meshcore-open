@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../connector/meshcore_connector.dart';
 import '../theme/mesh_theme.dart';
+import 'mesh_ui.dart';
 
 class BatteryUi {
   final IconData icon;
@@ -56,6 +57,13 @@ class _BatteryIndicatorState extends State<BatteryIndicator> {
     }
 
     final batteryUi = batteryUiForPercent(percent);
+    final color = switch (batteryUi.color) {
+      final color? => readableAccent(
+        color,
+        Theme.of(context).scaffoldBackgroundColor,
+      ),
+      null => null,
+    };
 
     return InkWell(
       onTap: () {
@@ -64,15 +72,17 @@ class _BatteryIndicatorState extends State<BatteryIndicator> {
         });
       },
       borderRadius: BorderRadius.circular(8),
-      child: Padding(
+      child: Container(
+        constraints: const BoxConstraints(minWidth: 48),
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
         child: Row(
           mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(batteryUi.icon, size: 18, color: batteryUi.color),
+                Icon(batteryUi.icon, size: 18, color: color),
                 const SizedBox(height: 2),
                 Flexible(
                   child: Text(
@@ -80,7 +90,7 @@ class _BatteryIndicatorState extends State<BatteryIndicator> {
                     style: MeshTheme.mono(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: batteryUi.color,
+                      color: color,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

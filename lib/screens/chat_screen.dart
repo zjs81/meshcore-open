@@ -502,50 +502,61 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                         final contact = _resolveContact(connector);
                         final pathLabel = _currentPathLabel(contact);
 
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              contact.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                        return Semantics(
+                          button: true,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => ContactRoutingSheet.show(
+                              context,
+                              contact: contact,
                             ),
-                            GestureDetector(
-                              behavior: HitTestBehavior.opaque,
-                              onTap: () => ContactRoutingSheet.show(
-                                context,
-                                contact: contact,
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(
+                                minHeight: kMinInteractiveDimension,
                               ),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 6,
-                                ),
-                                child: Builder(
-                                  builder: (context) {
-                                    // Follows the chat text size, capped so the two-line
-                                    // title still fits the app bar.
-                                    final textScale = context
-                                        .select<ChatTextScaleService, double>(
-                                          (service) => service.scale,
-                                        )
-                                        .clamp(1.0, 1.3);
-                                    return Text(
-                                      pathLabel,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: 12 * textScale,
-                                        fontWeight: FontWeight.normal,
-                                        decoration: TextDecoration.underline,
-                                        decorationStyle:
-                                            TextDecorationStyle.dotted,
-                                      ),
-                                    );
-                                  },
-                                ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    contact.name,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 6,
+                                    ),
+                                    child: Builder(
+                                      builder: (context) {
+                                        // Follows the chat text size, capped so the two-line
+                                        // title still fits the app bar.
+                                        final textScale = context
+                                            .select<
+                                              ChatTextScaleService,
+                                              double
+                                            >((service) => service.scale)
+                                            .clamp(1.0, 1.3);
+                                        return Text(
+                                          pathLabel,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 12 * textScale,
+                                            fontWeight: FontWeight.normal,
+                                            decoration:
+                                                TextDecoration.underline,
+                                            decorationStyle:
+                                                TextDecorationStyle.dotted,
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          ],
+                          ),
                         );
                       },
                     ),
@@ -2274,7 +2285,12 @@ class _MessageBubble extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         IconButton(
-          icon: Icon(Icons.location_on_outlined, color: textColor),
+          // A tooltip would take the long press that opens the message menu.
+          icon: Icon(
+            Icons.location_on_outlined,
+            color: textColor,
+            semanticLabel: context.l10n.contacts_showOnMap,
+          ),
           padding: EdgeInsets.zero,
           constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
           onPressed: () async {

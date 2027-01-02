@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/mesh_ui.dart';
+
 // showDismissibleSnackBar shows  a [SnackBar] with tap to dismiss
 // all other properties are default and optional
+// An error or warning [backgroundColor] becomes its container colour, and the
+// text gets a colour that is readable on the background. A colour set on
+// [content] itself wins.
 // Returns its controller, or null when nothing was shown.
 ScaffoldFeatureController<SnackBar, SnackBarClosedReason>?
 showDismissibleSnackBar(
@@ -40,6 +45,19 @@ showDismissibleSnackBar(
   if (!isActive) return null;
   final messenger = ScaffoldMessenger.maybeOf(context);
   if (messenger == null) return null;
+  final scheme = Theme.of(context).colorScheme;
+  final (background, foreground) = switch (backgroundColor) {
+    null => (null, null),
+    final color when color == scheme.error => (
+      scheme.errorContainer,
+      scheme.onErrorContainer,
+    ),
+    final color when color == scheme.tertiary => (
+      scheme.tertiaryContainer,
+      scheme.onTertiaryContainer,
+    ),
+    final color => (color, readableAccent(scheme.onSurface, color)),
+  };
   // Replace rather than queue: rapid actions (adding ten contacts) would
   // otherwise leave a backlog the user has to dismiss one by one.
   messenger.clearSnackBars();
@@ -48,9 +66,12 @@ showDismissibleSnackBar(
       key: key,
       content: GestureDetector(
         onTap: () => messenger.hideCurrentSnackBar(),
-        child: content,
+        child: DefaultTextStyle.merge(
+          style: TextStyle(color: foreground),
+          child: content,
+        ),
       ),
-      backgroundColor: backgroundColor,
+      backgroundColor: background,
       elevation: elevation,
       margin: margin,
       padding: padding,

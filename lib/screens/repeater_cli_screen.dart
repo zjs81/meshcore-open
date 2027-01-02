@@ -524,7 +524,13 @@ class _RepeaterCliScreenState extends State<RepeaterCliScreen> {
                         style: MeshTheme.mono(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: accent,
+                          color: readableAccent(
+                            accent,
+                            Color.alphaBlend(
+                              accent.withValues(alpha: 0.12),
+                              scheme.surfaceContainer,
+                            ),
+                          ),
                         ),
                       ),
                       backgroundColor: accent.withValues(alpha: 0.12),

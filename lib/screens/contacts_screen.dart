@@ -1117,6 +1117,8 @@ class _ContactTile extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     final tile = GestureDetector(
+      // The card inside already offers the long press to screen readers.
+      excludeFromSemantics: true,
       onSecondaryTapUp: PlatformInfo.usesDesktopInput
           ? (_) => onLongPress()
           : null,
@@ -1242,7 +1244,6 @@ class _ContactTile extends StatelessWidget {
                 tooltip: contact.type == advTypeRoom
                     ? context.l10n.room_management
                     : context.l10n.contacts_manageRepeater,
-                visualDensity: VisualDensity.compact,
                 onPressed: onManage,
               ),
           ],

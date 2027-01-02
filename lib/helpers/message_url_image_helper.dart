@@ -306,59 +306,65 @@ class MessageUrlImagePreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        showDialog(
-          context: context,
-          builder: (context) => Dialog(
-            insetPadding: const EdgeInsets.all(12),
-            backgroundColor: Colors.black,
-            child: SizedBox(
-              width: double.infinity,
-              height: double.infinity,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: InteractiveViewer(
-                      boundaryMargin: const EdgeInsets.all(80),
-                      minScale: 1.0,
-                      maxScale: 3.0,
-                      child: Center(
-                        child: CachedNetworkImage(
-                          imageUrl: imageUrl,
-                          fit: BoxFit.contain,
-                          placeholder: (context, url) => const Center(
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          ),
-                          errorWidget: (context, url, error) => const Center(
-                            child: Icon(
-                              Icons.broken_image,
-                              color: Colors.white,
+    return Semantics(
+      button: true,
+      image: true,
+      label: context.l10n.mcoimg_imagePreview,
+      child: GestureDetector(
+        onTap: () {
+          showDialog(
+            context: context,
+            builder: (context) => Dialog(
+              insetPadding: const EdgeInsets.all(12),
+              backgroundColor: Colors.black,
+              child: SizedBox(
+                width: double.infinity,
+                height: double.infinity,
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: InteractiveViewer(
+                        boundaryMargin: const EdgeInsets.all(80),
+                        minScale: 1.0,
+                        maxScale: 3.0,
+                        child: Center(
+                          child: CachedNetworkImage(
+                            imageUrl: imageUrl,
+                            fit: BoxFit.contain,
+                            placeholder: (context, url) => const Center(
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                            errorWidget: (context, url, error) => const Center(
+                              child: Icon(
+                                Icons.broken_image,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  Positioned(
-                    top: 12,
-                    right: 12,
-                    child: IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.close, color: Colors.white),
-                      style: IconButton.styleFrom(
-                        backgroundColor: Colors.black54,
+                    Positioned(
+                      top: 12,
+                      right: 12,
+                      child: IconButton(
+                        tooltip: context.l10n.common_close,
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: const Icon(Icons.close, color: Colors.white),
+                        style: IconButton.styleFrom(
+                          backgroundColor: Colors.black54,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-      },
-      child: _AdaptiveUrlImage(
-        provider: imageProvider ?? CachedNetworkImageProvider(imageUrl),
+          );
+        },
+        child: _AdaptiveUrlImage(
+          provider: imageProvider ?? CachedNetworkImageProvider(imageUrl),
+        ),
       ),
     );
   }

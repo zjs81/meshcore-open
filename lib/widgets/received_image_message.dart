@@ -483,48 +483,53 @@ class _ReceivedImageMessageState extends State<ReceivedImageMessage> {
     Uint8List png,
   ) {
     final size = widget.maxSize;
-    return GestureDetector(
-      onTap: () => _openViewer(context, entry, png),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: SizedBox(
-              width: size,
-              // The codec always produces a 512x512 square because the sender
-              // stretched the whole frame into it. entry.displayAspectRatio is
-              // the shape it started as, so undo the stretch here rather than
-              // showing a widened photo. Null means square or unknown.
-              height: entry.displayAspectRatio == null
-                  ? size
-                  : size / entry.displayAspectRatio!,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    // fill, not contain: the pixels ARE the stretched square,
-                    // so mapping them onto the original aspect box is exactly
-                    // the inverse of what the sender did.
-                    child: Image.memory(png, fit: BoxFit.fill),
-                  ),
-                  if (entry.synthesized)
-                    const Positioned(
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      child: _SyntheticBanner(),
+    return Semantics(
+      button: true,
+      image: true,
+      label: context.l10n.mcoimg_imagePreview,
+      child: GestureDetector(
+        onTap: () => _openViewer(context, entry, png),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: SizedBox(
+                width: size,
+                // The codec always produces a 512x512 square because the sender
+                // stretched the whole frame into it. entry.displayAspectRatio is
+                // the shape it started as, so undo the stretch here rather than
+                // showing a widened photo. Null means square or unknown.
+                height: entry.displayAspectRatio == null
+                    ? size
+                    : size / entry.displayAspectRatio!,
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      // fill, not contain: the pixels ARE the stretched square,
+                      // so mapping them onto the original aspect box is exactly
+                      // the inverse of what the sender did.
+                      child: Image.memory(png, fit: BoxFit.fill),
                     ),
-                ],
+                    if (entry.synthesized)
+                      const Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        child: _SyntheticBanner(),
+                      ),
+                  ],
+                ),
               ),
             ),
-          ),
-          if (entry.synthesized)
-            SizedBox(
-              width: size,
-              child: _SyntheticCaption(bytes: entry.bitstreamByteCount),
-            ),
-        ],
+            if (entry.synthesized)
+              SizedBox(
+                width: size,
+                child: _SyntheticCaption(bytes: entry.bitstreamByteCount),
+              ),
+          ],
+        ),
       ),
     );
   }

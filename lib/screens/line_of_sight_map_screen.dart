@@ -411,7 +411,11 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
               if (_result != null && _result!.segments.isNotEmpty)
                 PolylineLayer(polylines: _buildSegmentPolylines(_result!)),
               MarkerLayer(
-                markers: _buildMarkers(endpoints, _primaryObstructions()),
+                markers: _buildMarkers(
+                  endpoints,
+                  _primaryObstructions(),
+                  isImperial,
+                ),
               ),
               // Last, so it also covers the markers.
               const RightClickMenuArea(
@@ -1514,6 +1518,7 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
   List<Marker> _buildMarkers(
     List<LineOfSightEndpoint> endpoints,
     List<LineOfSightObstruction> obstructions,
+    bool isImperial,
   ) {
     return [
       for (final obstruction in obstructions)
@@ -1521,40 +1526,48 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
           point: obstruction.point,
           width: 52,
           height: 52,
-          child: GestureDetector(
-            onTap: () => _centerOnObstruction(obstruction),
-            child: Center(
-              child: Container(
-                width:
-                    _selectedObstruction?.sampleIndex == obstruction.sampleIndex
-                    ? 36
-                    : 24,
-                height:
-                    _selectedObstruction?.sampleIndex == obstruction.sampleIndex
-                    ? 36
-                    : 24,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.transparent,
-                  border: Border.all(
-                    color:
-                        _selectedObstruction?.sampleIndex ==
-                            obstruction.sampleIndex
-                        ? LosPalette.selected
-                        : LosPalette.blocked,
-                    width:
-                        _selectedObstruction?.sampleIndex ==
-                            obstruction.sampleIndex
-                        ? 4
-                        : 3,
-                  ),
-                  boxShadow: [
-                    const BoxShadow(
-                      color: LosPalette.shadow,
-                      blurRadius: 8,
-                      offset: Offset(0, 2),
+          child: Semantics(
+            button: true,
+            selected:
+                _selectedObstruction?.sampleIndex == obstruction.sampleIndex,
+            label: _obstructionChipLabel(obstruction, isImperial),
+            child: GestureDetector(
+              onTap: () => _centerOnObstruction(obstruction),
+              child: Center(
+                child: Container(
+                  width:
+                      _selectedObstruction?.sampleIndex ==
+                          obstruction.sampleIndex
+                      ? 36
+                      : 24,
+                  height:
+                      _selectedObstruction?.sampleIndex ==
+                          obstruction.sampleIndex
+                      ? 36
+                      : 24,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.transparent,
+                    border: Border.all(
+                      color:
+                          _selectedObstruction?.sampleIndex ==
+                              obstruction.sampleIndex
+                          ? LosPalette.selected
+                          : LosPalette.blocked,
+                      width:
+                          _selectedObstruction?.sampleIndex ==
+                              obstruction.sampleIndex
+                          ? 4
+                          : 3,
                     ),
-                  ],
+                    boxShadow: [
+                      const BoxShadow(
+                        color: LosPalette.shadow,
+                        blurRadius: 8,
+                        offset: Offset(0, 2),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
