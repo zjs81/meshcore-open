@@ -16,7 +16,8 @@ class DebugLogSecrets {
   static final RegExp _replyTag = RegExp(r'^[0-9A-Fa-f]{2}\|');
 
   /// Tags of those commands for each node (key prefix). Replies can be late,
-  /// so a tag stays until another command uses it.
+  /// and every repeater screen counts its tags from 00, so a tag stays secret
+  /// even when another command uses it.
   final Map<String, Set<String>> _secretTags = {};
 
   static String _tagOf(String text) =>
@@ -41,12 +42,8 @@ class DebugLogSecrets {
         if (frame.length < 13 || frame[1] != txtTypeCliData) return null;
         final node = pubKeyToHex(Uint8List.sublistView(frame, 7, 13));
         final command = utf8.decode(frame.sublist(13), allowMalformed: true);
-        final tag = _tagOf(command);
-        if (!_secretCommand.hasMatch(command)) {
-          if (tag.isNotEmpty) _secretTags[node]?.remove(tag);
-          return null;
-        }
-        (_secretTags[node] ??= {}).add(tag);
+        if (!_secretCommand.hasMatch(command)) return null;
+        (_secretTags[node] ??= {}).add(_tagOf(command));
         return 13;
     }
     return null;

@@ -106,13 +106,15 @@ void main() {
     // Old firmware may leave the tag out.
     final untagged = _reply(_node, '> hunter2');
     expect(logged(untagged, outgoing: false), untagged.sublist(0, 16));
+  });
 
-    log.logFrame(
-      buildSendCliCommandFrame(_node, '0a|get name'),
-      outgoing: true,
-    );
-    final name = _reply(_node, '0A|> Relay');
-    expect(logged(name, outgoing: false), name, reason: 'the tag is reused');
+  test('a late reply stays hidden when another screen reuses its tag', () {
+    // Every repeater screen counts its tags from 00.
+    for (final command in ['00|get guest.password', '00|get radio']) {
+      log.logFrame(buildSendCliCommandFrame(_node, command), outgoing: true);
+    }
+    final secret = _reply(_node, '00|> hunter2');
+    expect(logged(secret, outgoing: false), secret.sublist(0, 16));
   });
 
   test('everything else is logged as it is', () {
