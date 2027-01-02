@@ -33,6 +33,10 @@ Marker buildMapClusterMarker({
   bool showOnlineDot = false,
 }) {
   final count = points.length;
+  final numberColor =
+      ThemeData.estimateBrightnessForColor(color) == Brightness.light
+      ? Colors.black
+      : MapPalette.markerOutline;
   double lat = 0, lon = 0;
   for (final point in points) {
     lat += point.latitude;
@@ -78,7 +82,7 @@ Marker buildMapClusterMarker({
                 style: MeshTheme.mono(
                   fontSize: count >= 100 ? 13 : 15,
                   fontWeight: FontWeight.w800,
-                  color: MapPalette.markerOutline,
+                  color: numberColor,
                 ),
               ),
               if (showOnlineDot)

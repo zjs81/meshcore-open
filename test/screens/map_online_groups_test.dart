@@ -137,6 +137,8 @@ void main() {
   ) async {
     await openMap(tester, zoom: 8);
     expect(find.text('3'), findsOneWidget);
+    final number = tester.widget<Text>(find.text('3')).style!.color;
+    expect(number, Colors.black, reason: 'white is too faint on green');
 
     await tester.tap(find.text('3'));
     await tester.pumpAndSettle();
