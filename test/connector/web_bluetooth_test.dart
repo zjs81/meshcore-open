@@ -68,6 +68,9 @@ final class _FakeWebBluetooth extends FlutterBluePlusPlatform {
   int connectCalls = 0;
   int disconnectCalls = 0;
   int notifyCalls = 0;
+
+  /// Resets of the region on the radio.
+  int regionResets = 0;
   bool linkUp = false;
   ReviewRadio? _radio;
 
@@ -82,6 +85,7 @@ final class _FakeWebBluetooth extends FlutterBluePlusPlatform {
     notifyError = null;
     disconnectDelay = null;
     startScanCalls = connectCalls = disconnectCalls = notifyCalls = 0;
+    regionResets = 0;
     loseLink(reported: false);
   }
 
@@ -274,6 +278,7 @@ final class _FakeWebBluetooth extends FlutterBluePlusPlatform {
   Future<bool> writeCharacteristic(BmWriteCharacteristicRequest request) async {
     final radio = _radio;
     if (linkUp && radio != null) {
+      if (request.value[0] == cmdSetFloodScope) regionResets++;
       radio.handle(Uint8List.fromList(request.value));
       _written.add(_data(_rx, request.value));
       return true;
@@ -790,6 +795,17 @@ void main() {
     );
     expect(_connector.state, MeshCoreConnectionState.disconnected);
     expect(_connector.isAutoReconnectScheduled, isTrue);
+  });
+
+  _webTest('a region left on the radio is cleared after a lost link', (
+    tester,
+  ) async {
+    await _connect(tester);
+    expect(_fake.regionResets, 1);
+    _fake.loseLink();
+    await _run(tester, const Duration(seconds: 10));
+    expect(_connector.isConnected, isTrue, reason: 'reconnected by itself');
+    expect(_fake.regionResets, 2);
   });
 
   test('the web override hides the host platform', () {
