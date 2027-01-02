@@ -86,7 +86,7 @@ String roomAuthorName(List<Contact> knownContacts, Message message) {
         contact.publicKey[1] == key[1] &&
         contact.publicKey[2] == key[2] &&
         contact.publicKey[3] == key[3]) {
-      return contact.name;
+      return contact.displayName;
     }
   }
   return pubKeyToHex(key).toUpperCase();
@@ -171,12 +171,19 @@ class ConversationSource {
     final isRoom = contact.type == advTypeRoom;
     return _cached(
       Conversation.contactKey(contact),
-      // A room post can name its author once that contact was added.
-      [contact, last, unread, isRoom ? contacts.length : 0],
+      // A room post can name its author once that contact was added, and a
+      // custom name updates Contact.customNames without replacing Contact.
+      [
+        contact,
+        Contact.customNames,
+        last,
+        unread,
+        isRoom ? contacts.length : 0,
+      ],
       () => Conversation(
         key: Conversation.contactKey(contact),
         contact: contact,
-        name: contact.name,
+        name: contact.displayName,
         pinned: contact.isFavorite,
         unread: unread,
         preview: _from(

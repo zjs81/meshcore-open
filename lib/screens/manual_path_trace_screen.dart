@@ -262,7 +262,7 @@ class _ManualPathTraceScreenState extends State<ManualPathTraceScreen> {
           Expanded(
             child: Text(
               known
-                  ? matches.map((c) => c.name).join(' | ')
+                  ? matches.map((c) => c.displayName).join(' | ')
                   : context.l10n.manualTrace_unknownNode,
               style: TextStyle(
                 fontSize: 15,

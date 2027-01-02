@@ -177,6 +177,7 @@ void main() {
     _l10n.contacts_pathTrace,
     _l10n.contact_telemetry,
     _l10n.listFilter_addToFavorites,
+    _l10n.contacts_customName,
     _l10n.contacts_ShareContact,
     _l10n.contacts_ShareContactZeroHop,
     _l10n.contacts_removeFromContacts,
@@ -290,6 +291,7 @@ void main() {
         ContactActionId.info,
         ContactActionId.showOnMap,
         ContactActionId.routing,
+        ContactActionId.customName,
       },
     );
     expect(enabled, hasLength(ContactActionId.values.length));

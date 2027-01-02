@@ -68,7 +68,7 @@ class RepeaterHubScreen extends StatelessWidget {
                 child: Row(
                   children: [
                     AvatarCircle(
-                      name: repeater.name,
+                      name: repeater.displayName,
                       size: 52,
                       color: MeshPalette.warn,
                       icon: Icons.cell_tower,
@@ -79,7 +79,7 @@ class RepeaterHubScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            repeater.name,
+                            repeater.displayName,
                             style: Theme.of(context).textTheme.titleMedium
                                 ?.copyWith(fontWeight: FontWeight.w700),
                             maxLines: 1,

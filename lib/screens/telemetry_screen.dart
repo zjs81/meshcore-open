@@ -284,7 +284,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
                 ? null
                 : () => _open(
                     NodeLocationScreen(
-                      name: contact.name,
+                      name: contact.displayName,
                       type: contact.type,
                       latitude: fix.latitude,
                       longitude: fix.longitude,
@@ -299,7 +299,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
               child: TelemetryLocationMap(
                 latitude: fix.latitude,
                 longitude: fix.longitude,
-                label: contact.name,
+                label: contact.displayName,
                 contactType: contact.type,
                 contactPublicKeyHex: contact.publicKeyHex,
               ),

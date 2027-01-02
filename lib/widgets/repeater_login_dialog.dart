@@ -325,7 +325,7 @@ class _RepeaterLoginDialogState extends State<RepeaterLoginDialog> {
       title: Row(
         children: [
           AvatarCircle(
-            name: repeater.name,
+            name: repeater.displayName,
             size: 40,
             color: MeshPalette.warn,
             icon: Icons.cell_tower,
@@ -343,7 +343,7 @@ class _RepeaterLoginDialogState extends State<RepeaterLoginDialog> {
                   ),
                 ),
                 Text(
-                  repeater.name,
+                  repeater.displayName,
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.normal,

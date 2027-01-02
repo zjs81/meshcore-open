@@ -4024,5 +4024,10 @@
   "telemetry_visitsNote": "Пунктирная линия отмечает новый сеанс.",
   "telemetry_positions": "{count, plural, one{{count} позиция} few{{count} позиции} many{{count} позиций} other{{count} позиции}}",
   "telemetry_chartDescription": "{label}: ответов: {count}, от {min} до {max}, последнее {latest}",
-  "backupRestore_telemetryHistory": "История телеметрии"
+  "backupRestore_telemetryHistory": "История телеметрии",
+  "contacts_customName": "Своё имя",
+  "contacts_customNameHelper": "Видно только в этом приложении. Никогда не отправляется на радио или в сеть.",
+  "contacts_originalName": "Исходное имя",
+  "contacts_originalNameValue": "Исходное имя: {name}",
+  "contacts_useOriginalName": "Вернуть исходное имя"
 }

@@ -30,12 +30,21 @@ ContactQueryRank? rankNameQuery(String name, String query) {
 
 ContactQueryRank? rankContactQuery(Contact contact, String query) {
   if (query.trim().isEmpty) return ContactQueryRank.exact;
-  final byName = rankNameQuery(contact.name, query);
+  final customName = contact.customName;
+  final byName = _betterRank(
+    rankNameQuery(contact.name, query),
+    customName == null ? null : rankNameQuery(customName, query),
+  );
   if (byName != null) return byName;
   if (_publicKeyPrefixMatches(contact, query.trim().toLowerCase())) {
     return ContactQueryRank.keyPrefix;
   }
   return null;
+}
+
+ContactQueryRank? _betterRank(ContactQueryRank? a, ContactQueryRank? b) {
+  if (a == null || b == null) return a ?? b;
+  return a.index <= b.index ? a : b;
 }
 
 /// Whether [name], any [aliases], or [publicKeyHex] matches [query] with the
@@ -49,10 +58,7 @@ ContactQueryRank? rankLabeledKeyQuery({
   if (query.trim().isEmpty) return ContactQueryRank.exact;
   ContactQueryRank? best = rankNameQuery(name, query);
   for (final alias in aliases) {
-    final rank = rankNameQuery(alias, query);
-    if (rank != null && (best == null || rank.index < best.index)) {
-      best = rank;
-    }
+    best = _betterRank(best, rankNameQuery(alias, query));
   }
   if (best != null) return best;
   final hexPrefix = _extractHexPrefix(query.trim().toLowerCase());
@@ -87,7 +93,7 @@ int compareContactQueryRank(
   );
   if (byRank != 0) return byRank;
   return tieBreak?.call(a, b) ??
-      a.name.toLowerCase().compareTo(b.name.toLowerCase());
+      a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase());
 }
 
 /// Hex queries stay literal (`0x6060` is not the name `6060`), and they skip

@@ -4713,5 +4713,10 @@
   "telemetry_visitsNote": "Пунктирана линия отбелязва нова сесия.",
   "telemetry_positions": "{count, plural, =1{1 позиция} other{{count} позиции}}",
   "telemetry_chartDescription": "{label}: {count} отговора, от {min} до {max}, последно {latest}",
-  "backupRestore_telemetryHistory": "История на телеметрията"
+  "backupRestore_telemetryHistory": "История на телеметрията",
+  "contacts_customName": "Собствено име",
+  "contacts_customNameHelper": "Показва се само в това приложение. Никога не се изпраща към радиото или мрежата.",
+  "contacts_originalName": "Оригинално име",
+  "contacts_originalNameValue": "Оригинално име: {name}",
+  "contacts_useOriginalName": "Използвай оригиналното име"
 }

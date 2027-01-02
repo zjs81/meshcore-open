@@ -4710,5 +4710,10 @@
   "@telemetry_positions": {"placeholders": {"count": {"type": "int"}}},
   "telemetry_chartDescription": "{label}: відповідей: {count}, від {min} до {max}, останнє значення {latest}",
   "@telemetry_chartDescription": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}, "min": {"type": "String"}, "max": {"type": "String"}, "latest": {"type": "String"}}},
-  "backupRestore_telemetryHistory": "Історія телеметрії"
+  "backupRestore_telemetryHistory": "Історія телеметрії",
+  "contacts_customName": "Власна назва",
+  "contacts_customNameHelper": "Видно лише в цьому застосунку. Ніколи не надсилається на радіо чи в мережу.",
+  "contacts_originalName": "Початкова назва",
+  "contacts_originalNameValue": "Початкова назва: {name}",
+  "contacts_useOriginalName": "Повернути початкову назву"
 }

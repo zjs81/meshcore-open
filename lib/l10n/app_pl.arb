@@ -4984,5 +4984,10 @@
   "telemetry_visitsNote": "Linia przerywana oznacza nową sesję.",
   "telemetry_positions": "{count, plural, =1{1 pozycja} few{{count} pozycje} many{{count} pozycji} other{{count} pozycji}}",
   "telemetry_chartDescription": "{label}: liczba odpowiedzi {count}, od {min} do {max}, ostatnia {latest}",
-  "backupRestore_telemetryHistory": "Historia telemetrii"
+  "backupRestore_telemetryHistory": "Historia telemetrii",
+  "contacts_customName": "Własna nazwa",
+  "contacts_customNameHelper": "Widoczna tylko w tej aplikacji. Nigdy nie jest wysyłana do radia ani do sieci mesh.",
+  "contacts_originalName": "Oryginalna nazwa",
+  "contacts_originalNameValue": "Oryginalna nazwa: {name}",
+  "contacts_useOriginalName": "Użyj oryginalnej nazwy"
 }

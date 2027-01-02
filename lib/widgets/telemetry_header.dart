@@ -104,7 +104,10 @@ class _TelemetryHeaderCardState extends State<TelemetryHeaderCard> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(contact.name, style: meshTileTitleStyle(theme)),
+                      Text(
+                        contact.displayName,
+                        style: meshTileTitleStyle(theme),
+                      ),
                       const SizedBox(height: 2),
                       Text(
                         [

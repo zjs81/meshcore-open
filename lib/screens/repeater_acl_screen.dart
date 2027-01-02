@@ -56,7 +56,7 @@ List<AclEntry> parseAclPayload(Uint8List payload, List<Contact> contacts) {
               c.publicKey.length >= 6 &&
               listEquals(c.publicKey.sublist(0, 6), prefix),
         )
-        .map((c) => c.name)
+        .map((c) => c.displayName)
         .toSet()
         .toList();
     entries.add(
@@ -523,7 +523,9 @@ class _AclAddSheetState extends State<_AclAddSheet> {
     matches.sort(
       (a, b) => compareContactQueryRank(a, b, query, (a, b) {
         if (a.isFavorite != b.isFavorite) return a.isFavorite ? -1 : 1;
-        return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+        return a.displayName.toLowerCase().compareTo(
+          b.displayName.toLowerCase(),
+        );
       }),
     );
     return matches;
@@ -557,8 +559,12 @@ class _AclAddSheetState extends State<_AclAddSheet> {
   Widget _candidateTile(Contact contact) {
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: AvatarCircle(name: contact.name, size: 36),
-      title: Text(contact.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+      leading: AvatarCircle(name: contact.displayName, size: 36),
+      title: Text(
+        contact.displayName,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
       subtitle: Text(
         '${contact.typeLabel(context.l10n)} • ${contact.shortPubKeyHex}',
       ),

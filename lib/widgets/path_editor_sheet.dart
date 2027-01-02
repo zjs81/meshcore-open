@@ -257,8 +257,8 @@ class _PathEditorSheetState extends State<PathEditorSheet> {
     final name = matches.isEmpty
         ? null
         : matches.length == 1
-        ? matches.first.name
-        : matches.map((c) => c.name).join(' | ');
+        ? matches.first.displayName
+        : matches.map((c) => c.displayName).join(' | ');
     final highlighted = hop.id == _highlightedHopId;
 
     final label = name ?? l10n.pathEditor_unknownHop;
@@ -340,7 +340,11 @@ class _PathEditorSheetState extends State<PathEditorSheet> {
               : scheme.onSecondaryContainer,
         ),
       ),
-      title: Text(contact.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+      title: Text(
+        contact.displayName,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
       subtitle: Text(
         '${contact.typeLabel(l10n)} • ${_contactHopHex(contact)}',
         style: MeshTheme.mono(fontSize: 12),

@@ -17,6 +17,7 @@ import '../utils/file_save.dart';
 import '../utils/platform_info.dart';
 import '../utils/share_origin.dart';
 import '../widgets/app_bar.dart';
+import '../widgets/contact_name_dialog.dart';
 import '../widgets/contact_visuals.dart';
 import '../widgets/list_filter_widget.dart';
 import '../widgets/mesh_ui.dart';
@@ -189,7 +190,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
         child: Row(
           children: [
             AvatarCircle(
-              name: contact.name,
+              name: contact.displayName,
               size: 42,
               color: isChat ? null : contactTypeColor(contact.type),
               iconSlot: contactTypeIconSlot(contact.type),
@@ -206,8 +207,8 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                   Text(
                     // Nodes can advertise without a name; show the key
                     // prefix rather than a blank title.
-                    contact.name.isNotEmpty
-                        ? contact.name
+                    contact.displayName.isNotEmpty
+                        ? contact.displayName
                         : contact.publicKeyHex.substring(0, 8),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -346,8 +347,17 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 BottomSheetHeader(
-                  title: contact.name,
-                  subtitle: contact.typeLabel(l10n),
+                  title: contact.displayName,
+                  subtitle: [
+                    contact.typeLabel(l10n),
+                    if (contact.customName != null)
+                      l10n.contacts_originalNameValue(contact.name),
+                  ].join(' · '),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.edit),
+                  title: Text(l10n.contacts_customName),
+                  onTap: () => Navigator.of(sheetContext).pop('custom_name'),
                 ),
                 ListTile(
                   leading: const Icon(Icons.copy),
@@ -371,6 +381,9 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     if (!mounted || action == null) return;
 
     switch (action) {
+      case 'custom_name':
+        await showContactNameDialog(context, contact);
+        break;
       case 'copy_contact':
         if (contact.rawPacket == null) return;
         final hexString = pubKeyToHex(contact.rawPacket!);
@@ -636,9 +649,13 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
         case ContactSortOption.lastSeen:
           return b.lastSeen.compareTo(a.lastSeen);
         case ContactSortOption.name:
-          return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return a.displayName.toLowerCase().compareTo(
+            b.displayName.toLowerCase(),
+          );
         default:
-          return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return a.displayName.toLowerCase().compareTo(
+            b.displayName.toLowerCase(),
+          );
       }
     }
 
@@ -648,7 +665,9 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
           filtered.sort((a, b) => b.lastSeen.compareTo(a.lastSeen));
         case ContactSortOption.name:
           filtered.sort(
-            (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+            (a, b) => a.displayName.toLowerCase().compareTo(
+              b.displayName.toLowerCase(),
+            ),
           );
         default:
           break;

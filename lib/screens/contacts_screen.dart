@@ -964,7 +964,9 @@ class _ContactsScreenState extends State<ContactsScreen> {
         ? {for (final c in filtered) c: _lastMessageTime(connector, c)}
         : null;
     int byName(Contact a, Contact b) {
-      final order = a.name.toLowerCase().compareTo(b.name.toLowerCase());
+      final order = a.displayName.toLowerCase().compareTo(
+        b.displayName.toLowerCase(),
+      );
       // Contacts with the same name keep a fixed order.
       return order != 0 ? order : a.publicKeyHex.compareTo(b.publicKeyHex);
     }
@@ -1139,7 +1141,7 @@ class _ContactTile extends StatelessWidget {
                 children: [
                   Text.rich(
                     TextSpan(
-                      text: contact.name,
+                      text: contact.displayName,
                       children: [
                         if (isFavorite)
                           WidgetSpan(

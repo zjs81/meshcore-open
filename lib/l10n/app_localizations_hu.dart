@@ -11335,4 +11335,22 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => 'Telemetria-előzmények';
+
+  @override
+  String get contacts_customName => 'Egyéni név';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Csak ebben az alkalmazásban látszik. Soha nem kerül a rádióra vagy a mesh hálózatra.';
+
+  @override
+  String get contacts_originalName => 'Eredeti név';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Eredeti név: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Eredeti név használata';
 }

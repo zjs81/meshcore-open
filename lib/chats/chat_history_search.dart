@@ -55,7 +55,9 @@ class ChatHistorySearch {
       final authors = <String, String>{};
       String senderOf(Message m) {
         if (m.isOutgoing) return l10n.notification_you;
-        if (!isRoom || m.fourByteRoomContactKey.isEmpty) return contact.name;
+        if (!isRoom || m.fourByteRoomContactKey.isEmpty) {
+          return contact.displayName;
+        }
         return authors[pubKeyToHex(m.fourByteRoomContactKey)] ??=
             roomAuthorName(knownContacts, m);
       }
@@ -67,7 +69,7 @@ class ChatHistorySearch {
         entries.add((
           m.receivedAt,
           ChatHistoryEntry(
-            chatName: contact.name,
+            chatName: contact.displayName,
             contact: contact,
             entry: ChatSearchEntry(
               id: m.messageId,

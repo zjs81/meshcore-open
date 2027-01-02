@@ -4847,5 +4847,10 @@
   "telemetry_visitsNote": "Una linea tratteggiata indica una nuova visita.",
   "telemetry_positions": "{count, plural, =1{1 posizione} other{{count} posizioni}}",
   "telemetry_chartDescription": "{label}: {count} risposte, da {min} a {max}, ultima {latest}",
-  "backupRestore_telemetryHistory": "Cronologia della telemetria"
+  "backupRestore_telemetryHistory": "Cronologia della telemetria",
+  "contacts_customName": "Nome personalizzato",
+  "contacts_customNameHelper": "Visibile solo in questa app. Non viene mai inviato alla radio o alla rete mesh.",
+  "contacts_originalName": "Nome originale",
+  "contacts_originalNameValue": "Nome originale: {name}",
+  "contacts_useOriginalName": "Usa nome originale"
 }

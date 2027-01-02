@@ -52,6 +52,17 @@ class Contact {
   /// rebuilding it allocated a 64-char string on every access.
   late final String publicKeyHex = pubKeyToHex(publicKey);
 
+  /// Names the user gave contacts in this app, by public key hex, for the
+  /// radio whose data is shown. Owned by `MeshCoreConnector`.
+  static Map<String, String> customNames = const {};
+
+  String? get customName => customNames[publicKeyHex];
+
+  /// The name to show in the app. Anything sent on air, written to the radio,
+  /// exported or matched against received text uses [name], which is what the
+  /// node calls itself.
+  String get displayName => customName ?? name;
+
   /// Uppercase hex of the first [byteWidth] public-key bytes: the hash this
   /// node appears as in routing paths.
   String publicKeyPrefixHex(int byteWidth) {

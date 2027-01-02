@@ -4814,5 +4814,10 @@
   "telemetry_visitsNote": "A szaggatott vonal új látogatást jelöl.",
   "telemetry_positions": "{count, plural, =1{1 pozíció} other{{count} pozíció}}",
   "telemetry_chartDescription": "{label}: {count} válasz, {min} és {max} között, legutóbbi {latest}",
-  "backupRestore_telemetryHistory": "Telemetria-előzmények"
+  "backupRestore_telemetryHistory": "Telemetria-előzmények",
+  "contacts_customName": "Egyéni név",
+  "contacts_customNameHelper": "Csak ebben az alkalmazásban látszik. Soha nem kerül a rádióra vagy a mesh hálózatra.",
+  "contacts_originalName": "Eredeti név",
+  "contacts_originalNameValue": "Eredeti név: {name}",
+  "contacts_useOriginalName": "Eredeti név használata"
 }

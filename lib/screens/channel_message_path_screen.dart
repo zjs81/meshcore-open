@@ -1808,12 +1808,12 @@ class _PathHop {
 
   /// The marker label: the contact's name, else the hop's ID.
   String get mapLabel =>
-      idsOnly ? prefixLabel : contact?.name ?? _formatPrefix(prefix);
+      idsOnly ? prefixLabel : contact?.displayName ?? _formatPrefix(prefix);
 
   /// Avatar source: the repeater's own name, or the hop's hex prefix when
   /// the hop is unresolved or its name has nothing to make initials from.
   String get avatarName {
-    final name = idsOnly ? '' : contact?.name.trim() ?? '';
+    final name = idsOnly ? '' : contact?.displayName.trim() ?? '';
     if (name.toLowerCase() == 'unknown' || avatarInitials(name) == null) {
       return prefixLabel;
     }
@@ -1914,7 +1914,7 @@ String _formatHopCount(
 
 String _resolveName(Contact? contact, AppLocalizations l10n) {
   if (contact == null) return l10n.channelPath_unknownRepeater;
-  final name = contact.name.trim();
+  final name = contact.displayName.trim();
   if (name.isEmpty || name.toLowerCase() == 'unknown') {
     return l10n.channelPath_unknownRepeater;
   }

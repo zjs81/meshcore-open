@@ -61,7 +61,7 @@ int contactListSignature(List<Contact> contacts) {
         (c) => Object.hash(
           Object.hashAll(c.publicKey.take(8)),
           c.type,
-          c.name,
+          c.displayName,
           c.latitude,
           c.longitude,
           c.lastSeen,

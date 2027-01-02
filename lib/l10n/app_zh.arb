@@ -4797,5 +4797,10 @@
   "@telemetry_positions": {"placeholders": {"count": {"type": "int"}}},
   "telemetry_chartDescription": "{label}：{count} 条回复，范围 {min} 至 {max}，最新 {latest}",
   "@telemetry_chartDescription": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}, "min": {"type": "String"}, "max": {"type": "String"}, "latest": {"type": "String"}}},
-  "backupRestore_telemetryHistory": "遥测历史记录"
+  "backupRestore_telemetryHistory": "遥测历史记录",
+  "contacts_customName": "自定义名称",
+  "contacts_customNameHelper": "仅在此应用中显示，绝不会发送到电台或网状网络。",
+  "contacts_originalName": "原始名称",
+  "contacts_originalNameValue": "原始名称：{name}",
+  "contacts_useOriginalName": "使用原始名称"
 }

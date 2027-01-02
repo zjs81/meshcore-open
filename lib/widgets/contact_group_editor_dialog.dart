@@ -48,7 +48,10 @@ class _ContactGroupEditorDialogState extends State<ContactGroupEditorDialog> {
     _nameController = TextEditingController(text: widget.group?.name ?? '');
     _memberKeys = <String>{...?widget.group?.memberKeys};
     _sortedContacts = List<Contact>.from(widget.contacts)
-      ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+      ..sort(
+        (a, b) =>
+            a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase()),
+      );
   }
 
   @override
@@ -110,7 +113,7 @@ class _ContactGroupEditorDialogState extends State<ContactGroupEditorDialog> {
         ),
         contentPadding: const EdgeInsetsDirectional.only(start: 4),
         title: Text(
-          contact.name,
+          contact.displayName,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(fontSize: 16),
@@ -121,13 +124,13 @@ class _ContactGroupEditorDialogState extends State<ContactGroupEditorDialog> {
             : () => setState(() => _memberKeys.add(contact.publicKeyHex)),
         trailing: isMember
             ? IconButton(
-                tooltip: l10n.contacts_groupRemoveMember(contact.name),
+                tooltip: l10n.contacts_groupRemoveMember(contact.displayName),
                 icon: Icon(Icons.remove_circle_outline, color: scheme.error),
                 onPressed: () =>
                     setState(() => _memberKeys.remove(contact.publicKeyHex)),
               )
             : IconButton(
-                tooltip: l10n.contacts_groupAddMember(contact.name),
+                tooltip: l10n.contacts_groupAddMember(contact.displayName),
                 icon: Icon(Icons.add_circle_outline, color: scheme.primary),
                 onPressed: () =>
                     setState(() => _memberKeys.add(contact.publicKeyHex)),

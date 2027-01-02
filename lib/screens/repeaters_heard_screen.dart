@@ -50,8 +50,8 @@ List<Contact> heardRepeaterContacts(
   return matches..sort(
     (a, b) => a.isFavorite != b.isFavorite
         ? (a.isFavorite ? -1 : 1)
-        : a.name.toLowerCase() != b.name.toLowerCase()
-        ? a.name.toLowerCase().compareTo(b.name.toLowerCase())
+        : a.displayName.toLowerCase() != b.displayName.toLowerCase()
+        ? a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase())
         : a.publicKeyHex.compareTo(b.publicKeyHex),
   );
 }
@@ -60,13 +60,13 @@ List<Contact> heardRepeaterContacts(
 String? heardRepeaterName(AppLocalizations l10n, List<Contact> contacts) =>
     switch (contacts) {
       [] => null,
-      [final only] => only.name,
+      [final only] => only.displayName,
       [final first, final second] => l10n.repeatersHeard_twoNames(
-        first.name,
-        second.name,
+        first.displayName,
+        second.displayName,
       ),
       [final first, ...] => l10n.repeatersHeard_moreNames(
-        first.name,
+        first.displayName,
         contacts.length - 1,
       ),
     };
@@ -98,7 +98,7 @@ Future<Contact?> showHeardRepeaterChooser(
                   Theme.of(sheetContext).colorScheme.surfaceContainerLow,
                   minContrast: 3,
                 ),
-                title: c.name,
+                title: c.displayName,
                 subtitle:
                     '${c.publicKeyHex.substring(0, 12).toUpperCase()} · '
                     '${formatNodeLastSeen(l10n, c.lastHeard)}',

@@ -556,7 +556,7 @@ class _TelemetryHistoryScreenState extends State<TelemetryHistoryScreen> {
               child: TelemetryLocationMap(
                 latitude: latest.latitude,
                 longitude: latest.longitude,
-                label: contact.name,
+                label: contact.displayName,
                 contactType: contact.type,
                 contactPublicKeyHex: contact.publicKeyHex,
                 dots: [for (final p in dots) LatLng(p.latitude, p.longitude)],
@@ -589,7 +589,7 @@ class _TelemetryHistoryScreenState extends State<TelemetryHistoryScreen> {
                 context,
                 MaterialPageRoute<void>(
                   builder: (_) => NodeLocationScreen(
-                    name: contact.name,
+                    name: contact.displayName,
                     type: contact.type,
                     latitude: latest.latitude,
                     longitude: latest.longitude,

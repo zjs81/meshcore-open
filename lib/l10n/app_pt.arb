@@ -4775,5 +4775,10 @@
   "telemetry_visitsNote": "Uma linha tracejada marca uma nova visita.",
   "telemetry_positions": "{count, plural, =1{1 posição} other{{count} posições}}",
   "telemetry_chartDescription": "{label}: {count} respostas, de {min} a {max}, mais recente {latest}",
-  "backupRestore_telemetryHistory": "Histórico de telemetria"
+  "backupRestore_telemetryHistory": "Histórico de telemetria",
+  "contacts_customName": "Nome personalizado",
+  "contacts_customNameHelper": "Mostrado apenas nesta aplicação. Nunca é enviado para o rádio nem para a rede mesh.",
+  "contacts_originalName": "Nome original",
+  "contacts_originalNameValue": "Nome original: {name}",
+  "contacts_useOriginalName": "Usar nome original"
 }

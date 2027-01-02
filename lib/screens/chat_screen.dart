@@ -441,7 +441,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     );
     String senderOf(Message m) {
       if (m.isOutgoing) return youLabel;
-      if (!isRoom) return contact.name;
+      if (!isRoom) return contact.displayName;
       // Room posts name their author by a 4-byte key prefix, as in the list.
       final key = m.fourByteRoomContactKey;
       final hex = key
@@ -451,7 +451,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       final author = key.isEmpty
           ? null
           : _resolveContactFrom4Bytes(connector, key);
-      return author != null ? '${author.name} [$hex]' : '[$hex]';
+      return author != null ? '${author.displayName} [$hex]' : '[$hex]';
     }
 
     return [
@@ -507,7 +507,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              contact.name,
+                              contact.displayName,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -593,7 +593,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                             BookmarkSourceType.contact,
                                         initialSourceId:
                                             widget.contact.publicKeyHex,
-                                        initialSourceName: contact.name,
+                                        initialSourceName: contact.displayName,
                                       ),
                                     ),
                                   );
@@ -744,7 +744,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       icon: Icons.chat_bubble_outline,
       title: context.l10n.chat_noMessages,
       subtitle: context.l10n.chat_sendMessageTo(
-        _resolveContact(context.read<MeshCoreConnector>()).name,
+        _resolveContact(context.read<MeshCoreConnector>()).displayName,
       ),
     );
   }
@@ -846,9 +846,10 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                 maxSendAttempts: retryLimit,
                 senderName: isRoom
                     ? (roomAuthor != null
-                          ? "${roomAuthor.name} [$fourByteHex]"
+                          ? "${roomAuthor.displayName} [$fourByteHex]"
                           : "[$fourByteHex]")
-                    : contact.name,
+                    : contact.displayName,
+                markerFromName: _resolveContact(connector).name,
                 sourceId: widget.contact.publicKeyHex,
                 textScale: textScale,
                 isBookmarked: message.isBookmarked,
@@ -976,7 +977,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
           : null,
       onSend: () => _sendMessage(connector),
       sendTooltip: context.l10n.chat_sendMessageTo(
-        _resolveContact(connector).name,
+        _resolveContact(connector).displayName,
       ),
       mentionCandidates: () => _mentionCandidates(connector),
       actionsBuilder: () {
@@ -1173,6 +1174,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     return buildMentionCandidates(
       preferred: preferred,
       others: [for (final contact in connector.contacts) contact.name],
+      customNames: customNamesByMention(connector.contacts),
       excludeName: connector.selfName,
       preferredSubtitle: current.type == advTypeRoom
           ? context.l10n.mention_recent
@@ -1411,9 +1413,9 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       // only the prefix rather than mislabeling the post with the room's name.
       senderName = contact.type == advTypeRoom
           ? "[$fourByteHex]"
-          : "${contact.name} [$fourByteHex]";
+          : "${contact.displayName} [$fourByteHex]";
     } else {
-      senderName = _resolveContact(connector).name;
+      senderName = _resolveContact(connector).displayName;
     }
     final pathMessage = ChannelMessage(
       senderKey: null,
@@ -1857,6 +1859,10 @@ class _MessageBubble extends StatelessWidget {
   final Message message;
   final int maxSendAttempts;
   final String senderName;
+
+  /// The chat contact's own name, which the map uses in shared marker keys: a
+  /// custom name must not change the key.
+  final String markerFromName;
   final VoidCallback? onLongPress;
   final VoidCallback? onMoreOptions;
   final VoidCallback? onReply;
@@ -1871,6 +1877,7 @@ class _MessageBubble extends StatelessWidget {
     required this.message,
     required this.maxSendAttempts,
     required this.senderName,
+    required this.markerFromName,
     required this.sourceId,
     required this.textScale,
     required this.isBookmarked,
@@ -2034,7 +2041,6 @@ class _MessageBubble extends StatelessWidget {
                                 textColor,
                                 metaColor,
                                 textScale,
-                                senderName,
                               )
                             else if (gifId != null)
                               Stack(
@@ -2266,8 +2272,7 @@ class _MessageBubble extends StatelessWidget {
     MarkerPayload poi,
     Color textColor,
     Color metaColor,
-    double textScale,
-    String senderName, {
+    double textScale, {
     Widget? trailing,
   }) {
     return Row(
@@ -2281,7 +2286,7 @@ class _MessageBubble extends StatelessWidget {
             final selfName =
                 context.read<MeshCoreConnector>().selfName ??
                 context.l10n.chat_me;
-            final fromName = message.isOutgoing ? selfName : senderName;
+            final fromName = message.isOutgoing ? selfName : markerFromName;
             final key = buildSharedMarkerKey(
               sourceId: sourceId,
               label: poi.label,

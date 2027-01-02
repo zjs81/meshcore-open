@@ -4775,5 +4775,10 @@
   "telemetry_visitsNote": "Prerušovaná čiara označuje novú reláciu.",
   "telemetry_positions": "{count, plural, =1{1 poloha} few{{count} polohy} many{{count} polohy} other{{count} polôh}}",
   "telemetry_chartDescription": "{label}: počet odpovedí {count}, od {min} do {max}, posledná {latest}",
-  "backupRestore_telemetryHistory": "História telemetrie"
+  "backupRestore_telemetryHistory": "História telemetrie",
+  "contacts_customName": "Vlastný názov",
+  "contacts_customNameHelper": "Zobrazuje sa len v tejto aplikácii. Do rádia ani do siete sa nikdy neposiela.",
+  "contacts_originalName": "Pôvodný názov",
+  "contacts_originalNameValue": "Pôvodný názov: {name}",
+  "contacts_useOriginalName": "Použiť pôvodný názov"
 }

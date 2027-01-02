@@ -10883,4 +10883,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => '텔레메트리 기록';
+
+  @override
+  String get contacts_customName => '사용자 지정 이름';
+
+  @override
+  String get contacts_customNameHelper =>
+      '이 앱에서만 표시됩니다. 무전기나 메시 네트워크로 전송되지 않습니다.';
+
+  @override
+  String get contacts_originalName => '원래 이름';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return '원래 이름: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => '원래 이름 사용';
 }

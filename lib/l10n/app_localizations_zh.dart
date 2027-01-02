@@ -10681,4 +10681,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backupRestore_telemetryHistory => '遥测历史记录';
+
+  @override
+  String get contacts_customName => '自定义名称';
+
+  @override
+  String get contacts_customNameHelper => '仅在此应用中显示，绝不会发送到电台或网状网络。';
+
+  @override
+  String get contacts_originalName => '原始名称';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return '原始名称：$name';
+  }
+
+  @override
+  String get contacts_useOriginalName => '使用原始名称';
 }

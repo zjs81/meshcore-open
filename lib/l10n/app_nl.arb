@@ -4614,5 +4614,10 @@
   "telemetry_visitsNote": "Een stippellijn markeert een nieuw bezoek.",
   "telemetry_positions": "{count, plural, =1{1 positie} other{{count} posities}}",
   "telemetry_chartDescription": "{label}: {count} antwoorden, van {min} tot {max}, laatste {latest}",
-  "backupRestore_telemetryHistory": "Telemetriegeschiedenis"
+  "backupRestore_telemetryHistory": "Telemetriegeschiedenis",
+  "contacts_customName": "Eigen naam",
+  "contacts_customNameHelper": "Alleen zichtbaar in deze app. De naam wordt nooit naar de radio of het mesh-netwerk gestuurd.",
+  "contacts_originalName": "Oorspronkelijke naam",
+  "contacts_originalNameValue": "Oorspronkelijke naam: {name}",
+  "contacts_useOriginalName": "Oorspronkelijke naam gebruiken"
 }

@@ -174,6 +174,8 @@ class ContactInfoRows extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (contact.customName != null)
+          NodeInfoRow(label: l10n.contacts_originalName, value: contact.name),
         if (showType)
           NodeInfoRow(label: l10n.chat_type, value: contact.typeLabel(l10n)),
         NodeInfoRow(
@@ -232,7 +234,7 @@ void showNodeInfoSheet(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             BottomSheetHeader(
-              title: contact.name,
+              title: contact.displayName,
               subtitle: contact.typeLabel(sheetContext.l10n),
               trailing: mapMarkerSlotForNodeType(contact.type) == null
                   ? Icon(
