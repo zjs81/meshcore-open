@@ -14,6 +14,8 @@ Open the map and use the **Local / Online / Both** switch at the top.
 
 Hexagons are about 2–3 km across and never show a node's exact position. A dashed outline means the repeater has only been reported by one uploader so far ("single source"). When the visible area is larger than 20° the map asks you to zoom in.
 
+The map knows only the hexagon a repeater is in, so several repeaters in one hexagon share one numbered marker; tap it to pick one. With **Group nearby nodes** on, nearby hexagons are also grouped when zoomed out, and a tap on the number zooms in. The color is that of the most recently active repeater in the group.
+
 Tap a hexagon to see the repeater's name, type, status and last-seen time, plus a reachability hint:
 
 - **Heard by your radio**: your radio knows this node.

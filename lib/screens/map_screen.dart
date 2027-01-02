@@ -26,6 +26,7 @@ import '../services/map_marker_service.dart';
 import '../services/map_tile_cache_service.dart';
 import '../services/telemetry_location_request.dart';
 import '../services/network_map/network_map_api_client.dart';
+import '../widgets/map_cluster.dart';
 import '../services/ui_view_state_service.dart';
 import '../storage/prefs_manager.dart';
 import '../utils/contact_search.dart';
@@ -346,6 +347,24 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     } else {
       _online.cancel();
     }
+  }
+
+  /// Repeaters in different cells come apart on zooming in; those in one cell
+  /// never do, so a list lets the user pick.
+  Future<void> _openOnlineRepeaters(
+    BuildContext context,
+    MeshCoreConnector connector,
+    List<NetworkMapRepeater> repeaters,
+  ) async {
+    if (repeaters.any((r) => r.cell.cell != repeaters.first.cell.cell)) {
+      _zoomToCluster([for (final r in repeaters) r.cell.center]);
+      return;
+    }
+    final repeater = repeaters.length == 1
+        ? repeaters.single
+        : await showNetworkMapRepeaterChooser(context, repeaters);
+    if (repeater == null || !context.mounted) return;
+    _showOnlineRepeater(context, connector, repeater);
   }
 
   void _showOnlineRepeater(
@@ -1032,8 +1051,15 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                         localMarkerKeys: showLocal
                             ? {for (final c in visibleContacts) c.publicKeyHex}
                             : const {},
-                        onTap: (repeater) =>
-                            _showOnlineRepeater(context, connector, repeater),
+                        clusterZoom:
+                            settings.mapClusterNodes &&
+                                _zoom < _clusterOffZoom &&
+                                !settings.mapShowOverlaps &&
+                                !_isBuildingPathTrace
+                            ? _zoom
+                            : null,
+                        onTap: (repeaters) =>
+                            _openOnlineRepeaters(context, connector, repeaters),
                       ),
                     MarkerLayer(
                       markers: [
@@ -1635,16 +1661,12 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         addNode(contact);
       }
     } else {
-      // Grid clustering: bucket markers into ~64px screen cells at the
-      // current zoom; cells with 2+ nodes render as a numbered cluster.
-      final cellDeg = 360.0 / (256.0 * pow(2.0, _zoom)) * 64.0;
-      final cells = <String, List<Contact>>{};
-      for (final contact in items) {
-        final key =
-            '${(contact.latitude! / cellDeg).floor()}:${(contact.longitude! / cellDeg).floor()}';
-        (cells[key] ??= []).add(contact);
-      }
-      for (final cell in cells.values) {
+      final cells = groupByMapCell(
+        items,
+        zoom: _zoom,
+        point: (c) => LatLng(c.latitude!, c.longitude!),
+      );
+      for (final cell in cells) {
         if (cell.length == 1) {
           addNode(cell.first, dot: true);
         } else {
@@ -1749,93 +1771,19 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   }
 
   Marker _clusterMarker(List<Contact> members) {
-    final count = members.length;
-    double lat = 0, lon = 0;
-    var online = 0;
-    for (final m in members) {
-      lat += m.latitude!;
-      lon += m.longitude!;
-      if (_ageOf(m) == _NodeAge.online) online++;
-    }
-    final center = LatLng(lat / count, lon / count);
-    final size = count >= 50
-        ? 54.0
-        : count >= 16
-        ? 50.0
-        : count >= 6
-        ? 46.0
-        : 42.0;
-    return Marker(
-      point: center,
-      width: size,
-      height: size,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => _zoomToCluster(members),
-        child: Container(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: MapPalette.cluster,
-            border: Border.all(color: MapPalette.markerOutline, width: 3),
-            boxShadow: const [
-              BoxShadow(
-                color: MapPalette.markerShadow,
-                blurRadius: 8,
-                offset: Offset(0, 3),
-              ),
-            ],
-          ),
-          alignment: Alignment.center,
-          // The marker has a fixed size; large text scales shrink to fit it.
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  '$count',
-                  style: MeshTheme.mono(
-                    fontSize: count >= 100 ? 13 : 15,
-                    fontWeight: FontWeight.w800,
-                    color: MapPalette.markerOutline,
-                  ),
-                ),
-                if (online > 0)
-                  Container(
-                    width: 7,
-                    height: 7,
-                    margin: const EdgeInsets.only(top: 1),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: MapPalette.online,
-                      border: Border.all(
-                        color: MapPalette.markerOutline,
-                        width: 1,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ),
+    final points = [for (final m in members) LatLng(m.latitude!, m.longitude!)];
+    return buildMapClusterMarker(
+      points: points,
+      showOnlineDot: members.any((m) => _ageOf(m) == _NodeAge.online),
+      onTap: () => _zoomToCluster(points),
     );
   }
 
-  void _zoomToCluster(List<Contact> members) {
+  void _zoomToCluster(List<LatLng> points) {
     HapticFeedback.selectionClick();
-    var minLat = double.infinity, maxLat = -double.infinity;
-    var minLon = double.infinity, maxLon = -double.infinity;
-    for (final m in members) {
-      minLat = min(minLat, m.latitude!);
-      maxLat = max(maxLat, m.latitude!);
-      minLon = min(minLon, m.longitude!);
-      maxLon = max(maxLon, m.longitude!);
-    }
     _mapController.fitCamera(
       CameraFit.bounds(
-        bounds: LatLngBounds(LatLng(minLat, minLon), LatLng(maxLat, maxLon)),
+        bounds: LatLngBounds.fromPoints(points),
         padding: const EdgeInsets.all(72),
         maxZoom: 16,
       ),
