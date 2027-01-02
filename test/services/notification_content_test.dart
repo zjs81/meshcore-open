@@ -14,16 +14,21 @@ void main() {
   const channel = MethodChannel('dexterous.com/flutter/local_notifications');
   final service = NotificationService();
   final shown = <Map<Object?, Object?>>[];
+  final cancelled = <Object?>[];
 
   setUp(() async {
     service.resetForTest();
     service.permissionCheckerForTest = () async => true;
     shown.clear();
+    cancelled.clear();
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     AndroidFlutterLocalNotificationsPlugin.registerWith();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (call) async {
           if (call.method == 'show') shown.add(call.arguments as Map);
+          if (call.method == 'cancel') {
+            cancelled.add((call.arguments as Map)['id']);
+          }
           return call.method == 'initialize' ? true : null;
         });
     await service.initialize();
@@ -109,6 +114,19 @@ void main() {
     service.setContent(NotificationContent.nameOnly);
     final next = await show(inChannel: false, message: 'hello');
     expect('$next', isNot(contains('spare key')));
+  });
+
+  test('showing less removes what is on the lock screen', () async {
+    final posted = (await show(inChannel: false))['id'];
+    service.setContent(NotificationContent.hidden);
+    await pumpEventQueue();
+    expect(cancelled, [posted]);
+
+    await show(inChannel: false);
+    cancelled.clear();
+    service.setContent(NotificationContent.full);
+    await pumpEventQueue();
+    expect(cancelled, isEmpty, reason: 'showing more hides nothing');
   });
 
   test('your own reply is not repeated either', () async {

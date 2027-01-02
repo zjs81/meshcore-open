@@ -45,10 +45,28 @@ class NotificationService {
   /// How much of a message its notification shows.
   void setContent(NotificationContent content) {
     if (content == _content) return;
+    final showsLess = content.index > _content.index;
     _content = content;
     // A notification lists earlier messages again on each update, so those
     // added under the old setting must not come back.
+    final posted = _conversations.keys.toList();
     _conversations.clear();
+    if (!showsLess) return;
+    // Nor may they stay on the lock screen, or be posted by a lookup that is
+    // still running.
+    _cancelAllGeneration++;
+    unawaited(_cancelPosted(posted));
+  }
+
+  Future<void> _cancelPosted(List<int> ids) async {
+    if (ids.isEmpty || !await _ensureInitialized()) return;
+    try {
+      for (final id in ids) {
+        await _notifications.cancel(id: id);
+      }
+    } catch (e) {
+      debugPrint('Failed to cancel notifications: $e');
+    }
   }
 
   /// Set the locale for notification strings (call when app locale changes)
