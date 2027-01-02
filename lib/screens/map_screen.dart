@@ -24,6 +24,7 @@ import '../services/app_settings_service.dart';
 import '../services/path_history_service.dart';
 import '../services/map_marker_service.dart';
 import '../services/map_tile_cache_service.dart';
+import '../widgets/map_attribution.dart';
 import '../services/telemetry_location_request.dart';
 import '../services/network_map/network_map_api_client.dart';
 import '../services/ui_view_state_service.dart';
@@ -1120,6 +1121,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                           ),
                       ],
                     ),
+                    const MapAttribution(),
                     // Last, so it also covers the markers.
                     const RightClickMenuArea(
                       behavior: HitTestBehavior.translucent,
@@ -2605,7 +2607,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     return Positioned(
       left: 12,
       right: 12,
-      bottom: 12,
+      bottom: MapAttribution.height,
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 1, end: 0),
         duration: const Duration(milliseconds: 220),

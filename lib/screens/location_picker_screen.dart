@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../l10n/l10n.dart';
 import '../services/map_tile_cache_service.dart';
+import '../widgets/map_attribution.dart';
 import '../theme/mesh_theme.dart';
 import '../widgets/adaptive_app_bar_title.dart';
 import 'coordinate_map_screen.dart';
@@ -97,7 +98,10 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                         _mapController.camera.zoom,
                       ),
                     ),
-                    children: [tileCache.buildTileLayer(context)],
+                    children: [
+                      tileCache.buildTileLayer(context),
+                      const MapAttribution(),
+                    ],
                   ),
                   // Pin tip at the map centre.
                   Center(

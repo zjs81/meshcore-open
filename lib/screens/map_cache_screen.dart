@@ -10,6 +10,7 @@ import '../l10n/app_localizations.dart';
 import '../l10n/l10n.dart';
 import '../services/app_settings_service.dart';
 import '../services/map_tile_cache_service.dart';
+import '../widgets/map_attribution.dart';
 import '../widgets/adaptive_app_bar_title.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../theme/mesh_theme.dart';
@@ -506,6 +507,7 @@ class _MapCacheScreenState extends State<MapCacheScreen> {
                       ),
                     if (overlayPolygons.isNotEmpty)
                       PolygonLayer(polygons: overlayPolygons),
+                    const MapAttribution(),
                   ],
                 ),
                 if (isDesktop) _buildDesktopMapControls(),

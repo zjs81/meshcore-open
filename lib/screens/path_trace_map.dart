@@ -17,6 +17,7 @@ import 'package:meshcore_open/models/path_history.dart';
 import 'package:meshcore_open/models/path_playback.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/services/map_tile_cache_service.dart';
+import 'package:meshcore_open/widgets/map_attribution.dart';
 import 'package:meshcore_open/services/path_history_service.dart';
 import 'package:meshcore_open/utils/app_logger.dart';
 import 'package:meshcore_open/helpers/snack_bar_builder.dart';
@@ -1760,6 +1761,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
             return MarkerLayer(markers: markers);
           },
         ),
+        const MapAttribution(),
         // Last, so it also covers the markers.
         const RightClickMenuArea(
           behavior: HitTestBehavior.translucent,

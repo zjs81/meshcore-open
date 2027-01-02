@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import '../helpers/link_handler.dart';
 import '../l10n/l10n.dart';
 import '../services/map_tile_cache_service.dart';
+import '../widgets/map_attribution.dart';
 import '../theme/mesh_theme.dart';
 import '../widgets/adaptive_app_bar_title.dart';
 import '../widgets/mesh_ui.dart';
@@ -139,6 +140,11 @@ class _CoordinateMapScreenState extends State<CoordinateMapScreen> {
                   ),
                 ),
               ],
+            ),
+            SafeArea(
+              top: false,
+              bottom: widget.details == null,
+              child: const MapAttribution(),
             ),
           ],
         ),

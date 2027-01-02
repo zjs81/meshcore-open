@@ -11,6 +11,7 @@ import '../models/app_settings.dart';
 import '../models/contact.dart';
 import '../services/app_settings_service.dart';
 import '../services/map_tile_cache_service.dart';
+import 'map_attribution.dart';
 import '../screens/coordinate_map_screen.dart';
 import '../theme/mesh_theme.dart';
 
@@ -156,6 +157,7 @@ class _TelemetryLocationMapState extends State<TelemetryLocationMap> {
                     _buildLabelMarker(_position, widget.label),
                   ],
                 ),
+                const MapAttribution(),
               ],
             ),
             // Same places as the other maps: zoom and centre at the

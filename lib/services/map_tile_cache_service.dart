@@ -69,6 +69,19 @@ class MapRasterSourceDefinition {
   final String description;
   final bool isStadia;
   final bool allowsBulkDownload;
+
+  /// The credit each provider asks for, with the page it links to. Names and
+  /// legal wording, so not translated.
+  List<({String label, String url})> get credits => [
+    if (isStadia) (label: '© Stadia Maps', url: 'https://stadiamaps.com/'),
+    if (id == 'stamen_terrain')
+      (label: '© Stamen Design', url: 'https://stamen.com/'),
+    if (isStadia) (label: '© OpenMapTiles', url: 'https://openmaptiles.org/'),
+    (
+      label: isStadia ? '© OpenStreetMap' : '© OpenStreetMap contributors',
+      url: 'https://www.openstreetmap.org/copyright',
+    ),
+  ];
 }
 
 @immutable

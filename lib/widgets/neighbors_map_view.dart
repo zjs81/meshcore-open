@@ -12,6 +12,7 @@ import '../models/app_settings.dart';
 import '../models/contact.dart';
 import '../services/app_settings_service.dart';
 import '../services/map_tile_cache_service.dart';
+import 'map_attribution.dart';
 import '../theme/mesh_theme.dart';
 import 'empty_state.dart';
 import 'mesh_ui.dart';
@@ -234,6 +235,7 @@ class _NeighborsMapViewState extends State<NeighborsMapView> {
                           if (selected != null) _buildNeighborMarker(selected),
                         ],
                       ),
+                      const MapAttribution(),
                     ],
                   ),
                   if (_camera != null)

@@ -13,6 +13,7 @@ import '../models/app_settings.dart';
 import '../services/app_settings_service.dart';
 import '../services/line_of_sight_service.dart';
 import '../services/map_tile_cache_service.dart';
+import '../widgets/map_attribution.dart';
 import '../connector/meshcore_connector.dart';
 import '../widgets/app_bar.dart';
 import '../widgets/mesh_ui.dart';
@@ -472,88 +473,96 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
       top: 10,
       left: 12,
       right: 12,
-      child: Material(
-        color: LosPalette.panelDark,
-        borderRadius: BorderRadius.circular(MeshRadii.md),
-        shadowColor: LosPalette.shadow,
-        elevation: 4,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          child: Row(
-            children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: _statusColorFor(status).withValues(alpha: 0.18),
-                  shape: BoxShape.circle,
-                  border: Border.all(color: _statusColorFor(status)),
-                ),
-                child: Icon(
-                  _statusIcon(status),
-                  color: _statusColorFor(status),
-                  size: 20,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${_start?.label ?? context.l10n.losEndpointA}  →  '
-                      '${_end?.label ?? context.l10n.losEndpointB}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: LosPalette.text,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                      ),
+      // The sheet covers the whole bottom edge, so the map credit sits here.
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 4,
+        children: [
+          Material(
+            color: LosPalette.panelDark,
+            borderRadius: BorderRadius.circular(MeshRadii.md),
+            shadowColor: LosPalette.shadow,
+            elevation: 4,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              child: Row(
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: _statusColorFor(status).withValues(alpha: 0.18),
+                      shape: BoxShape.circle,
+                      border: Border.all(color: _statusColorFor(status)),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      segment == null
-                          ? _statusText()
-                          : '${_statusLabel(status)} • '
-                                '${_formatDistanceValue(segment.totalDistanceMeters, isImperial)} '
-                                '${_distanceUnit(isImperial)}',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: LosPalette.textMuted,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
+                    child: Icon(
+                      _statusIcon(status),
+                      color: _statusColorFor(status),
+                      size: 20,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${_start?.label ?? context.l10n.losEndpointA}  →  '
+                          '${_end?.label ?? context.l10n.losEndpointB}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: LosPalette.text,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          segment == null
+                              ? _statusText()
+                              : '${_statusLabel(status)} • '
+                                    '${_formatDistanceValue(segment.totalDistanceMeters, isImperial)} '
+                                    '${_distanceUnit(isImperial)}',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: LosPalette.textMuted,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (_networkError && !_loading) ...[
+                    const SizedBox(width: 6),
+                    TextButton(
+                      onPressed: _runLos,
+                      style: TextButton.styleFrom(
+                        foregroundColor: LosPalette.selected,
+                        minimumSize: const Size(48, 48),
                       ),
+                      child: Text(context.l10n.common_retry),
                     ),
                   ],
-                ),
-              ),
-              if (_networkError && !_loading) ...[
-                const SizedBox(width: 6),
-                TextButton(
-                  onPressed: _runLos,
-                  style: TextButton.styleFrom(
-                    foregroundColor: LosPalette.selected,
-                    minimumSize: const Size(48, 48),
+                  _headerMetric(
+                    Icons.battery_5_bar,
+                    battery == null ? '--' : '$battery%',
                   ),
-                  child: Text(context.l10n.common_retry),
-                ),
-              ],
-              _headerMetric(
-                Icons.battery_5_bar,
-                battery == null ? '--' : '$battery%',
+                  const SizedBox(width: 10),
+                  _headerMetric(
+                    Icons.network_cell,
+                    snr == null
+                        ? '--'
+                        : context.l10n.losSnrValue(snr.toStringAsFixed(1)),
+                  ),
+                ],
               ),
-              const SizedBox(width: 10),
-              _headerMetric(
-                Icons.network_cell,
-                snr == null
-                    ? '--'
-                    : context.l10n.losSnrValue(snr.toStringAsFixed(1)),
-              ),
-            ],
+            ),
           ),
-        ),
+          const MapAttribution(),
+        ],
       ),
     );
   }
