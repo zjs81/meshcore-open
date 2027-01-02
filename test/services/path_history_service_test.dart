@@ -260,6 +260,9 @@ void main() {
           success: true,
         );
       }
+      svc.handlePathUpdated(
+        _makeContact(publicKeyHex: pubKey, pathLength: 0, path: []),
+      );
       for (var i = 0; i < 30; i++) {
         svc.handlePathUpdated(
           _makeContact(publicKeyHex: pubKey, pathLength: 2, path: [i, 0xEE]),
@@ -270,11 +273,12 @@ void main() {
       final counts = tally(pubKey);
       expect(counts['a1']!, greaterThan(200));
       // The newest untried ones still get a turn.
-      final others = counts.keys.toSet()..remove('a1');
+      expect(counts[''] ?? 0, greaterThan(0), reason: 'direct');
+      final others = counts.keys.toSet()..removeAll(['a1', '']);
       expect(others, isNotEmpty);
       expect({'1b,ee', '1c,ee', '1d,ee'}, containsAll(others));
       // The rest stay in the history, for when the proven route fails.
-      expect(svc.getRecentPaths(pubKey), hasLength(31));
+      expect(svc.getRecentPaths(pubKey), hasLength(32));
     });
 
     test('without a proven route all untried ones compete', () async {

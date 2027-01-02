@@ -638,6 +638,8 @@ class PathHistoryService extends ChangeNotifier {
       var untried = 0;
       ranked.removeWhere(
         (p) =>
+            // There is only one direct route, so it can't crowd anything out.
+            p.hopCount != 0 &&
             p.successCount == 0 &&
             p.failureCount == 0 &&
             ++untried > _maxUntriedRoutes,
