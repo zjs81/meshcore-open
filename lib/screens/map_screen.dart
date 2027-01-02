@@ -1174,6 +1174,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                         _online.state == NetworkMapLoadState.error))
                   _buildOnlineHint(context, _online.state)
                 else if (oldNodesHidden > 0 &&
+                    !_oldNodesHintClosed &&
                     selectedContact == null &&
                     !_isBuildingPathTrace)
                   _buildOldNodesHint(context, settingsService, oldNodesHidden)
@@ -2344,6 +2345,9 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     );
   }
 
+  /// The filter itself stays; the hint is back when the map is opened again.
+  bool _oldNodesHintClosed = false;
+
   /// Says how many nodes the last-seen filter hides, so a repeater that went
   /// quiet doesn't just vanish from the map.
   Widget _buildOldNodesHint(
@@ -2370,12 +2374,26 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  context.l10n.map_oldNodesHidden(count),
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: _overlayPrimaryTextColor,
-                  ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        context.l10n.map_oldNodesHidden(count),
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: _overlayPrimaryTextColor,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.close),
+                      tooltip: context.l10n.common_close,
+                      color: _overlayPrimaryTextColor,
+                      onPressed: () =>
+                          setState(() => _oldNodesHintClosed = true),
+                    ),
+                  ],
                 ),
                 TextButton(
                   style: TextButton.styleFrom(

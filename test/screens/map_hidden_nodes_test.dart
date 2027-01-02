@@ -120,6 +120,16 @@ void main() {
     expect(find.textContaining('not heard lately'), findsNothing);
   });
 
+  testWidgets('the note can be closed and the filter stays', (tester) async {
+    connector.nodes = [_node(2, 'Church', daysAgo: 9)];
+    await openMap(tester);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('not heard lately'), findsNothing);
+    expect(find.text('Church'), findsNothing);
+  });
+
   testWidgets('nodes hidden by another filter are not counted', (tester) async {
     connector.nodes = [
       _node(1, 'Hilltop', daysAgo: 0),
