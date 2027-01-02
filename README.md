@@ -311,11 +311,14 @@ Use a Chromium browser for Bluetooth and USB, or Firefox on a computer for USB. 
 flutter precache --web
 dart run scripts/web_fallback_fonts.dart
 flutter build web --release --no-web-resources-cdn
+dart run scripts/web_offline_manifest.dart
 ```
 
 Then serve `build/web/` from your own host. See [install/web](https://meshcoreopen.org/install/web/) for browser support and caveats.
 
 The app then loads its rendering engine and all its fonts from your host, so visitors' browsers never contact Google's servers. The script downloads the fallback fonts Flutter would load from `fonts.gstatic.com` (emoji and scripts such as Chinese, Japanese, Korean, Arabic or Thai) into `web/fallback-fonts/`, checked against the SHA-256 checksum list in `scripts/web-fallback-fonts.json` (see [troubleshooting](documentation/troubleshooting.md#text-shows-as-boxes-in-the-browser)).
+
+`dart run scripts/web_offline_manifest.dart` lists the build's files in `build/web/offline-manifest.json`; `dart run build_pipe:build` runs it for you. With it, the app keeps a copy of itself in the browser (`web/offline_service_worker.js`): each time the app opens, it loads from the copy when your host does not answer within 5 seconds, the connection fails (as it does over HTTPS when a Wi-Fi login page answers instead) or the host reports a server error, and otherwise from your host. Once the app has shown, a new build downloads in the background, only its changed files, and replaces the copy right away or, while a page opened from the copy is still open, the next time the app opens after that page has closed. The copy takes about 37 MB of browser storage; fallback fonts are saved when the app first uses them. The browser can delete the copy: Safari after 7 days without a visit for sites not added to the Home Screen, and any browser short of storage. A host that changes files as it serves them, for example by injecting scripts or obfuscating email addresses, never completes a copy. When the host answers without a valid manifest, the app loads from your host and the browser deletes its copy. Map tiles, which the web app does not save, and link previews still need internet access.
 
 When the Flutter pin in `pubspec.yaml` changes, CI fails until the checksum list matches the new release:
 
