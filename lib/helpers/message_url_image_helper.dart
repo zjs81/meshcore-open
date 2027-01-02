@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -7,6 +8,38 @@ import 'package:http/http.dart' as http;
 
 import '../l10n/l10n.dart';
 import '../models/app_settings.dart';
+
+/// Most pixels a linked image may have. Decoding takes 4 bytes a pixel, so a
+/// small file with huge dimensions could use up the memory.
+const int maxLinkImagePixels = 64 * 1000 * 1000;
+
+/// Wraps [decode] to fail on images above [maxPixels], before any pixel is
+/// decoded.
+ImageDecoderCallback limitImagePixels(
+  ImageDecoderCallback decode, {
+  int maxPixels = maxLinkImagePixels,
+}) {
+  return (buffer, {getTargetSize}) => decode(
+    buffer,
+    getTargetSize: (width, height) {
+      if (width * height > maxPixels) {
+        throw StateError('Linked image is too large: $width x $height');
+      }
+      return getTargetSize?.call(width, height) ?? const ui.TargetImageSize();
+    },
+  );
+}
+
+/// An image from a link in a message, limited to [maxLinkImagePixels].
+class LinkImageProvider extends CachedNetworkImageProvider {
+  const LinkImageProvider(super.url);
+
+  @override
+  ImageStreamCompleter loadImage(
+    CachedNetworkImageProvider key,
+    ImageDecoderCallback decode,
+  ) => super.loadImage(key, limitImagePixels(decode));
+}
 
 /// Finds and renders image URLs embedded in ordinary text messages.
 ///
@@ -194,7 +227,7 @@ class MessageUrlImageHelper {
 
   static Future<bool> _tryLoadImage(String imageUrl) async {
     final completer = Completer<bool>();
-    final stream = CachedNetworkImageProvider(
+    final stream = LinkImageProvider(
       imageUrl,
     ).resolve(const ImageConfiguration());
 
@@ -358,7 +391,7 @@ class MessageUrlImagePreview extends StatelessWidget {
         );
       },
       child: _AdaptiveUrlImage(
-        provider: imageProvider ?? CachedNetworkImageProvider(imageUrl),
+        provider: imageProvider ?? LinkImageProvider(imageUrl),
       ),
     );
   }
