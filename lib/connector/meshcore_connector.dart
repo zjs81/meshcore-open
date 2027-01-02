@@ -2643,6 +2643,30 @@ class MeshCoreConnector extends ChangeNotifier {
     return olderMessages;
   }
 
+  /// Saves from here on merge with what is stored, instead of relying on how
+  /// much of a history was stored when it was loaded.
+  void forgetStoredHistoryCounts() {
+    _messageStore.forgetArchive();
+    _channelMessageStore.forgetArchive();
+  }
+
+  /// Reads the message histories again after a backup replaced them in
+  /// storage.
+  Future<void> reloadMessageHistory() async {
+    forgetStoredHistoryCounts();
+    // Messages that arrived during the restore, or while these are saved.
+    do {
+      await flushPendingWrites();
+    } while (_coalescedWrites.hasPending);
+    final contactKeys = _loadedConversationKeys.toList();
+    _clearLoadedHistory();
+    notifyListeners();
+    for (final contactKey in contactKeys) {
+      await _loadMessagesForContact(contactKey);
+    }
+    await loadAllChannelMessages();
+  }
+
   /// Loads the persisted messages of every channel in the slot map. Slots
   /// that hold no channel, or alias a lower slot with the same PSK, are
   /// emptied.
@@ -11036,27 +11060,30 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Drops the conversation and channel history held in memory, so a
   /// different radio never shows or persists another radio's messages.
   void _clearSessionMessageState() {
-    _messageHistoryGeneration++;
-    _conversationPageLoads.clear();
-    _channelPageLoads.clear();
     // Writes start synchronously, so they still read this radio's history and
     // store keys before both change below.
     unawaited(_coalescedWrites.flush());
-    _conversations.clear();
+    _clearLoadedHistory();
     _fragments.clear();
     _dmFragments.clear();
-    _loadedConversationKeys.clear();
-    _channelMessages.clear();
-    _processedChannelReactions.clear();
-    _processedContactReactions.clear();
     _channelHopChecks.clear();
     _channelHopShortfalls.clear();
-    _messageStore.forgetArchive();
-    _channelMessageStore.forgetArchive();
     _slotChannelIds.clear();
     _channelMapConfirmed = false;
     _messageStateOwnerKey = null;
     _persistedStateLoadedKey = null;
+  }
+
+  void _clearLoadedHistory() {
+    _messageHistoryGeneration++;
+    _conversationPageLoads.clear();
+    _channelPageLoads.clear();
+    _conversations.clear();
+    _loadedConversationKeys.clear();
+    _channelMessages.clear();
+    _processedChannelReactions.clear();
+    _processedContactReactions.clear();
+    forgetStoredHistoryCounts();
   }
 
   /// Points every per-radio store at [keyHex].

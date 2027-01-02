@@ -7,6 +7,8 @@ import 'package:cryptography/cryptography.dart';
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
 import '../models/app_settings.dart';
+import '../models/channel.dart';
+import '../models/contact.dart';
 import 'app_settings_service.dart';
 import '../storage/channel_store.dart';
 import '../storage/contact_store.dart';
@@ -489,6 +491,15 @@ class BackupService {
       }
     }
 
+    final restoreHistory =
+        selectedItems.contains(BackupItem.contactHistory) ||
+        selectedItems.contains(BackupItem.channelHistory);
+    if (restoreHistory) connector.forgetStoredHistoryCounts();
+    // Saves of the old lists, queued while the radio was cleared, would
+    // replace the restored ones.
+    await connector.flushPendingWrites();
+    var contacts = <Contact>[];
+    var channels = <Channel>[];
     for (final section in BackupSection.values) {
       final sectionItems = selectedItems
           .where((item) => _sectionForItem(item) == section)
@@ -508,7 +519,18 @@ class BackupService {
           destinationPublicKey: destinationPublicKey,
         );
       }
+      // Read them now: until the radio has them, any later save of the app's
+      // own list replaces them.
+      if (section == BackupSection.contacts && replaceContacts) {
+        final store = ContactStore()..setPublicKeyHex = destinationPublicKey;
+        contacts = await store.loadContacts();
+      }
+      if (section == BackupSection.channels && replaceChannels) {
+        final store = ChannelStore()..setPublicKeyHex = destinationPublicKey;
+        channels = await store.loadChannels();
+      }
     }
+    if (restoreHistory) await connector.reloadMessageHistory();
     if (selectedItems.contains(BackupItem.appSettings)) {
       await appSettingsService.loadSettings();
     }
@@ -520,10 +542,10 @@ class BackupService {
       await connector.reloadDiscoveredContacts();
     }
     if (replaceContacts) {
-      await _restoreRadioContacts(connector, destinationPublicKey);
+      await _restoreRadioContacts(connector, contacts, destinationPublicKey);
     }
     if (replaceChannels) {
-      await _restoreRadioChannels(connector, destinationPublicKey);
+      await _restoreRadioChannels(connector, channels);
     }
     if (!importingIdentity) {
       if (replaceContacts) await connector.refreshContactsFromRadio();
@@ -544,10 +566,9 @@ class BackupService {
 
   Future<void> _restoreRadioContacts(
     MeshCoreConnector connector,
+    List<Contact> contacts,
     String publicKey,
   ) async {
-    final store = ContactStore()..setPublicKeyHex = publicKey;
-    final contacts = await store.loadContacts();
     for (final contact in contacts) {
       if (contact.publicKeyHex.toUpperCase() == publicKey.toUpperCase()) {
         continue;
@@ -576,10 +597,8 @@ class BackupService {
 
   Future<void> _restoreRadioChannels(
     MeshCoreConnector connector,
-    String publicKey,
+    List<Channel> channels,
   ) async {
-    final store = ChannelStore()..setPublicKeyHex = publicKey;
-    final channels = await store.loadChannels();
     for (final channel in channels) {
       await connector.sendFrame(
         buildSetChannelFrame(channel.index, channel.name, channel.psk),
